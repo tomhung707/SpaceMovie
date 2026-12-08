@@ -14,5 +14,13 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["contracts", "src", "tests", "remotion.config.ts", "vite.explorer.config.ts"]
+  "include": [
+    "contracts",
+    "src",
+    "tests",
+    "scripts/reference",
+    "scripts/qa",
+    "remotion.config.ts",
+    "vite.explorer.config.ts"
+  ]
 }

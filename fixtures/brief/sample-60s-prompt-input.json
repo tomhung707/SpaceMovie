@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "1.0",
+  "id": "tiny-habits-60s-sample",
+  "title": "BA PHÚT ĐẦU NGÀY",
+  "targetDurationSec": 60,
+  "style": "stickman-original-v1",
+  "seed": 108,
+  "speakingRateWps": 2.4,
+  "scenes": [
+    {
+      "id": "s01",
+      "narration": "Sáng nào bạn cũng mở mắt ra rồi thấy cả núi việc trước mặt.",
+      "background": "room",
+      "character": "minh",
+      "motion": "think",
+      "expression": "worried",
+      "camera": "push",
+      "transitionIn": { "type": "cut", "overlapFrames": 0 }
+    },
+    {
+      "id": "s02",
+      "narration": "Càng nghĩ nhiều lại càng ngại bắt đầu một bước đầu tiên.",
+      "background": "room",
+      "character": "minh",
+      "motion": "idle",
+      "expression": "worried",
+      "camera": "static",
+      "transitionIn": { "type": "fade", "overlapFrames": 10 }
+    },
+    {
+      "id": "s03",
+      "narration": "Thử đặt ra một quy tắc thật nhỏ chỉ kéo dài ba phút.",
+      "background": "desk",
+      "character": "minh",
+      "motion": "think",
+      "expression": "neutral",
+      "camera": "push",
+      "transitionIn": { "type": "cut", "overlapFrames": 0 }
+    },
+    {
+      "id": "s04",
+      "narration": "Không cần xong hết ngay, chỉ cần đứng dậy và bắt tay vào làm.",
+      "background": "room",
+      "character": "minh",
+      "motion": "walk",
+      "expression": "neutral",
+      "camera": "static",
+      "transitionIn": { "type": "slide", "overlapFrames": 12 }
+    },
+    {
+      "id": "s05",
+      "narration": "Khi đôi chân đã bước đi, cái đầu tự nhiên bớt lo lắng hơn.",
+      "background": "street",
+      "character": "minh",
+      "motion": "walk",
+      "expression": "neutral",
+      "camera": "pan-right",
+      "transitionIn": { "type": "cut", "overlapFrames": 0 }
+    },
+    {
+      "id": "s06",
+      "narration": "Mỗi trang giấy viết thêm là một dấu tích nhỏ trên bàn làm việc.",
+      "background": "desk",
+      "character": "minh",
+      "motion": "idle",
+      "expression": "happy",
+      "camera": "push",
+      "transitionIn": { "type": "fade", "overlapFrames": 10 }
+    },
+    {
+      "id": "s07",
+      "narration": "Ba phút đầu tiên phá vỡ sức ì mà cả tiếng suy nghĩ không làm nổi.",
+      "background": "desk",
+      "character": "minh",
+      "motion": "think",
+      "expression": "neutral",
+      "camera": "pull",
+      "transitionIn": { "type": "cut", "overlapFrames": 0 }
+    },
+    {
+      "id": "s08",
+      "narration": "Ngày thứ hai, việc hôm qua từng khó bỗng nhẹ nhàng hơn hẳn.",
+      "background": "street",
+      "character": "minh",
+      "motion": "walk",
+      "expression": "happy",
+      "camera": "static",
+      "transitionIn": { "type": "cut", "overlapFrames": 0 }
+    },
+    {
+      "id": "s09",
+      "narration": "Một tuần trôi qua, những bước nhỏ cộng dồn thành thói quen bền vững.",
+      "background": "desk",
+      "character": "minh",
+      "motion": "celebrate",
+      "expression": "happy",
+      "camera": "push",
+      "transitionIn": { "type": "fade", "overlapFrames": 12 },
+      "sfxHints": [{ "type": "success", "atProgress": 0.45, "volume": 0.65 }]
+    },
+    {
+      "id": "s10",
+      "narration": "Hôm nay bạn chỉ cần chọn đúng một việc nhỏ và làm trong ba phút.",
+      "background": "room",
+      "character": "minh",
+      "motion": "celebrate",
+      "expression": "happy",
+      "camera": "static",
+      "transitionIn": { "type": "cut", "overlapFrames": 0 }
+    }
+  ]
+}

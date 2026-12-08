@@ -12,6 +12,9 @@
     "render:preview": "remotion render src/index.ts Demo out/demo-preview.mp4 --scale=0.5 --browser-executable=\"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe\"",
     "still": "remotion still src/index.ts Demo out/still.png --frame=100 --browser-executable=\"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe\"",
     "qa:keyframes": "node scripts/qa/render-keyframes.mjs projects/demo/timeline.json out/qa-keyframes",
+    "qa:report": "node scripts/qa/run-qa.ts",
+    "ref:analyze": "node scripts/reference/run-reference-pipeline.ts",
+    "brief:generate": "node scripts/reference/generate-brief.ts",
     "test": "node --test tests/*.test.ts tests/visual/*.test.ts tests/audio/*.test.ts",
     "typecheck": "tsc --noEmit"
   },

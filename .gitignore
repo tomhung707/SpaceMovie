@@ -12,9 +12,10 @@ cache/
 projects/*/out/
 projects/*/.cache/
 
-# Python virtualenvs & bytecode (used for VieNeu-TTS & alignment)
+# Python virtualenvs & bytecode (used for VieNeu-TTS, alignment & reference tools)
 .venv/
 .venv-audio/
+.venv-reference/
 venv/
 __pycache__/
 *.pyc
