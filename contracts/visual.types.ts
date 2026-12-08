@@ -1,0 +1,36 @@
+import type { VisualRegistry } from './registry.schema.ts';
+import type { StylePack } from './style.schema.ts';
+import type { CompiledShot, ContactEvent } from './timeline.schema.ts';
+
+export type PoseState = {
+  x: number;
+  y: number;
+  head: number;
+  leftArm: number;
+  rightArm: number;
+  leftLeg: number;
+  rightLeg: number;
+  leftKnee: number;
+  rightKnee: number;
+};
+
+export type MotionContactInput = {
+  motion: string;
+  durationFrames: number;
+  fps: number;
+  seed: number;
+};
+
+/**
+ * Pure deterministic function supplied by visual motions so the Timeline Compiler
+ * can emit SFX cues without creating a circular dependency between visual and audio.
+ */
+export type MotionContactExtractor = (input: MotionContactInput) => ContactEvent[];
+
+export type VisualStageProps = {
+  shot: CompiledShot;
+  localFrame: number;
+  fps: number;
+  stylePack: StylePack;
+  visualRegistry: VisualRegistry;
+};

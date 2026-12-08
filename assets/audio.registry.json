@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "2.0",
+  "sfx": [
+    {
+      "id": "footstep",
+      "path": "sfx/footstep.wav",
+      "durationMs": 130,
+      "category": "foley",
+      "defaultVolume": 0.65,
+      "version": "1.0.0",
+      "source": "scripts/make_sfx.py",
+      "license": "ORIGINAL-SYNTH",
+      "preview": "public/sfx/footstep.wav"
+    },
+    {
+      "id": "success",
+      "path": "sfx/success.wav",
+      "durationMs": 350,
+      "category": "ui-sting",
+      "defaultVolume": 0.65,
+      "version": "1.0.0",
+      "source": "scripts/make_sfx.py",
+      "license": "ORIGINAL-SYNTH",
+      "preview": "public/sfx/success.wav"
+    }
+  ],
+  "voices": [],
+  "bgm": []
+}

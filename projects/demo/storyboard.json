@@ -1,0 +1,208 @@
+{
+  "schemaVersion": "2.0",
+  "briefId": "demo-tiny-steps",
+  "title": "MỘT CHÚT MỖI NGÀY",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "seed": 42,
+  "style": "stickman-original-v1",
+  "timingSource": "synthetic",
+  "captionStyle": {
+    "fontFamily": "Arial, sans-serif",
+    "fontSize": 68,
+    "color": "#FFFFFF",
+    "highlight": "#FFE46A",
+    "outline": "#24313C",
+    "outlineWidth": 8
+  },
+  "shots": [
+    {
+      "id": "s01",
+      "index": 0,
+      "durationFrames": 120,
+      "durationSource": "brief-manual",
+      "padStartFrames": 0,
+      "padEndFrames": 0,
+      "background": "room",
+      "character": "minh",
+      "motion": "think",
+      "expression": "worried",
+      "camera": "push",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "captions": [
+        {
+          "text": "Bắt",
+          "startMs": 0,
+          "endMs": 667,
+          "timestampMs": 0,
+          "confidence": null
+        },
+        {
+          "text": "đầu",
+          "startMs": 667,
+          "endMs": 1333,
+          "timestampMs": 667,
+          "confidence": null
+        },
+        {
+          "text": "từ",
+          "startMs": 1333,
+          "endMs": 2000,
+          "timestampMs": 1333,
+          "confidence": null
+        },
+        {
+          "text": "một",
+          "startMs": 2000,
+          "endMs": 2667,
+          "timestampMs": 2000,
+          "confidence": null
+        },
+        {
+          "text": "việc nhỏ.",
+          "startMs": 2667,
+          "endMs": 4000,
+          "timestampMs": 2667,
+          "confidence": null
+        }
+      ],
+      "manualEvents": []
+    },
+    {
+      "id": "s02",
+      "index": 1,
+      "durationFrames": 120,
+      "durationSource": "brief-manual",
+      "padStartFrames": 0,
+      "padEndFrames": 0,
+      "background": "street",
+      "character": "minh",
+      "motion": "walk",
+      "expression": "neutral",
+      "camera": "static",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "captions": [
+        {
+          "text": "Mỗi",
+          "startMs": 0,
+          "endMs": 833,
+          "timestampMs": 0,
+          "confidence": null
+        },
+        {
+          "text": "ngày",
+          "startMs": 833,
+          "endMs": 1600,
+          "timestampMs": 833,
+          "confidence": null
+        },
+        {
+          "text": "tiến",
+          "startMs": 1600,
+          "endMs": 2333,
+          "timestampMs": 1600,
+          "confidence": null
+        },
+        {
+          "text": "một",
+          "startMs": 2333,
+          "endMs": 3000,
+          "timestampMs": 2333,
+          "confidence": null
+        },
+        {
+          "text": "chút.",
+          "startMs": 3000,
+          "endMs": 4000,
+          "timestampMs": 3000,
+          "confidence": null
+        }
+      ],
+      "manualEvents": [
+        {
+          "type": "footstep",
+          "frame": 15
+        },
+        {
+          "type": "footstep",
+          "frame": 45
+        },
+        {
+          "type": "footstep",
+          "frame": 75
+        },
+        {
+          "type": "footstep",
+          "frame": 105
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "index": 2,
+      "durationFrames": 120,
+      "durationSource": "brief-manual",
+      "padStartFrames": 0,
+      "padEndFrames": 0,
+      "background": "desk",
+      "character": "minh",
+      "motion": "celebrate",
+      "expression": "happy",
+      "camera": "push",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "captions": [
+        {
+          "text": "Rồi",
+          "startMs": 0,
+          "endMs": 833,
+          "timestampMs": 0,
+          "confidence": null
+        },
+        {
+          "text": "bạn",
+          "startMs": 833,
+          "endMs": 1600,
+          "timestampMs": 833,
+          "confidence": null
+        },
+        {
+          "text": "sẽ",
+          "startMs": 1600,
+          "endMs": 2333,
+          "timestampMs": 1600,
+          "confidence": null
+        },
+        {
+          "text": "đi",
+          "startMs": 2333,
+          "endMs": 3000,
+          "timestampMs": 2333,
+          "confidence": null
+        },
+        {
+          "text": "xa hơn.",
+          "startMs": 3000,
+          "endMs": 4000,
+          "timestampMs": 3000,
+          "confidence": null
+        }
+      ],
+      "manualEvents": [
+        {
+          "type": "success",
+          "frame": 45
+        }
+      ]
+    }
+  ]
+}

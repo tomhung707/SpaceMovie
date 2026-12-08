@@ -1,0 +1,338 @@
+{
+  "schemaVersion": "2.0",
+  "briefId": "demo-tiny-steps",
+  "title": "MỘT CHÚT MỖI NGÀY",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "totalFrames": 360,
+  "totalDurationMs": 12000,
+  "style": "stickman-original-v1",
+  "timingSource": "synthetic",
+  "captionStyle": {
+    "fontFamily": "Arial, sans-serif",
+    "fontSize": 68,
+    "color": "#FFFFFF",
+    "highlight": "#FFE46A",
+    "outline": "#24313C",
+    "outlineWidth": 8
+  },
+  "shots": [
+    {
+      "id": "s01",
+      "index": 0,
+      "localDurationFrames": 120,
+      "globalStartFrame": 0,
+      "globalEndFrame": 120,
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "background": "room",
+      "character": "minh",
+      "motion": "think",
+      "expression": "worried",
+      "camera": "push",
+      "seed": 42,
+      "captions": [
+        {
+          "text": "Bắt",
+          "startMs": 0,
+          "endMs": 667,
+          "timestampMs": 0,
+          "confidence": null,
+          "startFrame": 0,
+          "endFrame": 20,
+          "globalStartFrame": 0,
+          "globalEndFrame": 20
+        },
+        {
+          "text": "đầu",
+          "startMs": 667,
+          "endMs": 1333,
+          "timestampMs": 667,
+          "confidence": null,
+          "startFrame": 20,
+          "endFrame": 40,
+          "globalStartFrame": 20,
+          "globalEndFrame": 40
+        },
+        {
+          "text": "từ",
+          "startMs": 1333,
+          "endMs": 2000,
+          "timestampMs": 1333,
+          "confidence": null,
+          "startFrame": 40,
+          "endFrame": 60,
+          "globalStartFrame": 40,
+          "globalEndFrame": 60
+        },
+        {
+          "text": "một",
+          "startMs": 2000,
+          "endMs": 2667,
+          "timestampMs": 2000,
+          "confidence": null,
+          "startFrame": 60,
+          "endFrame": 80,
+          "globalStartFrame": 60,
+          "globalEndFrame": 80
+        },
+        {
+          "text": "việc nhỏ.",
+          "startMs": 2667,
+          "endMs": 4000,
+          "timestampMs": 2667,
+          "confidence": null,
+          "startFrame": 80,
+          "endFrame": 120,
+          "globalStartFrame": 80,
+          "globalEndFrame": 120
+        }
+      ],
+      "contactEvents": []
+    },
+    {
+      "id": "s02",
+      "index": 1,
+      "localDurationFrames": 120,
+      "globalStartFrame": 120,
+      "globalEndFrame": 240,
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "background": "street",
+      "character": "minh",
+      "motion": "walk",
+      "expression": "neutral",
+      "camera": "static",
+      "seed": 143,
+      "captions": [
+        {
+          "text": "Mỗi",
+          "startMs": 0,
+          "endMs": 833,
+          "timestampMs": 0,
+          "confidence": null,
+          "startFrame": 0,
+          "endFrame": 25,
+          "globalStartFrame": 120,
+          "globalEndFrame": 145
+        },
+        {
+          "text": "ngày",
+          "startMs": 833,
+          "endMs": 1600,
+          "timestampMs": 833,
+          "confidence": null,
+          "startFrame": 25,
+          "endFrame": 48,
+          "globalStartFrame": 145,
+          "globalEndFrame": 168
+        },
+        {
+          "text": "tiến",
+          "startMs": 1600,
+          "endMs": 2333,
+          "timestampMs": 1600,
+          "confidence": null,
+          "startFrame": 48,
+          "endFrame": 70,
+          "globalStartFrame": 168,
+          "globalEndFrame": 190
+        },
+        {
+          "text": "một",
+          "startMs": 2333,
+          "endMs": 3000,
+          "timestampMs": 2333,
+          "confidence": null,
+          "startFrame": 70,
+          "endFrame": 90,
+          "globalStartFrame": 190,
+          "globalEndFrame": 210
+        },
+        {
+          "text": "chút.",
+          "startMs": 3000,
+          "endMs": 4000,
+          "timestampMs": 3000,
+          "confidence": null,
+          "startFrame": 90,
+          "endFrame": 120,
+          "globalStartFrame": 210,
+          "globalEndFrame": 240
+        }
+      ],
+      "contactEvents": [
+        {
+          "type": "footstep",
+          "localFrame": 15,
+          "intensity": 1
+        },
+        {
+          "type": "footstep",
+          "localFrame": 45,
+          "intensity": 1
+        },
+        {
+          "type": "footstep",
+          "localFrame": 75,
+          "intensity": 1
+        },
+        {
+          "type": "footstep",
+          "localFrame": 105,
+          "intensity": 1
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "index": 2,
+      "localDurationFrames": 120,
+      "globalStartFrame": 240,
+      "globalEndFrame": 360,
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "background": "desk",
+      "character": "minh",
+      "motion": "celebrate",
+      "expression": "happy",
+      "camera": "push",
+      "seed": 244,
+      "captions": [
+        {
+          "text": "Rồi",
+          "startMs": 0,
+          "endMs": 833,
+          "timestampMs": 0,
+          "confidence": null,
+          "startFrame": 0,
+          "endFrame": 25,
+          "globalStartFrame": 240,
+          "globalEndFrame": 265
+        },
+        {
+          "text": "bạn",
+          "startMs": 833,
+          "endMs": 1600,
+          "timestampMs": 833,
+          "confidence": null,
+          "startFrame": 25,
+          "endFrame": 48,
+          "globalStartFrame": 265,
+          "globalEndFrame": 288
+        },
+        {
+          "text": "sẽ",
+          "startMs": 1600,
+          "endMs": 2333,
+          "timestampMs": 1600,
+          "confidence": null,
+          "startFrame": 48,
+          "endFrame": 70,
+          "globalStartFrame": 288,
+          "globalEndFrame": 310
+        },
+        {
+          "text": "đi",
+          "startMs": 2333,
+          "endMs": 3000,
+          "timestampMs": 2333,
+          "confidence": null,
+          "startFrame": 70,
+          "endFrame": 90,
+          "globalStartFrame": 310,
+          "globalEndFrame": 330
+        },
+        {
+          "text": "xa hơn.",
+          "startMs": 3000,
+          "endMs": 4000,
+          "timestampMs": 3000,
+          "confidence": null,
+          "startFrame": 90,
+          "endFrame": 120,
+          "globalStartFrame": 330,
+          "globalEndFrame": 360
+        }
+      ],
+      "contactEvents": [
+        {
+          "type": "success",
+          "localFrame": 45,
+          "intensity": 1
+        }
+      ]
+    }
+  ],
+  "voSpans": [],
+  "sfxCues": [
+    {
+      "id": "s02-footstep-15-0",
+      "type": "footstep",
+      "sfxAssetId": "footstep",
+      "shotId": "s02",
+      "localFrame": 15,
+      "globalFrame": 135,
+      "durationFrames": 4,
+      "volume": 0.65,
+      "source": "manual-brief"
+    },
+    {
+      "id": "s02-footstep-45-1",
+      "type": "footstep",
+      "sfxAssetId": "footstep",
+      "shotId": "s02",
+      "localFrame": 45,
+      "globalFrame": 165,
+      "durationFrames": 4,
+      "volume": 0.65,
+      "source": "manual-brief"
+    },
+    {
+      "id": "s02-footstep-75-2",
+      "type": "footstep",
+      "sfxAssetId": "footstep",
+      "shotId": "s02",
+      "localFrame": 75,
+      "globalFrame": 195,
+      "durationFrames": 4,
+      "volume": 0.65,
+      "source": "manual-brief"
+    },
+    {
+      "id": "s02-footstep-105-3",
+      "type": "footstep",
+      "sfxAssetId": "footstep",
+      "shotId": "s02",
+      "localFrame": 105,
+      "globalFrame": 225,
+      "durationFrames": 4,
+      "volume": 0.65,
+      "source": "manual-brief"
+    },
+    {
+      "id": "s03-success-45-0",
+      "type": "success",
+      "sfxAssetId": "success",
+      "shotId": "s03",
+      "localFrame": 45,
+      "globalFrame": 285,
+      "durationFrames": 11,
+      "volume": 0.65,
+      "source": "manual-brief"
+    }
+  ],
+  "ducking": {
+    "baseGain": 0.65,
+    "duckedGain": 0.25,
+    "attackFrames": 3,
+    "releaseFrames": 6
+  }
+}

@@ -1,19 +1,24 @@
-# Team 3 AI — phân công giai đoạn 1
-Dùng repo Git chia worktree, mỗi agent có branch. Antigravity làm lead. Không cần orchestrator phức tạp trước khi kiểm chứng giao việc. Đây là hướng dẫn, không tự đăng nhập tài khoản của người dùng.
-## Khởi tạo (ở thư mục dự án, sau khi đã kiểm tra file)
-```powershell
-git init -b main
-git add .
-git commit -m "Initial 2D animation prototype"
-git worktree add ../studio-visual -b worker/visual
-git worktree add ../studio-audio -b worker/audio
-```
-Mở hai terminal riêng; mỗi tài khoản Codex sử dụng CODEX_HOME riêng bên ngoài repo, đăng nhập đúng tài khoản sở hữu/quyền sử dụng. Không sao chép auth.json, không tự luân chuyển để né hạn mức.
-## Hợp đồng làm việc
-- Antigravity: sở hữu contract/schema, docs, integration, review và task queue. Khóa schema trước khi giao việc; mọi thay đổi contract yêu cầu báo lead.
-- Codex A (studio-visual): sở hữu src/engine/motion.mjs, assets, render nhân vật/cảnh; ưu tiên rig chuẩn, thêm hành động, reusable scene. Chưa đổi contract.
-- Codex B (studio-audio): tạo src/audio/, scripts/audio/, tests/audio/; tích hợp VieNeu-TTS V3 Turbo qua adapter local, cache per utterance, timestamp tiếng Việt, SFX từ event; không sửa src/Film.tsx trực tiếp trước khi thống nhất giao diện.
-- Mỗi worker báo branch, commit, file đổi, lệnh test/kết quả, giới hạn chưa kiểm thử.
-- Lead xem diff, chạy tests, typecheck, preview và chỉ merge khi đúng. Không push tự động.
-## Prompt cho Antigravity
-Bạn là lead Animation Studio. Đọc AGENTS.md, docs/ROADMAP.md và docs/TEAM.md. Mục tiêu kế tiếp là short 60 giây nguyên bản, kiểu 2D SVG. Giữ Remotion làm runtime duy nhất. Giao hai worker theo quyền sở hữu, kiểm tra hợp đồng trước, kiểm thử hình ảnh và audio sau. Không tự cài plugin chưa kiểm tra, không bỏ qua quyền an toàn. Nếu chưa có cầu MCP, phối hợp qua hai worktree và báo cáo commit.
+# Team 3 AI — Ownership & Parallel Worktree Protocol
+
+## Worktrees & Branches
+- `D:\animation-studio` (`main`) — **Antigravity (Lead)**
+- `D:\studio-visual` (`worker/visual`) — **Codex A (Visual / Rigs / Motions / Styles / Style Explorer)**
+- `D:\studio-audio` (`worker/audio`) — **Codex B (VieNeu-TTS / Forced Alignment / SFX / Audio Cache / Mixing)**
+
+## Strict File Ownership
+| Agent | Owned Paths (Writable) | Read-Only / Do Not Edit |
+|---|---|---|
+| **Antigravity (Lead)** | `contracts/`, `src/compiler/`, `src/cache/`, `src/composition/`, `src/Root.tsx`, `src/index.ts`, `scripts/qa/`, `docs/`, `tests/*.test.ts`, `fixtures/` | Worker branches until review |
+| **Codex A (`worker/visual`)** | `src/visual/`, `src/explorer/`, `explorer.html`, `vite.explorer.config.ts`, `assets/visual.registry.json`, `tests/visual/` | `contracts/`, `src/compiler/`, `src/composition/`, `src/audio/`, `assets/audio.registry.json` |
+| **Codex B (`worker/audio`)** | `src/audio/`, `scripts/audio/`, `assets/audio.registry.json`, `public/sfx/`, `tests/audio/` | `contracts/`, `src/compiler/`, `src/composition/`, `src/visual/`, `assets/visual.registry.json` |
+
+## Hardware & Environment Notes
+- OS: Windows, PowerShell (`npm.cmd` and `npx.cmd` required; do not alter ExecutionPolicy).
+- Node: `v22.23.4` (run `npm.cmd ci` or reuse dependencies in each worktree if needed).
+- Python for Audio (`Codex B`): Python `3.12` via `py -3.12` into dedicated `.venv-audio/` (gitignored).
+- GPU available: `NVIDIA GeForce RTX 3060 Ti (8192 MiB)` — benchmark CPU ONNX vs CUDA GPU before locking backend.
+- Each Codex account uses an isolated `CODEX_HOME` outside the repo. Never commit credentials, `auth.json`, `.env`, `.cache/`, or `node_modules/`.
+
+## Handoff & Review Rule
+- Workers report: branch name, commit SHA, modified files, exact test/typecheck/benchmark commands & outputs, and anything unverified.
+- Lead reviews diff, runs `npm.cmd test`, `npm.cmd run typecheck`, `npm.cmd run compile`, `npm.cmd run qa:keyframes`, inspects keyframes, and merges into `main` sequentially.

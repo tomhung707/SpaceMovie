@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "2.0",
+  "briefId": "demo-tiny-steps",
+  "timingSource": "aligned-vo",
+  "audioHash": "0000000000000000000000000000000000000000000000000000000000000001",
+  "utterances": [
+    {
+      "shotId": "s01",
+      "text": "Bắt đầu từ một việc nhỏ.",
+      "normalizedText": "bắt đầu từ một việc nhỏ.",
+      "voiceId": "vieneu-v3-turbo-fixture",
+      "model": "pnnbao97/VieNeu-TTS-v3-turbo",
+      "paramsHash": "0000000000000000000000000000000000000000000000000000000000000011",
+      "audioPath": "audio/fixture-s01.wav",
+      "durationMs": 2200,
+      "sampleRate": 48000,
+      "timingSource": "aligned-vo",
+      "captions": [
+        { "text": "Bắt", "startMs": 0, "endMs": 320, "timestampMs": 0, "confidence": 0.96 },
+        { "text": "đầu", "startMs": 320, "endMs": 680, "timestampMs": 320, "confidence": 0.95 },
+        { "text": "từ", "startMs": 680, "endMs": 960, "timestampMs": 680, "confidence": 0.97 },
+        { "text": "một", "startMs": 960, "endMs": 1320, "timestampMs": 960, "confidence": 0.95 },
+        { "text": "việc", "startMs": 1320, "endMs": 1700, "timestampMs": 1320, "confidence": 0.94 },
+        { "text": "nhỏ.", "startMs": 1700, "endMs": 2200, "timestampMs": 1700, "confidence": 0.96 }
+      ]
+    },
+    {
+      "shotId": "s02",
+      "text": "Mỗi ngày tiến một chút.",
+      "normalizedText": "mỗi ngày tiến một chút.",
+      "voiceId": "vieneu-v3-turbo-fixture",
+      "model": "pnnbao97/VieNeu-TTS-v3-turbo",
+      "paramsHash": "0000000000000000000000000000000000000000000000000000000000000012",
+      "audioPath": "audio/fixture-s02.wav",
+      "durationMs": 2100,
+      "sampleRate": 48000,
+      "timingSource": "aligned-vo",
+      "captions": [
+        { "text": "Mỗi", "startMs": 0, "endMs": 380, "timestampMs": 0, "confidence": 0.96 },
+        { "text": "ngày", "startMs": 380, "endMs": 780, "timestampMs": 380, "confidence": 0.95 },
+        { "text": "tiến", "startMs": 780, "endMs": 1180, "timestampMs": 780, "confidence": 0.94 },
+        { "text": "một", "startMs": 1180, "endMs": 1560, "timestampMs": 1180, "confidence": 0.96 },
+        { "text": "chút.", "startMs": 1560, "endMs": 2100, "timestampMs": 1560, "confidence": 0.95 }
+      ]
+    },
+    {
+      "shotId": "s03",
+      "text": "Rồi bạn sẽ đi xa hơn.",
+      "normalizedText": "rồi bạn sẽ đi xa hơn.",
+      "voiceId": "vieneu-v3-turbo-fixture",
+      "model": "pnnbao97/VieNeu-TTS-v3-turbo",
+      "paramsHash": "0000000000000000000000000000000000000000000000000000000000000013",
+      "audioPath": "audio/fixture-s03.wav",
+      "durationMs": 2400,
+      "sampleRate": 48000,
+      "timingSource": "aligned-vo",
+      "captions": [
+        { "text": "Rồi", "startMs": 0, "endMs": 340, "timestampMs": 0, "confidence": 0.95 },
+        { "text": "bạn", "startMs": 340, "endMs": 700, "timestampMs": 340, "confidence": 0.97 },
+        { "text": "sẽ", "startMs": 700, "endMs": 1020, "timestampMs": 700, "confidence": 0.96 },
+        { "text": "đi", "startMs": 1020, "endMs": 1340, "timestampMs": 1020, "confidence": 0.98 },
+        { "text": "xa", "startMs": 1340, "endMs": 1820, "timestampMs": 1340, "confidence": 0.96 },
+        { "text": "hơn.", "startMs": 1820, "endMs": 2400, "timestampMs": 1820, "confidence": 0.95 }
+      ]
+    }
+  ]
+}

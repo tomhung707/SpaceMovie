@@ -1,7 +1,0 @@
-{
-  "style": {"id":"stickman-original-v1","ink":"#24313C","paper":"#F8EEDC","accent":"#E76E50","secondary":"#70A9A0","stroke":12},
-  "characters": {"minh":{"name":"Minh","shirt":"#70A9A0","head":"#FFF9EF"}},
-  "backgrounds": ["room","street","desk"],
-  "motions": ["idle","walk","think","celebrate"],
-  "expressions":["neutral","worried","happy"]
-}

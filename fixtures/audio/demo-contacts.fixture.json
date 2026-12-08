@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "2.0",
+  "shots": [
+    { "shotId": "s01", "motion": "think", "durationFrames": 120, "contactEvents": [] },
+    {
+      "shotId": "s02",
+      "motion": "walk",
+      "durationFrames": 120,
+      "contactEvents": [
+        { "type": "footstep", "localFrame": 15, "intensity": 0.65 },
+        { "type": "footstep", "localFrame": 45, "intensity": 0.65 },
+        { "type": "footstep", "localFrame": 75, "intensity": 0.65 },
+        { "type": "footstep", "localFrame": 105, "intensity": 0.65 }
+      ]
+    },
+    {
+      "shotId": "s03",
+      "motion": "celebrate",
+      "durationFrames": 120,
+      "contactEvents": [
+        { "type": "success", "localFrame": 45, "intensity": 0.65 }
+      ]
+    }
+  ]
+}

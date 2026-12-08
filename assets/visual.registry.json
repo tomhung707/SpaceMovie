@@ -1,0 +1,144 @@
+{
+  "schemaVersion": "2.0",
+  "styles": [
+    {
+      "id": "stickman-original-v1",
+      "version": "1.0.0",
+      "source": "original-mvp",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "src/visual/styles/stickman-original-v1/STYLE.md",
+      "compatibleRigs": ["stickman-v1"],
+      "dimension": "2d",
+      "modulePath": "src/visual/styles/stickman-original-v1/style.ts"
+    }
+  ],
+  "rigs": [
+    {
+      "id": "stickman-v1",
+      "version": "1.0.0",
+      "source": "original-mvp",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "src/visual/rigs/StickmanRig.tsx",
+      "rigType": "2d-hierarchical-svg",
+      "compatibleRigs": ["stickman-v1"]
+    }
+  ],
+  "characters": [
+    {
+      "id": "minh",
+      "name": "Minh",
+      "rigId": "stickman-v1",
+      "version": "1.0.0",
+      "source": "original-mvp",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "projects/demo/brief.json",
+      "compatibleRigs": ["stickman-v1"],
+      "palette": {
+        "shirt": "#70A9A0",
+        "head": "#FFF9EF",
+        "accent": "#E76E50"
+      }
+    }
+  ],
+  "backgrounds": [
+    {
+      "id": "room",
+      "kind": "room",
+      "supportedDimensions": ["2d"],
+      "version": "1.0.0",
+      "source": "original-mvp",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "src/visual/scenes/BackgroundScene.tsx",
+      "compatibleRigs": ["stickman-v1"]
+    },
+    {
+      "id": "street",
+      "kind": "street",
+      "supportedDimensions": ["2d"],
+      "version": "1.0.0",
+      "source": "original-mvp",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "src/visual/scenes/BackgroundScene.tsx",
+      "compatibleRigs": ["stickman-v1"]
+    },
+    {
+      "id": "desk",
+      "kind": "desk",
+      "supportedDimensions": ["2d"],
+      "version": "1.0.0",
+      "source": "original-mvp",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "src/visual/scenes/BackgroundScene.tsx",
+      "compatibleRigs": ["stickman-v1"]
+    }
+  ],
+  "motions": [
+    {
+      "id": "idle",
+      "category": "neutral",
+      "emitsContacts": [],
+      "version": "1.0.0",
+      "source": "original-mvp",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "src/visual/motions/pose.ts",
+      "compatibleRigs": ["stickman-v1"]
+    },
+    {
+      "id": "walk",
+      "category": "action",
+      "emitsContacts": ["footstep"],
+      "version": "1.0.0",
+      "source": "original-mvp",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "src/visual/motions/pose.ts",
+      "compatibleRigs": ["stickman-v1"]
+    },
+    {
+      "id": "think",
+      "category": "attention",
+      "emitsContacts": [],
+      "version": "1.0.0",
+      "source": "original-mvp",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "src/visual/motions/pose.ts",
+      "compatibleRigs": ["stickman-v1"]
+    },
+    {
+      "id": "celebrate",
+      "category": "emotion",
+      "emitsContacts": ["success"],
+      "version": "1.0.0",
+      "source": "original-mvp",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "src/visual/motions/pose.ts",
+      "compatibleRigs": ["stickman-v1"]
+    }
+  ],
+  "expressions": [
+    {
+      "id": "neutral",
+      "version": "1.0.0",
+      "source": "original-mvp",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "src/visual/rigs/StickmanRig.tsx",
+      "compatibleRigs": ["stickman-v1"]
+    },
+    {
+      "id": "worried",
+      "version": "1.0.0",
+      "source": "original-mvp",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "src/visual/rigs/StickmanRig.tsx",
+      "compatibleRigs": ["stickman-v1"]
+    },
+    {
+      "id": "happy",
+      "version": "1.0.0",
+      "source": "original-mvp",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "src/visual/rigs/StickmanRig.tsx",
+      "compatibleRigs": ["stickman-v1"]
+    }
+  ],
+  "props": []
+}
