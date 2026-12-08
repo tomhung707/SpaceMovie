@@ -1,7 +1,10 @@
 import type { StyleDimension, StylePack } from '../../../contracts/style.schema.ts';
 import { stickmanOriginalV1 } from './stickman-original-v1/style.ts';
 
-const STYLE_PACKS: StylePack[] = [stickmanOriginalV1];
+import { flatCartoonV1 } from './flat-cartoon-v1/style.ts';
+import { paperCutoutV1 } from './paper-cutout-v1/style.ts';
+
+const STYLE_PACKS: StylePack[] = [stickmanOriginalV1, flatCartoonV1, paperCutoutV1];
 
 export function listStylePacks(dimension?: StyleDimension): StylePack[] {
   if (!dimension) return STYLE_PACKS;
