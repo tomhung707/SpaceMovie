@@ -59,3 +59,17 @@ test('audio fixtures validate and integrate with @remotion/captions', () => {
   );
   assert.equal(contactsFixture.shots.length, 3);
 });
+
+test('adjacent VO spans keep ducking engaged across intersecting attack and release', () => {
+  const config = { baseGain: 1, duckedGain: 0.2, attackFrames: 4, releaseFrames: 4 };
+  const spans = [
+    { shotId: 'a', audioPath: 'a.wav', globalStartFrame: 4, globalEndFrame: 8, durationFrames: 4 },
+    { shotId: 'b', audioPath: 'b.wav', globalStartFrame: 10, globalEndFrame: 12, durationFrames: 2 },
+  ];
+  for (const frame of [4, 7, 8, 10, 11, 12]) {
+    assert.ok(Math.abs(computeDuckingGain(frame, spans, config) - 0.2) < 1e-6);
+  }
+  assert.ok(Math.abs(computeDuckingGain(9, spans, config) - 0.4) < 1e-6);
+  assert.equal(computeDuckingGain(16, spans, config), 1);
+  assert.equal(computeDuckingGain(8, spans, { ...config, attackFrames: 0, releaseFrames: 0 }), 1);
+});
