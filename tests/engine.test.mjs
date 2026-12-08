@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {briefSchema,activeShot,duration,highlightIndex} from '../src/engine/contract.mjs';
+import {pose,cameraScale} from '../src/engine/motion.mjs';
+const b=briefSchema.parse(JSON.parse(fs.readFileSync(new URL('../projects/demo/brief.json',import.meta.url),'utf8')));
+test('demo duration and cut boundaries',()=>{assert.equal(duration(b),360);assert.equal(activeShot(b,119).shot.id,'s01');assert.equal(activeShot(b,120).local,0);assert.equal(activeShot(b,240).shot.id,'s03');});
+test('caption timing is frame exact',()=>{assert.equal(highlightIndex(b.shots[0].caption,19),0);assert.equal(highlightIndex(b.shots[0].caption,20),1);});
+test('reject invalid event and duplicated id',()=>{const x=structuredClone(b);x.shots[0].events=[{type:'success',frame:120}];assert.equal(briefSchema.safeParse(x).success,false);x.shots[1].id=x.shots[0].id;assert.equal(briefSchema.safeParse(x).success,false);});
+test('motion deterministic regardless of evaluation order',()=>{const p=pose('walk',42);pose('walk',80);assert.deepEqual(pose('walk',42),p);assert.notDeepEqual(pose('walk',0),p);});
+test('camera bounds',()=>{assert.equal(cameraScale('static',90,120),1);assert.equal(cameraScale('push',0,120),1);assert.ok(cameraScale('push',119,120)<1.08);});

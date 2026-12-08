@@ -1,0 +1,39 @@
+# Dependencies & build outputs
+node_modules/
+out/
+dist/
+.remotion/
+tmp/
+
+# Caches (reference, audio TTS/alignment, shot render, Vite)
+.cache/
+cache/
+.vite/
+projects/*/out/
+projects/*/.cache/
+
+# Python virtualenvs & bytecode (used for VieNeu-TTS & alignment)
+.venv/
+.venv-audio/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Generated / temporary audio
+public/audio/**/*.wav
+public/audio/**/*.mp3
+public/audio/**/*.ogg
+
+# Secrets, auth & local agent state
+.env
+.env.*
+*.local
+auth.json
+.codex/
+*.key
+*.pem
+
+# OS noise
+.DS_Store
+Thumbs.db

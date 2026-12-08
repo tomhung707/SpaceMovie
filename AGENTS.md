@@ -1,0 +1,4 @@
+# Animation Studio contributor rules
+Scope: original 2D shorts, Remotion + SVG only for MVP. No Roblox, 3D engine or video-gen service. Follow docs/TEAM.md for working boundaries and docs/ROADMAP.md for gates.
+Treat brief JSON as source of truth. Animation must be a pure function of frame; random values must be seeded. Use existing registered assets before creating new ones. New reusable assets should include ID, source/license, version, compatible rigs and preview. Keep caption in mobile-safe area and allow font, color, outline changes. Audio time is authoritative once real audio is available. Do not claim synthetic/manual timestamps are aligned to voice.
+Run npm test and npm run typecheck before handoff. Inspect a low-resolution preview and keyframes, report what was not verified. Keep secrets outside the repository. Do not push or merge another worker's branch without review.
