@@ -20,7 +20,7 @@ function main() {
 - **Main Commit:** \`${commitHash}\` (\`${shortSha}\`)
 - **Preview Asset:** \`preview-v2.mp4\` (\`540x960\`, \`${bench.totalDurationSec}s\`, \`${bench.totalFrames}\` frames @ \`${bench.fps}\` fps, full VieNeu-TTS audio + BGM + ambience + SFX)
 - **Baseline Asset:** \`preview-v1.mp4\` (\`540x960\`, \`47.9s\`, \`1437\` frames)
-- **Full HD Master (`1080x1920`):** Intentionally **NOT rendered yet** (waiting for User + ChatGPT preview V2 review & approval).
+- **Full HD Master (\`1080x1920\`):** Intentionally **NOT rendered yet** (waiting for User + ChatGPT preview V2 review & approval).
 
 ## Checkpoint Status
 
@@ -41,7 +41,7 @@ function main() {
 
 ## Open Warnings, Trade-offs & Unverified Items
 
-- **QA Status (\`${qa.overallStatus}\`):** \`caption-safe-zone\` emits advisory warnings because full-shot spoken Vietnamese sentences exceed 120 chars total per 5–6s shot (`123–142` chars), even though on-screen karaoke captions split cleanly into 1–2 line 4–6 word pages via \`@remotion/captions\` inside Shorts bounds (\`left: 72, right: 156, bottom: 295\`).
+- **QA Status (\`${qa.overallStatus}\`):** \`caption-safe-zone\` emits advisory warnings because full-shot spoken Vietnamese sentences exceed 120 chars total per 5–6s shot (\`123–142\` chars), even though on-screen karaoke captions split cleanly into 1–2 line 4–6 word pages via \`@remotion/captions\` inside Shorts bounds (\`left: 72, right: 156, bottom: 295\`).
 - **Render Speed Trade-off:** V2 \`540x960\` preview render took \`${bench.v2Preview540x960RenderSec}s\` (vs V1's warm \`29.16s\` re-render), reflecting richer full-bleed vector gradients/diagrams and cold Remotion render pass.
 - **Not Yet Human-Verified:**
   1. Human subjective listening check of \`preview-v2.mp4\` Vietnamese prosody and music/SFX mix balance.
