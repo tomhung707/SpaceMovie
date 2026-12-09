@@ -14,6 +14,7 @@ import { interactionActions, tomhungDirections } from '../visual/hd2d/motion.ts'
 import { compileVisualPreview, hd2dSampleBrief, hd2dSampleShots, tomhungPortrait } from '../visual/hd2d/preview.ts';
 import { tomhungId } from '../visual/hd2d/tomhung.ts';
 import { getStylePack, listStylePacks } from '../visual/styles/index.ts';
+import { cosmicRig, cosmicSampleShots, cosmicShotLabels, cosmicStyleId } from './cosmicSamples.ts';
 import { PlaybackControls } from './PlaybackControls.tsx';
 import { KeyframeStrip, SelectField } from './SceneControls.tsx';
 import './explorer.css';
@@ -27,7 +28,7 @@ const soundOptions = [
 ];
 const benchmarkBrief = BriefSchema.parse(benchmarkBriefJson);
 const storageKey = 'animation-studio:stylepack:';
-const shotLabels: Record<string, string> = { 'tomhung-portrait':'TomHưng', dialogue: 'Hội thoại', walk: 'Đi bộ', reaction: 'Phản ứng' };
+const shotLabels: Record<string, string> = { 'tomhung-portrait':'TomHưng', dialogue: 'Hội thoại', walk: 'Đi bộ', reaction: 'Phản ứng', ...cosmicShotLabels };
 const captions = [
   ['color', 'Chữ'], ['highlight', 'Tô từ'], ['outline', 'Viền'],
 ] as const;
@@ -36,6 +37,7 @@ const paletteLabels: Record<string, string> = {
 };
 const assetLabels: Record<string, string> = {
   room: 'Phòng', street: 'Phố', desk: 'Góc bàn', garden: 'Vườn',
+  orbit: 'Quay quanh', 'scale-reveal': 'Hiện tỷ lệ', 'pulse-callout': 'Nhịp nhấn', trajectory: 'Quỹ đạo chuyển động',
   idle: 'Nghỉ', think: 'Suy nghĩ', talk: 'Nói chuyện', walk: 'Đi bộ', celebrate: 'Ăn mừng',
   sad:'Buồn', scared:'Sợ hãi', suspicious:'Nghi ngờ', determined:'Quyết tâm',
   neutral: 'Trung tính', worried: 'Lo lắng', happy: 'Vui', surprised: 'Ngạc nhiên', focused: 'Tập trung',
@@ -55,6 +57,7 @@ const options = <T extends string>(values: readonly T[]) => values.map((value) =
 const hd2dRig = 'hd2d-sprite-v1';
 const explorerHd2dShots = [...hd2dSampleShots,tomhungPortrait];
 const legacyRig = 'stickman-v1';
+const cosmicMotions = visualRegistry.motions.filter(({ compatibleRigs }) => compatibleRigs?.includes(cosmicRig));
 
 function editShot(shot: BriefShot, changes: Partial<BriefShot>, propId?: string): BriefShot {
   const updated = { ...shot,...changes };
@@ -93,10 +96,20 @@ function editTomhungPose(shot: BriefShot, pose: { facing?: typeof tomhungDirecti
   };
 }
 
-function initialShot(query: URLSearchParams, hd2d: boolean) {
-  const samples = hd2d ? explorerHd2dShots : benchmarkBrief.shots;
+function sceneSamples(styleId: string) {
+  if (styleId === cosmicStyleId) return cosmicSampleShots;
+  return getStylePack(styleId).dimension === 'hd-2d' ? explorerHd2dShots : benchmarkBrief.shots;
+}
+
+function initialShot(query: URLSearchParams, styleId: string) {
+  const samples = sceneSamples(styleId);
+  const hd2d = getStylePack(styleId).dimension === 'hd-2d';
   const sample = query.get('shot') ?? (hd2d && query.get('character') === tomhungId ? 'tomhung-portrait' : '');
   const base = samples.find((shot) => shot.id === sample) ?? samples[0];
+  if (styleId === cosmicStyleId) {
+    const motion = cosmicMotions.find(({ id }) => id === query.get('motion'))?.id;
+    return motion ? { ...base, motion } : base;
+  }
   const rig = hd2d ? hd2dRig : legacyRig;
   function asset(key: 'character' | 'background' | 'motion' | 'expression', entries: { id: string }[]) {
     return entries.find((entry) => entry.id === query.get(key))?.id ?? base[key];
@@ -121,11 +134,12 @@ export const StyleExplorerApp: React.FC = () => {
   const [query] = useState(() => new URLSearchParams(window.location.search));
   const [filter, setFilter] = useState<'all' | StyleDimension>('all');
   const [styleId, setStyleId] = useState(() => getStylePack(query.get('style') ?? '').id);
-  const [shot, setShot] = useState(() => initialShot(query,styleId === 'cinematic-pixel-v1'));
-  const [aspect, setAspect] = useState<'9:16' | '16:9'>(() => styleId === 'cinematic-pixel-v1' ? '16:9' : '9:16');
+  const [shot, setShot] = useState(() => initialShot(query, styleId));
+  const [aspect, setAspect] = useState<'9:16' | '16:9'>(() =>
+    styleId === 'cinematic-pixel-v1' || (styleId === cosmicStyleId && query.get('aspect') === '16:9') ? '16:9' : '9:16');
   const [renderer, setRenderer] = useState<'hd2d-three' | 'hd2d-25d'>('hd2d-three');
   const [initialFrame, setInitialFrame] = useState(0);
-  const [captionMode, setCaptionMode] = useState<CaptionMode>(() => styleId === 'cinematic-pixel-v1' ? 'cinematic' : 'karaoke');
+  const [captionMode, setCaptionMode] = useState<CaptionMode>(() => aspect === '16:9' ? 'cinematic' : 'karaoke');
   const [drafts, setDrafts] = useState<Record<string, CaptionStyle>>(() =>
     Object.fromEntries(listStylePacks('all').map(({ id }) => [id, loadCaption(id)])));
   const [safeArea, setSafeArea] = useState(false);
@@ -137,11 +151,14 @@ export const StyleExplorerApp: React.FC = () => {
   const style = getStylePack(styleId);
   const hd2d = style.dimension === 'hd-2d';
   const landscape = aspect === '16:9';
-  const samples = hd2d ? explorerHd2dShots : benchmarkBrief.shots;
+  const cosmic = style.renderer === 'svg-cosmic';
+  const samples = sceneSamples(styleId);
   const visibleStyles = listStylePacks(filter);
   const characterOptions = visualRegistry.characters.filter(({ rigId }) => style.compatibleRigs?.includes(rigId));
-  const backgroundOptions = visualRegistry.backgrounds.filter(({ supportedDimensions }) => supportedDimensions.includes(style.dimension));
-  const motionOptions = visualRegistry.motions.filter(({compatibleRigs}) => compatibleRigs?.some((rig) => style.compatibleRigs?.includes(rig)));
+  const backgroundOptions = visualRegistry.backgrounds.filter(({ supportedDimensions, compatibleRigs }) =>
+    supportedDimensions.includes(style.dimension) && !compatibleRigs?.includes(cosmicRig));
+  const motionOptions = visualRegistry.motions.filter(({compatibleRigs}) =>
+    !compatibleRigs?.includes(cosmicRig) && compatibleRigs?.some((rig) => style.compatibleRigs?.includes(rig)));
   const prop = shot.props?.find(({id,instanceId}) => shot.interaction?.targetPropId === (instanceId ?? id)) ?? shot.props?.[0];
   const selectedActor = shot.characters?.find(({id}) => id === shot.character);
   const caption = drafts[styleId];
@@ -150,6 +167,7 @@ export const StyleExplorerApp: React.FC = () => {
   }),[style,caption,hd2d,renderer]);
   const scene = useMemo(() => BriefSchema.parse({
     ...(hd2d ? hd2dSampleBrief() : benchmarkBrief),style:styleId,
+    ...(cosmic ? { id: 'cosmic-explainer-preview', title: shot.cosmicScene?.headline ?? style.name } : {}),
     width:landscape ? 1920 : 1080,height:landscape ? 1080 : 1920,captionMode,
     caption:{...caption,fontFamily:caption.fontFamily.trim() || style.captionDefaults.fontFamily,
       safeZone:landscape ? 'landscape-16x9' : 'mobile-9x16',maxLines:2},
@@ -157,7 +175,7 @@ export const StyleExplorerApp: React.FC = () => {
       {text:'Chiếc',startFrame:0,endFrame:20},{text:'đèn',startFrame:20,endFrame:40},
       {text:'cuối cùng.',startFrame:40,endFrame:shot.durationFrames ?? 90},
     ]} : shot],
-  }),[styleId,style,caption,shot,hd2d,landscape,captionMode]);
+  }),[styleId,style,caption,shot,hd2d,cosmic,landscape,captionMode]);
   const timeline = useMemo(() => compileVisualPreview(scene,visualRegistry,audioRegistry),[scene]);
   const render = useMemo(() => ({timeline,styleOverride:selectedStyle}),[timeline,selectedStyle]);
   const contacts = timeline.shots[0].contactEvents;
@@ -168,17 +186,24 @@ export const StyleExplorerApp: React.FC = () => {
   }
 
   function selectStyle(id: string) {
-    const nextHd2d = getStylePack(id).dimension === 'hd-2d';
-    if (nextHd2d !== hd2d) {
+    const next = getStylePack(id);
+    const nextHd2d = next.dimension === 'hd-2d';
+    const nextCosmic = next.renderer === 'svg-cosmic';
+    if (nextHd2d !== hd2d || nextCosmic !== cosmic) {
       player.current?.pause();
       player.current?.seekTo(0);
       setInitialFrame(0);
-      setShot(initialShot(new URLSearchParams(),nextHd2d));
+      setShot(initialShot(new URLSearchParams(), id));
       setAspect(nextHd2d ? '16:9' : '9:16');
       setCaptionMode(nextHd2d ? 'cinematic' : 'karaoke');
     }
     setStyleId(id);
     setStatus('');
+  }
+
+  function changeAspect(value: typeof aspect) {
+    setAspect(value);
+    if (cosmic) setCaptionMode(value === '16:9' ? 'cinematic' : 'karaoke');
   }
 
   function changeRenderer(value: typeof renderer) {
@@ -231,7 +256,7 @@ export const StyleExplorerApp: React.FC = () => {
         <main className="preview" aria-label="Xem trước">
           <div className="preview-toolbar">
             <label className="shot-picker">
-              <span>Cảnh mẫu</span>
+              <span>{cosmic ? 'Mẫu sơ đồ' : 'Cảnh mẫu'}</span>
               <select value={shot.id} onChange={(event) => {
                 const next = samples.find(({ id }) => id === event.target.value);
                 if (next) {
@@ -243,9 +268,9 @@ export const StyleExplorerApp: React.FC = () => {
                 {samples.map(({ id }) => <option key={id} value={id}>{shotLabels[id] ?? id}</option>)}
               </select>
             </label>
-            {hd2d && <div className="aspect-picker" role="group" aria-label="Tỷ lệ khung hình">
+            {(hd2d || cosmic) && <div className="aspect-picker" role="group" aria-label="Tỷ lệ khung hình">
               {(['9:16','16:9'] as const).map((value) => (
-                <button type="button" key={value} aria-pressed={aspect === value} onClick={() => setAspect(value)}>{value}</button>
+                <button type="button" key={value} aria-pressed={aspect === value} onClick={() => changeAspect(value)}>{value}</button>
               ))}
             </div>}
             <label className="safe-toggle"><input type="checkbox" checked={safeArea}
@@ -310,7 +335,7 @@ export const StyleExplorerApp: React.FC = () => {
           <section aria-labelledby="scene-heading">
             <h2 id="scene-heading">Thư viện cảnh</h2>
             <div className="fields">
-              {([
+              {!cosmic && ([
                 ['character', 'Nhân vật', characterOptions],
                 ['background', 'Bối cảnh', backgroundOptions],
                 ['motion', 'Chuyển động', motionOptions],
@@ -326,6 +351,9 @@ export const StyleExplorerApp: React.FC = () => {
                   </select>
                 </label>
               ))}
+              {cosmic && <SelectField label="Chuyển động" value={shot.motion}
+                options={cosmicMotions.map(({ id }) => ({ value: id, label: assetLabels[id] }))}
+                change={(motion) => setShot({ ...shot, motion })} />}
               <SelectField label="Máy quay" value={shot.camera}
                 options={options(hd2d ? CameraPresetSchema.options : ['static','push','pull','pan-left','pan-right'] as const)}
                 change={(camera) => setShot({...shot,camera})} />
@@ -346,6 +374,11 @@ export const StyleExplorerApp: React.FC = () => {
                 ]} change={changeRenderer} />
               </>}
             </div>
+            {cosmic && shot.cosmicScene && <label className="safe-toggle">
+              <input type="checkbox" checked={shot.cosmicScene.showGuideProbe} onChange={(event) => {
+                if (shot.cosmicScene) setShot({ ...shot, cosmicScene: { ...shot.cosmicScene, showGuideProbe: event.target.checked } });
+              }} /> Hiện đầu dò
+            </label>}
             {hd2d && <fieldset className="vfx">
               <legend>Hiệu ứng</legend>
               {VfxPresetSchema.options.map((preset) => (

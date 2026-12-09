@@ -49,6 +49,20 @@
       "dimension": "hd-2d",
       "renderer": "hd2d-three",
       "modulePath": "src/visual/styles/cinematic-pixel-v1/style.ts"
+    },
+    {
+      "id": "cosmic-explainer-v1",
+      "version": "1.0.0",
+      "source": "animation-studio-original:phase8a-reference-study",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cosmic-explainer-v1",
+      "compatibleRigs": [
+        "cosmic-vector-v1",
+        "stickman-v1"
+      ],
+      "dimension": "2d",
+      "renderer": "svg-cosmic",
+      "modulePath": "src/visual/styles/cosmic-explainer-v1/style.ts"
     }
   ],
   "rigs": [
@@ -73,6 +87,17 @@
         "hd2d-sprite-v1"
       ],
       "rigType": "hd2d-directional-pixel-sprite"
+    },
+    {
+      "id": "cosmic-vector-v1",
+      "version": "1.0.0",
+      "source": "animation-studio-original:phase8a-reference-study",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cosmic-explainer-v1",
+      "compatibleRigs": [
+        "cosmic-vector-v1"
+      ],
+      "rigType": "flat-vector-diagram"
     }
   ],
   "characters": [
@@ -516,6 +541,23 @@
           ]
         }
       }
+    },
+    {
+      "id": "cosmic-probe",
+      "version": "1.0.0",
+      "source": "animation-studio-original:phase8a-reference-study",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cosmic-explainer-v1&shot=fact-callout",
+      "compatibleRigs": [
+        "cosmic-vector-v1"
+      ],
+      "rigId": "cosmic-vector-v1",
+      "name": "Guide Probe",
+      "palette": {
+        "shirt": "#4CC9F0",
+        "head": "#070B1E",
+        "accent": "#FFF6E8"
+      }
     }
   ],
   "backgrounds": [
@@ -726,6 +768,66 @@
           "z": 0.65
         }
       }
+    },
+    {
+      "id": "deep-space",
+      "version": "1.0.0",
+      "source": "animation-studio-original:phase8a-reference-study",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cosmic-explainer-v1&shot=starfield-hook",
+      "compatibleRigs": [
+        "cosmic-vector-v1",
+        "stickman-v1"
+      ],
+      "kind": "deep-space",
+      "supportedDimensions": [
+        "2d"
+      ]
+    },
+    {
+      "id": "solar-orbit",
+      "version": "1.0.0",
+      "source": "animation-studio-original:phase8a-reference-study",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cosmic-explainer-v1&shot=orbit-diagram",
+      "compatibleRigs": [
+        "cosmic-vector-v1",
+        "stickman-v1"
+      ],
+      "kind": "solar-orbit",
+      "supportedDimensions": [
+        "2d"
+      ]
+    },
+    {
+      "id": "planetary-scale",
+      "version": "1.0.0",
+      "source": "animation-studio-original:phase8a-reference-study",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cosmic-explainer-v1&shot=scale-compare",
+      "compatibleRigs": [
+        "cosmic-vector-v1",
+        "stickman-v1"
+      ],
+      "kind": "planetary-scale",
+      "supportedDimensions": [
+        "2d"
+      ]
+    },
+    {
+      "id": "gravity-grid",
+      "version": "1.0.0",
+      "source": "animation-studio-original:phase8a-reference-study",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cosmic-explainer-v1&shot=gravity-well",
+      "compatibleRigs": [
+        "cosmic-vector-v1",
+        "stickman-v1"
+      ],
+      "kind": "gravity-grid",
+      "supportedDimensions": [
+        "2d"
+      ]
     }
   ],
   "motions": [
@@ -947,6 +1049,58 @@
       "emitsContacts": [
         "cloth"
       ]
+    },
+    {
+      "id": "orbit",
+      "version": "1.0.0",
+      "source": "animation-studio-original:phase8a-reference-study",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cosmic-explainer-v1&shot=orbit-diagram&motion=orbit",
+      "compatibleRigs": [
+        "cosmic-vector-v1",
+        "stickman-v1"
+      ],
+      "category": "action",
+      "emitsContacts": []
+    },
+    {
+      "id": "scale-reveal",
+      "version": "1.0.0",
+      "source": "animation-studio-original:phase8a-reference-study",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cosmic-explainer-v1&shot=scale-compare&motion=scale-reveal",
+      "compatibleRigs": [
+        "cosmic-vector-v1",
+        "stickman-v1"
+      ],
+      "category": "attention",
+      "emitsContacts": []
+    },
+    {
+      "id": "pulse-callout",
+      "version": "1.0.0",
+      "source": "animation-studio-original:phase8a-reference-study",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cosmic-explainer-v1&shot=fact-callout&motion=pulse-callout",
+      "compatibleRigs": [
+        "cosmic-vector-v1",
+        "stickman-v1"
+      ],
+      "category": "attention",
+      "emitsContacts": []
+    },
+    {
+      "id": "trajectory",
+      "version": "1.0.0",
+      "source": "animation-studio-original:phase8a-reference-study",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cosmic-explainer-v1&shot=light-travel&motion=trajectory",
+      "compatibleRigs": [
+        "cosmic-vector-v1",
+        "stickman-v1"
+      ],
+      "category": "action",
+      "emitsContacts": []
     }
   ],
   "expressions": [
@@ -958,7 +1112,8 @@
       "preview": "explorer.html?expression=neutral",
       "compatibleRigs": [
         "stickman-v1",
-        "hd2d-sprite-v1"
+        "hd2d-sprite-v1",
+        "cosmic-vector-v1"
       ]
     },
     {
@@ -991,7 +1146,8 @@
       "preview": "explorer.html?expression=surprised",
       "compatibleRigs": [
         "stickman-v1",
-        "hd2d-sprite-v1"
+        "hd2d-sprite-v1",
+        "cosmic-vector-v1"
       ]
     },
     {
@@ -1002,7 +1158,8 @@
       "preview": "explorer.html?expression=focused",
       "compatibleRigs": [
         "stickman-v1",
-        "hd2d-sprite-v1"
+        "hd2d-sprite-v1",
+        "cosmic-vector-v1"
       ]
     },
     {

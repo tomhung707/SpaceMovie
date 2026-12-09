@@ -5,6 +5,8 @@ import { gestureTiming } from './timing.ts';
 
 export const extractMotionContacts: MotionContactExtractor = (input) => {
   const { motion, durationFrames, fps } = input;
+  // Cosmic motion is visual by default. The brief can place explicitly registered SFX on its beats.
+  if (['orbit', 'scale-reveal', 'pulse-callout', 'trajectory'].includes(motion)) return [];
   if (motion !== 'celebrate') return spriteContacts(input);
   const contacts: ContactEvent[] = [];
   const { action, hold } = gestureTiming(durationFrames, fps);
