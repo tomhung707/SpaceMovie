@@ -3,24 +3,52 @@
   "styles": [
     {
       "id": "stickman-original-v1",
+      "version": "1.1.0",
+      "source": "original-mvp",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=stickman-original-v1",
+      "compatibleRigs": [
+        "stickman-v1"
+      ],
+      "dimension": "2d",
+      "modulePath": "src/visual/styles/stickman-original-v1/style.ts"
+    },
+    {
+      "id": "flat-cartoon-v1",
       "version": "1.0.0",
       "source": "original-mvp",
       "license": "ORIGINAL-INTERNAL",
-      "preview": "src/visual/styles/stickman-original-v1/STYLE.md",
-      "compatibleRigs": ["stickman-v1"],
+      "preview": "explorer.html?style=flat-cartoon-v1",
+      "compatibleRigs": [
+        "stickman-v1"
+      ],
       "dimension": "2d",
-      "modulePath": "src/visual/styles/stickman-original-v1/style.ts"
+      "modulePath": "src/visual/styles/flat-cartoon-v1/style.ts"
+    },
+    {
+      "id": "paper-cutout-v1",
+      "version": "1.0.0",
+      "source": "original-mvp",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=paper-cutout-v1",
+      "compatibleRigs": [
+        "stickman-v1"
+      ],
+      "dimension": "2.5d",
+      "modulePath": "src/visual/styles/paper-cutout-v1/style.ts"
     }
   ],
   "rigs": [
     {
       "id": "stickman-v1",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "original-mvp",
       "license": "ORIGINAL-INTERNAL",
-      "preview": "src/visual/rigs/StickmanRig.tsx",
+      "preview": "explorer.html?character=minh&motion=walk",
       "rigType": "2d-hierarchical-svg",
-      "compatibleRigs": ["stickman-v1"]
+      "compatibleRigs": [
+        "stickman-v1"
+      ]
     }
   ],
   "characters": [
@@ -28,15 +56,51 @@
       "id": "minh",
       "name": "Minh",
       "rigId": "stickman-v1",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "original-mvp",
       "license": "ORIGINAL-INTERNAL",
-      "preview": "projects/demo/brief.json",
-      "compatibleRigs": ["stickman-v1"],
+      "preview": "explorer.html?character=minh",
+      "compatibleRigs": [
+        "stickman-v1"
+      ],
       "palette": {
         "shirt": "#70A9A0",
         "head": "#FFF9EF",
         "accent": "#E76E50"
+      }
+    },
+    {
+      "id": "lan",
+      "version": "1.0.0",
+      "source": "original-mvp",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?character=lan",
+      "compatibleRigs": [
+        "stickman-v1"
+      ],
+      "name": "Lan",
+      "rigId": "stickman-v1",
+      "palette": {
+        "shirt": "#CC5848",
+        "head": "#F2BE96",
+        "accent": "#F5CC65"
+      }
+    },
+    {
+      "id": "bao",
+      "version": "1.0.0",
+      "source": "original-mvp",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?character=bao",
+      "compatibleRigs": [
+        "stickman-v1"
+      ],
+      "name": "Bảo",
+      "rigId": "stickman-v1",
+      "palette": {
+        "shirt": "#506EB1",
+        "head": "#BB805F",
+        "accent": "#F2AC58"
       }
     }
   ],
@@ -44,32 +108,62 @@
     {
       "id": "room",
       "kind": "room",
-      "supportedDimensions": ["2d"],
-      "version": "1.0.0",
+      "supportedDimensions": [
+        "2d",
+        "2.5d"
+      ],
+      "version": "1.1.0",
       "source": "original-mvp",
       "license": "ORIGINAL-INTERNAL",
-      "preview": "src/visual/scenes/BackgroundScene.tsx",
-      "compatibleRigs": ["stickman-v1"]
+      "preview": "explorer.html?background=room",
+      "compatibleRigs": [
+        "stickman-v1"
+      ]
     },
     {
       "id": "street",
       "kind": "street",
-      "supportedDimensions": ["2d"],
-      "version": "1.0.0",
+      "supportedDimensions": [
+        "2d",
+        "2.5d"
+      ],
+      "version": "1.1.0",
       "source": "original-mvp",
       "license": "ORIGINAL-INTERNAL",
-      "preview": "src/visual/scenes/BackgroundScene.tsx",
-      "compatibleRigs": ["stickman-v1"]
+      "preview": "explorer.html?background=street",
+      "compatibleRigs": [
+        "stickman-v1"
+      ]
     },
     {
       "id": "desk",
       "kind": "desk",
-      "supportedDimensions": ["2d"],
+      "supportedDimensions": [
+        "2d",
+        "2.5d"
+      ],
+      "version": "1.1.0",
+      "source": "original-mvp",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?background=desk",
+      "compatibleRigs": [
+        "stickman-v1"
+      ]
+    },
+    {
+      "id": "garden",
       "version": "1.0.0",
       "source": "original-mvp",
       "license": "ORIGINAL-INTERNAL",
-      "preview": "src/visual/scenes/BackgroundScene.tsx",
-      "compatibleRigs": ["stickman-v1"]
+      "preview": "explorer.html?background=garden",
+      "compatibleRigs": [
+        "stickman-v1"
+      ],
+      "kind": "garden",
+      "supportedDimensions": [
+        "2d",
+        "2.5d"
+      ]
     }
   ],
   "motions": [
@@ -77,67 +171,117 @@
       "id": "idle",
       "category": "neutral",
       "emitsContacts": [],
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "original-mvp",
       "license": "ORIGINAL-INTERNAL",
-      "preview": "src/visual/motions/pose.ts",
-      "compatibleRigs": ["stickman-v1"]
+      "preview": "explorer.html?motion=idle",
+      "compatibleRigs": [
+        "stickman-v1"
+      ]
     },
     {
       "id": "walk",
       "category": "action",
-      "emitsContacts": ["footstep"],
-      "version": "1.0.0",
+      "emitsContacts": [
+        "footstep"
+      ],
+      "version": "1.1.0",
       "source": "original-mvp",
       "license": "ORIGINAL-INTERNAL",
-      "preview": "src/visual/motions/pose.ts",
-      "compatibleRigs": ["stickman-v1"]
+      "preview": "explorer.html?motion=walk",
+      "compatibleRigs": [
+        "stickman-v1"
+      ]
     },
     {
       "id": "think",
       "category": "attention",
       "emitsContacts": [],
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "original-mvp",
       "license": "ORIGINAL-INTERNAL",
-      "preview": "src/visual/motions/pose.ts",
-      "compatibleRigs": ["stickman-v1"]
+      "preview": "explorer.html?motion=think",
+      "compatibleRigs": [
+        "stickman-v1"
+      ]
     },
     {
       "id": "celebrate",
       "category": "emotion",
-      "emitsContacts": ["success"],
+      "emitsContacts": [
+        "success"
+      ],
+      "version": "1.1.0",
+      "source": "original-mvp",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?motion=celebrate",
+      "compatibleRigs": [
+        "stickman-v1"
+      ]
+    },
+    {
+      "id": "talk",
       "version": "1.0.0",
       "source": "original-mvp",
       "license": "ORIGINAL-INTERNAL",
-      "preview": "src/visual/motions/pose.ts",
-      "compatibleRigs": ["stickman-v1"]
+      "preview": "explorer.html?motion=talk",
+      "compatibleRigs": [
+        "stickman-v1"
+      ],
+      "category": "attention",
+      "emitsContacts": []
     }
   ],
   "expressions": [
     {
       "id": "neutral",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "original-mvp",
       "license": "ORIGINAL-INTERNAL",
-      "preview": "src/visual/rigs/StickmanRig.tsx",
-      "compatibleRigs": ["stickman-v1"]
+      "preview": "explorer.html?expression=neutral",
+      "compatibleRigs": [
+        "stickman-v1"
+      ]
     },
     {
       "id": "worried",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "original-mvp",
       "license": "ORIGINAL-INTERNAL",
-      "preview": "src/visual/rigs/StickmanRig.tsx",
-      "compatibleRigs": ["stickman-v1"]
+      "preview": "explorer.html?expression=worried",
+      "compatibleRigs": [
+        "stickman-v1"
+      ]
     },
     {
       "id": "happy",
+      "version": "1.1.0",
+      "source": "original-mvp",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?expression=happy",
+      "compatibleRigs": [
+        "stickman-v1"
+      ]
+    },
+    {
+      "id": "surprised",
       "version": "1.0.0",
       "source": "original-mvp",
       "license": "ORIGINAL-INTERNAL",
-      "preview": "src/visual/rigs/StickmanRig.tsx",
-      "compatibleRigs": ["stickman-v1"]
+      "preview": "explorer.html?expression=surprised",
+      "compatibleRigs": [
+        "stickman-v1"
+      ]
+    },
+    {
+      "id": "focused",
+      "version": "1.0.0",
+      "source": "original-mvp",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?expression=focused",
+      "compatibleRigs": [
+        "stickman-v1"
+      ]
     }
   ],
   "props": []

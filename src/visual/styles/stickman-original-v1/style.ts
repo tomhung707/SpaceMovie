@@ -4,10 +4,10 @@ export const stickmanOriginalV1: StylePack = StylePackSchema.parse({
   id: 'stickman-original-v1',
   name: 'Stickman Paper Original',
   dimension: '2d',
-  version: '1.0.0',
+  version: '1.1.0',
   source: 'original-mvp',
   license: 'ORIGINAL-INTERNAL',
-  preview: 'src/visual/styles/stickman-original-v1/STYLE.md',
+  preview: 'explorer.html?style=stickman-original-v1',
   compatibleRigs: ['stickman-v1'],
   description: 'Clean 2D warm-paper SVG illustration style with bold slate outlines and teal/coral accents.',
   palette: {

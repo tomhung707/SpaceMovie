@@ -1,83 +1,77 @@
-import React from 'react';
+import React, { useId } from 'react';
 import type { VisualStageProps } from '../../contracts/visual.types.ts';
 import { cameraTransform } from './motions/pose.ts';
+import { gestureTiming, gestureWeights, phaseProgress } from './motions/timing.ts';
 import { StickmanRig } from './rigs/StickmanRig.tsx';
-import { BackgroundScene } from './scenes/BackgroundScene.tsx';
+import { BackgroundScene, ForegroundScene } from './scenes/BackgroundScene.tsx';
 
-export const VisualStage: React.FC<VisualStageProps> = ({
-  shot,
-  localFrame,
-  fps,
-  stylePack,
-  visualRegistry,
-}) => {
-  const cam = cameraTransform(shot.camera, localFrame, shot.localDurationFrames, shot.seed);
-  const charEntry = visualRegistry.characters.find((c) => c.id === shot.character);
-  const charPalette = charEntry?.palette ?? {
-    shirt: stylePack.palette.secondary,
-    head: '#FFF9EF',
-    accent: stylePack.palette.accent,
-  };
-  const { accent, secondary } = stylePack.palette;
-  const filterId = `style-filter-${stylePack.id}`;
-  const hasWobble = stylePack.svgFilters.handDrawnWobble.enabled;
+export const VisualStage: React.FC<VisualStageProps> = ({ shot, localFrame, fps, stylePack, visualRegistry }) => {
+  const id = useId().replace(/[^a-zA-Z0-9_-]/g, '');
+  const camera = cameraTransform(shot.camera, localFrame, shot.localDurationFrames, shot.seed);
+  const character = visualRegistry.characters.find(({ id }) => id === shot.character);
+  const characterPalette = character?.palette ?? { shirt: stylePack.palette.secondary, head: '#FFF9EF' };
+  const kind = visualRegistry.backgrounds.find(({ id }) => id === shot.background)?.kind ?? shot.background;
+  const { ink, accent, secondary } = stylePack.palette;
+  const { paperGrain, handDrawnWobble, dropShadow, parallaxDepth } = stylePack.svgFilters;
+  const grain = `grain-${id}`;
+  const wobble = `wobble-${id}`;
+  const shadow = `shadow-${id}`;
+  const shadowFilter = dropShadow.enabled ? `url(#${shadow})` : undefined;
+  const progress = phaseProgress(localFrame, 0, shot.localDurationFrames - 1);
+  const depth = parallaxDepth.enabled ? parallaxDepth.layerSpreadPx * (progress - 0.5) : 0;
+  const { amount } = gestureWeights(localFrame, shot.localDurationFrames, fps);
+  const { action, hold, end } = gestureTiming(shot.localDurationFrames, fps);
+  const burst = phaseProgress(localFrame, hold, Math.min(end, hold + fps * 0.9));
+  const seed = Math.abs(shot.seed % 2147483646) + 1;
 
   return (
-    <g filter={hasWobble ? `url(#${filterId})` : undefined}>
-      {hasWobble && (
-        <defs>
-          <filter id={filterId}>
-            <feTurbulence
-              type="fractalNoise"
-              baseFrequency={stylePack.svgFilters.handDrawnWobble.baseFrequency}
-              numOctaves={2}
-              seed={shot.seed}
-              result="noise"
-            />
-            <feDisplacementMap
-              in="SourceGraphic"
-              in2="noise"
-              scale={stylePack.svgFilters.handDrawnWobble.scale}
-            />
+    <g>
+      <defs>
+        {paperGrain.enabled && (
+          <filter id={grain} x="0%" y="0%" width="100%" height="100%" colorInterpolationFilters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency={paperGrain.baseFrequency} numOctaves="2" seed={seed} />
+            <feColorMatrix values={`0 0 0 0 .16   0 0 0 0 .13   0 0 0 0 .10   ${paperGrain.opacity} 0 0 0 0`} />
           </filter>
-        </defs>
-      )}
-      <g
-        transform={`translate(${540 + cam.translateX} ${960 + cam.translateY}) scale(${cam.scale}) translate(-540 -960)`}
-      >
-        <BackgroundScene kind={shot.background} stylePack={stylePack} />
-        <StickmanRig
-          motion={shot.motion}
-          expression={shot.expression}
-          frame={localFrame}
-          durationFrames={shot.localDurationFrames}
-          fps={fps}
-          stylePack={stylePack}
-          characterPalette={charPalette}
-        />
-        {shot.motion === 'think' && (
-          <g fill={accent}>
-            <circle cx="710" cy="730" r="11" />
-            <circle cx="741" cy="690" r="16" />
-            <text x="758" y="665" fontSize="95" fontWeight="900" fontFamily="Arial">
-              ?
-            </text>
+        )}
+        {handDrawnWobble.enabled && (
+          <filter id={wobble}>
+            <feTurbulence type="fractalNoise" baseFrequency={handDrawnWobble.baseFrequency} numOctaves="2" seed={seed} result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale={handDrawnWobble.scale} />
+          </filter>
+        )}
+        {dropShadow.enabled && (
+          <filter id={shadow} x="-30%" y="-30%" width="160%" height="170%" colorInterpolationFilters="sRGB">
+            <feDropShadow dx={dropShadow.dx} dy={dropShadow.dy} stdDeviation={dropShadow.blur}
+              floodColor={ink} floodOpacity={dropShadow.opacity} />
+          </filter>
+        )}
+      </defs>
+      <g transform={`translate(${540 + camera.translateX} ${960 + camera.translateY}) scale(${camera.scale}) translate(-540 -960)`}>
+        <BackgroundScene kind={kind} stylePack={stylePack} depth={depth} shadowFilter={shadowFilter}
+          grainFilter={paperGrain.enabled ? `url(#${grain})` : undefined} />
+        <g filter={handDrawnWobble.enabled ? `url(#${wobble})` : undefined}>
+          <StickmanRig motion={shot.motion} expression={shot.expression} frame={localFrame}
+            durationFrames={shot.localDurationFrames} fps={fps} seed={shot.seed}
+            stylePack={stylePack} characterId={shot.character} characterPalette={characterPalette} shadowFilter={shadowFilter} />
+        </g>
+        {shot.motion === 'think' && amount > 0 && (
+          <g fill={accent} opacity={amount}>
+            <circle cx="677" cy="856" r="10" />
+            <circle cx="705" cy="820" r="14" />
+            <text x="713" y="806" fontSize="74" fontWeight="900" fontFamily="Arial">?</text>
           </g>
         )}
-        {shot.motion === 'celebrate' &&
-          localFrame > 45 &&
-          Array.from({ length: 12 }, (_, i) => {
-            const a = (i * Math.PI) / 6;
-            return (
-              <path
-                key={i}
-                d={`M${540 + Math.cos(a) * 190} ${760 + Math.sin(a) * 190}l${Math.cos(a) * 45} ${Math.sin(a) * 45}`}
-                stroke={i % 2 ? secondary : accent}
-                strokeWidth="13"
-                strokeLinecap="round"
-              />
-            );
-          })}
+        {shot.motion === 'celebrate' && hold > action + 1 && localFrame >= hold && burst < 1 && (
+          <g opacity={1 - burst} strokeWidth="10" strokeLinecap="round">
+            {Array.from({ length: 10 }, (_, i) => {
+              const a = i * Math.PI / 5;
+              const radius = 178 + burst * 84;
+              return <path key={i} stroke={i % 2 ? secondary : accent}
+                d={`M${540 + Math.cos(a) * radius} ${915 + Math.sin(a) * radius}l${Math.cos(a) * 35} ${Math.sin(a) * 35}`} />;
+            })}
+          </g>
+        )}
+        {parallaxDepth.enabled && <ForegroundScene kind={kind} stylePack={stylePack} depth={depth} shadowFilter={shadowFilter} />}
       </g>
     </g>
   );

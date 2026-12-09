@@ -1,0 +1,144 @@
+{
+  "schemaVersion": "2.0",
+  "id": "visual-benchmarks",
+  "title": "BA BƯỚC NHỎ",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "seed": 42,
+  "style": "stickman-original-v1",
+  "timingSource": "synthetic",
+  "caption": {
+    "fontFamily": "Arial, sans-serif",
+    "fontSize": 68,
+    "color": "#FFFFFF",
+    "highlight": "#FFE46A",
+    "outline": "#24313C",
+    "outlineWidth": 8
+  },
+  "shots": [
+    {
+      "id": "dialogue",
+      "durationFrames": 120,
+      "background": "room",
+      "character": "minh",
+      "motion": "talk",
+      "expression": "worried",
+      "camera": "push",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "caption": [
+        {
+          "text": "Bắt",
+          "startFrame": 0,
+          "endFrame": 20
+        },
+        {
+          "text": "đầu",
+          "startFrame": 20,
+          "endFrame": 40
+        },
+        {
+          "text": "từ",
+          "startFrame": 40,
+          "endFrame": 60
+        },
+        {
+          "text": "một",
+          "startFrame": 60,
+          "endFrame": 80
+        },
+        {
+          "text": "việc nhỏ.",
+          "startFrame": 80,
+          "endFrame": 120
+        }
+      ],
+      "events": []
+    },
+    {
+      "id": "walk",
+      "durationFrames": 120,
+      "background": "street",
+      "character": "lan",
+      "motion": "walk",
+      "expression": "neutral",
+      "camera": "pan-right",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "caption": [
+        {
+          "text": "Mỗi",
+          "startFrame": 0,
+          "endFrame": 25
+        },
+        {
+          "text": "ngày",
+          "startFrame": 25,
+          "endFrame": 48
+        },
+        {
+          "text": "tiến",
+          "startFrame": 48,
+          "endFrame": 70
+        },
+        {
+          "text": "một",
+          "startFrame": 70,
+          "endFrame": 90
+        },
+        {
+          "text": "chút.",
+          "startFrame": 90,
+          "endFrame": 120
+        }
+      ],
+      "events": []
+    },
+    {
+      "id": "reaction",
+      "durationFrames": 120,
+      "background": "desk",
+      "character": "bao",
+      "motion": "celebrate",
+      "expression": "happy",
+      "camera": "push",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "caption": [
+        {
+          "text": "Rồi",
+          "startFrame": 0,
+          "endFrame": 25
+        },
+        {
+          "text": "bạn",
+          "startFrame": 25,
+          "endFrame": 48
+        },
+        {
+          "text": "sẽ",
+          "startFrame": 48,
+          "endFrame": 70
+        },
+        {
+          "text": "đi",
+          "startFrame": 70,
+          "endFrame": 90
+        },
+        {
+          "text": "xa hơn.",
+          "startFrame": 90,
+          "endFrame": 120
+        }
+      ],
+      "events": []
+    }
+  ]
+}
