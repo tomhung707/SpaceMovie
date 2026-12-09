@@ -11,7 +11,7 @@ import {
 import type { CompiledShot, CompiledTimeline } from '../../contracts/timeline.schema.ts';
 import { computeDependencyHash } from '../cache/cache-store.ts';
 
-export const RENDER_ENGINE_VERSION = 'hd2d-render-1.0';
+export const RENDER_ENGINE_VERSION = 'hd2d-render-2.0';
 
 export type PlannedSegment = {
   segmentId: string;

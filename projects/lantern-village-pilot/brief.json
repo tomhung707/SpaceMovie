@@ -176,10 +176,10 @@
       "chapterId": "ch1",
       "chapterTitle": "Chương 1: Cổng Làng Đêm Sương",
       "sceneId": "sc2-gate",
-      "narrativePurpose": "Đặc tả tấm biển gỗ cảnh báo nơi đầu làng",
-      "minDurationFrames": 105,
+      "narrativePurpose": "Đặc tả biển gỗ giới nghiêm có biểu tượng cấm thắp đèn dễ hiểu",
+      "minDurationFrames": 110,
       "durationConstraints": {
-        "minFrames": 105
+        "minFrames": 110
       },
       "padStartFrames": 6,
       "padEndFrames": 10,
@@ -194,9 +194,9 @@
           "motion": "reach",
           "expression": "focused",
           "position": {
-            "x": -0.65,
+            "x": -0.75,
             "y": 0,
-            "z": 0.45
+            "z": 0.5
           },
           "facing": "right",
           "variant": {
@@ -214,7 +214,8 @@
             "x": 0.45,
             "y": 0,
             "z": 0.3
-          }
+          },
+          "state": "curfew-warning"
         }
       ],
       "interaction": {
@@ -233,7 +234,7 @@
         "scoreMood": "mystery-intro-score",
         "surface": "dirt"
       },
-      "entryState": "inspecting_sign",
+      "entryState": "curfew_dark_village",
       "exitState": "reading_warning",
       "camera": "insert",
       "transitionIn": {
@@ -251,10 +252,10 @@
       "chapterId": "ch1",
       "chapterTitle": "Chương 1: Cổng Làng Đêm Sương",
       "sceneId": "sc2-gate",
-      "narrativePurpose": "Người gác cổng cảnh báo trực tiếp về quy tắc nửa đêm",
-      "minDurationFrames": 110,
+      "narrativePurpose": "Người gác cổng cảnh báo trực tiếp bên cạnh chiếc đèn dầu chưa thắp",
+      "minDurationFrames": 115,
       "durationConstraints": {
-        "minFrames": 110
+        "minFrames": 115
       },
       "padStartFrames": 6,
       "padEndFrames": 12,
@@ -301,7 +302,7 @@
         {
           "id": "barrel",
           "position": {
-            "x": 1.8,
+            "x": 1.85,
             "y": 0,
             "z": 0.25
           }
@@ -310,10 +311,11 @@
           "id": "lantern",
           "instanceId": "gate-lantern",
           "position": {
-            "x": 0.1,
+            "x": 0.05,
             "y": 0,
-            "z": 0.5
-          }
+            "z": 0.55
+          },
+          "state": "dark"
         }
       ],
       "lighting": "night",
@@ -400,7 +402,7 @@
         "anchor": "grip",
         "action": "pick-up"
       },
-      "lighting": "lantern",
+      "lighting": "night",
       "vfx": [
         "fog",
         "fire"
@@ -494,7 +496,7 @@
           }
         }
       ],
-      "lighting": "lantern",
+      "lighting": "night",
       "vfx": [
         "fog",
         "fireflies"
@@ -684,10 +686,10 @@
       "chapterId": "ch3",
       "chapterTitle": "Chương 3: Sự Thật Sau Ô Cửa",
       "sceneId": "sc4-inn-discovery",
-      "narrativePurpose": "Đặt cuốn sổ lên bàn gỗ và đọc trang ký sự bị giấu",
-      "minDurationFrames": 110,
+      "narrativePurpose": "Đặc tả cuốn sổ ký sự mở sẵn trên bàn gỗ quán trọ",
+      "minDurationFrames": 115,
       "durationConstraints": {
-        "minFrames": 110
+        "minFrames": 115
       },
       "padStartFrames": 6,
       "padEndFrames": 10,
@@ -702,16 +704,15 @@
           "motion": "place-object",
           "expression": "focused",
           "position": {
-            "x": 0.55,
+            "x": -0.35,
             "y": 0,
-            "z": 1.05
+            "z": 0.72
           },
           "facing": "right",
           "variant": {
             "hair": "cropped",
             "outfit": "cloak",
-            "accessory": "hood",
-            "prop": "book"
+            "accessory": "hood"
           }
         }
       ],
@@ -726,17 +727,27 @@
           }
         },
         {
+          "id": "book",
+          "instanceId": "chronicle-book",
+          "position": {
+            "x": 1.35,
+            "y": 1.13,
+            "z": 0.38
+          },
+          "state": "open"
+        },
+        {
           "id": "lantern",
           "position": {
-            "x": 1.65,
+            "x": 1.88,
             "y": 1.13,
-            "z": 0.4
+            "z": 0.25
           }
         }
       ],
       "interaction": {
         "actorId": "traveler",
-        "targetPropId": "inn-table",
+        "targetPropId": "chronicle-book",
         "anchor": "surface",
         "action": "place-object"
       },
@@ -752,7 +763,7 @@
       },
       "entryState": "inside_inn",
       "exitState": "book_on_table",
-      "camera": "medium",
+      "camera": "insert",
       "transitionIn": {
         "type": "fade",
         "overlapFrames": 12
@@ -768,7 +779,7 @@
       "chapterId": "ch3",
       "chapterTitle": "Chương 3: Sự Thật Sau Ô Cửa",
       "sceneId": "sc4-inn-discovery",
-      "narrativePurpose": "Hé lộ bí mật thật sự qua chiếc rương và chìa khóa cổ",
+      "narrativePurpose": "Đặc tả chiếc rương mở nắp cùng chiếc chìa khóa đồng ẩn giấu",
       "minDurationFrames": 125,
       "durationConstraints": {
         "minFrames": 125
@@ -788,7 +799,7 @@
           "position": {
             "x": -0.35,
             "y": 0,
-            "z": 0.55
+            "z": 0.45
           },
           "facing": "right",
           "variant": {
@@ -805,15 +816,24 @@
             "x": 0.9,
             "y": 0,
             "z": 0.35
-          }
+          },
+          "state": "open"
         },
         {
           "id": "key",
           "instanceId": "relic-key",
           "position": {
             "x": 0.9,
-            "y": 0.78,
+            "y": 0.25,
             "z": 0.35
+          }
+        },
+        {
+          "id": "lantern",
+          "position": {
+            "x": 1.85,
+            "y": 0,
+            "z": 0.45
           }
         }
       ],
@@ -915,7 +935,7 @@
           }
         }
       ],
-      "lighting": "lantern",
+      "lighting": "night",
       "vfx": [
         "fog",
         "fireflies"
@@ -962,7 +982,7 @@
           "motion": "carry",
           "expression": "happy",
           "position": {
-            "x": -0.85,
+            "x": 0.45,
             "y": 0,
             "z": 0.85
           },
@@ -979,11 +999,11 @@
           "motion": "idle",
           "expression": "happy",
           "position": {
-            "x": 2.45,
+            "x": -1.35,
             "y": 0,
-            "z": -0.35
+            "z": 0.75
           },
-          "facing": "left",
+          "facing": "right",
           "variant": {
             "hair": "braid",
             "outfit": "vest",
@@ -996,9 +1016,9 @@
         {
           "id": "signpost",
           "position": {
-            "x": -2,
+            "x": -2.35,
             "y": 0,
-            "z": 0.25
+            "z": 0.1
           }
         }
       ],

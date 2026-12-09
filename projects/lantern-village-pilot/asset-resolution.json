@@ -2,7 +2,7 @@
   "schemaVersion": "1.0",
   "briefId": "lantern-village-pilot",
   "okForProduction": true,
-  "reusedCount": 41,
+  "reusedCount": 42,
   "variantCandidateCount": 0,
   "missingCount": 0,
   "licenseBlockedCount": 0,
@@ -276,6 +276,14 @@
       "requestedId": "place-object",
       "action": "reuse-exact",
       "resolvedId": "place-object",
+      "license": "ORIGINAL-INTERNAL",
+      "reason": "Matched verified asset in project registry."
+    },
+    {
+      "kind": "prop",
+      "requestedId": "book",
+      "action": "reuse-exact",
+      "resolvedId": "book",
       "license": "ORIGINAL-INTERNAL",
       "reason": "Matched verified asset in project registry."
     },

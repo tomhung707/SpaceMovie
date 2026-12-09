@@ -57,14 +57,18 @@ async function main() {
 
   console.log(`Synthesizing real VieNeu-TTS & aligned VO for ${brief.shots.length} shots...`);
   const tAudioStart = performance.now();
-  execFileSync(
-    process.execPath,
-    [path.join(root, 'scripts/audio/manifest.ts'), briefPath, 'onnx', 'faster-base'],
-    {
-      stdio: 'inherit',
-      env: { ...process.env, HF_HUB_OFFLINE: '1' },
-    },
-  );
+  const speechSettingsPath = path.join(projectDir, 'speech-settings.json');
+  const manifestArgs = [
+    path.join(root, 'scripts/audio/manifest.ts'),
+    briefPath,
+    'onnx',
+    'faster-base',
+    ...(fs.existsSync(speechSettingsPath) ? [speechSettingsPath] : []),
+  ];
+  execFileSync(process.execPath, manifestArgs, {
+    stdio: 'inherit',
+    env: { ...process.env, HF_HUB_OFFLINE: '1' },
+  });
   const audioSynthWallMs = Math.round(performance.now() - tAudioStart);
 
   const voManifest = VoManifestSchema.parse(

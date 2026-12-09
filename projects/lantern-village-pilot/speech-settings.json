@@ -1,0 +1,17 @@
+{
+  "s02": {
+    "pauseAfterMs": 220
+  },
+  "s04": {
+    "pauseAfterMs": 360
+  },
+  "s06": {
+    "pauseAfterMs": 280
+  },
+  "s10": {
+    "pauseAfterMs": 320
+  },
+  "s12": {
+    "pauseAfterMs": 380
+  }
+}

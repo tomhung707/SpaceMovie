@@ -127,9 +127,9 @@
           "shots": [
             {
               "id": "s03",
-              "narrativePurpose": "Đặc tả tấm biển gỗ cảnh báo nơi đầu làng",
+              "narrativePurpose": "Đặc tả biển gỗ giới nghiêm có biểu tượng cấm thắp đèn dễ hiểu",
               "beats": [
-                { "id": "b03", "description": "Lữ khách chạm vào biển gỗ để đọc dòng chữ cũ", "emotion": "focused" }
+                { "id": "b03", "description": "Lữ khách chạm vào tấm biển khắc hình ngọn đèn gạch chéo trước ngôi làng tối om", "emotion": "focused" }
               ],
               "background": "ancient-village",
               "character": "traveler",
@@ -140,13 +140,13 @@
                   "id": "traveler",
                   "motion": "reach",
                   "expression": "focused",
-                  "position": { "x": -0.65, "y": 0, "z": 0.45 },
+                  "position": { "x": -0.75, "y": 0, "z": 0.5 },
                   "facing": "right",
                   "variant": { "hair": "cropped", "outfit": "cloak", "accessory": "hood" }
                 }
               ],
               "props": [
-                { "id": "signpost", "instanceId": "gate-sign", "position": { "x": 0.45, "y": 0, "z": 0.3 } }
+                { "id": "signpost", "instanceId": "gate-sign", "state": "curfew-warning", "position": { "x": 0.45, "y": 0, "z": 0.3 } }
               ],
               "interaction": {
                 "actorId": "traveler",
@@ -164,21 +164,21 @@
               "role": "narrator",
               "padStartFrames": 6,
               "padEndFrames": 10,
-              "durationConstraints": { "minFrames": 105 },
+              "durationConstraints": { "minFrames": 110 },
               "audioCues": {
                 "ambience": "night-village-ambience",
                 "scoreMood": "mystery-intro-score",
                 "surface": "dirt"
               },
-              "entryState": "inspecting_sign",
+              "entryState": "curfew_dark_village",
               "exitState": "reading_warning",
-              "continuityRequirements": ["Tay chạm bề mặt biển gỗ"]
+              "continuityRequirements": ["Cửa sổ các ngôi nhà tối đèn theo lệnh giới nghiêm, biển cấm đèn đọc rõ"]
             },
             {
               "id": "s04",
-              "narrativePurpose": "Người gác cổng cảnh báo trực tiếp về quy tắc nửa đêm",
+              "narrativePurpose": "Người gác cổng cảnh báo trực tiếp bên cạnh chiếc đèn dầu chưa thắp",
               "beats": [
-                { "id": "b04", "description": "Người gác cổng chặn lối bên cạnh thùng gỗ và chiếc đèn dầu tắt", "emotion": "worried" }
+                { "id": "b04", "description": "Người gác cổng chặn lối bên giếng đá và thùng gỗ, chiếc đèn dầu vẫn tắt", "emotion": "worried" }
               ],
               "background": "ancient-village",
               "character": "gatekeeper",
@@ -203,8 +203,8 @@
                 }
               ],
               "props": [
-                { "id": "barrel", "position": { "x": 1.8, "y": 0, "z": 0.25 } },
-                { "id": "lantern", "instanceId": "gate-lantern", "position": { "x": 0.1, "y": 0, "z": 0.5 } }
+                { "id": "barrel", "position": { "x": 1.85, "y": 0, "z": 0.25 } },
+                { "id": "lantern", "instanceId": "gate-lantern", "state": "dark", "position": { "x": 0.05, "y": 0, "z": 0.55 } }
               ],
               "camera": "medium",
               "lighting": "night",
@@ -217,7 +217,7 @@
               "role": "dialogue",
               "padStartFrames": 6,
               "padEndFrames": 12,
-              "durationConstraints": { "minFrames": 110 },
+              "durationConstraints": { "minFrames": 115 },
               "audioCues": {
                 "ambience": "night-village-ambience",
                 "scoreMood": "mystery-intro-score",
@@ -226,7 +226,7 @@
               },
               "entryState": "facing_gatekeeper",
               "exitState": "warned_at_gate",
-              "continuityRequirements": ["Đèn dầu vẫn đặt dưới đất"]
+              "continuityRequirements": ["Đèn dầu đặt dưới đất vẫn tắt và toàn bộ cửa sổ làng tối đen"]
             }
           ]
         }
@@ -272,7 +272,7 @@
                 "action": "pick-up"
               },
               "camera": "close-up",
-              "lighting": "lantern",
+              "lighting": "night",
               "vfx": ["fog", "fire"],
               "transitionIn": { "type": "fade", "overlapFrames": 10 },
               "silent": false,
@@ -324,7 +324,7 @@
                 { "id": "barrel", "position": { "x": -0.35, "y": 0, "z": -0.4 } }
               ],
               "camera": "tracking",
-              "lighting": "lantern",
+              "lighting": "night",
               "vfx": ["fog", "fireflies"],
               "transitionIn": { "type": "cut", "overlapFrames": 0 },
               "silent": false,
@@ -451,9 +451,9 @@
           "shots": [
             {
               "id": "s09",
-              "narrativePurpose": "Đặt cuốn sổ lên bàn gỗ và đọc trang ký sự bị giấu",
+              "narrativePurpose": "Đặc tả cuốn sổ ký sự mở sẵn trên bàn gỗ quán trọ",
               "beats": [
-                { "id": "b09", "description": "Lữ khách đặt cuốn sách dày lên mặt bàn trong ánh nến", "emotion": "focused" }
+                { "id": "b09", "description": "Cuốn sổ mở rộng với phác họa ngọn đèn dưới ánh nến và lò sưởi ấm", "emotion": "focused" }
               ],
               "background": "inn",
               "character": "traveler",
@@ -464,22 +464,23 @@
                   "id": "traveler",
                   "motion": "place-object",
                   "expression": "focused",
-                  "position": { "x": 0.55, "y": 0, "z": 1.05 },
+                  "position": { "x": -0.35, "y": 0, "z": 0.72 },
                   "facing": "right",
-                  "variant": { "hair": "cropped", "outfit": "cloak", "accessory": "hood", "prop": "book" }
+                  "variant": { "hair": "cropped", "outfit": "cloak", "accessory": "hood" }
                 }
               ],
               "props": [
                 { "id": "table-chair", "instanceId": "inn-table", "position": { "x": 1.0, "y": 0, "z": 0.35 } },
-                { "id": "lantern", "position": { "x": 1.65, "y": 1.13, "z": 0.4 } }
+                { "id": "book", "instanceId": "chronicle-book", "state": "open", "position": { "x": 1.35, "y": 1.13, "z": 0.38 } },
+                { "id": "lantern", "position": { "x": 1.88, "y": 1.13, "z": 0.25 } }
               ],
               "interaction": {
                 "actorId": "traveler",
-                "targetPropId": "inn-table",
+                "targetPropId": "chronicle-book",
                 "anchor": "surface",
                 "action": "place-object"
               },
-              "camera": "medium",
+              "camera": "insert",
               "lighting": "candlelight",
               "vfx": ["fire", "dust"],
               "transitionIn": { "type": "fade", "overlapFrames": 12 },
@@ -489,7 +490,7 @@
               "role": "narrator",
               "padStartFrames": 6,
               "padEndFrames": 10,
-              "durationConstraints": { "minFrames": 110 },
+              "durationConstraints": { "minFrames": 115 },
               "audioCues": {
                 "ambience": "inn-hearth-ambience",
                 "scoreMood": "revelation-outro-score",
@@ -497,13 +498,13 @@
               },
               "entryState": "inside_inn",
               "exitState": "book_on_table",
-              "continuityRequirements": ["Ánh nến ấm chi phối bố cục"]
+              "continuityRequirements": ["Trang sách mở lộ hình vẽ ngọn đèn rõ ràng dưới ánh nến"]
             },
             {
               "id": "s10",
-              "narrativePurpose": "Hé lộ bí mật thật sự qua chiếc rương và chìa khóa cổ",
+              "narrativePurpose": "Đặc tả chiếc rương mở nắp cùng chiếc chìa khóa đồng ẩn giấu",
               "beats": [
-                { "id": "b10", "description": "Cận cảnh bàn tay nâng chiếc chìa khóa đồng từ nắp rương cổ", "emotion": "surprised" }
+                { "id": "b10", "description": "Bàn tay nâng chiếc chìa khóa vàng từ bên trong chiếc rương cổ đang mở", "emotion": "surprised" }
               ],
               "background": "ancient-ruins",
               "character": "traveler",
@@ -514,14 +515,15 @@
                   "id": "traveler",
                   "motion": "pick-up",
                   "expression": "surprised",
-                  "position": { "x": -0.35, "y": 0, "z": 0.55 },
+                  "position": { "x": -0.35, "y": 0, "z": 0.45 },
                   "facing": "right",
                   "variant": { "hair": "cropped", "outfit": "cloak", "accessory": "hood" }
                 }
               ],
               "props": [
-                { "id": "chest", "position": { "x": 0.9, "y": 0, "z": 0.35 } },
-                { "id": "key", "instanceId": "relic-key", "position": { "x": 0.9, "y": 0.78, "z": 0.35 } }
+                { "id": "chest", "state": "open", "position": { "x": 0.9, "y": 0, "z": 0.35 } },
+                { "id": "key", "instanceId": "relic-key", "position": { "x": 0.9, "y": 0.25, "z": 0.35 } },
+                { "id": "lantern", "position": { "x": 1.85, "y": 0, "z": 0.45 } }
               ],
               "interaction": {
                 "actorId": "traveler",
@@ -548,13 +550,13 @@
               },
               "entryState": "opening_relic",
               "exitState": "truth_revealed",
-              "continuityRequirements": ["Chìa khóa nằm ngay trên nắp rương trước khi chạm tới"]
+              "continuityRequirements": ["Nắp rương mở thấy rõ chìa khóa bên trong"]
             },
             {
               "id": "s11",
               "narrativePurpose": "Góc nhìn qua vai thấy người lạc ngoài sương và sự thức tỉnh",
               "beats": [
-                { "id": "b11", "description": "Từ hiên quán sáng đèn nhìn ra làn sương, bóng người bí ẩn dừng bước", "emotion": "worried" }
+                { "id": "b11", "description": "Từ hiên quán nhìn ra màn sương tối, bóng người bí ẩn dừng bước trước ánh đèn cầm tay", "emotion": "worried" }
               ],
               "background": "ancient-village",
               "character": "traveler",
@@ -582,7 +584,7 @@
                 { "id": "barrel", "position": { "x": -1.6, "y": 0, "z": 0.95 } }
               ],
               "camera": "ots",
-              "lighting": "lantern",
+              "lighting": "night",
               "vfx": ["fog", "fireflies"],
               "transitionIn": { "type": "cut", "overlapFrames": 0 },
               "silent": false,
@@ -624,7 +626,7 @@
                   "id": "traveler",
                   "motion": "carry",
                   "expression": "happy",
-                  "position": { "x": -0.85, "y": 0, "z": 0.85 },
+                  "position": { "x": 0.45, "y": 0, "z": 0.85 },
                   "facing": "right",
                   "variant": { "hair": "cropped", "outfit": "cloak", "accessory": "hood", "prop": "lantern" }
                 },
@@ -632,13 +634,13 @@
                   "id": "villager",
                   "motion": "idle",
                   "expression": "happy",
-                  "position": { "x": 2.45, "y": 0, "z": -0.35 },
-                  "facing": "left",
+                  "position": { "x": -1.35, "y": 0, "z": 0.75 },
+                  "facing": "right",
                   "variant": { "hair": "braid", "outfit": "vest", "accessory": "scarf", "prop": "lantern" }
                 }
               ],
               "props": [
-                { "id": "signpost", "position": { "x": -2.0, "y": 0, "z": 0.25 } }
+                { "id": "signpost", "position": { "x": -2.35, "y": 0, "z": 0.1 } }
               ],
               "camera": "reveal",
               "lighting": "moonlight",
