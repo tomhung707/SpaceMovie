@@ -59,6 +59,24 @@
         1.5,
         4.5
       ]
+    },
+    {
+      "id": "reflected-sunlight-cutoff",
+      "purpose": "Solar incidence and lunar reflected rays fade to zero while physical Moon silhouette remains visible",
+      "easing": "ease-in-out",
+      "durationRangeSec": [
+        1.2,
+        3.5
+      ]
+    },
+    {
+      "id": "hydrothermal-plume",
+      "purpose": "Continuous vertical warm mineral plume particles and glowing chemosynthetic microbe shimmer on basalt seafloor vent",
+      "easing": "linear-continuous",
+      "durationRangeSec": [
+        3,
+        6.5
+      ]
     }
   ]
 }

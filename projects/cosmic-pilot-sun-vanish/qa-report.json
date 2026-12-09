@@ -1,11 +1,12 @@
 {
   "schemaVersion": "1.0",
+  "rubric": "space-explainer-v2",
   "briefId": "cosmic-pilot-sun-vanish",
   "automatedChecks": {
     "schemaVersion": "1.0",
     "briefId": "cosmic-pilot-sun-vanish",
     "timingSource": "aligned-vo",
-    "overallStatus": "PASS",
+    "overallStatus": "PASS_WITH_WARNINGS",
     "checks": [
       {
         "id": "assets-and-licenses",
@@ -28,15 +29,21 @@
         "label": "Frame & Transition Boundaries",
         "status": "pass",
         "details": [
-          "Verified 10 shots and transition overlaps cleanly."
+          "Verified 9 shots and transition overlaps cleanly."
         ]
       },
       {
         "id": "caption-safe-zone",
         "label": "Mobile-Safe Caption Zone & Contrast",
-        "status": "pass",
+        "status": "warn",
         "details": [
-          "Font 58px, outline 8px, contrast 18.22/9.63 inside mobile-safe box (left:90, right:90, bottom:285)."
+          "Shot s02_light_delay has 142 caption chars (>120); consider splitting into shorter sentences for mobile-safe box.",
+          "Shot s04_tangent_escape has 138 caption chars (>120); consider splitting into shorter sentences for mobile-safe box.",
+          "Shot s05_moon_reflected has 125 caption chars (>120); consider splitting into shorter sentences for mobile-safe box.",
+          "Shot s06_surface_freeze has 133 caption chars (>120); consider splitting into shorter sentences for mobile-safe box.",
+          "Shot s07_scale_context has 134 caption chars (>120); consider splitting into shorter sentences for mobile-safe box.",
+          "Shot s08_hydrothermal_life has 135 caption chars (>120); consider splitting into shorter sentences for mobile-safe box.",
+          "Shot s09_payoff has 123 caption chars (>120); consider splitting into shorter sentences for mobile-safe box."
         ]
       },
       {
@@ -44,112 +51,183 @@
         "label": "SFX Timing & Contact Coverage",
         "status": "pass",
         "details": [
-          "Verified 13 SFX cues within timeline bounds and matching motion contacts."
+          "Verified 10 SFX cues within timeline bounds and matching motion contacts."
         ]
       }
     ],
     "benchmarks": {
-      "compileTimeMs": 26.84,
-      "shotCount": 10,
-      "totalFrames": 1437,
-      "totalDurationSec": 47.9,
-      "avgShotSec": 4.79,
-      "transitionCount": 4,
-      "captionTokenCount": 185,
-      "sfxCueCount": 13
+      "compileTimeMs": 31.21,
+      "shotCount": 9,
+      "totalFrames": 1514,
+      "totalDurationSec": 50.47,
+      "avgShotSec": 5.61,
+      "transitionCount": 5,
+      "captionTokenCount": 189,
+      "sfxCueCount": 10
     }
   },
-  "continuityChecks": [
+  "explainerChecks": [
     {
-      "id": "camera-variety",
-      "label": "Cinematic Camera Variety",
+      "id": "hook-and-causal-chain",
+      "label": "3-Second Hook & Cause-Effect Narrative Flow",
       "status": "pass",
       "details": [
-        "Distinct cameras used (4): push, static, pan-right, pull"
+        "Hook opens cleanly at 67ms; all 9 shots declare narrativePurpose."
       ]
     },
     {
-      "id": "scene-lighting-continuity",
-      "label": "Within-Scene Lighting Continuity",
+      "id": "science-claim-coverage",
+      "label": "Science Claim Coverage & Source Ledger Grounding",
       "status": "pass",
       "details": [
-        "Same-scene lighting transitions are consistent."
+        "100% shot claim coverage across 9 verified claims and 7 HTTP-200 canonical sources; 0 unsourced quantitative claims."
+      ]
+    },
+    {
+      "id": "visual-narration-match",
+      "label": "Visual-to-Narration Match & Non-To-Scale Disclaimers",
+      "status": "pass",
+      "details": [
+        "Moon reflection, orbital tangent, hydrothermal seafloor ecosystem, and scale disclaimers all match narration cleanly."
+      ]
+    },
+    {
+      "id": "vertical-composition-and-safe-zone",
+      "label": "Native Vertical Layouts, Diversity & YouTube Shorts Safe Zone",
+      "status": "pass",
+      "details": [
+        "Uses 5 distinct native vertical layouts (full-bleed-hero, vertical-flow, immersive-diagram, split-comparison, cinematic-data) with zero boxed-legacy fallback."
+      ]
+    },
+    {
+      "id": "pacing-and-dead-air",
+      "label": "Semantic Beat Pacing & Dead Air Audit",
+      "status": "pass",
+      "details": [
+        "Zero dead air across 9 shots; beat range 5.07s-6.4s (avg 5.72s)."
       ]
     }
   ],
-  "aiAssistedReview": {
-    "rubric": [
+  "overallStatus": "PASS_WITH_WARNINGS",
+  "claimCoveragePct": 100,
+  "unsourcedClaims": [],
+  "pacingReport": {
+    "schemaVersion": "1.0",
+    "briefId": "cosmic-pilot-sun-vanish",
+    "totalDurationSec": 50.47,
+    "shotCount": 9,
+    "avgBeatSec": 5.72,
+    "maxBeatSec": 6.4,
+    "minBeatSec": 5.07,
+    "deadAirShotIds": [],
+    "beats": [
       {
-        "id": "story-intent",
-        "criterion": "Shot clearly communicates its narrative purpose and action",
-        "status": "pending",
-        "notes": "Pending frame/clip inspection."
+        "shotId": "s01_hook",
+        "template": "starfield-hook",
+        "layout": "full-bleed-hero",
+        "durationSec": 5.07,
+        "spokenStartMs": 107,
+        "spokenEndMs": 4867,
+        "leadingSilenceMs": 107,
+        "trailingSilenceMs": 200,
+        "hasDeadAir": false,
+        "captionTokens": 20
       },
       {
-        "id": "character-identity",
-        "criterion": "Character identity (outfit, hair, palette, proportions) stays consistent",
-        "status": "pending",
-        "notes": "Pending frame/clip inspection."
+        "shotId": "s02_light_delay",
+        "template": "light-travel",
+        "layout": "vertical-flow",
+        "durationSec": 6.1,
+        "spokenStartMs": 107,
+        "spokenEndMs": 5907,
+        "leadingSilenceMs": 107,
+        "trailingSilenceMs": 193,
+        "hasDeadAir": false,
+        "captionTokens": 19
       },
       {
-        "id": "prop-interaction",
-        "criterion": "Characters physically align with interaction anchors (no standing beside prop)",
-        "status": "pending",
-        "notes": "Pending frame/clip inspection."
+        "shotId": "s03_gravity_wave",
+        "template": "gravity-well",
+        "layout": "immersive-diagram",
+        "durationSec": 5.4,
+        "spokenStartMs": 107,
+        "spokenEndMs": 5187,
+        "leadingSilenceMs": 107,
+        "trailingSilenceMs": 213,
+        "hasDeadAir": false,
+        "captionTokens": 19
       },
       {
-        "id": "physics-cleanliness",
-        "criterion": "No foot sliding, clipping, mesh penetration, or floating",
-        "status": "pending",
-        "notes": "Pending frame/clip inspection."
+        "shotId": "s04_tangent_escape",
+        "template": "orbit-diagram",
+        "layout": "immersive-diagram",
+        "durationSec": 6.2,
+        "spokenStartMs": 107,
+        "spokenEndMs": 5967,
+        "leadingSilenceMs": 107,
+        "trailingSilenceMs": 233,
+        "hasDeadAir": false,
+        "captionTokens": 24
       },
       {
-        "id": "camera-purpose",
-        "criterion": "Camera framing serves the scene rather than artificial constant zoom",
-        "status": "pending",
-        "notes": "Pending frame/clip inspection."
+        "shotId": "s05_moon_reflected",
+        "template": "reflected-sunlight",
+        "layout": "split-comparison",
+        "durationSec": 5.7,
+        "spokenStartMs": 67,
+        "spokenEndMs": 5507,
+        "leadingSilenceMs": 67,
+        "trailingSilenceMs": 193,
+        "hasDeadAir": false,
+        "captionTokens": 21
       },
       {
-        "id": "lighting-consistency",
-        "criterion": "Lighting and shadow direction match scene mood across cuts",
-        "status": "pending",
-        "notes": "Pending frame/clip inspection."
+        "shotId": "s06_surface_freeze",
+        "template": "cutaway-layers",
+        "layout": "vertical-flow",
+        "durationSec": 5.43,
+        "spokenStartMs": 107,
+        "spokenEndMs": 5227,
+        "leadingSilenceMs": 107,
+        "trailingSilenceMs": 206,
+        "hasDeadAir": false,
+        "captionTokens": 21
       },
       {
-        "id": "depth-composition",
-        "criterion": "Foreground, midground, background, and fog create clear diorama depth",
-        "status": "pending",
-        "notes": "Pending frame/clip inspection."
+        "shotId": "s07_scale_context",
+        "template": "scale-compare",
+        "layout": "split-comparison",
+        "durationSec": 5.6,
+        "spokenStartMs": 107,
+        "spokenEndMs": 5387,
+        "leadingSilenceMs": 107,
+        "trailingSilenceMs": 213,
+        "hasDeadAir": false,
+        "captionTokens": 24
       },
       {
-        "id": "visual-variety",
-        "criterion": "No excessive repetition of frame poses, motion loops, or compositions",
-        "status": "pending",
-        "notes": "Pending frame/clip inspection."
+        "shotId": "s08_hydrothermal_life",
+        "template": "hydrothermal-ecosystem",
+        "layout": "immersive-diagram",
+        "durationSec": 5.57,
+        "spokenStartMs": 107,
+        "spokenEndMs": 5367,
+        "leadingSilenceMs": 107,
+        "trailingSilenceMs": 200,
+        "hasDeadAir": false,
+        "captionTokens": 21
       },
       {
-        "id": "caption-clearance",
-        "criterion": "Subtitles remain readable within safe zone without blocking faces/props",
-        "status": "pending",
-        "notes": "Pending frame/clip inspection."
-      },
-      {
-        "id": "spatial-audio-fit",
-        "criterion": "Ambience, SFX, score, and VO match environment scale and reverberation",
-        "status": "pending",
-        "notes": "Pending frame/clip inspection."
-      },
-      {
-        "id": "cut-continuity",
-        "criterion": "Entry/exit states and props stay continuous across adjacent shots",
-        "status": "pending",
-        "notes": "Pending frame/clip inspection."
-      },
-      {
-        "id": "silent-readability",
-        "criterion": "Key story beats remain understandable even with narration muted",
-        "status": "pending",
-        "notes": "Pending frame/clip inspection."
+        "shotId": "s09_payoff",
+        "template": "timeline-sweep",
+        "layout": "cinematic-data",
+        "durationSec": 6.4,
+        "spokenStartMs": 140,
+        "spokenEndMs": 6080,
+        "leadingSilenceMs": 140,
+        "trailingSilenceMs": 320,
+        "hasDeadAir": false,
+        "captionTokens": 20
       }
     ]
   },
@@ -157,6 +235,6 @@
     "status": "pending",
     "approvedBy": null,
     "approvedAt": null,
-    "notes": "Artistic & Narrative QA cannot auto-pass; requires user visual & audio review."
+    "notes": "Awaiting human review of V2 540x960 preview and phase8b-cosmic-pilot-review.zip."
   }
 }

@@ -19,3 +19,7 @@
 
 ### Gate C — Long-Form Validation (After Gate B Approval)
 - Original 5–8 min multi-chapter film reusing Gate B assets; validate incremental segment render cache resume, single-shot invalidation without re-rendering unrelated segments, continuity, wall time, cache hit rate, and output quality.
+
+## Phase 8A & 8B — Cosmic Explainer Style & Pilot Upgrade
+- **Phase 8A (`cosmic-explainer-v1`):** Offline `rea-video` reference study (`LICENSE_AUDIT.md`, zero `CC BY-NC` ingestion), 10-pillar Science Explainer Style DNA + multi-reference synthesis, Style Explorer preview, and `cosmic-pilot-sun-vanish` V1.
+- **Phase 8B (V2 Preview + Science Ledgers + Review Bundle Gate):** Native 9:16 multi-layout vertical composition (zero embedded 16:9 frame), `reflected-sunlight` and `hydrothermal-ecosystem` templates, NASA/NOAA/LIGO `source-ledger.json` & `claim-ledger.json` (100% verified claim coverage), dedicated `runSpaceExplainerQa`, YouTube Shorts caption safe zones, and mandatory Review Bundle ZIP (`out/review-bundles/<phase>-review.zip` + SHA-256 `manifest.json`) for every review milestone from Phase 8B onward.

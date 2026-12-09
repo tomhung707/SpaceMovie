@@ -8,17 +8,23 @@
 
 ## 1. Core Identity & Visual Language
 
-1. **Backdrop Depth Without Visual Clutter:**
+1. **Native Vertical & Landscape Composition (Phase 8B Rule):**
+   - **9:16 Portrait (`1080×1920` / `540×960`):** **NEVER** embed a small 16:9 `PlotFrame` rectangle inside a vertical canvas (unless explicitly requested via `layout: 'boxed-legacy'`). Compose directly across the full vertical cosmic canvas so hero celestial objects span 60–80% of usable width where appropriate.
+   - Rotate consecutive shots through distinct vertical layouts: `full-bleed-hero`, `vertical-flow`, `split-comparison`, `immersive-diagram`, `cinematic-data`.
+   - Maintain visual continuity across shots using `cosmicScene.continuity` (`persistBodyId`, `transitionMotion`, `focusTarget`).
+   - **YouTube Shorts UI Safe Zones (`1080×1920`):** Keep interactive diagram text/pills inside `x: 64..910, y: 150..1400` (avoiding right-hand Shorts buttons `x > 915` and bottom description/bar); keep karaoke captions strictly within `left: 72, right: 156, bottom: 295` and progress bar at `bottom: 145`.
+2. **Backdrop Depth Without Visual Clutter:**
    - Base sky: `#0E1438` (`paper`) with subtle deep radial gradient to `#070B1E` (`ink`) and subtle low-opacity layered elevation (`#182254`, `ground`).
    - Procedural starfield uses seeded PRNG (`shot.seed + index`) with crisp circular dots and sparse 4-point diamond glint stars—never `Math.random()`.
-2. **Flat Geometric Vector Clarity:**
-   - Zero heavy sketchy outlines or messy painterly noise. Celestial bodies use clean geometric circles, atmospheric translucent halos (`opacity: 0.14–0.28`), crisp flat terminator shading arcs, and subtle ring ellipses.
-3. **Typography & Kinetic Metric Hierarchy:**
-   - **One Hero Number Per Shot:** e.g., `8:20`, `149.6M km`, `30 km/s`, `-73°C`. Rendered large in high-contrast cream (`#FFF6E8`) with concise micro-unit label (`#4CC9F0` or `#8FA3CC`).
-   - **Crisp Callout Leaders:** Short hairline pointer lines (`#8FA3CC` / `#F5A623`) connecting label pills directly to the orbital path, planet, or tangent vector.
+3. **Flat Geometric Vector Clarity:**
+   - Zero heavy sketchy outlines or messy painterly noise. Celestial bodies use clean geometric circles, atmospheric translucent halos (`opacity: 0.14–0.28`), crisp flat terminator shading arcs, lunar craters, and basalt seafloor cutaway structures.
+4. **Typography, Vietnamese Numeric Formatting & Kinetic Metric Hierarchy:**
+   - **Vietnamese numbers consistently:** use `,` for decimals and `.` for thousands (`149,6 triệu km`, `1,39 triệu km`, `12.742 km`, `~29,78 km/s`).
+   - **Non-to-scale honesty:** Whenever planetary radii and orbital distances cannot fit 1:1 on screen, set `notToScaleLabel: "Minh họa không theo tỉ lệ"`.
+   - **One Hero Number Per Shot:** e.g., `8:20`, `149,6 triệu km`, `~29,78 km/s`. Rendered large in high-contrast cream (`#FFF6E8`) with concise micro-unit label (`#4CC9F0` or `#8FA3CC`).
    - **Subtitle Safe Zones (`@remotion/captions`):**
-     - `9:16` Shorts: keep interactive diagrams inside `y: 260..1380` so upper safe header and bottom karaoke captions (`bottom: 285px`) + progress bar never collide.
-     - `16:9` Landscape: keep primary diagram slightly above center or balanced cleanly so bottom `10%` cinematic subtitles never cross orbits or planet labels.
+     - `9:16` Shorts: karaoke captions inside `left: 72, right: 156, bottom: 295`, max 2 lines.
+     - `16:9` Landscape: keep primary diagram framed cleanly (`PlotFrame`) and bottom `15%` uncluttered for 1–2 line cinematic captions.
 
 ---
 
@@ -39,17 +45,23 @@
 
 ---
 
-## 3. Declarative Scene Templates (`CosmicSceneSpec`)
+## 3. Declarative Scene Templates (`CosmicSceneSpec` — 10 Templates)
 
-Shots using `style: "cosmic-explainer-v1"` stay lightweight and declarative via `shot.cosmicScene.template`:
-1. `starfield-hook` — Dramatic hero planet/star state flip, pulsing alert ring, oversized hook question/metric.
-2. `scale-compare` — Side-by-side proportion circles/bars, scale factor pill, ticked comparison ruler.
-3. `orbit-diagram` — Sun/planet circular/elliptical orbits, dotted trail, radial velocity or tangent-escape vector arrow.
-4. `light-travel` — Glowing emitter, receiving planet, animated photon dot stream, live elapsed timer readout.
-5. `gravity-well` — Concentric warped spacetime grid rings + curvature dip + force release pulse.
-6. `cutaway-layers` — Planet crust/mantle/core or thermal-retention cutaway showing subsurface heat pockets.
-7. `timeline-sweep` — Progressive horizontal timeline milestone markers (`8 phút`, `1 tuần`, `1 năm`, `Vĩnh viễn`) with sliding indicator.
-8. `fact-callout` — High-impact numeric statistic centerpiece + subtle optional `guide-probe-v1` telemetry sweep + clear takeaway badge.
+Shots using `style: "cosmic-explainer-v1"` stay lightweight and declarative via `shot.cosmicScene.template` + `shot.cosmicScene.layout`:
+1. `starfield-hook` — Dramatic hero star vanishing into dashed phantom outline, `00:00` timer, explicit thought-experiment tag.
+2. `scale-compare` — Stacked/split proportional comparison (`×109`), Vietnamese formatted diameters, zoomed planetary callout.
+3. `orbit-diagram` — Extinguished central focus, elliptical orbit curve, prominent straight **tangent velocity escape arrow** (`~29,78 km/s`).
+4. `light-travel` — Top emitter → vertical photon pulse beam (9:16) or horizontal (16:9) → receiving planet, interpolated `8:20` timer.
+5. `gravity-well` — Warped spacetime grid rings + radially expanding gravitational wave propagating at `c`.
+6. `reflected-sunlight` — Sun, Earth, and visibly drawn **Moon** with incident & reflected solar rays cutting off while Moon stays physically present in darkness.
+7. `cutaway-layers` — Planet crust/ice cover, deep insulated liquid ocean layer, and geothermal core cutaway.
+8. `hydrothermal-ecosystem` — Seafloor vertical cross-section showing abyssal darkness, volcanic vent chimney, rising mineral plume, chemosynthetic bacteria, and tubeworms.
+9. `timeline-sweep` — Vertical causal milestone spine (`9:16`) or horizontal timeline (`16:9`) tying cause → effect → payoff together.
+10. `fact-callout` — High-impact numeric statistic centerpiece + subtle optional `guide-probe-v1` telemetry sweep.
+
+## 5. Science Fact-Check & Review Bundle Gate (Phase 8B+)
+- Every script must ship verified `source-ledger.json`, `claim-ledger.json` (100% claim coverage, `0` unsourced quantitative claims), `science-factcheck-report.json`, and dedicated `runSpaceExplainerQa` (`qa-report.json`, `pacing-report.json`).
+- Every video review milestone must export a self-contained Review Bundle ZIP at `out/review-bundles/<phase>-review.zip` containing `preview*.mp4`, WebP contact sheets, ledgers/reports/JSONs, `README.md`, and SHA-256 `manifest.json` (never Full HD unapproved renders, `node_modules`, `.git`, `.venv*`, caches, or secrets).
 
 ---
 

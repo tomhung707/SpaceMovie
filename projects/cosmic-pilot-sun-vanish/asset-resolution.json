@@ -104,22 +104,6 @@
       "reason": "Matched verified asset in project registry."
     },
     {
-      "kind": "motion",
-      "requestedId": "scale-reveal",
-      "action": "reuse-exact",
-      "resolvedId": "scale-reveal",
-      "license": "ORIGINAL-INTERNAL",
-      "reason": "Matched verified asset in project registry."
-    },
-    {
-      "kind": "sfx",
-      "requestedId": "cosmic-scale-ping",
-      "action": "reuse-exact",
-      "resolvedId": "cosmic-scale-ping",
-      "license": "ORIGINAL-INTERNAL",
-      "reason": "Matched verified asset in project registry."
-    },
-    {
       "kind": "background",
       "requestedId": "gravity-grid",
       "action": "reuse-exact",
@@ -136,10 +120,26 @@
       "reason": "Matched verified asset in project registry."
     },
     {
+      "kind": "motion",
+      "requestedId": "scale-reveal",
+      "action": "reuse-exact",
+      "resolvedId": "scale-reveal",
+      "license": "ORIGINAL-INTERNAL",
+      "reason": "Matched verified asset in project registry."
+    },
+    {
       "kind": "sfx",
       "requestedId": "cosmic-pop",
       "action": "reuse-exact",
       "resolvedId": "cosmic-pop",
+      "license": "ORIGINAL-INTERNAL",
+      "reason": "Matched verified asset in project registry."
+    },
+    {
+      "kind": "sfx",
+      "requestedId": "cosmic-scale-ping",
+      "action": "reuse-exact",
+      "resolvedId": "cosmic-scale-ping",
       "license": "ORIGINAL-INTERNAL",
       "reason": "Matched verified asset in project registry."
     },

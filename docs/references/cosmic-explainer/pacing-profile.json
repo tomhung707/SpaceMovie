@@ -14,12 +14,20 @@
     ],
     "beatDurationSec": [
       3,
-      5.5
+      6.4
     ],
     "transitionOverlapFrames": 6,
     "wordsPerMinuteTarget": [
       135,
       165
-    ]
+    ],
+    "verifiedV2PilotMetrics": {
+      "totalDurationSec": 50.47,
+      "shotCount": 9,
+      "avgBeatSec": 5.72,
+      "deadAirShotCount": 0,
+      "leadingSilenceRangeMs": [67, 140],
+      "trailingSilenceRangeMs": [193, 320]
+    }
   }
 }
