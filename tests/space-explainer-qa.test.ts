@@ -55,11 +55,11 @@ test('Phase 8B Space Explainer ledgers parse cleanly and verify claim-to-source 
     claimLedger: claims,
   });
 
-  assert.equal(qa.rubric, 'space-explainer-v2');
+  assert.equal(qa.rubric, 'space-explainer-v3');
   assert.equal(qa.claimCoveragePct, 100);
   assert.deepEqual(qa.unsourcedClaims, []);
   assert.equal(qa.humanApproval.status, 'pending');
-  assert.equal(qa.explainerChecks.find((c) => c.id === 'visual-narration-match')?.status, 'pass');
+  assert.equal(qa.explainerChecks.find((c) => c.id === 'semantic-template-fitness')?.status, 'pass');
   assert.equal(
     qa.explainerChecks.find((c) => c.id === 'vertical-composition-and-safe-zone')?.status,
     'pass',

@@ -1,3 +1,4 @@
+import { createTikTokStyleCaptions, type Caption } from '@remotion/captions';
 import type { Brief } from '../../contracts/brief.schema.ts';
 import type { AudioRegistry, VisualRegistry } from '../../contracts/registry.schema.ts';
 import type { Storyboard } from '../../contracts/storyboard.schema.ts';
@@ -201,11 +202,38 @@ export function runProjectQa(input: {
     );
   }
   for (const shot of timeline.shots) {
-    const charLen = shot.captions.map((c) => c.text).join(' ').length;
-    if (charLen > 120) {
-      capWarns.push(
-        `Shot ${shot.id} has ${charLen} caption chars (>120); consider splitting into shorter sentences for mobile-safe box.`,
-      );
+    if ((timeline.captionMode ?? 'karaoke') === 'karaoke' && shot.captions.length > 0) {
+      const remotionCaptions: Caption[] = shot.captions.map((c, idx) => ({
+        text: idx === 0 ? c.text.trimStart() : ` ${c.text.trimStart()}`,
+        startMs: c.startMs,
+        endMs: c.endMs,
+        timestampMs: c.timestampMs,
+        confidence: c.confidence,
+      }));
+      const { pages } = createTikTokStyleCaptions({
+        captions: remotionCaptions,
+        combineTokensWithinMilliseconds: 1200,
+      });
+      for (let pIdx = 0; pIdx < pages.length; pIdx++) {
+        const page = pages[pIdx];
+        const cleanPageText = page.text.trim();
+        if (cleanPageText.length > 68) {
+          capErrors.push(
+            `Shot ${shot.id} caption page ${pIdx + 1} has ${cleanPageText.length} chars (>68), risking mobile safe-zone overflow.`,
+          );
+        } else if (cleanPageText.length > 46) {
+          capWarns.push(
+            `Shot ${shot.id} caption page ${pIdx + 1} has ${cleanPageText.length} chars (>46); consider tighter phrase phrasing.`,
+          );
+        }
+      }
+    } else {
+      const charLen = shot.captions.map((c) => c.text).join(' ').length;
+      if (charLen > 120) {
+        capWarns.push(
+          `Shot ${shot.id} has ${charLen} caption chars (>120); consider splitting into shorter sentences for mobile-safe box.`,
+        );
+      }
     }
   }
   checks.push({

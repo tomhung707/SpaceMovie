@@ -1,9 +1,12 @@
+import { createTikTokStyleCaptions, type Caption } from '@remotion/captions';
 import { z } from 'zod';
-import type { Brief } from '../../contracts/brief.schema.ts';
+import type { VoManifest } from '../../contracts/audio.schema.ts';
+import type { Brief, CosmicSceneSpec } from '../../contracts/brief.schema.ts';
 import type { AudioRegistry, VisualRegistry } from '../../contracts/registry.schema.ts';
 import type { Storyboard } from '../../contracts/storyboard.schema.ts';
 import { frameToMs } from '../../contracts/timebase.ts';
 import type { CompiledTimeline } from '../../contracts/timeline.schema.ts';
+import { COSMIC_PRONUNCIATION_MAP } from '../audio/tts/voices.ts';
 import { runProjectQa, type QaCheckResult, type QaReport } from './qa-runner.ts';
 
 export const SourceLedgerSchema = z.object({
@@ -56,6 +59,8 @@ export type ShotPacingAudit = {
   trailingSilenceMs: number;
   hasDeadAir: boolean;
   captionTokens: number;
+  captionPageCount: number;
+  maxPageChars: number;
 };
 
 export type SpaceExplainerPacingReport = {
@@ -72,7 +77,7 @@ export type SpaceExplainerPacingReport = {
 
 export type SpaceExplainerQaReport = {
   schemaVersion: '1.0';
-  rubric: 'space-explainer-v2';
+  rubric: 'space-explainer-v3';
   briefId: string;
   automatedChecks: QaReport;
   explainerChecks: QaCheckResult[];
@@ -80,6 +85,11 @@ export type SpaceExplainerQaReport = {
   claimCoveragePct: number;
   unsourcedClaims: string[];
   pacingReport: SpaceExplainerPacingReport;
+  aiReview: {
+    status: 'pending' | 'reviewed' | 'needs-fix';
+    disclaimer: string;
+    notes: string[];
+  };
   humanApproval: {
     status: 'pending' | 'approved' | 'changes-requested';
     approvedBy: string | null;
@@ -87,6 +97,44 @@ export type SpaceExplainerQaReport = {
     notes: string;
   };
 };
+
+const PLACEHOLDER_REGEX =
+  /\b(?:TODO|TBD|FIXME|LOREM|DEBUG|PLACEHOLDER|XXX|NaN|undefined)\b|\[INSERT/i;
+
+function normalizeNumericVariants(numStr: string): string[] {
+  const clean = numStr.trim();
+  const variants = new Set<string>([clean]);
+  variants.add(clean.replace(',', '.'));
+  variants.add(clean.replace('.', ','));
+  return [...variants];
+}
+
+function collectVisibleStrings(cs: CosmicSceneSpec): string[] {
+  const out: string[] = [];
+  if (cs.headline) out.push(cs.headline);
+  if (cs.sublabel) out.push(cs.sublabel);
+  if (cs.metricValue) out.push(cs.metricValue);
+  if (cs.metricUnit) out.push(cs.metricUnit);
+  if (cs.notToScaleLabel) out.push(cs.notToScaleLabel);
+  if (cs.calloutBadge) out.push(cs.calloutBadge);
+  for (const a of cs.annotations ?? []) {
+    out.push(a.label);
+    if (a.value) out.push(a.value);
+  }
+  for (const b of cs.bodies ?? []) {
+    out.push(b.label);
+    if (b.zoneNote) out.push(b.zoneNote);
+  }
+  if (cs.compareRatio) {
+    out.push(cs.compareRatio.leftLabel, cs.compareRatio.rightLabel, cs.compareRatio.leftValue, cs.compareRatio.rightValue);
+  }
+  if (cs.visualParams) {
+    for (const val of Object.values(cs.visualParams)) {
+      if (typeof val === 'string') out.push(val);
+    }
+  }
+  return out;
+}
 
 export function runSpaceExplainerQa(input: {
   brief: Brief;
@@ -96,6 +144,8 @@ export function runSpaceExplainerQa(input: {
   audioRegistry: AudioRegistry;
   sourceLedger: SourceLedger;
   claimLedger: ClaimLedger;
+  speechSettings?: Record<string, { pronunciationMap?: Record<string, string> }>;
+  voManifest?: VoManifest;
   compileTimeMs?: number;
 }): SpaceExplainerQaReport {
   const baseQa = runProjectQa({
@@ -111,8 +161,9 @@ export function runSpaceExplainerQa(input: {
   const briefShotById = new Map(input.brief.shots.map((s) => [s.id, s]));
   const compiledShots = input.timeline.shots;
   const sourceById = new Map(input.sourceLedger.sources.map((s) => [s.id, s]));
+  const claimById = new Map(input.claimLedger.claims.map((c) => [c.id, c]));
 
-  // 1. Hook in first 3 seconds & single central question narrative flow
+  // 1. Hook in first 3 seconds & cause-effect narrative flow
   const firstShot = compiledShots[0];
   const firstVo = input.timeline.voSpans[0];
   const hookStartMs = firstVo ? frameToMs(firstVo.globalStartFrame, input.timeline.fps) : 0;
@@ -138,13 +189,11 @@ export function runSpaceExplainerQa(input: {
           ],
   });
 
-  // 2. Science Claim Coverage & Zero Unsourced Claims
+  // 2. Bidirectional Science Claim Coverage & Source Ledger Grounding
   const unsourcedClaims: string[] = [];
-  const claimIds = new Set<string>();
   const claimedShots = new Set<string>();
 
   for (const claim of input.claimLedger.claims) {
-    claimIds.add(claim.id);
     if (claim.sourceIds.length === 0 || claim.sourceUrls.length === 0) {
       unsourcedClaims.push(`${claim.id}: missing sources`);
       continue;
@@ -158,10 +207,16 @@ export function runSpaceExplainerQa(input: {
       }
     }
     for (const shId of claim.shotIds) {
-      if (!briefShotById.has(shId)) {
+      const sh = briefShotById.get(shId);
+      if (!sh) {
         unsourcedClaims.push(`${claim.id}: references missing shot ${shId}`);
       } else {
         claimedShots.add(shId);
+        if (!sh.cosmicScene?.claimIds?.includes(claim.id)) {
+          unsourcedClaims.push(
+            `${claim.id}: maps to shot ${shId} in claimLedger, but shot cosmicScene.claimIds omits "${claim.id}".`,
+          );
+        }
       }
     }
   }
@@ -174,8 +229,13 @@ export function runSpaceExplainerQa(input: {
       continue;
     }
     for (const cid of refs) {
-      if (!claimIds.has(cid)) {
+      const claim = claimById.get(cid);
+      if (!claim) {
         missingShotClaims.push(`Shot ${sh.id} references unknown claimId ${cid}.`);
+      } else if (!claim.shotIds.includes(sh.id)) {
+        missingShotClaims.push(
+          `Shot ${sh.id} claims "${cid}" in cosmicScene.claimIds, but claimLedger.${cid}.shotIds omits "${sh.id}".`,
+        );
       }
     }
   }
@@ -186,17 +246,77 @@ export function runSpaceExplainerQa(input: {
   const scienceErrors = [...unsourcedClaims, ...missingShotClaims];
   explainerChecks.push({
     id: 'science-claim-coverage',
-    label: 'Science Claim Coverage & Source Ledger Grounding',
+    label: 'Bidirectional Science Claim Coverage & Source Grounding',
     status: scienceErrors.length > 0 || claimCoveragePct < 100 ? 'fail' : 'pass',
     details:
       scienceErrors.length > 0
         ? scienceErrors
         : [
-            `100% shot claim coverage across ${input.claimLedger.claims.length} verified claims and ${input.sourceLedger.sources.length} HTTP-200 canonical sources; 0 unsourced quantitative claims.`,
+            `100% bidirectional claim coverage across ${input.claimLedger.claims.length} verified claims and ${input.sourceLedger.sources.length} HTTP-200 canonical sources.`,
           ],
   });
 
-  // 3. Visual-to-Narration Semantic Match & Scale Disclaimers
+  // 3. On-Screen Quantitative Numbers & Arbitrary Illustration Guard
+  const quantErrors: string[] = [];
+  for (const sh of input.brief.shots) {
+    const cs = sh.cosmicScene;
+    if (!cs) continue;
+    const refs = (cs.claimIds ?? []).map((id) => claimById.get(id)).filter((c): c is NonNullable<typeof c> => Boolean(c));
+    const corpusParts: string[] = [];
+    for (const c of refs) {
+      corpusParts.push(c.statement, c.applicabilityConditions);
+      for (const sid of c.sourceIds) {
+        const src = sourceById.get(sid);
+        if (src) corpusParts.push(...src.factsSupported);
+      }
+    }
+    const corpus = corpusParts.join(' ');
+    const arbitraryNote = cs.visualParams?.arbitraryVisualNumberNote?.trim();
+
+    if (cs.compareRatio?.scaleFactor !== undefined && cs.compareRatio.showMultiplierBadge !== false) {
+      const factorStr = String(cs.compareRatio.scaleFactor);
+      const grounded = normalizeNumericVariants(factorStr).some((v) => corpus.includes(v));
+      if (!grounded && !arbitraryNote) {
+        quantErrors.push(
+          `Shot ${sh.id} displays ungrounded multiplier "×${factorStr}" without source backing or visualParams.arbitraryVisualNumberNote.`,
+        );
+      }
+    }
+
+    const screenTexts = [
+      cs.metricValue,
+      cs.calloutBadge,
+      cs.sublabel,
+      cs.headline,
+      cs.compareRatio?.leftValue,
+      cs.compareRatio?.rightValue,
+    ].filter((t): t is string => Boolean(t));
+
+    for (const txt of screenTexts) {
+      // Match significant numbers or clock formats (e.g. 465, 96, 93, 8:20, 149,6, 1.4e6). Ignore benign standalone ordinal digits like 'CO2'.
+      const matches = txt.replace(/\bCO2\b/gi, '').match(/\b\d+(?:[.,:]\d+)*\b/g) ?? [];
+      for (const num of matches) {
+        const variants = normalizeNumericVariants(num);
+        const grounded = variants.some((v) => corpus.includes(v));
+        if (!grounded && !arbitraryNote) {
+          quantErrors.push(
+            `Shot ${sh.id} displays quantitative figure "${num}" ("${txt}") not found in linked claims/sources and lacking arbitraryVisualNumberNote.`,
+          );
+        }
+      }
+    }
+  }
+  explainerChecks.push({
+    id: 'on-screen-numbers-and-sources',
+    label: 'On-Screen Quantitative Grounding & Multiplier Guard',
+    status: quantErrors.length > 0 ? 'fail' : 'pass',
+    details:
+      quantErrors.length > 0
+        ? quantErrors
+        : ['Every on-screen numeric figure and comparison factor traces to verified claims/sources or explicit arbitrary-illustration notes.'],
+  });
+
+  // 4. Visual-to-Narration Semantic Match, Template Fitness & Scale Disclaimers
   const visualMatchErrors: string[] = [];
   for (const sh of input.brief.shots) {
     const dialogue = (sh.dialogueText ?? '').toLowerCase();
@@ -205,7 +325,35 @@ export function runSpaceExplainerQa(input: {
       visualMatchErrors.push(`Shot ${sh.id} missing declarative cosmicScene.`);
       continue;
     }
-    if (dialogue.includes('mặt trăng')) {
+
+    const fullVisualText = collectVisibleStrings(cs).join(' ').toLowerCase();
+
+    // Never allow planetary cutaway for black hole shots
+    if ((dialogue.includes('hố đen') || dialogue.includes('chân trời sự kiện')) && cs.template === 'cutaway-layers') {
+      visualMatchErrors.push(
+        `Shot ${sh.id} describes black-hole physics but uses planetary cutaway-layers template.`,
+      );
+    }
+
+    // Never allow misleading planetary orbit diagram to depict a one-way event horizon
+    if (
+      dialogue.includes('chân trời sự kiện') &&
+      (dialogue.includes('bề mặt rắn') || dialogue.includes('không thoát') || dialogue.includes('không thể thoát')) &&
+      cs.template === 'orbit-diagram'
+    ) {
+      visualMatchErrors.push(
+        `Shot ${sh.id} depicts a one-way event horizon; use boundary-crossing instead of orbit-diagram.`,
+      );
+    }
+
+    // Disallow unexplained raw equations like c < v_esc in hook/visual
+    if (/\bc\s*<\s*v_esc\b|\bv_esc\b/i.test(fullVisualText) && !dialogue.includes('vận tốc thoát')) {
+      visualMatchErrors.push(
+        `Shot ${sh.id} displays raw physics notation ("${cs.metricValue ?? cs.headline}") without explaining it in narration.`,
+      );
+    }
+
+    if (dialogue.includes('mặt trăng') && !dialogue.includes('sao thổ') && !dialogue.includes('enceladus')) {
       const hasMoon =
         cs.template === 'reflected-sunlight' ||
         Boolean(cs.bodies?.some((b) => b.kind === 'moon'));
@@ -215,11 +363,13 @@ export function runSpaceExplainerQa(input: {
         );
       }
     }
+
     if (dialogue.includes('tiếp tuyến') && cs.template !== 'orbit-diagram') {
       visualMatchErrors.push(
         `Shot ${sh.id} explains tangential orbital departure but template is "${cs.template}" instead of "orbit-diagram".`,
       );
     }
+
     if (
       (dialogue.includes('hóa tổng hợp') || dialogue.includes('miệng phun thủy nhiệt')) &&
       cs.template !== 'hydrothermal-ecosystem'
@@ -228,28 +378,81 @@ export function runSpaceExplainerQa(input: {
         `Shot ${sh.id} explains hydrothermal chemosynthesis but template is "${cs.template}" instead of "hydrothermal-ecosystem".`,
       );
     }
+
+    if (dialogue.includes('bức xạ nhiệt') && (dialogue.includes('thoát') || dialogue.includes('giữ chặt')) && cs.template !== 'boundary-crossing') {
+      visualMatchErrors.push(
+        `Shot ${sh.id} explains radiation entering vs escaping/trapping across an atmosphere; use boundary-crossing.`,
+      );
+    }
+
     if (
-      ['starfield-hook', 'light-travel', 'gravity-well', 'orbit-diagram', 'reflected-sunlight', 'cutaway-layers', 'hydrothermal-ecosystem'].includes(
-        cs.template,
-      ) &&
+      (dialogue.includes('enceladus') || dialogue.includes('vành e')) &&
+      cs.template !== 'particle-field'
+    ) {
+      visualMatchErrors.push(
+        `Shot ${sh.id} discusses Enceladus / particle rings; use particle-field template.`,
+      );
+    }
+
+    if (
+      [
+        'starfield-hook',
+        'light-travel',
+        'gravity-well',
+        'orbit-diagram',
+        'reflected-sunlight',
+        'cutaway-layers',
+        'hydrothermal-ecosystem',
+        'boundary-crossing',
+        'dual-clock',
+        'tidal-deformation',
+        'particle-field',
+      ].includes(cs.template) &&
       !cs.notToScaleLabel?.trim()
     ) {
       visualMatchErrors.push(
-        `Schematic shot ${sh.id} (${cs.template}) should display cosmicScene.notToScaleLabel ("Minh họa không theo tỉ lệ").`,
+        `Schematic shot ${sh.id} (${cs.template}) must display cosmicScene.notToScaleLabel ("Minh họa không theo tỉ lệ").`,
       );
     }
   }
   explainerChecks.push({
-    id: 'visual-narration-match',
-    label: 'Visual-to-Narration Match & Non-To-Scale Disclaimers',
+    id: 'semantic-template-fitness',
+    label: 'Semantic Template Fitness & Visual-to-Narration Match',
     status: visualMatchErrors.length > 0 ? 'fail' : 'pass',
     details:
       visualMatchErrors.length > 0
         ? visualMatchErrors
-        : ['Moon reflection, orbital tangent, hydrothermal seafloor ecosystem, and scale disclaimers all match narration cleanly.'],
+        : ['All templates match physical/scientific semantics cleanly (no cutaway black holes, no orbital event-horizon misuse, no unexplained symbols).'],
   });
 
-  // 4. Native Vertical Layouts & YouTube Shorts UI Safe Zone
+  // 5. No Placeholder or Debug Labels
+  const placeholderErrors: string[] = [];
+  if (PLACEHOLDER_REGEX.test(input.brief.title)) {
+    placeholderErrors.push(`Brief title contains debug/placeholder token: "${input.brief.title}"`);
+  }
+  for (const sh of input.brief.shots) {
+    const texts = [
+      sh.dialogueText ?? '',
+      ...(sh.cosmicScene ? collectVisibleStrings(sh.cosmicScene) : []),
+    ];
+    for (const txt of texts) {
+      const m = PLACEHOLDER_REGEX.exec(txt);
+      if (m) {
+        placeholderErrors.push(`Shot ${sh.id} contains debug/placeholder token "${m[0]}" in "${txt}".`);
+      }
+    }
+  }
+  explainerChecks.push({
+    id: 'no-placeholder-or-debug-labels',
+    label: 'Zero Placeholder or Debug Labels',
+    status: placeholderErrors.length > 0 ? 'fail' : 'pass',
+    details:
+      placeholderErrors.length > 0
+        ? placeholderErrors
+        : ['No TODO/TBD/FIXME/DEBUG/placeholder/NaN/undefined strings found in brief or scene specs.'],
+  });
+
+  // 6. Native Vertical Layouts & YouTube Shorts UI Safe Zone Diversity
   const layoutErrors: string[] = [];
   const layoutsUsed = new Set<string>();
   const isPortrait = input.timeline.width < input.timeline.height;
@@ -288,10 +491,12 @@ export function runSpaceExplainerQa(input: {
           ],
   });
 
-  // 5. Pacing & Dead Air Audit (using real aligned caption timestamps)
+  // 7. Page-Level Caption Safe Zone, Monotonic Sync & Pacing Audit
   const beats: ShotPacingAudit[] = [];
   const deadAirShotIds: string[] = [];
   const pacingWarns: string[] = [];
+  const captionPageErrors: string[] = [];
+  const captionPageWarns: string[] = [];
 
   for (const sh of compiledShots) {
     const durationMs = frameToMs(sh.localDurationFrames, input.timeline.fps);
@@ -309,6 +514,37 @@ export function runSpaceExplainerQa(input: {
     if (durationMs > 8500) {
       pacingWarns.push(`Shot ${sh.id} exceeds 8.5s (${(durationMs / 1000).toFixed(2)}s); consider splitting beat.`);
     }
+
+    let captionPageCount = 0;
+    let maxPageChars = 0;
+    if (sh.captions.length > 0) {
+      const remotionCaptions: Caption[] = sh.captions.map((c, idx) => ({
+        text: idx === 0 ? c.text.trimStart() : ` ${c.text.trimStart()}`,
+        startMs: c.startMs,
+        endMs: c.endMs,
+        timestampMs: c.timestampMs,
+        confidence: c.confidence,
+      }));
+      const { pages } = createTikTokStyleCaptions({
+        captions: remotionCaptions,
+        combineTokensWithinMilliseconds: 1200,
+      });
+      captionPageCount = pages.length;
+      for (let pIdx = 0; pIdx < pages.length; pIdx++) {
+        const p = pages[pIdx];
+        const len = p.text.trim().length;
+        maxPageChars = Math.max(maxPageChars, len);
+        if (!Number.isFinite(p.startMs) || !Number.isFinite(p.durationMs) || p.durationMs <= 0) {
+          captionPageErrors.push(`Shot ${sh.id} caption page ${pIdx + 1} has invalid duration (${p.durationMs}ms).`);
+        }
+        if (len > 68) {
+          captionPageErrors.push(`Shot ${sh.id} caption page ${pIdx + 1} has ${len} chars (>68 limit).`);
+        } else if (len > 46) {
+          captionPageWarns.push(`Shot ${sh.id} caption page ${pIdx + 1} has ${len} chars (>46 advisory).`);
+        }
+      }
+    }
+
     beats.push({
       shotId: sh.id,
       template: sh.cosmicScene?.template ?? 'fallback',
@@ -320,8 +556,60 @@ export function runSpaceExplainerQa(input: {
       trailingSilenceMs: Math.round(trailingSilenceMs),
       hasDeadAir,
       captionTokens: sh.captions.length,
+      captionPageCount,
+      maxPageChars,
     });
   }
+
+  explainerChecks.push({
+    id: 'caption-pages-safe-zone',
+    label: 'Page-Level Caption Safe Zone & Sync Continuity',
+    status: captionPageErrors.length > 0 ? 'fail' : captionPageWarns.length > 0 ? 'warn' : 'pass',
+    details:
+      captionPageErrors.length > 0
+        ? captionPageErrors
+        : captionPageWarns.length > 0
+          ? captionPageWarns
+          : [
+              `Verified ${beats.reduce((s, b) => s + b.captionPageCount, 0)} rendered karaoke pages cleanly (max ${Math.max(0, ...beats.map((b) => b.maxPageChars))} chars/page <= 46).`,
+            ],
+  });
+
+  // 8. Pronunciation Coverage & Alignment Token Integrity
+  const pronErrors: string[] = [];
+  const defaultTerms = new Set(Object.keys(COSMIC_PRONUNCIATION_MAP).map((k) => k.toLowerCase()));
+  for (const sh of input.brief.shots) {
+    const dlg = sh.dialogueText ?? '';
+    if (!dlg.trim() || sh.silent) continue;
+    const customMap = input.speechSettings?.[sh.id]?.pronunciationMap ?? {};
+    const customTerms = new Set(Object.keys(customMap).map((k) => k.toLowerCase()));
+    const foreignTokens = dlg.match(/\b(?:Enceladus|CO2|NASA|NOAA|LIGO|ISS|AU)\b/g) ?? [];
+    for (const term of foreignTokens) {
+      const lower = term.toLowerCase();
+      if (!defaultTerms.has(lower) && !customTerms.has(lower)) {
+        pronErrors.push(
+          `Shot ${sh.id} uses foreign/technical token "${term}" without an entry in COSMIC_PRONUNCIATION_MAP or speech-settings.json.`,
+        );
+      }
+    }
+    if (input.voManifest) {
+      const utt = input.voManifest.utterances.find((u) => u.shotId === sh.id);
+      if (!utt) {
+        pronErrors.push(`Missing synthesized utterance in voManifest for spoken shot ${sh.id}.`);
+      } else if (utt.captions.length === 0) {
+        pronErrors.push(`Zero forced-aligned tokens for shot ${sh.id}.`);
+      }
+    }
+  }
+  explainerChecks.push({
+    id: 'pronunciation-and-sync',
+    label: 'Vietnamese Pronunciation Map & Forced Alignment Integrity',
+    status: pronErrors.length > 0 ? 'fail' : 'pass',
+    details:
+      pronErrors.length > 0
+        ? pronErrors
+        : ['All foreign/scientific tokens have registered Vietnamese pronunciations and aligned captions.'],
+  });
 
   const durations = beats.map((b) => b.durationSec);
   const pacingReport: SpaceExplainerPacingReport = {
@@ -361,7 +649,7 @@ export function runSpaceExplainerQa(input: {
 
   return {
     schemaVersion: '1.0',
-    rubric: 'space-explainer-v2',
+    rubric: 'space-explainer-v3',
     briefId: input.brief.id,
     automatedChecks: baseQa,
     explainerChecks,
@@ -369,11 +657,17 @@ export function runSpaceExplainerQa(input: {
     claimCoveragePct,
     unsourcedClaims,
     pacingReport,
+    aiReview: {
+      status: 'pending',
+      disclaimer:
+        'Automated safe-zone, schema, and semantic ledger checks pass deterministically, but do not substitute for AI visual inspection or human approval.',
+      notes: [],
+    },
     humanApproval: {
       status: 'pending',
       approvedBy: null,
       approvedAt: null,
-      notes: 'Awaiting human review of V2 540x960 preview and phase8b-cosmic-pilot-review.zip.',
+      notes: 'Awaiting human review of preview video and Review Bundle ZIP.',
     },
   };
 }

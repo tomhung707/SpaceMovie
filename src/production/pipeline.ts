@@ -1,0 +1,910 @@
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { performance } from 'node:perf_hooks';
+import { VoManifestSchema } from '../../contracts/audio.schema.ts';
+import { BriefSchema, type Brief } from '../../contracts/brief.schema.ts';
+import { AudioRegistrySchema, VisualRegistrySchema } from '../../contracts/registry.schema.ts';
+import { generateVoManifest } from '../../scripts/audio/manifest.ts';
+import { createReviewBundleZip } from '../../scripts/qa/package-review-bundle.ts';
+import { resolveProjectAssets } from '../brief/asset-resolver.ts';
+import { buildStoryboard } from '../compiler/storyboard-builder.ts';
+import { compileTimeline } from '../compiler/timeline-compiler.ts';
+import {
+  ClaimLedgerSchema,
+  runSpaceExplainerQa,
+  SourceLedgerSchema,
+} from '../qa/space-explainer-qa.ts';
+import { extractMotionContacts } from '../visual/motions/contacts.ts';
+import {
+  canSkipStage,
+  hashFileIfExists,
+  loadOrCreateProductionState,
+  recordStageCompletion,
+  saveProductionState,
+  stableHash,
+  writeFileAtomic,
+  type ProductionState,
+} from './checkpoint.ts';
+import { buildVideoContactSheet } from './contact-sheet.ts';
+import { generatePublishPackage } from './publish-package.ts';
+
+const DEFAULT_CHROME = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
+
+export interface ProductionStageOptions {
+  root?: string;
+  projectDir: string;
+  outDir?: string;
+  force?: boolean;
+  allowFailQa?: boolean;
+  concurrency?: number;
+}
+
+export function resolveOutDir(root: string, projectId: string, outOverride?: string): string {
+  if (outOverride) return path.resolve(root, outOverride);
+  return path.resolve(root, projectId === 'cosmic-pilot-sun-vanish' ? 'out/cosmic-pilot-short' : `out/${projectId}`);
+}
+
+export function resolvePreviewNames(projectId: string): { video: string; sheet: string } {
+  switch (projectId) {
+    case 'cosmic-ep02-black-hole':
+      return { video: 'video02-preview.mp4', sheet: 'video02-contact-sheet.webp' };
+    case 'cosmic-ep03-saturn-rings':
+      return { video: 'video03-preview.mp4', sheet: 'video03-contact-sheet.webp' };
+    case 'cosmic-ep04-venus-heat':
+      return { video: 'video04-preview.mp4', sheet: 'video04-contact-sheet.webp' };
+    case 'cosmic-pilot-sun-vanish':
+      return { video: 'pilot-v2-polished-preview.mp4', sheet: 'pilot-v2-contact-sheet.webp' };
+    default:
+      return { video: 'preview.mp4', sheet: 'contact-sheet.webp' };
+  }
+}
+
+function readJson(p: string): unknown {
+  return JSON.parse(fs.readFileSync(p, 'utf8'));
+}
+
+function loadRegistries(root: string) {
+  const visualRegistry = VisualRegistrySchema.parse(
+    readJson(path.join(root, 'assets/visual.registry.json')),
+  );
+  const audioRegistry = AudioRegistrySchema.parse(
+    readJson(path.join(root, 'assets/audio.registry.json')),
+  );
+  return { visualRegistry, audioRegistry };
+}
+
+function readSpeechSettingsIfPresent(projectDir: string): Record<string, { pronunciationMap?: Record<string, string> }> {
+  const p = path.join(projectDir, 'speech-settings.json');
+  if (!fs.existsSync(p)) return {};
+  return readJson(p) as Record<string, { pronunciationMap?: Record<string, string> }>;
+}
+
+function toRel(root: string, absPath: string): string {
+  return path.relative(root, absPath).replace(/\\/g, '/');
+}
+
+export function initProject(options: {
+  root?: string;
+  projectDir: string;
+  topic: string;
+  title?: string;
+}): { projectDir: string; createdFiles: string[] } {
+  const root = options.root ?? process.cwd();
+  const projectDir = path.resolve(root, options.projectDir);
+  const projectId = path.basename(projectDir);
+  const title = options.title ?? options.topic;
+  fs.mkdirSync(projectDir, { recursive: true });
+
+  const createdFiles: string[] = [];
+  const ensureFile = (name: string, content: string) => {
+    const p = path.join(projectDir, name);
+    if (!fs.existsSync(p)) {
+      writeFileAtomic(p, content);
+      createdFiles.push(toRel(root, p));
+    }
+  };
+
+  ensureFile(
+    'script.md',
+    `# ${title}\n\n- **Project:** \`${projectId}\`\n- **Format:** YouTube Shorts \`1080×1920\`, \`30 FPS\`\n- **Câu hỏi trung tâm:** *${options.topic}*\n\n> Offline brief mode: populate \`brief.json\`, \`source-ledger.json\`, and \`claim-ledger.json\`, then run \`npm.cmd run produce -- run ${toRel(root, projectDir)}\`.\n`,
+  );
+
+  ensureFile(
+    'source-ledger.json',
+    `${JSON.stringify(
+      {
+        schemaVersion: '1.0',
+        projectId,
+        verifiedAt: new Date().toISOString().slice(0, 10),
+        sources: [
+          {
+            id: 'SRC-NASA-PRIMARY',
+            publisher: 'NASA Science',
+            title: options.topic,
+            url: 'https://science.nasa.gov/',
+            httpStatus: 200,
+            factsSupported: [`Replace with verified NASA/ESA/NOAA facts for: ${options.topic}`],
+          },
+        ],
+      },
+      null,
+      2,
+    )}\n`,
+  );
+
+  ensureFile(
+    'claim-ledger.json',
+    `${JSON.stringify(
+      {
+        schemaVersion: '1.0',
+        projectId,
+        claims: [
+          {
+            id: 'CL-01',
+            statement: `Verified core statement for: ${options.topic}`,
+            category: 'scientific-fact',
+            sourceIds: ['SRC-NASA-PRIMARY'],
+            sourceUrls: ['https://science.nasa.gov/'],
+            applicabilityConditions: 'Update applicability conditions before production run.',
+            confidence: 'high',
+            shotIds: ['s01_hook', 's02_mechanism', 's03_payoff'],
+          },
+        ],
+      },
+      null,
+      2,
+    )}\n`,
+  );
+
+  const briefTemplate = BriefSchema.parse({
+    schemaVersion: '2.0',
+    id: projectId,
+    title,
+    width: 1080,
+    height: 1920,
+    fps: 30,
+    seed: 910,
+    style: 'cosmic-explainer-v1',
+    timingSource: 'aligned-vo',
+    captionMode: 'karaoke',
+    showProgressBar: true,
+    showTitleBanner: false,
+    caption: {
+      fontFamily: 'Segoe UI, Arial, sans-serif',
+      fontSize: 54,
+      color: '#FFF6E8',
+      highlight: '#F5A623',
+      outline: '#070B1E',
+      outlineWidth: 8,
+      lineSpacing: 1.24,
+      maxLines: 2,
+      safeZone: 'mobile-9x16',
+    },
+    shots: [
+      {
+        id: 's01_hook',
+        chapterId: 'ch01_hook',
+        narrativePurpose: `3-second curiosity hook introducing ${options.topic}`,
+        background: 'deep-space',
+        character: 'cosmic-probe',
+        motion: 'pulse-callout',
+        expression: 'surprised',
+        camera: 'push',
+        transitionIn: { type: 'cut', overlapFrames: 0 },
+        role: 'narrator',
+        voiceId: 'narrator-vi-explainer',
+        dialogueText: `${title}`,
+        events: [],
+        editing: { trimVoSilence: true, leadInMs: 80, tailOutMs: 140, cameraMotif: 'establish' },
+        audioCues: { ambience: 'deep-space-bed', scoreMood: 'cosmic-curiosity-bed', cinematicSfx: [{ id: 'cosmic-whoosh', frame: 2, volume: 0.54 }] },
+        cosmicScene: {
+          template: 'starfield-hook',
+          layout: 'full-bleed-hero',
+          headline: title.toUpperCase().slice(0, 72),
+          notToScaleLabel: 'Minh họa không theo tỉ lệ',
+          claimIds: ['CL-01'],
+          showGuideProbe: false,
+          bodies: [{ id: 'primary-body', label: options.topic.slice(0, 48), kind: 'planet', color: '#F5A623', radiusPct: 28 }],
+        },
+      },
+      {
+        id: 's02_mechanism',
+        chapterId: 'ch01_hook',
+        narrativePurpose: 'Explain core physical mechanism',
+        background: 'gravity-grid',
+        character: 'cosmic-probe',
+        motion: 'orbit',
+        expression: 'focused',
+        camera: 'static',
+        transitionIn: { type: 'fade', overlapFrames: 6 },
+        role: 'narrator',
+        voiceId: 'narrator-vi-explainer',
+        dialogueText: 'Cơ chế vật lý quyết định hiện tượng này.',
+        events: [],
+        editing: { trimVoSilence: true, leadInMs: 80, tailOutMs: 140 },
+        audioCues: { ambience: 'deep-space-bed', scoreMood: 'cosmic-curiosity-bed', cinematicSfx: [{ id: 'cosmic-pop', frame: 6, volume: 0.54 }] },
+        cosmicScene: {
+          template: 'gravity-well',
+          layout: 'immersive-diagram',
+          headline: 'CƠ CHẾ VẬT LÝ',
+          notToScaleLabel: 'Minh họa không theo tỉ lệ',
+          claimIds: ['CL-01'],
+          showGuideProbe: false,
+        },
+      },
+      {
+        id: 's03_payoff',
+        chapterId: 'ch02_payoff',
+        narrativePurpose: 'Answer central question concisely',
+        background: 'deep-space',
+        character: 'cosmic-probe',
+        motion: 'orbit',
+        expression: 'happy',
+        camera: 'pull',
+        transitionIn: { type: 'fade', overlapFrames: 6 },
+        role: 'narrator',
+        voiceId: 'narrator-vi-explainer',
+        dialogueText: 'Tóm lại, nguyên lý tự nhiên lý giải trọn vẹn câu hỏi ban đầu.',
+        events: [],
+        editing: { trimVoSilence: true, leadInMs: 100, tailOutMs: 220 },
+        audioCues: { ambience: 'deep-space-bed', scoreMood: 'cosmic-curiosity-bed', cinematicSfx: [{ id: 'cosmic-scale-ping', frame: 6, volume: 0.56 }] },
+        cosmicScene: {
+          template: 'timeline-sweep',
+          layout: 'cinematic-data',
+          headline: 'KẾT LUẬN',
+          claimIds: ['CL-01'],
+          showGuideProbe: false,
+        },
+      },
+    ],
+  });
+
+  ensureFile('brief.json', `${JSON.stringify(briefTemplate, null, 2)}\n`);
+  const state = loadOrCreateProductionState(projectDir, projectId);
+  saveProductionState(projectDir, state);
+  createdFiles.push(toRel(root, path.join(projectDir, 'production-state.json')));
+  return { projectDir, createdFiles };
+}
+
+export function validateProject(options: ProductionStageOptions) {
+  const root = options.root ?? process.cwd();
+  const projectDir = path.resolve(root, options.projectDir);
+  const t0 = performance.now();
+  const brief = BriefSchema.parse(readJson(path.join(projectDir, 'brief.json')));
+  const sourceLedger = SourceLedgerSchema.parse(readJson(path.join(projectDir, 'source-ledger.json')));
+  const claimLedger = ClaimLedgerSchema.parse(readJson(path.join(projectDir, 'claim-ledger.json')));
+  const { visualRegistry, audioRegistry } = loadRegistries(root);
+  const state = loadOrCreateProductionState(projectDir, brief.id);
+  const inputHash = stableHash({ brief, sourceLedger, claimLedger });
+
+  if (!options.force && canSkipStage(state, 'validate', inputHash, root)) {
+    return { brief, sourceLedger, claimLedger, visualRegistry, audioRegistry, state, cacheStatus: 'hit' as const };
+  }
+
+  const assetResolution = resolveProjectAssets(brief, visualRegistry, audioRegistry);
+  if (!assetResolution.okForProduction) {
+    throw new Error(`Asset resolution failed for ${brief.id}`);
+  }
+  state.status = 'script-ready';
+  recordStageCompletion(state, 'validate', {
+    inputHash,
+    wallMs: performance.now() - t0,
+    cacheStatus: 'miss',
+    outputs: [
+      toRel(root, path.join(projectDir, 'brief.json')),
+      toRel(root, path.join(projectDir, 'source-ledger.json')),
+      toRel(root, path.join(projectDir, 'claim-ledger.json')),
+    ],
+  });
+  saveProductionState(projectDir, state);
+  return { brief, sourceLedger, claimLedger, visualRegistry, audioRegistry, state, cacheStatus: 'miss' as const };
+}
+
+export function planProjectAssets(options: ProductionStageOptions) {
+  const root = options.root ?? process.cwd();
+  const projectDir = path.resolve(root, options.projectDir);
+  const brief = BriefSchema.parse(readJson(path.join(projectDir, 'brief.json')));
+  const { visualRegistry, audioRegistry } = loadRegistries(root);
+  const state = loadOrCreateProductionState(projectDir, brief.id);
+  const t0 = performance.now();
+  const inputHash = stableHash({
+    shots: brief.shots.map((s) => ({
+      id: s.id,
+      style: brief.style,
+      character: s.character,
+      background: s.background,
+      motion: s.motion,
+      voiceId: s.voiceId,
+      audioCues: s.audioCues,
+      template: s.cosmicScene?.template,
+    })),
+  });
+
+  if (!options.force && canSkipStage(state, 'asset-plan', inputHash, root)) {
+    return { skipped: true, cacheStatus: 'hit' as const };
+  }
+
+  const resolution = resolveProjectAssets(brief, visualRegistry, audioRegistry);
+  const resolutionPath = path.join(projectDir, 'asset-resolution.json');
+  writeFileAtomic(resolutionPath, `${JSON.stringify(resolution, null, 2)}\n`);
+
+  const planPath = path.join(projectDir, 'asset-plan.json');
+  const templates = [...new Set(brief.shots.map((s) => s.cosmicScene?.template).filter(Boolean))];
+  const visualAssets = [...new Set([
+    brief.style,
+    ...brief.shots.flatMap((s) => [s.character, s.background]),
+  ])];
+  const audioAssets = [...new Set(
+    brief.shots.flatMap((s) => [
+      s.voiceId,
+      s.audioCues?.ambience,
+      s.audioCues?.scoreMood,
+      ...(s.audioCues?.cinematicSfx?.map((c) => c.id) ?? []),
+    ]).filter((x): x is string => Boolean(x)),
+  )];
+  writeFileAtomic(
+    planPath,
+    `${JSON.stringify(
+      {
+        schemaVersion: '1.0',
+        projectId: brief.id,
+        status: resolution.okForProduction ? 'ready-for-production' : 'blocked',
+        stylePack: brief.style,
+        reusedTemplates: templates,
+        newTemplatesRequired: [],
+        reusedVisualAssets: visualAssets,
+        newVisualAssetsRequired: [],
+        reusedAudioAssets: audioAssets,
+        newAudioAssetsRequired: [],
+      },
+      null,
+      2,
+    )}\n`,
+  );
+
+  recordStageCompletion(state, 'asset-plan', {
+    inputHash,
+    wallMs: performance.now() - t0,
+    cacheStatus: 'miss',
+    outputs: [toRel(root, resolutionPath), toRel(root, planPath)],
+  });
+  saveProductionState(projectDir, state);
+  return { skipped: false, cacheStatus: 'miss' as const, resolution };
+}
+
+export async function synthesizeProjectSpeech(options: ProductionStageOptions) {
+  const root = options.root ?? process.cwd();
+  const projectDir = path.resolve(root, options.projectDir);
+  const briefPath = path.join(projectDir, 'brief.json');
+  const brief = BriefSchema.parse(readJson(briefPath));
+  const speechSettings = readSpeechSettingsIfPresent(projectDir);
+  const state = loadOrCreateProductionState(projectDir, brief.id);
+  const inputHash = stableHash({
+    shots: brief.shots.map((s) => ({
+      id: s.id,
+      dialogueText: s.dialogueText,
+      voiceId: s.voiceId,
+      role: s.role,
+      silent: s.silent,
+    })),
+    speechSettings,
+  });
+
+  const voManifestPath = path.join(projectDir, 'vo.manifest.json');
+  if (!options.force && canSkipStage(state, 'speech', inputHash, root)) {
+    const manifest = VoManifestSchema.parse(readJson(voManifestPath));
+    return { manifest, synthCacheHits: manifest.utterances.length, alignCacheHits: manifest.utterances.length, wallMs: 0, cacheStatus: 'hit' as const };
+  }
+
+  process.env.HF_HUB_OFFLINE = '1';
+  const t0 = performance.now();
+  const { manifest, stats } = await generateVoManifest({
+    briefFile: briefPath,
+    backend: 'onnx',
+    candidate: 'faster-base',
+  });
+  const wallMs = performance.now() - t0;
+  const synthCacheHits = stats.shots.filter((s) => s.synthesisCache === 'hit').length;
+  const alignCacheHits = stats.shots.filter((s) => s.alignmentCache === 'hit').length;
+
+  recordStageCompletion(state, 'speech', {
+    inputHash,
+    wallMs,
+    cacheStatus: synthCacheHits === stats.shots.length && stats.shots.length > 0 ? 'hit' : 'miss',
+    outputs: [toRel(root, voManifestPath)],
+  });
+  saveProductionState(projectDir, state);
+  return { manifest, synthCacheHits, alignCacheHits, wallMs, cacheStatus: 'miss' as const };
+}
+
+export function compileAndMixProject(options: ProductionStageOptions) {
+  const root = options.root ?? process.cwd();
+  const projectDir = path.resolve(root, options.projectDir);
+  const brief = BriefSchema.parse(readJson(path.join(projectDir, 'brief.json')));
+  const outDir = resolveOutDir(root, brief.id, options.outDir);
+  const voManifestPath = path.join(projectDir, 'vo.manifest.json');
+  const voManifest = VoManifestSchema.parse(readJson(voManifestPath));
+  const { visualRegistry, audioRegistry } = loadRegistries(root);
+  const state = loadOrCreateProductionState(projectDir, brief.id);
+
+  const audioMasterWav = path.join(root, 'public/audio', brief.id, 'master.wav');
+  const audioMasterM4a = path.join(outDir, 'master-audio.m4a');
+  const storyboardPath = path.join(projectDir, 'storyboard.json');
+  const timelinePath = path.join(projectDir, 'timeline.json');
+  const propsPath = path.join(outDir, 'render-props.json');
+  const mixReportPath = path.join(outDir, 'mix-report.json');
+  const srtPath = path.join(outDir, 'subtitles.srt');
+
+  const inputHash = stableHash({
+    brief,
+    voManifestHash: hashFileIfExists(voManifestPath),
+  });
+
+  if (
+    !options.force &&
+    canSkipStage(state, 'compile', inputHash, root) &&
+    canSkipStage(state, 'mix', inputHash, root)
+  ) {
+    return {
+      storyboard: readJson(storyboardPath),
+      timeline: readJson(timelinePath),
+      compileTimeMs: 0,
+      mixWallMs: 0,
+      cacheStatus: 'hit' as const,
+      outDir,
+    };
+  }
+
+  fs.mkdirSync(outDir, { recursive: true });
+  fs.mkdirSync(path.dirname(audioMasterWav), { recursive: true });
+
+  const tCompile0 = performance.now();
+  const storyboard = buildStoryboard(brief, voManifest);
+  writeFileAtomic(storyboardPath, `${JSON.stringify(storyboard, null, 2)}\n`);
+  const timeline = compileTimeline(storyboard, {
+    contactExtractor: extractMotionContacts,
+    visualRegistry,
+    audioRegistry,
+  });
+  writeFileAtomic(timelinePath, `${JSON.stringify(timeline, null, 2)}\n`);
+  const compileTimeMs = Number((performance.now() - tCompile0).toFixed(2));
+  recordStageCompletion(state, 'compile', {
+    inputHash,
+    wallMs: compileTimeMs,
+    cacheStatus: 'miss',
+    outputs: [toRel(root, storyboardPath), toRel(root, timelinePath)],
+  });
+
+  const tMix0 = performance.now();
+  const mixRaw = execFileSync(
+    process.execPath,
+    [
+      path.join(root, 'scripts/audio/mix-cinematic.ts'),
+      timelinePath,
+      audioMasterWav,
+      '--aac',
+      audioMasterM4a,
+      '--stems',
+      path.join(outDir, 'stems'),
+      '--subtitles',
+      path.join(outDir, 'subtitles'),
+    ],
+    { encoding: 'utf8' },
+  );
+  const mixWallMs = Math.round(performance.now() - tMix0);
+  writeFileAtomic(mixReportPath, mixRaw);
+  writeFileAtomic(
+    propsPath,
+    `${JSON.stringify({ timeline, masterAudioPath: `audio/${brief.id}/master.wav` }, null, 2)}\n`,
+  );
+  recordStageCompletion(state, 'mix', {
+    inputHash,
+    wallMs: mixWallMs,
+    cacheStatus: 'miss',
+    outputs: [
+      toRel(root, audioMasterWav),
+      toRel(root, audioMasterM4a),
+      toRel(root, mixReportPath),
+      toRel(root, propsPath),
+      toRel(root, srtPath),
+    ],
+  });
+  saveProductionState(projectDir, state);
+
+  return { storyboard, timeline, compileTimeMs, mixWallMs, cacheStatus: 'miss' as const, outDir };
+}
+
+export function runProjectSpaceQa(options: ProductionStageOptions) {
+  const root = options.root ?? process.cwd();
+  const projectDir = path.resolve(root, options.projectDir);
+  const brief = BriefSchema.parse(readJson(path.join(projectDir, 'brief.json')));
+  const sourceLedger = SourceLedgerSchema.parse(readJson(path.join(projectDir, 'source-ledger.json')));
+  const claimLedger = ClaimLedgerSchema.parse(readJson(path.join(projectDir, 'claim-ledger.json')));
+  const storyboard = buildStoryboard(
+    brief,
+    fs.existsSync(path.join(projectDir, 'vo.manifest.json'))
+      ? VoManifestSchema.parse(readJson(path.join(projectDir, 'vo.manifest.json')))
+      : undefined,
+  );
+  const timeline = readJson(path.join(projectDir, 'timeline.json')) as ReturnType<typeof compileTimeline>;
+  const { visualRegistry, audioRegistry } = loadRegistries(root);
+  const speechSettings = readSpeechSettingsIfPresent(projectDir);
+  const voManifest = fs.existsSync(path.join(projectDir, 'vo.manifest.json'))
+    ? VoManifestSchema.parse(readJson(path.join(projectDir, 'vo.manifest.json')))
+    : undefined;
+  const state = loadOrCreateProductionState(projectDir, brief.id);
+
+  const inputHash = stableHash({
+    briefHash: hashFileIfExists(path.join(projectDir, 'brief.json')),
+    timelineHash: hashFileIfExists(path.join(projectDir, 'timeline.json')),
+    sourceHash: hashFileIfExists(path.join(projectDir, 'source-ledger.json')),
+    claimHash: hashFileIfExists(path.join(projectDir, 'claim-ledger.json')),
+  });
+
+  const qaPath = path.join(projectDir, 'qa-report.json');
+  const pacingPath = path.join(projectDir, 'pacing-report.json');
+  if (!options.force && canSkipStage(state, 'qa', inputHash, root)) {
+    const existing = readJson(qaPath) as ReturnType<typeof runSpaceExplainerQa>;
+    return { qa: existing, cacheStatus: 'hit' as const };
+  }
+
+  const t0 = performance.now();
+  const qa = runSpaceExplainerQa({
+    brief,
+    storyboard,
+    timeline,
+    visualRegistry,
+    audioRegistry,
+    sourceLedger,
+    claimLedger,
+    speechSettings,
+    voManifest,
+  });
+  writeFileAtomic(qaPath, `${JSON.stringify(qa, null, 2)}\n`);
+  writeFileAtomic(pacingPath, `${JSON.stringify(qa.pacingReport, null, 2)}\n`);
+
+  recordStageCompletion(state, 'qa', {
+    inputHash,
+    wallMs: performance.now() - t0,
+    cacheStatus: 'miss',
+    outputs: [toRel(root, qaPath), toRel(root, pacingPath)],
+  });
+  if (qa.overallStatus === 'FAIL') {
+    state.status = 'qa-failed';
+    state.lastError = 'Space Explainer QA failed';
+  }
+  saveProductionState(projectDir, state);
+  return { qa, cacheStatus: 'miss' as const };
+}
+
+export function renderProjectPreview(options: ProductionStageOptions) {
+  const root = options.root ?? process.cwd();
+  const projectDir = path.resolve(root, options.projectDir);
+  const brief = BriefSchema.parse(readJson(path.join(projectDir, 'brief.json')));
+  const outDir = resolveOutDir(root, brief.id, options.outDir);
+  const names = resolvePreviewNames(brief.id);
+  const previewPath = path.join(outDir, names.video);
+  const sheetPath = path.join(outDir, names.sheet);
+  const propsPath = path.join(outDir, 'render-props.json');
+  const state = loadOrCreateProductionState(projectDir, brief.id);
+
+  const inputHash = stableHash({
+    propsHash: hashFileIfExists(propsPath),
+    masterWavHash: hashFileIfExists(path.join(root, 'public/audio', brief.id, 'master.wav')),
+  });
+
+  let previewWallMs = 0;
+  let previewCache: 'hit' | 'miss' = 'hit';
+
+  if (options.force || !canSkipStage(state, 'preview', inputHash, root)) {
+    state.status = 'rendering';
+    saveProductionState(projectDir, state);
+
+    const t0 = performance.now();
+    const args = [
+      'remotion',
+      'render',
+      'src/index.ts',
+      'Demo',
+      previewPath,
+      '--props',
+      propsPath,
+      '--scale=0.5',
+      `--concurrency=${options.concurrency ?? 1}`,
+    ];
+    if (fs.existsSync(DEFAULT_CHROME)) {
+      args.push(`--browser-executable=${DEFAULT_CHROME}`);
+    }
+    execFileSync('npx.cmd', args, { cwd: root, stdio: 'inherit', shell: true });
+    previewWallMs = Math.round(performance.now() - t0);
+    previewCache = 'miss';
+    recordStageCompletion(state, 'preview', {
+      inputHash,
+      wallMs: previewWallMs,
+      cacheStatus: 'miss',
+      outputs: [toRel(root, previewPath)],
+    });
+  } else {
+    previewWallMs = state.stages.preview?.wallMs ?? 0;
+  }
+
+  const sheetHash = stableHash({
+    previewHash: hashFileIfExists(previewPath),
+  });
+  if (options.force || !canSkipStage(state, 'contact-sheet', sheetHash, root)) {
+    const timeline = readJson(path.join(projectDir, 'timeline.json')) as ReturnType<typeof compileTimeline>;
+    const tSheet0 = performance.now();
+    buildVideoContactSheet({
+      root,
+      timeline,
+      videoPath: previewPath,
+      outSheetPath: sheetPath,
+    });
+    recordStageCompletion(state, 'contact-sheet', {
+      inputHash: sheetHash,
+      wallMs: performance.now() - tSheet0,
+      cacheStatus: 'miss',
+      outputs: [toRel(root, sheetPath)],
+    });
+  }
+
+  if (state.status !== 'qa-failed' && state.status !== 'approved' && state.status !== 'master-rendered') {
+    state.status = 'awaiting-approval';
+  }
+  saveProductionState(projectDir, state);
+
+  return {
+    previewPath,
+    sheetPath,
+    previewBytes: fs.statSync(previewPath).size,
+    previewWallMs,
+    cacheStatus: previewCache,
+  };
+}
+
+export function buildProjectPublishPackage(options: ProductionStageOptions) {
+  const root = options.root ?? process.cwd();
+  const projectDir = path.resolve(root, options.projectDir);
+  const brief = BriefSchema.parse(readJson(path.join(projectDir, 'brief.json')));
+  const outDir = resolveOutDir(root, brief.id, options.outDir);
+  const sourceLedger = SourceLedgerSchema.parse(readJson(path.join(projectDir, 'source-ledger.json')));
+  const { visualRegistry, audioRegistry } = loadRegistries(root);
+  const timeline = readJson(path.join(projectDir, 'timeline.json')) as ReturnType<typeof compileTimeline>;
+  const state = loadOrCreateProductionState(projectDir, brief.id);
+
+  const inputHash = stableHash({
+    briefHash: hashFileIfExists(path.join(projectDir, 'brief.json')),
+    sourceHash: hashFileIfExists(path.join(projectDir, 'source-ledger.json')),
+    srtHash: hashFileIfExists(path.join(outDir, 'subtitles.srt')),
+    approval: state.approval,
+  });
+
+  const metaPath = path.join(projectDir, 'publish-package/metadata.json');
+  if (!options.force && canSkipStage(state, 'publish-package', inputHash, root)) {
+    return { metadata: readJson(metaPath), cacheStatus: 'hit' as const };
+  }
+
+  const t0 = performance.now();
+  const { metadata } = generatePublishPackage({
+    root,
+    projectDir,
+    outDir,
+    brief,
+    sourceLedger,
+    visualRegistry,
+    audioRegistry,
+    durationSec: Number((timeline.totalFrames / timeline.fps).toFixed(2)),
+    productionState: state,
+  });
+
+  recordStageCompletion(state, 'publish-package', {
+    inputHash,
+    wallMs: performance.now() - t0,
+    cacheStatus: 'miss',
+    outputs: [
+      toRel(root, metaPath),
+      toRel(root, path.join(projectDir, 'publish-package/description.txt')),
+      toRel(root, path.join(projectDir, 'publish-package/credits-and-licenses.md')),
+    ],
+  });
+  saveProductionState(projectDir, state);
+  return { metadata, cacheStatus: 'miss' as const };
+}
+
+export async function runFullProduction(options: ProductionStageOptions) {
+  const root = options.root ?? process.cwd();
+  const projectDir = path.resolve(root, options.projectDir);
+  const tAll0 = performance.now();
+
+  const valRes = validateProject(options);
+  planProjectAssets(options);
+  const speechRes = await synthesizeProjectSpeech(options);
+  const mixRes = compileAndMixProject(options);
+  const qaRes = runProjectSpaceQa(options);
+
+  if (qaRes.qa.overallStatus === 'FAIL' && !options.allowFailQa) {
+    throw new Error(`QA failed for ${valRes.brief.id}: check ${toRel(root, path.join(projectDir, 'qa-report.json'))}`);
+  }
+
+  const prevRes = renderProjectPreview(options);
+  const pubRes = buildProjectPublishPackage(options);
+
+  const state = loadOrCreateProductionState(projectDir, valRes.brief.id);
+  const voManifest = VoManifestSchema.parse(readJson(path.join(projectDir, 'vo.manifest.json')));
+  const timeline = readJson(path.join(projectDir, 'timeline.json')) as ReturnType<typeof compileTimeline>;
+  const previewSec = Number((prevRes.previewWallMs / 1000).toFixed(2));
+  const benchmark = {
+    schemaVersion: '2.0',
+    version: 'phase10',
+    projectId: valRes.brief.id,
+    shots: timeline.shots.length,
+    totalFrames: timeline.totalFrames,
+    fps: timeline.fps,
+    totalDurationSec: Number((timeline.totalFrames / timeline.fps).toFixed(2)),
+    voUtterances: voManifest.utterances.length,
+    sfxCues: timeline.sfxCues.length,
+    synthCacheHits: speechRes.synthCacheHits,
+    alignCacheHits: speechRes.alignCacheHits,
+    synthCacheHitRate: Number((speechRes.synthCacheHits / Math.max(1, voManifest.utterances.length)).toFixed(3)),
+    alignCacheHitRate: Number((speechRes.alignCacheHits / Math.max(1, voManifest.utterances.length)).toFixed(3)),
+    audioSynthWallMs: Math.round(speechRes.wallMs),
+    compileTimeMs: mixRes.compileTimeMs,
+    mixWallMs: mixRes.mixWallMs,
+    previewRender540x960Sec: previewSec,
+    previewBytes: prevRes.previewBytes,
+    totalWallMs: Math.round(performance.now() - tAll0),
+    qaStatus: qaRes.qa.overallStatus,
+    claimCoveragePct: qaRes.qa.claimCoveragePct,
+    humanApprovalStatus: state.approval.status,
+    shotTimingsSec: qaRes.qa.pacingReport.beats,
+  };
+  writeFileAtomic(path.join(projectDir, 'benchmark.json'), `${JSON.stringify(benchmark, null, 2)}\n`);
+
+  return { benchmark, qa: qaRes.qa, state, publishPackage: pubRes.metadata };
+}
+
+export function approveProjectPreview(options: {
+  root?: string;
+  projectDir: string;
+  approvedBy: string;
+  notes?: string;
+  outDir?: string;
+}): ProductionState {
+  const root = options.root ?? process.cwd();
+  const projectDir = path.resolve(root, options.projectDir);
+  const brief = BriefSchema.parse(readJson(path.join(projectDir, 'brief.json')));
+  const outDir = resolveOutDir(root, brief.id, options.outDir);
+  const previewPath = path.join(outDir, resolvePreviewNames(brief.id).video);
+  const previewHash = hashFileIfExists(previewPath);
+  if (!previewHash) {
+    throw new Error(`Cannot approve ${brief.id}: preview video missing at ${previewPath}`);
+  }
+
+  const qaPath = path.join(projectDir, 'qa-report.json');
+  if (fs.existsSync(qaPath)) {
+    const qa = readJson(qaPath) as {
+      overallStatus?: string;
+      humanApproval?: { status: string; approvedBy: string | null; approvedAt: string | null; notes: string };
+    };
+    if (qa.overallStatus === 'FAIL') {
+      throw new Error(`Cannot approve ${brief.id}: automated QA overallStatus is FAIL`);
+    }
+    qa.humanApproval = {
+      status: 'approved',
+      approvedBy: options.approvedBy,
+      approvedAt: new Date().toISOString(),
+      notes: options.notes ?? 'Approved via studio CLI.',
+    };
+    writeFileAtomic(qaPath, `${JSON.stringify(qa, null, 2)}\n`);
+  }
+
+  const state = loadOrCreateProductionState(projectDir, brief.id);
+  state.approval = {
+    status: 'approved',
+    approvedBy: options.approvedBy,
+    approvedAt: new Date().toISOString(),
+    previewHash,
+    notes: options.notes ?? 'Approved via studio CLI.',
+  };
+  state.status = 'approved';
+  saveProductionState(projectDir, state);
+  buildProjectPublishPackage({ root, projectDir, outDir: options.outDir, force: true });
+  return state;
+}
+
+export function assertMasterRenderAllowed(state: ProductionState, currentPreviewHash: string | null): void {
+  if (state.approval.status !== 'approved') {
+    throw new Error(
+      `Master render blocked for "${state.projectId}": humanApproval status is "${state.approval.status}". Run approve first.`,
+    );
+  }
+  if (!currentPreviewHash || state.approval.previewHash !== currentPreviewHash) {
+    throw new Error(
+      `Master render blocked for "${state.projectId}": preview has changed since approval (expected ${state.approval.previewHash}, got ${currentPreviewHash}). Re-approve updated preview first.`,
+    );
+  }
+}
+
+export function renderProjectMaster(options: ProductionStageOptions) {
+  const root = options.root ?? process.cwd();
+  const projectDir = path.resolve(root, options.projectDir);
+  const brief = BriefSchema.parse(readJson(path.join(projectDir, 'brief.json')));
+  const outDir = resolveOutDir(root, brief.id, options.outDir);
+  const previewPath = path.join(outDir, resolvePreviewNames(brief.id).video);
+  const propsPath = path.join(outDir, 'render-props.json');
+  const state = loadOrCreateProductionState(projectDir, brief.id);
+  const currentPreviewHash = hashFileIfExists(previewPath);
+  assertMasterRenderAllowed(state, currentPreviewHash);
+
+  const masterPath = path.join(outDir, `${brief.id}-1080x1920.mp4`);
+  const t0 = performance.now();
+  const args = [
+    'remotion',
+    'render',
+    'src/index.ts',
+    'Demo',
+    masterPath,
+    '--props',
+    propsPath,
+    `--concurrency=${options.concurrency ?? 1}`,
+  ];
+  if (fs.existsSync(DEFAULT_CHROME)) {
+    args.push(`--browser-executable=${DEFAULT_CHROME}`);
+  }
+  execFileSync('npx.cmd', args, { cwd: root, stdio: 'inherit', shell: true });
+  const wallMs = Math.round(performance.now() - t0);
+
+  recordStageCompletion(state, 'master', {
+    inputHash: currentPreviewHash!,
+    wallMs,
+    cacheStatus: 'miss',
+    outputs: [toRel(root, masterPath)],
+  });
+  state.status = 'master-rendered';
+  saveProductionState(projectDir, state);
+  buildProjectPublishPackage({ root, projectDir, outDir: options.outDir, force: true });
+  return { masterPath, masterBytes: fs.statSync(masterPath).size, wallMs };
+}
+
+export function packageProjectBundle(options: {
+  root?: string;
+  projectDir: string;
+  zipPath: string;
+  phase: string;
+  outDir?: string;
+}) {
+  const root = options.root ?? process.cwd();
+  const projectDir = path.resolve(root, options.projectDir);
+  const brief = BriefSchema.parse(readJson(path.join(projectDir, 'brief.json')));
+  const outDir = resolveOutDir(root, brief.id, options.outDir);
+  const names = resolvePreviewNames(brief.id);
+  const pyExe = path.join(root, '.venv-audio/Scripts/python.exe');
+  const commitHash = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
+
+  const candidates = [
+    { archiveName: names.video, sourcePath: path.join(outDir, names.video) },
+    { archiveName: names.sheet, sourcePath: path.join(outDir, names.sheet) },
+    { archiveName: 'script.md', sourcePath: path.join(projectDir, 'script.md') },
+    { archiveName: 'brief.json', sourcePath: path.join(projectDir, 'brief.json') },
+    { archiveName: 'source-ledger.json', sourcePath: path.join(projectDir, 'source-ledger.json') },
+    { archiveName: 'claim-ledger.json', sourcePath: path.join(projectDir, 'claim-ledger.json') },
+    { archiveName: 'science-factcheck-report.json', sourcePath: path.join(projectDir, 'science-factcheck-report.json') },
+    { archiveName: 'qa-report.json', sourcePath: path.join(projectDir, 'qa-report.json') },
+    { archiveName: 'pacing-report.json', sourcePath: path.join(projectDir, 'pacing-report.json') },
+    { archiveName: 'benchmark.json', sourcePath: path.join(projectDir, 'benchmark.json') },
+    { archiveName: 'subtitles.srt', sourcePath: path.join(outDir, 'subtitles.srt') },
+    { archiveName: 'publish-package/metadata.json', sourcePath: path.join(projectDir, 'publish-package/metadata.json') },
+    { archiveName: 'publish-package/description.txt', sourcePath: path.join(projectDir, 'publish-package/description.txt') },
+    { archiveName: 'publish-package/credits-and-licenses.md', sourcePath: path.join(projectDir, 'publish-package/credits-and-licenses.md') },
+  ].filter((c) => fs.existsSync(c.sourcePath));
+
+  return createReviewBundleZip({
+    zipPath: path.resolve(root, options.zipPath),
+    commitHash,
+    phase: options.phase,
+    readmeMarkdown: `# ${brief.title}\n\n- Project: ${brief.id}\n- Commit: ${commitHash}\n`,
+    items: candidates,
+    pythonExe: fs.existsSync(pyExe) ? pyExe : 'python',
+  });
+}

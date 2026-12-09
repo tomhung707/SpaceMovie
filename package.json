@@ -13,6 +13,7 @@
     "still": "remotion still src/index.ts Demo out/still.png --frame=100 --browser-executable=\"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe\"",
     "qa:keyframes": "node scripts/qa/render-keyframes.mjs projects/demo/timeline.json out/qa-keyframes",
     "qa:report": "node scripts/qa/run-qa.ts",
+    "produce": "node scripts/production/studio-cli.ts",
     "runner": "node scripts/runner/codex-runner.ts",
     "ref:analyze": "node scripts/reference/run-reference-pipeline.ts",
     "brief:generate": "node scripts/reference/generate-brief.ts",
