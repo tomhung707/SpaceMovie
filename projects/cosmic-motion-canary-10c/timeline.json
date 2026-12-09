@@ -1,0 +1,762 @@
+{
+  "schemaVersion": "2.0",
+  "briefId": "cosmic-motion-canary-10c",
+  "title": "Phase 10C Motion Canary — TomHưng Host",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "totalFrames": 240,
+  "totalDurationMs": 8000,
+  "style": "cosmic-motion-v1",
+  "timingSource": "synthetic",
+  "captionStyle": {
+    "fontFamily": "Segoe UI, Arial, sans-serif",
+    "fontSize": 52,
+    "color": "#FFF6E8",
+    "highlight": "#FFD42A",
+    "outline": "#061821",
+    "outlineWidth": 7
+  },
+  "captionMode": "off",
+  "showProgressBar": false,
+  "showTitleBanner": false,
+  "motionTimeline": {
+    "runtimeVersion": "cosmic-motion-1.1.0",
+    "creativeDirectionPlan": {
+      "schemaVersion": "1.0",
+      "briefId": "cosmic-motion-canary-10c",
+      "archetype": "discovery",
+      "centralQuestion": "TomHưng tương tác trực tiếp với Trái Đất và Mặt Trời như thế nào?",
+      "hookPromise": "TomHưng chỉ hướng chính xác, cầm mô hình và dẫn camera xuyên qua cổng sáng",
+      "closingTakeaway": "Chuyển động nhân vật, camera và chữ gắn kết liên tục theo một khung tham chiếu",
+      "beats": [
+        {
+          "beatId": "canary_b1_arrive",
+          "startFrame": 0,
+          "endFrame": 60,
+          "narrativePurpose": "TomHưng chào khán giả và định vị Trái Đất làm tâm điểm",
+          "scienceClaimIds": [],
+          "expectedTakeaway": "Trái Đất nằm trong hệ tọa độ thế giới cùng nhân vật",
+          "heroObject": "earth-hero",
+          "focalTarget": "earth-hero",
+          "compositionFamily": "character-led-opening",
+          "characterId": "tomhung-cosmic-v1",
+          "facing": "three-quarter-right",
+          "emotion": "excited",
+          "motion": "brand-signature",
+          "gestureTarget": "earth-hero",
+          "cameraAction": "follow-target -> earth-hero",
+          "transitionIntent": "cut",
+          "colorAndLighting": "discovery",
+          "expectedVisualPayoff": "TomHưng hướng tay đúng về phía Trái Đất"
+        },
+        {
+          "beatId": "canary_b2_portal",
+          "startFrame": 0,
+          "endFrame": 135,
+          "narrativePurpose": "Mở cổng iris từ Mặt Trời để chuyển tiêu điểm và phản ứng",
+          "scienceClaimIds": [],
+          "expectedTakeaway": "Chuyển cảnh liên tục bảo toàn nhân vật và đọc rõ tiếng Việt",
+          "heroObject": "sun-target",
+          "focalTarget": "sun-target",
+          "compositionFamily": "character-reaction-closeup",
+          "characterId": "tomhung-cosmic-v1",
+          "facing": "front",
+          "emotion": "surprised",
+          "motion": "surprise",
+          "lookAtTarget": "sun-target",
+          "cameraAction": "push-in to sun-target corona",
+          "transitionIntent": "iris-portal overlap 15 frames",
+          "colorAndLighting": "light",
+          "expectedVisualPayoff": "TomHưng ngạc nhiên cạnh nhật hoa Mặt Trời rực rỡ"
+        }
+      ]
+    },
+    "layers": [
+      {
+        "id": "stars",
+        "depth": 0.16,
+        "opacity": 1
+      },
+      {
+        "id": "nebula",
+        "depth": 0.42,
+        "opacity": 0.9
+      },
+      {
+        "id": "world",
+        "depth": 1,
+        "opacity": 1
+      },
+      {
+        "id": "foreground",
+        "depth": 1.32,
+        "opacity": 0.9
+      }
+    ],
+    "sharedObjects": [
+      {
+        "id": "tomhung-host",
+        "kind": "tomhung-cosmic-v1",
+        "label": "TomHưng",
+        "layerId": "world",
+        "position": {
+          "x": 310,
+          "y": 1030
+        },
+        "pivot": {
+          "x": 0,
+          "y": 0
+        },
+        "anchor": {
+          "x": 0,
+          "y": 0
+        },
+        "baseRadius": 125,
+        "rotationDeg": 0,
+        "scale": 1,
+        "opacity": 1,
+        "tomhungStates": [
+          {
+            "frame": 0,
+            "facing": "three-quarter-right",
+            "emotion": "excited",
+            "motion": "brand-signature",
+            "lookAtObjectId": "earth-hero",
+            "motionBlendFrames": 8,
+            "brandSignatureVariant": "crown-bounce"
+          },
+          {
+            "frame": 34,
+            "facing": "three-quarter-right",
+            "emotion": "explaining",
+            "motion": "point-right",
+            "lookAtObjectId": "earth-hero",
+            "gestureTargetObjectId": "earth-hero",
+            "motionBlendFrames": 8
+          },
+          {
+            "frame": 82,
+            "facing": "three-quarter-right",
+            "emotion": "excited",
+            "motion": "fly",
+            "lookAtObjectId": "sun-target",
+            "motionBlendFrames": 8
+          }
+        ]
+      },
+      {
+        "id": "earth-hero",
+        "kind": "earth",
+        "label": "Trái Đất",
+        "layerId": "world",
+        "position": {
+          "x": 700,
+          "y": 820
+        },
+        "pivot": {
+          "x": 0,
+          "y": 0
+        },
+        "anchor": {
+          "x": 0,
+          "y": 0
+        },
+        "baseRadius": 165,
+        "rotationDeg": 0,
+        "scale": 1,
+        "opacity": 1,
+        "breathing": {
+          "amplitude": 0.02,
+          "periodSec": 5
+        }
+      },
+      {
+        "id": "sun-target",
+        "kind": "sun",
+        "label": "Mặt Trời",
+        "layerId": "world",
+        "position": {
+          "x": 1620,
+          "y": 720
+        },
+        "pivot": {
+          "x": 0,
+          "y": 0
+        },
+        "anchor": {
+          "x": 0,
+          "y": 0
+        },
+        "baseRadius": 215,
+        "rotationDeg": 0,
+        "scale": 1,
+        "opacity": 1,
+        "breathing": {
+          "amplitude": 0.024,
+          "periodSec": 4
+        }
+      }
+    ],
+    "cameraTrack": [],
+    "globalEvents": []
+  },
+  "shots": [
+    {
+      "id": "c01_host_and_earth",
+      "index": 0,
+      "narrativePurpose": "TomHưng crown-bounce greeting, points accurately at Trái Đất while camera shifts cleanly",
+      "localDurationFrames": 120,
+      "globalStartFrame": 0,
+      "globalEndFrame": 120,
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "orbit",
+      "expression": "happy",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed"
+      },
+      "camera": "wide",
+      "motionScene": {
+        "sceneGroupId": "canary-10c-earth",
+        "compositionFamily": "character-led-opening",
+        "colorMood": "discovery",
+        "objects": [
+          {
+            "id": "earth-hero",
+            "kind": "earth",
+            "layerId": "world",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 90,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "isHero": true
+          },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "world",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 90,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 310,
+                  "y": 1030
+                },
+                {
+                  "frame": 80,
+                  "x": 360,
+                  "y": 1020,
+                  "easing": "ease-in-out"
+                },
+                {
+                  "frame": 119,
+                  "x": 460,
+                  "y": 1010,
+                  "easing": "monotone"
+                }
+              ]
+            }
+          }
+        ],
+        "cameraTrack": [
+          {
+            "frame": 0,
+            "zoom": 1.12,
+            "zoomSpace": "log",
+            "rotationDeg": 0,
+            "targetObjectId": "earth-hero",
+            "targetOffset": {
+              "x": -110,
+              "y": 60
+            },
+            "easing": "ease-in-out"
+          },
+          {
+            "frame": 72,
+            "zoom": 1.05,
+            "zoomSpace": "log",
+            "rotationDeg": 0,
+            "targetObjectId": "earth-hero",
+            "targetOffset": {
+              "x": -40,
+              "y": 40
+            },
+            "easing": "ease-in-out"
+          },
+          {
+            "frame": 119,
+            "zoom": 1,
+            "zoomSpace": "log",
+            "rotationDeg": 0,
+            "targetObjectId": "earth-hero",
+            "targetOffset": {
+              "x": -20,
+              "y": 40
+            },
+            "easing": "ease-in-out"
+          }
+        ],
+        "textCues": [
+          {
+            "id": "canary10c-title",
+            "text": "TOMHƯNG · VŨ TRỤ",
+            "subtext": "Điều hướng & Chỉ mục tiêu",
+            "role": "title",
+            "startFrame": 0,
+            "endFrame": 110,
+            "space": "screen",
+            "x": 540,
+            "y": 240,
+            "align": "middle",
+            "fontSize": 56,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "canary10c-earth",
+            "text": "Trái Đất",
+            "role": "callout",
+            "startFrame": 16,
+            "endFrame": 88,
+            "space": "world-anchored",
+            "anchorObjectId": "earth-hero",
+            "x": 45,
+            "y": -230,
+            "align": "start",
+            "fontSize": 36,
+            "animation": "clip-wipe",
+            "leaderLine": {
+              "enabled": true,
+              "style": "solid-elbow",
+              "targetOffset": {
+                "x": 55,
+                "y": -55
+              }
+            }
+          }
+        ],
+        "beats": [
+          {
+            "id": "b1",
+            "startFrame": 0,
+            "endFrame": 56,
+            "label": "TomHưng chào & vương miện nảy",
+            "focusObjectId": "tomhung-host"
+          },
+          {
+            "id": "b2",
+            "startFrame": 56,
+            "endFrame": 120,
+            "label": "Chỉ mục tiêu Trái Đất -> hướng Mặt Trời",
+            "focusObjectId": "earth-hero"
+          }
+        ],
+        "motionEvents": [
+          {
+            "id": "e1",
+            "type": "character-reaction",
+            "characterEvent": "crown-bounce",
+            "frame": 4,
+            "intensity": 0.72
+          },
+          {
+            "id": "e2",
+            "type": "scientific-interaction",
+            "characterEvent": "character-interact",
+            "frame": 36,
+            "intensity": 0.65
+          }
+        ]
+      },
+      "seed": 109,
+      "captions": [],
+      "contactEvents": [
+        {
+          "type": "tomhung-crown-bounce",
+          "localFrame": 4,
+          "intensity": 0.1134
+        },
+        {
+          "type": "tomhung-interact",
+          "localFrame": 36,
+          "intensity": 0.11212500000000002
+        }
+      ]
+    },
+    {
+      "id": "c02_sun_portal_handoff",
+      "index": 1,
+      "narrativePurpose": "Continuous iris-portal transition to Sun corona with TomHưng reaction and unified dwell pass",
+      "localDurationFrames": 135,
+      "globalStartFrame": 105,
+      "globalEndFrame": 240,
+      "transitionIn": {
+        "type": "iris-portal",
+        "overlapFrames": 15
+      },
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "orbit",
+      "expression": "surprised",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed"
+      },
+      "camera": "push",
+      "motionScene": {
+        "sceneGroupId": "canary-10c-sun",
+        "compositionFamily": "character-reaction-closeup",
+        "colorMood": "light",
+        "objects": [
+          {
+            "id": "earth-hero",
+            "kind": "earth",
+            "layerId": "world",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 90,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "isHero": false,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                }
+              ]
+            }
+          },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "world",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 90,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "tomhungStates": [
+              {
+                "frame": 0,
+                "facing": "front",
+                "emotion": "surprised",
+                "motion": "surprise",
+                "lookAtObjectId": "sun-target",
+                "motionBlendFrames": 8
+              }
+            ],
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 1270,
+                  "y": 1100
+                },
+                {
+                  "frame": 28,
+                  "x": 1310,
+                  "y": 1120,
+                  "easing": "ease-in-out"
+                },
+                {
+                  "frame": 134,
+                  "x": 1330,
+                  "y": 1100,
+                  "easing": "ease-out"
+                }
+              ]
+            }
+          },
+          {
+            "id": "sun-target",
+            "kind": "sun",
+            "layerId": "world",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 90,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "isHero": true,
+            "tracks": {
+              "scale": [
+                {
+                  "frame": 0,
+                  "value": 1
+                },
+                {
+                  "frame": 60,
+                  "value": 1.18,
+                  "easing": "spring"
+                },
+                {
+                  "frame": 134,
+                  "value": 1.22,
+                  "easing": "ease-out"
+                }
+              ]
+            }
+          }
+        ],
+        "cameraTrack": [
+          {
+            "frame": 0,
+            "zoom": 0.96,
+            "zoomSpace": "log",
+            "rotationDeg": 0,
+            "targetObjectId": "sun-target",
+            "targetOffset": {
+              "x": -140,
+              "y": 110
+            },
+            "easing": "ease-in-out"
+          },
+          {
+            "frame": 70,
+            "zoom": 1.06,
+            "zoomSpace": "log",
+            "rotationDeg": 0,
+            "targetObjectId": "sun-target",
+            "targetOffset": {
+              "x": -120,
+              "y": 110
+            },
+            "easing": "ease-out"
+          }
+        ],
+        "textCues": [
+          {
+            "id": "canary10c-portal-callout",
+            "text": "Nhật hoa Mặt Trời",
+            "subtext": "Chuyển cảnh cổng portal",
+            "role": "callout",
+            "startFrame": 6,
+            "endFrame": 132,
+            "space": "screen",
+            "x": 540,
+            "y": 280,
+            "align": "middle",
+            "fontSize": 50,
+            "animation": "word-stagger"
+          }
+        ],
+        "beats": [
+          {
+            "id": "b3",
+            "startFrame": 0,
+            "endFrame": 45,
+            "label": "Cổng iris phóng đại nhật hoa",
+            "focusObjectId": "sun-target"
+          },
+          {
+            "id": "b4",
+            "startFrame": 45,
+            "endFrame": 135,
+            "label": "TomHưng ngạc nhiên giữ nhịp đọc rõ ràng",
+            "focusObjectId": "tomhung-host"
+          }
+        ],
+        "motionEvents": [
+          {
+            "id": "e3",
+            "type": "portal-transition",
+            "frame": 2,
+            "intensity": 0.72
+          },
+          {
+            "id": "e4",
+            "type": "character-reaction",
+            "characterEvent": "character-surprise",
+            "frame": 28,
+            "intensity": 0.68
+          }
+        ],
+        "transition": {
+          "type": "iris-portal",
+          "overlapFrames": 15,
+          "persistObjectIds": [
+            "tomhung-host",
+            "sun-target"
+          ],
+          "portalObjectId": "sun-target"
+        }
+      },
+      "seed": 210,
+      "captions": [],
+      "contactEvents": [
+        {
+          "type": "cinematic-threshold-whoosh",
+          "localFrame": 2,
+          "intensity": 0.3744
+        },
+        {
+          "type": "tomhung-surprise",
+          "localFrame": 28,
+          "intensity": 0.12240000000000001
+        }
+      ]
+    }
+  ],
+  "voSpans": [],
+  "sfxCues": [
+    {
+      "id": "c01_host_and_earth-tomhung-crown-bounce-4-0",
+      "type": "tomhung-crown-bounce",
+      "sfxAssetId": "tomhung-crown-bounce",
+      "shotId": "c01_host_and_earth",
+      "localFrame": 4,
+      "globalFrame": 4,
+      "durationFrames": 10,
+      "volume": 0.1134,
+      "source": "manual-brief",
+      "track": "cinematicSfx",
+      "spatial": {
+        "pan": 0,
+        "distance": 1,
+        "environment": "deep-space"
+      }
+    },
+    {
+      "id": "c01_host_and_earth-tomhung-interact-36-1",
+      "type": "tomhung-interact",
+      "sfxAssetId": "tomhung-interact",
+      "shotId": "c01_host_and_earth",
+      "localFrame": 36,
+      "globalFrame": 36,
+      "durationFrames": 6,
+      "volume": 0.11212500000000002,
+      "source": "manual-brief",
+      "track": "cinematicSfx",
+      "spatial": {
+        "pan": 0,
+        "distance": 1,
+        "environment": "deep-space"
+      }
+    },
+    {
+      "id": "c02_sun_portal_handoff-cinematic-threshold-whoosh-2-0",
+      "type": "cinematic-threshold-whoosh",
+      "sfxAssetId": "cinematic-threshold-whoosh",
+      "shotId": "c02_sun_portal_handoff",
+      "localFrame": 2,
+      "globalFrame": 107,
+      "durationFrames": 39,
+      "volume": 0.3744,
+      "source": "manual-brief",
+      "track": "cinematicSfx"
+    },
+    {
+      "id": "c02_sun_portal_handoff-tomhung-surprise-28-1",
+      "type": "tomhung-surprise",
+      "sfxAssetId": "tomhung-surprise",
+      "shotId": "c02_sun_portal_handoff",
+      "localFrame": 28,
+      "globalFrame": 133,
+      "durationFrames": 10,
+      "volume": 0.12240000000000001,
+      "source": "manual-brief",
+      "track": "cinematicSfx",
+      "spatial": {
+        "pan": 0,
+        "distance": 1,
+        "environment": "deep-space"
+      }
+    }
+  ],
+  "ambienceSpans": [
+    {
+      "id": "ambience-1-deep-space-bed",
+      "assetId": "deep-space-bed",
+      "track": "ambience",
+      "globalStartFrame": 0,
+      "globalEndFrame": 240,
+      "volume": 0.35,
+      "fadeInFrames": 15,
+      "fadeOutFrames": 15
+    }
+  ],
+  "scoreSpans": [
+    {
+      "id": "score-1-cosmic-curiosity-bed",
+      "assetId": "cosmic-curiosity-bed",
+      "track": "score",
+      "globalStartFrame": 0,
+      "globalEndFrame": 240,
+      "volume": 0.42,
+      "fadeInFrames": 15,
+      "fadeOutFrames": 15
+    }
+  ],
+  "ducking": {
+    "baseGain": 0.65,
+    "duckedGain": 0.25,
+    "attackFrames": 3,
+    "releaseFrames": 6
+  }
+}

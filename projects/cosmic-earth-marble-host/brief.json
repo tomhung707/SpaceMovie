@@ -1,0 +1,548 @@
+{
+  "schemaVersion": "2.0",
+  "id": "cosmic-earth-marble-host",
+  "title": "Nếu Trái Đất nhỏ bằng viên bi — TomHưng Host Benchmark",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "seed": 111,
+  "style": "cosmic-motion-v1",
+  "timingSource": "aligned-vo",
+  "captionMode": "karaoke",
+  "showProgressBar": true,
+  "showTitleBanner": false,
+  "caption": {
+    "fontFamily": "Segoe UI, Arial, sans-serif",
+    "fontSize": 52,
+    "color": "#FFF6E8",
+    "highlight": "#FFD42A",
+    "outline": "#061821",
+    "outlineWidth": 8,
+    "lineSpacing": 1.24,
+    "maxLines": 2,
+    "safeZone": "mobile-9x16"
+  },
+  "motionTimeline": {
+    "runtimeVersion": "cosmic-motion-1.1.0",
+    "creativeDirectionPlan": {
+      "schemaVersion": "1.0",
+      "briefId": "cosmic-earth-marble-host",
+      "archetype": "scale-comparison",
+      "centralQuestion": "Nếu Trái Đất thu nhỏ thành viên bi 1,6 cm, Mặt Trời sẽ lớn bằng cỡ nào?",
+      "hookPromise": "TomHưng cầm viên bi 1,6 cm và lật mở quả cầu Mặt Trời cao ngang một người trưởng thành",
+      "closingTakeaway": "Tỉ lệ đường kính Mặt Trời / Trái Đất đạt ~109 lần (1,74 m so với 1,6 cm)",
+      "beats": [
+        {
+          "beatId": "em_b1_hook",
+          "startFrame": 0,
+          "endFrame": 120,
+          "narrativePurpose": "Hook đặt câu hỏi qua hình ảnh TomHưng nâng viên bi Trái Đất 1,6 cm",
+          "scienceClaimIds": ["CL-EM-01"],
+          "expectedTakeaway": "Trái Đất 12.742 km được quy đổi thành viên bi 1,6 cm",
+          "heroObject": "earth-marble",
+          "focalTarget": "earth-marble",
+          "compositionFamily": "character-led-opening",
+          "characterId": "tomhung-cosmic-v1",
+          "facing": "three-quarter-right",
+          "emotion": "curious",
+          "motion": "hold-object",
+          "gestureTarget": "earth-marble",
+          "emphasisWord": "viên",
+          "cameraAction": "gentle push-in on marble & TomHưng",
+          "transitionIntent": "cut",
+          "colorAndLighting": "discovery",
+          "expectedVisualPayoff": "Khán giả thấy ngay viên bi đại diện Trái Đất"
+        },
+        {
+          "beatId": "em_b2_ratio",
+          "startFrame": 0,
+          "endFrame": 120,
+          "narrativePurpose": "Đối chiếu đường kính Mặt Trời 1.391.400 km gấp ~109 lần Trái Đất",
+          "scienceClaimIds": ["CL-EM-02"],
+          "expectedTakeaway": "Hệ số tuyến tính 109 lần",
+          "heroObject": "ratio-counter",
+          "focalTarget": "sun-giant",
+          "compositionFamily": "side-by-side-comparison",
+          "characterId": "tomhung-cosmic-v1",
+          "facing": "three-quarter-right",
+          "emotion": "explaining",
+          "motion": "point-right",
+          "gestureTarget": "sun-giant",
+          "emphasisWord": "một",
+          "cameraAction": "reframe across comparator",
+          "transitionIntent": "scale-handoff",
+          "colorAndLighting": "light",
+          "expectedVisualPayoff": "Bộ đếm chạy 1 -> 109x cạnh Mặt Trời"
+        },
+        {
+          "beatId": "em_b3_human_reveal",
+          "startFrame": 0,
+          "endFrame": 130,
+          "narrativePurpose": "Mở rộng đúng tỉ lệ thật 1,74 m cạnh hình bóng người trưởng thành 1,70 m",
+          "scienceClaimIds": ["CL-EM-03"],
+          "expectedTakeaway": "Mặt Trời tỉ lệ bằng quả cầu cao 1,74 m — ngang một người trưởng thành",
+          "heroObject": "sun-true-scale",
+          "focalTarget": "sun-true-scale",
+          "compositionFamily": "extreme-scale-comparison",
+          "characterId": "tomhung-cosmic-v1",
+          "facing": "front",
+          "emotion": "surprised",
+          "motion": "surprise",
+          "lookAtTarget": "sun-true-scale",
+          "emphasisWord": "trưởng",
+          "cameraAction": "pull-back reveal framing human 1,70m + Sun 1,74m + marble 1,6cm",
+          "transitionIntent": "camera-zoom",
+          "colorAndLighting": "discovery",
+          "expectedVisualPayoff": "Đối chiếu trực quan viên bi nhỏ xíu dưới chân quả cầu cao ngang người"
+        },
+        {
+          "beatId": "em_b4_payoff",
+          "startFrame": 0,
+          "endFrame": 110,
+          "narrativePurpose": "Chốt hiểu biết và làm rõ khoảng cách 1 AU chưa theo tỉ lệ",
+          "scienceClaimIds": ["CL-EM-03"],
+          "expectedTakeaway": "Khán giả hiểu rõ quy mô 109x và ranh giới mô hình",
+          "heroObject": "tomhung-host",
+          "focalTarget": "tomhung-host",
+          "compositionFamily": "character-reaction-closeup",
+          "characterId": "tomhung-cosmic-v1",
+          "facing": "front",
+          "emotion": "proud",
+          "motion": "brand-signature",
+          "emphasisWord": "tỉ",
+          "cameraAction": "close reaction shot with TomHưng",
+          "transitionIntent": "match-cut",
+          "colorAndLighting": "mystery",
+          "expectedVisualPayoff": "TomHưng vẫy chào chốt kiến thức gọn gàng"
+        }
+      ]
+    },
+    "layers": [
+      { "id": "stars", "depth": 0.16, "opacity": 1 },
+      { "id": "nebula", "depth": 0.42, "opacity": 0.9 },
+      { "id": "world", "depth": 1, "opacity": 1 },
+      { "id": "foreground", "depth": 1.25, "opacity": 0.92 }
+    ],
+    "sharedObjects": [
+      {
+        "id": "tomhung-host",
+        "kind": "tomhung-cosmic-v1",
+        "label": "TomHưng",
+        "layerId": "world",
+        "position": { "x": 310, "y": 1030 },
+        "baseRadius": 120
+      },
+      {
+        "id": "earth-marble",
+        "kind": "marble",
+        "label": "Viên bi Trái Đất",
+        "layerId": "world",
+        "position": { "x": 680, "y": 880 },
+        "baseRadius": 145
+      },
+      {
+        "id": "sun-giant",
+        "kind": "sun",
+        "label": "Mặt Trời",
+        "layerId": "world",
+        "position": { "x": 790, "y": 820 },
+        "baseRadius": 220,
+        "opacity": 0,
+        "breathing": { "amplitude": 0.018, "periodSec": 5 }
+      }
+    ]
+  },
+  "shots": [
+    {
+      "id": "s01_marble_hook",
+      "narrativePurpose": "TomHưng nâng viên bi 1,6 cm đại diện cho Trái Đất 12.742 km",
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "orbit",
+      "expression": "surprised",
+      "camera": "push",
+      "transitionIn": { "type": "cut", "overlapFrames": 0 },
+      "role": "narrator",
+      "voiceId": "narrator-vi-explainer",
+      "dialogueText": "Nếu Trái Đất rộng mười hai nghìn bảy trăm bốn hai ki-lô-mét thu nhỏ thành viên bi một phẩy sáu xăng-ti-mét, Mặt Trời sẽ lớn cỡ nào?",
+      "editing": { "trimVoSilence": true, "leadInMs": 60, "tailOutMs": 100, "cameraMotif": "establish" },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed"
+      },
+      "motionScene": {
+        "sceneGroupId": "em-s01",
+        "compositionFamily": "character-led-opening",
+        "colorMood": "discovery",
+        "notToScaleLabel": "Viên bi phóng đại",
+        "claimIds": ["CL-EM-01"],
+        "objects": [
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "world",
+            "tomhungStates": [
+              { "frame": 0, "facing": "three-quarter-right", "emotion": "curious", "motion": "enter", "motionBlendFrames": 8 },
+              { "frame": 28, "facing": "three-quarter-right", "emotion": "explaining", "motion": "hold-object", "handAttachment": { "hand": "both", "propKind": "marble" }, "lookAtObjectId": "earth-marble", "motionBlendFrames": 8 }
+            ],
+            "tracks": {
+              "position": [
+                { "frame": 0, "x": 270, "y": 1040 },
+                { "frame": 45, "x": 320, "y": 980, "easing": "ease-out" }
+              ]
+            }
+          },
+          {
+            "id": "earth-marble",
+            "kind": "marble",
+            "morphTargetKind": "earth",
+            "isHero": true,
+            "layerId": "world",
+            "tracks": {
+              "position": [
+                { "frame": 0, "x": 660, "y": 860 },
+                { "frame": 110, "x": 680, "y": 850, "easing": "ease-in-out" }
+              ],
+              "morphProgress": [
+                { "frame": 18, "value": 0 },
+                { "frame": 90, "value": 0.92, "easing": "ease-in-out" }
+              ]
+            }
+          }
+        ],
+        "cameraTrack": [
+          { "frame": 0, "targetObjectId": "earth-marble", "targetOffset": { "x": -130, "y": 50 }, "zoom": 1.0, "zoomSpace": "log", "easing": "ease-in-out" },
+          { "frame": 95, "targetObjectId": "earth-marble", "targetOffset": { "x": -110, "y": 40 }, "zoom": 1.08, "zoomSpace": "log", "easing": "ease-out" }
+        ],
+        "textCues": [
+          {
+            "id": "em-title-1",
+            "text": "TRÁI ĐẤT = VIÊN BI",
+            "subtext": "12.742 km → 1,6 cm",
+            "role": "title",
+            "space": "screen",
+            "x": 540,
+            "y": 235,
+            "fontSize": 52,
+            "startFrame": 4,
+            "endFrame": 190,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "em-scale-1",
+            "text": "Góc nhìn cận cảnh viên bi",
+            "role": "scale-note",
+            "space": "screen",
+            "x": 540,
+            "y": 1350,
+            "fontSize": 30,
+            "startFrame": 10,
+            "endFrame": 185,
+            "animation": "clip-wipe"
+          }
+        ],
+        "beats": [
+          { "id": "emb1", "startFrame": 0, "endFrame": 60, "label": "TomHưng mở câu hỏi", "focusObjectId": "tomhung-host" },
+          { "id": "emb2", "startFrame": 60, "endFrame": 120, "label": "Bi thủy tinh hóa Trái Đất", "focusObjectId": "earth-marble" }
+        ],
+        "motionEvents": [
+          { "id": "eme1", "type": "object-reveal", "characterEvent": "character-appear", "frame": 4, "intensity": 0.65 },
+          { "id": "eme2", "type": "scientific-interaction", "characterEvent": "object-contact", "frame": 32, "intensity": 0.7 }
+        ]
+      }
+    },
+    {
+      "id": "s02_ratio_109x",
+      "narrativePurpose": "So sánh đường kính Mặt Trời 1.391.400 km gấp khoảng 109 lần Trái Đất",
+      "background": "planetary-scale",
+      "character": "tomhung-cosmic-v1",
+      "motion": "scale-reveal",
+      "expression": "focused",
+      "camera": "wide",
+      "transitionIn": { "type": "cut", "overlapFrames": 0 },
+      "role": "narrator",
+      "voiceId": "narrator-vi-explainer",
+      "dialogueText": "Đường kính Mặt Trời đạt khoảng một phẩy bốn triệu ki-lô-mét, tức lớn gấp một trăm linh chín lần Trái Đất.",
+      "editing": { "trimVoSilence": true, "leadInMs": 50, "tailOutMs": 90, "cameraMotif": "clue-insert" },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed"
+      },
+      "motionScene": {
+        "sceneGroupId": "em-s02",
+        "compositionFamily": "side-by-side-comparison",
+        "colorMood": "light",
+        "notToScaleLabel": "Không theo tỉ lệ thật",
+        "claimIds": ["CL-EM-02"],
+        "objects": [
+          {
+            "id": "earth-marble",
+            "kind": "earth",
+            "layerId": "world",
+            "position": { "x": 380, "y": 790 },
+            "baseRadius": 75,
+            "tracks": { "opacity": [{ "frame": 0, "value": 1 }] }
+          },
+          {
+            "id": "sun-giant",
+            "kind": "sun",
+            "isHero": true,
+            "layerId": "world",
+            "position": { "x": 760, "y": 790 },
+            "baseRadius": 225,
+            "tracks": { "opacity": [{ "frame": 0, "value": 1 }] }
+          },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "world",
+            "tomhungStates": [
+              { "frame": 0, "facing": "three-quarter-right", "emotion": "explaining", "motion": "point-right", "gestureTargetObjectId": "sun-giant", "lookAtObjectId": "sun-giant", "motionBlendFrames": 8 }
+            ],
+            "tracks": {
+              "position": [
+                { "frame": 0, "x": 260, "y": 1070 },
+                { "frame": 90, "x": 290, "y": 1060, "easing": "ease-in-out" }
+              ]
+            }
+          }
+        ],
+        "cameraTrack": [
+          { "frame": 0, "x": 540, "y": 900, "zoom": 1.0, "zoomSpace": "log", "easing": "ease-in-out" }
+        ],
+        "textCues": [
+          {
+            "id": "em-counter-109",
+            "text": "109x",
+            "subtext": "Tỉ lệ đường kính",
+            "role": "metric",
+            "space": "screen",
+            "x": 540,
+            "y": 270,
+            "fontSize": 66,
+            "startFrame": 4,
+            "endFrame": 158,
+            "animation": "metric-counter",
+            "metric": { "from": 1, "to": 109, "decimals": 0, "suffix": "x" }
+          },
+          {
+            "id": "em-scale-2",
+            "text": "Minh họa so sánh — Không theo tỉ lệ thật",
+            "role": "scale-note",
+            "space": "screen",
+            "x": 540,
+            "y": 1350,
+            "fontSize": 30,
+            "startFrame": 6,
+            "endFrame": 155,
+            "animation": "clip-wipe"
+          }
+        ],
+        "beats": [
+          { "id": "emb3", "startFrame": 0, "endFrame": 120, "label": "Đếm hệ số 109x", "focusObjectId": "sun-giant" }
+        ],
+        "motionEvents": [
+          { "id": "eme3", "type": "measurement-reveal", "characterEvent": "scientific-reveal", "frame": 25, "intensity": 0.72 }
+        ]
+      }
+    },
+    {
+      "id": "s03_human_height_reveal",
+      "narrativePurpose": "Hiển thị Mặt Trời tỉ lệ thật 1,74 m đứng cạnh người trưởng thành 1,70 m và viên bi 1,6 cm",
+      "background": "planetary-scale",
+      "character": "tomhung-cosmic-v1",
+      "motion": "scale-reveal",
+      "expression": "surprised",
+      "camera": "pull",
+      "transitionIn": { "type": "cut", "overlapFrames": 0 },
+      "role": "narrator",
+      "voiceId": "narrator-vi-explainer",
+      "dialogueText": "Nhân lên một trăm linh chín lần, Mặt Trời sẽ là quả cầu cao một phẩy bảy bốn mét — cao ngang một người trưởng thành.",
+      "editing": { "trimVoSilence": true, "leadInMs": 50, "tailOutMs": 100, "cameraMotif": "reveal-closeup" },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed"
+      },
+      "motionScene": {
+        "sceneGroupId": "em-s03",
+        "compositionFamily": "extreme-scale-comparison",
+        "colorMood": "discovery",
+        "claimIds": ["CL-EM-03"],
+        "objects": [
+          {
+            "id": "earth-marble",
+            "kind": "marble",
+            "layerId": "world",
+            "tracks": { "opacity": [{ "frame": 0, "value": 0 }] }
+          },
+          {
+            "id": "sun-true-scale",
+            "kind": "sun",
+            "isHero": true,
+            "label": "Mặt Trời (1,74 m)",
+            "layerId": "world",
+            "position": { "x": 720, "y": 815 },
+            "baseRadius": 544,
+            "trueScaleMeters": 1.74
+          },
+          {
+            "id": "human-ref",
+            "kind": "human-silhouette",
+            "label": "Người 1,70 m",
+            "layerId": "world",
+            "position": { "x": 225, "y": 815 },
+            "baseRadius": 531,
+            "trueScaleMeters": 1.7,
+            "metadata": { "humanHeightMeters": 1.7 }
+          },
+          {
+            "id": "marble-true-scale",
+            "kind": "marble",
+            "label": "Bi 1,6 cm",
+            "layerId": "world",
+            "position": { "x": 385, "y": 1140 },
+            "baseRadius": 5,
+            "trueScaleMeters": 0.016
+          },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "world",
+            "tomhungStates": [
+              { "frame": 0, "facing": "front", "emotion": "surprised", "motion": "surprise", "lookAtObjectId": "sun-true-scale", "motionBlendFrames": 8 }
+            ],
+            "tracks": {
+              "position": [
+                { "frame": 0, "x": 160, "y": 1220 },
+                { "frame": 80, "x": 165, "y": 1200, "easing": "ease-out" }
+              ]
+            }
+          }
+        ],
+        "cameraTrack": [
+          { "frame": 0, "x": 540, "y": 860, "zoom": 0.68, "zoomSpace": "log", "easing": "ease-in-out" },
+          { "frame": 95, "x": 520, "y": 850, "zoom": 0.64, "zoomSpace": "log", "easing": "ease-out" }
+        ],
+        "textCues": [
+          {
+            "id": "em-true-scale-title",
+            "text": "MẶT TRỜI = 1,74 MÉT",
+            "subtext": "Ngang người trưởng thành",
+            "role": "title",
+            "space": "screen",
+            "x": 540,
+            "y": 230,
+            "fontSize": 50,
+            "startFrame": 4,
+            "endFrame": 175,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "em-scale-3",
+            "text": "Đúng tỉ lệ đường kính (1 AU thu hẹp)",
+            "role": "scale-note",
+            "space": "screen",
+            "x": 540,
+            "y": 1365,
+            "fontSize": 28,
+            "startFrame": 6,
+            "endFrame": 172,
+            "animation": "clip-wipe"
+          }
+        ],
+        "beats": [
+          { "id": "emb4", "startFrame": 0, "endFrame": 130, "label": "So sánh người 1,70m - Mặt Trời 1,74m - Bi 1,6cm", "focusObjectId": "sun-true-scale" }
+        ],
+        "motionEvents": [
+          { "id": "eme4", "type": "character-reaction", "characterEvent": "character-surprise", "frame": 8, "intensity": 0.75 }
+        ]
+      }
+    },
+    {
+      "id": "s04_cosmic_payoff",
+      "narrativePurpose": "Chốt tỉ lệ 109 lần và nhắc khoảng cách 1 AU tương ứng ~188 mét ngoài khung hình",
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "pulse-callout",
+      "expression": "happy",
+      "camera": "push",
+      "transitionIn": { "type": "cut", "overlapFrames": 0 },
+      "role": "narrator",
+      "voiceId": "narrator-vi-explainer",
+      "dialogueText": "Và theo đúng tỉ lệ đó, viên bi Trái Đất phải đứng cách quả cầu Mặt Trời gần một trăm chín mươi mét!",
+      "editing": { "trimVoSilence": true, "leadInMs": 60, "tailOutMs": 140, "cameraMotif": "reaction" },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed"
+      },
+      "motionScene": {
+        "sceneGroupId": "em-s04",
+        "compositionFamily": "character-reaction-closeup",
+        "colorMood": "mystery",
+        "notToScaleLabel": "Khoảng cách 1 AU không theo tỉ lệ",
+        "claimIds": ["CL-EM-03"],
+        "objects": [
+          {
+            "id": "earth-marble",
+            "kind": "marble",
+            "layerId": "world",
+            "tracks": { "opacity": [{ "frame": 0, "value": 0 }] }
+          },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "isHero": true,
+            "layerId": "world",
+            "tomhungStates": [
+              { "frame": 0, "facing": "front", "emotion": "proud", "motion": "brand-signature", "brandSignatureVariant": "crown-bounce", "motionBlendFrames": 8 },
+              { "frame": 42, "facing": "front", "emotion": "explaining", "motion": "present", "motionBlendFrames": 8 }
+            ],
+            "tracks": {
+              "position": [
+                { "frame": 0, "x": 540, "y": 960 },
+                { "frame": 50, "x": 540, "y": 940, "easing": "ease-out" }
+              ]
+            }
+          }
+        ],
+        "cameraTrack": [
+          { "frame": 0, "targetObjectId": "tomhung-host", "zoom": 1.15, "zoomSpace": "log", "easing": "ease-in-out" },
+          { "frame": 90, "targetObjectId": "tomhung-host", "zoom": 1.24, "zoomSpace": "log", "easing": "ease-out" }
+        ],
+        "textCues": [
+          {
+            "id": "em-payoff-cue",
+            "text": "1 AU ≈ 188 MÉT",
+            "subtext": "Tỉ lệ viên bi",
+            "role": "callout",
+            "space": "screen",
+            "x": 540,
+            "y": 270,
+            "fontSize": 56,
+            "startFrame": 4,
+            "endFrame": 148,
+            "animation": "word-stagger"
+          },
+          {
+            "id": "em-scale-4",
+            "text": "Khoảng cách 1 AU không vẽ theo tỉ lệ thật",
+            "role": "scale-note",
+            "space": "screen",
+            "x": 540,
+            "y": 1355,
+            "fontSize": 28,
+            "startFrame": 8,
+            "endFrame": 145,
+            "animation": "clip-wipe"
+          }
+        ],
+        "beats": [
+          { "id": "emb5", "startFrame": 0, "endFrame": 110, "label": "TomHưng chốt khoảng cách 1 AU", "focusObjectId": "tomhung-host" }
+        ],
+        "motionEvents": [
+          { "id": "eme5", "type": "character-reaction", "characterEvent": "brand-signature", "frame": 6, "intensity": 0.72 }
+        ]
+      }
+    }
+  ]
+}

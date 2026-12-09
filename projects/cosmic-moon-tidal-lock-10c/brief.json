@@ -1,0 +1,737 @@
+{
+  "schemaVersion": "2.0",
+  "id": "cosmic-moon-tidal-lock-10c",
+  "title": "Vì sao ta luôn thấy gần như cùng một mặt của Mặt Trăng?",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "seed": 1309,
+  "style": "cosmic-motion-v1",
+  "timingSource": "aligned-vo",
+  "captionMode": "karaoke",
+  "showProgressBar": true,
+  "showTitleBanner": false,
+  "caption": {
+    "fontFamily": "Segoe UI, Arial, sans-serif",
+    "fontSize": 52,
+    "color": "#FFF6E8",
+    "highlight": "#FFD42A",
+    "outline": "#061821",
+    "outlineWidth": 8,
+    "lineSpacing": 1.24,
+    "maxLines": 2,
+    "safeZone": "mobile-9x16"
+  },
+  "motionTimeline": {
+    "runtimeVersion": "cosmic-motion-1.1.0",
+    "creativeDirectionPlan": {
+      "schemaVersion": "1.0",
+      "briefId": "cosmic-moon-tidal-lock-10c",
+      "archetype": "mystery",
+      "centralQuestion": "Vì sao chúng ta luôn nhìn thấy gần như cùng một mặt của Mặt Trăng?",
+      "hookPromise": "Giải mã bí ẩn mặt khuất Mặt Trăng bằng bài kiểm tra không tự quay và nhịp quay 27,32 ngày",
+      "closingTakeaway": "Khóa thủy triều đồng bộ cùng hiệu ứng lắc cho thấy hơi nhỉnh hơn một nửa bề mặt",
+      "beats": [
+        {
+          "beatId": "ml_b1_hook",
+          "narrativePurpose": "Đặt bí ẩn mặt khuất của Mặt Trăng chụp lần đầu năm 1959",
+          "scienceClaimIds": ["CL-ML-01"],
+          "expectedTakeaway": "Mặt khuất chưa từng lộ diện từ Trái Đất tới năm 1959",
+          "heroObject": "moon-hero",
+          "focalTarget": "moon-hero",
+          "compositionFamily": "character-led-opening",
+          "characterId": "tomhung-cosmic-v1",
+          "facing": "three-quarter-right",
+          "emotion": "curious",
+          "motion": "present",
+          "cameraAction": "establish Earth-Moon observation pair",
+          "transitionIntent": "cut",
+          "colorAndLighting": "mystery",
+          "expectedVisualPayoff": "Mặt Trăng quay cùng mặt hướng về ống nhòm của TomHưng"
+        },
+        {
+          "beatId": "ml_b2_non_rotating",
+          "narrativePurpose": "Phản chứng: nếu Mặt Trăng không tự quay, Trái Đất sẽ thấy đủ hai mặt",
+          "scienceClaimIds": ["CL-ML-01", "CL-ML-02"],
+          "expectedTakeaway": "Mặt Trăng thực sự CÓ tự quay quanh trục",
+          "heroObject": "moon-test",
+          "focalTarget": "moon-test",
+          "compositionFamily": "side-by-side-comparison",
+          "characterId": "tomhung-cosmic-v1",
+          "facing": "three-quarter-right",
+          "emotion": "explaining",
+          "motion": "point-right",
+          "gestureTarget": "moon-test",
+          "cameraAction": "revolve counterfactual test showing both near and far hemispheres",
+          "transitionIntent": "match-cut",
+          "colorAndLighting": "discovery",
+          "expectedVisualPayoff": "Nhìn rõ sự khác biệt nếu không tự quay"
+        },
+        {
+          "beatId": "ml_b3_synchronous",
+          "narrativePurpose": "Chu kỳ tự quay bằng đúng chu kỳ quỹ đạo 27,32 ngày",
+          "scienceClaimIds": ["CL-ML-02"],
+          "expectedTakeaway": "Tự quay 1 vòng / 27,32 ngày = quay quanh Trái Đất",
+          "heroObject": "moon-sync",
+          "focalTarget": "moon-sync",
+          "compositionFamily": "journey-follow-path",
+          "characterId": "tomhung-cosmic-v1",
+          "facing": "front",
+          "emotion": "explaining",
+          "motion": "hold-object",
+          "cameraAction": "track Moon circling Earth keeping same face inward + 27,32d counter",
+          "transitionIntent": "camera-zoom",
+          "colorAndLighting": "light",
+          "expectedVisualPayoff": "Bộ đếm chạm 27,32 ngày với cùng một mặt hướng tâm"
+        },
+        {
+          "beatId": "ml_b4_tidal",
+          "narrativePurpose": "Cơ chế hãm thủy triều từ lực hấp dẫn Trái Đất thuở sơ khai",
+          "scienceClaimIds": ["CL-ML-03"],
+          "expectedTakeaway": "Lực hấp dẫn kéo phình thủy triều hãm tốc độ quay về 1:1",
+          "heroObject": "gravity-bulge",
+          "focalTarget": "moon-tidal",
+          "compositionFamily": "cause-effect-transformation",
+          "characterId": "tomhung-cosmic-v1",
+          "facing": "three-quarter-left",
+          "emotion": "surprised",
+          "motion": "surprise",
+          "cameraAction": "visualize tidal torque grid braking early Moon rotation",
+          "transitionIntent": "scale-handoff",
+          "colorAndLighting": "danger",
+          "expectedVisualPayoff": "Trục xoay chậm dần khớp hướng kéo về Trái Đất"
+        },
+        {
+          "beatId": "ml_b5_libration_ellipse",
+          "narrativePurpose": "Quỹ đạo elip độ lệch tâm 0,0549 khiến vận tốc biến thiên trong khi tự quay đều",
+          "scienceClaimIds": ["CL-ML-04"],
+          "expectedTakeaway": "Chuyển động quỹ đạo nhanh chậm luân phiên hé lộ mép Đông – Tây Mặt Trăng",
+          "heroObject": "moon-ellipse",
+          "focalTarget": "moon-ellipse",
+          "compositionFamily": "fullscreen-science-viz",
+          "characterId": "tomhung-cosmic-v1",
+          "facing": "three-quarter-right",
+          "emotion": "curious",
+          "motion": "present",
+          "cameraAction": "trace elliptical speed contrast 0,970 - 1,082 km/s",
+          "transitionIntent": "camera-zoom",
+          "colorAndLighting": "light",
+          "expectedVisualPayoff": "Mặt Trăng hơi xoay góc tương đối khi đi qua điểm cận địa và viễn địa"
+        },
+        {
+          "beatId": "ml_b6_libration_payoff",
+          "narrativePurpose": "Kết hợp độ nghiêng trục 6,68° cho phép nhìn hơi nhỉnh hơn một nửa bề mặt",
+          "scienceClaimIds": ["CL-ML-04"],
+          "expectedTakeaway": "Ta quan sát được hơi nhỉnh hơn một nửa bề mặt theo thời gian",
+          "heroObject": "tomhung-host",
+          "focalTarget": "moon-libration",
+          "compositionFamily": "character-reaction-closeup",
+          "characterId": "tomhung-cosmic-v1",
+          "facing": "front",
+          "emotion": "proud",
+          "motion": "brand-signature",
+          "cameraAction": "close reaction shot resolving the riddle cleanly",
+          "transitionIntent": "iris-portal",
+          "colorAndLighting": "discovery",
+          "expectedVisualPayoff": "TomHưng chốt trọn vẹn cụm từ 'gần như cùng một mặt'"
+        }
+      ]
+    },
+    "layers": [
+      { "id": "stars", "depth": 0.16, "opacity": 1 },
+      { "id": "nebula", "depth": 0.42, "opacity": 0.9 },
+      { "id": "world", "depth": 1, "opacity": 1 },
+      { "id": "foreground", "depth": 1.25, "opacity": 0.9 }
+    ],
+    "sharedObjects": [
+      {
+        "id": "tomhung-host",
+        "kind": "tomhung-cosmic-v1",
+        "label": "TomHưng",
+        "layerId": "world",
+        "position": { "x": 280, "y": 1040 },
+        "baseRadius": 115
+      }
+    ]
+  },
+  "shots": [
+    {
+      "id": "s01_hook",
+      "chapterId": "ch01_hook",
+      "narrativePurpose": "Hook: mặt khuất Mặt Trăng bí ẩn cho tới năm 1959",
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "orbit",
+      "expression": "surprised",
+      "camera": "wide",
+      "transitionIn": { "type": "cut", "overlapFrames": 0 },
+      "role": "narrator",
+      "voiceId": "narrator-vi-explainer",
+      "dialogueText": "Từ Trái Đất, ta luôn thấy gần như cùng một mặt của Mặt Trăng; mặt khuất chỉ lần đầu lộ diện qua ảnh tàu vũ trụ năm một nghìn chín trăm năm mươi chín.",
+      "editing": { "trimVoSilence": true, "leadInMs": 70, "tailOutMs": 120, "cameraMotif": "establish" },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "mystery-intro-score",
+        "cinematicSfx": [{ "id": "cosmic-whoosh", "frame": 12, "volume": 0.58 }]
+      },
+      "motionScene": {
+        "sceneGroupId": "ml-s01",
+        "compositionFamily": "character-led-opening",
+        "colorMood": "mystery",
+        "notToScaleLabel": "Khoảng cách & kích thước không theo tỉ lệ thật",
+        "claimIds": ["CL-ML-01"],
+        "objects": [
+          {
+            "id": "earth-obs",
+            "kind": "earth",
+            "label": "Trái Đất",
+            "layerId": "world",
+            "position": { "x": 770, "y": 1000 },
+            "baseRadius": 115
+          },
+          {
+            "id": "moon-hero",
+            "kind": "moon",
+            "isHero": true,
+            "label": "Mặt gần (1959 mới thấy mặt khuất)",
+            "layerId": "world",
+            "position": { "x": 580, "y": 620 },
+            "baseRadius": 165
+          },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "world",
+            "tomhungStates": [
+              { "frame": 0, "facing": "three-quarter-right", "emotion": "curious", "motion": "present", "handAttachment": { "hand": "right", "propKind": "telescope" }, "lookAtObjectId": "moon-hero", "motionBlendFrames": 8 }
+            ],
+            "tracks": {
+              "position": [
+                { "frame": 0, "x": 280, "y": 1040 },
+                { "frame": 110, "x": 310, "y": 1010, "easing": "ease-out" }
+              ]
+            }
+          }
+        ],
+        "cameraTrack": [
+          { "frame": 0, "x": 540, "y": 820, "zoom": 0.96, "zoomSpace": "log", "easing": "ease-in-out" },
+          { "frame": 140, "x": 540, "y": 800, "zoom": 1.04, "zoomSpace": "log", "easing": "ease-out" }
+        ],
+        "textCues": [
+          {
+            "id": "ml-title-1",
+            "text": "MẶT KHUẤT MẶT TRĂNG",
+            "subtext": "Chụp lần đầu năm 1959",
+            "role": "title",
+            "space": "screen",
+            "x": 540,
+            "y": 230,
+            "fontSize": 52,
+            "startFrame": 4,
+            "endFrame": 190,
+            "animation": "masked-rise",
+            "claimIds": ["CL-ML-01"]
+          },
+          {
+            "id": "ml-scale-1",
+            "text": "Khoảng cách & kích thước không theo tỉ lệ thật",
+            "role": "scale-note",
+            "space": "screen",
+            "x": 540,
+            "y": 1355,
+            "fontSize": 28,
+            "startFrame": 8,
+            "endFrame": 185,
+            "animation": "clip-wipe"
+          }
+        ],
+        "beats": [
+          { "id": "mlb1", "startFrame": 0, "endFrame": 180, "label": "Giới thiệu bí ẩn mặt khuất 1959", "focusObjectId": "moon-hero" }
+        ],
+        "motionEvents": [
+          { "id": "mle1", "type": "object-reveal", "characterEvent": "character-appear", "frame": 6, "intensity": 0.65 }
+        ]
+      }
+    },
+    {
+      "id": "s02_non_rotating_test",
+      "chapterId": "ch02_myth",
+      "narrativePurpose": "Phản chứng: nếu Mặt Trăng không tự quay, Trái Đất sẽ nhìn thấy cả hai mặt",
+      "background": "solar-orbit",
+      "character": "tomhung-cosmic-v1",
+      "motion": "scale-reveal",
+      "expression": "focused",
+      "camera": "wide",
+      "transitionIn": { "type": "match-cut", "overlapFrames": 8 },
+      "role": "narrator",
+      "voiceId": "narrator-vi-explainer",
+      "dialogueText": "Nhiều người tưởng Mặt Trăng đứng yên không tự quay. Nhưng nếu không tự quay quanh trục, người ở Trái Đất đã thấy đủ cả hai mặt rồi.",
+      "editing": { "trimVoSilence": true, "leadInMs": 60, "tailOutMs": 110, "cameraMotif": "reverse-shot" },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed"
+      },
+      "motionScene": {
+        "sceneGroupId": "ml-s02",
+        "compositionFamily": "side-by-side-comparison",
+        "colorMood": "discovery",
+        "notToScaleLabel": "Mô phỏng phản chứng · Không theo tỉ lệ thật",
+        "claimIds": ["CL-ML-01", "CL-ML-02"],
+        "objects": [
+          {
+            "id": "earth-center",
+            "kind": "earth",
+            "layerId": "world",
+            "position": { "x": 640, "y": 820 },
+            "baseRadius": 100
+          },
+          {
+            "id": "moon-test",
+            "kind": "moon",
+            "isHero": true,
+            "label": "Không tự quay -> lộ mặt sau",
+            "layerId": "world",
+            "position": { "x": 760, "y": 560 },
+            "baseRadius": 115,
+            "tracks": {
+              "position": [
+                { "frame": 0, "x": 640, "y": 540 },
+                { "frame": 90, "x": 850, "y": 820, "easing": "ease-in-out" },
+                { "frame": 180, "x": 640, "y": 1070, "easing": "ease-in-out" }
+              ]
+            }
+          },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "world",
+            "tomhungStates": [
+              { "frame": 0, "facing": "three-quarter-right", "emotion": "explaining", "motion": "point-right", "gestureTargetObjectId": "moon-test", "lookAtObjectId": "moon-test", "motionBlendFrames": 8 }
+            ],
+            "tracks": {
+              "position": [
+                { "frame": 0, "x": 250, "y": 1040 },
+                { "frame": 120, "x": 270, "y": 1010, "easing": "ease-in-out" }
+              ]
+            }
+          }
+        ],
+        "cameraTrack": [
+          { "frame": 0, "x": 540, "y": 820, "zoom": 0.94, "zoomSpace": "log", "easing": "ease-in-out" },
+          { "frame": 140, "x": 550, "y": 820, "zoom": 1.0, "zoomSpace": "log", "easing": "ease-out" }
+        ],
+        "textCues": [
+          {
+            "id": "ml-title-2",
+            "text": "NẾU KHÔNG TỰ QUAY?",
+            "subtext": "Ta sẽ nhìn thấy cả hai mặt",
+            "role": "title",
+            "space": "screen",
+            "x": 540,
+            "y": 230,
+            "fontSize": 52,
+            "startFrame": 4,
+            "endFrame": 195,
+            "animation": "word-stagger",
+            "claimIds": ["CL-ML-02"]
+          }
+        ],
+        "beats": [
+          { "id": "mlb2", "startFrame": 0, "endFrame": 95, "label": "Phản chứng quỹ đạo không tự quay", "focusObjectId": "moon-test" },
+          { "id": "mlb2b", "startFrame": 95, "endFrame": 190, "label": "Đối chiếu lộ diện nửa mặt khuất", "focusObjectId": "earth-center" }
+        ],
+        "motionEvents": [
+          { "id": "mle2", "type": "scientific-interaction", "characterEvent": "character-interact", "frame": 16, "intensity": 0.65 }
+        ]
+      }
+    },
+    {
+      "id": "s03_synchronous_rotation",
+      "chapterId": "ch03_sync",
+      "narrativePurpose": "Mặt Trăng tự quay đúng 1 vòng trong 27,32 ngày, trùng chu kỳ quỹ đạo",
+      "background": "solar-orbit",
+      "character": "tomhung-cosmic-v1",
+      "motion": "orbit",
+      "expression": "happy",
+      "camera": "push",
+      "transitionIn": { "type": "camera-zoom", "overlapFrames": 8 },
+      "role": "narrator",
+      "voiceId": "narrator-vi-explainer",
+      "dialogueText": "Thực ra Mặt Trăng tự quay đúng một vòng trong khoảng hai mươi bảy phẩy ba mươi hai ngày, khớp chính xác chu kỳ quay quanh Trái Đất.",
+      "editing": { "trimVoSilence": true, "leadInMs": 60, "tailOutMs": 110, "cameraMotif": "match-cut" },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [{ "id": "cosmic-orbit-chime", "frame": 14, "volume": 0.55 }]
+      },
+      "motionScene": {
+        "sceneGroupId": "ml-s03",
+        "compositionFamily": "journey-follow-path",
+        "colorMood": "light",
+        "notToScaleLabel": "Chu kỳ theo sao 27,32 ngày · Không theo tỉ lệ khoảng cách",
+        "claimIds": ["CL-ML-02"],
+        "objects": [
+          {
+            "id": "orbit-track",
+            "kind": "orbit-ring",
+            "layerId": "world",
+            "position": { "x": 620, "y": 800 },
+            "baseRadius": 225,
+            "color": "#38BDF8"
+          },
+          {
+            "id": "earth-hub",
+            "kind": "earth",
+            "layerId": "world",
+            "position": { "x": 620, "y": 800 },
+            "baseRadius": 100
+          },
+          {
+            "id": "moon-sync",
+            "kind": "moon",
+            "isHero": true,
+            "label": "Tự quay = Quỹ đạo",
+            "layerId": "world",
+            "position": { "x": 620, "y": 575 },
+            "baseRadius": 92,
+            "tracks": {
+              "rotationDeg": [
+                { "frame": 0, "value": 0 },
+                { "frame": 180, "value": 180, "easing": "linear" }
+              ],
+              "position": [
+                { "frame": 0, "x": 620, "y": 575 },
+                { "frame": 90, "x": 845, "y": 800, "easing": "ease-in-out" },
+                { "frame": 180, "x": 620, "y": 1025, "easing": "ease-in-out" }
+              ]
+            }
+          },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "world",
+            "tomhungStates": [
+              { "frame": 0, "facing": "three-quarter-right", "emotion": "explaining", "motion": "talk-gesture", "handAttachment": { "hand": "left", "propKind": "notebook" }, "lookAtObjectId": "moon-sync", "motionBlendFrames": 8 }
+            ],
+            "tracks": {
+              "position": [
+                { "frame": 0, "x": 270, "y": 1010 },
+                { "frame": 140, "x": 290, "y": 980, "easing": "ease-in-out" }
+              ]
+            }
+          }
+        ],
+        "cameraTrack": [
+          { "frame": 0, "x": 540, "y": 820, "zoom": 0.96, "zoomSpace": "log", "easing": "ease-in-out" },
+          { "frame": 160, "x": 550, "y": 820, "zoom": 1.04, "zoomSpace": "log", "easing": "ease-out" }
+        ],
+        "textCues": [
+          {
+            "id": "ml-counter-2732",
+            "text": "27,32 ngày",
+            "subtext": "Chu kỳ tự quay = Quỹ đạo",
+            "role": "metric",
+            "space": "screen",
+            "x": 270,
+            "y": 1270,
+            "fontSize": 56,
+            "startFrame": 4,
+            "endFrame": 195,
+            "animation": "metric-counter",
+            "noReadCheck": true,
+            "metric": { "from": 0, "to": 27.32, "decimals": 2, "suffix": " ngày" },
+            "claimIds": ["CL-ML-02"]
+          },
+          {
+            "id": "ml-title-3",
+            "text": "KHỚP NHỊP ĐỒNG BỘ",
+            "subtext": "1 vòng tự quay / 27,32 ngày",
+            "role": "title",
+            "space": "screen",
+            "x": 540,
+            "y": 230,
+            "fontSize": 52,
+            "startFrame": 4,
+            "endFrame": 195,
+            "animation": "masked-rise",
+            "claimIds": ["CL-ML-02"]
+          }
+        ],
+        "beats": [
+          { "id": "mlb3", "startFrame": 0, "endFrame": 190, "label": "Mặt Trăng tự quay đồng bộ 27,32 ngày", "focusObjectId": "moon-sync" }
+        ],
+        "motionEvents": [
+          { "id": "mle3", "type": "measurement-reveal", "characterEvent": "scientific-reveal", "frame": 120, "intensity": 0.7 }
+        ]
+      }
+    },
+    {
+      "id": "s04_tidal_braking",
+      "chapterId": "ch04_mechanism",
+      "narrativePurpose": "Khóa thủy triều đồng bộ do hấp dẫn Trái Đất kéo phình và hãm dần tốc độ quay thuở sơ khai",
+      "background": "gravity-grid",
+      "character": "tomhung-cosmic-v1",
+      "motion": "pulse-callout",
+      "expression": "surprised",
+      "camera": "push",
+      "transitionIn": { "type": "scale-handoff", "overlapFrames": 8 },
+      "role": "narrator",
+      "voiceId": "narrator-vi-explainer",
+      "dialogueText": "Đó là khóa thủy triều: hấp dẫn Trái Đất đã kéo phình vỏ Mặt Trăng thuở sơ khai và hãm dần nhịp tự quay của nó về tỉ lệ một một.",
+      "editing": { "trimVoSilence": true, "leadInMs": 60, "tailOutMs": 110, "cameraMotif": "clue-insert" },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "lantern-tension-score"
+      },
+      "motionScene": {
+        "sceneGroupId": "ml-s04",
+        "compositionFamily": "cause-effect-transformation",
+        "colorMood": "danger",
+        "notToScaleLabel": "Cơ chế mô men hãm thủy triều · Minh họa",
+        "claimIds": ["CL-ML-03"],
+        "objects": [
+          {
+            "id": "gravity-bulge",
+            "kind": "gravity-grid",
+            "layerId": "world",
+            "position": { "x": 540, "y": 780 },
+            "baseRadius": 270,
+            "color": "#FF6B5E"
+          },
+          {
+            "id": "moon-tidal",
+            "kind": "moon",
+            "isHero": true,
+            "label": "Phình thủy triều -> hãm quay",
+            "layerId": "world",
+            "position": { "x": 560, "y": 780 },
+            "baseRadius": 165,
+            "tracks": {
+              "scale": [
+                { "frame": 0, "value": 1.0 },
+                { "frame": 85, "value": 1.08, "easing": "ease-out" },
+                { "frame": 165, "value": 1.0, "easing": "ease-in-out" }
+              ]
+            }
+          },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "world",
+            "tomhungStates": [
+              { "frame": 0, "facing": "three-quarter-left", "emotion": "surprised", "motion": "surprise", "lookAtObjectId": "moon-tidal", "motionBlendFrames": 8 }
+            ],
+            "tracks": {
+              "position": [
+                { "frame": 0, "x": 780, "y": 1070 },
+                { "frame": 120, "x": 760, "y": 1050, "easing": "ease-in-out" }
+              ]
+            }
+          }
+        ],
+        "cameraTrack": [
+          { "frame": 0, "x": 540, "y": 820, "zoom": 0.96, "zoomSpace": "log", "easing": "ease-in-out" },
+          { "frame": 150, "x": 540, "y": 810, "zoom": 1.06, "zoomSpace": "log", "easing": "ease-out" }
+        ],
+        "textCues": [
+          {
+            "id": "ml-title-4",
+            "text": "KHÓA THỦY TRIỀU",
+            "subtext": "Hấp dẫn hãm nhịp tự quay 1:1",
+            "role": "title",
+            "space": "screen",
+            "x": 540,
+            "y": 230,
+            "fontSize": 54,
+            "startFrame": 4,
+            "endFrame": 195,
+            "animation": "masked-rise",
+            "claimIds": ["CL-ML-03"]
+          }
+        ],
+        "beats": [
+          { "id": "mlb4", "startFrame": 0, "endFrame": 190, "label": "Hấp dẫn hãm tốc độ quay thuở sơ khai", "focusObjectId": "moon-tidal" }
+        ],
+        "motionEvents": [
+          { "id": "mle4", "type": "character-reaction", "characterEvent": "character-surprise", "frame": 14, "intensity": 0.72 }
+        ]
+      }
+    },
+    {
+      "id": "s05_libration_ellipse",
+      "chapterId": "ch05_payoff",
+      "narrativePurpose": "Quỹ đạo elip độ lệch tâm 0,0549 làm vận tốc biến thiên từ 0,970 tới 1,082 km/s",
+      "background": "solar-orbit",
+      "character": "tomhung-cosmic-v1",
+      "motion": "orbit",
+      "expression": "focused",
+      "camera": "push",
+      "transitionIn": { "type": "camera-zoom", "overlapFrames": 8 },
+      "role": "narrator",
+      "voiceId": "narrator-vi-explainer",
+      "dialogueText": "Vì quỹ đạo Mặt Trăng hơi hình bầu dục, tốc độ bay quanh Trái Đất lúc nhanh lúc chậm trong khi nhịp tự quay lại đều đặn, giúp ta hé nhìn sang hai mép Đông Tây.",
+      "editing": { "trimVoSilence": true, "leadInMs": 60, "tailOutMs": 120, "cameraMotif": "clue-insert" },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed"
+      },
+      "motionScene": {
+        "sceneGroupId": "ml-s05",
+        "compositionFamily": "fullscreen-science-viz",
+        "colorMood": "light",
+        "notToScaleLabel": "Độ lệch tâm 0,0549 được phóng đại để dễ thấy",
+        "claimIds": ["CL-ML-04"],
+        "objects": [
+          {
+            "id": "ellipse-track",
+            "kind": "orbit-ring",
+            "layerId": "world",
+            "position": { "x": 580, "y": 800 },
+            "baseRadius": 225,
+            "color": "#FFD42A"
+          },
+          {
+            "id": "moon-ellipse",
+            "kind": "moon",
+            "isHero": true,
+            "label": "0,970 – 1,082 km/s",
+            "layerId": "world",
+            "position": { "x": 580, "y": 580 },
+            "baseRadius": 115,
+            "tracks": {
+              "rotationDeg": [
+                { "frame": 0, "value": -12 },
+                { "frame": 160, "value": 12, "easing": "ease-in-out" }
+              ]
+            }
+          },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "world",
+            "tomhungStates": [
+              { "frame": 0, "facing": "three-quarter-right", "emotion": "curious", "motion": "present", "handAttachment": { "hand": "right", "propKind": "pointer" }, "lookAtObjectId": "moon-ellipse", "motionBlendFrames": 8 }
+            ],
+            "tracks": {
+              "position": [
+                { "frame": 0, "x": 270, "y": 1030 },
+                { "frame": 130, "x": 295, "y": 1005, "easing": "ease-in-out" }
+              ]
+            }
+          }
+        ],
+        "cameraTrack": [
+          { "frame": 0, "x": 540, "y": 820, "zoom": 0.96, "zoomSpace": "log", "easing": "ease-in-out" },
+          { "frame": 150, "x": 550, "y": 810, "zoom": 1.04, "zoomSpace": "log", "easing": "ease-out" }
+        ],
+        "textCues": [
+          {
+            "id": "ml-title-5",
+            "text": "QUỸ ĐẠO ELIP 0,0549",
+            "subtext": "0,970 – 1,082 km/s",
+            "role": "title",
+            "space": "screen",
+            "x": 540,
+            "y": 230,
+            "fontSize": 50,
+            "startFrame": 4,
+            "endFrame": 195,
+            "animation": "masked-rise",
+            "claimIds": ["CL-ML-04"]
+          }
+        ],
+        "beats": [
+          { "id": "mlb5", "startFrame": 0, "endFrame": 195, "label": "Vận tốc quỹ đạo biến thiên trên elip", "focusObjectId": "moon-ellipse" }
+        ],
+        "motionEvents": [
+          { "id": "mle5", "type": "object-reveal", "characterEvent": "scientific-reveal", "frame": 16, "intensity": 0.68 }
+        ]
+      }
+    },
+    {
+      "id": "s06_libration_payoff",
+      "chapterId": "ch05_payoff",
+      "narrativePurpose": "Kết hợp trục nghiêng 6,68° tạo hiệu ứng lắc giúp ta thấy hơi nhỉnh hơn một nửa Mặt Trăng",
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "pulse-callout",
+      "expression": "happy",
+      "camera": "pull",
+      "transitionIn": { "type": "iris-portal", "overlapFrames": 8 },
+      "role": "narrator",
+      "voiceId": "narrator-vi-explainer",
+      "dialogueText": "Cộng thêm trục nghiêng sáu phẩy sáu tám độ, hiệu ứng lắc nhẹ cho phép ta quan sát hơi nhỉnh hơn một nửa bề mặt Mặt Trăng theo thời gian!",
+      "editing": { "trimVoSilence": true, "leadInMs": 60, "tailOutMs": 160, "cameraMotif": "reveal-closeup" },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "revelation-outro-score",
+        "cinematicSfx": [{ "id": "tomhung-brand-signature", "frame": 120, "volume": 0.65 }]
+      },
+      "motionScene": {
+        "sceneGroupId": "ml-s06",
+        "compositionFamily": "character-reaction-closeup",
+        "colorMood": "discovery",
+        "claimIds": ["CL-ML-04"],
+        "objects": [
+          {
+            "id": "moon-libration",
+            "kind": "moon",
+            "label": "Hiệu ứng lắc (6,68°)",
+            "layerId": "world",
+            "position": { "x": 690, "y": 730 },
+            "baseRadius": 165,
+            "tracks": {
+              "rotationDeg": [
+                { "frame": 0, "value": -6.68 },
+                { "frame": 75, "value": 6.68, "easing": "ease-in-out" },
+                { "frame": 150, "value": -4.0, "easing": "ease-in-out" }
+              ]
+            }
+          },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "isHero": true,
+            "layerId": "world",
+            "tomhungStates": [
+              { "frame": 0, "facing": "three-quarter-right", "emotion": "explaining", "motion": "point-right", "gestureTargetObjectId": "moon-libration", "lookAtObjectId": "moon-libration", "motionBlendFrames": 8 },
+              { "frame": 95, "facing": "front", "emotion": "proud", "motion": "brand-signature", "brandSignatureVariant": "crown-bounce", "motionBlendFrames": 8 }
+            ],
+            "tracks": {
+              "position": [
+                { "frame": 0, "x": 350, "y": 1000 },
+                { "frame": 110, "x": 470, "y": 970, "easing": "ease-in-out" }
+              ]
+            }
+          }
+        ],
+        "cameraTrack": [
+          { "frame": 0, "x": 540, "y": 830, "zoom": 1.0, "zoomSpace": "log", "easing": "ease-in-out" },
+          { "frame": 135, "targetObjectId": "tomhung-host", "zoom": 1.15, "zoomSpace": "log", "easing": "ease-out" }
+        ],
+        "textCues": [
+          {
+            "id": "ml-title-6",
+            "text": "HIỆU ỨNG LẮC 6,68°",
+            "subtext": "Thấy hơi nhỉnh hơn một nửa",
+            "role": "callout",
+            "space": "screen",
+            "x": 540,
+            "y": 230,
+            "fontSize": 50,
+            "startFrame": 4,
+            "endFrame": 185,
+            "animation": "masked-rise",
+            "claimIds": ["CL-ML-04"]
+          }
+        ],
+        "beats": [
+          { "id": "mlb6", "startFrame": 0, "endFrame": 195, "label": "Giải thích hiệu ứng lắc và TomHưng vẫy chào", "focusObjectId": "tomhung-host" }
+        ],
+        "motionEvents": [
+          { "id": "mle6", "type": "character-reaction", "characterEvent": "brand-signature", "frame": 98, "intensity": 0.74 }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1116 @@
+{
+  "schemaVersion": "2.0",
+  "briefId": "tomhung-character-reel",
+  "title": "TomHưng Cosmic Host · Tier 1 Character Animation Reel",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "seed": 110,
+  "style": "cosmic-motion-v1",
+  "timingSource": "synthetic",
+  "captionStyle": {
+    "fontFamily": "Segoe UI, Arial, sans-serif",
+    "fontSize": 50,
+    "color": "#FFF6E8",
+    "highlight": "#FFD42A",
+    "outline": "#061821",
+    "outlineWidth": 7
+  },
+  "captionMode": "off",
+  "showProgressBar": false,
+  "showTitleBanner": false,
+  "motionTimeline": {
+    "runtimeVersion": "cosmic-motion-1.1.0",
+    "layers": [
+      {
+        "id": "stars",
+        "depth": 0.16,
+        "opacity": 1
+      },
+      {
+        "id": "nebula",
+        "depth": 0.42,
+        "opacity": 0.9
+      },
+      {
+        "id": "world",
+        "depth": 1,
+        "opacity": 1
+      },
+      {
+        "id": "foreground",
+        "depth": 1.3,
+        "opacity": 0.9
+      }
+    ],
+    "sharedObjects": [
+      {
+        "id": "tomhung-reel-actor",
+        "kind": "tomhung-cosmic-v1",
+        "label": "TomHưng",
+        "layerId": "world",
+        "position": {
+          "x": 420,
+          "y": 960
+        },
+        "pivot": {
+          "x": 0,
+          "y": 0
+        },
+        "anchor": {
+          "x": 0,
+          "y": 0
+        },
+        "baseRadius": 135,
+        "rotationDeg": 0,
+        "scale": 1,
+        "opacity": 1,
+        "isHero": true
+      },
+      {
+        "id": "prop-earth",
+        "kind": "earth",
+        "label": "Trái Đất",
+        "layerId": "world",
+        "position": {
+          "x": 760,
+          "y": 760
+        },
+        "pivot": {
+          "x": 0,
+          "y": 0
+        },
+        "anchor": {
+          "x": 0,
+          "y": 0
+        },
+        "baseRadius": 135,
+        "rotationDeg": 0,
+        "scale": 1,
+        "opacity": 1,
+        "breathing": {
+          "amplitude": 0.02,
+          "periodSec": 4
+        }
+      },
+      {
+        "id": "prop-marble-target",
+        "kind": "marble",
+        "label": "Viên bi",
+        "layerId": "world",
+        "position": {
+          "x": 360,
+          "y": 760
+        },
+        "pivot": {
+          "x": 0,
+          "y": 0
+        },
+        "anchor": {
+          "x": 0,
+          "y": 0
+        },
+        "baseRadius": 55,
+        "rotationDeg": 0,
+        "scale": 1,
+        "opacity": 1
+      }
+    ],
+    "cameraTrack": [],
+    "globalEvents": []
+  },
+  "shots": [
+    {
+      "id": "r01_enter_present_point",
+      "index": 0,
+      "narrativePurpose": "Showcase enter, brand-signature fly-wave, present, and point-right with pointer prop across world space",
+      "durationFrames": 195,
+      "durationSource": "brief-manual",
+      "padStartFrames": 0,
+      "padEndFrames": 0,
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "orbit",
+      "expression": "happy",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed"
+      },
+      "camera": "tracking",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "motionScene": {
+        "sceneGroupId": "reel-main",
+        "compositionFamily": "character-led-opening",
+        "colorMood": "discovery",
+        "objects": [
+          {
+            "id": "prop-earth",
+            "kind": "earth",
+            "layerId": "world",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 90,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "isHero": true
+          },
+          {
+            "id": "prop-marble-target",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 90,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                }
+              ]
+            }
+          },
+          {
+            "id": "tomhung-reel-actor",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "world",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 90,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "tomhungStates": [
+              {
+                "frame": 0,
+                "facing": "three-quarter-right",
+                "emotion": "excited",
+                "motion": "enter",
+                "motionBlendFrames": 8
+              },
+              {
+                "frame": 38,
+                "facing": "front",
+                "emotion": "proud",
+                "motion": "brand-signature",
+                "motionBlendFrames": 8,
+                "brandSignatureVariant": "crown-bounce"
+              },
+              {
+                "frame": 78,
+                "facing": "three-quarter-right",
+                "emotion": "explaining",
+                "motion": "present",
+                "handAttachment": {
+                  "hand": "right",
+                  "propKind": "pointer"
+                },
+                "motionBlendFrames": 10
+              },
+              {
+                "frame": 125,
+                "facing": "three-quarter-right",
+                "emotion": "explaining",
+                "motion": "point-right",
+                "lookAtObjectId": "prop-earth",
+                "gestureTargetObjectId": "prop-earth",
+                "motionBlendFrames": 8
+              }
+            ],
+            "isHero": true,
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 280,
+                  "y": 1010
+                },
+                {
+                  "frame": 65,
+                  "x": 400,
+                  "y": 950,
+                  "easing": "ease-out"
+                },
+                {
+                  "frame": 194,
+                  "x": 380,
+                  "y": 930,
+                  "easing": "ease-in-out"
+                }
+              ]
+            }
+          }
+        ],
+        "cameraTrack": [
+          {
+            "frame": 0,
+            "zoom": 1,
+            "zoomSpace": "log",
+            "rotationDeg": 0,
+            "targetObjectId": "tomhung-reel-actor",
+            "targetOffset": {
+              "x": 150,
+              "y": -80
+            },
+            "easing": "ease-in-out"
+          },
+          {
+            "frame": 120,
+            "zoom": 0.96,
+            "zoomSpace": "log",
+            "rotationDeg": 0,
+            "targetObjectId": "prop-earth",
+            "targetOffset": {
+              "x": -120,
+              "y": 90
+            },
+            "easing": "ease-in-out"
+          }
+        ],
+        "textCues": [
+          {
+            "id": "reel-c1",
+            "text": "TOMHƯNG · DIỄN XUẤT",
+            "subtext": "Enter · Brand Bounce · Present · Point Right",
+            "role": "title",
+            "startFrame": 4,
+            "endFrame": 184,
+            "space": "screen",
+            "x": 540,
+            "y": 240,
+            "align": "middle",
+            "fontSize": 50,
+            "animation": "masked-rise"
+          }
+        ],
+        "beats": [
+          {
+            "id": "rb1",
+            "startFrame": 0,
+            "endFrame": 90,
+            "label": "Enter & Crown Bounce",
+            "focusObjectId": "tomhung-reel-actor"
+          },
+          {
+            "id": "rb2",
+            "startFrame": 90,
+            "endFrame": 195,
+            "label": "Present Pointer & Point Earth",
+            "focusObjectId": "prop-earth"
+          }
+        ],
+        "motionEvents": [
+          {
+            "id": "re1",
+            "type": "object-reveal",
+            "characterEvent": "character-appear",
+            "frame": 4,
+            "intensity": 0.7
+          },
+          {
+            "id": "re2",
+            "type": "character-reaction",
+            "characterEvent": "crown-bounce",
+            "frame": 42,
+            "intensity": 0.7
+          },
+          {
+            "id": "re3",
+            "type": "scientific-interaction",
+            "characterEvent": "character-interact",
+            "frame": 126,
+            "intensity": 0.65
+          }
+        ]
+      },
+      "captions": [],
+      "manualEvents": []
+    },
+    {
+      "id": "r02_curious_think_hold_release",
+      "index": 1,
+      "narrativePurpose": "Showcase curious, think with magnifying glass, hold-object marble, and release-object across motion blending",
+      "durationFrames": 195,
+      "durationSource": "brief-manual",
+      "padStartFrames": 0,
+      "padEndFrames": 0,
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "scale-reveal",
+      "expression": "neutral",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed"
+      },
+      "camera": "push",
+      "transitionIn": {
+        "type": "scale-handoff",
+        "overlapFrames": 15
+      },
+      "motionScene": {
+        "sceneGroupId": "reel-main",
+        "compositionFamily": "side-by-side-comparison",
+        "colorMood": "mystery",
+        "objects": [
+          {
+            "id": "prop-earth",
+            "kind": "earth",
+            "layerId": "world",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 90,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                }
+              ]
+            }
+          },
+          {
+            "id": "prop-marble-target",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 90,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "isHero": true,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "id": "tomhung-reel-actor",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "world",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 90,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "tomhungStates": [
+              {
+                "frame": 0,
+                "facing": "three-quarter-left",
+                "emotion": "curious",
+                "motion": "curious",
+                "lookAtObjectId": "prop-marble-target",
+                "motionBlendFrames": 8
+              },
+              {
+                "frame": 48,
+                "facing": "three-quarter-left",
+                "emotion": "thinking",
+                "motion": "think",
+                "handAttachment": {
+                  "hand": "right",
+                  "propKind": "magnifying-glass"
+                },
+                "motionBlendFrames": 8
+              },
+              {
+                "frame": 96,
+                "facing": "front",
+                "emotion": "explaining",
+                "motion": "hold-object",
+                "handAttachment": {
+                  "hand": "both",
+                  "propKind": "marble"
+                },
+                "motionBlendFrames": 8
+              },
+              {
+                "frame": 146,
+                "facing": "front",
+                "emotion": "excited",
+                "motion": "release-object",
+                "handAttachment": {
+                  "hand": "both",
+                  "propKind": "marble"
+                },
+                "motionBlendFrames": 8
+              }
+            ],
+            "isHero": true,
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 380,
+                  "y": 930
+                },
+                {
+                  "frame": 60,
+                  "x": 620,
+                  "y": 950,
+                  "easing": "ease-in-out"
+                },
+                {
+                  "frame": 194,
+                  "x": 540,
+                  "y": 920,
+                  "easing": "monotone"
+                }
+              ]
+            }
+          }
+        ],
+        "cameraTrack": [
+          {
+            "frame": 0,
+            "zoom": 1,
+            "zoomSpace": "log",
+            "rotationDeg": 0,
+            "targetObjectId": "tomhung-reel-actor",
+            "easing": "ease-in-out"
+          },
+          {
+            "frame": 120,
+            "zoom": 1.15,
+            "zoomSpace": "log",
+            "rotationDeg": 0,
+            "targetObjectId": "tomhung-reel-actor",
+            "easing": "ease-out"
+          }
+        ],
+        "textCues": [
+          {
+            "id": "reel-c2",
+            "text": "TÒ MÒ & TƯƠNG TÁC",
+            "subtext": "Curious · Think · Hold · Release Object",
+            "role": "title",
+            "startFrame": 14,
+            "endFrame": 186,
+            "space": "screen",
+            "x": 540,
+            "y": 240,
+            "align": "middle",
+            "fontSize": 50,
+            "animation": "clip-wipe"
+          }
+        ],
+        "beats": [
+          {
+            "id": "rb3",
+            "startFrame": 0,
+            "endFrame": 95,
+            "label": "Curious & Think Prop",
+            "focusObjectId": "tomhung-reel-actor"
+          },
+          {
+            "id": "rb4",
+            "startFrame": 95,
+            "endFrame": 195,
+            "label": "Hold & Release Marble",
+            "focusObjectId": "prop-marble-target"
+          }
+        ],
+        "motionEvents": [
+          {
+            "id": "re4",
+            "type": "scientific-interaction",
+            "characterEvent": "object-contact",
+            "frame": 98,
+            "intensity": 0.7
+          },
+          {
+            "id": "re5",
+            "type": "object-reveal",
+            "characterEvent": "scientific-reveal",
+            "frame": 150,
+            "intensity": 0.65
+          }
+        ],
+        "transition": {
+          "type": "scale-handoff",
+          "overlapFrames": 15,
+          "persistObjectIds": [
+            "tomhung-reel-actor",
+            "prop-marble-target"
+          ]
+        }
+      },
+      "captions": [],
+      "manualEvents": []
+    },
+    {
+      "id": "r03_talk_look_point_idle_views",
+      "index": 2,
+      "narrativePurpose": "Showcase talk-gesture with notebook, look-at, point-up, point-left, idle-breathe, idle-float across side and back views",
+      "durationFrames": 195,
+      "durationSource": "brief-manual",
+      "padStartFrames": 0,
+      "padEndFrames": 0,
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "orbit",
+      "expression": "focused",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed"
+      },
+      "camera": "wide",
+      "transitionIn": {
+        "type": "match-cut",
+        "overlapFrames": 15
+      },
+      "motionScene": {
+        "sceneGroupId": "reel-main",
+        "compositionFamily": "journey-follow-path",
+        "colorMood": "temperature",
+        "objects": [
+          {
+            "id": "prop-earth",
+            "kind": "earth",
+            "layerId": "world",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 90,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                }
+              ]
+            }
+          },
+          {
+            "id": "prop-marble-target",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 90,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "id": "tomhung-reel-actor",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "world",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 90,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "tomhungStates": [
+              {
+                "frame": 0,
+                "facing": "front",
+                "emotion": "explaining",
+                "motion": "talk-gesture",
+                "handAttachment": {
+                  "hand": "left",
+                  "propKind": "notebook"
+                },
+                "motionBlendFrames": 8
+              },
+              {
+                "frame": 42,
+                "facing": "side",
+                "emotion": "curious",
+                "motion": "look-at",
+                "lookAtObjectId": "prop-marble-target",
+                "motionBlendFrames": 8
+              },
+              {
+                "frame": 82,
+                "facing": "front",
+                "emotion": "excited",
+                "motion": "point-up",
+                "motionBlendFrames": 8
+              },
+              {
+                "frame": 118,
+                "facing": "three-quarter-left",
+                "emotion": "neutral",
+                "motion": "point-left",
+                "gestureTargetObjectId": "prop-marble-target",
+                "motionBlendFrames": 8
+              },
+              {
+                "frame": 152,
+                "facing": "back",
+                "emotion": "neutral",
+                "motion": "idle-breathe",
+                "motionBlendFrames": 8
+              },
+              {
+                "frame": 175,
+                "facing": "front",
+                "emotion": "proud",
+                "motion": "idle-float",
+                "motionBlendFrames": 8
+              }
+            ],
+            "isHero": true,
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 540,
+                  "y": 920
+                },
+                {
+                  "frame": 95,
+                  "x": 660,
+                  "y": 900,
+                  "easing": "ease-in-out"
+                },
+                {
+                  "frame": 194,
+                  "x": 520,
+                  "y": 940,
+                  "easing": "ease-in-out"
+                }
+              ]
+            }
+          }
+        ],
+        "cameraTrack": [
+          {
+            "frame": 0,
+            "zoom": 1.12,
+            "zoomSpace": "log",
+            "rotationDeg": 0,
+            "targetObjectId": "tomhung-reel-actor",
+            "easing": "ease-in-out"
+          },
+          {
+            "frame": 140,
+            "zoom": 1,
+            "zoomSpace": "log",
+            "rotationDeg": 0,
+            "targetObjectId": "tomhung-reel-actor",
+            "easing": "ease-in-out"
+          }
+        ],
+        "textCues": [
+          {
+            "id": "reel-c3",
+            "text": "ĐA GÓC NHÌN · 5 VIEWS",
+            "subtext": "Talk · Look · Point Up/Left · Side · Back · Idle",
+            "role": "title",
+            "startFrame": 14,
+            "endFrame": 186,
+            "space": "screen",
+            "x": 540,
+            "y": 240,
+            "align": "middle",
+            "fontSize": 50,
+            "animation": "word-stagger"
+          }
+        ],
+        "beats": [
+          {
+            "id": "rb5",
+            "startFrame": 0,
+            "endFrame": 95,
+            "label": "Talk Notebook & Side Look",
+            "focusObjectId": "tomhung-reel-actor"
+          },
+          {
+            "id": "rb6",
+            "startFrame": 95,
+            "endFrame": 195,
+            "label": "Point Left/Up & Back/Idle",
+            "focusObjectId": "tomhung-reel-actor"
+          }
+        ],
+        "motionEvents": [
+          {
+            "id": "re6",
+            "type": "character-reaction",
+            "characterEvent": "character-float",
+            "frame": 154,
+            "intensity": 0.55
+          }
+        ],
+        "transition": {
+          "type": "match-cut",
+          "overlapFrames": 15,
+          "persistObjectIds": [
+            "tomhung-reel-actor",
+            "prop-marble-target"
+          ]
+        }
+      },
+      "captions": [],
+      "manualEvents": []
+    },
+    {
+      "id": "r04_fly_surprise_portal_exit",
+      "index": 3,
+      "narrativePurpose": "Showcase fly arc, surprise reaction, portal-reveal brand-signature, and smooth exit",
+      "durationFrames": 180,
+      "durationSource": "brief-manual",
+      "padStartFrames": 0,
+      "padEndFrames": 0,
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "orbit",
+      "expression": "surprised",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed"
+      },
+      "camera": "pull",
+      "transitionIn": {
+        "type": "iris-portal",
+        "overlapFrames": 15
+      },
+      "motionScene": {
+        "sceneGroupId": "reel-finale",
+        "compositionFamily": "character-reaction-closeup",
+        "colorMood": "danger",
+        "objects": [
+          {
+            "id": "prop-earth",
+            "kind": "earth",
+            "layerId": "world",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 90,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                }
+              ]
+            }
+          },
+          {
+            "id": "prop-marble-target",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 90,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                }
+              ]
+            }
+          },
+          {
+            "id": "tomhung-reel-actor",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "world",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 90,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "tomhungStates": [
+              {
+                "frame": 0,
+                "facing": "three-quarter-right",
+                "emotion": "excited",
+                "motion": "fly",
+                "motionBlendFrames": 8
+              },
+              {
+                "frame": 50,
+                "facing": "front",
+                "emotion": "surprised",
+                "motion": "surprise",
+                "motionBlendFrames": 8
+              },
+              {
+                "frame": 92,
+                "facing": "front",
+                "emotion": "proud",
+                "motion": "brand-signature",
+                "motionBlendFrames": 8,
+                "brandSignatureVariant": "portal-reveal"
+              },
+              {
+                "frame": 138,
+                "facing": "three-quarter-right",
+                "emotion": "neutral",
+                "motion": "exit",
+                "motionBlendFrames": 8
+              }
+            ],
+            "isHero": true,
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 520,
+                  "y": 940
+                },
+                {
+                  "frame": 50,
+                  "x": 540,
+                  "y": 870,
+                  "easing": "ease-out"
+                },
+                {
+                  "frame": 135,
+                  "x": 540,
+                  "y": 920,
+                  "easing": "ease-in-out"
+                },
+                {
+                  "frame": 179,
+                  "x": 620,
+                  "y": 910,
+                  "easing": "ease-in"
+                }
+              ]
+            }
+          }
+        ],
+        "cameraTrack": [
+          {
+            "frame": 0,
+            "zoom": 1,
+            "zoomSpace": "log",
+            "rotationDeg": 0,
+            "targetObjectId": "tomhung-reel-actor",
+            "easing": "ease-in-out"
+          },
+          {
+            "frame": 100,
+            "zoom": 1.18,
+            "zoomSpace": "log",
+            "rotationDeg": 0,
+            "targetObjectId": "tomhung-reel-actor",
+            "easing": "ease-out"
+          }
+        ],
+        "textCues": [
+          {
+            "id": "reel-c4",
+            "text": "TIER 1 HOÀN CHỈNH",
+            "subtext": "Fly · Surprise · Portal Signature · Exit",
+            "role": "title",
+            "startFrame": 12,
+            "endFrame": 172,
+            "space": "screen",
+            "x": 540,
+            "y": 240,
+            "align": "middle",
+            "fontSize": 50,
+            "animation": "masked-rise"
+          }
+        ],
+        "beats": [
+          {
+            "id": "rb7",
+            "startFrame": 0,
+            "endFrame": 90,
+            "label": "Fly Arc & Surprise Shock",
+            "focusObjectId": "tomhung-reel-actor"
+          },
+          {
+            "id": "rb8",
+            "startFrame": 90,
+            "endFrame": 180,
+            "label": "Portal Signature & Exit",
+            "focusObjectId": "tomhung-reel-actor"
+          }
+        ],
+        "motionEvents": [
+          {
+            "id": "re7",
+            "type": "portal-transition",
+            "characterEvent": "character-flyby",
+            "frame": 4,
+            "intensity": 0.65
+          },
+          {
+            "id": "re8",
+            "type": "character-reaction",
+            "characterEvent": "character-surprise",
+            "frame": 52,
+            "intensity": 0.72
+          },
+          {
+            "id": "re9",
+            "type": "character-reaction",
+            "characterEvent": "brand-signature",
+            "frame": 94,
+            "intensity": 0.75
+          }
+        ],
+        "transition": {
+          "type": "iris-portal",
+          "overlapFrames": 15,
+          "persistObjectIds": [
+            "tomhung-reel-actor"
+          ],
+          "portalObjectId": "tomhung-reel-actor"
+        }
+      },
+      "captions": [],
+      "manualEvents": []
+    }
+  ]
+}

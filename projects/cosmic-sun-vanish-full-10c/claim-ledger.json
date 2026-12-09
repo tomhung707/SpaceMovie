@@ -10,7 +10,7 @@
       "sourceUrls": ["https://www.ligo.caltech.edu/page/what-are-gw"],
       "applicabilityConditions": "Giả định mô phỏng; bảo toàn năng lượng/khối lượng ngoài đời không cho phép ngôi sao biến mất tức thì.",
       "confidence": "certain-framing",
-      "shotIds": ["s01_hook", "s06_vents_and_payoff"]
+      "shotIds": ["s01_hook", "s07_cosmic_payoff"]
     },
     {
       "id": "CL-02",
@@ -23,7 +23,7 @@
       ],
       "applicabilityConditions": "Giá trị trung bình tại 1 AU; đồng hồ đếm thời gian mô phỏng đã trôi qua tiến tới mốc 08:20.",
       "confidence": "high",
-      "shotIds": ["s01_hook", "s02_light_journey", "s06_vents_and_payoff"]
+      "shotIds": ["s01_hook", "s02_light_journey", "s07_cosmic_payoff"]
     },
     {
       "id": "CL-03",
@@ -82,7 +82,7 @@
       ],
       "applicabilityConditions": "Mô tả cơ chế hóa tổng hợp thực tế hiện nay theo NOAA; không khẳng định chắc chắn hệ sinh thái tồn tại vô hạn hậu Mặt Trời.",
       "confidence": "high",
-      "shotIds": ["s06_vents_and_payoff"]
+      "shotIds": ["s06_vents_chemo"]
     },
     {
       "id": "CL-08",
@@ -96,7 +96,7 @@
       ],
       "applicabilityConditions": "Tổng kết mạch nhân quả gắn với câu hỏi mở đầu.",
       "confidence": "high",
-      "shotIds": ["s06_vents_and_payoff"]
+      "shotIds": ["s07_cosmic_payoff"]
     }
   ]
 }

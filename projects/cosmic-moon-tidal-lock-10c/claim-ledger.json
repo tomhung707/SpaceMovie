@@ -50,7 +50,7 @@
       ],
       "applicabilityConditions": "Giải thích chính xác vì sao câu hỏi dùng cụm 'gần như cùng một mặt' thay vì tuyệt đối chỉ 50,0%.",
       "confidence": "high",
-      "shotIds": ["s05_libration_payoff"]
+      "shotIds": ["s05_libration_ellipse", "s06_libration_payoff"]
     }
   ]
 }

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "1.0",
+  "briefId": "cosmic-motion-canary-10c",
+  "archetype": "discovery",
+  "centralQuestion": "TomHưng tương tác trực tiếp với Trái Đất và Mặt Trời như thế nào?",
+  "hookPromise": "TomHưng chỉ hướng chính xác, cầm mô hình và dẫn camera xuyên qua cổng sáng",
+  "closingTakeaway": "Chuyển động nhân vật, camera và chữ gắn kết liên tục theo một khung tham chiếu",
+  "beats": [
+    {
+      "beatId": "canary_b1_arrive",
+      "startFrame": 0,
+      "endFrame": 60,
+      "narrativePurpose": "TomHưng chào khán giả và định vị Trái Đất làm tâm điểm",
+      "scienceClaimIds": [],
+      "expectedTakeaway": "Trái Đất nằm trong hệ tọa độ thế giới cùng nhân vật",
+      "heroObject": "earth-hero",
+      "focalTarget": "earth-hero",
+      "compositionFamily": "character-led-opening",
+      "characterId": "tomhung-cosmic-v1",
+      "facing": "three-quarter-right",
+      "emotion": "excited",
+      "motion": "brand-signature",
+      "gestureTarget": "earth-hero",
+      "cameraAction": "follow-target -> earth-hero",
+      "transitionIntent": "cut",
+      "colorAndLighting": "discovery",
+      "expectedVisualPayoff": "TomHưng hướng tay đúng về phía Trái Đất"
+    },
+    {
+      "beatId": "canary_b2_portal",
+      "startFrame": 0,
+      "endFrame": 135,
+      "narrativePurpose": "Mở cổng iris từ Mặt Trời để chuyển tiêu điểm và phản ứng",
+      "scienceClaimIds": [],
+      "expectedTakeaway": "Chuyển cảnh liên tục bảo toàn nhân vật và đọc rõ tiếng Việt",
+      "heroObject": "sun-target",
+      "focalTarget": "sun-target",
+      "compositionFamily": "character-reaction-closeup",
+      "characterId": "tomhung-cosmic-v1",
+      "facing": "front",
+      "emotion": "surprised",
+      "motion": "surprise",
+      "lookAtTarget": "sun-target",
+      "cameraAction": "push-in to sun-target corona",
+      "transitionIntent": "iris-portal overlap 15 frames",
+      "colorAndLighting": "light",
+      "expectedVisualPayoff": "TomHưng ngạc nhiên cạnh nhật hoa Mặt Trời rực rỡ"
+    }
+  ]
+}
