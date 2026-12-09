@@ -63,12 +63,15 @@ export const ShotCharacterPlacementSchema = z.object({
   motion: z.string().min(1),
   expression: z.string().min(1),
   position: Vec3Schema.optional(),
-  facing: z.enum(['left', 'right', 'front', 'back']).optional(),
+  facing: z
+    .enum(['left', 'right', 'front', 'back', 'three-quarter-left', 'three-quarter-right'])
+    .optional(),
   variant: z
     .object({
       hair: z.string().min(1).optional(),
       outfit: z.string().min(1).optional(),
       accessory: z.string().min(1).optional(),
+      hood: z.enum(['up', 'down']).optional(),
       prop: z.string().min(1).optional(),
     })
     .optional(),

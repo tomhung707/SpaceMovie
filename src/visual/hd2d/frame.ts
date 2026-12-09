@@ -15,7 +15,14 @@ const blend = (a: Vec3, b: Vec3, t: number): Vec3 => [
 ];
 const subtract = (a: Vec3,b: Vec3): Vec3 => [a[0]-b[0],a[1]-b[1],a[2]-b[2]];
 const facing: Direction[] = ['front','right','back','left'];
-const heading: Record<Direction,Vec3> = {front:[0,0,1],right:[1,0,0],back:[0,0,-1],left:[-1,0,0]};
+const heading: Record<Direction,Vec3> = {
+  front:[0,0,1],
+  right:[1,0,0],
+  back:[0,0,-1],
+  left:[-1,0,0],
+  'three-quarter-left':[-0.707107,0,0.707107],
+  'three-quarter-right':[0.707107,0,0.707107],
+};
 type PropAsset = Hd2dStageProps['visualRegistry']['props'][number];
 type Prop = { key: string; at: Vec3; asset: PropAsset; state?: string };
 

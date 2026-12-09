@@ -31,7 +31,9 @@ export const SpriteSpecSchema = z.object({
   anchor: z.object({ x: z.number(), y: z.number(), z: z.number() }),
   bounds: z.object({ width: z.number().positive(), height: z.number().positive() }),
   scale: z.number().positive().default(1),
-  directions: z.array(z.enum(['left', 'right', 'front', 'back'])).min(1),
+  directions: z
+    .array(z.enum(['left', 'right', 'front', 'back', 'three-quarter-left', 'three-quarter-right']))
+    .min(1),
   animations: z.array(z.string().min(1)).min(1),
   variants: z
     .object({
@@ -47,6 +49,11 @@ export const CharacterRegistryEntrySchema = AssetMetadataSchema.extend({
   name: z.string().min(1),
   rigId: z.string().min(1),
   archetype: z.enum(['traveler', 'villager', 'gatekeeper', 'mysterious']).optional(),
+  locked: z.boolean().optional(),
+  lockVersion: z.string().min(1).optional(),
+  conceptReference: z.string().min(1).optional(),
+  characterBibleRef: z.string().min(1).optional(),
+  defaultVoiceId: z.string().min(1).optional(),
   palette: z.object({
     shirt: HexColorSchema,
     head: HexColorSchema,
@@ -122,6 +129,11 @@ export const VoiceRegistryEntrySchema = AssetMetadataSchema.extend({
   region: z.string().optional(),
   role: z.enum(['narrator', 'dialogue']).optional(),
   sampleRate: z.number().int().positive(),
+  locked: z.boolean().optional(),
+  lockVersion: z.string().min(1).optional(),
+  characterId: z.string().min(1).optional(),
+  modelFingerprint: z.string().min(1).optional(),
+  profilePath: z.string().min(1).optional(),
 });
 
 export const BgmRegistryEntrySchema = AssetMetadataSchema.extend({

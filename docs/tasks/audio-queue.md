@@ -1,23 +1,39 @@
-# Task Queue — Codex B (`worker/audio`, `D:\studio-audio`) — Phase 5 Artistic Quality Upgrade
+# Task Queue — Codex B (`worker/audio`, `D:\studio-audio`) — Phase 6A: TomHưng Voice Lock (`voice-tomhung`)
 
 ## Owned Directories (ONLY Edit These)
 `src/audio/`, `scripts/audio/`, `assets/audio.registry.json`, `public/sfx/`, `public/ambience/`, `public/bgm/`, `tests/audio/`
 
 ## Frozen Contracts & Architecture Rule (Read Only)
-- Do NOT rebuild TTS (`VieNeu-TTS V3 Turbo`), forced alignment (`stable-ts`), or the FFmpeg mixer/QC architecture — keep all proven Phase 4 contracts & scripts working cleanly.
-- Do NOT edit `contracts/`, `src/compiler/`, `src/composition/`, `src/visual/`, `src/render/`, or `assets/visual.registry.json`.
+- Read `docs/CHARACTER_BIBLE_TOMHUNG.md`, `contracts/registry.schema.ts`, `contracts/audio.schema.ts`, `src/audio/tts/voices.ts`, and `assets/audio.registry.json`.
+- Do NOT edit `contracts/`, `src/compiler/`, `src/composition/`, `src/visual/`, `src/render/`, `src/story/`, or `assets/visual.registry.json`.
+- Keep VieNeu-TTS V3 Turbo local (`pnnbao-ump/VieNeu-TTS-v3-Turbo`), `.venv-audio\Scripts\python.exe`, forced alignment, and the FFmpeg cinematic mixer intact. Do NOT rebuild TTS or mixer pipelines.
 
-## Phase 5 Artistic Polish Deliverables
-1. **Richer Ambience Depth (`scripts/audio/make_cinematic_assets.py` -> regenerate WAVs, bump versions to `2.0.0`):**
-   - Deepen stereo texture & subtle spatial variation (keeping **0 LSB seamless wrap jump**) on:
-     - `forest-wind-ambience` (layered wind swells through pines, delicate distant night atmosphere)
-     - `night-village-ambience` (distant crickets, soft night air, subtle distant wooden shutter/eave creak)
-     - `inn-hearth-ambience` (warm hearth crackle with gentle timber room resonance)
-2. **Non-Repetitive Evolving Cinematic Score (`mystery-intro-score`, `lantern-tension-score`, `revelation-outro-score`):**
-   - Replace repetitive short rhythmic ostinatos with slower, expressive folklore phrasing, breathing rests between motifs, richer warm pads/plucked harmonics, and clear dramatic arc from cold curfew mystery -> suspended lantern tension -> luminous emotional resolution (0 LSB loop seam preserved).
-3. **Expressive Vietnamese Narration & Dialogue Pacing (`assets/audio.registry.json`, `src/audio/tts/voices.ts`):**
-   - Tune preset delivery speeds & punctuation pauses (`narrator-vi-cinematic` around `0.90` with deeper `commaMs`/`clauseMs`/`sentenceMs` breathing pauses; `voice-traveler` clear & inquisitive; `voice-gatekeeper` measured & grave; `voice-villager` natural), preserving exact text/alignment invariants.
-4. **Contact SFX & Mix Balance Polish (`src/audio/mix/cinematic.ts`, `assets/audio.registry.json`):**
-   - Audit foley contact presence (`footstep-dirt`, `footstep-wood`, `footstep-grass`, `wooden-door`, `object-pick`, `object-place`, `cloth`) and dramatic silence transitions so footsteps/props feel grounded without fighting narration or feeling dry.
-5. **Verification & Commit:**
-   - Regenerate WAV assets via `.venv-audio\Scripts\python.exe`, verify `0 LSB` loop seam QC, inspect loudness (`-16 LUFS`, `<= -1.0 dBTP`), update `scripts/audio/PHASE5_BENCHMARK.md`, ensure `npm.cmd run typecheck` and `npm.cmd test` pass, and commit cleanly on `worker/audio`.
+## Phase 6A Audio Deliverables — `voice-tomhung`
+1. **Bundled Voice Audit & Selection (`assets/audio.registry.json`):**
+   - Inspect bundled Vietnamese voices in local `VieNeu-TTS-v3-Turbo` (via `.venv-audio\Scripts\python.exe` if needed) to find the clearest **young male** preset that is strictly distinct from:
+     - `Thiện Minh` (`narrator-vi-cinematic` — calm middle/narrator voice)
+     - `Quang Sơn` (`voice-gatekeeper` — older gruff Central region keeper)
+     - Female voices (`Ngọc Huyền`, `Thùy Dung`, etc.)
+   - Register fixed voice ID **`voice-tomhung`** in `assets/audio.registry.json` with full lock metadata:
+     - `role: "dialogue"`, `locked: true`, `lockVersion: "1.0.0"`, `characterId: "tomhung-v1"`, `modelFingerprint` matching exact local HuggingFace commit/revision, `profilePath: "src/audio/tts/tomhung-voice-profile.json"`, `license: "Apache-2.0"`, `compatibleRigs: ["stickman-v1", "hd2d-sprite-v1"]`.
+2. **Voice Profile, Pronunciation & 5 Emotion Presets (`src/audio/tts/tomhung-voice-profile.json`, `src/audio/tts/voices.ts`):**
+   - Store complete voice profile JSON containing locked `voiceId`, bundled VieNeu preset, region, `modelFingerprint`, `"TomHưng"` pronunciation mapping (if phonetic normalization helps TTS clarity while `restorePronunciation` keeps `"TomHưng"` exact in captions), and 5 emotion delivery presets:
+     - `normal` (curious, natural conversational investigator)
+     - `worried` (slightly slower, anxious pauses)
+     - `surprised` (crisper, higher urgency, short sharp pause)
+     - `determined` (firm cadence, steady confident delivery)
+     - `relieved` (warm relaxed pacing, gentle exhale pause)
+   - Add clean TypeScript helper(s) in `src/audio/tts/` to load/apply emotion presets without breaking existing `resolveVoice` callers.
+3. **Synthesize Real Voice Samples + Comparison (`scripts/audio/generate-tomhung-samples.ts`):**
+   - Synthesize real 48 kHz WAVs + aligned captions using local VieNeu-TTS V3 Turbo + forced alignment into `out/tomhung-v1/voice-samples/` (gitignored):
+     - `tomhung-normal.wav`
+     - `tomhung-worried.wav`
+     - `tomhung-surprised.wav`
+     - `tomhung-determined.wav`
+     - `tomhung-relieved.wav`
+     - `narrator-comparison.wav` (same test line spoken by `narrator-vi-cinematic` to prove clear audible separation)
+     - `samples-manifest.json` (durations, captions, sample rate 48 kHz, measured integrated LUFS / dBTP, model fingerprint, cache status).
+4. **Tests, Audio Report & Commit (`tests/audio/tomhung-voice.test.ts`, `scripts/audio/PHASE6A_TOMHUNG_AUDIO_REPORT.md`):**
+   - Add unit/integration tests covering `voice-tomhung` registry metadata & lock fields, separation from `narrator-vi-cinematic` preset, `"TomHưng"` pronunciation restoration, and all 5 emotion prosody configurations.
+   - Record measured synthesis timing, sample durations, LUFS/dBTP, model fingerprint, and voice separation in `scripts/audio/PHASE6A_TOMHUNG_AUDIO_REPORT.md`.
+   - Run `npm.cmd run typecheck` and `npm.cmd test`, verify `git status` keeps `out/` & `.cache/` untracked, and commit cleanly on `worker/audio`.

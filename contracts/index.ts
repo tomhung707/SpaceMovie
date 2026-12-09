@@ -11,5 +11,7 @@ export * from './visual.types.ts';
 export * from './story-bible.schema.ts';
 export * from './longform.schema.ts';
 export * from './render-cache.schema.ts';
+export * from './series-memory.schema.ts';
+export * from './story-engine.schema.ts';
 export * from './telemetry.schema.ts';
 export * from './validate.ts';
