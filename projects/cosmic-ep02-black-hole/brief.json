@@ -124,7 +124,7 @@
         "calloutBadge": "Không phải bề mặt rắn",
         "notToScaleLabel": "Minh họa không theo tỉ lệ",
         "claimIds": ["BH-03"],
-        "continuity": { "persistBodyId": "black-hole", "transitionMotion": "zoom-in", "focusTarget": "horizon" },
+        "continuity": { "persistBodyId": "bh-core", "transitionMotion": "zoom-in", "focusTarget": "bh-core" },
         "showGuideProbe": false,
         "bodies": [
           { "id": "bh-core", "label": "Chân trời sự kiện", "kind": "star", "color": "#182254", "secondaryColor": "#F5A623", "radiusPct": 20 },
@@ -160,7 +160,7 @@
         "metricUnit": "GÓC NHÌN NGƯỜI ĐỨNG XA",
         "notToScaleLabel": "Minh họa không theo tỉ lệ",
         "claimIds": ["BH-04"],
-        "continuity": { "persistBodyId": "probe", "transitionMotion": "pan-down", "focusTarget": "observer" },
+        "continuity": { "persistBodyId": "far-observer", "transitionMotion": "pan-down", "focusTarget": "far-observer" },
         "showGuideProbe": false,
         "bodies": [
           { "id": "horizon-emitter", "label": "Gần chân trời", "kind": "black-hole", "color": "#F5A623", "radiusPct": 18 },

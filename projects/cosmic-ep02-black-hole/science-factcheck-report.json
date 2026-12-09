@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-ep02-black-hole",
+  "auditedAt": "2026-12-09",
+  "overallFactCheckStatus": "VERIFIED",
+  "totalClaims": 6,
+  "verifiedClaims": 6,
+  "unsourcedQuantitativeClaims": 0,
+  "claimCoveragePct": 100,
+  "thoughtExperimentsExplicitlyLabeled": true,
+  "notes": [
+    "All 6 claims (BH-01..BH-06) trace directly to NASA Science (Black Holes & What Happens When Something Gets Too Close to a Black Hole).",
+    "BH-01 explicitly labels free-fall into a black hole as a relativistic thought experiment ignoring accretion disk radiation.",
+    "Distinguishes stellar-mass black hole tidal disruption outside the event horizon from supermassive black hole survival past the horizon before interior spaghettification."
+  ]
+}

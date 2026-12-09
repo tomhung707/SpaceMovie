@@ -188,7 +188,7 @@
         "claimIds": ["VH-04"],
         "showGuideProbe": false,
         "bodies": [
-          { "id": "venus", "label": "Sao Kim (~465°C)", "kind": "star", "color": "#F5A623", "radiusPct": 28 },
+          { "id": "venus", "label": "Sao Kim (~465°C)", "kind": "planet", "color": "#F5A623", "radiusPct": 28 },
           { "id": "mercury", "label": "Sao Thủy", "kind": "moon", "color": "#8FA3CC", "radiusPct": 11 }
         ]
       }

@@ -1,0 +1,212 @@
+{
+  "schemaVersion": "1.0",
+  "rubric": "space-explainer-v2",
+  "briefId": "cosmic-ep02-black-hole",
+  "automatedChecks": {
+    "schemaVersion": "1.0",
+    "briefId": "cosmic-ep02-black-hole",
+    "timingSource": "aligned-vo",
+    "overallStatus": "PASS_WITH_WARNINGS",
+    "checks": [
+      {
+        "id": "assets-and-licenses",
+        "label": "Asset Registry & License Gate",
+        "status": "pass",
+        "details": [
+          "All referenced styles, characters, rigs, backgrounds, motions, expressions, and SFX exist with valid licenses."
+        ]
+      },
+      {
+        "id": "timeline-integrity",
+        "label": "Timeline Schema & Timing Authority",
+        "status": "pass",
+        "details": [
+          "Timeline schema, single 30fps timebase, and aligned-vo authority verified."
+        ]
+      },
+      {
+        "id": "frames-and-transitions",
+        "label": "Frame & Transition Boundaries",
+        "status": "pass",
+        "details": [
+          "Verified 7 shots and transition overlaps cleanly."
+        ]
+      },
+      {
+        "id": "caption-safe-zone",
+        "label": "Mobile-Safe Caption Zone & Contrast",
+        "status": "warn",
+        "details": [
+          "Shot s03_event_horizon has 127 caption chars (>120); consider splitting into shorter sentences for mobile-safe box.",
+          "Shot s06_mass_difference has 151 caption chars (>120); consider splitting into shorter sentences for mobile-safe box.",
+          "Shot s07_payoff has 140 caption chars (>120); consider splitting into shorter sentences for mobile-safe box."
+        ]
+      },
+      {
+        "id": "sfx-timing",
+        "label": "SFX Timing & Contact Coverage",
+        "status": "pass",
+        "details": [
+          "Verified 8 SFX cues within timeline bounds and matching motion contacts."
+        ]
+      }
+    ],
+    "benchmarks": {
+      "compileTimeMs": 45.41,
+      "shotCount": 7,
+      "totalFrames": 1094,
+      "totalDurationSec": 36.47,
+      "avgShotSec": 5.21,
+      "transitionCount": 4,
+      "captionTokenCount": 140,
+      "sfxCueCount": 8
+    }
+  },
+  "explainerChecks": [
+    {
+      "id": "hook-and-causal-chain",
+      "label": "3-Second Hook & Cause-Effect Narrative Flow",
+      "status": "pass",
+      "details": [
+        "Hook opens cleanly at 67ms; all 7 shots declare narrativePurpose."
+      ]
+    },
+    {
+      "id": "science-claim-coverage",
+      "label": "Science Claim Coverage & Source Ledger Grounding",
+      "status": "pass",
+      "details": [
+        "100% shot claim coverage across 6 verified claims and 2 HTTP-200 canonical sources; 0 unsourced quantitative claims."
+      ]
+    },
+    {
+      "id": "visual-narration-match",
+      "label": "Visual-to-Narration Match & Non-To-Scale Disclaimers",
+      "status": "pass",
+      "details": [
+        "Moon reflection, orbital tangent, hydrothermal seafloor ecosystem, and scale disclaimers all match narration cleanly."
+      ]
+    },
+    {
+      "id": "vertical-composition-and-safe-zone",
+      "label": "Native Vertical Layouts, Diversity & YouTube Shorts Safe Zone",
+      "status": "pass",
+      "details": [
+        "Uses 5 distinct native vertical layouts (full-bleed-hero, immersive-diagram, vertical-flow, split-comparison, cinematic-data) with zero boxed-legacy fallback."
+      ]
+    },
+    {
+      "id": "pacing-and-dead-air",
+      "label": "Semantic Beat Pacing & Dead Air Audit",
+      "status": "pass",
+      "details": [
+        "Zero dead air across 7 shots; beat range 3.47s-7.37s (avg 5.33s)."
+      ]
+    }
+  ],
+  "overallStatus": "PASS_WITH_WARNINGS",
+  "claimCoveragePct": 100,
+  "unsourcedClaims": [],
+  "pacingReport": {
+    "schemaVersion": "1.0",
+    "briefId": "cosmic-ep02-black-hole",
+    "totalDurationSec": 36.47,
+    "shotCount": 7,
+    "avgBeatSec": 5.33,
+    "maxBeatSec": 7.37,
+    "minBeatSec": 3.47,
+    "deadAirShotIds": [],
+    "beats": [
+      {
+        "shotId": "s01_hook",
+        "template": "starfield-hook",
+        "layout": "full-bleed-hero",
+        "durationSec": 4.7,
+        "spokenStartMs": 107,
+        "spokenEndMs": 4487,
+        "leadingSilenceMs": 107,
+        "trailingSilenceMs": 213,
+        "hasDeadAir": false,
+        "captionTokens": 20
+      },
+      {
+        "shotId": "s02_gravity_warp",
+        "template": "gravity-well",
+        "layout": "immersive-diagram",
+        "durationSec": 4.8,
+        "spokenStartMs": 107,
+        "spokenEndMs": 4587,
+        "leadingSilenceMs": 107,
+        "trailingSilenceMs": 213,
+        "hasDeadAir": false,
+        "captionTokens": 19
+      },
+      {
+        "shotId": "s03_event_horizon",
+        "template": "orbit-diagram",
+        "layout": "immersive-diagram",
+        "durationSec": 5.37,
+        "spokenStartMs": 107,
+        "spokenEndMs": 5147,
+        "leadingSilenceMs": 107,
+        "trailingSilenceMs": 220,
+        "hasDeadAir": false,
+        "captionTokens": 22
+      },
+      {
+        "shotId": "s04_time_dilation",
+        "template": "light-travel",
+        "layout": "vertical-flow",
+        "durationSec": 3.47,
+        "spokenStartMs": 107,
+        "spokenEndMs": 3247,
+        "leadingSilenceMs": 107,
+        "trailingSilenceMs": 220,
+        "hasDeadAir": false,
+        "captionTokens": 14
+      },
+      {
+        "shotId": "s05_tidal_stretch",
+        "template": "scale-compare",
+        "layout": "split-comparison",
+        "durationSec": 5.57,
+        "spokenStartMs": 107,
+        "spokenEndMs": 5347,
+        "leadingSilenceMs": 107,
+        "trailingSilenceMs": 220,
+        "hasDeadAir": false,
+        "captionTokens": 16
+      },
+      {
+        "shotId": "s06_mass_difference",
+        "template": "cutaway-layers",
+        "layout": "vertical-flow",
+        "durationSec": 7.37,
+        "spokenStartMs": 107,
+        "spokenEndMs": 7147,
+        "leadingSilenceMs": 107,
+        "trailingSilenceMs": 220,
+        "hasDeadAir": false,
+        "captionTokens": 26
+      },
+      {
+        "shotId": "s07_payoff",
+        "template": "timeline-sweep",
+        "layout": "cinematic-data",
+        "durationSec": 6,
+        "spokenStartMs": 140,
+        "spokenEndMs": 5680,
+        "leadingSilenceMs": 140,
+        "trailingSilenceMs": 320,
+        "hasDeadAir": false,
+        "captionTokens": 23
+      }
+    ]
+  },
+  "humanApproval": {
+    "status": "pending",
+    "approvedBy": null,
+    "approvedAt": null,
+    "notes": "Awaiting human review of V2 540x960 preview and phase8b-cosmic-pilot-review.zip."
+  }
+}
