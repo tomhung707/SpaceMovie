@@ -182,14 +182,20 @@ export function buildDuckedMasterGraph(orderedStems: string[], envelope: string)
   const inputs = orderedStems.flatMap((filename) => ['-i', filename]);
   inputs.push('-f', 'f32le', '-ar', String(masterSampleRate), '-ac', '1', '-i', envelope);
   const voice = cinematicTracks.flatMap((track, i) => voiceTracks.has(track) ? [`[${i}:a]`] : []);
-  const effects = cinematicTracks.flatMap((track, i) => voiceTracks.has(track) ? [] : [`[${i}:a]`]);
+  const foley = cinematicTracks.indexOf('foley');
+  const effects = cinematicTracks.flatMap((track, i) => voiceTracks.has(track) || i === foley ? [] : [`[${i}:a]`]);
   return {
     inputs,
     graph: [
-      `[${orderedStems.length}:a]pan=stereo|c0=c0|c1=c0[envelope]`,
+      `[${orderedStems.length}:a]asplit=2[bedGain][foleyGain]`,
+      '[bedGain]pan=stereo|c0=c0|c1=c0[envelope]',
+      // Half the attenuation in dB preserves contact transients under VO. The fixed
+      // trim leaves headroom when dialogue drops away, and an authored zero still mutes.
+      '[foleyGain]aeval=0.86*sqrt(val(0)),pan=stereo|c0=c0|c1=c0[contactEnvelope]',
+      `[${foley}:a][contactEnvelope]amultiply[contacts]`,
       `${effects.join('')}amix=inputs=${effects.length}:duration=first:normalize=0:dropout_transition=0[effects]`,
       '[effects][envelope]amultiply[ducked]',
-      `${voice.join('')}[ducked]amix=inputs=${voice.length + 1}:duration=first:normalize=0:dropout_transition=0[mix]`,
+      `${voice.join('')}[ducked][contacts]amix=inputs=${voice.length + 2}:duration=first:normalize=0:dropout_transition=0[mix]`,
     ].join(';\n'),
   };
 }

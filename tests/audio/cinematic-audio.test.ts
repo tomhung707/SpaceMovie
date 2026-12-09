@@ -104,7 +104,8 @@ test('all three ambience beds and three extended evolving scores have continuous
     assert.ok(asset, id);
     assert.equal(asset.trackRole, role);
     assert.equal(asset.loopable, true);
-    assert.ok(asset.durationMs >= (role === 'ambience' ? 20_000 : 24_000), id);
+    assert.equal(asset.version, '2.0.0');
+    assert.ok(asset.durationMs >= 40_000, id);
     const filename = path.join(publicDir, asset.path);
     const seam = await measureLoopSeam(filename);
     assert.ok(seam.pass, JSON.stringify(seam));
@@ -125,10 +126,23 @@ test('voice roles, pronunciation and tempo preserve written captions with aligne
   assert.equal(narrator.role, 'narrator');
   assert.equal(narrator.input.speed, 1.06);
   assert.equal(narrator.input.punctuationPauses?.commaMs, 250);
-  assert.equal(narrator.input.punctuationPauses?.sentenceMs, 340);
+  assert.equal(narrator.input.punctuationPauses?.sentenceMs, 475);
+  const defaultNarrator = resolveVoice(voices, 'narrator-vi-cinematic', 'Đến làng, dừng lại — chờ tôi…');
+  assert.equal(defaultNarrator.input.speed, 0.9);
+  assert.deepEqual(defaultNarrator.input.punctuationPauses, {
+    commaMs: 235, clauseMs: 345, sentenceMs: 475, ellipsisMs: 590,
+  });
+  assert.equal(defaultNarrator.input.text, 'Đến làng, dừng lại — chờ tôi…');
+  const noCommaPause = resolveVoice(voices, 'narrator-vi-cinematic', 'Chờ tôi, ở đây.', {
+    punctuationPauses: { commaMs: 0 },
+  });
+  assert.equal(noCommaPause.input.punctuationPauses?.commaMs, 0);
   assert.equal(narrator.pronunciation.spoken, 'Đến làng A Rin, ở Arinland.');
   const actors = ['voice-traveler', 'voice-gatekeeper', 'voice-villager'].map((id) => resolveVoice(voices, id, 'Xin chào.'));
   assert.ok(actors.every((voice) => voice.role === 'dialogue'));
+  assert.deepEqual(actors.map(({ options }) => options.speed), [0.98, 0.91, 1]);
+  assert.deepEqual(actors.map(({ input }) => input.punctuationPauses?.commaMs), [125, 195, 140]);
+  assert.equal(actors[2].input.speed, undefined);
   assert.equal(new Set([narrator, ...actors].map((voice) => voice.input.voiceId)).size, 4);
   const tokens = ['Đến', ' làng', ' A', ' Rin,', ' ở', ' Arinland.'].map((text, index) => ({
     text, startMs: index * 100, endMs: index * 100 + 90, timestampMs: index * 100, confidence: 0.95,
@@ -173,7 +187,10 @@ test('cinematic mixer follows contact frames, crossfades beds and keeps score ph
   assert.match(graph, /lowpass=f=\d+,volume=/u);
   assert.match(graph, /adelay=28800S:all=1/u);
   assert.match(buildTrackGraph(tracks.ambience, 0, plan.totalSamples).graph, /afade=t=in:ss=0:ns=19200:curve=qsin/u);
-  assert.match(buildDuckedMasterGraph(cinematicTracks.map((track) => track + '.wav'), 'duck.f32').graph, /amultiply\[ducked\]/u);
+  const masterGraph = buildDuckedMasterGraph(cinematicTracks.map((track) => track + '.wav'), 'duck.f32').graph;
+  assert.match(masterGraph, /\[effects\]\[envelope\]amultiply\[ducked\]/u);
+  assert.match(masterGraph, /\[2:a\]\[contactEnvelope\]amultiply\[contacts\]/u);
+  assert.match(masterGraph, /\[0:a\]\[1:a\]\[ducked\]\[contacts\]amix/u);
   const gains = duckingKeyframes(data);
   assert.ok(gains[0] > gains[1] && gains[1] > gains[2] && gains[2] > gains[3]);
   assert.ok(gains[33] < gains[36] && gains[36] < gains[39]);

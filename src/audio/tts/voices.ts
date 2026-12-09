@@ -92,6 +92,17 @@ export function restorePronunciation(captions: RemotionCaption[], replacements: 
   return [...output, ...captions.slice(cursor)];
 }
 
+export function speechTimingOptions(options: SpeechOptions) {
+  const { speed = 1, pauseAfterMs, punctuationPauses } = options;
+  // Canonical key order keeps identical delivery settings on the same synthesis cache key.
+  const pauses = Object.fromEntries(Object.entries(punctuationPauses ?? {}).sort());
+  return {
+    ...(speed !== 1 ? { speed } : {}),
+    ...(Object.keys(pauses).length ? { punctuationPauses: pauses } : {}),
+    ...(pauseAfterMs ? { pauseAfterMs } : {}),
+  };
+}
+
 export function resolveVoice(registry: SpeechRegistry, voiceId: string, text: string, overrides: SpeechOptions = {}) {
   const voice = registry.voices.find((entry) => entry.id === voiceId && entry.provider === 'vieneu-v3-turbo' && entry.language === 'vi');
   if (!voice) throw new Error(`Unregistered Vietnamese VieNeu voice: ${voiceId}`);
@@ -102,16 +113,12 @@ export function resolveVoice(registry: SpeechRegistry, voiceId: string, text: st
     pronunciationMap: { ...voice.delivery?.pronunciationMap, ...overrides.pronunciationMap },
   });
   const pronunciation = preparePronunciation(text, options.pronunciationMap);
-  const speed = options.speed ?? 1;
-  const punctuationPauses = Object.fromEntries(Object.entries(options.punctuationPauses ?? {}).sort(([a], [b]) => a.localeCompare(b, 'en')));
   return {
     options, pronunciation, role: voice.role,
     input: {
       voiceId: voice.preset ?? voiceId,
       text: pronunciation.spoken,
-      ...(speed !== 1 ? { speed } : {}),
-      ...(Object.keys(punctuationPauses).length ? { punctuationPauses } : {}),
-      ...(options.pauseAfterMs ? { pauseAfterMs: options.pauseAfterMs } : {}),
+      ...speechTimingOptions(options),
     },
   };
 }

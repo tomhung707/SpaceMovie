@@ -1,4 +1,4 @@
-"""Render the original Phase 4 sound library using seeded synthesis and no samples."""
+"""Render the original cinematic sound library using seeded synthesis and no samples."""
 import argparse
 import json
 from pathlib import Path
@@ -22,37 +22,63 @@ FOOTSTEPS = {
 EFFECTS = {
     "wooden-door": (1.45, "foley", 0.55, 0.10, 1.6),
     "cloth": (0.62, "foley", 0.48, -0.10, 1.2),
-    "object-pick": (0.40, "foley", 0.55, -0.08, 1.0),
-    "object-place": (0.47, "foley", 0.58, 0.08, 1.0),
+    "object-pick": (0.40, "foley", 0.55, -0.08, 1),
+    "object-place": (0.47, "foley", 0.58, 0.08, 1),
     "wind": (3.80, "weather", 0.45, -0.15, 2.7),
     "rain": (4.00, "weather", 0.45, 0.05, 1.7),
     "fire": (3.20, "environment", 0.52, 0.14, 1.8),
-    "night-insects": (4.00, "environment", 0.48, -0.15, 3.0),
+    "night-insects": (4.00, "environment", 0.48, -0.15, 3),
     "thunder": (4.65, "weather", 0.65, 0.20, 3.6),
     "reveal-sting": (2.45, "cinematic", 0.62, 0, 1),
     "tension-drone": (5.40, "cinematic", 0.60, 0, 1),
     "cinematic-impact": (2.90, "cinematic", 0.66, 0, 1),
 }
-AMBIENCES = {"night-village-ambience": 24, "forest-wind-ambience": 26, "inn-hearth-ambience": 24}
-# Four 12-beat sections. Each pair is a different six-beat harmony.
+AMBIENCES = {"night-village-ambience": 48, "forest-wind-ambience": 52, "inn-hearth-ambience": 46}
+
+# 48 beats per cue. Pad entries are (start, length, pitches, gain).
+# Melody entries are (start, length, pitch, gain); their gaps are written rests.
 SCORES = {
-    "mystery-intro-score": (90, "mystery", [
-        ((50, 57, 60, 64), (46, 53, 57, 60)),
-        ((43, 50, 58, 62), (45, 52, 55, 59)),
-        ((50, 57, 60, 65), (48, 55, 58, 62)),
-        ((46, 53, 57, 62), (45, 52, 58, 61)),
+    "mystery-intro-score": (64, "mystery", "flute", [
+        (0.12, 7.5, (38, 50, 57, 64), 0.88),
+        (7.15, 7, (41, 53, 60, 67), 0.73),
+        (15.8, 8.4, (43, 50, 58, 65), 0.90),
+        (24.7, 8.3, (38, 50, 55, 64), 0.76),
+        (34, 6.3, (46, 53, 57, 65), 0.79),
+        (39.65, 7.7, (45, 52, 58, 62), 0.64),
+    ], [
+        (1.2, 1.8, 74, 0.81), (3.45, 1.0, 72, 0.65), (4.65, 2.0, 69, 0.93),
+        (11.1, 1.55, 67, 0.54), (16.5, 1.35, 69, 0.66), (18.0, 2.15, 65, 0.85),
+        (21.6, 1.3, 62, 0.57), (27.8, 2.6, 64, 0.63),
+        (35.7, 1.4, 65, 0.64), (37.3, 2.0, 69, 0.73),
+        (41.8, 2.65, 62, 0.68),
     ]),
-    "lantern-tension-score": (100, "tension", [
-        ((50, 56, 60, 63), (49, 56, 59, 63)),
-        ((46, 52, 57, 62), (47, 53, 58, 61)),
-        ((50, 57, 61, 65), (51, 57, 62, 66)),
-        ((47, 53, 57, 63), (45, 52, 58, 64)),
+    "lantern-tension-score": (72, "tension", "pluck", [
+        (0.12, 7.2, (38, 50, 56, 60), 0.91),
+        (6.6, 6.5, (37, 49, 56, 63), 0.87),
+        (12.15, 8.4, (34, 46, 53, 64), 0.93),
+        (22.9, 7.4, (39, 51, 57, 62), 0.95),
+        (29.55, 9.2, (38, 50, 56, 65), 1.02),
+        (39.5, 7.6, (45, 52, 58, 63), 0.78),
+    ], [
+        (1.65, 1.9, 62, 0.85), (4.3, 1.55, 61, 0.77),
+        (8.9, 1.6, 68, 0.55), (12.4, 2.35, 64, 0.74), (15.8, 1.9, 58, 0.90),
+        (19.25, 1.8, 57, 0.71), (24.15, 1.55, 63, 0.67), (25.9, 2.05, 60, 0.82),
+        (31.6, 2.8, 65, 0.63), (34.8, 1.5, 64, 0.76), (37.1, 1.4, 62, 0.77),
+        (41.4, 3.25, 57, 0.65),
     ]),
-    "revelation-outro-score": (80, "revelation", [
-        ((50, 57, 62, 65), (46, 53, 60, 65)),
-        ((48, 55, 60, 64), (53, 60, 65, 69)),
-        ((46, 53, 57, 62), (48, 55, 60, 67)),
-        ((45, 52, 59, 64), (50, 57, 62, 66)),
+    "revelation-outro-score": (64, "revelation", "pluck", [
+        (0.12, 8.4, (38, 50, 57, 69), 0.73),
+        (7.8, 7.8, (43, 55, 59, 69), 0.81),
+        (14.8, 8.1, (47, 54, 62, 69), 0.77),
+        (23.65, 8.6, (43, 55, 62, 71), 0.90),
+        (31.65, 7.5, (45, 52, 57, 71), 0.82),
+        (38.45, 8.8, (38, 54, 62, 69), 0.88),
+    ], [
+        (0.9, 2.15, 69, 0.73), (3.7, 1.6, 71, 0.56), (5.6, 2.8, 74, 0.83),
+        (9.8, 2.65, 76, 0.78), (13.3, 3.0, 74, 0.70),
+        (17.8, 1.6, 71, 0.57), (20.0, 2.9, 69, 0.67),
+        (25.1, 2.4, 74, 0.74), (28.3, 2.0, 78, 0.69), (30.85, 2.5, 76, 0.62),
+        (35.8, 2.5, 71, 0.60), (40.15, 4.3, 74, 0.71),
     ]),
 }
 
@@ -108,7 +134,7 @@ def acoustic_field(t, rng, lo, hi, strength, loop=False):
     return strength * np.column_stack((0.77 * shared + 0.42 * left, 0.77 * shared + 0.42 * right))
 
 
-def sparks(target, rng, count, kind, loop=False):
+def sparks(target, rng, count, kind):
     length = len(target) / RATE
     for _ in range(count):
         start = rng.uniform(0, length)
@@ -125,7 +151,7 @@ def sparks(target, rng, count, kind, loop=False):
             lo, hi = (1500, 8300) if is_rain else (510, 6600)
             sound = band_noise(rng, len(t), lo, hi)
             sound *= envelope(t, 0.0015, t[-1] * 0.17) * rng.uniform(0.016, 0.105)
-        layer(target, stereo(sound, pan), start, loop)
+        layer(target, stereo(sound, pan), start)
 
 
 def footstep(surface, rng):
@@ -192,65 +218,131 @@ def effect(asset_id, seconds, rng):
     return sound * edges(t, min(0.012, seconds / 12), min(0.32, seconds / 4))[:, None]
 
 
+def local_swells(t, *events):
+    """Irregular, gently shaped activity above the persistent room or air floor."""
+    activity = np.zeros_like(t)
+    for center, width, strength in events:
+        activity += strength * np.exp(-((t - center) / width)**2)
+    return activity
+
+
+def cricket_calls(target, rng, calls):
+    for start, pan, count, level in calls:
+        hz = rng.uniform(2540, 3420)
+        for index in range(count):
+            t = clock(rng.uniform(0.085, 0.145))
+            phase = TAU * (hz * t + rng.uniform(230, 650) * t**2)
+            trill = (0.62 + 0.38 * oscillator(t, rng.uniform(29, 47)))**2
+            chirp = (np.sin(phase) + 0.12 * np.sin(phase * 1.48)) * trill
+            chirp *= edges(t, 0.018, 0.05) * level * rng.uniform(0.65, 1.0)
+            layer(target, stereo(chirp, pan), start + 0.24 * index + rng.uniform(0, 0.07), True)
+
+
+def timber_creak(target, rng, start, duration, pan, level):
+    t = clock(duration)
+    n = len(t)
+    hz = rng.uniform(126, 220)
+    phase = TAU * (hz * t - 14 * t**2) + 2.4 * oscillator(t, 2.2)
+    resonance = np.sin(phase) + 0.31 * np.sin(phase * 2.07) + 0.12 * np.sin(phase * 3.04)
+    flex = (0.66 + 0.34 * oscillator(t, rng.uniform(3.2, 6.0)))**2
+    body = (0.58 * resonance + 0.21 * band_noise(rng, n, 100, 1050)) * flex
+    layer(target, stereo(level * body * edges(t, 0.12, 0.26), pan), start, True)
+
+
+def hearth_crackle(target, rng, bursts):
+    for start, spread, count, strength in bursts:
+        for _ in range(count):
+            t = clock(rng.uniform(0.026, 0.125))
+            hz = rng.uniform(350, 1100)
+            pop = 0.64 * band_noise(rng, len(t), 390, rng.uniform(1750, 4800))
+            pop += 0.36 * oscillator(t, hz)
+            pop *= envelope(t, 0.002, rng.uniform(0.005, 0.023)) * edges(t, 0.001, 0.010)
+            level = strength * rng.uniform(0.20, 1.0)**2
+            pan = np.clip(rng.normal(0.26, 0.23), -0.48, 0.72)
+            layer(target, stereo(level * pop, pan), start + rng.uniform(0, spread), True)
+
+
 def ambience(asset_id, seconds, rng):
     t = clock(seconds)
     if asset_id == "night-village-ambience":
-        sound = acoustic_field(t, rng, 95, 1200, 0.047, True)
-        sound *= (0.82 + 0.18 * oscillator(t, 3 / seconds))[:, None]
-        sparks(sound, rng, 113, "insect", True)
+        sound = acoustic_field(t, rng, 90, 540, 0.052, True)
+        air = acoustic_field(t, rng, 480, 2650, 0.035, True)
+        air_gusts = local_swells(t, (3.5, 1.7, 0.40), (14, 4, 0.74), (27, 2.5, 0.36), (41, 2.7, 0.62))
+        sound += air * (0.22 + air_gusts)[:, None]
+        cricket_calls(sound, rng, [
+            (2.9, -0.53, 3, 0.034), (6.8, 0.42, 4, 0.043), (10.0, 0.23, 2, 0.028),
+            (18.2, -0.38, 4, 0.044), (19.9, 0.50, 3, 0.031), (24.8, -0.65, 3, 0.039),
+            (32.4, 0.58, 4, 0.035), (36.1, -0.33, 2, 0.023), (43.1, -0.57, 3, 0.038),
+        ])
+        timber_creak(sound, rng, 8.9, 0.92, 0.52, 0.036)
+        timber_creak(sound, rng, 29.15, 1.27, -0.48, 0.048)
+        timber_creak(sound, rng, 39.2, 0.67, 0.30, 0.030)
     elif asset_id == "forest-wind-ambience":
-        sound = acoustic_field(t, rng, 45, 970, 0.11, True)
-        sound *= (0.67 + 0.24 * oscillator(t, 3 / seconds) + 0.09 * oscillator(t, 7 / seconds))[:, None]
-        canopy = acoustic_field(t, rng, 670, 4300, 0.031, True)
-        sound += canopy * (0.49 + 0.35 * oscillator(t, 5 / seconds) + 0.16 * oscillator(t, 13 / seconds))[:, None]
-        sparks(sound, rng, 38, "insect", True)
+        sound = acoustic_field(t, rng, 44, 380, 0.058, True)
+        sound *= (0.57 + local_swells(t, (5.1, 2.9, 0.53), (17, 3.3, 0.72),
+                                     (31, 4.4, 0.43), (42, 2.8, 0.89)))[:, None]
+        # Unequal swell timing puts the pine canopy on one side before it reaches the other.
+        canopy = acoustic_field(t, rng, 360, 2750, 0.059, True)
+        left = local_swells(t, (1.6, 1.2, 0.35), (10.1, 2.6, 0.75), (22.9, 1.4, 0.45), (39.3, 2.6, 0.79))
+        right = local_swells(t, (3.6, 2.3, 0.60), (11.8, 2.2, 0.47), (32.9, 3.4, 0.56), (43.8, 2.3, 0.68))
+        sound += canopy * (0.19 + np.column_stack((left, right)))
+        cricket_calls(sound, rng, [
+            (7.2, 0.62, 2, 0.019), (19.6, -0.61, 3, 0.022), (28.4, -0.41, 2, 0.018),
+            (34.9, 0.51, 2, 0.020), (47.8, 0.37, 3, 0.019),
+        ])
+        timber_creak(sound, rng, 26.8, 1.35, -0.44, 0.037)
     else:
-        sound = acoustic_field(t, rng, 75, 890, 0.094, True)
-        sound *= (0.87 + 0.13 * oscillator(t, 6 / seconds))[:, None]
-        sparks(sound, rng, 317, "fire", True)
+        sound = acoustic_field(t, rng, 72, 325, 0.051, True)
+        draft = acoustic_field(t, rng, 250, 880, 0.056, True)
+        glow = local_swells(t, (2.2, 1.5, 0.24), (7.4, 2.9, 0.56), (17, 2.8, 0.51),
+                            (29, 3.4, 0.66), (40.2, 1.8, 0.55))
+        sound += draft * (0.32 + glow[:, None]) * np.array((0.79, 1.17))
+        hearth_crackle(sound, rng, [
+            (0.65, 3.7, 23, 0.092), (5.6, 3.8, 19, 0.086), (12.2, 2.8, 11, 0.060),
+            (16.8, 4.2, 34, 0.103), (23.7, 2.4, 7, 0.076), (27.0, 4.3, 29, 0.093),
+            (33.7, 2.8, 12, 0.068), (38.1, 5.3, 37, 0.101),
+        ])
+        timber_creak(sound, rng, 10.45, 1.24, -0.58, 0.034)
+        timber_creak(sound, rng, 34.8, 1.06, -0.42, 0.041)
     return sound
 
 
-def note(target, pitch, start, duration, gain, pan, instrument):
+def note(target, pitch, start, duration, gain, pan, instrument, mood):
     t = clock(duration)
     hz = 440 * 2**((pitch - 69) / 12)
     if instrument == "pad":
-        sound = oscillator(t, hz) + 0.39 * oscillator(t, hz * 2.001) + 0.17 * oscillator(t, hz * 2.996)
-        shape = edges(t, 0.51, 0.83) * (0.92 + 0.08 * oscillator(t, 0.78))
-    elif instrument == "mallet":
-        sound = oscillator(t, hz) + 0.26 * oscillator(t, hz * 2.017) + 0.12 * oscillator(t, hz * 3.985)
-        shape = envelope(t, 0.008, 0.41) * edges(t, 0.008, 0.14)
+        # Gentle beating across the stereo channels gives the sustained voices movement.
+        phase = 0.14 * oscillator(t, 0.29)
+        body = np.sin(TAU * hz * t + phase) + 0.19 * oscillator(t, hz * 2)
+        upper = 0.11 * oscillator(t, hz * 2.006) + 0.06 * oscillator(t, hz * 3)
+        shape = edges(t, 0.94, 1.48) * (0.91 + 0.09 * oscillator(t, 0.24))
+        sound = stereo(body, pan) + stereo(upper, -pan)
     else:
-        sound = oscillator(t, hz) + 0.22 * oscillator(t, hz * 2)
-        shape = envelope(t, 0.021, 0.22) * edges(t, 0.021, 0.11)
-    layer(target, stereo(gain * sound * shape, pan), start, True)
+        vibrato = 0.37 * (1 - np.exp(-t / 0.35)) * oscillator(t, 4.6)
+        if instrument == "flute":
+            body = np.sin(TAU * hz * t + vibrato) + 0.18 * oscillator(t, hz * 2)
+            shape = envelope(t, 0.10, 1.75) * edges(t, 0.10, 0.37)
+        else:
+            overtone = 0.25 * oscillator(t, hz * 2.008) + 0.08 * oscillator(t, hz * 3.017)
+            body = oscillator(t, hz) + overtone * np.exp(-t / 0.42)
+            decay = 0.54 if mood == "tension" else 0.83
+            shape = envelope(t, 0.017, decay) * edges(t, 0.017, 0.36)
+        sound = stereo(body, pan)
+        reflection = stereo(0.16 * gain * body * shape, -pan * 0.7)
+        layer(target, reflection, start + 0.081)
+    layer(target, gain * sound * shape[:, None], start)
 
 
-def score(bpm, mood, sections):
+def score(bpm, mood, instrument, pads, melody):
     beat = 60 / bpm
-    duration = 48 * beat
-    t = clock(duration)
-    # A quiet common pedal under the harmonic movement also bridges the loop.
-    sound = stereo(0.020 * oscillator(t, round(73.416 * duration) / duration))
-    for section, pair in enumerate(sections):
-        for bar, chord in enumerate(pair):
-            start = (12 * section + 6 * bar) * beat
-            for index, pitch in enumerate(chord):
-                note(sound, pitch, start - 0.14, 6 * beat + 0.64,
-                     (0.038 + 0.007 * section) / (1 + index * 0.26), (index - 1.5) * 0.32, "pad")
-            if section or mood == "tension":
-                pulses = (0, 1, 2.5, 3, 4, 5.5) if mood == "tension" else (0, 3, 4.5)
-                for position in pulses:
-                    note(sound, chord[0] - 12, start + position * beat, 0.63, 0.041, 0.0, "pulse")
-            motif = {
-                "mystery": ((0.75, 2), (2.5, 1), (4.0, 3)),
-                "tension": ((0.5, 3), (1.75, 2), (2.75, 3), (4.5, 1), (5.25, 2)),
-                "revelation": ((1.0, 1), (2.0, 2), (3.0, 3), (4.0, 2), (5.0, 3)),
-            }[mood]
-            for step, (position, tone) in enumerate(motif[:len(motif) - (section == 0)]):
-                pitch = chord[tone] + (12 if section < 3 or mood == "revelation" else 0)
-                note(sound, pitch, start + position * beat, 1.58, 0.028 + section * 0.006,
-                     (-1 if step % 2 else 1) * 0.43, "mallet")
+    sound = np.zeros((round(48 * beat * RATE), 2))
+    for start, length, chord, level in pads:
+        for index, (pitch, pan) in enumerate(zip(chord, (0.0, -0.34, 0.36, 0.18))):
+            note(sound, pitch, start * beat, length * beat,
+                 level * (0.052 - index * 0.007), pan, "pad", mood)
+    pan = {"mystery": -0.27, "tension": -0.16, "revelation": 0.22}[mood]
+    for start, length, pitch, level in melody:
+        note(sound, pitch, start * beat, length * beat, 0.080 * level, pan, instrument, mood)
     return sound
 
 
@@ -279,11 +371,11 @@ def metadata(asset_id, group, audio, peak, **extra):
         "path": relative,
         "durationMs": write_wav(relative, audio, peak, extra.get("loopable", False)),
         **extra,
-        "version": "1.0.0",
+        "version": "2.0.0" if extra.get("loopable") else "1.0.0",
         "source": SOURCE,
         "license": "ORIGINAL-INTERNAL",
         "preview": f"public/{relative}",
-        "compatibleRigs": ["stickman-v1"],
+        "compatibleRigs": ["stickman-v1", "hd2d-sprite-v1"],
     }
 
 
@@ -310,9 +402,9 @@ def main():
             asset_id, "ambience", ambience(asset_id, duration, next(rngs)), 0.44,
             trackRole="ambience", loopable=True,
         ))
-    for asset_id, (bpm, mood, sections) in SCORES.items():
+    for asset_id, (bpm, mood, instrument, pads, melody) in SCORES.items():
         entries["bgm"].append(metadata(
-            asset_id, "bgm", score(bpm, mood, sections), 0.58,
+            asset_id, "bgm", score(bpm, mood, instrument, pads, melody), 0.42,
             bpm=bpm, mood=mood, trackRole="score", loopable=True,
         ))
     if args.update_registry:

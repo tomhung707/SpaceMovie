@@ -361,12 +361,12 @@
       "preset": "Thiện Minh",
       "region": "Bắc",
       "delivery": {
-        "speed": 0.93,
+        "speed": 0.9,
         "punctuationPauses": {
-          "commaMs": 160,
-          "sentenceMs": 340,
-          "clauseMs": 240,
-          "ellipsisMs": 450
+          "commaMs": 235,
+          "sentenceMs": 475,
+          "clauseMs": 345,
+          "ellipsisMs": 590
         }
       },
       "provider": "vieneu-v3-turbo",
@@ -388,7 +388,13 @@
       "preset": "Ngọc Huyền",
       "region": "Bắc",
       "delivery": {
-        "speed": 1.02
+        "speed": 0.98,
+        "punctuationPauses": {
+          "commaMs": 125,
+          "sentenceMs": 295,
+          "clauseMs": 220,
+          "ellipsisMs": 390
+        }
       },
       "provider": "vieneu-v3-turbo",
       "language": "vi",
@@ -409,7 +415,13 @@
       "preset": "Quang Sơn",
       "region": "Trung",
       "delivery": {
-        "speed": 0.95
+        "speed": 0.91,
+        "punctuationPauses": {
+          "commaMs": 195,
+          "sentenceMs": 410,
+          "clauseMs": 295,
+          "ellipsisMs": 550
+        }
       },
       "provider": "vieneu-v3-turbo",
       "language": "vi",
@@ -430,7 +442,13 @@
       "preset": "Thùy Dung",
       "region": "Nam",
       "delivery": {
-        "speed": 1.04
+        "speed": 1.0,
+        "punctuationPauses": {
+          "commaMs": 140,
+          "sentenceMs": 305,
+          "clauseMs": 215,
+          "ellipsisMs": 405
+        }
       },
       "provider": "vieneu-v3-turbo",
       "language": "vi",
@@ -464,12 +482,12 @@
     {
       "id": "mystery-intro-score",
       "path": "bgm/mystery-intro-score.wav",
-      "durationMs": 32000,
-      "bpm": 90,
+      "durationMs": 45000,
+      "bpm": 64,
       "mood": "mystery",
       "trackRole": "score",
       "loopable": true,
-      "version": "1.0.0",
+      "version": "2.0.0",
       "source": "scripts/audio/make_cinematic_assets.py",
       "license": "ORIGINAL-INTERNAL",
       "preview": "public/bgm/mystery-intro-score.wav",
@@ -481,12 +499,12 @@
     {
       "id": "lantern-tension-score",
       "path": "bgm/lantern-tension-score.wav",
-      "durationMs": 28800,
-      "bpm": 100,
+      "durationMs": 40000,
+      "bpm": 72,
       "mood": "tension",
       "trackRole": "score",
       "loopable": true,
-      "version": "1.0.0",
+      "version": "2.0.0",
       "source": "scripts/audio/make_cinematic_assets.py",
       "license": "ORIGINAL-INTERNAL",
       "preview": "public/bgm/lantern-tension-score.wav",
@@ -498,12 +516,12 @@
     {
       "id": "revelation-outro-score",
       "path": "bgm/revelation-outro-score.wav",
-      "durationMs": 36000,
-      "bpm": 80,
+      "durationMs": 45000,
+      "bpm": 64,
       "mood": "revelation",
       "trackRole": "score",
       "loopable": true,
-      "version": "1.0.0",
+      "version": "2.0.0",
       "source": "scripts/audio/make_cinematic_assets.py",
       "license": "ORIGINAL-INTERNAL",
       "preview": "public/bgm/revelation-outro-score.wav",
@@ -517,10 +535,10 @@
     {
       "id": "night-village-ambience",
       "path": "ambience/night-village-ambience.wav",
-      "durationMs": 24000,
+      "durationMs": 48000,
       "trackRole": "ambience",
       "loopable": true,
-      "version": "1.0.0",
+      "version": "2.0.0",
       "source": "scripts/audio/make_cinematic_assets.py",
       "license": "ORIGINAL-INTERNAL",
       "preview": "public/ambience/night-village-ambience.wav",
@@ -532,10 +550,10 @@
     {
       "id": "forest-wind-ambience",
       "path": "ambience/forest-wind-ambience.wav",
-      "durationMs": 26000,
+      "durationMs": 52000,
       "trackRole": "ambience",
       "loopable": true,
-      "version": "1.0.0",
+      "version": "2.0.0",
       "source": "scripts/audio/make_cinematic_assets.py",
       "license": "ORIGINAL-INTERNAL",
       "preview": "public/ambience/forest-wind-ambience.wav",
@@ -547,10 +565,10 @@
     {
       "id": "inn-hearth-ambience",
       "path": "ambience/inn-hearth-ambience.wav",
-      "durationMs": 24000,
+      "durationMs": 46000,
       "trackRole": "ambience",
       "loopable": true,
-      "version": "1.0.0",
+      "version": "2.0.0",
       "source": "scripts/audio/make_cinematic_assets.py",
       "license": "ORIGINAL-INTERNAL",
       "preview": "public/ambience/inn-hearth-ambience.wav",
