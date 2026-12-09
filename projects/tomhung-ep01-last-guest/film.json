@@ -1665,7 +1665,7 @@
                   "id": "gatekeeper",
                   "motion": "reach",
                   "expression": "sad",
-                  "position": { "x": -0.45, "y": 0, "z": 0.45 },
+                  "position": { "x": -0.65, "y": 0, "z": 0.45 },
                   "facing": "right",
                   "variant": { "hair": "silver", "outfit": "vest", "accessory": "hat" }
                 },
@@ -1673,12 +1673,12 @@
                   "id": "villager",
                   "motion": "idle",
                   "expression": "happy",
-                  "position": { "x": 0.35, "y": 0, "z": 0.4 },
+                  "position": { "x": 0.72, "y": 0, "z": 0.4 },
                   "facing": "left",
                   "variant": { "hair": "braid", "outfit": "vest", "accessory": "scarf" }
                 }
               ],
-              "props": [{ "id": "book", "position": { "x": 0.0, "y": 1.13, "z": 0.35 } }],
+              "props": [{ "id": "book", "position": { "x": 0.05, "y": 1.13, "z": 0.35 } }],
               "camera": "close-up",
               "lighting": "candlelight",
               "vfx": [],

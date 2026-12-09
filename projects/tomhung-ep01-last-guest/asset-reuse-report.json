@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0",
+  "episodeId": "ep01-last-guest",
+  "checkpoint": "phase6c-animatic-960x540",
+  "generatedAt": "2026-12-09T17:46:00+07:00",
+  "summary": {
+    "reusedRegistryAssets": 61,
+    "variantCandidates": 0,
+    "newVisualAssetsCreated": 0,
+    "newAudioAssetsCreatedInPhase6C": 0,
+    "licenseBlockedCount": 0,
+    "okForProduction": true,
+    "phase6bSoundTakesIntegrated": 41,
+    "totalSfxCuesInTimeline": 98,
+    "realTtsUtterancesCached": 31
+  },
+  "lockedCharacterAndVoices": {
+    "protagonistCharacterId": "tomhung-v1",
+    "protagonistModified": false,
+    "protagonistVoiceId": "voice-tomhung",
+    "narratorVoiceId": "narrator-vi-cinematic",
+    "supportingVoices": [
+      "voice-gatekeeper",
+      "voice-villager"
+    ],
+    "voicesFixedAndVerified": true
+  },
+  "phase6bSoundLibraryStatus": {
+    "totalCatalogAssets": 43,
+    "catalogTotalBytes": 67733288,
+    "normalizedPcmDuplicates": 0,
+    "licensesVerified": [
+      "ORIGINAL-INTERNAL",
+      "ORIGINAL-SYNTH",
+      "CC0-1.0",
+      "Apache-2.0"
+    ]
+  },
+  "visualRefinementsWithoutBreakingRegistry": [
+    {
+      "module": "src/visual/hd2d/episode-clues.ts",
+      "description": "Added high-readability narrative props (split compass dial ring, ledger entry strokes, wax seals, barrel oil wick, forged T-lock chest mechanism, Episode 02 fog belltower map ink, hearth glow)",
+      "replacesLockedCharacter": false
+    },
+    {
+      "module": "src/visual/hd2d/tomhung.ts",
+      "description": "Deterministic idleSpeaker mouth/arm micro-acting tied to speech frames without altering tomhung-v1 silhouette, palette, anchors, or sprite specs",
+      "replacesLockedCharacter": false
+    }
+  ],
+  "sourceRef": "projects/tomhung-ep01-last-guest/asset-plan.json"
+}

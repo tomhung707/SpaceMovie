@@ -3158,7 +3158,7 @@
           "motion": "reach",
           "expression": "sad",
           "position": {
-            "x": -0.45,
+            "x": -0.65,
             "y": 0,
             "z": 0.45
           },
@@ -3174,7 +3174,7 @@
           "motion": "idle",
           "expression": "happy",
           "position": {
-            "x": 0.35,
+            "x": 0.72,
             "y": 0,
             "z": 0.4
           },
@@ -3190,7 +3190,7 @@
         {
           "id": "book",
           "position": {
-            "x": 0,
+            "x": 0.05,
             "y": 1.13,
             "z": 0.35
           }

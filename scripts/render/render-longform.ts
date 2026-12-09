@@ -84,6 +84,7 @@ async function main() {
   const glMode = (getFlag(argv, '--gl=') ?? 'angle') as 'angle' | 'swiftshader';
   const crf = Number(getFlag(argv, '--crf=') ?? (quality === 'preview' ? '23' : '18'));
   const concurrency = Number(getFlag(argv, '--concurrency=') ?? '2');
+  const chapterFilter = getFlag(argv, '--chapter=');
 
   const visualRegistry = VisualRegistrySchema.parse(
     JSON.parse(fs.readFileSync(path.join(root, 'assets/visual.registry.json'), 'utf8')),
@@ -107,15 +108,28 @@ async function main() {
     engineVersion: RENDER_ENGINE_VERSION,
   });
 
+  const targetSegments = chapterFilter
+    ? planned.filter((seg) => seg.chapterId === chapterFilter)
+    : planned;
+  if (chapterFilter && targetSegments.length === 0) {
+    throw new Error(`No segments matched --chapter=${chapterFilter}`);
+  }
+
   const chromePath = resolveChrome();
   const inputProps = { timeline, qualityProfile: quality };
 
-  const records: RenderSegmentRecord[] = [];
+  const recordsById = new Map<string, RenderSegmentRecord>();
+  for (const prevSeg of previousManifest?.segments ?? []) {
+    if (fs.existsSync(path.resolve(root, prevSeg.outputPath))) {
+      recordsById.set(prevSeg.segmentId, { ...prevSeg, status: 'cached' });
+    }
+  }
+
   let cacheHits = 0;
   let cacheMisses = 0;
   let needsRenderCount = 0;
 
-  for (const seg of planned) {
+  for (const seg of targetSegments) {
     const segPath = path.join(cacheDir, `${seg.segmentId}.mp4`);
     if (isSegmentCacheValid(seg, previousManifest, segPath)) {
       cacheHits += 1;
@@ -174,12 +188,12 @@ async function main() {
           })
         : undefined;
 
-    for (const seg of planned) {
+    for (const seg of targetSegments) {
       const segPath = path.join(cacheDir, `${seg.segmentId}.mp4`);
       const cached = isSegmentCacheValid(seg, previousManifest, segPath);
 
       if (cached) {
-        records.push({
+        recordsById.set(seg.segmentId, {
           ...cached,
           status: 'cached',
         });
@@ -213,7 +227,7 @@ async function main() {
       atomicRename(tmpSeg, segPath);
       const wallMs = Math.round(performance.now() - started);
 
-      records.push({
+      recordsById.set(seg.segmentId, {
         segmentId: seg.segmentId,
         ...(seg.chapterId ? { chapterId: seg.chapterId } : {}),
         shotIds: seg.shotIds,
@@ -227,6 +241,10 @@ async function main() {
         renderedAt: new Date().toISOString(),
       });
 
+      const mergedRecords = planned
+        .map((p) => recordsById.get(p.segmentId))
+        .filter((r): r is RenderSegmentRecord => Boolean(r));
+
       saveRenderManifestAtomic(
         manifestPath,
         RenderManifestSchema.parse({
@@ -237,7 +255,7 @@ async function main() {
           width: effectiveWidth,
           height: effectiveHeight,
           fps: timeline.fps,
-          segments: records,
+          segments: mergedRecords,
           cacheHits,
           cacheMisses,
           updatedAt: new Date().toISOString(),
@@ -246,6 +264,47 @@ async function main() {
     }
   } finally {
     await browser?.close({ silent: true });
+  }
+
+  const records = targetSegments
+    .map((p) => recordsById.get(p.segmentId))
+    .filter((r): r is RenderSegmentRecord => Boolean(r));
+
+  if (chapterFilter) {
+    const mergedRecords = planned
+      .map((p) => recordsById.get(p.segmentId))
+      .filter((r): r is RenderSegmentRecord => Boolean(r));
+    saveRenderManifestAtomic(
+      manifestPath,
+      RenderManifestSchema.parse({
+        schemaVersion: '1.0',
+        briefId: timeline.briefId,
+        engineVersion: RENDER_ENGINE_VERSION,
+        qualityProfile: quality,
+        width: effectiveWidth,
+        height: effectiveHeight,
+        fps: timeline.fps,
+        segments: mergedRecords,
+        cacheHits,
+        cacheMisses,
+        updatedAt: new Date().toISOString(),
+      }),
+    );
+    console.log(
+      JSON.stringify(
+        {
+          chapter: chapterFilter,
+          quality,
+          segments: records.length,
+          cacheHits,
+          cacheMisses,
+          webglIssues,
+        },
+        null,
+        2,
+      ),
+    );
+    return;
   }
 
   const concatListPath = path.join(cacheDir, 'concat.txt');

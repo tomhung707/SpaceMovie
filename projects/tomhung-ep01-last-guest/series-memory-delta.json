@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0",
+  "episodeId": "ep01-last-guest",
+  "episodeNumber": 1,
+  "title": "TomHưng — Vị khách cuối cùng của quán trọ",
+  "canonPromotionStatus": "pending-user-final-approval",
+  "targetSeriesMemoryFile": "projects/tomhung-series/series-memory.json",
+  "note": "Staged delta only. Do NOT promote entries to approved-canon inside series-memory.json until user approves final Episode 01 master.",
+  "proposedAdditions": {
+    "characters": [
+      {
+        "characterId": "villager",
+        "episodeAlias": "Anh Thư",
+        "role": "Cháu gái chủ quán trọ Lò Đúc Cũ, từng giữ bí mật 12 năm sau vụ hỏa hoạn xưởng rèn núi",
+        "continuityNote": "Xuất hiện ban đầu dưới dáng mysterious bên rìa sân tối trước khi bỏ mũ trùm lộ diện thành villager ở cảnh s35.",
+        "proposedStatus": "pending-user-final-approval"
+      },
+      {
+        "characterId": "gatekeeper",
+        "episodeAlias": "Ông Tám",
+        "role": "Chủ quán trọ Lò Đúc Cũ giữ ngọn đèn dầu suốt 12 năm để chờ người cuối cùng trở lại giải oan",
+        "proposedStatus": "pending-user-final-approval"
+      }
+    ],
+    "locations": [
+      {
+        "locationId": "wayfarer-inn",
+        "episodeDetail": "Quán trọ Lò Đúc Cũ — nơi lưu sổ lữ khách 12 năm trước và giấu rương khóa hai nấc chữ T dưới chân cầu thang gỗ",
+        "proposedStatus": "pending-user-final-approval"
+      }
+    ],
+    "resolvedMysteriesOrLoops": [
+      {
+        "id": "loop-ep01-knock-and-ledger",
+        "summary": "Ba tiếng gõ cửa lúc 00:05 và nét mực tự thấm trên sổ trọ đến từ khe chốt cửa gió va vào thùng dầu có dây bấc ẩm và tập thư niêm phong 12 năm trước, không phải hồn ma.",
+        "resolutionShot": "s36"
+      }
+    ],
+    "updatedMysteries": [
+      {
+        "id": "myst-t-engraving-origin",
+        "newClueAdded": "Cả chiếc la bàn của TomHưng lẫn ổ khóa hai nấc và chiếc chìa đồng trong rương quán trọ Lò Đúc Cũ đều mang dấu đóng búa T của thợ rèn cổ vùng núi.",
+        "nextLeadLocation": "Tháp Chuông Sương (hướng Bắc)",
+        "proposedStatus": "pending-user-final-approval"
+      }
+    ],
+    "proposedEpisodeRecord": {
+      "episodeNumber": 1,
+      "episodeId": "ep01-last-guest",
+      "title": "TomHưng — Vị khách cuối cùng của quán trọ",
+      "durationSeconds": 300.433,
+      "nextEpisodeHook": "TomHưng vẽ lộ trình 3 dấu T trên bản đồ sổ tay dẫn thẳng tới Tháp Chuông Sương phía Bắc."
+    }
+  }
+}

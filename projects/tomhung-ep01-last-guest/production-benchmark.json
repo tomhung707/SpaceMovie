@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0",
+  "episodeId": "ep01-last-guest",
+  "stage": "animatic-960x540-checkpoint",
+  "measuredAt": "2026-12-09T17:46:00+07:00",
+  "hardwareTarget": {
+    "gpu": "NVIDIA RTX 3060 Ti 8GB",
+    "cpu": "Intel i5-12400F",
+    "ramGb": 32
+  },
+  "videoSpec": {
+    "width": 960,
+    "height": 540,
+    "fps": 30,
+    "shots": 44,
+    "totalFrames": 9013,
+    "durationSeconds": 300.43333333333334,
+    "previewFile": "out/tomhung-ep01-last-guest/preview-960x540.mp4",
+    "previewSizeBytes": 48501361,
+    "contactSheetFile": "out/tomhung-ep01-last-guest/storyboard-contact-sheet.png",
+    "contactSheetSizeBytes": 7779067
+  },
+  "chapterCheckpoints": [
+    {
+      "chapterId": "ch1",
+      "segments": 4,
+      "frames": 1938,
+      "segmentRenderWallMs": 149476,
+      "commandWallMs": 157683
+    },
+    {
+      "chapterId": "ch2",
+      "segments": 5,
+      "frames": 2628,
+      "segmentRenderWallMs": 198744,
+      "commandWallMs": 204279
+    },
+    {
+      "chapterId": "ch3",
+      "segments": 4,
+      "frames": 2767,
+      "segmentRenderWallMs": 207387,
+      "commandWallMs": 212992
+    },
+    {
+      "chapterId": "ch4",
+      "segments": 3,
+      "frames": 1680,
+      "segmentRenderWallMs": 127630,
+      "commandWallMs": 133230
+    }
+  ],
+  "renderMetrics": {
+    "totalSegments": 16,
+    "sumSegmentRenderWallMs": 683237,
+    "sumChapterCommandWallMs": 708184,
+    "finalAssemblyCommandWallMs": 13481,
+    "totalAnimaticWallMs": 721665,
+    "finalAssemblySegmentCacheHits": 16,
+    "finalAssemblySegmentCacheMisses": 0,
+    "finalAssemblyCacheHitRate": 1.0,
+    "rerecordedSegmentsDueToInvalidation": 0,
+    "webglErrorsObserved": 0,
+    "master1080pRendered": false,
+    "master1080pNote": "Held pending user approval of 960x540 animatic."
+  },
+  "audioMetrics": {
+    "utterances": 31,
+    "voiceBreakdown": {
+      "voice-tomhung": 16,
+      "narrator-vi-cinematic": 3,
+      "voice-gatekeeper": 7,
+      "voice-villager": 5
+    },
+    "rawAlignedTokens": 617,
+    "lowConfidenceTokens": 117,
+    "shortDurationTokens": 6,
+    "fallbackPhrasesCreated": 106,
+    "finalTokensKept": 508,
+    "coldPassSeconds": 349.55,
+    "coldSynthesisSeconds": 141.69,
+    "coldAlignmentSeconds": 207.7,
+    "cachedPassWallMsOnWorker": 327,
+    "mainIntegrationAudioBuildSeconds": 50,
+    "ttsAndAlignmentCacheHitRateOnMain": 1.0,
+    "sfxCuesTotal": 98,
+    "phase6bSfxCues": 41,
+    "masterWavSizeBytes": 86524902,
+    "subtitlesSrtSizeBytes": 6137,
+    "pcmLoudnessLufs": -16.05,
+    "pcmTruePeakDbtp": -1.65,
+    "aacLoudnessLufs": -16.06,
+    "aacTruePeakDbtp": -1.58,
+    "pcmDurationMismatchMs": 0,
+    "clippedPcmSamples": 0
+  },
+  "codexWorkerTelemetry": {
+    "taskId": "task-1370",
+    "parallelRunWallTimeNote": "18m 04s overall runner duration",
+    "quotaInferenceNote": "Exact 5h quota percentage is not inferred from token counts.",
+    "audioWorker": {
+      "commit": "1853108",
+      "runtimeNote": "16m 19s",
+      "inputTokens": 4645946,
+      "cachedInputTokens": 4531968,
+      "outputTokens": 29267,
+      "unauthorizedFileChanges": 0
+    },
+    "visualWorker": {
+      "commit": "2ffb10b",
+      "runtimeNote": "18m 03s",
+      "inputTokens": 8368716,
+      "cachedInputTokens": 8199680,
+      "outputTokens": 36719,
+      "unauthorizedFileChanges": 0
+    }
+  }
+}
