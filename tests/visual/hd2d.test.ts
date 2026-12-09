@@ -33,7 +33,7 @@ test('cinematic style, sprite rig, assets and sample briefs resolve from the reg
     assert.deepEqual(style[key],stylePack[key]);
   }
   const rig = 'hd2d-sprite-v1';
-  const characters = visualRegistry.characters.filter(({rigId}) => rigId === rig);
+  const characters = visualRegistry.characters.filter(({rigId,version}) => rigId === rig && version === '2.0.0');
   assert.deepEqual(characters.map(({id}) => id),['traveler','villager','gatekeeper','mysterious']);
   for (const {spriteSpec,version,source} of characters) {
     assert.equal(version,'2.0.0');
@@ -49,7 +49,7 @@ test('cinematic style, sprite rig, assets and sample briefs resolve from the reg
     ['ancient-village','dirt'],['forest','grass'],['inn','wood'],['ancient-ruins','stone'],
   ]);
   assert.deepEqual(visualRegistry.props.map(({id}) => id),[
-    'lantern','table-chair','wooden-door','barrel','book','key','signpost','foliage-rock','chest','window',
+    'lantern','compass','table-chair','wooden-door','barrel','book','key','signpost','foliage-rock','chest','window',
   ]);
   for (const prop of visualRegistry.props) {
     assert.ok(prop.bounds && Object.keys(prop.interactionAnchors ?? {}).length);

@@ -1,10 +1,11 @@
 import type { ShotCharacterPlacement, ShotPropPlacement } from '../../../contracts/brief.schema.ts';
 import type { Hd2dStageProps } from '../../../contracts/visual.types.ts';
 import { add, block, move, noise, rotate, type Block } from './blocks.ts';
-import { actionAnticipation, actionTiming, approachFeet, gaitTiming, mix, range, resolveAction, sampleGait } from './motion.ts';
+import { actionAnticipation, actionTiming, approachFeet, gaitTiming, mix, range, resolveAction, sampleGait, turnDirection } from './motion.ts';
 import { cameraAt, lightingPresets, particlesAt } from './presets.ts';
 import { makeScenery, propBlocks } from './scenery.ts';
 import type { Actor, Direction, Light, StageFrame, Vec3 } from './scene-types.ts';
+import { tomhungExpressions, tomhungId } from './tomhung.ts';
 import { cinematicPixelV1 } from '../styles/cinematic-pixel-v1/style.ts';
 
 export const hd2dOptions = (stylePack: Hd2dStageProps['stylePack']) =>
@@ -14,7 +15,6 @@ const blend = (a: Vec3, b: Vec3, t: number): Vec3 => [
   mix(a[0],b[0],t), mix(a[1],b[1],t), mix(a[2],b[2],t),
 ];
 const subtract = (a: Vec3,b: Vec3): Vec3 => [a[0]-b[0],a[1]-b[1],a[2]-b[2]];
-const facing: Direction[] = ['front','right','back','left'];
 const heading: Record<Direction,Vec3> = {
   front:[0,0,1],
   right:[1,0,0],
@@ -107,6 +107,7 @@ export function sampleStageFrame(props: Hd2dStageProps, scene = prepareScene(pro
   const focus = target && targetOffset ? add(target.at,targetOffset) : undefined;
   const initialFocus = target && anchor ? add(target.at,anchor) : undefined;
   const blocks: Block[] = [];
+  let compassAt: Vec3 | undefined;
   const lights: Light[] = scene.setLights.map((light,i) => ({
     ...light,power:light.power*(1+Math.sin(elapsed*9+noise(shot.seed,i)*6.28)*.035),
   }));
@@ -115,6 +116,7 @@ export function sampleStageFrame(props: Hd2dStageProps, scene = prepareScene(pro
     const effective = asset.kind === 'window'
       ? scene.windowState === 'dark' ? 'dark' : state ?? scene.windowState : state;
     blocks.push(...move(propBlocks(asset.kind,angle,effective),at));
+    if (asset.kind === 'compass' && !compassAt) compassAt = at;
     if (asset.kind === 'window' && effective === 'lit') {
       lights.push({ at:add(at,[0,.82,.62]),color:'#FFD08C',power:5.2,radius:3.6 });
     }
@@ -128,6 +130,7 @@ export function sampleStageFrame(props: Hd2dStageProps, scene = prepareScene(pro
   const actors = scene.characters.map(({ placement, asset, start },i): Actor => {
     const engages = placement.id === shot.interaction?.actorId && !!focus && !!initialFocus;
     const action = engages ? interaction : placement.motion;
+    const isTomhung = asset.id === tomhungId;
     const walking = action === 'walk' || action === 'run' || (action === 'carry' && !engages);
     const gait = gaitTiming(action,shot.localDurationFrames,fps);
     let direction = placement.facing ?? (walking ? 'right' : 'front');
@@ -146,8 +149,7 @@ export function sampleStageFrame(props: Hd2dStageProps, scene = prepareScene(pro
     let plantedFeet: Actor['feet'] | undefined;
 
     const pulse = range(localFrame,timings.approach,timings.grip) * (1-range(localFrame,timings.release,timings.end));
-    if (action === 'turn') direction = facing[(facing.indexOf(direction)+Math.floor(t*2.99))%4];
-    if (action === 'look-around') direction = facing[(facing.indexOf(direction)+(t<.25 ? 0 : t<.56 ? 1 : t<.82 ? 3 : 0))%4];
+    if (action === 'turn' || action === 'look-around') direction = turnDirection(direction,action,t,isTomhung);
     if (action === 'shock') {
       at = add(at,[-.18*pulse,.16*pulse,0]);
       gesture = pulse;
@@ -171,7 +173,7 @@ export function sampleStageFrame(props: Hd2dStageProps, scene = prepareScene(pro
         bend += Math.max(0,1.15-focus[1])*.68*pulse;
         const shoulder = add(at,[-actorSide*.23,1.09-bend*.67,.13]);
         const resting = add(shoulder,[-actorSide*.14,-.41,.02]);
-        const carried = add(at,[-actorSide*.51,1.00,.21]);
+        const carried = add(at,[-actorSide*.51,target?.asset.kind === 'compass' ? 1.32 : 1.00,.21]);
         const reach = range(localFrame,timings.approach,timings.grip);
         if (action === 'pick-up' || action === 'carry') {
           hand = localFrame < timings.grip ? blend(resting,focus,reach)
@@ -206,13 +208,15 @@ export function sampleStageFrame(props: Hd2dStageProps, scene = prepareScene(pro
       const raised = (j === feetPose.swinging && feetPose.raised > 1e-9) || (action === 'shock' && pulse > 0);
       return {at:add(at,[movement[0]*offset+across[0],raised && action !== 'shock' ? feetPose.raised : 0,movement[2]*offset+across[2]]),raised};
     });
+    const expression = blink < .095 && !(isTomhung && tomhungExpressions.some((name) => name === placement.expression))
+      ? 'blink' : placement.expression;
     const actor: Actor = { id:placement.id, asset, at, direction, action, step:feetPose.step, lift:feetPose.lift,
-      bend,gesture,breath,cloth,feet,expression:blink < .095 ? 'blink' : placement.expression,
+      bend,gesture,breath,cloth,feet,expression,
       variant:placement.variant,hand };
     const variantProp = props.visualRegistry.props.find(({id,carryable}) => carryable && id === placement.variant?.prop);
     if (variantProp && !(engages && target?.asset.id === variantProp.id)) {
       const grip = variantProp.interactionAnchors?.grip;
-      const defaultHand = add(at,[direction === 'left' ? -.51 : .51,1.00-bend*.22,.17]);
+      const defaultHand = add(at,[direction === 'left' || (isTomhung && direction === 'three-quarter-left') ? -.51 : .51,1.00-bend*.22,.17]);
       if (!hand) actor.hand = defaultHand;
       const released = engages && action === 'place-object' && localFrame >= timings.release && focus;
       const held = hand ?? defaultHand;
@@ -232,6 +236,7 @@ export function sampleStageFrame(props: Hd2dStageProps, scene = prepareScene(pro
     }
     const angle = prop === target && active ? doorAngle : prop.state === 'open' ? 1.37 : 0;
     placeProp(prop.asset,at,angle,0,prop.state);
+    if (prop.asset.kind === 'compass' && (prop === target || !target && prop === scene.props[0])) compassAt = at;
   }
 
   if (vfx.includes('fire') && scene.setLights.length === 0) {
@@ -252,8 +257,16 @@ export function sampleStageFrame(props: Hd2dStageProps, scene = prepareScene(pro
     : target ?? scene.props.find(({asset}) => ['signpost','book','chest','key','lantern','wooden-door'].includes(asset.kind));
   const insertHeights: Record<string,number> = {signpost:1.43,book:.12,chest:.52,key:.09,lantern:.47,'wooden-door':1.36};
   const insertFocus = insertProp && add(insertProp.at,[0,insertHeights[insertProp.asset.kind] ?? .86,.08]);
-  const cameraFocus = shot.camera === 'insert' ? insertFocus ?? focus : focus;
+  const compassDetail = target ? target.asset.kind === 'compass' : scene.props[0]?.asset.kind === 'compass' || !insertProp;
+  const compassFocus = compassAt && compassDetail ? add(compassAt,[0,.16,.06]) : undefined;
+  const cameraFocus = shot.camera === 'insert' ? compassFocus ?? insertFocus ?? focus : compassFocus ?? focus;
   const camera = cameraAt(shot.camera,t,cameraActor,cameraFocus,width/height,config.cameraFovDeg,config.cameraPitchDeg);
+  if (compassFocus && shot.camera === 'insert') camera.eye = blend(camera.target,camera.eye,.54);
+  if (compassFocus && shot.camera === 'close-up') {
+    const offset: Vec3 = [0,(compassFocus[1]-camera.target[1])*.45,0];
+    camera.target = add(camera.target,offset);
+    camera.eye = blend(camera.target,add(camera.eye,offset),.76);
+  }
   const fog = config.fogDensity*(vfx.includes('fog') ? .102 : vfx.includes('rain') ? .075 : .059);
   return {
     scenery:scene.scenery, blocks:[...blocks,...swaying], actors, lights, lighting, camera, fog,
