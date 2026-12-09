@@ -90,17 +90,18 @@ test('all packs and libraries are registered and compile the three benchmark sho
   assert.deepEqual(listStylePacks('2.5d').map(({ id }) => id), ['paper-cutout-v1']);
   assert.equal(getStylePack('unknown').id, 'stickman-original-v1');
   assert.deepEqual(visualRegistry.expressions.map(({ id }) => id).sort(), Object.keys(expressions).sort());
-  assert.deepEqual(new Set(visualRegistry.motions.map(({ category }) => category)),
+  const legacyPacks = listStylePacks();
+  assert.deepEqual(new Set(visualRegistry.motions.filter(({compatibleRigs}) => compatibleRigs?.includes('stickman-v1')).map(({ category }) => category)),
     new Set(['neutral', 'attention', 'emotion', 'action']));
-  for (const pack of listStylePacks()) {
+  for (const pack of legacyPacks) {
     StylePackSchema.parse(pack);
     const entry = visualRegistry.styles.find(({ id }) => id === pack.id);
     assert.ok(entry);
     for (const key of ['version', 'dimension', 'source', 'license', 'preview', 'compatibleRigs'] as const) {
       assert.deepEqual(entry[key], pack[key]);
     }
-    for (const { rigId } of visualRegistry.characters) assert.ok(pack.compatibleRigs?.includes(rigId));
-    for (const background of visualRegistry.backgrounds) assert.ok(background.supportedDimensions.includes(pack.dimension));
+    for (const { rigId } of visualRegistry.characters.filter(({spriteSpec}) => !spriteSpec)) assert.ok(pack.compatibleRigs?.includes(rigId));
+    for (const background of visualRegistry.backgrounds.filter(({surfaceType}) => !surfaceType)) assert.ok(background.supportedDimensions.includes(pack.dimension));
     const storyboard = buildStoryboard({ ...benchmark, style: pack.id, caption: pack.captionDefaults });
     const timeline = compileTimeline(storyboard, { contactExtractor: extractMotionContacts, visualRegistry, audioRegistry });
     assert.equal(timeline.timingSource, 'synthetic');

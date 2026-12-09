@@ -9,6 +9,7 @@ export function PlaybackControls({ player, duration }: { player: RefObject<Playe
   useEffect(() => {
     const controller = player.current;
     if (!controller) return;
+    setFrame(controller.getCurrentFrame());
     const onFrame = ({ detail }: { detail: { frame: number } }) => setFrame(detail.frame);
     const onMute = ({ detail }: { detail: { isMuted: boolean } }) => setMuted(detail.isMuted);
     const onPlay = () => setPlaying(true);

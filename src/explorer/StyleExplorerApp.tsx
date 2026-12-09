@@ -2,16 +2,19 @@ import { Player, type PlayerRef } from '@remotion/player';
 import React, { useMemo, useRef, useState } from 'react';
 import audioRegistryJson from '../../assets/audio.registry.json';
 import visualRegistryJson from '../../assets/visual.registry.json';
-import { BriefSchema, type CaptionStyle } from '../../contracts/brief.schema.ts';
+import {
+  BriefSchema, CameraPresetSchema, CaptionModeSchema, LightingPresetSchema, VfxPresetSchema,
+  type BriefShot, type CaptionMode, type CaptionStyle,
+} from '../../contracts/brief.schema.ts';
 import { AudioRegistrySchema, VisualRegistrySchema } from '../../contracts/registry.schema.ts';
 import { StylePackSchema, type StyleDimension } from '../../contracts/style.schema.ts';
-import { buildStoryboard } from '../compiler/storyboard-builder.ts';
-import { compileTimeline } from '../compiler/timeline-compiler.ts';
 import { Film } from '../composition/Film.tsx';
 import benchmarkBriefJson from '../visual/benchmark.brief.json';
-import { extractMotionContacts } from '../visual/motions/contacts.ts';
+import { interactionActions } from '../visual/hd2d/motion.ts';
+import { compileVisualPreview, hd2dSampleBrief, hd2dSampleShots } from '../visual/hd2d/preview.ts';
 import { getStylePack, listStylePacks } from '../visual/styles/index.ts';
 import { PlaybackControls } from './PlaybackControls.tsx';
+import { KeyframeStrip, SelectField } from './SceneControls.tsx';
 import './explorer.css';
 
 const visualRegistry = VisualRegistrySchema.parse(visualRegistryJson);
@@ -41,40 +44,92 @@ function loadCaption(id: string): CaptionStyle {
   return getStylePack(id).captionDefaults;
 }
 
-function initialShot(query: URLSearchParams) {
-  const base = benchmarkBrief.shots.find((shot) => shot.id === query.get('shot')) ?? benchmarkBrief.shots[0];
+const options = <T extends string>(values: readonly T[]) => values.map((value) => ({ value,label:value }));
+const hd2dRig = 'hd2d-sprite-v1';
+const legacyRig = 'stickman-v1';
+
+function editShot(shot: BriefShot, changes: Partial<BriefShot>, propId?: string): BriefShot {
+  const updated = { ...shot,...changes };
+  if (!visualRegistry.characters.find(({id}) => id === updated.character)?.spriteSpec) return updated;
+  const previousActor = shot.characters?.find(({id}) => id === shot.character);
+  updated.characters = [
+    { ...previousActor,id:updated.character,motion:updated.motion,expression:updated.expression },
+    ...(shot.characters ?? []).filter(({id}) => id !== shot.character && id !== updated.character),
+  ];
+  const baseTarget = shot.props?.find(({id,instanceId}) => shot.interaction?.targetPropId === (instanceId ?? id))
+    ?? shot.props?.[0];
+  const selected = propId === undefined ? baseTarget?.id : propId;
+  const asset = visualRegistry.props.find(({id}) => id === selected);
+  const target = asset && (selected === baseTarget?.id ? baseTarget : {id:asset.id,instanceId:'explorer-prop'});
+  updated.props = propId === '' ? [] : [...(target ? [target] : []),...(shot.props ?? []).filter((item) => item !== baseTarget)];
+  const anchors = asset?.interactionAnchors;
+  const anchor = updated.motion === 'sit' ? 'seat' : selected === baseTarget?.id && shot.interaction?.action === updated.motion
+    ? shot.interaction.anchor : updated.motion === 'place-object' && !asset?.carryable ? 'surface' : 'grip';
+  const resolved = anchors?.[anchor] ? anchor : anchors?.surface ? 'surface' : Object.keys(anchors ?? {})[0];
+  updated.interaction = target && resolved && interactionActions.has(updated.motion) ? {
+    actorId:updated.character,targetPropId:target.instanceId ?? target.id,anchor:resolved,action:updated.motion,
+  } : undefined;
+  if (updated.motion === 'place-object' && asset && !asset.carryable && !updated.characters[0].variant?.prop) {
+    updated.characters[0].variant = {...updated.characters[0].variant,prop:'book'};
+  }
+  return updated;
+}
+
+function initialShot(query: URLSearchParams, hd2d: boolean) {
+  const samples = hd2d ? hd2dSampleShots : benchmarkBrief.shots;
+  const base = samples.find((shot) => shot.id === query.get('shot')) ?? samples[0];
+  const rig = hd2d ? hd2dRig : legacyRig;
   function asset(key: 'character' | 'background' | 'motion' | 'expression', entries: { id: string }[]) {
     return entries.find((entry) => entry.id === query.get(key))?.id ?? base[key];
   }
-  return {
-    ...base,
-    character: asset('character', visualRegistry.characters),
-    background: asset('background', visualRegistry.backgrounds),
-    motion: asset('motion', visualRegistry.motions),
+  const scene = editShot(base,{
+    character: asset('character', visualRegistry.characters.filter(({rigId}) => rigId === rig)),
+    background: asset('background', visualRegistry.backgrounds.filter(({compatibleRigs}) => compatibleRigs?.includes(rig))),
+    motion: asset('motion', visualRegistry.motions.filter(({compatibleRigs}) => compatibleRigs?.includes(rig))),
     expression: asset('expression', visualRegistry.expressions),
-  };
+  },hd2d ? query.get('prop') ?? undefined : undefined);
+  return scene;
 }
 
 export const StyleExplorerApp: React.FC = () => {
   const [query] = useState(() => new URLSearchParams(window.location.search));
   const [filter, setFilter] = useState<'all' | StyleDimension>('all');
   const [styleId, setStyleId] = useState(() => getStylePack(query.get('style') ?? '').id);
-  const [shot, setShot] = useState(() => initialShot(query));
+  const [shot, setShot] = useState(() => initialShot(query,styleId === 'cinematic-pixel-v1'));
+  const [aspect, setAspect] = useState<'9:16' | '16:9'>(() => styleId === 'cinematic-pixel-v1' ? '16:9' : '9:16');
+  const [renderer, setRenderer] = useState<'hd2d-three' | 'hd2d-25d'>('hd2d-three');
+  const [initialFrame, setInitialFrame] = useState(0);
+  const [captionMode, setCaptionMode] = useState<CaptionMode>(() => styleId === 'cinematic-pixel-v1' ? 'cinematic' : 'karaoke');
   const [drafts, setDrafts] = useState<Record<string, CaptionStyle>>(() =>
-    Object.fromEntries(listStylePacks().map(({ id }) => [id, loadCaption(id)])));
+    Object.fromEntries(listStylePacks('all').map(({ id }) => [id, loadCaption(id)])));
   const [safeArea, setSafeArea] = useState(false);
   const [status, setStatus] = useState('');
   const player = useRef<PlayerRef>(null);
   const style = getStylePack(styleId);
-  const visibleStyles = listStylePacks(filter === 'all' ? undefined : filter);
+  const hd2d = style.dimension === 'hd-2d';
+  const landscape = aspect === '16:9';
+  const samples = hd2d ? hd2dSampleShots : benchmarkBrief.shots;
+  const visibleStyles = listStylePacks(filter);
   const characterOptions = visualRegistry.characters.filter(({ rigId }) => style.compatibleRigs?.includes(rigId));
   const backgroundOptions = visualRegistry.backgrounds.filter(({ supportedDimensions }) => supportedDimensions.includes(style.dimension));
+  const motionOptions = visualRegistry.motions.filter(({compatibleRigs}) => compatibleRigs?.some((rig) => style.compatibleRigs?.includes(rig)));
+  const prop = shot.props?.find(({id,instanceId}) => shot.interaction?.targetPropId === (instanceId ?? id)) ?? shot.props?.[0];
   const caption = drafts[styleId];
-  const selectedStyle = useMemo(() => ({ ...style, captionDefaults: caption }), [style, caption]);
-  const timeline = useMemo(() => compileTimeline(buildStoryboard({
-    ...benchmarkBrief, style: styleId,
-    caption: { ...caption, fontFamily: caption.fontFamily.trim() || style.captionDefaults.fontFamily }, shots: [shot],
-  }), { contactExtractor: extractMotionContacts, visualRegistry, audioRegistry }), [styleId, style, caption, shot]);
+  const selectedStyle = useMemo(() => ({
+    ...style,captionDefaults:caption,renderer:hd2d ? renderer : style.renderer,
+  }),[style,caption,hd2d,renderer]);
+  const scene = useMemo(() => BriefSchema.parse({
+    ...(hd2d ? hd2dSampleBrief() : benchmarkBrief),style:styleId,
+    width:landscape ? 1920 : 1080,height:landscape ? 1080 : 1920,captionMode,
+    caption:{...caption,fontFamily:caption.fontFamily.trim() || style.captionDefaults.fontFamily,
+      safeZone:landscape ? 'landscape-16x9' : 'mobile-9x16',maxLines:2},
+    shots:[hd2d ? {...shot,chapterTitle:'Chiếc đèn cuối cùng',caption:[
+      {text:'Chiếc',startFrame:0,endFrame:20},{text:'đèn',startFrame:20,endFrame:40},
+      {text:'cuối cùng.',startFrame:40,endFrame:shot.durationFrames ?? 90},
+    ]} : shot],
+  }),[styleId,style,caption,shot,hd2d,landscape,captionMode]);
+  const timeline = useMemo(() => compileVisualPreview(scene,visualRegistry,audioRegistry),[scene]);
+  const render = useMemo(() => ({timeline,styleOverride:selectedStyle}),[timeline,selectedStyle]);
   const contacts = timeline.shots[0].contactEvents;
 
   function editCaption(change: Partial<CaptionStyle>) {
@@ -83,8 +138,22 @@ export const StyleExplorerApp: React.FC = () => {
   }
 
   function selectStyle(id: string) {
+    const nextHd2d = getStylePack(id).dimension === 'hd-2d';
+    if (nextHd2d !== hd2d) {
+      player.current?.pause();
+      player.current?.seekTo(0);
+      setInitialFrame(0);
+      setShot(initialShot(new URLSearchParams(),nextHd2d));
+      setAspect(nextHd2d ? '16:9' : '9:16');
+      setCaptionMode(nextHd2d ? 'cinematic' : 'karaoke');
+    }
     setStyleId(id);
     setStatus('');
+  }
+
+  function changeRenderer(value: typeof renderer) {
+    setInitialFrame(player.current?.getCurrentFrame() ?? 0);
+    setRenderer(value);
   }
 
   function changeFilter(value: typeof filter) {
@@ -98,7 +167,7 @@ export const StyleExplorerApp: React.FC = () => {
       setStatus('Kiểm tra tên phông và các giá trị phụ đề.');
       return;
     }
-    const json = JSON.stringify(result.data, null, 2) + '\n';
+    const json = JSON.stringify(exportFile ? {stylePack:result.data,scene} : result.data,null,2) + '\n';
     if (!exportFile) {
       try {
         localStorage.setItem(storageKey + styleId, json);
@@ -111,10 +180,10 @@ export const StyleExplorerApp: React.FC = () => {
     const url = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
     const link = document.createElement('a');
     link.href = url;
-    link.download = `${styleId}.stylepack.json`;
+    link.download = `${styleId}.scene.json`;
     link.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-    setStatus('Đã tạo tệp StylePack JSON.');
+    setStatus('Đã xuất StylePack và cảnh.');
   }
 
   return (
@@ -134,33 +203,48 @@ export const StyleExplorerApp: React.FC = () => {
             <label className="shot-picker">
               <span>Cảnh mẫu</span>
               <select value={shot.id} onChange={(event) => {
-                const next = benchmarkBrief.shots.find(({ id }) => id === event.target.value);
+                const next = samples.find(({ id }) => id === event.target.value);
                 if (next) {
                   player.current?.seekTo(0);
+                  setInitialFrame(0);
                   setShot(next);
                 }
               }}>
-                {benchmarkBrief.shots.map(({ id }) => <option key={id} value={id}>{shotLabels[id]}</option>)}
+                {samples.map(({ id }) => <option key={id} value={id}>{shotLabels[id] ?? id}</option>)}
               </select>
             </label>
+            {hd2d && <div className="aspect-picker" role="group" aria-label="Tỷ lệ khung hình">
+              {(['9:16','16:9'] as const).map((value) => (
+                <button type="button" key={value} aria-pressed={aspect === value} onClick={() => setAspect(value)}>{value}</button>
+              ))}
+            </div>}
             <label className="safe-toggle"><input type="checkbox" checked={safeArea}
               onChange={(event) => setSafeArea(event.target.checked)} /> Vùng an toàn</label>
           </div>
           <div className="viewport">
-            <div className="portrait">
-              <Player ref={player} component={Film} inputProps={{ timeline, styleOverride: selectedStyle }}
-                durationInFrames={timeline.totalFrames} compositionWidth={timeline.width}
-                compositionHeight={timeline.height} fps={timeline.fps} loop style={{ width: '100%' }} />
+            <div className={landscape ? 'landscape' : 'portrait'}>
+              <Player key={selectedStyle.renderer ?? 'svg'} ref={player} component={Film} inputProps={render}
+                durationInFrames={timeline.totalFrames} initialFrame={Math.min(initialFrame,timeline.totalFrames-1)}
+                compositionWidth={timeline.width}
+                errorFallback={({error}) => (
+                  <div className="preview-error">
+                    {hd2d && renderer === 'hd2d-three'
+                      ? <button type="button" onClick={() => changeRenderer('hd2d-25d')}>Dùng 2.5D Canvas</button>
+                      : <p>{error.message}</p>}
+                  </div>
+                )}
+                compositionHeight={timeline.height} fps={timeline.fps} loop style={{width:'100%',height:'100%'}} />
               {safeArea && <div className="safe-area" aria-hidden="true" />}
             </div>
           </div>
-          <PlaybackControls player={player} duration={timeline.totalFrames} />
+          <PlaybackControls key={selectedStyle.renderer ?? 'svg'} player={player} duration={timeline.totalFrames} />
+          <KeyframeStrip render={render} player={player} />
           <div className="contact-bar">
-            <small>9:16 · 30 fps · Phụ đề định thời mẫu</small>
+            <small>{aspect} · 30 fps · Phụ đề định thời mẫu</small>
             {contacts.map((contact) => (
               <button type="button" key={`${contact.type}-${contact.localFrame}`}
                 onClick={() => { player.current?.pause(); player.current?.seekTo(contact.localFrame); }}>
-                {contact.type === 'footstep' ? 'Bước chân' : 'Tiếp đất'} · f{contact.localFrame}
+                {contact.type === 'footstep' ? 'Bước chân' : contact.type === 'success' ? 'Tiếp đất' : contact.type} · f{contact.localFrame}
               </button>
             ))}
           </div>
@@ -170,7 +254,7 @@ export const StyleExplorerApp: React.FC = () => {
           <section aria-labelledby="styles-heading">
             <h2 id="styles-heading">Phong cách</h2>
             <div className="filters" role="group" aria-label="Lọc phong cách theo chiều">
-              {(['all', '2d', '2.5d'] as const).map((value) => (
+              {(['all', '2d', '2.5d','hd-2d'] as const).map((value) => (
                 <button type="button" key={value} aria-pressed={filter === value} onClick={() => changeFilter(value)}>
                   {value === 'all' ? 'Tất cả' : value.toUpperCase()}
                 </button>
@@ -199,22 +283,44 @@ export const StyleExplorerApp: React.FC = () => {
               {([
                 ['character', 'Nhân vật', characterOptions],
                 ['background', 'Bối cảnh', backgroundOptions],
-                ['motion', 'Chuyển động', visualRegistry.motions],
+                ['motion', 'Chuyển động', motionOptions],
                 ['expression', 'Biểu cảm', visualRegistry.expressions],
               ] as const).map(([key, label, entries]) => (
                 <label key={key}>
                   <span>{label}</span>
-                  <select value={shot[key]} onChange={(event) => setShot({ ...shot, [key]: event.target.value })}>
+                  <select value={shot[key]} onChange={(event) => setShot(editShot(shot,{[key]:event.target.value}))}>
                     {entries.map((entry) => (
                       <option key={entry.id} value={entry.id}>{'name' in entry ? entry.name : assetLabels[entry.id] ?? entry.id}</option>
                     ))}
                   </select>
                 </label>
               ))}
+              <SelectField label="Máy quay" value={shot.camera}
+                options={options(hd2d ? CameraPresetSchema.options : ['static','push','pull','pan-left','pan-right'] as const)}
+                change={(camera) => setShot({...shot,camera})} />
+              {hd2d && <>
+                <SelectField label="Ánh sáng" value={shot.lighting ?? 'daylight'} options={options(LightingPresetSchema.options)}
+                  change={(lighting) => setShot({...shot,lighting})} />
+                <SelectField label="Đạo cụ" value={prop?.id ?? ''} options={[
+                  {value:'',label:'Không có'},...options(visualRegistry.props.map(({id}) => id)),
+                ]} change={(value) => setShot(editShot(shot,{},value))} />
+                <SelectField label="Trình dựng" value={renderer} options={[
+                  {value:'hd2d-three',label:'WebGL'}, {value:'hd2d-25d',label:'2.5D Canvas'},
+                ]} change={changeRenderer} />
+              </>}
             </div>
+            {hd2d && <fieldset className="vfx">
+              <legend>Hiệu ứng</legend>
+              {VfxPresetSchema.options.map((preset) => (
+                <label key={preset}><input type="checkbox" checked={shot.vfx?.includes(preset) ?? false}
+                  onChange={(event) => setShot({...shot,vfx:event.target.checked
+                    ? [...(shot.vfx ?? []),preset] : shot.vfx?.filter((value) => value !== preset)})} />{preset}</label>
+              ))}
+            </fieldset>}
           </section>
           <section aria-labelledby="caption-heading">
             <h2 id="caption-heading">Phụ đề</h2>
+            <SelectField label="Chế độ" value={captionMode} options={options(CaptionModeSchema.options)} change={setCaptionMode} />
             <label>
               <span>Phông chữ</span>
               <input type="text" maxLength={100} value={caption.fontFamily} required
