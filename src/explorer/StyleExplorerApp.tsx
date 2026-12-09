@@ -3,7 +3,7 @@ import React, { useMemo, useRef, useState } from 'react';
 import audioRegistryJson from '../../assets/audio.registry.json';
 import visualRegistryJson from '../../assets/visual.registry.json';
 import {
-  BriefSchema, CameraPresetSchema, CaptionModeSchema, LightingPresetSchema, VfxPresetSchema,
+  BriefSchema, CameraPresetSchema, CaptionModeSchema, CosmicSceneSpecSchema, LightingPresetSchema, VfxPresetSchema,
   type BriefShot, type CaptionMode, type CaptionStyle,
 } from '../../contracts/brief.schema.ts';
 import { AudioRegistrySchema, VisualRegistrySchema } from '../../contracts/registry.schema.ts';
@@ -14,7 +14,7 @@ import { interactionActions, tomhungDirections } from '../visual/hd2d/motion.ts'
 import { compileVisualPreview, hd2dSampleBrief, hd2dSampleShots, tomhungPortrait } from '../visual/hd2d/preview.ts';
 import { tomhungId } from '../visual/hd2d/tomhung.ts';
 import { getStylePack, listStylePacks } from '../visual/styles/index.ts';
-import { cosmicRig, cosmicSampleShots, cosmicShotLabels, cosmicStyleId } from './cosmicSamples.ts';
+import { cosmicLayoutLabels, cosmicRig, cosmicSampleShots, cosmicShotLabels, cosmicStyleId } from './cosmicSamples.ts';
 import { PlaybackControls } from './PlaybackControls.tsx';
 import { KeyframeStrip, SelectField } from './SceneControls.tsx';
 import './explorer.css';
@@ -58,6 +58,7 @@ const hd2dRig = 'hd2d-sprite-v1';
 const explorerHd2dShots = [...hd2dSampleShots,tomhungPortrait];
 const legacyRig = 'stickman-v1';
 const cosmicMotions = visualRegistry.motions.filter(({ compatibleRigs }) => compatibleRigs?.includes(cosmicRig));
+const cosmicLayouts = ['auto', ...CosmicSceneSpecSchema.shape.layout.unwrap().options] as const;
 
 function editShot(shot: BriefShot, changes: Partial<BriefShot>, propId?: string): BriefShot {
   const updated = { ...shot,...changes };
@@ -108,7 +109,12 @@ function initialShot(query: URLSearchParams, styleId: string) {
   const base = samples.find((shot) => shot.id === sample) ?? samples[0];
   if (styleId === cosmicStyleId) {
     const motion = cosmicMotions.find(({ id }) => id === query.get('motion'))?.id;
-    return motion ? { ...base, motion } : base;
+    const layout = CosmicSceneSpecSchema.shape.layout.safeParse(query.get('layout') ?? undefined);
+    return {
+      ...base,
+      motion: motion ?? base.motion,
+      cosmicScene: base.cosmicScene && { ...base.cosmicScene, layout: layout.success ? layout.data : base.cosmicScene.layout },
+    };
   }
   const rig = hd2d ? hd2dRig : legacyRig;
   function asset(key: 'character' | 'background' | 'motion' | 'expression', entries: { id: string }[]) {
@@ -273,6 +279,13 @@ export const StyleExplorerApp: React.FC = () => {
                 <button type="button" key={value} aria-pressed={aspect === value} onClick={() => changeAspect(value)}>{value}</button>
               ))}
             </div>}
+            {cosmic && shot.cosmicScene && <div className="shot-picker">
+              <SelectField label={landscape ? 'Bố cục dọc · 16:9 dùng khung' : 'Bố cục dọc'} value={shot.cosmicScene.layout ?? 'auto'}
+                options={cosmicLayouts.map((value) => ({ value, label: cosmicLayoutLabels[value] }))}
+                change={(layout) => {
+                  if (shot.cosmicScene) setShot({ ...shot, cosmicScene: { ...shot.cosmicScene, layout: layout === 'auto' ? undefined : layout } });
+                }} />
+            </div>}
             <label className="safe-toggle"><input type="checkbox" checked={safeArea}
               onChange={(event) => setSafeArea(event.target.checked)} /> Vùng an toàn</label>
           </div>
@@ -289,7 +302,8 @@ export const StyleExplorerApp: React.FC = () => {
                   </div>
                 )}
                 compositionHeight={timeline.height} fps={timeline.fps} loop style={{width:'100%',height:'100%'}} />
-              {safeArea && <div className="safe-area" aria-hidden="true" />}
+              {safeArea && <div className={cosmic && !landscape && shot.cosmicScene?.layout !== 'boxed-legacy' ? 'safe-area shorts-safe-area' : 'safe-area'}
+                aria-hidden="true" />}
             </div>
           </div>
           <PlaybackControls key={selectedStyle.renderer ?? 'svg'} player={player} duration={timeline.totalFrames} />

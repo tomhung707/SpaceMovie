@@ -1,6 +1,7 @@
 
 import React from 'react';
-import type { CosmicBodySpec } from '../../../contracts/brief.schema.ts';
+import type { CosmicBodySpec, CosmicSceneSpec } from '../../../contracts/brief.schema.ts';
+import { clamp, ease } from '../rigs/geometry.ts';
 import { diagramFont, plotHeight, plotWidth, starSample, type DiagramTheme } from './scene.ts';
 
 export function Label({ x, y, text, size, width, fill, weight = 600, anchor = 'middle' }: {
@@ -14,11 +15,13 @@ export function Label({ x, y, text, size, width, fill, weight = 600, anchor = 'm
     fontWeight={weight} style={{ fontVariantNumeric: 'tabular-nums' }} fontSize={Math.min(size, width / Math.max(1, ems))}>{text}</text>;
 }
 
-export function Badge({ x, y, text, theme, width = 320 }: {
+export function Badge({ x, y, text, theme, width = 320, anchor = 'middle' }: {
   x: number; y: number; text: string; theme: DiagramTheme; width?: number;
+  anchor?: 'start' | 'middle' | 'end';
 }) {
   const badgeWidth = Math.min(width, Math.max(104, Array.from(text).length * 15 + 40));
-  return <g transform={`translate(${x} ${y})`}>
+  const center = x + (anchor === 'start' ? badgeWidth / 2 : anchor === 'end' ? -badgeWidth / 2 : 0);
+  return <g transform={`translate(${center} ${y})`}>
     <rect x={-badgeWidth / 2} y={-20} width={badgeWidth} height={40} rx={20}
       fill={theme.ink} stroke={theme.secondary} strokeOpacity={0.46} />
     <Label x={0} y={7} text={text} size={21} width={badgeWidth - 34} fill={theme.secondary} />
@@ -135,5 +138,40 @@ export function Body({ body, x, y, r, theme }: {
       fill={theme.ink} opacity=".19" />}
     {kind === 'ringed-planet' && <path d="M-135 55Q-18 78 125 -43" fill="none" stroke={light}
       strokeWidth="8" strokeOpacity=".8" strokeLinecap="round" />}
+  </g>;
+}
+
+export function ContinuityFocus({ scene, theme, progress, target, x, y, r, children }: {
+  scene: CosmicSceneSpec; theme: DiagramTheme; progress: number; target: string;
+  x: number; y: number; r: number; children: React.ReactNode;
+}) {
+  const { persistBodyId, transitionMotion, focusTarget } = scene.continuity ?? {};
+  const persistent = target === persistBodyId;
+  const focused = target === focusTarget;
+  if (!persistent && !focused) return children;
+
+  const entry = 1 - ease(clamp(progress / 0.26, 0, 1));
+  const exit = ease(clamp((progress - 0.77) / 0.23, 0, 1));
+  const emphasis = Math.max(entry, exit * 0.6);
+  const zoom = transitionMotion === 'zoom-in' ? 1 - 0.16 * entry + 0.055 * exit
+    : transitionMotion === 'zoom-out' ? 1 + 0.12 * entry - 0.10 * exit
+      : transitionMotion === 'morph' ? 1 - 0.08 * entry - 0.035 * exit : 1;
+  const pan = transitionMotion === 'pan-down' ? 24 * exit - 27 * entry : 0;
+  const scale = persistent ? zoom : 1;
+  const drift = persistent ? pan : 0;
+  return <g data-continuity-target={target} data-transition-motion={transitionMotion}
+    transform={`translate(${x} ${y + drift}) scale(${scale}) translate(${-x} ${-y})`}>
+    {focused && <circle cx={x} cy={y} r={r + 6 + emphasis * 8} fill="none" stroke={theme.secondary}
+      strokeWidth="2" strokeOpacity={0.12 + 0.36 * emphasis} />}
+    {children}
+  </g>;
+}
+
+export function GhostStar({ x, y, r, color, opacity = 1 }: {
+  x: number; y: number; r: number; color: string; opacity?: number;
+}) {
+  return <g data-celestial-state="extinguished" opacity={opacity} fill="none" stroke={color}>
+    <circle cx={x} cy={y} r={r} strokeWidth="3" strokeDasharray="5 9" />
+    <circle cx={x} cy={y} r={r + 12} strokeWidth="10" strokeOpacity=".13" />
   </g>;
 }

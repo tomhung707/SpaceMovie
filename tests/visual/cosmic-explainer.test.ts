@@ -9,8 +9,8 @@ import ts from 'typescript';
 import { BriefSchema, CosmicSceneSpecSchema } from '../../contracts/brief.schema.ts';
 import { AudioRegistrySchema, VisualRegistrySchema } from '../../contracts/registry.schema.ts';
 import { StylePackSchema } from '../../contracts/style.schema.ts';
-import { cosmicSampleShots, cosmicStyleId } from '../../src/explorer/cosmicSamples.ts';
-import { elapsedMetric, layoutFor, plotHeight } from '../../src/visual/cosmic/scene.ts';
+import { cosmicLayoutLabels, cosmicSampleShots, cosmicShotLabels, cosmicStyleId } from '../../src/explorer/cosmicSamples.ts';
+import { elapsedMetric, layoutFor, nativePortraitLayout, plotHeight } from '../../src/visual/cosmic/scene.ts';
 import { compileVisualPreview } from '../../src/visual/hd2d/preview.ts';
 import { extractMotionContacts } from '../../src/visual/motions/contacts.ts';
 import { getStylePack, listStylePacks } from '../../src/visual/styles/index.ts';
@@ -21,9 +21,12 @@ const audioRegistry = AudioRegistrySchema.parse(json('../../assets/audio.registr
 const benchmark = BriefSchema.parse(json('../../src/visual/benchmark.brief.json'));
 const stylePack = getStylePack(cosmicStyleId);
 const formats = [[1080, 1920], [1920, 1080]] as const;
+const layouts = CosmicSceneSpecSchema.shape.layout.unwrap().options;
 
 test('cosmic style and all compatible assets are registered with original provenance', () => {
   const pack = StylePackSchema.parse(stylePack);
+  assert.deepEqual(Object.keys(cosmicShotLabels).sort(), [...CosmicSceneSpecSchema.shape.template.options].sort());
+  assert.deepEqual(Object.keys(cosmicLayoutLabels).sort(), ['auto', ...layouts].sort());
   const reference = StylePackSchema.parse(json('../../docs/references/cosmic-explainer/cosmic-explainer-v1.stylepack.json'));
   assert.deepEqual(pack, { ...reference, preview: 'explorer.html?style=cosmic-explainer-v1' });
   for (const dimension of [undefined, '2d', 'all'] as const) {
@@ -92,10 +95,11 @@ test('cosmic templates compile and render deterministically in both aspect ratio
       assert.deepEqual(timeline.shots.map(({ cosmicScene }) => cosmicScene?.template).sort(),
         [...CosmicSceneSpecSchema.shape.template.options].sort());
       for (const shot of timeline.shots) {
-        const render = (localFrame: number, seed = shot.seed) => renderToStaticMarkup(createElement('svg',
-          { viewBox: [0, 0, width, height].join(' ') },
-          createElement(CosmicExplainerStage, { ...stageProps, shot: { ...shot, seed }, localFrame }),
-        ));
+        const scene = shot.cosmicScene!;
+        const render = (localFrame: number, seed = shot.seed, cosmicScene = scene) =>
+          renderToStaticMarkup(createElement('svg', { viewBox: [0, 0, width, height].join(' ') },
+            createElement(CosmicExplainerStage, { ...stageProps, shot: { ...shot, seed, cosmicScene }, localFrame }),
+          ));
         const mid = render(59);
         const last = render(119);
         const start = render(0);
@@ -107,9 +111,61 @@ test('cosmic templates compile and render deterministically in both aspect ratio
         assert.equal(render(0), start);
         assert.equal(render(119), last);
         assert.equal(mid.includes('data-asset="guide-probe-v1"'), shot.cosmicScene?.showGuideProbe);
+        const portrait = width < height;
+        assert.equal(mid.includes('rx="25"'), !portrait);
+        if (portrait) {
+          assert.match(mid, /data-shorts-safe=""/);
+          assert.match(mid, /<rect x="64" y="150" width="846" height="1250"/);
+        }
+        if (scene.notToScaleLabel) assert.ok(mid.includes(scene.notToScaleLabel));
+
+        for (const variant of layouts) {
+          const alternate = { ...scene, layout: variant };
+          const first = render(30, shot.seed, alternate);
+          const native = nativePortraitLayout(alternate, width, height);
+          assert.ok(first.includes('data-cosmic-layout="' + (native?.name ?? 'boxed-legacy') + '"'));
+          assert.equal(first.includes('rx="25"'), !native);
+          assert.doesNotMatch(first, /NaN|Infinity/);
+          assert.equal(render(30, shot.seed, alternate), first);
+        }
         if (shot.id === 'light-travel') {
           assert.match(start, />0:00<\/text>/);
           assert.match(last, />8:20<\/text>/);
+          if (portrait) {
+            assert.match(render(105), />8:20<\/text>/);
+            assert.match(mid, />149,6 triệu km<\/text>/);
+            assert.match(mid, /data-continuity-target="sun" data-transition-motion="pan-down"/);
+          }
+        }
+        if (shot.id === 'orbit-diagram') {
+          assert.match(mid, /data-vector="tangent" d="M[-.\d]+ [-.\d]+L[-.\d]+ [-.\d]+"/);
+          assert.match(mid, /data-celestial-state="extinguished"/);
+        }
+        if (shot.id === 'reflected-sunlight') {
+          for (const frame of [start, last]) {
+            assert.match(frame, /data-celestial-body="moon"/);
+            assert.match(frame, /data-lunar-crater/);
+            assert.match(frame, /Mặt Trăng · Không tự phát sáng/);
+            assert.match(frame, />Mặt Trời<\/text>/);
+            assert.match(frame, />Trái Đất<\/text>/);
+          }
+          assert.match(start, /opacity="1" data-light-path="reflected"/);
+          assert.match(last, /opacity="0" data-light-path="reflected"/);
+        }
+        if (shot.id === 'hydrothermal-ecosystem') {
+          for (const feature of ['chimney', 'plume', 'bacteria', 'tubeworms']) {
+            assert.ok(mid.includes('data-vent-feature="' + feature + '"'));
+          }
+        }
+        if (portrait && shot.id === 'scale-compare') {
+          const earth = /data-scale-body="actual" cx="\d+" cy="\d+" r="([\d.]+)"/.exec(mid);
+          assert.equal(Number(earth?.[1]), 223 / 109);
+          assert.match(mid, /1,39 triệu km/);
+          assert.match(mid, /12\.742 km/);
+        }
+        if (portrait && shot.id === 'timeline-sweep') {
+          assert.match(mid, /data-timeline-spine="vertical"/);
+          assert.match(mid, /Tiếp tuyến &amp; Trăng tối/);
         }
       }
       const renderStage = (shot: (typeof fallback.shots)[number]) =>

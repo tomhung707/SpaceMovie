@@ -61,7 +61,8 @@ button.primary:hover { background: #ddffab; }
 .inspector section:last-child { border-bottom: 0; }
 .preview-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .55rem 1rem; }
 .shot-picker { display: flex; align-items: center; gap: .6rem; white-space: nowrap; }
-.shot-picker select { width: auto; }
+.shot-picker select { width: auto; max-width: 100%; }
+.shot-picker label { min-width: 0; }
 .safe-toggle { display: inline-flex; gap: .38rem; align-items: center; min-height: 2.5rem; cursor: pointer; }
 .safe-toggle input { margin: 0; }
 
@@ -91,6 +92,7 @@ button.primary:hover { background: #ddffab; }
   pointer-events: none;
 }
 .landscape .safe-area { inset: 5% 9.375% 5.74%; }
+.shorts-safe-area { inset: 7.8125% 15.74074% 27.08333% 5.92593%; }
 .aspect-picker { display: flex; gap: .35rem; }
 .preview-error { padding: 1rem; text-align: center; }
 .keyframes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .45rem; margin-bottom: .65rem; }

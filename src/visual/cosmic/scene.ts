@@ -80,3 +80,61 @@ export function starSample(seed: number, index: number, channel: number) {
   value = Math.imul(value ^ (value >>> 15), 0x846ca68b);
   return ((value ^ (value >>> 16)) >>> 0) / 0x100000000;
 }
+
+export const shortsSafe = { left: 64, top: 150, right: 910, bottom: 1400 };
+export const portraitDiagramSize = 800;
+
+type NativeLayout = Exclude<NonNullable<CosmicSceneSpec['layout']>, 'boxed-legacy'>;
+
+const portraitDefaults: Record<CosmicSceneSpec['template'], NativeLayout> = {
+  'starfield-hook': 'full-bleed-hero',
+  'scale-compare': 'split-comparison',
+  'orbit-diagram': 'immersive-diagram',
+  'light-travel': 'vertical-flow',
+  'gravity-well': 'immersive-diagram',
+  'reflected-sunlight': 'split-comparison',
+  'cutaway-layers': 'vertical-flow',
+  'hydrothermal-ecosystem': 'immersive-diagram',
+  'timeline-sweep': 'cinematic-data',
+  'fact-callout': 'cinematic-data',
+};
+
+type PortraitLayout = {
+  headingX: number;
+  headingY: number;
+  headingSize: number;
+  align: 'middle' | 'start';
+  diagramTop: number;
+  diagramScale: number;
+  footerY: number;
+  sublabelBelow?: boolean;
+};
+
+const portraitLayouts: Record<NativeLayout, PortraitLayout> = {
+  'full-bleed-hero': {
+    headingX: 487, headingY: 258, headingSize: 76, align: 'middle',
+    diagramTop: 374, diagramScale: 1.02, footerY: 1301, sublabelBelow: true,
+  },
+  'vertical-flow': {
+    headingX: 90, headingY: 243, headingSize: 58, align: 'start',
+    diagramTop: 392, diagramScale: 0.96, footerY: 1262,
+  },
+  'split-comparison': {
+    headingX: 487, headingY: 249, headingSize: 59, align: 'middle',
+    diagramTop: 397, diagramScale: 0.96, footerY: 1250,
+  },
+  'immersive-diagram': {
+    headingX: 81, headingY: 253, headingSize: 62, align: 'start',
+    diagramTop: 344, diagramScale: 1.04, footerY: 1298, sublabelBelow: true,
+  },
+  'cinematic-data': {
+    headingX: 112, headingY: 267, headingSize: 66, align: 'start',
+    diagramTop: 420, diagramScale: 0.94, footerY: 1279,
+  },
+};
+
+export function nativePortraitLayout(scene: CosmicSceneSpec, width: number, height: number) {
+  if (width >= height || scene.layout === 'boxed-legacy') return undefined;
+  const name = scene.layout ?? portraitDefaults[scene.template];
+  return { name, ...portraitLayouts[name] };
+}
