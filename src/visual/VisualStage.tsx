@@ -1,13 +1,18 @@
 import React, { useId } from 'react';
 import type { VisualStageProps } from '../../contracts/visual.types.ts';
+import { CosmicMotionStage } from './motion-engine/CosmicMotionStage.tsx';
 import { CosmicExplainerStage } from './cosmic/CosmicExplainerStage.tsx';
 import { cameraTransform } from './motions/pose.ts';
 import { gestureTiming, gestureWeights, phaseProgress } from './motions/timing.ts';
 import { StickmanRig } from './rigs/StickmanRig.tsx';
 import { BackgroundScene, ForegroundScene } from './scenes/BackgroundScene.tsx';
 
-export const VisualStage: React.FC<VisualStageProps> = ({ shot, localFrame, fps, stylePack, visualRegistry, width, height }) => {
+export const VisualStage: React.FC<VisualStageProps> = (props) => {
+  const { shot, localFrame, fps, stylePack, visualRegistry, width, height } = props;
   const id = useId().replace(/[^a-zA-Z0-9_-]/g, '');
+  if (stylePack.renderer === 'svg-motion') {
+    return <CosmicMotionStage {...props} width={width ?? props.timeline?.width ?? 1080} height={height ?? props.timeline?.height ?? 1920} />;
+  }
   if (stylePack.renderer === 'svg-cosmic') {
     return <CosmicExplainerStage shot={shot} localFrame={localFrame} fps={fps}
       width={width ?? 1080} height={height ?? 1920} stylePack={stylePack} />;

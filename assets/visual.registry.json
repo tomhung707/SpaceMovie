@@ -2,6 +2,19 @@
   "schemaVersion": "2.0",
   "styles": [
     {
+      "id": "cosmic-motion-v1",
+      "version": "1.0.0",
+      "source": "animation-studio-original:phase10b",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cosmic-motion-v1",
+      "compatibleRigs": [
+        "cosmic-motion-v1"
+      ],
+      "dimension": "2.5d",
+      "modulePath": "src/visual/styles/cosmic-motion-v1/style.ts",
+      "notes": "Runtime renderer: svg-motion (the locked registry renderer enum omits this value)."
+    },
+    {
       "id": "stickman-original-v1",
       "version": "1.1.0",
       "source": "original-mvp",
@@ -67,6 +80,17 @@
   ],
   "rigs": [
     {
+      "id": "cosmic-motion-v1",
+      "version": "1.0.0",
+      "source": "animation-studio-original:phase10b",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cosmic-motion-v1",
+      "compatibleRigs": [
+        "cosmic-motion-v1"
+      ],
+      "rigType": "2.5d-affine-svg-scene-graph"
+    },
+    {
       "id": "stickman-v1",
       "version": "1.1.0",
       "source": "original-mvp",
@@ -101,6 +125,23 @@
     }
   ],
   "characters": [
+    {
+      "id": "guide-probe-v1",
+      "version": "1.0.0",
+      "source": "animation-studio-original:phase10b",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cosmic-motion-v1&specimens=1#motion-specimens",
+      "compatibleRigs": [
+        "cosmic-motion-v1"
+      ],
+      "name": "Guide Probe",
+      "rigId": "cosmic-motion-v1",
+      "palette": {
+        "shirt": "#BD884E",
+        "head": "#F8DDA3",
+        "accent": "#66F3E5"
+      }
+    },
     {
       "id": "minh",
       "name": "Minh",
@@ -1214,6 +1255,193 @@
     }
   ],
   "props": [
+    {
+      "id": "earth",
+      "version": "1.0.0",
+      "source": "animation-studio-original:phase10b",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cosmic-motion-v1&shot=motion-retarget&specimens=1#asset-earth",
+      "compatibleRigs": [
+        "cosmic-motion-v1"
+      ],
+      "kind": "earth"
+    },
+    {
+      "id": "sun",
+      "version": "1.0.0",
+      "source": "animation-studio-original:phase10b",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cosmic-motion-v1&shot=motion-retarget&specimens=1#asset-sun",
+      "compatibleRigs": [
+        "cosmic-motion-v1"
+      ],
+      "kind": "sun"
+    },
+    {
+      "id": "saturn",
+      "version": "1.0.0",
+      "source": "animation-studio-original:phase10b",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cosmic-motion-v1&shot=motion-retarget&specimens=1#asset-saturn",
+      "compatibleRigs": [
+        "cosmic-motion-v1"
+      ],
+      "kind": "saturn"
+    },
+    {
+      "id": "venus",
+      "version": "1.0.0",
+      "source": "animation-studio-original:phase10b",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cosmic-motion-v1&shot=motion-retarget&specimens=1#asset-venus",
+      "compatibleRigs": [
+        "cosmic-motion-v1"
+      ],
+      "kind": "venus"
+    },
+    {
+      "id": "mercury",
+      "version": "1.0.0",
+      "source": "animation-studio-original:phase10b",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cosmic-motion-v1&shot=motion-retarget&specimens=1#asset-mercury",
+      "compatibleRigs": [
+        "cosmic-motion-v1"
+      ],
+      "kind": "mercury"
+    },
+    {
+      "id": "black-hole",
+      "version": "1.0.0",
+      "source": "animation-studio-original:phase10b",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cosmic-motion-v1&shot=motion-retarget&specimens=1#asset-black-hole",
+      "compatibleRigs": [
+        "cosmic-motion-v1"
+      ],
+      "kind": "black-hole"
+    },
+    {
+      "id": "marble",
+      "version": "1.0.0",
+      "source": "animation-studio-original:phase10b",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cosmic-motion-v1&shot=motion-retarget&specimens=1#asset-marble",
+      "compatibleRigs": [
+        "cosmic-motion-v1"
+      ],
+      "kind": "marble"
+    },
+    {
+      "id": "moon",
+      "version": "1.0.0",
+      "source": "animation-studio-original:phase10b",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cosmic-motion-v1&shot=motion-primitives&asset=moon",
+      "compatibleRigs": [
+        "cosmic-motion-v1"
+      ],
+      "kind": "moon"
+    },
+    {
+      "id": "asteroid",
+      "version": "1.0.0",
+      "source": "animation-studio-original:phase10b",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cosmic-motion-v1&shot=motion-primitives&asset=asteroid",
+      "compatibleRigs": [
+        "cosmic-motion-v1"
+      ],
+      "kind": "asteroid"
+    },
+    {
+      "id": "photon-stream",
+      "version": "1.0.0",
+      "source": "animation-studio-original:phase10b",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cosmic-motion-v1&shot=motion-primitives&asset=photon-stream",
+      "compatibleRigs": [
+        "cosmic-motion-v1"
+      ],
+      "kind": "photon-stream"
+    },
+    {
+      "id": "orbit-ring",
+      "version": "1.0.0",
+      "source": "animation-studio-original:phase10b",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cosmic-motion-v1&shot=motion-primitives&asset=orbit-ring",
+      "compatibleRigs": [
+        "cosmic-motion-v1"
+      ],
+      "kind": "orbit-ring"
+    },
+    {
+      "id": "gravity-grid",
+      "version": "1.0.0",
+      "source": "animation-studio-original:phase10b",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cosmic-motion-v1&shot=motion-primitives&asset=gravity-grid",
+      "compatibleRigs": [
+        "cosmic-motion-v1"
+      ],
+      "kind": "gravity-grid"
+    },
+    {
+      "id": "particle-field",
+      "version": "1.0.0",
+      "source": "animation-studio-original:phase10b",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cosmic-motion-v1&shot=motion-primitives&asset=particle-field",
+      "compatibleRigs": [
+        "cosmic-motion-v1"
+      ],
+      "kind": "particle-field"
+    },
+    {
+      "id": "scale-ruler",
+      "version": "1.0.0",
+      "source": "animation-studio-original:phase10b",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cosmic-motion-v1&shot=motion-primitives&asset=scale-ruler",
+      "compatibleRigs": [
+        "cosmic-motion-v1"
+      ],
+      "kind": "scale-ruler"
+    },
+    {
+      "id": "leader-line",
+      "version": "1.0.0",
+      "source": "animation-studio-original:phase10b",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cosmic-motion-v1&shot=motion-primitives&asset=leader-line",
+      "compatibleRigs": [
+        "cosmic-motion-v1"
+      ],
+      "kind": "leader-line"
+    },
+    {
+      "id": "science-icon",
+      "version": "1.0.0",
+      "source": "animation-studio-original:phase10b",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cosmic-motion-v1&shot=motion-primitives&asset=science-icon",
+      "compatibleRigs": [
+        "cosmic-motion-v1"
+      ],
+      "kind": "science-icon"
+    },
+    {
+      "id": "custom-shape",
+      "version": "1.0.0",
+      "source": "animation-studio-original:phase10b",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cosmic-motion-v1&shot=motion-primitives&asset=custom-shape",
+      "compatibleRigs": [
+        "cosmic-motion-v1"
+      ],
+      "kind": "custom-shape"
+    },
     {
       "id": "lantern",
       "version": "2.0.0",
