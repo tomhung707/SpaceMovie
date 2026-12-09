@@ -64,9 +64,11 @@ export function buildExecArgs(options: {
   const sandbox = SafeSandboxModeSchema.parse(options.sandbox);
   const reasoning = ReasoningEffortSchema.parse(options.reasoning ?? 'high');
 
-  const args = ['exec', '-s', sandbox];
+  const args = ['exec'];
   if (sandbox === 'workspace-write') {
     args.push('--approve-for-me');
+  } else {
+    args.push('-s', sandbox);
   }
   args.push(
     '-c',

@@ -45,8 +45,8 @@ test('runner enforces isolated CODEX_HOME, Reasoning High default, and safe sand
     worktree: cfgs.audio.worktree,
     lastMessagePath: 'out.md',
   });
-  assert.ok(writeArgs.includes('workspace-write'));
   assert.ok(writeArgs.includes('--approve-for-me'));
+  assert.equal(writeArgs.includes('-s'), false);
   assert.equal(writeArgs.includes('--dangerously-bypass-approvals-and-sandbox'), false);
 
   const resumeArgs = buildResumeArgs({
