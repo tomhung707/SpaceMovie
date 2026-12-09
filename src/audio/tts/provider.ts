@@ -21,6 +21,7 @@ export type TtsProvider = {
     durationMs: number;
     sampleRate: number;
     paramsHash: string;
+    cacheStatus: 'hit' | 'miss';
   }>;
 };
 

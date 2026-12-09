@@ -6,7 +6,7 @@ import { BriefSchema } from '../../contracts/brief.schema.ts';
 import { stableAligner } from '../../src/audio/align/stable.ts';
 import { hash, normalizeText, root, temporaryAudioDir, writeAtomic } from '../../src/audio/local-runtime.ts';
 import { DEFAULT_VOICE, VIENEU_MODEL, vieneuProvider } from '../../src/audio/tts/vieneu.ts';
-import { loadAudioRegistry, resolveVoice, restorePronunciation, speechOptionsSchema } from '../../src/audio/tts/voices.ts';
+import { loadAudioRegistry, resolveVoice, restorePronunciation, voiceOptionsSchema } from '../../src/audio/tts/voices.ts';
 import { startSpeechWorker, type SpeechWorker } from '../../src/audio/tts/worker.ts';
 
 const [briefFile, backend = 'onnx', candidate = 'faster-base', settingsFile] = process.argv.slice(2);
@@ -18,7 +18,7 @@ const brief = BriefSchema.parse(JSON.parse(inputBrief));
 if (brief.timingSource !== 'aligned-vo') throw new Error('The brief must opt into aligned-vo timing');
 const registry = await loadAudioRegistry(root);
 const inputSettings = settingsFile && await fs.readFile(settingsFile, 'utf8');
-const settings = inputSettings ? z.record(z.string(), speechOptionsSchema).parse(JSON.parse(inputSettings)) : {};
+const settings = inputSettings ? z.record(z.string(), voiceOptionsSchema).parse(JSON.parse(inputSettings)) : {};
 for (const id of Object.keys(settings)) {
   if (!brief.shots.some((shot) => shot.id === id)) throw new Error(`Unknown shot in speech settings: ${id}`);
 }

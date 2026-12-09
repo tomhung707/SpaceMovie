@@ -437,6 +437,29 @@
       "notes": "Production preset based on a bundled VieNeu voice. Registry license identifies the model distribution."
     },
     {
+      "id": "voice-tomhung",
+      "role": "dialogue",
+      "preset": "Xuân Vĩnh",
+      "region": "Bắc",
+      "provider": "vieneu-v3-turbo",
+      "language": "vi",
+      "sampleRate": 48000,
+      "version": "1.0.0",
+      "locked": true,
+      "lockVersion": "1.0.0",
+      "characterId": "tomhung-v1",
+      "modelFingerprint": "b5daee790bf7f94da74232259b4d8388dd2b80a7",
+      "profilePath": "src/audio/tts/tomhung-voice-profile.json",
+      "source": "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo/tree/b5daee790bf7f94da74232259b4d8388dd2b80a7",
+      "license": "Apache-2.0",
+      "preview": "out/tomhung-v1/voice-samples/tomhung-normal.wav",
+      "compatibleRigs": [
+        "stickman-v1",
+        "hd2d-sprite-v1"
+      ],
+      "notes": "Bundled Northern Vietnamese dialogue preset. Registry license identifies the model distribution."
+    },
+    {
       "id": "voice-villager",
       "role": "dialogue",
       "preset": "Thùy Dung",

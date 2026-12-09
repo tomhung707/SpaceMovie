@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { AudioRegistrySchema, VoiceRegistryEntrySchema } from '../../../contracts/registry.schema.ts';
 import type { RemotionCaption } from '../../../contracts/audio.schema.ts';
 import { normalizeText } from '../local-runtime.ts';
+import profile from './tomhung-voice-profile.json' with { type: 'json' };
 
 const pause = z.number().int().min(0).max(5_000);
 const phrase = z.string().trim().min(1).regex(/^[\p{L}\p{M}]+(?:[ '-][\p{L}\p{M}]+)*$/u);
@@ -23,6 +24,25 @@ export const speechOptionsSchema = z.strictObject({
   }, 'Pronunciation map contains duplicate names').optional(),
 });
 export type SpeechOptions = z.infer<typeof speechOptionsSchema>;
+
+export const TOMHUNG_VOICE_ID = 'voice-tomhung';
+export const VIENEU_MODEL_FINGERPRINT = 'b5daee790bf7f94da74232259b4d8388dd2b80a7';
+export const tomhungEmotionSchema = z.enum(['normal', 'worried', 'surprised', 'determined', 'relieved']);
+export const voiceOptionsSchema = speechOptionsSchema.extend({ emotion: tomhungEmotionSchema.optional() });
+type VoiceOptions = z.infer<typeof voiceOptionsSchema>;
+
+export const tomhungVoiceProfile = z.strictObject({
+  voiceId: z.literal(TOMHUNG_VOICE_ID),
+  characterId: z.literal('tomhung-v1'),
+  lockVersion: z.literal('1.0.0'),
+  preset: z.string().min(1),
+  region: z.string().min(1),
+  modelFingerprint: z.literal(VIENEU_MODEL_FINGERPRINT),
+  pronunciationMap: speechOptionsSchema.shape.pronunciationMap.unwrap(),
+  emotions: z.record(tomhungEmotionSchema, speechOptionsSchema.pick({
+    speed: true, punctuationPauses: true, pauseAfterMs: true,
+  }).required().extend({ punctuationPauses: pausesSchema.required() })),
+}).parse(profile);
 
 const speechRegistrySchema = AudioRegistrySchema.extend({
   voices: VoiceRegistryEntrySchema.extend({
@@ -103,14 +123,28 @@ export function speechTimingOptions(options: SpeechOptions) {
   };
 }
 
-export function resolveVoice(registry: SpeechRegistry, voiceId: string, text: string, overrides: SpeechOptions = {}) {
+export function resolveVoice(registry: SpeechRegistry, voiceId: string, text: string, overrides: VoiceOptions = {}) {
   const voice = registry.voices.find((entry) => entry.id === voiceId && entry.provider === 'vieneu-v3-turbo' && entry.language === 'vi');
   if (!voice) throw new Error(`Unregistered Vietnamese VieNeu voice: ${voiceId}`);
+  const isTomhung = voiceId === TOMHUNG_VOICE_ID;
+  if (!isTomhung && overrides.emotion !== undefined) {
+    throw new Error('VieNeu V3 Turbo style is set by the preset voice');
+  }
+  let defaults = voice.delivery;
+  if (isTomhung) {
+    if (voice.locked !== true || voice.lockVersion !== tomhungVoiceProfile.lockVersion ||
+        voice.characterId !== tomhungVoiceProfile.characterId || voice.preset !== tomhungVoiceProfile.preset ||
+        voice.region !== tomhungVoiceProfile.region || voice.modelFingerprint !== tomhungVoiceProfile.modelFingerprint) {
+      throw new Error('TomHưng registry entry does not match the locked voice profile');
+    }
+    const emotion = tomhungEmotionSchema.parse(overrides.emotion ?? 'normal');
+    defaults = { ...tomhungVoiceProfile.emotions[emotion], pronunciationMap: tomhungVoiceProfile.pronunciationMap };
+  }
   const options = speechOptionsSchema.parse({
-    speed: overrides.speed ?? voice.delivery?.speed,
-    pauseAfterMs: overrides.pauseAfterMs ?? voice.delivery?.pauseAfterMs,
-    punctuationPauses: { ...voice.delivery?.punctuationPauses, ...overrides.punctuationPauses },
-    pronunciationMap: { ...voice.delivery?.pronunciationMap, ...overrides.pronunciationMap },
+    speed: overrides.speed ?? defaults?.speed,
+    pauseAfterMs: overrides.pauseAfterMs ?? defaults?.pauseAfterMs,
+    punctuationPauses: { ...defaults?.punctuationPauses, ...overrides.punctuationPauses },
+    pronunciationMap: { ...defaults?.pronunciationMap, ...overrides.pronunciationMap },
   });
   const pronunciation = preparePronunciation(text, options.pronunciationMap);
   return {
