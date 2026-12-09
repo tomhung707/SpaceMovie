@@ -6,6 +6,7 @@ import {
   BriefSchema, CameraPresetSchema, CaptionModeSchema, CosmicSceneSpecSchema, LightingPresetSchema, VfxPresetSchema,
   type BriefShot, type CaptionMode, type CaptionStyle,
 } from '../../contracts/brief.schema.ts';
+import { BrandSignatureVariantSchema, ColorMoodSchema, CompositionFamilySchema, type ExplorerDebugOverlay } from '../../contracts/motion.schema.ts';
 import { AudioRegistrySchema, VisualRegistrySchema } from '../../contracts/registry.schema.ts';
 import { StylePackSchema, type StyleDimension } from '../../contracts/style.schema.ts';
 import { Film } from '../composition/Film.tsx';
@@ -15,8 +16,12 @@ import { compileVisualPreview, hd2dSampleBrief, hd2dSampleShots, tomhungPortrait
 import { tomhungId } from '../visual/hd2d/tomhung.ts';
 import { getStylePack, listStylePacks } from '../visual/styles/index.ts';
 import { OriginalAssetSpecimenSvg } from '../visual/motion-engine/artwork.tsx';
+import { MotionExplorerDebugContext } from '../visual/motion-engine/CosmicMotionStage.tsx';
+import { TomHungBrandSignatureStripSvg, TomHungExpressionSheetSvg, TomHungModelSheetSvg, TomHungPoseSheetSvg } from '../visual/motion-engine/tomhung-cosmic.tsx';
+import { TOMHUNG_MOTION_LIBRARY_MANIFEST, TOMHUNG_PROP_KINDS, TOMHUNG_RIG_SPEC } from '../visual/motion-engine/tomhung-rig.ts';
 import { cosmicLayoutLabels, cosmicRig, cosmicSampleShots, cosmicShotLabels, cosmicStyleId,
-  motionPrimitiveKinds, motionSampleLabels, motionSampleScenes, motionSampleShots, motionStyleId,
+  defaultTomHungPreview, motionPrimitiveKinds, motionSampleLabels, motionSampleScenes, motionSampleShots, motionStyleId,
+  tomHungCameraPresets, tomHungCosmicShotId, tomHungPreviewShot, tomHungTargetObjects, type TomHungPreviewConfig,
 } from './cosmicSamples.ts';
 import { PlaybackControls } from './PlaybackControls.tsx';
 import { KeyframeStrip, SelectField } from './SceneControls.tsx';
@@ -109,7 +114,10 @@ function sceneSamples(styleId: string) {
 function initialShot(query: URLSearchParams, styleId: string) {
   const samples = sceneSamples(styleId);
   const hd2d = getStylePack(styleId).dimension === 'hd-2d';
-  const sample = query.get('shot') ?? (hd2d && query.get('character') === tomhungId ? 'tomhung-portrait' : '');
+  const defaultShot = hd2d && query.get('character') === tomhungId ? 'tomhung-portrait'
+    : styleId === motionStyleId && motionPrimitiveKinds.some((kind) => kind === query.get('asset')) ? 'motion-primitives'
+      : styleId === motionStyleId && query.get('specimens') === '1' ? 'motion-retarget' : '';
+  const sample = query.get('shot') ?? defaultShot;
   const base = samples.find((shot) => shot.id === sample) ?? samples[0];
   if (styleId === motionStyleId) return base;
   if (styleId === cosmicStyleId) {
@@ -141,6 +149,54 @@ function initialShot(query: URLSearchParams, styleId: string) {
   }) : scene;
 }
 
+const debugLabels = {
+  safeZones: 'Vùng chữ an toàn', rig: 'Khớp rig', focalTarget: 'Điểm nhìn', collision: 'Vùng va chạm',
+} satisfies Record<keyof ExplorerDebugOverlay, string>;
+const attachmentKinds = Object.keys(TOMHUNG_PROP_KINDS) as (keyof typeof TOMHUNG_PROP_KINDS)[];
+
+function TomHungControls({ config, change, debug, setDebug }: {
+  config: TomHungPreviewConfig; change: (patch: Partial<TomHungPreviewConfig>) => void;
+  debug: ExplorerDebugOverlay; setDebug: (patch: ExplorerDebugOverlay) => void;
+}) {
+  return <section aria-labelledby="cosmic-host-heading">
+    <h2 id="cosmic-host-heading">TomHưng · Cosmic Host</h2>
+    <div className="fields host-fields">
+      <SelectField label="Chuyển động" value={config.motion} options={options(TOMHUNG_MOTION_LIBRARY_MANIFEST.tier1)}
+        change={(motion) => change({ motion })} />
+      <SelectField label="Cảm xúc" value={config.emotion} options={options(TOMHUNG_RIG_SPEC.emotions)} change={(emotion) => change({ emotion })} />
+      {config.motion === 'brand-signature' && <SelectField label="Dấu ấn" value={config.brand} options={options(BrandSignatureVariantSchema.options)}
+        change={(brand) => change({ brand })} />}
+      <SelectField label="Góc nhân vật" value={config.facing} options={options(TOMHUNG_RIG_SPEC.facings)} change={(facing) => change({ facing })} />
+      <label>Hòa chuyển · {config.blend} khung
+        <input type="range" aria-label="Số khung hòa chuyển" min="0" max="30" value={config.blend}
+          onChange={(event) => change({ blend: event.currentTarget.valueAsNumber })} />
+      </label>
+      <SelectField label="Mục tiêu chỉ tay" value={config.gesture}
+        options={[{ value: 'none', label: 'Theo động tác' }, { value: 'point', label: 'Tọa độ X/Y' }, ...options(tomHungTargetObjects)]}
+        change={(gesture) => change({ gesture })} />
+      {config.gesture === 'point' && (['targetX', 'targetY'] as const).map((field, i) =>
+        <label key={field}>{i === 0 ? 'X' : 'Y'} · {config[field]}%
+          <input type="range" aria-label={i === 0 ? 'Mục tiêu X' : 'Mục tiêu Y'} min="0" max="100" step="1" value={config[field]}
+            onChange={(event) => change({ [field]: event.currentTarget.valueAsNumber })} />
+        </label>)}
+      <SelectField label="Đạo cụ cầm tay" value={config.attachment}
+        options={[{ value: '', label: 'Không có' }, ...options(attachmentKinds), ...options(['scene-marble', 'scene-earth'] as const)]}
+        change={(attachment) => change({ attachment })} />
+      {config.attachment && <SelectField label="Tay cầm" value={config.hand} options={options(['left', 'right', 'both'] as const)}
+        change={(hand) => change({ hand })} />}
+      <SelectField label="Máy quay" value={config.camera} options={options(tomHungCameraPresets)} change={(camera) => change({ camera })} />
+      <SelectField label="Bố cục" value={config.family} options={options(CompositionFamilySchema.options)} change={(family) => change({ family })} />
+      <SelectField label="Tông màu" value={config.mood} options={options(ColorMoodSchema.options)} change={(mood) => change({ mood })} />
+    </div>
+    <fieldset className="vfx">
+      <legend>Lớp kiểm tra</legend>
+      {(Object.keys(debugLabels) as (keyof ExplorerDebugOverlay)[]).map((flag) =>
+        <label key={flag}><input type="checkbox" checked={debug[flag] ?? false}
+          onChange={(event) => setDebug({ ...debug, [flag]: event.currentTarget.checked })} /> {debugLabels[flag]}</label>)}
+    </fieldset>
+  </section>;
+}
+
 export const StyleExplorerApp: React.FC = () => {
   const [query] = useState(() => new URLSearchParams(window.location.search));
   const [filter, setFilter] = useState<'all' | StyleDimension>('all');
@@ -154,6 +210,12 @@ export const StyleExplorerApp: React.FC = () => {
   const [drafts, setDrafts] = useState<Record<string, CaptionStyle>>(() =>
     Object.fromEntries(listStylePacks('all').map(({ id }) => [id, loadCaption(id)])));
   const [safeArea, setSafeArea] = useState(false);
+  const [hostDebug, setHostDebug] = useState<ExplorerDebugOverlay>({});
+  const [hostConfig, setHostConfig] = useState<TomHungPreviewConfig>(() => {
+    const asset = query.get('asset');
+    const prop = attachmentKinds.find((kind) => TOMHUNG_PROP_KINDS[kind] === asset);
+    return prop ? { ...defaultTomHungPreview, attachment: prop, motion: 'hold-object' } : defaultTomHungPreview;
+  });
   const [status, setStatus] = useState('');
   const player = useRef<PlayerRef>(null);
   const [soundId, setSoundId] = useState('');
@@ -166,7 +228,10 @@ export const StyleExplorerApp: React.FC = () => {
   const motion = style.renderer === 'svg-motion';
   const primitive = motionPrimitiveKinds.find((kind) => kind === query.get('asset'));
   const motionScenes = useMemo(() => motion ? motionSampleScenes(landscape ? 1920 : 1080, landscape ? 1080 : 1920, primitive) : [], [motion, landscape, primitive]);
-  const motionShots = motionScenes.find(([first]) => first.id === shot.id);
+  const isTomHung = motion && shot.id === tomHungCosmicShotId;
+  const hostShots = useMemo(() => isTomHung
+    ? [tomHungPreviewShot(landscape ? 1920 : 1080, landscape ? 1080 : 1920, hostConfig)] : undefined, [isTomHung, landscape, hostConfig]);
+  const motionShots = hostShots ?? motionScenes.find(([first]) => first.id === shot.id);
   const probeStates = motionShots?.[0].motionScene?.objects.find(({ kind }) => kind === 'guide-probe-v1')?.probeStates;
   const samples = sceneSamples(styleId);
   const visibleStyles = listStylePacks(filter);
@@ -195,6 +260,12 @@ export const StyleExplorerApp: React.FC = () => {
   const timeline = useMemo(() => compileVisualPreview(scene,visualRegistry,audioRegistry),[scene]);
   const render = useMemo(() => ({timeline,styleOverride:selectedStyle}),[timeline,selectedStyle]);
   const contacts = timeline.shots[0].contactEvents;
+
+  function updateHostConfig(change: Partial<TomHungPreviewConfig>) {
+    setHostConfig((current) => ({ ...current, ...change }));
+    if (change.motion || change.brand) player.current?.seekTo(0);
+    setStatus('');
+  }
 
   function editCaption(change: Partial<CaptionStyle>) {
     setDrafts((current) => ({ ...current, [styleId]: { ...current[styleId], ...change } }));
@@ -264,7 +335,7 @@ export const StyleExplorerApp: React.FC = () => {
         <h1>Style Explorer</h1>
         <div className="actions">
           <button type="button" onClick={() => save(false)}>Lưu cục bộ</button>
-          <button type="button" className="primary" onClick={() => save(true)}>Tải JSON</button>
+          <button type="button" className="primary" onClick={() => save(true)}>{isTomHung ? 'Xuất cấu hình JSON' : 'Tải JSON'}</button>
         </div>
         <p className="status" role="status">{status}</p>
       </header>
@@ -297,12 +368,13 @@ export const StyleExplorerApp: React.FC = () => {
                   if (shot.cosmicScene) setShot({ ...shot, cosmicScene: { ...shot.cosmicScene, layout: layout === 'auto' ? undefined : layout } });
                 }} />
             </div>}
-            <label className="safe-toggle"><input type="checkbox" checked={safeArea}
-              onChange={(event) => setSafeArea(event.target.checked)} /> Vùng an toàn</label>
+            {!isTomHung && <label className="safe-toggle"><input type="checkbox" checked={safeArea}
+              onChange={(event) => setSafeArea(event.target.checked)} /> Vùng an toàn</label>}
           </div>
           <div className="viewport">
             <div className={landscape ? 'landscape' : 'portrait'}>
-              <Player key={selectedStyle.renderer ?? 'svg'} ref={player} component={Film} inputProps={render}
+              <MotionExplorerDebugContext.Provider value={isTomHung ? hostDebug : undefined}>
+                <Player key={selectedStyle.renderer ?? 'svg'} ref={player} component={Film} inputProps={render}
                 durationInFrames={timeline.totalFrames} initialFrame={Math.min(initialFrame,timeline.totalFrames-1)}
                 compositionWidth={timeline.width}
                 errorFallback={({error}) => (
@@ -313,7 +385,8 @@ export const StyleExplorerApp: React.FC = () => {
                   </div>
                 )}
                 compositionHeight={timeline.height} fps={timeline.fps} loop style={{width:'100%',height:'100%'}} />
-              {safeArea && <div className={!landscape && (motion || cosmic && shot.cosmicScene?.layout !== 'boxed-legacy') ? 'safe-area shorts-safe-area' : 'safe-area'}
+              </MotionExplorerDebugContext.Provider>
+              {safeArea && !isTomHung && <div className={!landscape && (motion || cosmic && shot.cosmicScene?.layout !== 'boxed-legacy') ? 'safe-area shorts-safe-area' : 'safe-area'}
                 aria-hidden="true" />}
             </div>
           </div>
@@ -323,6 +396,23 @@ export const StyleExplorerApp: React.FC = () => {
             {probeStates.map(({ frame, pose }) => <button type="button" key={frame}
               onClick={() => { player.current?.pause(); player.current?.seekTo(frame + 6); }}>{pose}</button>)}
           </div>}
+          {isTomHung && <details id="tomhung-specimens" className="motion-specimens" open={query.get('specimens') === '1'}>
+            <summary>Mẫu TomHưng</summary>
+            <div className="host-specimen-gallery">
+              <TomHungModelSheetSvg />
+              <div className="host-pose-picker" role="group" aria-label="Chọn góc TomHưng">
+                {TOMHUNG_RIG_SPEC.facings.map((facing) => <button type="button" key={facing}
+                  aria-pressed={hostConfig.facing === facing} onClick={() => updateHostConfig({ facing })}>{facing}</button>)}
+              </div>
+              <TomHungPoseSheetSvg />
+              <TomHungExpressionSheetSvg />
+              {BrandSignatureVariantSchema.options.map((variant) => <div key={variant}>
+                <button type="button" aria-pressed={hostConfig.motion === 'brand-signature' && hostConfig.brand === variant}
+                  onClick={() => updateHostConfig({ motion: 'brand-signature', brand: variant })}>{variant}</button>
+                <TomHungBrandSignatureStripSvg variant={variant} />
+              </div>)}
+            </div>
+          </details>}
           {motion && <details id="motion-specimens" className="motion-specimens" open={query.get('specimens') === '1'}>
             <summary>Mẫu minh họa hành tinh và đầu dò</summary>
             <OriginalAssetSpecimenSvg />
@@ -365,6 +455,7 @@ export const StyleExplorerApp: React.FC = () => {
               ))}
             </ul>
           </section>
+          {isTomHung && <TomHungControls config={hostConfig} change={updateHostConfig} debug={hostDebug} setDebug={setHostDebug} />}
           {!motion && <section aria-labelledby="scene-heading">
             <h2 id="scene-heading">Thư viện cảnh</h2>
             <div className="fields">

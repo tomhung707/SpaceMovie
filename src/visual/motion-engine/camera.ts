@@ -96,6 +96,18 @@ export function applyAffine(matrix: Affine, point: MotionVec2): MotionVec2 {
   return { x: a * point.x + c * point.y + x, y: b * point.x + d * point.y + y };
 }
 
+export function invertAffinePoint([a, b, c, d, x, y]: Affine, point: MotionVec2): MotionVec2 {
+  const det = a * d - b * c;
+  if (Math.abs(det) < 1e-12) return { x: 0, y: 0 };
+  const dx = point.x - x;
+  const dy = point.y - y;
+  return { x: (d * dx - c * dy) / det, y: (-b * dx + a * dy) / det };
+}
+
+export function screenToWorld(cam: CameraState, screen: MotionVec2, depth: number, width: number, height: number): MotionVec2 {
+  return invertAffinePoint(layerTransform(cam, depth, width, height), screen);
+}
+
 export const svgMatrix = (matrix: Affine): string => `matrix(${matrix.join(' ')})`;
 
 export function layerTransform(cam: CameraState, depth: number, viewportWidth: number, viewportHeight: number): Affine {

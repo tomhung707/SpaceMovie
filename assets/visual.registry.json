@@ -8,7 +8,8 @@
       "license": "ORIGINAL-INTERNAL",
       "preview": "explorer.html?style=cosmic-motion-v1",
       "compatibleRigs": [
-        "cosmic-motion-v1"
+        "cosmic-motion-v1",
+        "tomhung-cosmic-v1"
       ],
       "dimension": "2.5d",
       "modulePath": "src/visual/styles/cosmic-motion-v1/style.ts",
@@ -80,6 +81,19 @@
   ],
   "rigs": [
     {
+      "id": "tomhung-cosmic-v1",
+      "version": "1.0.0",
+      "source": "animation-studio-original:phase10c",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cosmic-motion-v1&shot=tomhung-cosmic&specimens=1#tomhung-specimens",
+      "compatibleRigs": [
+        "tomhung-cosmic-v1",
+        "cosmic-motion-v1"
+      ],
+      "status": "candidate",
+      "rigType": "procedural-svg"
+    },
+    {
       "id": "cosmic-motion-v1",
       "version": "1.0.0",
       "source": "animation-studio-original:phase10b",
@@ -125,6 +139,26 @@
     }
   ],
   "characters": [
+    {
+      "id": "tomhung-cosmic-v1",
+      "version": "1.0.0",
+      "source": "animation-studio-original:phase10c",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cosmic-motion-v1&shot=tomhung-cosmic&specimens=1#tomhung-specimens",
+      "compatibleRigs": [
+        "tomhung-cosmic-v1",
+        "cosmic-motion-v1"
+      ],
+      "status": "candidate",
+      "name": "TomHưng · Cosmic Host",
+      "rigId": "tomhung-cosmic-v1",
+      "conceptReference": "docs/references/tomhung-cosmic/tomhung-cosmic-design-sheet.jpg",
+      "palette": {
+        "shirt": "#FFFFFF",
+        "head": "#FFFFFF",
+        "accent": "#FFD42A"
+      }
+    },
     {
       "id": "guide-probe-v1",
       "version": "1.0.0",
@@ -1256,13 +1290,93 @@
   ],
   "props": [
     {
+      "id": "human-silhouette",
+      "version": "1.0.0",
+      "source": "animation-studio-original:phase10c",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cosmic-motion-v1&shot=tomhung-cosmic",
+      "compatibleRigs": [
+        "tomhung-cosmic-v1",
+        "cosmic-motion-v1"
+      ],
+      "kind": "scale-reference",
+      "carryable": false,
+      "notes": "Original adult silhouette. Default scale reference height: 1.70 m."
+    },
+    {
+      "id": "prop-pointer",
+      "version": "1.0.0",
+      "source": "animation-studio-original:phase10c",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cosmic-motion-v1&shot=tomhung-cosmic&asset=prop-pointer",
+      "compatibleRigs": [
+        "tomhung-cosmic-v1",
+        "cosmic-motion-v1"
+      ],
+      "kind": "instrument",
+      "carryable": true
+    },
+    {
+      "id": "prop-magnifying-glass",
+      "version": "1.0.0",
+      "source": "animation-studio-original:phase10c",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cosmic-motion-v1&shot=tomhung-cosmic&asset=prop-magnifying-glass",
+      "compatibleRigs": [
+        "tomhung-cosmic-v1",
+        "cosmic-motion-v1"
+      ],
+      "kind": "instrument",
+      "carryable": true
+    },
+    {
+      "id": "prop-ruler",
+      "version": "1.0.0",
+      "source": "animation-studio-original:phase10c",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cosmic-motion-v1&shot=tomhung-cosmic&asset=prop-ruler",
+      "compatibleRigs": [
+        "tomhung-cosmic-v1",
+        "cosmic-motion-v1"
+      ],
+      "kind": "instrument",
+      "carryable": true
+    },
+    {
+      "id": "prop-telescope",
+      "version": "1.0.0",
+      "source": "animation-studio-original:phase10c",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cosmic-motion-v1&shot=tomhung-cosmic&asset=prop-telescope",
+      "compatibleRigs": [
+        "tomhung-cosmic-v1",
+        "cosmic-motion-v1"
+      ],
+      "kind": "instrument",
+      "carryable": true
+    },
+    {
+      "id": "prop-notebook",
+      "version": "1.0.0",
+      "source": "animation-studio-original:phase10c",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cosmic-motion-v1&shot=tomhung-cosmic&asset=prop-notebook",
+      "compatibleRigs": [
+        "tomhung-cosmic-v1",
+        "cosmic-motion-v1"
+      ],
+      "kind": "instrument",
+      "carryable": true
+    },
+    {
       "id": "earth",
       "version": "1.0.0",
       "source": "animation-studio-original:phase10b",
       "license": "ORIGINAL-INTERNAL",
       "preview": "explorer.html?style=cosmic-motion-v1&shot=motion-retarget&specimens=1#asset-earth",
       "compatibleRigs": [
-        "cosmic-motion-v1"
+        "cosmic-motion-v1",
+        "tomhung-cosmic-v1"
       ],
       "kind": "earth"
     },
@@ -1328,7 +1442,8 @@
       "license": "ORIGINAL-INTERNAL",
       "preview": "explorer.html?style=cosmic-motion-v1&shot=motion-retarget&specimens=1#asset-marble",
       "compatibleRigs": [
-        "cosmic-motion-v1"
+        "cosmic-motion-v1",
+        "tomhung-cosmic-v1"
       ],
       "kind": "marble"
     },

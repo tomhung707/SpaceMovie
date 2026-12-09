@@ -1,6 +1,10 @@
 
 import { BriefShotSchema, type BriefShot, type CosmicBodySpec, type CosmicSceneSpec } from '../../contracts/brief.schema.ts';
-import { ProbePoseKindSchema, type MotionObjectKind } from '../../contracts/motion.schema.ts';
+import { ProbePoseKindSchema, type BrandSignatureVariant, type ColorMood, type CompositionFamily, type MotionObjectKind,
+  type TomHungAttachment, type TomHungEmotion, type TomHungFacing, type TomHungMotion,
+} from '../../contracts/motion.schema.ts';
+import { resolveComposition } from '../visual/motion-engine/compositions.ts';
+import { TOMHUNG_PROP_KINDS, TOMHUNG_RIG_SPEC } from '../visual/motion-engine/tomhung-rig.ts';
 import { cosmicMotionV1 } from '../visual/styles/cosmic-motion-v1/style.ts';
 import { cosmicExplainerV1 } from '../visual/styles/cosmic-explainer-v1/style.ts';
 
@@ -219,7 +223,9 @@ export const cosmicLayoutLabels = {
 } satisfies Record<NonNullable<CosmicSceneSpec['layout']> | 'auto', string>;
 
 export const motionStyleId = cosmicMotionV1.id;
+export const tomHungCosmicShotId = 'tomhung-cosmic';
 export const motionSampleLabels = {
+  [tomHungCosmicShotId]: 'TomHưng · Cosmic Host',
   'motion-retarget': 'Bám mục tiêu và thị sai',
   'motion-handoff': 'Chuyển tiếp quả cầu và Trái Đất',
   'motion-primitives': 'Ánh sáng, quỹ đạo và hấp dẫn',
@@ -327,4 +333,114 @@ export function motionSampleScenes(width = 1080, height = 1920, asset?: MotionPr
   return [[retarget], [handoff, earth], [primitives], [{ ...cosmicSampleShots[0], id: 'motion-legacy' }]];
 }
 
-export const motionSampleShots = motionSampleScenes().map(([first]) => first);
+export const tomHungCameraPresets = ['wide', 'host-closeup', 'follow-hero', 'drift'] as const;
+export const tomHungTargetObjects = ['earth', 'marble', 'human'] as const;
+export type TomHungPreviewConfig = {
+  motion: TomHungMotion;
+  brand: BrandSignatureVariant;
+  emotion: TomHungEmotion;
+  facing: TomHungFacing;
+  blend: number;
+  gesture: 'none' | 'point' | typeof tomHungTargetObjects[number];
+  targetX: number;
+  targetY: number;
+  attachment: '' | keyof typeof TOMHUNG_PROP_KINDS | 'scene-marble' | 'scene-earth';
+  hand: TomHungAttachment['hand'];
+  family: CompositionFamily;
+  mood: ColorMood;
+  camera: typeof tomHungCameraPresets[number];
+};
+
+export const defaultTomHungPreview: TomHungPreviewConfig = {
+  motion: 'present', brand: 'fly-wave', emotion: 'neutral', facing: 'front', blend: 8,
+  gesture: 'none', targetX: 56, targetY: 40, attachment: '', hand: 'right',
+  family: 'character-led-opening', mood: 'discovery', camera: 'wide',
+};
+
+const compositionCopy = {
+  'character-led-opening': ['TomHưng', 'Cosmic Host'],
+  'side-by-side-comparison': ['Hai góc nhìn', 'Mô hình và hành tinh'],
+  'extreme-scale-comparison': ['Chênh lệch kích thước', 'Từ con người đến Trái Đất'],
+  'journey-follow-path': ['Bay theo quỹ đạo', 'Theo đường chuyển động'],
+  'scientific-cutaway': ['Bên trong Trái Đất', 'Mặt cắt qua lõi'],
+  'fullscreen-science-viz': ['Trường hấp dẫn', 'Hình dung quanh Trái Đất'],
+  'character-reaction-closeup': ['TomHưng bất ngờ', 'Phản ứng cận cảnh'],
+  'cause-effect-transformation': ['Từ bi đến hành tinh', 'Đổi thang quan sát'],
+} satisfies Record<CompositionFamily, [string, string]>;
+
+export function tomHungPreviewShot(width = 1080, height = 1920, config: TomHungPreviewConfig = defaultTomHungPreview) {
+  const layout = resolveComposition(config.family, width, height);
+  const fit = Math.min(width, height);
+  const center = { x: width / 2, y: height / 2 };
+  const hasHost = layout.showHost;
+  const transformation = config.family === 'cause-effect-transformation';
+  const journey = config.family === 'journey-follow-path';
+  const fullscreen = config.family === 'fullscreen-science-viz';
+  const cutaway = config.family === 'scientific-cutaway';
+  const comparison = config.family === 'side-by-side-comparison' || config.family === 'extreme-scale-comparison';
+  const reaction = config.family === 'character-reaction-closeup';
+  const marblePosition = height > width ? { x: width * .34, y: height * .615 }
+    : { x: width * (comparison ? .51 : .44), y: height * .705 };
+  const cameraTrack = {
+    wide: [],
+    'host-closeup': [{ frame: 0, targetObjectId: hasHost ? 'tomhung' : 'earth', zoom: 1.14,
+      targetOffset: { x: 0, y: fit * .065 } }],
+    'follow-hero': [{ frame: 0, x: center.x, y: center.y, zoom: 1 },
+      { frame: 104, x: layout.hero.position.x, y: layout.hero.position.y, zoom: 1.11 }],
+    drift: [{ frame: 0, x: center.x - width * .029, y: center.y + height * .013, zoom: .94, rotationDeg: -1.5 },
+      { frame: 125, x: center.x + width * .025, y: center.y - height * .01, zoom: 1.08, rotationDeg: 1.8 }],
+  }[config.camera];
+  const handAttachment = config.attachment ? {
+    hand: config.hand,
+    ...(config.attachment === 'scene-marble' || config.attachment === 'scene-earth'
+      ? { objectId: config.attachment === 'scene-marble' ? 'marble' : 'earth' } : { propKind: config.attachment }),
+  } : undefined;
+  const state = { facing: config.facing, emotion: config.emotion, motionBlendFrames: config.blend };
+  const gesture = config.gesture === 'point' ? {
+    gestureTargetPoint: { x: width * config.targetX / 100, y: height * config.targetY / 100 },
+  } : config.gesture === 'none' ? {} : { gestureTargetObjectId: config.gesture };
+  const brandOrEnter = config.motion === 'brand-signature' || config.motion === 'enter';
+  const keyframe = { frame: brandOrEnter ? 0 : 10, ...state, ...gesture, motion: config.motion,
+    lookAtObjectId: config.motion === 'look-at' && config.gesture !== 'point'
+      ? config.gesture === 'none' ? 'earth' : config.gesture : undefined,
+    lookAtPoint: config.motion === 'look-at' && config.gesture === 'point' ? gesture.gestureTargetPoint : undefined,
+    brandSignatureVariant: config.brand, handAttachment };
+  const durationFrames = 126;
+  const [text, subtext] = compositionCopy[config.family];
+  return BriefShotSchema.parse({
+    id: tomHungCosmicShotId, character: TOMHUNG_RIG_SPEC.id, expression: 'neutral', camera: 'static',
+    background: 'deep-space', motion: 'idle', silent: true, durationFrames,
+    motionScene: {
+      compositionFamily: config.family, colorMood: config.mood, cameraTrack,
+      objects: [
+        fullscreen && { id: 'grid', kind: 'gravity-grid', position: layout.hero.position, baseRadius: fit * .6,
+          opacity: .47, layerId: 'nebula' },
+        journey && { id: 'path', kind: 'orbit-ring', position: layout.hero.position, baseRadius: fit * .30,
+          rotationDeg: -22, opacity: .78, tracks: { scaleY: [{ frame: 0, value: .83 }] } },
+        { id: 'earth', kind: transformation ? 'marble' : 'earth', variant: cutaway ? 'cutaway' : undefined,
+          isHero: !hasHost || !['character-led-opening', 'character-reaction-closeup'].includes(config.family),
+          breathing: { amplitude: .018, periodSec: 3.2 },
+          ...(transformation && { morphTargetKind: 'earth', tracks: {
+            scale: [{ frame: 0, value: .39 }, { frame: 57, value: 1, easing: 'log-zoom' }],
+            morphProgress: [{ frame: 12, value: 0 }, { frame: 55, value: 1, easing: 'smoothstep' }],
+          } }) },
+        ((!fullscreen && !reaction) || config.gesture === 'human') &&
+          { id: 'human', kind: 'human-silhouette', metadata: { humanHeightMeters: 1.7 } },
+        ((!fullscreen && !reaction && !cutaway) || config.gesture === 'marble' || config.attachment === 'scene-marble') &&
+          { id: 'marble', kind: 'marble', baseRadius: fit * (comparison ? .052 : .039), position: marblePosition },
+        hasHost && { id: 'tomhung', kind: TOMHUNG_RIG_SPEC.id, layerId: 'foreground',
+          isHero: ['character-led-opening', 'character-reaction-closeup'].includes(config.family),
+          tomhungStates: brandOrEnter ? [keyframe] : [
+            { frame: 0, ...state, motion: config.motion === 'release-object' ? 'hold-object' : 'idle-float',
+              handAttachment: config.motion === 'release-object' ? handAttachment : undefined },
+            keyframe,
+          ] },
+      ].filter(Boolean),
+      textCues: [{ id: 'tomhung-title', role: 'title', text, subtext, x: 0, y: 0,
+        fontSize: fit * (config.family === 'character-led-opening' ? .066 : .049), startFrame: 2, endFrame: durationFrames }],
+      notToScaleLabel: comparison || cutaway || transformation ? notToScaleLabel : undefined,
+    },
+  });
+}
+
+export const motionSampleShots = [tomHungPreviewShot(), ...motionSampleScenes().map(([first]) => first)];

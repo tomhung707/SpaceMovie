@@ -4,8 +4,11 @@ import type {
 } from '../../../contracts/motion.schema.ts';
 import type { CompiledShot, CompiledTimeline, ContactEvent } from '../../../contracts/timeline.schema.ts';
 import type { MotionContactInput } from '../../../contracts/visual.types.ts';
-import { applyAffine, evaluateCameraAcrossShots, type Affine } from './camera.ts';
+import { applyAffine, evaluateCameraAcrossShots, invertAffinePoint, type Affine } from './camera.ts';
 import { clamp, easingProgress, evaluatePathTrack, evaluateScalarTrack, orderedKeys, segmentProgress, smoothstep, decayingWobble } from './math.ts';
+
+import { COLOR_MOOD_THEMES, compositionDefaults, resolveComposition } from './compositions.ts';
+import { tomHungReleaseProgress, tomHungStateInterval } from './tomhung-rig.ts';
 
 export const defaultLayers: readonly ParallaxLayer[] = [
   { id: 'stars', depth: .16, opacity: 1 },
@@ -73,13 +76,7 @@ function multiply([a, b, c, d, x, y]: Affine, [e, f, g, h, u, v]: Affine): Affin
   return [a * e + c * f, b * e + d * f, a * g + c * h, b * g + d * h, a * u + c * v + x, b * u + d * v + y];
 }
 
-export function worldToObject([a, b, c, d, x, y]: Affine, point: MotionVec2): MotionVec2 {
-  const det = a * d - b * c;
-  if (Math.abs(det) < 1e-12) return zero;
-  const dx = point.x - x;
-  const dy = point.y - y;
-  return { x: (d * dx - c * dy) / det, y: (-b * dx + a * dy) / det };
-}
+export const worldToObject = invertAffinePoint;
 
 function objectMatrix(position: MotionVec2, spec: MotionObjectSpec, rotation: number, sx: number, sy: number): Affine {
   const angle = rotation * Math.PI / 180;
@@ -128,8 +125,26 @@ function effectiveLayers(timeline: MotionTimelineSpec | undefined, shot: Compile
 
 function objectEvaluator(
   timeline: MotionTimelineSpec | undefined, shot: CompiledShot, localFrame: number, globalFrame: number, fps: number,
+  width: number, height: number,
 ) {
   const entries = objectEntries(timeline, shot);
+  const activeCreative = shot.motionScene?.creativeBeats?.find(({ startFrame, endFrame }) =>
+    localFrame >= (startFrame ?? 0) && localFrame < (endFrame ?? shot.localDurationFrames));
+  const family = shot.motionScene?.compositionFamily ?? activeCreative?.compositionFamily;
+  const mood = shot.motionScene?.colorMood ?? activeCreative?.colorAndLighting;
+  const composition = family && resolveComposition(family, width, height);
+  if (composition) {
+    const heroId = activeCreative?.heroObject ?? [...entries.values()].find(({ spec }) => spec.isHero && spec.kind !== 'tomhung-cosmic-v1')?.spec.id
+      ?? [...entries.values()].find(({ spec }) => spec.kind !== 'tomhung-cosmic-v1' && spec.layerId === 'world')?.spec.id;
+    let support = 0;
+    for (const entry of entries.values()) {
+      const { spec } = entry;
+      if (spec.layerId === 'stars' || spec.layerId === 'nebula') continue;
+      const role = spec.kind === 'tomhung-cosmic-v1' ? 'host' : spec.id === heroId ? 'hero' : 'support';
+      entry.spec = compositionDefaults(spec, composition, role, role === 'support' && isZero(spec.position) && !spec.tracks?.position?.length
+        ? support++ : 0);
+    }
+  }
   const layers = effectiveLayers(timeline, shot);
   const memo = new Map<string, Map<number, EvaluatedObject>>();
   const ancestry = new Set<string>();
@@ -223,7 +238,7 @@ function objectEvaluator(
       opacity: clamp(scalar('opacity', spec.opacity) * movement.opacity) * (parent?.opacity ?? 1),
       morphProgress: clamp(scalar('morphProgress', movement.morph)),
       emitProgress: clamp(scalar('emitProgress', 1)),
-      frame: effectFrame('probeStates'), seconds: absoluteFrame / fps, trail: [],
+      frame: effectFrame(spec.kind === 'tomhung-cosmic-v1' ? 'tomhungStates' : 'probeStates'), seconds: absoluteFrame / fps, trail: [],
     };
     ancestry.delete(id);
     frames.set(frame, object);
@@ -231,7 +246,7 @@ function objectEvaluator(
   }
 
   return {
-    resolve,
+    resolve, composition, mood, activeCreative,
     layers: [...layers.values()],
     objects: () => [...entries.keys()].map((id) => {
       const object = resolve(id, localFrame)!;
@@ -249,7 +264,7 @@ export function evaluateMotionScene(
   timeline: CompiledTimeline | undefined, shot: CompiledShot, localFrame: number, globalFrame: number,
   fps: number, width: number, height: number, options: { blendCameraOverlap?: boolean } = {},
 ) {
-  const graph = objectEvaluator(timeline?.motionTimeline, shot, localFrame, globalFrame, fps);
+  const graph = objectEvaluator(timeline?.motionTimeline, shot, localFrame, globalFrame, fps, width, height);
   const evaluators = new Map<string, ReturnType<typeof objectEvaluator>>([[shot.id, graph]]);
   const origin = { x: width / 2, y: height / 2 };
   const camera = evaluateCameraAcrossShots(timeline, shot, localFrame, globalFrame, origin, (id, source = shot) => {
@@ -257,7 +272,7 @@ export function evaluateMotionScene(
     const sourceFrame = source.id === shot.id ? localFrame
       : clamp(globalFrame - source.globalStartFrame, 0, source.localDurationFrames - 1);
     if (!sourceGraph) {
-      sourceGraph = objectEvaluator(timeline?.motionTimeline, source, sourceFrame, globalFrame, fps);
+      sourceGraph = objectEvaluator(timeline?.motionTimeline, source, sourceFrame, globalFrame, fps, width, height);
       evaluators.set(source.id, sourceGraph);
     }
     return sourceGraph.resolve(id, sourceFrame)?.position ?? graph.resolve(id, localFrame)?.position;
@@ -275,11 +290,20 @@ export function evaluateMotionScene(
   return {
     camera, viewport: { width, height }, objectsMap: new Map(objectsOrdered.map((object) => [object.spec.id, object])),
     objectsOrdered, layers: graph.layers, activeBeats, emittedEvents,
-    theme: { ...timeline?.motionTimeline?.theme, ...shot.motionScene?.theme } as Partial<MotionTheme>,
+    composition: graph.composition, colorMood: graph.mood, focalTarget: graph.activeCreative?.focalTarget,
+    theme: { ...timeline?.motionTimeline?.theme, ...(graph.mood && COLOR_MOOD_THEMES[graph.mood]), ...shot.motionScene?.theme } as Partial<MotionTheme>,
   };
 }
 
 export type EvaluatedMotionScene = ReturnType<typeof evaluateMotionScene>;
+
+export function activeTomHungAttachment(object: EvaluatedObject, fps: number) {
+  if (object.spec.kind !== 'tomhung-cosmic-v1') return undefined;
+  const { state, previous } = tomHungStateInterval(object.spec.tomhungStates, object.frame);
+  const release = tomHungReleaseProgress(state, object.frame, fps);
+  const spec = state.handAttachment ?? (state.motion === 'release-object' ? previous?.handAttachment : undefined);
+  return spec && release < 1 ? { spec, release } : undefined;
+}
 
 export function activeProbeState(spec: MotionObjectSpec, frame: number) {
   return orderedKeys(spec.probeStates ?? []).reverse().find((state) => state.frame <= frame);
