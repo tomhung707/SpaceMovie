@@ -19,3 +19,8 @@ Author chapters -> scenes -> shots -> beats (`LongformFilmSchema`), declaring `e
 2. Visually inspect keyframes and motion transitions; fix lighting, contact alignment, or timing defects.
 3. Run `scripts/render/render-longform.ts` at **1920x1080 final** with per-segment SHA-256 caching and resume support.
 4. Generate QA & Telemetry reports (`out/<project>/qa-report.json`, `telemetry.json`) and request human artistic approval before starting longer multi-chapter episodes.
+
+## Stage 5 — Mandatory Review Bundle ZIP (Phase 8B+ Default)
+- Before requesting user review on any video milestone (pilot preview or episode cut), run a review packager to export `out/review-bundles/<phase>-review.zip`.
+- Include the reviewable preview MP4 (`preview-v2.mp4` + comparison baseline if applicable), `.webp` contact sheets (`comparison-contact-sheet.webp`, `pilot-contact-sheet.webp`), script/brief JSON, SRT subtitles, science ledgers (`source-ledger.json`, `claim-ledger.json`, `science-factcheck-report.json`), QA/pacing/benchmark reports, updated style bible/DNA docs, `README.md` (status + unverified items), and `manifest.json` (commit hash, exact byte sizes, SHA-256 checksums).
+- Exclude `node_modules/`, `.git/`, `.venv*`, `.cache/`, auth credentials, and redundant duplicate full-resolution videos. Always verify ZIP extraction and SHA-256 integrity before handoff.

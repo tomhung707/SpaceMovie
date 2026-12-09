@@ -6,7 +6,11 @@ import { AudioRegistrySchema, VisualRegistrySchema } from '../../contracts/regis
 import { resolveProjectAssets } from '../../src/brief/asset-resolver.ts';
 import { buildStoryboard } from '../../src/compiler/storyboard-builder.ts';
 import { compileTimeline } from '../../src/compiler/timeline-compiler.ts';
-import { runCinematicQaReport } from '../../src/qa/qa-runner.ts';
+import {
+  ClaimLedgerSchema,
+  runSpaceExplainerQa,
+  SourceLedgerSchema,
+} from '../../src/qa/space-explainer-qa.ts';
 import { extractMotionContacts } from '../../src/visual/motions/contacts.ts';
 import { generateVoManifest } from '../audio/manifest.ts';
 
@@ -28,6 +32,12 @@ async function main() {
     JSON.parse(fs.readFileSync(path.join(root, 'assets/audio.registry.json'), 'utf8')),
   );
   const brief = BriefSchema.parse(JSON.parse(fs.readFileSync(briefPath, 'utf8')));
+  const sourceLedger = SourceLedgerSchema.parse(
+    JSON.parse(fs.readFileSync(path.join(projectDir, 'source-ledger.json'), 'utf8')),
+  );
+  const claimLedger = ClaimLedgerSchema.parse(
+    JSON.parse(fs.readFileSync(path.join(projectDir, 'claim-ledger.json'), 'utf8')),
+  );
 
   const assetResolution = resolveProjectAssets(brief, visualRegistry, audioRegistry);
   fs.writeFileSync(
@@ -101,21 +111,31 @@ async function main() {
     'utf8',
   );
 
-  const qa = runCinematicQaReport({
+  const qa = runSpaceExplainerQa({
     brief,
     storyboard,
     timeline,
     visualRegistry,
     audioRegistry,
+    sourceLedger,
+    claimLedger,
     compileTimeMs,
   });
   fs.writeFileSync(path.join(projectDir, 'qa-report.json'), `${JSON.stringify(qa, null, 2)}\n`, 'utf8');
+  fs.writeFileSync(
+    path.join(projectDir, 'pacing-report.json'),
+    `${JSON.stringify(qa.pacingReport, null, 2)}\n`,
+    'utf8',
+  );
 
+  const v1Path = path.join(projectDir, 'benchmark-v1.json');
+  const v1Bench = fs.existsSync(v1Path) ? JSON.parse(fs.readFileSync(v1Path, 'utf8')) : null;
   const totalUtterances = voStats.shots.length;
   const synthCacheHits = voStats.shots.filter((s) => s.synthesisCache === 'hit').length;
   const alignCacheHits = voStats.shots.filter((s) => s.alignmentCache === 'hit').length;
   const benchmark = {
-    schemaVersion: '1.0',
+    schemaVersion: '2.0',
+    version: 'v2',
     projectId: brief.id,
     shots: timeline.shots.length,
     totalFrames: timeline.totalFrames,
@@ -131,14 +151,19 @@ async function main() {
     compileTimeMs,
     mixWallMs,
     totalPrepWallMs: Math.round(performance.now() - t0),
-    qaStatus: qa.automatedChecks.overallStatus,
-    shotTimingsSec: timeline.shots.map((s) => ({
-      id: s.id,
-      template: s.cosmicScene?.template ?? 'fallback',
-      durationSec: Number((s.localDurationFrames / timeline.fps).toFixed(2)),
-      captions: s.captions.length,
-      sfx: s.contactEvents.length,
-    })),
+    qaStatus: qa.overallStatus,
+    claimCoveragePct: qa.claimCoveragePct,
+    v1BaselineComparison: v1Bench
+      ? {
+          v1DurationSec: v1Bench.totalDurationSec,
+          v1Shots: v1Bench.shots,
+          v1Frames: v1Bench.totalFrames,
+          v1Render1080pSec: v1Bench.final1080x1920RenderSec ?? null,
+          previewConditionsNote:
+            'Both V1 and V2 previews rendered at 540x960 (--scale=0.5) on identical Windows hardware (RTX 3060 Ti / i5-12400F / 32GB RAM) with local VieNeu-TTS ONNX + faster-base aligner.',
+        }
+      : null,
+    shotTimingsSec: qa.pacingReport.beats,
   };
   fs.writeFileSync(
     path.join(projectDir, 'benchmark.json'),
