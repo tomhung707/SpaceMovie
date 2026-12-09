@@ -1,48 +1,39 @@
-# Task Queue — Codex A (`worker/visual`, `D:\studio-visual`) — Phase 4 Gate A + B
+# Task Queue — Codex A (`worker/visual`, `D:\studio-visual`) — Phase 5 Artistic Quality Upgrade
 
 ## Owned Directories (ONLY Edit These)
 `src/visual/`, `src/explorer/`, `explorer.html`, `vite.explorer.config.ts`, `assets/visual.registry.json`, `tests/visual/`
 
 ## Frozen Contracts (Read Only)
-- `contracts/style.schema.ts` (`StylePackSchema`, `Hd2dStyleConfigSchema`)
-- `contracts/registry.schema.ts` (`VisualRegistrySchema`, `SpriteSpecSchema`)
-- `contracts/visual.types.ts` (`VisualStageProps`, `Hd2dStageProps`, `MotionContactExtractor`)
-- `contracts/brief.schema.ts` & `contracts/timeline.schema.ts` (`CameraPreset`, `LightingPreset`, `VfxPreset`, `CompiledShot`)
+- `contracts/` — Do NOT edit any schema or contract file!
+- `src/compiler/`, `src/composition/`, `src/render/`, `src/audio/`, `assets/audio.registry.json` — Read-only!
 
-## Deliverables (Phase 4 Gate A)
-1. **Preserve Legacy 2D/2.5D Styles & Tests:**
-   - Do NOT remove or regress `stickman-original-v1`, `flat-cartoon-v1`, `paper-cutout-v1`, or existing `tests/visual/*.test.ts`.
-2. **`cinematic-pixel-v1` StylePack (`src/visual/styles/cinematic-pixel-v1/`):**
-   - Original `dimension: 'hd-2d'`, `renderer: 'hd2d-three'` `StylePack` + `STYLE.md`, registered in `assets/visual.registry.json` (`id`, `version`, `source: 'original-phase4'`, `license: 'ORIGINAL-INTERNAL'`, `preview`, `compatibleRigs: ['hd2d-sprite-v1']`).
-   - Do NOT copy any character, asset, map, plot, or CC BY-NC doc from external projects.
-3. **HD-2D Diorama Renderer (`src/visual/hd2d/Hd2dStage.tsx` + modules):**
-   - Implement `Hd2dStage` matching `Hd2dStageProps` (replace Lead's stub).
-   - Use `@remotion/three` (`<ThreeCanvas>`) + `@react-three/fiber` v9 + `three`:
-     - Billboard/plane pixel sprites textured procedurally with crisp nearest-neighbor filtering (`THREE.NearestFilter`, `magFilter = NearestFilter`, `minFilter = NearestFilter`, `generateMipmaps = false`).
-     - 3D miniature diorama layers (foreground, midground, background, depth, occlusion, perspective/orthographic framing, contact + cast directional shadows).
-     - Directional, ambient, and point lights (lantern/candle glow, warm/cool rim contrast).
-     - Atmospheric fog presets (`rain`, `fog`, `smoke`, `fire`, `dust`, `fireflies`, `wind` vegetation sway) and controlled tilt-shift + vignette overlay.
-     - Lighting presets: `daylight`, `sunset`, `night`, `lantern`, `candlelight`, `moonlight`, `storm`.
-     - Quality profile scaling (`preview` vs `final`: shadowMapSize, pixelScale, particle counts, bloom).
-   - Also implement a clean layered 2.5D DOM/Canvas fallback (`src/visual/hd2d/Hd2dLayeredFallback.tsx`, usable when `stylePack.renderer === 'hd2d-25d'`) and benchmark WebGL stability on Windows Headless Chrome.
-   - **Strict Determinism:** All animations, sprite frame selection, particles, fog drift, and lights MUST derive purely from `(localFrame, fps, seed)`. NO `useFrame` clock accumulation or unseeded `Math.random()`.
-4. **Reusable Pixel-Art Asset Libraries (Registered in `assets/visual.registry.json`):**
-   - **4 Original Character Archetypes** sharing one sprite specification (`pivot`, `anchor`, `bounds`, `scale`, `directions`, `animations`, `variants` for hair/outfit/palette/accessories/props):
-     - `traveler`, `villager`, `gatekeeper`, `mysterious`
-   - **4 Modular Environments** (`background` kinds with `supportedDimensions: ['hd-2d']` + `surfaceType`):
-     - `ancient-village` (`dirt`), `forest` (`grass`), `inn` (`wood`), `ancient-ruins` (`stone`)
-   - **10+ Modular Props** with interaction anchors (`grip`, `hinge`, `surface`, etc.):
-     - `lantern` (`emitsLight: true`, `carryable: true`), `table-chair`, `wooden-door`, `barrel`, `book` (`carryable: true`), `key` (`carryable: true`), `signpost`, `foliage-rock`, `chest`, `window`.
-5. **Extensible Motion, Interaction & Camera Grammar:**
-   - **12 Motions** (`idle`, `walk`, `run`, `turn`, `sit`, `reach`, `pick-up`, `carry`, `open-door`, `place-object`, `look-around`, `shock`) separating locomotion/idle/action/reaction, honoring `shot.interaction` anchors (actor physically reaches/opens/places at target prop anchor — never standing detached beside it!), anti-foot-sliding stride displacement, and surface-aware `extractMotionContacts` (`footstep-dirt`, `footstep-wood`, `footstep-grass`, `footstep-stone`, `wooden-door`, `object-pick`, `object-place`, `cloth`) while keeping legacy `walk`/`celebrate` unchanged.
-   - **Camera Presets:** `wide`, `medium`, `close-up`, `insert`, `tracking`, `push`, `pull`, `pan-left`, `pan-right`, `reveal`, `ots`, `static` (purposeful framing, no constant fake zoom).
-6. **Upgrade Style Explorer (`src/explorer/`):**
-   - Keep existing 9:16 2D/2.5D filters working cleanly.
-   - Add `'hd-2d'` filter (`All | 2D | 2.5D | HD-2D`), `9:16` / `16:9` preview toggle, camera preset selector, lighting & VFX toggles, character/environment/prop inspector, motion & caption preset selector, storyboard keyframes preview strip, and `StylePack` + Scene config JSON export — driven by the same `Film` / `Hd2dStage` runtime.
-7. **Gate A Benchmarks & Tests (`tests/visual/`):**
-   - Write unit/determinism tests in `tests/visual/hd2d.test.ts` (verify registry coverage, motion contact extraction, pure deterministic transforms/frames, and fallback support).
-   - Write benchmark script `tests/visual/render-hd2d-benchmark.mjs` rendering:
-     - 10–15s HD-2D canary clip (`.mp4`) + 4 benchmark motion clips (forest fog walk, night village lantern walk, open door into inn, close-up prop interaction) into `out/hd2d-benchmark/`.
-     - Pixel determinism check (render frame 45 twice, verify SHA-256 identical).
-   - Record real measured fps, wall time, CPU/RAM/GPU/VRAM (e.g. `nvidia-smi`), WebGL console errors, and ANGLE vs fallback notes in `tests/visual/HD2D_BENCHMARK.md`.
-   - Verify `npm.cmd run typecheck`, `npm.cmd test`, and `npm.cmd run explorer:build` all pass before handoff.
+## Artistic Reference (Principles Only — Zero Copying)
+- Study `https://lemomo-ai.github.io/lemo-opuscar/styles/hd-2d/` visual principles: crisp nearest-neighbor multi-tone pixel characters, richly textured miniature dioramas, warm practical lantern/hearth glow contrasted against cool night moonlight, clear foreground depth framing, and grounded contact shadows.
+
+## Phase 5 Deliverables
+1. **Pixel Sprites Upgrade (`src/visual/hd2d/sprites.ts`, `arm.ts`, `motion.ts`, `assets/visual.registry.json`):**
+   - Benchmark **48x64** vs **64x96** sprite density (retaining `THREE.NearestFilter` & crisp pixel art integrity — NO smooth vector blur, NO Minecraft voxel cubes) and update `assets/visual.registry.json` (`spriteSpec.frameWidth` / `frameHeight`, bump versions to `2.0.0`, `source: 'original-phase5'`).
+   - Add dark tinted outlines, 3-tone clothing folds & rim highlights, layered hair/hoods/hats/scarves, expressive eyebrows & eye catchlights (`neutral`, `worried`, `focused`, `surprised`, `happy`, `blink`), 2–3 frame delayed cloak/scarf follow-through lag, idle breathing, and anticipation crouch before `reach`/`pick-up`/`open-door`/`shock`.
+   - Replace floating 3D voxel-cube arms (`arm.ts`) with crisp integrated pixel limbs aligned cleanly to interaction anchors (`signpost`, `lantern`, `wooden-door`, `table-chair`, `book`, `key`) and zero foot sliding.
+2. **Environment, Architecture & Insert Props (`src/visual/hd2d/scenery.ts`, `blocks.ts`, `sprites.ts`, `Hd2dWebgl.tsx`, `Hd2dLayeredFallback.tsx`):**
+   - Upgrade procedural textures (`makeGrain`): scalloped roof shingles (`roof-slate`, `roof-clay`), timber-and-plaster (`timber`), mossy cobblestones (`cobble`), beveled wood planks (`wood`), mossy stone masonry (`stone-brick`), textured bark & leaf clusters (`foliage`).
+   - **State-Aware Curfew Lighting on Village Windows (CRITICAL FIX):**
+     - In `ancient-village`, windows MUST be **dark/shuttered** (cool moonlit indigo glass, `glow: false`) during `night` / `moonlight` UNLESS `shot.entryState` includes `'reawakening'` or `'warm_lantern'` (or a `window` prop has `state: 'lit'`). When lit (`s12`/`s13` payoff), emit warm amber mullioned glow & light spill!
+   - **3 Hero Scenes:**
+     - `ancient-village`: 3 varied architectural buildings (2-story gabled timber inn/house with overhanging eaves/porch, stone-base cottage with chimney/dormer, wooden gatehouse archway), stone well, wooden fences, cobblestone road, foreground pine/fence framing.
+     - `forest`: Organic asymmetrical multi-tiered pixel-textured foliage trees (gnarled trunks with roots & mossy stones, fallen log, fern tufts, stepping-stone trail, foreground dark boughs framing left/right edges).
+     - `inn`: Lived-in warm interior — stone hearth fireplace with glowing embers & chimney hood, wall shelves with bottles/jars/books, woven floor rug, counter, wooden tables with mugs/candles, framed window.
+   - **Readable Insert Props:**
+     - `signpost` (`state: 'curfew-warning'` or default): textured front sign face showing clear pixel-art crossed-out lantern warning icon + carved lines (readable muted!).
+     - `book` (`state: 'open'`): open leather chronicle with cream parchment pages & sketched village lantern symbol.
+     - `chest` (`state: 'open'`) + `key`: open lid chest with gleaming brass key inside.
+3. **Lighting, Fog & Shadows (`Hd2dWebgl.tsx`, `Atmosphere.tsx`, `presets.ts`):**
+   - Eliminate bright horizontal fog bands across character silhouettes; keep ground mist low (`y < 0.45`), cool slate-indigo (`#263852`), low opacity (`0.06–0.10`), and avoid obscuring foreground sprites.
+   - Replace flat ground circle with feathered radial contact shadow (`opacity: 0.52–0.60`); lower sprite `emissiveIntensity` (`0.08–0.12`) so point lights cast rich warm/cool contrast on characters.
+   - Keep bloom tightly centered on active glow sources, subtle vignette, and gentle outer-edge-only tilt-shift (`<= 2.5px`).
+4. **Camera Framing & Depth (`presets.ts`, `frame.ts`):**
+   - Vary pitch & height across `wide` (~21°), `medium` (~13°), `close-up` (~10°), `insert` (~28° centered on signpost/open-book/open-chest), `ots` (~11° low shoulder framing), `tracking`/`push`/`pull`/`reveal`, leveraging foreground depth objects.
+5. **Hero Benchmarks, Tests & Commit:**
+   - Update `tests/visual/hd2d.test.ts` (sprite resolution, dark-vs-lit village windows, anti-foot-slide invariants, zero regression on legacy 2D/2.5D styles).
+   - Create `tests/visual/render-phase5-heroes.mjs` rendering 3 1920×1080 hero stills (`out/phase5-hero/hero-night-village.png`, `hero-mystery-forest.png`, `hero-inn-interior.png`), sprite comparison (`48x64` vs `64x96`), and an 18s 960×540 motion clip (`out/phase5-hero/hero-motion-18s.mp4`), recording metrics in `tests/visual/PHASE5_BENCHMARK.md`.
+   - Pass `npm.cmd run typecheck`, `npm.cmd test`, `npm.cmd run explorer:build` and commit cleanly on `worker/visual` (keep `out/` and `.cache/` untracked).
