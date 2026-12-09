@@ -1,0 +1,1720 @@
+{
+  "schemaVersion": "2.0",
+  "briefId": "cosmic-motion-earth-marble",
+  "title": "Nếu Trái Đất nhỏ bằng viên bi",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "seed": 1012,
+  "style": "cosmic-motion-v1",
+  "timingSource": "aligned-vo",
+  "captionStyle": {
+    "fontFamily": "Segoe UI, Arial, sans-serif",
+    "fontSize": 52,
+    "color": "#FFF7E8",
+    "highlight": "#FFB703",
+    "outline": "#061821",
+    "outlineWidth": 8,
+    "lineSpacing": 1.24,
+    "maxLines": 2,
+    "safeZone": "mobile-9x16"
+  },
+  "captionMode": "karaoke",
+  "showProgressBar": true,
+  "showTitleBanner": false,
+  "motionTimeline": {
+    "runtimeVersion": "cosmic-motion-1.0.0",
+    "theme": {
+      "backgroundTop": "#071E26",
+      "backgroundBottom": "#113B47",
+      "nebulaTint": "#1D6173",
+      "primary": "#38BDF8",
+      "accent": "#FFB703",
+      "coral": "#FF6B5E",
+      "mint": "#34D399",
+      "ink": "#FFF7E8",
+      "muted": "#9CC8D6"
+    },
+    "layers": [
+      {
+        "id": "stars",
+        "depth": 0.16,
+        "opacity": 1
+      },
+      {
+        "id": "nebula",
+        "depth": 0.44,
+        "opacity": 0.92
+      },
+      {
+        "id": "world",
+        "depth": 1,
+        "opacity": 1
+      },
+      {
+        "id": "foreground",
+        "depth": 1.32,
+        "opacity": 0.92
+      }
+    ],
+    "sharedObjects": [
+      {
+        "id": "earth-marble",
+        "kind": "marble",
+        "label": "Trái Đất (1,6 cm)",
+        "layerId": "world",
+        "position": {
+          "x": 540,
+          "y": 890
+        },
+        "pivot": {
+          "x": 0,
+          "y": 0
+        },
+        "anchor": {
+          "x": 0,
+          "y": 0
+        },
+        "baseRadius": 175,
+        "rotationDeg": 0,
+        "scale": 1,
+        "opacity": 1,
+        "morphTargetKind": "earth"
+      },
+      {
+        "id": "sun-giant",
+        "kind": "sun",
+        "label": "Mặt Trời",
+        "layerId": "world",
+        "position": {
+          "x": 1650,
+          "y": 780
+        },
+        "pivot": {
+          "x": 0,
+          "y": 0
+        },
+        "anchor": {
+          "x": 0,
+          "y": 0
+        },
+        "baseRadius": 360,
+        "rotationDeg": 0,
+        "scale": 1,
+        "opacity": 0,
+        "breathing": {
+          "amplitude": 0.02,
+          "periodSec": 5
+        }
+      },
+      {
+        "id": "guide-probe",
+        "kind": "guide-probe-v1",
+        "layerId": "foreground",
+        "position": {
+          "x": 270,
+          "y": 1150
+        },
+        "pivot": {
+          "x": 0,
+          "y": 0
+        },
+        "anchor": {
+          "x": 0,
+          "y": 0
+        },
+        "baseRadius": 54,
+        "rotationDeg": 0,
+        "scale": 1,
+        "opacity": 1,
+        "secondaryLag": {
+          "amplitudePx": 10,
+          "frequencyHz": 1.35,
+          "damping": 4.5
+        },
+        "probeStates": [
+          {
+            "frame": 0,
+            "pose": "inspect",
+            "lookAtObjectId": "earth-marble",
+            "thrust": 0.5
+          },
+          {
+            "frame": 160,
+            "pose": "fly",
+            "lookAtObjectId": "earth-marble",
+            "thrust": 0.85
+          },
+          {
+            "frame": 310,
+            "pose": "react",
+            "lookAtObjectId": "sun-giant",
+            "thrust": 0.7,
+            "squash": 0.14
+          },
+          {
+            "frame": 420,
+            "pose": "look",
+            "lookAtObjectId": "earth-marble",
+            "thrust": 0.4
+          }
+        ]
+      }
+    ],
+    "cameraTrack": [],
+    "globalEvents": []
+  },
+  "shots": [
+    {
+      "id": "s01_marble_hook",
+      "index": 0,
+      "narrativePurpose": "Open with glass marble morphing into Earth (12.742 km) and framing the 1,6 cm thought experiment scale",
+      "durationFrames": 146,
+      "durationSource": "audio-vo",
+      "padStartFrames": 2,
+      "padEndFrames": 4,
+      "background": "deep-space",
+      "character": "guide-probe-v1",
+      "motion": "orbit",
+      "expression": "surprised",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed"
+      },
+      "camera": "push",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "motionScene": {
+        "sceneGroupId": "marble-sun-scale",
+        "objects": [
+          {
+            "id": "fg-sparkles",
+            "kind": "particle-field",
+            "layerId": "foreground",
+            "position": {
+              "x": 540,
+              "y": 890
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 440,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "metadata": {
+              "particleCount": 36,
+              "particleMode": "ambient-drift"
+            }
+          },
+          {
+            "id": "earth-marble",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 90,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "morphTargetKind": "earth",
+            "tracks": {
+              "scale": [
+                {
+                  "frame": 0,
+                  "value": 1.05
+                },
+                {
+                  "frame": 42,
+                  "value": 1.2,
+                  "easing": "ease-in-out"
+                },
+                {
+                  "frame": 115,
+                  "value": 0.92,
+                  "easing": "spring"
+                }
+              ],
+              "morphProgress": [
+                {
+                  "frame": 0,
+                  "value": 0.05
+                },
+                {
+                  "frame": 38,
+                  "value": 0.96,
+                  "easing": "ease-in-out"
+                },
+                {
+                  "frame": 92,
+                  "value": 0.96
+                },
+                {
+                  "frame": 125,
+                  "value": 0,
+                  "easing": "ease-in-out"
+                }
+              ]
+            }
+          },
+          {
+            "id": "guide-probe",
+            "kind": "guide-probe-v1",
+            "layerId": "foreground",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 90,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 240,
+                  "y": 1150
+                },
+                {
+                  "frame": 60,
+                  "x": 310,
+                  "y": 1080,
+                  "easing": "ease-in-out"
+                },
+                {
+                  "frame": 128,
+                  "x": 290,
+                  "y": 1090,
+                  "easing": "monotone"
+                }
+              ]
+            }
+          }
+        ],
+        "cameraTrack": [
+          {
+            "frame": 0,
+            "zoom": 1.28,
+            "zoomSpace": "log",
+            "rotationDeg": 0,
+            "targetObjectId": "earth-marble",
+            "easing": "ease-in-out"
+          },
+          {
+            "frame": 50,
+            "zoom": 1.06,
+            "zoomSpace": "log",
+            "rotationDeg": 0,
+            "targetObjectId": "earth-marble",
+            "easing": "ease-in-out"
+          },
+          {
+            "frame": 125,
+            "zoom": 1.12,
+            "zoomSpace": "log",
+            "rotationDeg": 0,
+            "targetObjectId": "earth-marble",
+            "easing": "ease-out"
+          }
+        ],
+        "textCues": [
+          {
+            "id": "em-title",
+            "text": "NẾU TRÁI ĐẤT BẰNG VIÊN BI?",
+            "subtext": "12.742 km thu nhỏ còn 1,6 cm",
+            "role": "title",
+            "startFrame": 0,
+            "endFrame": 155,
+            "space": "screen",
+            "x": 540,
+            "y": 235,
+            "align": "middle",
+            "fontSize": 56,
+            "animation": "masked-rise",
+            "claimIds": [
+              "CL-EM-01"
+            ]
+          },
+          {
+            "id": "em-marble-callout",
+            "text": "Viên bi · 1,6 cm",
+            "role": "callout",
+            "startFrame": 12,
+            "endFrame": 150,
+            "space": "world-anchored",
+            "anchorObjectId": "earth-marble",
+            "x": 140,
+            "y": -230,
+            "align": "start",
+            "fontSize": 36,
+            "animation": "clip-wipe",
+            "leaderLine": {
+              "enabled": true,
+              "style": "solid-elbow",
+              "targetOffset": {
+                "x": 70,
+                "y": -70
+              }
+            },
+            "claimIds": [
+              "CL-EM-01"
+            ]
+          }
+        ],
+        "beats": [
+          {
+            "id": "b1-morph",
+            "startFrame": 0,
+            "endFrame": 65,
+            "label": "Marble morphs into Earth",
+            "focusObjectId": "earth-marble"
+          },
+          {
+            "id": "b2-marble",
+            "startFrame": 65,
+            "endFrame": 135,
+            "label": "Earth shrinks back to 1,6 cm marble",
+            "focusObjectId": "earth-marble"
+          }
+        ],
+        "motionEvents": [
+          {
+            "id": "ev-s1-open",
+            "type": "object-reveal",
+            "frame": 8,
+            "intensity": 0.55
+          },
+          {
+            "id": "ev-s1-morph",
+            "type": "scientific-interaction",
+            "frame": 38,
+            "intensity": 0.65
+          }
+        ],
+        "claimIds": [
+          "CL-EM-01"
+        ],
+        "notToScaleLabel": "Tỉ lệ giả định 1,6 cm"
+      },
+      "dialogueText": "Nếu Trái Đất nhỏ bằng viên bi một phẩy sáu xăng-ti-mét, Mặt Trời sẽ lớn cỡ nào?",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "voPath": "audio/vo/19d667b8f580e645dac5a3e42183e6910237f15538a38672e248b22f7e487de0.wav",
+      "voSourceStartMs": 40,
+      "voSourceEndMs": 4680,
+      "editing": {
+        "leadInMs": 70,
+        "tailOutMs": 120,
+        "trimVoSilence": true,
+        "cameraMotif": "establish"
+      },
+      "captions": [
+        {
+          "text": " Nếu",
+          "startMs": 107,
+          "endMs": 227,
+          "timestampMs": 107,
+          "confidence": 0.5086588766425848
+        },
+        {
+          "text": " Trái",
+          "startMs": 227,
+          "endMs": 487,
+          "timestampMs": 227,
+          "confidence": 0.4288818556815386
+        },
+        {
+          "text": " Đất",
+          "startMs": 487,
+          "endMs": 647,
+          "timestampMs": 487,
+          "confidence": 0.6677881479263306
+        },
+        {
+          "text": " nhỏ",
+          "startMs": 647,
+          "endMs": 867,
+          "timestampMs": 647,
+          "confidence": 0.7469305992126465
+        },
+        {
+          "text": " bằng",
+          "startMs": 867,
+          "endMs": 1207,
+          "timestampMs": 867,
+          "confidence": 0.7955337464809418
+        },
+        {
+          "text": " viên",
+          "startMs": 1207,
+          "endMs": 1447,
+          "timestampMs": 1207,
+          "confidence": 0.6055911034345627
+        },
+        {
+          "text": " bi một",
+          "startMs": 1447,
+          "endMs": 1867,
+          "timestampMs": 1447,
+          "confidence": 0.02278638631105423
+        },
+        {
+          "text": " phẩy",
+          "startMs": 1867,
+          "endMs": 2027,
+          "timestampMs": 1867,
+          "confidence": 0.32937496434897184
+        },
+        {
+          "text": " sáu",
+          "startMs": 2027,
+          "endMs": 2327,
+          "timestampMs": 2027,
+          "confidence": 0.4966302290558815
+        },
+        {
+          "text": " xăng-ti-mét,",
+          "startMs": 2327,
+          "endMs": 2867,
+          "timestampMs": 2327,
+          "confidence": 0.332434291371707
+        },
+        {
+          "text": " Mặt",
+          "startMs": 3487,
+          "endMs": 3607,
+          "timestampMs": 3487,
+          "confidence": 0.3526553735136986
+        },
+        {
+          "text": " Trời",
+          "startMs": 3647,
+          "endMs": 3807,
+          "timestampMs": 3647,
+          "confidence": 0.5059736594557762
+        },
+        {
+          "text": " sẽ",
+          "startMs": 3807,
+          "endMs": 3987,
+          "timestampMs": 3807,
+          "confidence": 0.9471657872200012
+        },
+        {
+          "text": " lớn",
+          "startMs": 3987,
+          "endMs": 4247,
+          "timestampMs": 3987,
+          "confidence": 0.790279358625412
+        },
+        {
+          "text": " cỡ",
+          "startMs": 4247,
+          "endMs": 4427,
+          "timestampMs": 4247,
+          "confidence": 0.44128741323947906
+        },
+        {
+          "text": " nào?",
+          "startMs": 4427,
+          "endMs": 4647,
+          "timestampMs": 4427,
+          "confidence": 0.5079803951084614
+        }
+      ],
+      "manualEvents": []
+    },
+    {
+      "id": "s02_ratio_reveal",
+      "index": 1,
+      "narrativePurpose": "Reveal Sun real diameter (1.391.400 km) and animate 109x diameter multiplier counter",
+      "durationFrames": 141,
+      "durationSource": "audio-vo",
+      "padStartFrames": 2,
+      "padEndFrames": 4,
+      "background": "deep-space",
+      "character": "guide-probe-v1",
+      "motion": "scale-reveal",
+      "expression": "focused",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed"
+      },
+      "camera": "pull",
+      "transitionIn": {
+        "type": "match-cut",
+        "overlapFrames": 10
+      },
+      "motionScene": {
+        "sceneGroupId": "marble-sun-scale",
+        "objects": [
+          {
+            "id": "earth-marble",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 90,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 540,
+                  "y": 890
+                },
+                {
+                  "frame": 50,
+                  "x": 280,
+                  "y": 930,
+                  "easing": "ease-in-out"
+                }
+              ],
+              "scale": [
+                {
+                  "frame": 0,
+                  "value": 0.9
+                },
+                {
+                  "frame": 50,
+                  "value": 0.42,
+                  "easing": "ease-in-out"
+                }
+              ]
+            }
+          },
+          {
+            "id": "sun-giant",
+            "kind": "sun",
+            "layerId": "world",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 90,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 860,
+                  "y": 820
+                },
+                {
+                  "frame": 65,
+                  "x": 740,
+                  "y": 820,
+                  "easing": "ease-out"
+                }
+              ],
+              "scale": [
+                {
+                  "frame": 0,
+                  "value": 0.72
+                },
+                {
+                  "frame": 70,
+                  "value": 0.92,
+                  "easing": "spring"
+                }
+              ],
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 28,
+                  "value": 1,
+                  "easing": "ease-out"
+                }
+              ]
+            }
+          },
+          {
+            "id": "ratio-ruler",
+            "kind": "scale-ruler",
+            "layerId": "world",
+            "position": {
+              "x": 510,
+              "y": 1155
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 220,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "color": "#FFB703",
+            "entrance": {
+              "type": "slide-up",
+              "startFrame": 22,
+              "durationFrames": 24
+            },
+            "metadata": {
+              "rulerLengthPx": 460,
+              "rulerTicks": 10
+            }
+          },
+          {
+            "id": "guide-probe",
+            "kind": "guide-probe-v1",
+            "layerId": "foreground",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 90,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 290,
+                  "y": 1090
+                },
+                {
+                  "frame": 55,
+                  "x": 240,
+                  "y": 730,
+                  "easing": "ease-in-out"
+                }
+              ]
+            }
+          }
+        ],
+        "cameraTrack": [
+          {
+            "frame": 0,
+            "x": 540,
+            "y": 900,
+            "zoom": 1.12,
+            "zoomSpace": "log",
+            "rotationDeg": 0,
+            "easing": "ease-in-out"
+          },
+          {
+            "frame": 60,
+            "x": 540,
+            "y": 880,
+            "zoom": 0.94,
+            "zoomSpace": "log",
+            "rotationDeg": 0,
+            "easing": "ease-out"
+          }
+        ],
+        "textCues": [
+          {
+            "id": "em-sun-km",
+            "text": "Mặt Trời · 1.391.400 km",
+            "subtext": "Gấp ~109 lần Trái Đất",
+            "role": "callout",
+            "startFrame": 8,
+            "endFrame": 150,
+            "space": "screen",
+            "x": 540,
+            "y": 245,
+            "align": "middle",
+            "fontSize": 46,
+            "animation": "line-stagger",
+            "claimIds": [
+              "CL-EM-02"
+            ]
+          },
+          {
+            "id": "em-ratio-counter",
+            "text": "109 lần",
+            "role": "metric",
+            "startFrame": 26,
+            "endFrame": 140,
+            "space": "screen",
+            "x": 540,
+            "y": 1300,
+            "align": "middle",
+            "fontSize": 64,
+            "animation": "metric-counter",
+            "metric": {
+              "from": 1,
+              "to": 109,
+              "unit": "lần",
+              "format": "integer",
+              "decimals": 0
+            },
+            "claimIds": [
+              "CL-EM-02"
+            ],
+            "noReadCheck": true
+          }
+        ],
+        "beats": [
+          {
+            "id": "b3-sun-enter",
+            "startFrame": 0,
+            "endFrame": 60,
+            "label": "Sun enters beside shrinking Earth marble",
+            "focusObjectId": "sun-giant"
+          },
+          {
+            "id": "b4-ratio",
+            "startFrame": 60,
+            "endFrame": 145,
+            "label": "Animated 109x diameter comparison",
+            "focusObjectId": "sun-giant"
+          }
+        ],
+        "motionEvents": [
+          {
+            "id": "ev-s2-match",
+            "type": "camera-arrival",
+            "frame": 12,
+            "intensity": 0.6
+          },
+          {
+            "id": "ev-s2-ratio",
+            "type": "measurement-reveal",
+            "frame": 48,
+            "intensity": 0.72
+          }
+        ],
+        "transition": {
+          "type": "match-cut",
+          "overlapFrames": 10,
+          "persistObjectIds": [
+            "earth-marble",
+            "guide-probe"
+          ]
+        },
+        "claimIds": [
+          "CL-EM-02"
+        ],
+        "notToScaleLabel": "Tỉ lệ đường kính · Khoảng cách không theo tỉ lệ"
+      },
+      "dialogueText": "Mặt Trời rộng hơn một phẩy ba chín triệu cây số, gấp khoảng một trăm lẻ chín lần Trái Đất.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "voPath": "audio/vo/56caf73e4cd61c369ffe4dec9a98edf109b16be9d7e8aa88ecd34c20e7107f7e.wav",
+      "voSourceStartMs": 0,
+      "voSourceEndMs": 4500,
+      "editing": {
+        "leadInMs": 60,
+        "tailOutMs": 120,
+        "trimVoSilence": true,
+        "cameraMotif": "reveal-closeup"
+      },
+      "captions": [
+        {
+          "text": " Mặt Trời",
+          "startMs": 67,
+          "endMs": 347,
+          "timestampMs": 67,
+          "confidence": 0.012067176139680669
+        },
+        {
+          "text": " rộng",
+          "startMs": 347,
+          "endMs": 607,
+          "timestampMs": 347,
+          "confidence": 0.646865114569664
+        },
+        {
+          "text": " hơn",
+          "startMs": 627,
+          "endMs": 747,
+          "timestampMs": 627,
+          "confidence": 0.9454323053359985
+        },
+        {
+          "text": " một phẩy",
+          "startMs": 747,
+          "endMs": 1227,
+          "timestampMs": 747,
+          "confidence": 0.08912602066993713
+        },
+        {
+          "text": " ba chín",
+          "startMs": 1227,
+          "endMs": 1647,
+          "timestampMs": 1227,
+          "confidence": 0.11309944093227386
+        },
+        {
+          "text": " triệu cây",
+          "startMs": 1647,
+          "endMs": 2087,
+          "timestampMs": 1647,
+          "confidence": 0.09797019411416841
+        },
+        {
+          "text": " số,",
+          "startMs": 2087,
+          "endMs": 2387,
+          "timestampMs": 2087,
+          "confidence": 0.5872953236103058
+        },
+        {
+          "text": " gấp khoảng",
+          "startMs": 2687,
+          "endMs": 2987,
+          "timestampMs": 2687,
+          "confidence": 0.002760524774203077
+        },
+        {
+          "text": " một trăm lẻ",
+          "startMs": 2987,
+          "endMs": 3587,
+          "timestampMs": 2987,
+          "confidence": 0.01322955172508955
+        },
+        {
+          "text": " chín",
+          "startMs": 3587,
+          "endMs": 3847,
+          "timestampMs": 3587,
+          "confidence": 0.46810759603977203
+        },
+        {
+          "text": " lần",
+          "startMs": 3847,
+          "endMs": 4087,
+          "timestampMs": 3847,
+          "confidence": 0.4312557727098465
+        },
+        {
+          "text": " Trái",
+          "startMs": 4087,
+          "endMs": 4327,
+          "timestampMs": 4087,
+          "confidence": 0.47483487968565896
+        },
+        {
+          "text": " Đất.",
+          "startMs": 4327,
+          "endMs": 4507,
+          "timestampMs": 4327,
+          "confidence": 0.5765036568045616
+        }
+      ],
+      "manualEvents": []
+    },
+    {
+      "id": "s03_sun_scale_handoff",
+      "index": 2,
+      "narrativePurpose": "Continuous log pull-back scaling the 1,6 cm marble against a 1,74 m Sun sphere",
+      "durationFrames": 115,
+      "durationSource": "audio-vo",
+      "padStartFrames": 2,
+      "padEndFrames": 4,
+      "background": "deep-space",
+      "character": "guide-probe-v1",
+      "motion": "scale-reveal",
+      "expression": "surprised",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed"
+      },
+      "camera": "pull",
+      "transitionIn": {
+        "type": "scale-handoff",
+        "overlapFrames": 12
+      },
+      "motionScene": {
+        "sceneGroupId": "marble-sun-scale",
+        "objects": [
+          {
+            "id": "earth-marble",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 90,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 280,
+                  "y": 930
+                },
+                {
+                  "frame": 65,
+                  "x": 210,
+                  "y": 1110,
+                  "easing": "ease-in-out"
+                }
+              ],
+              "scale": [
+                {
+                  "frame": 0,
+                  "value": 0.42
+                },
+                {
+                  "frame": 65,
+                  "value": 0.14,
+                  "easing": "ease-in-out"
+                }
+              ]
+            }
+          },
+          {
+            "id": "sun-giant",
+            "kind": "sun",
+            "layerId": "world",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 90,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 740,
+                  "y": 820
+                },
+                {
+                  "frame": 70,
+                  "x": 700,
+                  "y": 735,
+                  "easing": "ease-in-out"
+                }
+              ],
+              "scale": [
+                {
+                  "frame": 0,
+                  "value": 0.92
+                },
+                {
+                  "frame": 70,
+                  "value": 1.12,
+                  "easing": "ease-out"
+                }
+              ],
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "id": "human-ruler",
+            "kind": "scale-ruler",
+            "layerId": "world",
+            "position": {
+              "x": 240,
+              "y": 735
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 290,
+            "rotationDeg": 90,
+            "scale": 1,
+            "opacity": 1,
+            "color": "#34D399",
+            "entrance": {
+              "type": "spring-in",
+              "startFrame": 18,
+              "durationFrames": 24
+            },
+            "metadata": {
+              "rulerLengthPx": 560,
+              "rulerTicks": 10,
+              "rulerLabel": "~1,74 m"
+            }
+          },
+          {
+            "id": "guide-probe",
+            "kind": "guide-probe-v1",
+            "layerId": "foreground",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 90,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 240,
+                  "y": 730
+                },
+                {
+                  "frame": 60,
+                  "x": 195,
+                  "y": 990,
+                  "easing": "ease-in-out"
+                }
+              ]
+            }
+          }
+        ],
+        "cameraTrack": [
+          {
+            "frame": 0,
+            "x": 540,
+            "y": 880,
+            "zoom": 0.94,
+            "zoomSpace": "log",
+            "rotationDeg": 0,
+            "easing": "ease-in-out"
+          },
+          {
+            "frame": 75,
+            "x": 540,
+            "y": 850,
+            "zoom": 0.82,
+            "zoomSpace": "log",
+            "rotationDeg": 0,
+            "easing": "ease-out"
+          }
+        ],
+        "textCues": [
+          {
+            "id": "em-height-title",
+            "text": "MẶT TRỜI CAO ~1,74 MÉT",
+            "subtext": "Bằng chiều cao người lớn",
+            "role": "title",
+            "startFrame": 0,
+            "endFrame": 155,
+            "space": "screen",
+            "x": 540,
+            "y": 235,
+            "align": "middle",
+            "fontSize": 52,
+            "animation": "word-stagger",
+            "claimIds": [
+              "CL-EM-03"
+            ]
+          },
+          {
+            "id": "em-marble-tiny",
+            "text": "Viên bi 1,6 cm",
+            "role": "callout",
+            "startFrame": 0,
+            "endFrame": 155,
+            "space": "world-anchored",
+            "anchorObjectId": "earth-marble",
+            "x": 95,
+            "y": 110,
+            "align": "start",
+            "fontSize": 32,
+            "animation": "clip-wipe",
+            "leaderLine": {
+              "enabled": true,
+              "style": "dotted-sight",
+              "targetOffset": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "claimIds": [
+              "CL-EM-03"
+            ]
+          }
+        ],
+        "beats": [
+          {
+            "id": "b5-scale-handoff",
+            "startFrame": 0,
+            "endFrame": 70,
+            "label": "Continuous zoom out while marble shrinks beside Sun",
+            "focusObjectId": "sun-giant"
+          },
+          {
+            "id": "b6-human-ruler",
+            "startFrame": 70,
+            "endFrame": 155,
+            "label": "Show 1,74 m scale next to tiny 1,6 cm marble",
+            "focusObjectId": "earth-marble"
+          }
+        ],
+        "motionEvents": [
+          {
+            "id": "ev-s3-handoff",
+            "type": "portal-transition",
+            "frame": 4,
+            "intensity": 0.62
+          },
+          {
+            "id": "ev-s3-react",
+            "type": "character-reaction",
+            "frame": 56,
+            "intensity": 0.58
+          }
+        ],
+        "transition": {
+          "type": "scale-handoff",
+          "overlapFrames": 12,
+          "persistObjectIds": [
+            "earth-marble",
+            "sun-giant",
+            "guide-probe"
+          ]
+        },
+        "claimIds": [
+          "CL-EM-03"
+        ],
+        "notToScaleLabel": "Mô hình 1,6 cm × 109 ≈ 1,74 m · Khoảng cách không theo tỉ lệ"
+      },
+      "dialogueText": "Nhân lên một trăm lẻ chín lần, Mặt Trời sẽ cao tới một phẩy bảy tư mét.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "voPath": "audio/vo/8d3e0d6c2d341b8b5d9da1923032298fdb6d7c4f8e2ebef4fe9059dd99f41fc6.wav",
+      "voSourceStartMs": 140,
+      "voSourceEndMs": 3760,
+      "editing": {
+        "leadInMs": 60,
+        "tailOutMs": 120,
+        "trimVoSilence": true,
+        "cameraMotif": "reveal-closeup"
+      },
+      "captions": [
+        {
+          "text": " Nhân",
+          "startMs": 107,
+          "endMs": 207,
+          "timestampMs": 107,
+          "confidence": 0.1677135769277811
+        },
+        {
+          "text": " lên",
+          "startMs": 207,
+          "endMs": 307,
+          "timestampMs": 207,
+          "confidence": 0.7791193127632141
+        },
+        {
+          "text": " một trăm lẻ",
+          "startMs": 307,
+          "endMs": 967,
+          "timestampMs": 307,
+          "confidence": 0.0062962910160422325
+        },
+        {
+          "text": " chín",
+          "startMs": 967,
+          "endMs": 1187,
+          "timestampMs": 967,
+          "confidence": 0.4928974360227585
+        },
+        {
+          "text": " lần,",
+          "startMs": 1187,
+          "endMs": 1367,
+          "timestampMs": 1187,
+          "confidence": 0.8607780039310455
+        },
+        {
+          "text": " Mặt Trời",
+          "startMs": 1767,
+          "endMs": 2027,
+          "timestampMs": 1767,
+          "confidence": 0.02864007535390556
+        },
+        {
+          "text": " sẽ",
+          "startMs": 2027,
+          "endMs": 2227,
+          "timestampMs": 2027,
+          "confidence": 0.9642032980918884
+        },
+        {
+          "text": " cao",
+          "startMs": 2227,
+          "endMs": 2507,
+          "timestampMs": 2227,
+          "confidence": 0.9724528193473816
+        },
+        {
+          "text": " tới một",
+          "startMs": 2527,
+          "endMs": 2727,
+          "timestampMs": 2527,
+          "confidence": 0.0011076135832202756
+        },
+        {
+          "text": " phẩy",
+          "startMs": 2727,
+          "endMs": 3047,
+          "timestampMs": 2727,
+          "confidence": 0.7212154865264893
+        },
+        {
+          "text": " bảy",
+          "startMs": 3047,
+          "endMs": 3287,
+          "timestampMs": 3047,
+          "confidence": 0.40641377369562787
+        },
+        {
+          "text": " tư mét.",
+          "startMs": 3327,
+          "endMs": 3627,
+          "timestampMs": 3327,
+          "confidence": 0.07497455877395016
+        }
+      ],
+      "manualEvents": []
+    },
+    {
+      "id": "s04_closing_remember",
+      "index": 3,
+      "narrativePurpose": "Memorable closing composition locking tiny 1,6 cm marble beside luminous 1,74 m Sun",
+      "durationFrames": 147,
+      "durationSource": "audio-vo",
+      "padStartFrames": 2,
+      "padEndFrames": 4,
+      "background": "deep-space",
+      "character": "guide-probe-v1",
+      "motion": "pulse-callout",
+      "expression": "happy",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed"
+      },
+      "camera": "push",
+      "transitionIn": {
+        "type": "camera-zoom",
+        "overlapFrames": 10
+      },
+      "motionScene": {
+        "sceneGroupId": "marble-sun-scale",
+        "objects": [
+          {
+            "id": "earth-marble",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 90,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 210,
+                  "y": 1110
+                },
+                {
+                  "frame": 35,
+                  "x": 240,
+                  "y": 1060,
+                  "easing": "ease-in-out"
+                }
+              ],
+              "scale": [
+                {
+                  "frame": 0,
+                  "value": 0.16
+                }
+              ]
+            }
+          },
+          {
+            "id": "sun-giant",
+            "kind": "sun",
+            "layerId": "world",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 90,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 700,
+                  "y": 735
+                }
+              ],
+              "scale": [
+                {
+                  "frame": 0,
+                  "value": 1.12
+                },
+                {
+                  "frame": 65,
+                  "value": 1.18,
+                  "easing": "ease-out"
+                }
+              ],
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "id": "guide-probe",
+            "kind": "guide-probe-v1",
+            "layerId": "foreground",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 90,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 195,
+                  "y": 990
+                },
+                {
+                  "frame": 40,
+                  "x": 240,
+                  "y": 900,
+                  "easing": "ease-out"
+                }
+              ]
+            }
+          }
+        ],
+        "cameraTrack": [
+          {
+            "frame": 0,
+            "x": 540,
+            "y": 850,
+            "zoom": 0.82,
+            "zoomSpace": "log",
+            "rotationDeg": 0,
+            "easing": "ease-in-out"
+          },
+          {
+            "frame": 70,
+            "x": 510,
+            "y": 840,
+            "zoom": 0.92,
+            "zoomSpace": "log",
+            "rotationDeg": 0,
+            "easing": "ease-out"
+          }
+        ],
+        "textCues": [
+          {
+            "id": "em-closing-ratio",
+            "text": "1,6 cm  vs  1,74 m",
+            "subtext": "Tỉ lệ đường kính Mặt Trời : Trái Đất",
+            "role": "title",
+            "startFrame": 0,
+            "endFrame": 180,
+            "space": "screen",
+            "x": 540,
+            "y": 245,
+            "align": "middle",
+            "fontSize": 56,
+            "animation": "emphasis-pop",
+            "claimIds": [
+              "CL-EM-03"
+            ]
+          }
+        ],
+        "beats": [
+          {
+            "id": "b7-compose",
+            "startFrame": 0,
+            "endFrame": 120,
+            "label": "Lock closing visual ratio 1,6 cm vs 1,74 m",
+            "focusObjectId": "earth-marble"
+          }
+        ],
+        "motionEvents": [
+          {
+            "id": "ev-s4-arrive",
+            "type": "camera-arrival",
+            "frame": 28,
+            "intensity": 0.58
+          }
+        ],
+        "transition": {
+          "type": "camera-zoom",
+          "overlapFrames": 10,
+          "persistObjectIds": [
+            "earth-marble",
+            "sun-giant",
+            "guide-probe"
+          ]
+        },
+        "claimIds": [
+          "CL-EM-03"
+        ],
+        "notToScaleLabel": "Mô hình 1,6 cm : 1,74 m · Khoảng cách không theo tỉ lệ"
+      },
+      "dialogueText": "Một viên bi bé xíu cạnh quả cầu cao hơn đầu người, đó mới là tương quan thật giữa chúng.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "voPath": "audio/vo/b1236715b87f5d7661db2f20bb98c119a2fe2055f1ac5827a2e45bcf8a8c13b6.wav",
+      "voSourceStartMs": 60,
+      "voSourceEndMs": 4740,
+      "editing": {
+        "leadInMs": 60,
+        "tailOutMs": 140,
+        "trimVoSilence": true,
+        "cameraMotif": "establish"
+      },
+      "captions": [
+        {
+          "text": " Một",
+          "startMs": 107,
+          "endMs": 207,
+          "timestampMs": 107,
+          "confidence": 0.5066228369250894
+        },
+        {
+          "text": " viên",
+          "startMs": 207,
+          "endMs": 387,
+          "timestampMs": 207,
+          "confidence": 0.9142526686191559
+        },
+        {
+          "text": " bi bé",
+          "startMs": 387,
+          "endMs": 747,
+          "timestampMs": 387,
+          "confidence": 0.005609030369669199
+        },
+        {
+          "text": " xíu",
+          "startMs": 747,
+          "endMs": 1027,
+          "timestampMs": 747,
+          "confidence": 0.7766900459925333
+        },
+        {
+          "text": " cạnh",
+          "startMs": 1027,
+          "endMs": 1247,
+          "timestampMs": 1027,
+          "confidence": 0.5614877790212631
+        },
+        {
+          "text": " quả",
+          "startMs": 1247,
+          "endMs": 1487,
+          "timestampMs": 1247,
+          "confidence": 0.7130350470542908
+        },
+        {
+          "text": " cầu",
+          "startMs": 1487,
+          "endMs": 1687,
+          "timestampMs": 1487,
+          "confidence": 0.6764325350522995
+        },
+        {
+          "text": " cao",
+          "startMs": 1687,
+          "endMs": 1927,
+          "timestampMs": 1687,
+          "confidence": 0.9740694761276245
+        },
+        {
+          "text": " hơn",
+          "startMs": 1927,
+          "endMs": 2047,
+          "timestampMs": 1927,
+          "confidence": 0.5244701504707336
+        },
+        {
+          "text": " đầu người,",
+          "startMs": 2047,
+          "endMs": 2507,
+          "timestampMs": 2047,
+          "confidence": 0.006555189378559589
+        },
+        {
+          "text": " đó",
+          "startMs": 3087,
+          "endMs": 3187,
+          "timestampMs": 3087,
+          "confidence": 0.7351038455963135
+        },
+        {
+          "text": " mới",
+          "startMs": 3187,
+          "endMs": 3367,
+          "timestampMs": 3187,
+          "confidence": 0.965870201587677
+        },
+        {
+          "text": " là",
+          "startMs": 3367,
+          "endMs": 3487,
+          "timestampMs": 3367,
+          "confidence": 0.9600710272789001
+        },
+        {
+          "text": " tương",
+          "startMs": 3487,
+          "endMs": 3667,
+          "timestampMs": 3487,
+          "confidence": 0.17057651478103253
+        },
+        {
+          "text": " quan",
+          "startMs": 3667,
+          "endMs": 3887,
+          "timestampMs": 3667,
+          "confidence": 0.7655981183052063
+        },
+        {
+          "text": " thật giữa",
+          "startMs": 3887,
+          "endMs": 4427,
+          "timestampMs": 3887,
+          "confidence": 0.1421192867856007
+        },
+        {
+          "text": " chúng.",
+          "startMs": 4427,
+          "endMs": 4687,
+          "timestampMs": 4427,
+          "confidence": 0.3529984951019287
+        }
+      ],
+      "manualEvents": []
+    }
+  ]
+}

@@ -7,6 +7,11 @@ import type { Storyboard } from '../../contracts/storyboard.schema.ts';
 import { frameToMs } from '../../contracts/timebase.ts';
 import type { CompiledTimeline } from '../../contracts/timeline.schema.ts';
 import { COSMIC_PRONUNCIATION_MAP } from '../audio/tts/voices.ts';
+import {
+  collectMotionClaimIds,
+  collectMotionCueStrings,
+  runMotionGraphicsQa,
+} from './motion-graphics-qa.ts';
 import { runProjectQa, type QaCheckResult, type QaReport } from './qa-runner.ts';
 
 export const SourceLedgerSchema = z.object({
@@ -158,6 +163,9 @@ export function runSpaceExplainerQa(input: {
   });
 
   const explainerChecks: QaCheckResult[] = [];
+  const isMotionBrief =
+    input.brief.style === 'cosmic-motion-v1' ||
+    input.brief.shots.some((s) => Boolean(s.motionScene));
   const briefShotById = new Map(input.brief.shots.map((s) => [s.id, s]));
   const compiledShots = input.timeline.shots;
   const sourceById = new Map(input.sourceLedger.sources.map((s) => [s.id, s]));
@@ -168,7 +176,11 @@ export function runSpaceExplainerQa(input: {
   const firstVo = input.timeline.voSpans[0];
   const hookStartMs = firstVo ? frameToMs(firstVo.globalStartFrame, input.timeline.fps) : 0;
   const hookErrors: string[] = [];
-  if (!firstShot || firstShot.cosmicScene?.template !== 'starfield-hook') {
+  if (isMotionBrief) {
+    if (!firstShot?.motionScene && firstShot?.cosmicScene?.template !== 'starfield-hook') {
+      hookErrors.push('First shot must declare motionScene or starfield-hook visual.');
+    }
+  } else if (!firstShot || firstShot.cosmicScene?.template !== 'starfield-hook') {
     hookErrors.push('First shot must open with starfield-hook visual.');
   }
   if (hookStartMs > 1000) {
@@ -212,9 +224,10 @@ export function runSpaceExplainerQa(input: {
         unsourcedClaims.push(`${claim.id}: references missing shot ${shId}`);
       } else {
         claimedShots.add(shId);
-        if (!sh.cosmicScene?.claimIds?.includes(claim.id)) {
+        const refs = collectMotionClaimIds(sh.motionScene, sh.cosmicScene?.claimIds);
+        if (!refs.includes(claim.id)) {
           unsourcedClaims.push(
-            `${claim.id}: maps to shot ${shId} in claimLedger, but shot cosmicScene.claimIds omits "${claim.id}".`,
+            `${claim.id}: maps to shot ${shId} in claimLedger, but shot claimIds omits "${claim.id}".`,
           );
         }
       }
@@ -223,9 +236,9 @@ export function runSpaceExplainerQa(input: {
 
   const missingShotClaims: string[] = [];
   for (const sh of input.brief.shots) {
-    const refs = sh.cosmicScene?.claimIds ?? [];
+    const refs = collectMotionClaimIds(sh.motionScene, sh.cosmicScene?.claimIds);
     if (refs.length === 0) {
-      missingShotClaims.push(`Shot ${sh.id} missing cosmicScene.claimIds.`);
+      missingShotClaims.push(`Shot ${sh.id} missing cosmicScene.claimIds / motionScene.claimIds.`);
       continue;
     }
     for (const cid of refs) {
@@ -234,7 +247,7 @@ export function runSpaceExplainerQa(input: {
         missingShotClaims.push(`Shot ${sh.id} references unknown claimId ${cid}.`);
       } else if (!claim.shotIds.includes(sh.id)) {
         missingShotClaims.push(
-          `Shot ${sh.id} claims "${cid}" in cosmicScene.claimIds, but claimLedger.${cid}.shotIds omits "${sh.id}".`,
+          `Shot ${sh.id} claims "${cid}" in shot claimIds, but claimLedger.${cid}.shotIds omits "${sh.id}".`,
         );
       }
     }
@@ -260,8 +273,11 @@ export function runSpaceExplainerQa(input: {
   const quantErrors: string[] = [];
   for (const sh of input.brief.shots) {
     const cs = sh.cosmicScene;
-    if (!cs) continue;
-    const refs = (cs.claimIds ?? []).map((id) => claimById.get(id)).filter((c): c is NonNullable<typeof c> => Boolean(c));
+    const ms = sh.motionScene;
+    if (!cs && !ms) continue;
+    const refs = collectMotionClaimIds(ms, cs?.claimIds)
+      .map((id) => claimById.get(id))
+      .filter((c): c is NonNullable<typeof c> => Boolean(c));
     const corpusParts: string[] = [];
     for (const c of refs) {
       corpusParts.push(c.statement, c.applicabilityConditions);
@@ -271,9 +287,9 @@ export function runSpaceExplainerQa(input: {
       }
     }
     const corpus = corpusParts.join(' ');
-    const arbitraryNote = cs.visualParams?.arbitraryVisualNumberNote?.trim();
+    const arbitraryNote = cs?.visualParams?.arbitraryVisualNumberNote?.trim() ?? ms?.notToScaleLabel?.trim();
 
-    if (cs.compareRatio?.scaleFactor !== undefined && cs.compareRatio.showMultiplierBadge !== false) {
+    if (cs?.compareRatio?.scaleFactor !== undefined && cs.compareRatio.showMultiplierBadge !== false) {
       const factorStr = String(cs.compareRatio.scaleFactor);
       const grounded = normalizeNumericVariants(factorStr).some((v) => corpus.includes(v));
       if (!grounded && !arbitraryNote) {
@@ -283,17 +299,18 @@ export function runSpaceExplainerQa(input: {
       }
     }
 
-    const screenTexts = [
-      cs.metricValue,
-      cs.calloutBadge,
-      cs.sublabel,
-      cs.headline,
-      cs.compareRatio?.leftValue,
-      cs.compareRatio?.rightValue,
-    ].filter((t): t is string => Boolean(t));
+    const screenTexts = cs
+      ? [
+          cs.metricValue,
+          cs.calloutBadge,
+          cs.sublabel,
+          cs.headline,
+          cs.compareRatio?.leftValue,
+          cs.compareRatio?.rightValue,
+        ].filter((t): t is string => Boolean(t))
+      : collectMotionCueStrings(ms!);
 
     for (const txt of screenTexts) {
-      // Match significant numbers or clock formats (e.g. 465, 96, 93, 8:20, 149,6, 1.4e6). Ignore benign standalone ordinal digits like 'CO2'.
       const matches = txt.replace(/\bCO2\b/gi, '').match(/\b\d+(?:[.,:]\d+)*\b/g) ?? [];
       for (const num of matches) {
         const variants = normalizeNumericVariants(num);
@@ -321,10 +338,24 @@ export function runSpaceExplainerQa(input: {
   for (const sh of input.brief.shots) {
     const dialogue = (sh.dialogueText ?? '').toLowerCase();
     const cs = sh.cosmicScene;
-    if (!cs) {
-      visualMatchErrors.push(`Shot ${sh.id} missing declarative cosmicScene.`);
+    const ms = sh.motionScene;
+    if (!cs && !ms) {
+      visualMatchErrors.push(`Shot ${sh.id} missing declarative cosmicScene or motionScene.`);
       continue;
     }
+    if (ms && !cs) {
+      const fullMotionText = collectMotionCueStrings(ms).join(' ').toLowerCase();
+      if (/\bc\s*<\s*v_esc\b|\bv_esc\b/i.test(fullMotionText) && !dialogue.includes('vận tốc thoát')) {
+        visualMatchErrors.push(
+          `Shot ${sh.id} displays raw physics notation without explaining it in narration.`,
+        );
+      }
+      if (ms.objects.length === 0 && ms.textCues.length === 0) {
+        visualMatchErrors.push(`Shot ${sh.id} has empty motionScene without objects or textCues.`);
+      }
+      continue;
+    }
+    if (!cs) continue;
 
     const fullVisualText = collectVisibleStrings(cs).join(' ').toLowerCase();
 
@@ -434,6 +465,7 @@ export function runSpaceExplainerQa(input: {
     const texts = [
       sh.dialogueText ?? '',
       ...(sh.cosmicScene ? collectVisibleStrings(sh.cosmicScene) : []),
+      ...(sh.motionScene ? collectMotionCueStrings(sh.motionScene) : []),
     ];
     for (const txt of texts) {
       const m = PLACEHOLDER_REGEX.exec(txt);
@@ -459,6 +491,11 @@ export function runSpaceExplainerQa(input: {
 
   for (let i = 0; i < compiledShots.length; i++) {
     const cs = compiledShots[i].cosmicScene;
+    const ms = compiledShots[i].motionScene;
+    if (ms && !cs) {
+      layoutsUsed.add(ms.sceneGroupId ?? `motion-${ms.transition?.type ?? 'scene'}`);
+      continue;
+    }
     const layout = cs?.layout ?? 'boxed-legacy';
     layoutsUsed.add(layout);
     if (isPortrait && layout === 'boxed-legacy') {
@@ -473,7 +510,7 @@ export function runSpaceExplainerQa(input: {
       }
     }
   }
-  if (isPortrait && layoutsUsed.size < 3) {
+  if (isPortrait && !isMotionBrief && layoutsUsed.size < 3) {
     layoutErrors.push(`Vertical video uses only ${layoutsUsed.size} distinct layouts (minimum 3 required).`);
   }
   if (isPortrait && input.timeline.captionStyle.fontSize < 42) {
@@ -637,6 +674,11 @@ export function runSpaceExplainerQa(input: {
               `Zero dead air across ${beats.length} shots; beat range ${pacingReport.minBeatSec}s-${pacingReport.maxBeatSec}s (avg ${pacingReport.avgBeatSec}s).`,
             ],
   });
+
+  if (isMotionBrief) {
+    const motionQa = runMotionGraphicsQa({ brief: input.brief, timeline: input.timeline });
+    explainerChecks.push(...motionQa.checks);
+  }
 
   const allChecks = [...baseQa.checks, ...explainerChecks];
   const overallStatus: SpaceExplainerQaReport['overallStatus'] = allChecks.some(

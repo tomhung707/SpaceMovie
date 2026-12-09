@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { HexColorSchema } from './registry.schema.ts';
 
-export const MOTION_RUNTIME_VERSION = 'cosmic-motion-1.0.0';
+export const MOTION_RUNTIME_VERSION = 'cosmic-motion-1.1.0';
 
 const nonNegInt = z.number().int().nonnegative();
 const posInt = z.number().int().positive();
@@ -74,6 +74,28 @@ export const ParallaxLayerSchema = z.object({
 });
 export type ParallaxLayer = z.infer<typeof ParallaxLayerSchema>;
 
+export const CompositionFamilySchema = z.enum([
+  'character-led-opening',
+  'side-by-side-comparison',
+  'extreme-scale-comparison',
+  'journey-follow-path',
+  'scientific-cutaway',
+  'fullscreen-science-viz',
+  'character-reaction-closeup',
+  'cause-effect-transformation',
+]);
+export type CompositionFamily = z.infer<typeof CompositionFamilySchema>;
+
+export const ColorMoodSchema = z.enum([
+  'light',
+  'darkness',
+  'temperature',
+  'danger',
+  'mystery',
+  'discovery',
+]);
+export type ColorMood = z.infer<typeof ColorMoodSchema>;
+
 export const MotionObjectKindSchema = z.enum([
   'earth',
   'sun',
@@ -92,9 +114,122 @@ export const MotionObjectKindSchema = z.enum([
   'leader-line',
   'science-icon',
   'guide-probe-v1',
+  'tomhung-cosmic-v1',
+  'human-silhouette',
+  'prop-pointer',
+  'prop-magnifying-glass',
+  'prop-ruler',
+  'prop-telescope',
+  'prop-notebook',
   'custom-shape',
 ]);
 export type MotionObjectKind = z.infer<typeof MotionObjectKindSchema>;
+
+export const TomHungFacingSchema = z.enum([
+  'front',
+  'three-quarter-left',
+  'three-quarter-right',
+  'side',
+  'back',
+]);
+export type TomHungFacing = z.infer<typeof TomHungFacingSchema>;
+
+export const TomHungEmotionSchema = z.enum([
+  'neutral',
+  'curious',
+  'excited',
+  'thinking',
+  'surprised',
+  'explaining',
+  'proud',
+  'worried',
+]);
+export type TomHungEmotion = z.infer<typeof TomHungEmotionSchema>;
+
+export const TomHungMotionSchema = z.enum([
+  'idle-float',
+  'idle-breathe',
+  'talk-gesture',
+  'present',
+  'look-at',
+  'point-left',
+  'point-right',
+  'point-up',
+  'curious',
+  'think',
+  'surprise',
+  'hold-object',
+  'release-object',
+  'fly',
+  'enter',
+  'exit',
+  'brand-signature',
+  'walk',
+  'run',
+  'jump',
+  'laugh',
+  'zero-gravity',
+  'push',
+  'pull',
+  'dodge',
+]);
+export type TomHungMotion = z.infer<typeof TomHungMotionSchema>;
+
+export const BrandSignatureVariantSchema = z.enum([
+  'fly-wave',
+  'crown-bounce',
+  'portal-reveal',
+]);
+export type BrandSignatureVariant = z.infer<typeof BrandSignatureVariantSchema>;
+
+export const TomHungFxKindSchema = z.enum([
+  'none',
+  'sparks',
+  'question',
+  'shock',
+  'orbit-holo',
+]);
+export type TomHungFxKind = z.infer<typeof TomHungFxKindSchema>;
+
+export const TomHungAttachmentSchema = z.object({
+  hand: z.enum(['left', 'right', 'both']).default('right'),
+  objectId: z.string().min(1).optional(),
+  propKind: z
+    .enum(['pointer', 'magnifying-glass', 'ruler', 'telescope', 'notebook', 'marble', 'earth', 'planet-model'])
+    .optional(),
+  label: z.string().max(48).optional(),
+  offset: MotionVec2Schema.optional(),
+  scale: z.number().positive().max(4).optional(),
+});
+export type TomHungAttachment = z.infer<typeof TomHungAttachmentSchema>;
+
+export const TomHungStateKeyframeSchema = z.object({
+  frame: nonNegInt,
+  facing: TomHungFacingSchema.default('front'),
+  emotion: TomHungEmotionSchema.default('neutral'),
+  motion: TomHungMotionSchema.default('idle-float'),
+  lookAtObjectId: z.string().min(1).optional(),
+  lookAtPoint: MotionVec2Schema.optional(),
+  gestureTargetObjectId: z.string().min(1).optional(),
+  gestureTargetPoint: MotionVec2Schema.optional(),
+  handAttachment: TomHungAttachmentSchema.optional(),
+  motionBlendFrames: z.number().int().min(0).max(30).default(8),
+  brandSignatureVariant: BrandSignatureVariantSchema.optional(),
+  crownBounce: z.number().min(-0.4).max(0.4).optional(),
+  squash: z.number().min(-0.2).max(0.2).optional(),
+  fxKind: TomHungFxKindSchema.optional(),
+  anticipationFrames: z.number().int().min(0).max(15).optional(),
+  followThroughFrames: z.number().int().min(0).max(18).optional(),
+});
+export type TomHungStateKeyframe = z.infer<typeof TomHungStateKeyframeSchema>;
+
+export const ExplorerDebugOverlaySchema = z.object({
+  safeZones: z.boolean().optional(),
+  rig: z.boolean().optional(),
+  focalTarget: z.boolean().optional(),
+  collision: z.boolean().optional(),
+});
+export type ExplorerDebugOverlay = z.infer<typeof ExplorerDebugOverlaySchema>;
 
 export const ProbePoseKindSchema = z.enum([
   'idle',
@@ -189,6 +324,10 @@ export const MotionObjectSpecSchema = z.object({
     })
     .optional(),
   probeStates: z.array(ProbeStateKeyframeSchema).optional(),
+  tomhungStates: z.array(TomHungStateKeyframeSchema).optional(),
+  isHero: z.boolean().optional(),
+  trueScaleMeters: z.number().positive().optional(),
+  collisionRadius: z.number().positive().optional(),
   entrance: ObjectChoreographySchema.optional(),
   exit: ObjectChoreographySchema.optional(),
   tracks: MotionObjectTracksSchema.optional(),
@@ -201,6 +340,9 @@ export const MotionObjectSpecSchema = z.object({
       iconKind: z.enum(['clock', 'thermometer', 'waves', 'ruler', 'prism', 'atom', 'gravity']).optional(),
       particleCount: z.number().int().min(4).max(160).optional(),
       particleMode: z.enum(['ambient-drift', 'photon-stream', 'disk-swirl', 'ring-debris']).optional(),
+      humanHeightMeters: z.number().positive().max(3).optional(),
+      silhouetteLabel: z.string().max(48).optional(),
+      propLabel: z.string().max(48).optional(),
     })
     .optional(),
 });
@@ -279,9 +421,25 @@ export const MotionEventTypeSchema = z.enum([
 ]);
 export type MotionEventType = z.infer<typeof MotionEventTypeSchema>;
 
+export const CharacterSfxEventTypeSchema = z.enum([
+  'character-float',
+  'character-jump',
+  'character-land',
+  'character-flyby',
+  'character-appear',
+  'character-surprise',
+  'character-interact',
+  'object-contact',
+  'crown-bounce',
+  'scientific-reveal',
+  'brand-signature',
+]);
+export type CharacterSfxEventType = z.infer<typeof CharacterSfxEventTypeSchema>;
+
 export const MotionEventMarkerSchema = z.object({
   id: z.string().min(1).optional(),
   type: MotionEventTypeSchema,
+  characterEvent: CharacterSfxEventTypeSchema.optional(),
   frame: nonNegInt,
   objectId: z.string().min(1).optional(),
   intensity: z.number().min(0.05).max(1).default(0.65),
@@ -300,6 +458,59 @@ export const MotionBeatSchema = z.object({
 });
 export type MotionBeat = z.infer<typeof MotionBeatSchema>;
 
+export const CreativeBeatPlanSchema = z.object({
+  beatId: z.string().min(1),
+  startFrame: nonNegInt.optional(),
+  endFrame: posInt.optional(),
+  narrativePurpose: z.string().min(1).max(240),
+  scienceClaimIds: z.array(z.string().min(1)).default([]),
+  expectedTakeaway: z.string().min(1).max(200),
+  heroObject: z.string().min(1),
+  focalTarget: z.string().min(1),
+  compositionFamily: CompositionFamilySchema,
+  characterId: z.string().min(1).optional(),
+  characterPosition: MotionVec2Schema.optional(),
+  characterScale: z.number().positive().optional(),
+  facing: TomHungFacingSchema.optional(),
+  emotion: TomHungEmotionSchema.optional(),
+  motion: TomHungMotionSchema.optional(),
+  lookAtTarget: z.string().min(1).optional(),
+  gestureTarget: z.string().min(1).optional(),
+  handAttachment: TomHungAttachmentSchema.optional(),
+  motionBlend: z.number().int().min(0).max(30).optional(),
+  objectAction: z.string().min(1).max(160).optional(),
+  cameraAction: z.string().min(1).max(160),
+  transitionIntent: z.string().min(1).max(160),
+  typographyReveal: z.string().min(1).max(160).optional(),
+  colorAndLighting: ColorMoodSchema.default('discovery'),
+  narrationAlignment: z.string().min(1).max(200).optional(),
+  emphasisWord: z.string().min(1).max(60).optional(),
+  soundCue: z.string().min(1).max(80).optional(),
+  expectedVisualPayoff: z.string().min(1).max(200),
+  intentionalHoldReason: z.string().min(1).max(200).optional(),
+});
+export type CreativeBeatPlan = z.infer<typeof CreativeBeatPlanSchema>;
+
+export const CreativeDirectionPlanSchema = z.object({
+  schemaVersion: z.literal('1.0').default('1.0'),
+  briefId: z.string().min(1),
+  archetype: z.enum([
+    'what-if',
+    'mystery',
+    'paradox',
+    'scale-comparison',
+    'scientific-journey',
+    'cause-and-effect',
+    'misconception-correction',
+    'discovery',
+  ]),
+  centralQuestion: z.string().min(1).max(200),
+  hookPromise: z.string().min(1).max(200),
+  closingTakeaway: z.string().min(1).max(200),
+  beats: z.array(CreativeBeatPlanSchema).min(1),
+});
+export type CreativeDirectionPlan = z.infer<typeof CreativeDirectionPlanSchema>;
+
 export const MotionThemeSchema = z.object({
   backgroundTop: HexColorSchema.default('#09142B'),
   backgroundBottom: HexColorSchema.default('#122447'),
@@ -315,6 +526,8 @@ export type MotionTheme = z.infer<typeof MotionThemeSchema>;
 
 export const MotionSceneSpecSchema = z.object({
   sceneGroupId: z.string().min(1).optional(),
+  compositionFamily: CompositionFamilySchema.optional(),
+  colorMood: ColorMoodSchema.optional(),
   theme: MotionThemeSchema.optional(),
   worldOrigin: MotionVec2Schema.optional(),
   layers: z.array(ParallaxLayerSchema).optional(),
@@ -322,16 +535,19 @@ export const MotionSceneSpecSchema = z.object({
   cameraTrack: z.array(CameraKeyframeSchema).default([]),
   textCues: z.array(KineticTextCueSchema).default([]),
   beats: z.array(MotionBeatSchema).default([]),
+  creativeBeats: z.array(CreativeBeatPlanSchema).optional(),
   motionEvents: z.array(MotionEventMarkerSchema).default([]),
   transition: ContinuousTransitionSchema.optional(),
   claimIds: z.array(z.string().min(1)).optional(),
   notToScaleLabel: z.string().min(1).max(60).optional(),
+  intentionalHoldReason: z.string().min(1).max(200).optional(),
 });
 export type MotionSceneSpec = z.infer<typeof MotionSceneSpecSchema>;
 
 export const MotionTimelineSpecSchema = z.object({
   runtimeVersion: z.string().min(1).default(MOTION_RUNTIME_VERSION),
   theme: MotionThemeSchema.optional(),
+  creativeDirectionPlan: CreativeDirectionPlanSchema.optional(),
   layers: z.array(ParallaxLayerSchema).default([
     { id: 'stars', depth: 0.16, opacity: 1 },
     { id: 'nebula', depth: 0.42, opacity: 0.9 },
