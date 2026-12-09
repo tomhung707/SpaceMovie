@@ -237,10 +237,10 @@ export function buildDuckedMasterGraph(orderedStems: string[], envelope: string)
     inputs,
     graph: [
       `[${orderedStems.length}:a]asplit=2[bedGain][foleyGain]`,
-      '[bedGain]pan=stereo|c0=c0|c1=c0[envelope]',
+      '[bedGain]aeval=0.70*val(0),pan=stereo|c0=c0|c1=c0[envelope]',
       // Half the attenuation in dB preserves contact transients under VO. The fixed
       // trim leaves headroom when dialogue drops away, and an authored zero still mutes.
-      '[foleyGain]aeval=0.86*sqrt(val(0)),pan=stereo|c0=c0|c1=c0[contactEnvelope]',
+      '[foleyGain]aeval=0.58*sqrt(val(0)),pan=stereo|c0=c0|c1=c0[contactEnvelope]',
       `[${foley}:a][contactEnvelope]amultiply[contacts]`,
       `${effects.join('')}amix=inputs=${effects.length}:duration=first:normalize=0:dropout_transition=0[effects]`,
       '[effects][envelope]amultiply[ducked]',
