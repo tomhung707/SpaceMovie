@@ -940,6 +940,146 @@
       "author": "Animation Studio",
       "attribution": "Animation Studio (internal procedural audio).",
       "notes": "Air pressure sweep for a cut through a threshold or an environmental shift."
+    },
+    {
+      "id": "cosmic-whoosh",
+      "path": "sfx/cosmic-whoosh.wav",
+      "durationMs": 450,
+      "category": "cinematic",
+      "defaultVolume": 0.45,
+      "spatialDefault": {
+        "pan": 0,
+        "distance": 1
+      },
+      "version": "1.0.0",
+      "source": "scripts/audio/make_cosmic_assets.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/sfx/cosmic-whoosh.wav",
+      "compatibleRigs": [
+        "cosmic-vector-v1",
+        "stickman-v1"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio).",
+      "libraryGroup": "Cosmic Explainer",
+      "tags": [
+        "whoosh",
+        "transition",
+        "scale"
+      ],
+      "notes": "Airy upward sweep for a scale jump or diagram transition."
+    },
+    {
+      "id": "cosmic-pop",
+      "path": "sfx/cosmic-pop.wav",
+      "durationMs": 180,
+      "category": "ui-sting",
+      "defaultVolume": 0.43,
+      "spatialDefault": {
+        "pan": 0,
+        "distance": 1
+      },
+      "version": "1.0.0",
+      "source": "scripts/audio/make_cosmic_assets.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/sfx/cosmic-pop.wav",
+      "compatibleRigs": [
+        "cosmic-vector-v1",
+        "stickman-v1"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio).",
+      "libraryGroup": "Cosmic Explainer",
+      "tags": [
+        "pop",
+        "ui",
+        "reveal"
+      ],
+      "notes": "Soft bubble pop for a label or planet reveal."
+    },
+    {
+      "id": "cosmic-scale-ping",
+      "path": "sfx/cosmic-scale-ping.wav",
+      "durationMs": 520,
+      "category": "ui-sting",
+      "defaultVolume": 0.44,
+      "spatialDefault": {
+        "pan": 0,
+        "distance": 1
+      },
+      "version": "1.0.0",
+      "source": "scripts/audio/make_cosmic_assets.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/sfx/cosmic-scale-ping.wav",
+      "compatibleRigs": [
+        "cosmic-vector-v1",
+        "stickman-v1"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio).",
+      "libraryGroup": "Cosmic Explainer",
+      "tags": [
+        "glass",
+        "ping",
+        "metric"
+      ],
+      "notes": "Glass harmonics for a comparison or metric callout."
+    },
+    {
+      "id": "cosmic-orbit-chime",
+      "path": "sfx/cosmic-orbit-chime.wav",
+      "durationMs": 680,
+      "category": "ui-sting",
+      "defaultVolume": 0.45,
+      "spatialDefault": {
+        "pan": 0,
+        "distance": 1
+      },
+      "version": "1.0.0",
+      "source": "scripts/audio/make_cosmic_assets.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/sfx/cosmic-orbit-chime.wav",
+      "compatibleRigs": [
+        "cosmic-vector-v1",
+        "stickman-v1"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio).",
+      "libraryGroup": "Cosmic Explainer",
+      "tags": [
+        "bell",
+        "orbit",
+        "light"
+      ],
+      "notes": "Three bell tones for an orbital or light-path reveal."
+    },
+    {
+      "id": "cosmic-impact-soft",
+      "path": "sfx/cosmic-impact-soft.wav",
+      "durationMs": 600,
+      "category": "cinematic",
+      "defaultVolume": 0.48,
+      "spatialDefault": {
+        "pan": 0,
+        "distance": 1
+      },
+      "version": "1.0.0",
+      "source": "scripts/audio/make_cosmic_assets.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/sfx/cosmic-impact-soft.wav",
+      "compatibleRigs": [
+        "cosmic-vector-v1",
+        "stickman-v1"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio).",
+      "libraryGroup": "Cosmic Explainer",
+      "tags": [
+        "impact",
+        "sub",
+        "reveal"
+      ],
+      "notes": "Warm sub-pulse for a dramatic reveal."
     }
   ],
   "voices": [
@@ -983,6 +1123,33 @@
         "hd2d-sprite-v1"
       ],
       "notes": "Production preset based on a bundled VieNeu voice. Registry license identifies the model distribution."
+    },
+    {
+      "id": "narrator-vi-explainer",
+      "role": "narrator",
+      "preset": "Thiện Minh",
+      "region": "Bắc",
+      "delivery": {
+        "speed": 1.04,
+        "punctuationPauses": {
+          "commaMs": 130,
+          "sentenceMs": 280,
+          "clauseMs": 190,
+          "ellipsisMs": 360
+        }
+      },
+      "provider": "vieneu-v3-turbo",
+      "language": "vi",
+      "sampleRate": 48000,
+      "version": "3.8.7",
+      "source": "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo/tree/b5daee790bf7f94da74232259b4d8388dd2b80a7",
+      "license": "Apache-2.0",
+      "preview": "https://huggingface.co/spaces/pnnbao-ump/VieNeu-TTS-v3-Turbo",
+      "compatibleRigs": [
+        "cosmic-vector-v1",
+        "stickman-v1"
+      ],
+      "notes": "Bundled Vietnamese narrator preset with shorter pauses for science explainers. Registry license identifies the model distribution."
     },
     {
       "id": "voice-traveler",
@@ -1186,6 +1353,32 @@
         "outro",
         "score"
       ]
+    },
+    {
+      "id": "cosmic-curiosity-bed",
+      "path": "bgm/cosmic-curiosity-bed.wav",
+      "durationMs": 35000,
+      "bpm": 96,
+      "mood": "curious",
+      "trackRole": "score",
+      "loopable": true,
+      "version": "1.0.0",
+      "source": "scripts/audio/make_cosmic_assets.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/bgm/cosmic-curiosity-bed.wav",
+      "compatibleRigs": [
+        "cosmic-vector-v1",
+        "stickman-v1"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio).",
+      "libraryGroup": "BGM",
+      "tags": [
+        "score",
+        "marimba",
+        "loop"
+      ],
+      "notes": "Fourteen bars of plucked synth, bass and an airy pad."
     }
   ],
   "ambience": [
@@ -1285,6 +1478,30 @@
       "author": "Animation Studio",
       "attribution": "Animation Studio (internal procedural audio).",
       "notes": "Stereo roof rain with scattered eave drops. A bed for shelter or an alley."
+    },
+    {
+      "id": "deep-space-bed",
+      "path": "ambience/deep-space-bed.wav",
+      "durationMs": 32000,
+      "trackRole": "ambience",
+      "loopable": true,
+      "version": "1.0.0",
+      "source": "scripts/audio/make_cosmic_assets.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/ambience/deep-space-bed.wav",
+      "compatibleRigs": [
+        "cosmic-vector-v1",
+        "stickman-v1"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio).",
+      "libraryGroup": "Ambience",
+      "tags": [
+        "space",
+        "pad",
+        "loop"
+      ],
+      "notes": "Solar-wind pad with sparse stereo glints."
     }
   ]
 }

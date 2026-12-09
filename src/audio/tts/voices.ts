@@ -25,7 +25,15 @@ export const speechOptionsSchema = z.strictObject({
 });
 export type SpeechOptions = z.infer<typeof speechOptionsSchema>;
 
+// Pass these readings as speech options when a brief uses written abbreviations.
+export const COSMIC_PRONUNCIATION_MAP = {
+  AU: 'đơn vị thiên văn',
+  NASA: 'Na-sa',
+  ISS: 'Trạm Vũ trụ Quốc tế',
+} as const;
+
 export const TOMHUNG_VOICE_ID = 'voice-tomhung';
+export const EXPLAINER_VOICE_ID = 'narrator-vi-explainer';
 export const VIENEU_MODEL_FINGERPRINT = 'b5daee790bf7f94da74232259b4d8388dd2b80a7';
 export const tomhungEmotionSchema = z.enum(['normal', 'worried', 'surprised', 'determined', 'relieved']);
 export const voiceOptionsSchema = speechOptionsSchema.extend({ emotion: tomhungEmotionSchema.optional() });

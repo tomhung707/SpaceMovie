@@ -5,7 +5,7 @@ import { cachePath, hash, localWorker, normalizeText, readCache, root, temporary
 import type { TtsProvider } from './provider.ts';
 import {
   loadAudioRegistry, preparePronunciation, resolveVoice, speechOptionsSchema, speechTimingOptions,
-  TOMHUNG_VOICE_ID, VIENEU_MODEL_FINGERPRINT, voiceOptionsSchema,
+  EXPLAINER_VOICE_ID, TOMHUNG_VOICE_ID, VIENEU_MODEL_FINGERPRINT, voiceOptionsSchema,
 } from './voices.ts';
 
 export const VIENEU_MODEL = 'vieneu-v3-turbo';
@@ -31,14 +31,15 @@ export function vieneuProvider(
       }
       const overrides = { ...options, speed: speed ?? options?.speed };
       let delivery = speechOptionsSchema.parse(overrides);
-      if (isTomhung || preset === undefined) {
+      // The manifest supplies the preset name separately from the explainer's delivery defaults.
+      if (isTomhung || voiceId === EXPLAINER_VOICE_ID || preset === undefined) {
         const voices = await (registry ??= loadAudioRegistry(root));
         if (isTomhung || voices.voices.some((voice) => voice.id === voiceId && voice.provider === VIENEU_MODEL && voice.language === 'vi')) {
           const registered = resolveVoice(voices, voiceId, normalizedText, voiceOptionsSchema.parse({ ...overrides, emotion }));
-          if (preset !== undefined && preset !== registered.input.voiceId) {
+          if (isTomhung && preset !== undefined && preset !== registered.input.voiceId) {
             throw new Error('TomHưng synthesis requires the locked voice preset');
           }
-          preset = registered.input.voiceId;
+          preset ??= registered.input.voiceId;
           delivery = registered.options;
         }
       }
