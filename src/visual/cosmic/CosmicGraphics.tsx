@@ -4,14 +4,17 @@ import type { CosmicBodySpec, CosmicSceneSpec } from '../../../contracts/brief.s
 import { clamp, ease } from '../rigs/geometry.ts';
 import { diagramFont, plotHeight, plotWidth, starSample, type DiagramTheme } from './scene.ts';
 
-export function Label({ x, y, text, size, width, fill, weight = 600, anchor = 'middle' }: {
+export function Label({ x, y, text, size, width, fill, weight = 600, anchor = 'middle', outline }: {
   x: number; y: number; text: string; size: number; width: number; fill: string;
-  weight?: number; anchor?: 'start' | 'middle' | 'end';
+  weight?: number; anchor?: 'start' | 'middle' | 'end'; outline?: string;
 }) {
   const glyphs = Array.from(text.normalize('NFC'));
   const ems = glyphs.reduce((total, glyph) =>
-    total + (/\s/u.test(glyph) ? 0.34 : /[ilI1:.,']/u.test(glyph) ? 0.35 : /[MW@%]/u.test(glyph) ? 1 : 0.72), 0);
+    total + (/\s/u.test(glyph) ? 0.34 : /[ilI1:.,']/u.test(glyph) ? 0.35
+      : /[MW@%mw]/u.test(glyph) ? 1 : /\p{Ll}/u.test(glyph) ? 0.62 : 0.72), 0);
   return <text x={x} y={y} textAnchor={anchor} fill={fill} fontFamily={diagramFont}
+    stroke={outline} strokeWidth={outline ? 6 : undefined} strokeLinejoin={outline ? 'round' : undefined}
+    paintOrder={outline ? 'stroke' : undefined}
     fontWeight={weight} style={{ fontVariantNumeric: 'tabular-nums' }} fontSize={Math.min(size, width / Math.max(1, ems))}>{text}</text>;
 }
 
@@ -21,10 +24,10 @@ export function Badge({ x, y, text, theme, width = 320, anchor = 'middle' }: {
 }) {
   const badgeWidth = Math.min(width, Math.max(104, Array.from(text).length * 15 + 40));
   const center = x + (anchor === 'start' ? badgeWidth / 2 : anchor === 'end' ? -badgeWidth / 2 : 0);
-  return <g transform={`translate(${center} ${y})`}>
+  return <g data-cosmic-badge="" transform={`translate(${center} ${y})`}>
     <rect x={-badgeWidth / 2} y={-20} width={badgeWidth} height={40} rx={20}
       fill={theme.ink} stroke={theme.secondary} strokeOpacity={0.46} />
-    <Label x={0} y={7} text={text} size={21} width={badgeWidth - 34} fill={theme.secondary} />
+    <Label x={0} y={8} text={text} size={26} width={badgeWidth - 34} fill={theme.secondary} />
   </g>;
 }
 
@@ -108,19 +111,19 @@ export function Body({ body, x, y, r, theme }: {
   const { color, kind } = body;
   const light = body.secondaryColor ?? theme.highlight;
   const transform = `translate(${x} ${y}) scale(${r / 100})`;
-  if (kind === 'probe') return <g transform={`translate(${x} ${y}) scale(${r / 65})`}>
+  if (kind === 'probe') return <g data-celestial-body={kind} transform={`translate(${x} ${y}) scale(${r / 65})`}>
     <ProbeShape fill={color} light={light} dark={theme.ink} />
   </g>;
-  if (kind === 'orbit-ring') return <g transform={transform} fill="none" stroke={color} strokeWidth="5">
+  if (kind === 'orbit-ring') return <g data-celestial-body={kind} transform={transform} fill="none" stroke={color} strokeWidth="5">
     <ellipse rx="100" ry="57" />
     <ellipse rx="76" ry="43" strokeOpacity=".48" strokeDasharray="7 11" />
   </g>;
-  if (kind === 'black-hole') return <g transform={transform}>
+  if (kind === 'black-hole') return <g data-celestial-body={kind} transform={transform}>
     <ellipse rx="140" ry="46" transform="rotate(-16)" fill="none" stroke={color} strokeWidth="8" opacity=".56" />
     <circle r="94" fill={theme.ink} stroke={color} strokeWidth="7" />
     <path d="M-109 29Q-8 68 123 -38" fill="none" stroke={light} strokeWidth="5" opacity=".8" />
   </g>;
-  return <g transform={transform}>
+  return <g data-celestial-body={kind} transform={transform}>
     {kind === 'comet' && <path d="M-275 46Q-140 -92 -28 -82L35 64Q-108 99 -275 46Z"
       fill={color} opacity=".27" />}
     {kind === 'star' && <>
