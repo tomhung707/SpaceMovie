@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-ep02-black-hole",
+  "verifiedAt": "2026-12-09",
+  "sources": [
+    {
+      "id": "SRC-NASA-BH",
+      "publisher": "NASA Science",
+      "title": "Black Holes",
+      "url": "https://science.nasa.gov/universe/black-holes/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Black holes concentrate enormous mass into a compact region where gravity prevents even light from escaping beyond the event horizon",
+        "Event horizon is a boundary of no return, not a solid surface"
+      ]
+    },
+    {
+      "id": "SRC-NASA-CLOSE-BH",
+      "publisher": "NASA Science",
+      "title": "What Happens When Something Gets Too Close to a Black Hole?",
+      "url": "https://science.nasa.gov/universe/what-happens-when-something-gets-too-close-to-a-black-hole/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Tidal forces (differential gravity between near and far sides) stretch infalling matter into thin strands (spaghettification)",
+        "Stellar-mass black holes exert destructive tidal forces outside the event horizon, whereas supermassive black holes have gentler tidal forces at the horizon",
+        "Gravitational time dilation causes an outside observer to see an infalling object slow down and fade near the horizon while proper time feels normal to the traveler"
+      ]
+    }
+  ]
+}

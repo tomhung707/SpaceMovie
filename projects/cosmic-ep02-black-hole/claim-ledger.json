@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-ep02-black-hole",
+  "claims": [
+    {
+      "id": "BH-01",
+      "statement": "Kịch bản một người hoặc tàu thăm dò rơi vào hố đen là giả định mô phỏng theo Thuyết Tương đối rộng để giải thích lực hấp dẫn cực hạn.",
+      "category": "thought-experiment-premise",
+      "sourceIds": ["SRC-NASA-CLOSE-BH"],
+      "sourceUrls": ["https://science.nasa.gov/universe/what-happens-when-something-gets-too-close-to-a-black-hole/"],
+      "applicabilityConditions": "Mô hình lý thuyết cho một vật thể thử nghiệm rơi tự do hướng tâm; chưa tính bức xạ đĩa bồi tụ thực tế quanh hố đen đang hoạt động.",
+      "confidence": "certain-framing",
+      "shotIds": ["s01_hook", "s07_payoff"]
+    },
+    {
+      "id": "BH-02",
+      "statement": "Hố đen tập trung khối lượng cực lớn vào vùng không gian rất nhỏ, làm không-thời gian xung quanh bị uốn cong mạnh.",
+      "category": "scientific-fact",
+      "sourceIds": ["SRC-NASA-BH"],
+      "sourceUrls": ["https://science.nasa.gov/universe/black-holes/"],
+      "applicabilityConditions": "Đặc trưng chung của mọi hố đen không gian từ khối lượng sao đến siêu khối lượng.",
+      "confidence": "high",
+      "shotIds": ["s02_gravity_warp"]
+    },
+    {
+      "id": "BH-03",
+      "statement": "Chân trời sự kiện là ranh giới không thể quay đầu, không phải bề mặt vật chất rắn; vượt qua ranh giới này thì ngay cả ánh sáng cũng không thoát ra được.",
+      "category": "scientific-fact",
+      "sourceIds": ["SRC-NASA-BH", "SRC-NASA-CLOSE-BH"],
+      "sourceUrls": [
+        "https://science.nasa.gov/universe/black-holes/",
+        "https://science.nasa.gov/universe/what-happens-when-something-gets-too-close-to-a-black-hole/"
+      ],
+      "applicabilityConditions": "Vận tốc thoát vượt quá tốc độ ánh sáng c ở bên trong chân trời sự kiện.",
+      "confidence": "high",
+      "shotIds": ["s02_gravity_warp", "s03_event_horizon", "s07_payoff"]
+    },
+    {
+      "id": "BH-04",
+      "statement": "Do giãn nở thời gian bởi hấp dẫn và dịch chuyển đỏ ánh sáng, người quan sát từ xa thấy vật rơi vào chậm dần và mờ đi gần chân trời sự kiện, trong khi người rơi cảm nhận thời gian trôi bình thường.",
+      "category": "scientific-fact",
+      "sourceIds": ["SRC-NASA-CLOSE-BH"],
+      "sourceUrls": ["https://science.nasa.gov/universe/what-happens-when-something-gets-too-close-to-a-black-hole/"],
+      "applicabilityConditions": "Khác biệt hệ quy chiếu giữa người quan sát ở xa và vật rơi tự do.",
+      "confidence": "high",
+      "shotIds": ["s01_hook", "s04_time_dilation"]
+    },
+    {
+      "id": "BH-05",
+      "statement": "Chênh lệch lực hấp dẫn giữa phần gần và phần xa hố đen tạo ra lực thủy triều kéo giãn vật thể theo phương hướng tâm (spaghettification).",
+      "category": "scientific-fact",
+      "sourceIds": ["SRC-NASA-CLOSE-BH"],
+      "sourceUrls": ["https://science.nasa.gov/universe/what-happens-when-something-gets-too-close-to-a-black-hole/"],
+      "applicabilityConditions": "Mức độ kéo giãn phụ thuộc vào độ dốc trường hấp dẫn theo bán kính.",
+      "confidence": "high",
+      "shotIds": ["s05_tidal_stretch", "s07_payoff"]
+    },
+    {
+      "id": "BH-06",
+      "statement": "Ở hố đen khối lượng sao, lực thủy triều đủ mạnh để xé rách vật thể trước khi chạm chân trời sự kiện; ở hố đen siêu khối lượng, lực thủy triều tại chân trời yếu hơn nên vật thể có thể vượt qua trước khi bị kéo giãn sâu bên trong.",
+      "category": "scientific-fact",
+      "sourceIds": ["SRC-NASA-CLOSE-BH"],
+      "sourceUrls": ["https://science.nasa.gov/universe/what-happens-when-something-gets-too-close-to-a-black-hole/"],
+      "applicabilityConditions": "Phụ thuộc vào bán kính chân trời sự kiện tỉ lệ thuận với khối lượng hố đen.",
+      "confidence": "high",
+      "shotIds": ["s06_mass_difference", "s07_payoff"]
+    }
+  ]
+}

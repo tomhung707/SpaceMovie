@@ -11,7 +11,6 @@
       "httpStatus": 200,
       "factsSupported": [
         "Sun average distance from Earth ~149.6 million km (1 AU)",
-        "Sun diameter ~1.39 million km (~109 times Earth diameter)",
         "Sun as primary radiative light and heat source for Solar System"
       ]
     },
@@ -22,8 +21,7 @@
       "url": "https://science.nasa.gov/earth/facts/",
       "httpStatus": 200,
       "factsSupported": [
-        "Sunlight travel time from Sun to Earth ~8 minutes 20 seconds on average",
-        "Earth diameter ~12,742 km and average orbital distance 149.6 million km"
+        "Sunlight takes about 8 minutes 20 seconds on average to travel ~149.6 million km from Sun to Earth"
       ]
     },
     {
@@ -33,8 +31,7 @@
       "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
       "httpStatus": 200,
       "factsSupported": [
-        "Mean orbital velocity of Earth around Sun: 29.78 km/s",
-        "Equatorial radius / volumetric dimensions"
+        "Mean orbital velocity of Earth around Sun: 29.78 km/s"
       ]
     },
     {
@@ -58,13 +55,23 @@
       ]
     },
     {
+      "id": "SRC-NSIDC-SEAICE",
+      "publisher": "National Snow and Ice Data Center (NSIDC)",
+      "title": "Why Sea Ice Matters",
+      "url": "https://nsidc.org/learn/parts-cryosphere/sea-ice/why-sea-ice-matters",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Sea ice acts as an insulating barrier between relatively warm ocean water and frigid overlying atmosphere, restricting upward heat loss"
+      ]
+    },
+    {
       "id": "SRC-NOAA-VENTS",
       "publisher": "NOAA National Ocean Service",
       "title": "What is a hydrothermal vent?",
       "url": "https://oceanservice.noaa.gov/facts/vents.html",
       "httpStatus": 200,
       "factsSupported": [
-        "Deep ocean hydrothermal vents release superheated mineral-rich fluids heated by subsurface geothermal activity"
+        "Deep ocean hydrothermal vents release mineral-rich fluids heated by subsurface geothermal activity in pitch-black depths"
       ]
     },
     {
@@ -74,7 +81,7 @@
       "url": "https://oceanservice.noaa.gov/facts/chemosynthesis.html",
       "httpStatus": 200,
       "factsSupported": [
-        "Chemosynthetic bacteria use chemical energy from vent minerals (such as hydrogen sulfide) instead of sunlight to support deep-sea ecosystems"
+        "Chemosynthetic bacteria use chemical energy from chemical reactions (such as oxidizing hydrogen sulfide) rather than sunlight to produce organic food"
       ]
     }
   ]

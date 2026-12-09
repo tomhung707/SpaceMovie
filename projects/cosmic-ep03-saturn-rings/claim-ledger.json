@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-ep03-saturn-rings",
+  "claims": [
+    {
+      "id": "SR-01",
+      "statement": "Vành đai Sao Thổ không phải đĩa vật chất liền khối mà gồm hàng tỷ mảnh băng và đá nhỏ phủ bụi chuyển động quanh hành tinh.",
+      "category": "scientific-fact",
+      "sourceIds": ["SRC-NASA-SATURN"],
+      "sourceUrls": ["https://science.nasa.gov/saturn/facts/"],
+      "applicabilityConditions": "Kích thước hạt và mảnh dao động từ hạt bụi siêu nhỏ đến khối cỡ ngôi nhà hoặc ngọn núi nhỏ.",
+      "confidence": "high",
+      "shotIds": ["s01_hook", "s02_composition"]
+    },
+    {
+      "id": "SR-02",
+      "statement": "Các nhà khoa học cho rằng vành đai hình thành từ xác sao chổi, tiểu hành tinh hoặc mặt trăng băng bị lực hấp dẫn mạnh của Sao Thổ xé vụn khi tiến vào quá gần (vượt giới hạn thủy triều).",
+      "category": "scientific-fact",
+      "sourceIds": ["SRC-NASA-SATURN"],
+      "sourceUrls": ["https://science.nasa.gov/saturn/facts/"],
+      "applicabilityConditions": "Giả thuyết khoa học được NASA hậu thuẫn từ dữ liệu quan sát tàu Cassini.",
+      "confidence": "high",
+      "shotIds": ["s03_tidal_breakup", "s06_payoff"]
+    },
+    {
+      "id": "SR-03",
+      "statement": "Chuyển động quay theo quỹ đạo giúp các mảnh băng đá duy trì vành phẳng quanh xích đạo thay vì rơi thẳng xuống hành tinh.",
+      "category": "scientific-fact",
+      "sourceIds": ["SRC-NASA-SATURN"],
+      "sourceUrls": ["https://science.nasa.gov/saturn/facts/"],
+      "applicabilityConditions": "Cân bằng giữa lực hấp dẫn hướng tâm và vận tốc quỹ đạo.",
+      "confidence": "high",
+      "shotIds": ["s04_orbit_disk"]
+    },
+    {
+      "id": "SR-04",
+      "statement": "Các mặt trăng nhỏ (như mặt trăng chăn cừu và Enceladus) giúp tạo khoảng trống, giữ ranh giới và tiếp tục bổ sung vật chất băng cho một số vành ngoài.",
+      "category": "scientific-fact",
+      "sourceIds": ["SRC-NASA-SATURN"],
+      "sourceUrls": ["https://science.nasa.gov/saturn/facts/"],
+      "applicabilityConditions": "Quan sát trực tiếp từ sứ mệnh Cassini.",
+      "confidence": "high",
+      "shotIds": ["s05_shepherd_moons", "s06_payoff"]
+    }
+  ]
+}

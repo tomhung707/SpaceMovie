@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-ep04-venus-heat",
+  "verifiedAt": "2026-12-09",
+  "sources": [
+    {
+      "id": "SRC-NASA-VENUS",
+      "publisher": "NASA Science",
+      "title": "Venus Facts",
+      "url": "https://science.nasa.gov/venus/facts/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Venus is the hottest planet in the solar system despite being second from the Sun",
+        "Venus surface temperature is around 464-467 degrees Celsius (hot enough to melt lead)",
+        "Venus has a dense carbon dioxide-rich atmosphere (~96% CO2) and surface pressure ~93 times Earth's, causing a runaway greenhouse effect"
+      ]
+    },
+    {
+      "id": "SRC-NASA-MERCURY",
+      "publisher": "NASA Science",
+      "title": "Mercury Facts",
+      "url": "https://science.nasa.gov/mercury/facts/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Mercury is the closest planet to the Sun",
+        "Mercury has only an extremely thin exosphere instead of a thick heat-trapping atmosphere, so heat escapes rapidly on its night side"
+      ]
+    }
+  ]
+}

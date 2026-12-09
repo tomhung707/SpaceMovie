@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-ep04-venus-heat",
+  "claims": [
+    {
+      "id": "VH-01",
+      "statement": "Sao Thủy là hành tinh gần Mặt Trời nhất, nhưng Sao Kim (hành tinh thứ hai) mới là hành tinh nóng nhất Hệ Mặt Trời.",
+      "category": "scientific-fact",
+      "sourceIds": ["SRC-NASA-VENUS", "SRC-NASA-MERCURY"],
+      "sourceUrls": [
+        "https://science.nasa.gov/venus/facts/",
+        "https://science.nasa.gov/mercury/facts/"
+      ],
+      "applicabilityConditions": "So sánh nhiệt độ bề mặt trung bình toàn cầu giữa hai hành tinh.",
+      "confidence": "high",
+      "shotIds": ["s01_hook", "s02_distance_compare"]
+    },
+    {
+      "id": "VH-02",
+      "statement": "Sao Thủy chỉ có tầng ngoại quyển rất mỏng nên không thể giữ nhiệt; phần ban đêm tỏa nhiệt ra không gian rất nhanh.",
+      "category": "scientific-fact",
+      "sourceIds": ["SRC-NASA-MERCURY"],
+      "sourceUrls": ["https://science.nasa.gov/mercury/facts/"],
+      "applicabilityConditions": "Thiếu khí quyển dày khiến biên độ nhiệt ngày-đêm trên Sao Thủy cực lớn.",
+      "confidence": "high",
+      "shotIds": ["s03_mercury_escape"]
+    },
+    {
+      "id": "VH-03",
+      "statement": "Khí quyển Sao Kim cực kỳ dày (áp suất bề mặt gấp khoảng 93 lần Trái Đất) và chứa khoảng 96% khí CO2 gây hiệu ứng nhà kính mất kiểm soát.",
+      "category": "scientific-fact",
+      "sourceIds": ["SRC-NASA-VENUS"],
+      "sourceUrls": ["https://science.nasa.gov/venus/facts/"],
+      "applicabilityConditions": "Bức xạ hồng ngoại phát ra từ bề mặt bị tầng khí CO2 dày hấp thụ và giữ lại.",
+      "confidence": "high",
+      "shotIds": ["s04_venus_greenhouse", "s05_surface_heat"]
+    },
+    {
+      "id": "VH-04",
+      "statement": "Nhiệt độ bề mặt Sao Kim đạt khoảng 465 độ C (khoảng 464–467°C), đủ nóng để làm nóng chảy chì, bất kể ngày hay đêm.",
+      "category": "scientific-fact",
+      "sourceIds": ["SRC-NASA-VENUS"],
+      "sourceUrls": ["https://science.nasa.gov/venus/facts/"],
+      "applicabilityConditions": "Theo số liệu đo đạc hành tinh từ NASA Science.",
+      "confidence": "high",
+      "shotIds": ["s05_surface_heat", "s06_payoff"]
+    }
+  ]
+}

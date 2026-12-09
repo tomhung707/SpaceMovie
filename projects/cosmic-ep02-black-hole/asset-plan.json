@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-ep02-black-hole",
+  "stylePack": "cosmic-explainer-v1",
+  "reusedTemplates": [
+    "starfield-hook",
+    "gravity-well",
+    "orbit-diagram",
+    "light-travel",
+    "scale-compare",
+    "cutaway-layers",
+    "timeline-sweep"
+  ],
+  "newTemplatesRequired": [],
+  "reusedVisualAssets": [
+    "cosmic-explainer-v1",
+    "cosmic-vector-v1",
+    "cosmic-probe",
+    "deep-space",
+    "gravity-grid",
+    "solar-orbit",
+    "planetary-scale"
+  ],
+  "newVisualAssetsRequired": [],
+  "reusedAudioAssets": [
+    "narrator-vi-explainer",
+    "deep-space-bed",
+    "cosmic-curiosity-bed",
+    "cosmic-whoosh",
+    "cosmic-impact-soft",
+    "cosmic-orbit-chime",
+    "cosmic-scale-ping",
+    "cosmic-pop"
+  ],
+  "newAudioAssetsRequired": [],
+  "notes": "100% declarative reuse of existing cosmic-explainer-v1 templates, registries, and audio assets."
+}

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-ep03-saturn-rings",
+  "status": "prepared-not-rendered",
+  "stylePack": "cosmic-explainer-v1",
+  "reusedTemplates": [
+    "starfield-hook",
+    "scale-compare",
+    "gravity-well",
+    "orbit-diagram",
+    "reflected-sunlight",
+    "timeline-sweep"
+  ],
+  "newTemplatesRequired": [],
+  "reusedVisualAssets": ["cosmic-explainer-v1", "cosmic-vector-v1", "cosmic-probe", "deep-space", "solar-orbit", "gravity-grid", "planetary-scale"],
+  "newVisualAssetsRequired": [],
+  "reusedAudioAssets": ["narrator-vi-explainer", "deep-space-bed", "cosmic-curiosity-bed", "cosmic-whoosh", "cosmic-pop", "cosmic-orbit-chime", "cosmic-scale-ping"],
+  "newAudioAssetsRequired": []
+}
