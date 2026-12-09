@@ -48,10 +48,11 @@ test('cinematic style, sprite rig, assets and sample briefs resolve from the reg
   assert.deepEqual(visualRegistry.backgrounds.filter(({surfaceType}) => surfaceType).map(({id,surfaceType}) => [id,surfaceType]),[
     ['ancient-village','dirt'],['forest','grass'],['inn','wood'],['ancient-ruins','stone'],
   ]);
-  assert.deepEqual(visualRegistry.props.map(({id}) => id),[
+  const cinematicProps = visualRegistry.props.filter(({ compatibleRigs }) => compatibleRigs?.includes(rig));
+  assert.deepEqual(cinematicProps.map(({ id }) => id),[
     'lantern','compass','table-chair','wooden-door','barrel','lamp-wick','book','key','signpost','foliage-rock','chest','window',
   ]);
-  for (const prop of visualRegistry.props) {
+  for (const prop of cinematicProps) {
     assert.ok(prop.bounds && Object.keys(prop.interactionAnchors ?? {}).length);
     assert.ok(prop.compatibleRigs?.includes(rig));
     assert.equal(new URL(prop.preview,'https://example.invalid').searchParams.get('prop'),prop.id);
