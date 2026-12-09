@@ -12,7 +12,8 @@
       "license": "ORIGINAL-SYNTH",
       "preview": "public/sfx/footstep.wav",
       "compatibleRigs": [
-        "stickman-v1"
+        "stickman-v1",
+        "hd2d-sprite-v1"
       ]
     },
     {
@@ -26,7 +27,8 @@
       "license": "ORIGINAL-SYNTH",
       "preview": "public/sfx/success.wav",
       "compatibleRigs": [
-        "stickman-v1"
+        "stickman-v1",
+        "hd2d-sprite-v1"
       ]
     },
     {
@@ -45,7 +47,8 @@
       "license": "ORIGINAL-INTERNAL",
       "preview": "public/sfx/footstep-dirt.wav",
       "compatibleRigs": [
-        "stickman-v1"
+        "stickman-v1",
+        "hd2d-sprite-v1"
       ]
     },
     {
@@ -64,7 +67,8 @@
       "license": "ORIGINAL-INTERNAL",
       "preview": "public/sfx/footstep-wood.wav",
       "compatibleRigs": [
-        "stickman-v1"
+        "stickman-v1",
+        "hd2d-sprite-v1"
       ]
     },
     {
@@ -83,7 +87,8 @@
       "license": "ORIGINAL-INTERNAL",
       "preview": "public/sfx/footstep-grass.wav",
       "compatibleRigs": [
-        "stickman-v1"
+        "stickman-v1",
+        "hd2d-sprite-v1"
       ]
     },
     {
@@ -102,7 +107,8 @@
       "license": "ORIGINAL-INTERNAL",
       "preview": "public/sfx/footstep-stone.wav",
       "compatibleRigs": [
-        "stickman-v1"
+        "stickman-v1",
+        "hd2d-sprite-v1"
       ]
     },
     {
@@ -120,7 +126,8 @@
       "license": "ORIGINAL-INTERNAL",
       "preview": "public/sfx/wooden-door.wav",
       "compatibleRigs": [
-        "stickman-v1"
+        "stickman-v1",
+        "hd2d-sprite-v1"
       ]
     },
     {
@@ -138,7 +145,8 @@
       "license": "ORIGINAL-INTERNAL",
       "preview": "public/sfx/cloth.wav",
       "compatibleRigs": [
-        "stickman-v1"
+        "stickman-v1",
+        "hd2d-sprite-v1"
       ]
     },
     {
@@ -149,14 +157,15 @@
       "defaultVolume": 0.55,
       "spatialDefault": {
         "pan": -0.08,
-        "distance": 1.0
+        "distance": 1
       },
       "version": "1.0.0",
       "source": "scripts/audio/make_cinematic_assets.py",
       "license": "ORIGINAL-INTERNAL",
       "preview": "public/sfx/object-pick.wav",
       "compatibleRigs": [
-        "stickman-v1"
+        "stickman-v1",
+        "hd2d-sprite-v1"
       ]
     },
     {
@@ -167,14 +176,15 @@
       "defaultVolume": 0.58,
       "spatialDefault": {
         "pan": 0.08,
-        "distance": 1.0
+        "distance": 1
       },
       "version": "1.0.0",
       "source": "scripts/audio/make_cinematic_assets.py",
       "license": "ORIGINAL-INTERNAL",
       "preview": "public/sfx/object-place.wav",
       "compatibleRigs": [
-        "stickman-v1"
+        "stickman-v1",
+        "hd2d-sprite-v1"
       ]
     },
     {
@@ -192,7 +202,8 @@
       "license": "ORIGINAL-INTERNAL",
       "preview": "public/sfx/wind.wav",
       "compatibleRigs": [
-        "stickman-v1"
+        "stickman-v1",
+        "hd2d-sprite-v1"
       ]
     },
     {
@@ -210,7 +221,8 @@
       "license": "ORIGINAL-INTERNAL",
       "preview": "public/sfx/rain.wav",
       "compatibleRigs": [
-        "stickman-v1"
+        "stickman-v1",
+        "hd2d-sprite-v1"
       ]
     },
     {
@@ -228,7 +240,8 @@
       "license": "ORIGINAL-INTERNAL",
       "preview": "public/sfx/fire.wav",
       "compatibleRigs": [
-        "stickman-v1"
+        "stickman-v1",
+        "hd2d-sprite-v1"
       ]
     },
     {
@@ -239,14 +252,15 @@
       "defaultVolume": 0.48,
       "spatialDefault": {
         "pan": -0.15,
-        "distance": 3.0
+        "distance": 3
       },
       "version": "1.0.0",
       "source": "scripts/audio/make_cinematic_assets.py",
       "license": "ORIGINAL-INTERNAL",
       "preview": "public/sfx/night-insects.wav",
       "compatibleRigs": [
-        "stickman-v1"
+        "stickman-v1",
+        "hd2d-sprite-v1"
       ]
     },
     {
@@ -264,7 +278,8 @@
       "license": "ORIGINAL-INTERNAL",
       "preview": "public/sfx/thunder.wav",
       "compatibleRigs": [
-        "stickman-v1"
+        "stickman-v1",
+        "hd2d-sprite-v1"
       ]
     },
     {
@@ -282,7 +297,8 @@
       "license": "ORIGINAL-INTERNAL",
       "preview": "public/sfx/reveal-sting.wav",
       "compatibleRigs": [
-        "stickman-v1"
+        "stickman-v1",
+        "hd2d-sprite-v1"
       ]
     },
     {
@@ -300,7 +316,8 @@
       "license": "ORIGINAL-INTERNAL",
       "preview": "public/sfx/tension-drone.wav",
       "compatibleRigs": [
-        "stickman-v1"
+        "stickman-v1",
+        "hd2d-sprite-v1"
       ]
     },
     {
@@ -318,7 +335,8 @@
       "license": "ORIGINAL-INTERNAL",
       "preview": "public/sfx/cinematic-impact.wav",
       "compatibleRigs": [
-        "stickman-v1"
+        "stickman-v1",
+        "hd2d-sprite-v1"
       ]
     }
   ],
@@ -333,7 +351,8 @@
       "license": "Apache-2.0",
       "preview": "https://huggingface.co/spaces/pnnbao-ump/VieNeu-TTS-v3-Turbo",
       "compatibleRigs": [
-        "stickman-v1"
+        "stickman-v1",
+        "hd2d-sprite-v1"
       ]
     },
     {
@@ -358,7 +377,8 @@
       "license": "Apache-2.0",
       "preview": "https://huggingface.co/spaces/pnnbao-ump/VieNeu-TTS-v3-Turbo",
       "compatibleRigs": [
-        "stickman-v1"
+        "stickman-v1",
+        "hd2d-sprite-v1"
       ],
       "notes": "Production preset based on a bundled VieNeu voice. Registry license identifies the model distribution."
     },
@@ -378,7 +398,8 @@
       "license": "Apache-2.0",
       "preview": "https://huggingface.co/spaces/pnnbao-ump/VieNeu-TTS-v3-Turbo",
       "compatibleRigs": [
-        "stickman-v1"
+        "stickman-v1",
+        "hd2d-sprite-v1"
       ],
       "notes": "Production preset based on a bundled VieNeu voice. Registry license identifies the model distribution."
     },
@@ -398,7 +419,8 @@
       "license": "Apache-2.0",
       "preview": "https://huggingface.co/spaces/pnnbao-ump/VieNeu-TTS-v3-Turbo",
       "compatibleRigs": [
-        "stickman-v1"
+        "stickman-v1",
+        "hd2d-sprite-v1"
       ],
       "notes": "Production preset based on a bundled VieNeu voice. Registry license identifies the model distribution."
     },
@@ -418,7 +440,8 @@
       "license": "Apache-2.0",
       "preview": "https://huggingface.co/spaces/pnnbao-ump/VieNeu-TTS-v3-Turbo",
       "compatibleRigs": [
-        "stickman-v1"
+        "stickman-v1",
+        "hd2d-sprite-v1"
       ],
       "notes": "Production preset based on a bundled VieNeu voice. Registry license identifies the model distribution."
     }
@@ -434,7 +457,8 @@
       "license": "ORIGINAL-SYNTH",
       "preview": "public/sfx/calm-pulse-bgm.wav",
       "compatibleRigs": [
-        "stickman-v1"
+        "stickman-v1",
+        "hd2d-sprite-v1"
       ]
     },
     {
@@ -450,7 +474,8 @@
       "license": "ORIGINAL-INTERNAL",
       "preview": "public/bgm/mystery-intro-score.wav",
       "compatibleRigs": [
-        "stickman-v1"
+        "stickman-v1",
+        "hd2d-sprite-v1"
       ]
     },
     {
@@ -466,7 +491,8 @@
       "license": "ORIGINAL-INTERNAL",
       "preview": "public/bgm/lantern-tension-score.wav",
       "compatibleRigs": [
-        "stickman-v1"
+        "stickman-v1",
+        "hd2d-sprite-v1"
       ]
     },
     {
@@ -482,7 +508,8 @@
       "license": "ORIGINAL-INTERNAL",
       "preview": "public/bgm/revelation-outro-score.wav",
       "compatibleRigs": [
-        "stickman-v1"
+        "stickman-v1",
+        "hd2d-sprite-v1"
       ]
     }
   ],
@@ -498,7 +525,8 @@
       "license": "ORIGINAL-INTERNAL",
       "preview": "public/ambience/night-village-ambience.wav",
       "compatibleRigs": [
-        "stickman-v1"
+        "stickman-v1",
+        "hd2d-sprite-v1"
       ]
     },
     {
@@ -512,7 +540,8 @@
       "license": "ORIGINAL-INTERNAL",
       "preview": "public/ambience/forest-wind-ambience.wav",
       "compatibleRigs": [
-        "stickman-v1"
+        "stickman-v1",
+        "hd2d-sprite-v1"
       ]
     },
     {
@@ -526,7 +555,8 @@
       "license": "ORIGINAL-INTERNAL",
       "preview": "public/ambience/inn-hearth-ambience.wav",
       "compatibleRigs": [
-        "stickman-v1"
+        "stickman-v1",
+        "hd2d-sprite-v1"
       ]
     }
   ]

@@ -19,8 +19,8 @@ export const cinematicPixelV1 = StylePackSchema.parse({
   svgFilters: {},
   hd2d: {},
   captionDefaults: {
-    fontFamily: 'Georgia, serif', fontSize: 48, color: '#FFF5DB',
-    highlight: '#FFD166', outline: '#0E1420', outlineWidth: 3,
+    fontFamily: "'Segoe UI', 'Noto Sans', Arial, sans-serif", fontSize: 40, color: '#FFF5DB',
+    highlight: '#FFD166', outline: '#0E1420', outlineWidth: 2,
   },
   tags: ['pixel-art', 'diorama', 'cinematic'],
 });
