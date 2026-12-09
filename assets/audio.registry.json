@@ -1082,6 +1082,292 @@
         "dramatic-shift"
       ],
       "notes": "Warm sub-pulse for a dramatic reveal."
+    },
+    {
+      "id": "tomhung-float",
+      "path": "sfx/tomhung-float.wav",
+      "durationMs": 420,
+      "category": "cinematic",
+      "defaultVolume": 0.2,
+      "spatialDefault": {
+        "pan": 0,
+        "distance": 1
+      },
+      "version": "1.0.0",
+      "source": "scripts/audio/make_tomhung_sfx.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/sfx/tomhung-float.wav",
+      "compatibleRigs": [
+        "cosmic-motion-v1"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio).",
+      "libraryGroup": "TomHưng Cosmic Host",
+      "tags": [
+        "tomhung",
+        "float"
+      ],
+      "notes": "Soft air lift for intentional weightlessness."
+    },
+    {
+      "id": "tomhung-jump",
+      "path": "sfx/tomhung-jump.wav",
+      "durationMs": 280,
+      "category": "foley",
+      "defaultVolume": 0.26,
+      "spatialDefault": {
+        "pan": 0,
+        "distance": 1
+      },
+      "version": "1.0.0",
+      "source": "scripts/audio/make_tomhung_sfx.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/sfx/tomhung-jump.wav",
+      "compatibleRigs": [
+        "cosmic-motion-v1"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio).",
+      "libraryGroup": "TomHưng Cosmic Host",
+      "tags": [
+        "tomhung",
+        "jump"
+      ],
+      "notes": "Rising takeoff with the Phase 6B cloth transient."
+    },
+    {
+      "id": "tomhung-land",
+      "path": "sfx/tomhung-land.wav",
+      "durationMs": 230,
+      "category": "foley",
+      "defaultVolume": 0.28,
+      "spatialDefault": {
+        "pan": 0,
+        "distance": 1
+      },
+      "version": "1.0.0",
+      "source": "scripts/audio/make_tomhung_sfx.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/sfx/tomhung-land.wav",
+      "compatibleRigs": [
+        "cosmic-motion-v1"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio).",
+      "libraryGroup": "TomHưng Cosmic Host",
+      "tags": [
+        "tomhung",
+        "land"
+      ],
+      "notes": "Muted landing with the Phase 6B stone footstep transient."
+    },
+    {
+      "id": "tomhung-flyby",
+      "path": "sfx/tomhung-flyby.wav",
+      "durationMs": 480,
+      "category": "cinematic",
+      "defaultVolume": 0.24,
+      "spatialDefault": {
+        "pan": 0,
+        "distance": 1
+      },
+      "version": "1.0.0",
+      "source": "scripts/audio/make_tomhung_sfx.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/sfx/tomhung-flyby.wav",
+      "compatibleRigs": [
+        "cosmic-motion-v1"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio).",
+      "libraryGroup": "TomHưng Cosmic Host",
+      "tags": [
+        "tomhung",
+        "flyby"
+      ],
+      "notes": "Short lateral air pass for a fast cosmic flyby."
+    },
+    {
+      "id": "tomhung-appear",
+      "path": "sfx/tomhung-appear.wav",
+      "durationMs": 370,
+      "category": "ui-sting",
+      "defaultVolume": 0.25,
+      "spatialDefault": {
+        "pan": 0,
+        "distance": 1
+      },
+      "version": "1.0.0",
+      "source": "scripts/audio/make_tomhung_sfx.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/sfx/tomhung-appear.wav",
+      "compatibleRigs": [
+        "cosmic-motion-v1"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio).",
+      "libraryGroup": "TomHưng Cosmic Host",
+      "tags": [
+        "tomhung",
+        "appear"
+      ],
+      "notes": "Two soft bells for a character entrance."
+    },
+    {
+      "id": "tomhung-surprise",
+      "path": "sfx/tomhung-surprise.wav",
+      "durationMs": 310,
+      "category": "ui-sting",
+      "defaultVolume": 0.24,
+      "spatialDefault": {
+        "pan": 0,
+        "distance": 1
+      },
+      "version": "1.0.0",
+      "source": "scripts/audio/make_tomhung_sfx.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/sfx/tomhung-surprise.wav",
+      "compatibleRigs": [
+        "cosmic-motion-v1"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio).",
+      "libraryGroup": "TomHưng Cosmic Host",
+      "tags": [
+        "tomhung",
+        "surprise"
+      ],
+      "notes": "Short pitch lift for a surprised expression."
+    },
+    {
+      "id": "tomhung-interact",
+      "path": "sfx/tomhung-interact.wav",
+      "durationMs": 200,
+      "category": "foley",
+      "defaultVolume": 0.23,
+      "spatialDefault": {
+        "pan": 0,
+        "distance": 1
+      },
+      "version": "1.0.0",
+      "source": "scripts/audio/make_tomhung_sfx.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/sfx/tomhung-interact.wav",
+      "compatibleRigs": [
+        "cosmic-motion-v1"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio).",
+      "libraryGroup": "TomHưng Cosmic Host",
+      "tags": [
+        "tomhung",
+        "interact"
+      ],
+      "notes": "Light tool handling with the Phase 6B object-pick transient."
+    },
+    {
+      "id": "tomhung-contact",
+      "path": "sfx/tomhung-contact.wav",
+      "durationMs": 140,
+      "category": "foley",
+      "defaultVolume": 0.25,
+      "spatialDefault": {
+        "pan": 0,
+        "distance": 1
+      },
+      "version": "1.0.0",
+      "source": "scripts/audio/make_tomhung_sfx.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/sfx/tomhung-contact.wav",
+      "compatibleRigs": [
+        "cosmic-motion-v1"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio).",
+      "libraryGroup": "TomHưng Cosmic Host",
+      "tags": [
+        "tomhung",
+        "contact"
+      ],
+      "notes": "Compact contact tick with the Phase 6B object-place transient."
+    },
+    {
+      "id": "tomhung-crown-bounce",
+      "path": "sfx/tomhung-crown-bounce.wav",
+      "durationMs": 325,
+      "category": "ui-sting",
+      "defaultVolume": 0.21,
+      "spatialDefault": {
+        "pan": 0,
+        "distance": 1
+      },
+      "version": "1.0.0",
+      "source": "scripts/audio/make_tomhung_sfx.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/sfx/tomhung-crown-bounce.wav",
+      "compatibleRigs": [
+        "cosmic-motion-v1"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio).",
+      "libraryGroup": "TomHưng Cosmic Host",
+      "tags": [
+        "tomhung",
+        "crown-bounce"
+      ],
+      "notes": "Soft two-tone bounce for the crown."
+    },
+    {
+      "id": "tomhung-science-reveal",
+      "path": "sfx/tomhung-science-reveal.wav",
+      "durationMs": 610,
+      "category": "ui-sting",
+      "defaultVolume": 0.27,
+      "spatialDefault": {
+        "pan": 0,
+        "distance": 1
+      },
+      "version": "1.0.0",
+      "source": "scripts/audio/make_tomhung_sfx.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/sfx/tomhung-science-reveal.wav",
+      "compatibleRigs": [
+        "cosmic-motion-v1"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio).",
+      "libraryGroup": "TomHưng Cosmic Host",
+      "tags": [
+        "tomhung",
+        "science-reveal"
+      ],
+      "notes": "Three soft rising notes for a science reveal."
+    },
+    {
+      "id": "tomhung-brand-signature",
+      "path": "sfx/tomhung-brand-signature.wav",
+      "durationMs": 900,
+      "category": "ui-sting",
+      "defaultVolume": 0.36,
+      "spatialDefault": {
+        "pan": 0,
+        "distance": 1
+      },
+      "version": "1.0.0",
+      "source": "scripts/audio/make_tomhung_sfx.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/sfx/tomhung-brand-signature.wav",
+      "compatibleRigs": [
+        "cosmic-motion-v1"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio).",
+      "libraryGroup": "TomHưng Cosmic Host",
+      "tags": [
+        "tomhung",
+        "brand-signature"
+      ],
+      "notes": "Original E5–G5–C6 cosmic host signature with a C5 tail."
     }
   ],
   "voices": [
