@@ -1,0 +1,182 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import test from 'node:test';
+import { AudioRegistrySchema } from '../../contracts/registry.schema.ts';
+import { CompiledTimelineSchema, type CompiledTimeline, type ContinuousAudioSpan } from '../../contracts/timeline.schema.ts';
+import { root } from '../../src/audio/local-runtime.ts';
+import { buildCinematicPlan, buildDuckedMasterGraph, buildTrackGraph, cinematicTracks, duckingKeyframes } from '../../src/audio/mix/cinematic.ts';
+import { measureLoopSeam } from '../../src/audio/mix/master-qc.ts';
+import { formatSubtitles, subtitleCues } from '../../src/audio/subtitles/export.ts';
+import { loadAudioRegistry, resolveVoice, restorePronunciation } from '../../src/audio/tts/voices.ts';
+
+const registry = AudioRegistrySchema.parse(JSON.parse(await fs.readFile(path.join(root, 'assets/audio.registry.json'), 'utf8')));
+const publicDir = path.join(root, 'public');
+
+function span(id: string, assetId: string, track: 'ambience' | 'score', start: number, end: number): ContinuousAudioSpan {
+  return {
+    id, assetId, track, globalStartFrame: start, globalEndFrame: end,
+    volume: 0.4, fadeInFrames: 12, fadeOutFrames: 12,
+  };
+}
+
+function timeline() {
+  const common = {
+    background: 'room', character: 'minh', motion: 'walk', expression: 'neutral',
+    camera: 'static', seed: 42, contactEvents: [], captions: [],
+  };
+  const token = (text: string, startMs: number, endMs: number, offset: number) => {
+    const startFrame = Math.round(startMs * 0.03);
+    const endFrame = Math.max(startFrame + 1, Math.round(endMs * 0.03));
+    return {
+      text, startMs, endMs, startFrame, endFrame, timestampMs: startMs, confidence: null,
+      globalStartFrame: offset + startFrame, globalEndFrame: offset + endFrame,
+    };
+  };
+  return CompiledTimelineSchema.parse({
+    schemaVersion: '2.0', briefId: 'test-audio', title: 'Âm thanh', width: 1920, height: 1080,
+    fps: 30, totalFrames: 125, totalDurationMs: 4167, style: 'stickman-original-v1', timingSource: 'aligned-vo',
+    captionStyle: { fontFamily: 'Arial', fontSize: 68, color: '#FFFFFF', highlight: '#FFFFFF', outline: '#000000', outlineWidth: 4 },
+    shots: [
+      {
+        ...common, id: 's1', index: 0, localDurationFrames: 62, globalStartFrame: 0, globalEndFrame: 62,
+        transitionIn: { type: 'cut', overlapFrames: 0 }, audioCues: { surface: 'wood' },
+        captions: [
+          token('Vọng Nguyệt,', 91, 430, 0), token('một ngôi làng', 451, 800, 0),
+          token('ở phía bên kia sông.', 820, 1450, 0), token(' ', 1470, 1510, 0),
+          token('Chờ tôi!', 1790, 2010, 0),
+        ],
+        contactEvents: [{ type: 'footstep', localFrame: 18, intensity: 0.65 }],
+      },
+      {
+        ...common, id: 's2', index: 1, localDurationFrames: 68, globalStartFrame: 57, globalEndFrame: 125,
+        transitionIn: { type: 'fade', overlapFrames: 5 }, captions: [token('Về thôi!', 50, 800, 57)],
+      },
+    ],
+    voSpans: [
+      { shotId: 's1', globalStartFrame: 3, globalEndFrame: 33, durationFrames: 30, track: 'narration', audioPath: 'audio/vo/n.wav' },
+      { shotId: 's2', globalStartFrame: 58, globalEndFrame: 84, durationFrames: 26, track: 'dialogue', audioPath: 'audio/vo/d.wav' },
+    ],
+    sfxCues: [
+      { id: 'step', type: 'footstep', sfxAssetId: 'footstep', shotId: 's1', localFrame: 18, globalFrame: 18, durationFrames: 4, source: 'motion-contact', volume: 0.65, spatial: { pan: -0.5, distance: 4 } },
+      { id: 'reveal', type: 'reveal-sting', sfxAssetId: 'reveal-sting', shotId: 's2', localFrame: 5, globalFrame: 62, durationFrames: 63, source: 'manual-brief', volume: 0.55, track: 'cinematicSfx' },
+    ],
+    ambienceSpans: [
+      span('a1', 'night-village-ambience', 'ambience', 0, 60),
+      span('a2', 'inn-hearth-ambience', 'ambience', 60, 125),
+    ],
+    scoreSpans: [
+      { ...span('m1', 'mystery-intro-score', 'score', 0, 32), chapterId: 'one' },
+      { ...span('m2', 'mystery-intro-score', 'score', 32, 65), chapterId: 'two' },
+      span('m3', 'revelation-outro-score', 'score', 70, 110),
+    ],
+    ducking: { baseGain: 1, duckedGain: 0.3, attackFrames: 3, releaseFrames: 6 },
+  });
+}
+
+test('cinematic Foley, weather, and sting assets are original 48 kHz stereo PCM plus spatial defaults', async () => {
+  const names = [
+    'footstep-dirt', 'footstep-wood', 'footstep-grass', 'footstep-stone', 'wooden-door', 'cloth',
+    'object-pick', 'object-place', 'wind', 'rain', 'fire', 'night-insects',
+    'thunder', 'reveal-sting', 'tension-drone', 'cinematic-impact',
+  ];
+  for (const name of names) {
+    const asset = registry.sfx.find(({ id }) => name === id);
+    assert.ok(asset, name);
+    assert.equal(asset.license, 'ORIGINAL-INTERNAL');
+    assert.ok(asset.version && asset.source && asset.compatibleRigs?.length && asset.spatialDefault, name);
+    const wav = await fs.readFile(path.join(publicDir, asset.path));
+    assert.equal(wav.readUInt16LE(20), 1);
+    assert.equal(wav.readUInt16LE(22), 2);
+    assert.equal(wav.readUInt32LE(24), 48_000);
+    assert.equal(wav.readUInt16LE(34), 16);
+    assert.equal(Math.ceil((wav.length - 44) / 192), asset.durationMs);
+  }
+});
+
+test('all three ambience beds and three extended evolving scores have continuous loop seams', async () => {
+  const expected = new Map([
+    ['night-village-ambience', 'ambience'], ['forest-wind-ambience', 'ambience'], ['inn-hearth-ambience', 'ambience'],
+    ['mystery-intro-score', 'score'], ['lantern-tension-score', 'score'], ['revelation-outro-score', 'score'],
+  ]);
+  for (const [id, role] of expected) {
+    const asset = (role === 'ambience' ? registry.ambience : registry.bgm).find((entry) => id === entry.id);
+    assert.ok(asset, id);
+    assert.equal(asset.trackRole, role);
+    assert.equal(asset.loopable, true);
+    assert.ok(asset.durationMs >= (role === 'ambience' ? 20_000 : 24_000), id);
+    const filename = path.join(publicDir, asset.path);
+    const seam = await measureLoopSeam(filename);
+    assert.ok(seam.pass, JSON.stringify(seam));
+    assert.equal(seam.frames * 1_000 / 48_000, asset.durationMs);
+    if (role === 'score') {
+      const wav = await fs.readFile(filename);
+      const period = 8 * 48_000 * 4;
+      assert.ok(!wav.subarray(44, 44 + period).equals(wav.subarray(44 + period, 44 + 2 * period)), id);
+    }
+  }
+});
+
+test('voice roles, pronunciation and tempo preserve written captions with aligned ranges', async () => {
+  const voices = await loadAudioRegistry(root);
+  const narrator = resolveVoice(voices, 'narrator-vi-cinematic', 'Đến làng Arin, ở Arinland.', {
+    speed: 1.06, punctuationPauses: { commaMs: 250 }, pronunciationMap: { Arin: 'A Rin' },
+  });
+  assert.equal(narrator.role, 'narrator');
+  assert.equal(narrator.input.speed, 1.06);
+  assert.equal(narrator.input.punctuationPauses?.commaMs, 250);
+  assert.equal(narrator.input.punctuationPauses?.sentenceMs, 340);
+  assert.equal(narrator.pronunciation.spoken, 'Đến làng A Rin, ở Arinland.');
+  const actors = ['voice-traveler', 'voice-gatekeeper', 'voice-villager'].map((id) => resolveVoice(voices, id, 'Xin chào.'));
+  assert.ok(actors.every((voice) => voice.role === 'dialogue'));
+  assert.equal(new Set([narrator, ...actors].map((voice) => voice.input.voiceId)).size, 4);
+  const tokens = ['Đến', ' làng', ' A', ' Rin,', ' ở', ' Arinland.'].map((text, index) => ({
+    text, startMs: index * 100, endMs: index * 100 + 90, timestampMs: index * 100, confidence: 0.95,
+  }));
+  const captions = restorePronunciation(tokens, narrator.pronunciation.replacements);
+  assert.deepEqual(captions.map(({ text }) => text), ['Đến', ' làng', ' Arin,', ' ở', ' Arinland.']);
+  assert.equal(captions[2].startMs, 200);
+  assert.equal(captions[2].endMs, 390);
+  assert.equal(resolveVoice(voices, 'Hải Đăng', 'Xin chào.').input.voiceId, 'Hải Đăng');
+});
+
+test('subtitles retain VO milliseconds, wrap by meaning and avoid overlapping timed cues', () => {
+  const data = timeline();
+  const cues = subtitleCues(data, 25);
+  assert.deepEqual(cues[0].lines, ['Vọng Nguyệt, một ngôi', 'làng ở phía bên kia sông.']);
+  assert.equal(cues[0].startMs, 91);
+  assert.ok(cues.every((cue, i) => cue.lines.length <= 2 && cue.lines.every(Boolean) &&
+    cue.startMs < cue.endMs && (i === 0 || cues[i - 1].endMs <= cue.startMs)));
+  assert.equal(cues[1].endMs, 1950);
+  assert.match(formatSubtitles(cues, 'srt'), /^1\n00:00:00,091 --> 00:00:01,450\nVọng Nguyệt/u);
+  assert.match(formatSubtitles(cues, 'vtt'), /^WEBVTT\n\n00:00:00\.091 --> 00:00:01\.450/u);
+  assert.equal(formatSubtitles([], 'vtt'), 'WEBVTT\n\n');
+});
+
+test('cinematic mixer follows contact frames, crossfades beds and keeps score phase and tails', () => {
+  const data = timeline();
+  const plan = buildCinematicPlan(data, registry, publicDir);
+  const tracks = plan.tracks;
+  assert.deepEqual(Object.keys(tracks), [...cinematicTracks]);
+  assert.equal(tracks.narration.length, 1);
+  assert.equal(tracks.dialogue.length, 1);
+  assert.equal(tracks.foley[0].start, 18 * 1600);
+  assert.match(tracks.foley[0].filename, /footstep-wood\.wav$/u);
+  assert.equal(tracks.foley[0].end - tracks.foley[0].start, 320 * 48);
+  assert.equal(tracks.cinematicSfx.length, 1);
+  assert.equal(tracks.ambience[0].end - tracks.ambience[1].start, 12 * 1600);
+  assert.equal(tracks.score.length, 2);
+  assert.equal(tracks.score[0].end, 77 * 1600);
+  assert.equal(tracks.score[1].end, 122 * 1600);
+  const graph = buildTrackGraph(tracks.foley, 0, plan.totalSamples).graph;
+  assert.match(graph, /pan=stereo\|c0=1\*c0\|c1=0\.7071/u);
+  assert.match(graph, /lowpass=f=\d+,volume=/u);
+  assert.match(graph, /adelay=28800S:all=1/u);
+  assert.match(buildTrackGraph(tracks.ambience, 0, plan.totalSamples).graph, /afade=t=in:ss=0:ns=19200:curve=qsin/u);
+  assert.match(buildDuckedMasterGraph(cinematicTracks.map((track) => track + '.wav'), 'duck.f32').graph, /amultiply\[ducked\]/u);
+  const gains = duckingKeyframes(data);
+  assert.ok(gains[0] > gains[1] && gains[1] > gains[2] && gains[2] > gains[3]);
+  assert.ok(gains[33] < gains[36] && gains[36] < gains[39]);
+  const broken: CompiledTimeline = { ...data, shots: data.shots.map((shot) => ({ ...shot, contactEvents: [] })) };
+  assert.throws(() => buildCinematicPlan(broken, registry, publicDir), /no matching shot contact/u);
+});

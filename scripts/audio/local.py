@@ -1,11 +1,15 @@
 """Local speech worker. Input and output are UTF-8 JSON files owned by the caller."""
 
+from contextlib import redirect_stdout
 import hashlib
 import json
 import math
 import os
 from pathlib import Path
+import re
+import subprocess
 import sys
+import traceback
 import time
 import unicodedata
 import wave
@@ -46,6 +50,36 @@ def tts_engine(backend):
                   backend="pytorch" if backend == "cuda" else "onnx", precision="fp32")
 
 
+PUNCTUATION = re.compile(
+    r"""(?:(?P<ellipsis>(?:…|\.\.\.)+)|(?P<sentence>[!?。！？]+|(?<!\d)\.|\.(?!\d))|"""
+    r"""(?P<comma>[,，]+)|(?P<clause>[;:；：–—]+))["”’)\]]*"""
+)
+
+
+def speech_parts(text, pauses):
+    start = 0
+    for match in PUNCTUATION.finditer(text):
+        key = match.lastgroup + "Ms"
+        if key in pauses and letters(text[start:match.start()]):
+            yield text[start:match.end()].strip(), pauses[key]
+            start = match.end()
+    remainder = text[start:].strip()
+    if letters(remainder):
+        yield remainder, 0
+
+
+def change_tempo(audio, rate, speed):
+    import numpy as np
+
+    result = subprocess.run(
+        ["ffmpeg", "-hide_banner", "-loglevel", "error",
+         "-f", "f32le", "-ar", str(rate), "-ac", "1", "-i", "-",
+         "-af", f"atempo={speed}", "-f", "f32le", "-"],
+        input=audio.astype("<f4").tobytes(), stdout=subprocess.PIPE, check=True,
+    )
+    return np.frombuffer(result.stdout, dtype="<f4").copy()
+
+
 def synthesize(engine, item):
     import numpy as np
     import soundfile as sf
@@ -58,7 +92,32 @@ def synthesize(engine, item):
 
         torch.manual_seed(seed)
     engine.get_preset_voice(item["voiceId"])
-    audio = engine.infer(item["text"], voice=item["voiceId"])
+    text, voice = item["text"], item["voiceId"]
+    pauses = item.get("punctuationPauses", {})
+    speed = item.get("speed", 1)
+    tail = item.get("pauseAfterMs", 0)
+    rate = engine.sample_rate
+    if not pauses and speed == 1 and not tail:
+        audio = engine.infer(text, voice=voice)
+    else:
+        pieces = []
+        parts = list(speech_parts(text, pauses))
+        for index, (part, gap) in enumerate(parts):
+            clip = engine.infer(part, voice=voice)
+            if speed != 1:
+                clip = change_tempo(clip, rate, speed)
+            if not clip.size or not np.isfinite(clip).all() or not np.any(clip):
+                raise ValueError(f"VieNeu produced invalid speech for part {index + 1}")
+            fade = min(rate // 250, clip.size // 2)
+            if fade:
+                ramp = np.linspace(0, 1, fade, dtype=clip.dtype)
+                clip[:fade] *= ramp
+                clip[-fade:] *= ramp[::-1]
+            pieces.append(clip)
+            pause_ms = tail if index == len(parts) - 1 else gap
+            if pause_ms:
+                pieces.append(np.zeros(round(rate * pause_ms / 1000), dtype=clip.dtype))
+        audio = np.concatenate(pieces) if pieces else np.array([], dtype=np.float32)
     if not audio.size or not np.isfinite(audio).all() or not np.any(audio):
         raise ValueError("VieNeu produced empty, silent, or non-finite audio")
     sf.write(item["audioPath"], audio, engine.sample_rate, subtype="PCM_16")
@@ -154,7 +213,30 @@ def align(model, item):
     return captions
 
 
+def serve_tts():
+    response_stream = sys.stdout
+    engine = None
+    backend = None
+    for line in sys.stdin:
+        request = json.loads(line)
+        response = {"id": request["id"]}
+        try:
+            with redirect_stdout(sys.stderr):
+                item = request["input"]
+                if engine is None or backend != item["backend"]:
+                    engine = None
+                    backend = item["backend"]
+                    engine = tts_engine(backend)
+                response["result"] = synthesize(engine, item)
+        except Exception:
+            response["error"] = traceback.format_exc()
+        print(json.dumps(response, ensure_ascii=False, allow_nan=False), file=response_stream, flush=True)
+
+
 def main():
+    if sys.argv[1:] == ["tts-server"]:
+        serve_tts()
+        return
     mode, input_path, output_path = sys.argv[1:]
     with open(input_path, encoding="utf-8") as request:
         data = json.load(request)

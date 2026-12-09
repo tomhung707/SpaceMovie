@@ -11,7 +11,9 @@
       "source": "scripts/make_sfx.py",
       "license": "ORIGINAL-SYNTH",
       "preview": "public/sfx/footstep.wav",
-      "compatibleRigs": ["stickman-v1"]
+      "compatibleRigs": [
+        "stickman-v1"
+      ]
     },
     {
       "id": "success",
@@ -23,7 +25,301 @@
       "source": "scripts/make_sfx.py",
       "license": "ORIGINAL-SYNTH",
       "preview": "public/sfx/success.wav",
-      "compatibleRigs": ["stickman-v1"]
+      "compatibleRigs": [
+        "stickman-v1"
+      ]
+    },
+    {
+      "id": "footstep-dirt",
+      "path": "sfx/footstep-dirt.wav",
+      "durationMs": 270,
+      "category": "foley",
+      "surface": "dirt",
+      "defaultVolume": 0.63,
+      "spatialDefault": {
+        "pan": 0,
+        "distance": 1
+      },
+      "version": "1.0.0",
+      "source": "scripts/audio/make_cinematic_assets.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/sfx/footstep-dirt.wav",
+      "compatibleRigs": [
+        "stickman-v1"
+      ]
+    },
+    {
+      "id": "footstep-wood",
+      "path": "sfx/footstep-wood.wav",
+      "durationMs": 320,
+      "category": "foley",
+      "surface": "wood",
+      "defaultVolume": 0.63,
+      "spatialDefault": {
+        "pan": 0,
+        "distance": 1
+      },
+      "version": "1.0.0",
+      "source": "scripts/audio/make_cinematic_assets.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/sfx/footstep-wood.wav",
+      "compatibleRigs": [
+        "stickman-v1"
+      ]
+    },
+    {
+      "id": "footstep-grass",
+      "path": "sfx/footstep-grass.wav",
+      "durationMs": 350,
+      "category": "foley",
+      "surface": "grass",
+      "defaultVolume": 0.63,
+      "spatialDefault": {
+        "pan": 0,
+        "distance": 1
+      },
+      "version": "1.0.0",
+      "source": "scripts/audio/make_cinematic_assets.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/sfx/footstep-grass.wav",
+      "compatibleRigs": [
+        "stickman-v1"
+      ]
+    },
+    {
+      "id": "footstep-stone",
+      "path": "sfx/footstep-stone.wav",
+      "durationMs": 250,
+      "category": "foley",
+      "surface": "stone",
+      "defaultVolume": 0.63,
+      "spatialDefault": {
+        "pan": 0,
+        "distance": 1
+      },
+      "version": "1.0.0",
+      "source": "scripts/audio/make_cinematic_assets.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/sfx/footstep-stone.wav",
+      "compatibleRigs": [
+        "stickman-v1"
+      ]
+    },
+    {
+      "id": "wooden-door",
+      "path": "sfx/wooden-door.wav",
+      "durationMs": 1450,
+      "category": "foley",
+      "defaultVolume": 0.55,
+      "spatialDefault": {
+        "pan": 0.1,
+        "distance": 1.6
+      },
+      "version": "1.0.0",
+      "source": "scripts/audio/make_cinematic_assets.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/sfx/wooden-door.wav",
+      "compatibleRigs": [
+        "stickman-v1"
+      ]
+    },
+    {
+      "id": "cloth",
+      "path": "sfx/cloth.wav",
+      "durationMs": 620,
+      "category": "foley",
+      "defaultVolume": 0.48,
+      "spatialDefault": {
+        "pan": -0.1,
+        "distance": 1.2
+      },
+      "version": "1.0.0",
+      "source": "scripts/audio/make_cinematic_assets.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/sfx/cloth.wav",
+      "compatibleRigs": [
+        "stickman-v1"
+      ]
+    },
+    {
+      "id": "object-pick",
+      "path": "sfx/object-pick.wav",
+      "durationMs": 400,
+      "category": "foley",
+      "defaultVolume": 0.55,
+      "spatialDefault": {
+        "pan": -0.08,
+        "distance": 1.0
+      },
+      "version": "1.0.0",
+      "source": "scripts/audio/make_cinematic_assets.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/sfx/object-pick.wav",
+      "compatibleRigs": [
+        "stickman-v1"
+      ]
+    },
+    {
+      "id": "object-place",
+      "path": "sfx/object-place.wav",
+      "durationMs": 470,
+      "category": "foley",
+      "defaultVolume": 0.58,
+      "spatialDefault": {
+        "pan": 0.08,
+        "distance": 1.0
+      },
+      "version": "1.0.0",
+      "source": "scripts/audio/make_cinematic_assets.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/sfx/object-place.wav",
+      "compatibleRigs": [
+        "stickman-v1"
+      ]
+    },
+    {
+      "id": "wind",
+      "path": "sfx/wind.wav",
+      "durationMs": 3800,
+      "category": "weather",
+      "defaultVolume": 0.45,
+      "spatialDefault": {
+        "pan": -0.15,
+        "distance": 2.7
+      },
+      "version": "1.0.0",
+      "source": "scripts/audio/make_cinematic_assets.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/sfx/wind.wav",
+      "compatibleRigs": [
+        "stickman-v1"
+      ]
+    },
+    {
+      "id": "rain",
+      "path": "sfx/rain.wav",
+      "durationMs": 4000,
+      "category": "weather",
+      "defaultVolume": 0.45,
+      "spatialDefault": {
+        "pan": 0.05,
+        "distance": 1.7
+      },
+      "version": "1.0.0",
+      "source": "scripts/audio/make_cinematic_assets.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/sfx/rain.wav",
+      "compatibleRigs": [
+        "stickman-v1"
+      ]
+    },
+    {
+      "id": "fire",
+      "path": "sfx/fire.wav",
+      "durationMs": 3200,
+      "category": "environment",
+      "defaultVolume": 0.52,
+      "spatialDefault": {
+        "pan": 0.14,
+        "distance": 1.8
+      },
+      "version": "1.0.0",
+      "source": "scripts/audio/make_cinematic_assets.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/sfx/fire.wav",
+      "compatibleRigs": [
+        "stickman-v1"
+      ]
+    },
+    {
+      "id": "night-insects",
+      "path": "sfx/night-insects.wav",
+      "durationMs": 4000,
+      "category": "environment",
+      "defaultVolume": 0.48,
+      "spatialDefault": {
+        "pan": -0.15,
+        "distance": 3.0
+      },
+      "version": "1.0.0",
+      "source": "scripts/audio/make_cinematic_assets.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/sfx/night-insects.wav",
+      "compatibleRigs": [
+        "stickman-v1"
+      ]
+    },
+    {
+      "id": "thunder",
+      "path": "sfx/thunder.wav",
+      "durationMs": 4650,
+      "category": "weather",
+      "defaultVolume": 0.65,
+      "spatialDefault": {
+        "pan": 0.2,
+        "distance": 3.6
+      },
+      "version": "1.0.0",
+      "source": "scripts/audio/make_cinematic_assets.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/sfx/thunder.wav",
+      "compatibleRigs": [
+        "stickman-v1"
+      ]
+    },
+    {
+      "id": "reveal-sting",
+      "path": "sfx/reveal-sting.wav",
+      "durationMs": 2450,
+      "category": "cinematic",
+      "defaultVolume": 0.62,
+      "spatialDefault": {
+        "pan": 0,
+        "distance": 1
+      },
+      "version": "1.0.0",
+      "source": "scripts/audio/make_cinematic_assets.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/sfx/reveal-sting.wav",
+      "compatibleRigs": [
+        "stickman-v1"
+      ]
+    },
+    {
+      "id": "tension-drone",
+      "path": "sfx/tension-drone.wav",
+      "durationMs": 5400,
+      "category": "cinematic",
+      "defaultVolume": 0.6,
+      "spatialDefault": {
+        "pan": 0,
+        "distance": 1
+      },
+      "version": "1.0.0",
+      "source": "scripts/audio/make_cinematic_assets.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/sfx/tension-drone.wav",
+      "compatibleRigs": [
+        "stickman-v1"
+      ]
+    },
+    {
+      "id": "cinematic-impact",
+      "path": "sfx/cinematic-impact.wav",
+      "durationMs": 2900,
+      "category": "cinematic",
+      "defaultVolume": 0.66,
+      "spatialDefault": {
+        "pan": 0,
+        "distance": 1
+      },
+      "version": "1.0.0",
+      "source": "scripts/audio/make_cinematic_assets.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/sfx/cinematic-impact.wav",
+      "compatibleRigs": [
+        "stickman-v1"
+      ]
     }
   ],
   "voices": [
@@ -36,7 +332,95 @@
       "source": "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo",
       "license": "Apache-2.0",
       "preview": "https://huggingface.co/spaces/pnnbao-ump/VieNeu-TTS-v3-Turbo",
-      "compatibleRigs": ["stickman-v1"]
+      "compatibleRigs": [
+        "stickman-v1"
+      ]
+    },
+    {
+      "id": "narrator-vi-cinematic",
+      "role": "narrator",
+      "preset": "Thiện Minh",
+      "region": "Bắc",
+      "delivery": {
+        "speed": 0.93,
+        "punctuationPauses": {
+          "commaMs": 160,
+          "sentenceMs": 340,
+          "clauseMs": 240,
+          "ellipsisMs": 450
+        }
+      },
+      "provider": "vieneu-v3-turbo",
+      "language": "vi",
+      "sampleRate": 48000,
+      "version": "3.8.7",
+      "source": "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo/tree/b5daee790bf7f94da74232259b4d8388dd2b80a7",
+      "license": "Apache-2.0",
+      "preview": "https://huggingface.co/spaces/pnnbao-ump/VieNeu-TTS-v3-Turbo",
+      "compatibleRigs": [
+        "stickman-v1"
+      ],
+      "notes": "Production preset based on a bundled VieNeu voice. Registry license identifies the model distribution."
+    },
+    {
+      "id": "voice-traveler",
+      "role": "dialogue",
+      "preset": "Ngọc Huyền",
+      "region": "Bắc",
+      "delivery": {
+        "speed": 1.02
+      },
+      "provider": "vieneu-v3-turbo",
+      "language": "vi",
+      "sampleRate": 48000,
+      "version": "3.8.7",
+      "source": "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo/tree/b5daee790bf7f94da74232259b4d8388dd2b80a7",
+      "license": "Apache-2.0",
+      "preview": "https://huggingface.co/spaces/pnnbao-ump/VieNeu-TTS-v3-Turbo",
+      "compatibleRigs": [
+        "stickman-v1"
+      ],
+      "notes": "Production preset based on a bundled VieNeu voice. Registry license identifies the model distribution."
+    },
+    {
+      "id": "voice-gatekeeper",
+      "role": "dialogue",
+      "preset": "Quang Sơn",
+      "region": "Trung",
+      "delivery": {
+        "speed": 0.95
+      },
+      "provider": "vieneu-v3-turbo",
+      "language": "vi",
+      "sampleRate": 48000,
+      "version": "3.8.7",
+      "source": "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo/tree/b5daee790bf7f94da74232259b4d8388dd2b80a7",
+      "license": "Apache-2.0",
+      "preview": "https://huggingface.co/spaces/pnnbao-ump/VieNeu-TTS-v3-Turbo",
+      "compatibleRigs": [
+        "stickman-v1"
+      ],
+      "notes": "Production preset based on a bundled VieNeu voice. Registry license identifies the model distribution."
+    },
+    {
+      "id": "voice-villager",
+      "role": "dialogue",
+      "preset": "Thùy Dung",
+      "region": "Nam",
+      "delivery": {
+        "speed": 1.04
+      },
+      "provider": "vieneu-v3-turbo",
+      "language": "vi",
+      "sampleRate": 48000,
+      "version": "3.8.7",
+      "source": "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo/tree/b5daee790bf7f94da74232259b4d8388dd2b80a7",
+      "license": "Apache-2.0",
+      "preview": "https://huggingface.co/spaces/pnnbao-ump/VieNeu-TTS-v3-Turbo",
+      "compatibleRigs": [
+        "stickman-v1"
+      ],
+      "notes": "Production preset based on a bundled VieNeu voice. Registry license identifies the model distribution."
     }
   ],
   "bgm": [
@@ -49,7 +433,101 @@
       "source": "scripts/audio/make_bgm.py",
       "license": "ORIGINAL-SYNTH",
       "preview": "public/sfx/calm-pulse-bgm.wav",
-      "compatibleRigs": ["stickman-v1"]
+      "compatibleRigs": [
+        "stickman-v1"
+      ]
+    },
+    {
+      "id": "mystery-intro-score",
+      "path": "bgm/mystery-intro-score.wav",
+      "durationMs": 32000,
+      "bpm": 90,
+      "mood": "mystery",
+      "trackRole": "score",
+      "loopable": true,
+      "version": "1.0.0",
+      "source": "scripts/audio/make_cinematic_assets.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/bgm/mystery-intro-score.wav",
+      "compatibleRigs": [
+        "stickman-v1"
+      ]
+    },
+    {
+      "id": "lantern-tension-score",
+      "path": "bgm/lantern-tension-score.wav",
+      "durationMs": 28800,
+      "bpm": 100,
+      "mood": "tension",
+      "trackRole": "score",
+      "loopable": true,
+      "version": "1.0.0",
+      "source": "scripts/audio/make_cinematic_assets.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/bgm/lantern-tension-score.wav",
+      "compatibleRigs": [
+        "stickman-v1"
+      ]
+    },
+    {
+      "id": "revelation-outro-score",
+      "path": "bgm/revelation-outro-score.wav",
+      "durationMs": 36000,
+      "bpm": 80,
+      "mood": "revelation",
+      "trackRole": "score",
+      "loopable": true,
+      "version": "1.0.0",
+      "source": "scripts/audio/make_cinematic_assets.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/bgm/revelation-outro-score.wav",
+      "compatibleRigs": [
+        "stickman-v1"
+      ]
+    }
+  ],
+  "ambience": [
+    {
+      "id": "night-village-ambience",
+      "path": "ambience/night-village-ambience.wav",
+      "durationMs": 24000,
+      "trackRole": "ambience",
+      "loopable": true,
+      "version": "1.0.0",
+      "source": "scripts/audio/make_cinematic_assets.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/ambience/night-village-ambience.wav",
+      "compatibleRigs": [
+        "stickman-v1"
+      ]
+    },
+    {
+      "id": "forest-wind-ambience",
+      "path": "ambience/forest-wind-ambience.wav",
+      "durationMs": 26000,
+      "trackRole": "ambience",
+      "loopable": true,
+      "version": "1.0.0",
+      "source": "scripts/audio/make_cinematic_assets.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/ambience/forest-wind-ambience.wav",
+      "compatibleRigs": [
+        "stickman-v1"
+      ]
+    },
+    {
+      "id": "inn-hearth-ambience",
+      "path": "ambience/inn-hearth-ambience.wav",
+      "durationMs": 24000,
+      "trackRole": "ambience",
+      "loopable": true,
+      "version": "1.0.0",
+      "source": "scripts/audio/make_cinematic_assets.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/ambience/inn-hearth-ambience.wav",
+      "compatibleRigs": [
+        "stickman-v1"
+      ]
     }
   ]
 }

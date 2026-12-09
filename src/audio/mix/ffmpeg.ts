@@ -16,8 +16,8 @@ export function measureLoudness(input: string) {
   const reportText = log.match(/\{[^{}]*"input_i"[^{}]*\}/s)?.[0];
   if (!reportText) throw new Error('FFmpeg did not report loudness');
   const report = JSON.parse(reportText);
-  const integratedLufs = Number(report.input_i);
-  const truePeakDbtp = Number(report.input_tp);
+  const integratedLufs = report.input_i === '-inf' ? -Infinity : Number(report.input_i);
+  const truePeakDbtp = report.input_tp === '-inf' ? -Infinity : Number(report.input_tp);
   return { integratedLufs, truePeakDbtp };
 }
 

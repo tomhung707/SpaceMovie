@@ -1,0 +1,148 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { randomUUID } from 'node:crypto';
+import type { AudioRegistry } from '../../../contracts/registry.schema.ts';
+import type { CompiledTimeline } from '../../../contracts/timeline.schema.ts';
+import { temporaryAudioDir } from '../local-runtime.ts';
+import {
+  buildCinematicPlan, buildDuckedMasterGraph, buildTrackGraph, cinematicTracks,
+  duckingKeyframes, masterSampleRate, type MixClip,
+} from './cinematic.ts';
+import { ffmpeg, loudnessTarget, measureLoudness } from './ffmpeg.ts';
+import { measureLoopSeam, verifyMasterQc } from './master-qc.ts';
+
+const maxInputs = 20;
+
+async function renderFloat(temp: string, destination: string, render: { inputs: string[]; graph: string }) {
+  const graphPath = path.join(temp, 'mix.ffgraph');
+  await fs.writeFile(graphPath, render.graph);
+  ffmpeg(['-v', 'error', ...render.inputs, '-/filter_complex', graphPath, '-map', '[mix]', '-c:a', 'pcm_f32le', destination], temp);
+}
+
+async function renderStem(clips: MixClip[], totalSamples: number, temp: string, name: string) {
+  let group = [...clips].sort((a, b) => a.start - b.start);
+  const mergedFiles: string[] = [];
+  while (group.length > maxInputs) {
+    const next: MixClip[] = [];
+    for (let i = 0; i < group.length; i += maxInputs) {
+      const batch = group.slice(i, i + maxInputs);
+      const start = batch[0].start;
+      const end = Math.max(...batch.map((clip) => clip.end));
+      const filename = path.join(temp, `${name}-batch-${mergedFiles.length}.wav`);
+      await renderFloat(temp, filename, buildTrackGraph(batch, start, end));
+      mergedFiles.push(filename);
+      next.push({ filename, start, end, gain: 1 });
+    }
+    group = next;
+  }
+  const filename = path.join(temp, `${name}.wav`);
+  await renderFloat(temp, filename, buildTrackGraph(group, 0, totalSamples));
+  for (const batch of mergedFiles) await fs.unlink(batch);
+  return filename;
+}
+
+async function writeEnvelope(filename: string, gains: Float32Array, samplesPerFrame: number) {
+  const output = await fs.open(filename, 'wx');
+  // Stream blocks so running time stays independent of the in-memory audio size.
+  const framesPerBlock = 64;
+  const bytes = Buffer.alloc(samplesPerFrame * framesPerBlock * 4);
+  try {
+    for (let start = 0; start < gains.length - 1; start += framesPerBlock) {
+      const frames = Math.min(framesPerBlock, gains.length - 1 - start);
+      let address = 0;
+      for (let frame = start; frame < start + frames; frame++) {
+        const from = gains[frame];
+        const slope = (gains[frame + 1] - from) / samplesPerFrame;
+        for (let sample = 0; sample < samplesPerFrame; sample++) {
+          bytes.writeFloatLE(from + slope * sample, address);
+          address += 4;
+        }
+      }
+      await output.writeFile(bytes.subarray(0, address));
+    }
+  } finally {
+    await output.close();
+  }
+}
+
+async function publish(source: string, output: string) {
+  const destination = path.resolve(output);
+  const staging = `${destination}.${randomUUID()}.tmp`;
+  await fs.mkdir(path.dirname(destination), { recursive: true });
+  try {
+    await fs.copyFile(source, staging);
+    await fs.rename(staging, destination);
+  } finally {
+    await fs.rm(staging, { force: true });
+  }
+}
+
+export async function mixCinematic(input: {
+  timeline: CompiledTimeline; registry: AudioRegistry; publicDir: string; output: string;
+  encodedOutput?: string; video?: string; stemsDir?: string;
+}) {
+  const { timeline, registry, publicDir, output, encodedOutput, video, stemsDir } = input;
+  const plan = buildCinematicPlan(timeline, registry, publicDir);
+  const loopQc = await Promise.all(plan.loops.map(measureLoopSeam));
+  const failedLoops = loopQc.filter((loop) => !loop.pass);
+  if (failedLoops.length) throw new Error(`Loop seam QC failed: ${JSON.stringify(failedLoops)}`);
+  const temp = await temporaryAudioDir();
+  try {
+    const stems = [];
+    for (const track of cinematicTracks) {
+      stems.push(await renderStem(plan.tracks[track], plan.totalSamples, temp, track));
+    }
+    const envelope = path.join(temp, 'ducking.f32');
+    await writeEnvelope(envelope, duckingKeyframes(timeline), plan.samplesPerFrame);
+    const premaster = path.join(temp, 'premaster.wav');
+    await renderFloat(temp, premaster, buildDuckedMasterGraph(stems, envelope));
+
+    const master = path.join(temp, 'master.wav');
+    const encoded = path.join(temp, video ? 'master.mp4' : 'master.m4a');
+    const raw = measureLoudness(premaster);
+    const allowSilence = cinematicTracks.every((track) => plan.tracks[track].every((clip) => clip.gain === 0));
+    const silent = raw.truePeakDbtp === -Infinity;
+    if (!(allowSilence && silent) && !Number.isFinite(raw.integratedLufs)) {
+      throw new Error('The premaster is below the integrated-loudness measurement gate');
+    }
+    let gain = silent ? 0 : loudnessTarget.integrated - raw.integratedLufs;
+    let ceiling = -1.65;
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      const limit = 10**(ceiling / 20);
+      const filters = [
+        'aresample=192000', `volume=${gain}dB`, `alimiter=limit=${limit}:level=0:attack=5:release=50:latency=1`,
+        `aresample=${masterSampleRate}`, `apad=whole_len=${plan.totalSamples}`, `atrim=end_sample=${plan.totalSamples}`,
+      ];
+      ffmpeg(['-v', 'error', '-y', '-i', premaster, '-af', filters.join(','), '-c:a', 'pcm_s24le', master]);
+      const encode = video
+        ? ['-i', video, '-i', master, '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy']
+        : ['-i', master, '-map', '0:a:0'];
+      ffmpeg(['-v', 'error', '-y', ...encode, '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', encoded]);
+      const qc = verifyMasterQc({
+        master, encoded, totalFrames: timeline.totalFrames, fps: timeline.fps, allowSilence, expectVideo: Boolean(video),
+      });
+      if (qc.pass) {
+        if (stemsDir) {
+          for (const [i, track] of cinematicTracks.entries()) {
+            await publish(stems[i], path.join(stemsDir, `${track}.wav`));
+          }
+        }
+        if (encodedOutput) await publish(encoded, encodedOutput);
+        await publish(master, output);
+        return { premaster: raw, masteringGainDb: gain, limiterCeilingDb: ceiling, attempt, loopQc, qc };
+      }
+      if (attempt === 3 || !qc.formatPass || !qc.syncPass || allowSilence) {
+        throw new Error(`Master QC failed: ${JSON.stringify(qc, formatAudioReport)}`);
+      }
+      const maxPeak = Math.max(qc.pcm.truePeakDbtp, qc.aac.truePeakDbtp);
+      if (maxPeak > loudnessTarget.truePeak) ceiling -= maxPeak - loudnessTarget.truePeak + 0.2;
+      if (!qc.pcm.pass || !qc.aac.pass) gain += loudnessTarget.integrated - qc.pcm.integratedLufs;
+    }
+    throw new Error('Mastering ended without a verification result');
+  } finally {
+    await fs.rm(temp, { recursive: true, force: true });
+  }
+}
+
+export const formatAudioReport = (_: string, value: unknown) =>
+  typeof value === 'number' && !Number.isFinite(value) ? String(value) : value;
