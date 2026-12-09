@@ -5,6 +5,7 @@ export * from './style.schema.ts';
 export * from './reference.schema.ts';
 export * from './audio.schema.ts';
 export * from './brief.schema.ts';
+export * from './motion.schema.ts';
 export * from './storyboard.schema.ts';
 export * from './timeline.schema.ts';
 export * from './visual.types.ts';

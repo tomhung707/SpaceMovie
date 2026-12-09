@@ -46,6 +46,8 @@ export const ProductionApprovalSchema = z.object({
   approvedBy: z.string().nullable(),
   approvedAt: z.string().nullable(),
   previewHash: z.string().nullable(),
+  briefHash: z.string().nullable().optional(),
+  runtimeVersion: z.string().nullable().optional(),
   notes: z.string(),
 });
 
@@ -111,6 +113,8 @@ export function loadOrCreateProductionState(projectDir: string, projectId: strin
       approvedBy: null,
       approvedAt: null,
       previewHash: null,
+      briefHash: null,
+      runtimeVersion: null,
       notes: 'Awaiting human review of preview video.',
     },
   };

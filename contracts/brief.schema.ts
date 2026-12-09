@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { TimingSourceSchema } from './audio.schema.ts';
+import { MotionSceneSpecSchema, MotionTimelineSpecSchema } from './motion.schema.ts';
 import { HexColorSchema } from './registry.schema.ts';
 
 const nonNegInt = z.number().int().nonnegative();
@@ -284,7 +285,18 @@ export const CaptionStyleSchema = z.object({
 export type CaptionStyle = z.infer<typeof CaptionStyleSchema>;
 
 export const TransitionSpecSchema = z.object({
-  type: z.enum(['cut', 'fade', 'slide', 'wipe']),
+  type: z.enum([
+    'cut',
+    'fade',
+    'slide',
+    'wipe',
+    'match-cut',
+    'camera-zoom',
+    'scale-handoff',
+    'iris-portal',
+    'morph',
+    'layer-occlusion',
+  ]),
   overlapFrames: nonNegInt,
 });
 
@@ -333,6 +345,7 @@ export const BriefShotSchema = z.object({
   camera: CameraPresetSchema,
   transitionIn: TransitionSpecSchema.default({ type: 'cut', overlapFrames: 0 }),
   cosmicScene: CosmicSceneSpecSchema.optional(),
+  motionScene: MotionSceneSpecSchema.optional(),
   dialogueText: z.string().optional(),
   voiceId: z.string().min(1).optional(),
   speakerId: z.string().min(1).optional(),
@@ -364,6 +377,7 @@ export const BriefSchema = z
     qualityProfile: QualityProfileSchema.optional(),
     showProgressBar: z.boolean().optional(),
     showTitleBanner: z.boolean().optional(),
+    motionTimeline: MotionTimelineSpecSchema.optional(),
     shots: z.array(BriefShotSchema).min(1),
   })
   .superRefine((brief, ctx) => {

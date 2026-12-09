@@ -4,6 +4,7 @@ import path from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { VoManifestSchema } from '../../contracts/audio.schema.ts';
 import { BriefSchema, type Brief } from '../../contracts/brief.schema.ts';
+import { MOTION_RUNTIME_VERSION } from '../../contracts/motion.schema.ts';
 import { AudioRegistrySchema, VisualRegistrySchema } from '../../contracts/registry.schema.ts';
 import { generateVoManifest } from '../../scripts/audio/manifest.ts';
 import { createReviewBundleZip } from '../../scripts/qa/package-review-bundle.ts';
@@ -38,6 +39,8 @@ export interface ProductionStageOptions {
   force?: boolean;
   allowFailQa?: boolean;
   concurrency?: number;
+  previewScale?: number;
+  runtimeVersion?: string;
 }
 
 export function resolveOutDir(root: string, projectId: string, outOverride?: string): string {
@@ -439,6 +442,7 @@ export function compileAndMixProject(options: ProductionStageOptions) {
   const inputHash = stableHash({
     brief,
     voManifestHash: hashFileIfExists(voManifestPath),
+    runtimeVersion: options.runtimeVersion ?? MOTION_RUNTIME_VERSION,
   });
 
   if (
@@ -588,10 +592,15 @@ export function renderProjectPreview(options: ProductionStageOptions) {
   const sheetPath = path.join(outDir, names.sheet);
   const propsPath = path.join(outDir, 'render-props.json');
   const state = loadOrCreateProductionState(projectDir, brief.id);
+  const previewScale = options.previewScale ?? 0.5;
+  const runtimeVersion = options.runtimeVersion ?? MOTION_RUNTIME_VERSION;
 
   const inputHash = stableHash({
+    briefHash: hashFileIfExists(path.join(projectDir, 'brief.json')),
     propsHash: hashFileIfExists(propsPath),
     masterWavHash: hashFileIfExists(path.join(root, 'public/audio', brief.id, 'master.wav')),
+    runtimeVersion,
+    previewScale,
   });
 
   let previewWallMs = 0;
@@ -611,7 +620,7 @@ export function renderProjectPreview(options: ProductionStageOptions) {
       previewPath,
       '--props',
       propsPath,
-      '--scale=0.5',
+      `--scale=${previewScale}`,
       `--concurrency=${options.concurrency ?? 1}`,
     ];
     if (fs.existsSync(DEFAULT_CHROME)) {
@@ -771,6 +780,7 @@ export function approveProjectPreview(options: {
   approvedBy: string;
   notes?: string;
   outDir?: string;
+  runtimeVersion?: string;
 }): ProductionState {
   const root = options.root ?? process.cwd();
   const projectDir = path.resolve(root, options.projectDir);
@@ -778,6 +788,8 @@ export function approveProjectPreview(options: {
   const outDir = resolveOutDir(root, brief.id, options.outDir);
   const previewPath = path.join(outDir, resolvePreviewNames(brief.id).video);
   const previewHash = hashFileIfExists(previewPath);
+  const briefHash = hashFileIfExists(path.join(projectDir, 'brief.json'));
+  const runtimeVersion = options.runtimeVersion ?? MOTION_RUNTIME_VERSION;
   if (!previewHash) {
     throw new Error(`Cannot approve ${brief.id}: preview video missing at ${previewPath}`);
   }
@@ -806,6 +818,8 @@ export function approveProjectPreview(options: {
     approvedBy: options.approvedBy,
     approvedAt: new Date().toISOString(),
     previewHash,
+    briefHash,
+    runtimeVersion,
     notes: options.notes ?? 'Approved via studio CLI.',
   };
   state.status = 'approved';
@@ -814,10 +828,33 @@ export function approveProjectPreview(options: {
   return state;
 }
 
-export function assertMasterRenderAllowed(state: ProductionState, currentPreviewHash: string | null): void {
+export function assertMasterRenderAllowed(
+  state: ProductionState,
+  currentPreviewHash: string | null,
+  currentBriefHash?: string | null,
+  currentRuntimeVersion?: string,
+): void {
   if (state.approval.status !== 'approved') {
     throw new Error(
       `Master render blocked for "${state.projectId}": humanApproval status is "${state.approval.status}". Run approve first.`,
+    );
+  }
+  if (
+    state.approval.briefHash &&
+    currentBriefHash &&
+    state.approval.briefHash !== currentBriefHash
+  ) {
+    throw new Error(
+      `Master render blocked for "${state.projectId}": brief has changed since approval (expected ${state.approval.briefHash}, got ${currentBriefHash}). Re-render and re-approve preview first.`,
+    );
+  }
+  if (
+    state.approval.runtimeVersion &&
+    currentRuntimeVersion &&
+    state.approval.runtimeVersion !== currentRuntimeVersion
+  ) {
+    throw new Error(
+      `Master render blocked for "${state.projectId}": runtime version changed since approval (expected ${state.approval.runtimeVersion}, got ${currentRuntimeVersion}). Re-render and re-approve preview first.`,
     );
   }
   if (!currentPreviewHash || state.approval.previewHash !== currentPreviewHash) {
@@ -836,7 +873,23 @@ export function renderProjectMaster(options: ProductionStageOptions) {
   const propsPath = path.join(outDir, 'render-props.json');
   const state = loadOrCreateProductionState(projectDir, brief.id);
   const currentPreviewHash = hashFileIfExists(previewPath);
-  assertMasterRenderAllowed(state, currentPreviewHash);
+  const currentBriefHash = hashFileIfExists(path.join(projectDir, 'brief.json'));
+  const currentRuntimeVersion = options.runtimeVersion ?? MOTION_RUNTIME_VERSION;
+  try {
+    assertMasterRenderAllowed(state, currentPreviewHash, currentBriefHash, currentRuntimeVersion);
+  } catch (err) {
+    if (
+      state.approval.status === 'approved' &&
+      ((state.approval.briefHash && currentBriefHash && state.approval.briefHash !== currentBriefHash) ||
+        (state.approval.runtimeVersion && state.approval.runtimeVersion !== currentRuntimeVersion))
+    ) {
+      state.approval.status = 'pending';
+      state.approval.notes = 'Invalidated automatically because brief or runtime version changed after approval.';
+      state.status = 'awaiting-approval';
+      saveProductionState(projectDir, state);
+    }
+    throw err;
+  }
 
   const masterPath = path.join(outDir, `${brief.id}-1080x1920.mp4`);
   const t0 = performance.now();

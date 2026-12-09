@@ -38,6 +38,8 @@ async function main() {
   const force = hasFlag('--force');
   const outDir = getFlag('--out=');
   const concurrency = Number(getFlag('--concurrency=') ?? '1');
+  const scaleRaw = getFlag('--scale=');
+  const previewScale = scaleRaw ? Number(scaleRaw) : undefined;
 
   switch (cmd) {
     case 'init': {
@@ -80,19 +82,19 @@ async function main() {
     }
     case 'preview': {
       const projectDir = arg1 ?? getFlag('--project=') ?? 'projects/cosmic-ep02-black-hole';
-      console.log(JSON.stringify(renderProjectPreview({ root, projectDir, outDir, force, concurrency }), null, 2));
+      console.log(JSON.stringify(renderProjectPreview({ root, projectDir, outDir, force, concurrency, previewScale }), null, 2));
       return;
     }
     case 'run': {
       const projectDir = arg1 ?? getFlag('--project=');
       if (!projectDir) throw new Error('Usage: studio-cli run <projectDir>');
-      console.log(JSON.stringify(await runFullProduction({ root, projectDir, outDir, force: true, concurrency }), null, 2));
+      console.log(JSON.stringify(await runFullProduction({ root, projectDir, outDir, force: true, concurrency, previewScale }), null, 2));
       return;
     }
     case 'resume': {
       const projectDir = arg1 ?? getFlag('--project=');
       if (!projectDir) throw new Error('Usage: studio-cli resume <projectDir>');
-      console.log(JSON.stringify(await runFullProduction({ root, projectDir, outDir, force: false, concurrency }), null, 2));
+      console.log(JSON.stringify(await runFullProduction({ root, projectDir, outDir, force: false, concurrency, previewScale }), null, 2));
       return;
     }
     case 'approve': {

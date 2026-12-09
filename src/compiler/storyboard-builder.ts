@@ -27,6 +27,7 @@ function pickOptionalFields(shot: Brief['shots'][number]) {
     ...(shot.role ? { role: shot.role } : {}),
     ...(shot.editing ? { editing: shot.editing } : {}),
     ...(shot.cosmicScene ? { cosmicScene: shot.cosmicScene } : {}),
+    ...(shot.motionScene ? { motionScene: shot.motionScene } : {}),
   };
 }
 
@@ -269,6 +270,7 @@ export function buildStoryboard(rawBrief: Brief, voManifest?: VoManifest): Story
     ...(brief.qualityProfile ? { qualityProfile: brief.qualityProfile } : {}),
     ...(brief.showProgressBar !== undefined ? { showProgressBar: brief.showProgressBar } : {}),
     ...(brief.showTitleBanner !== undefined ? { showTitleBanner: brief.showTitleBanner } : {}),
+    ...(brief.motionTimeline ? { motionTimeline: brief.motionTimeline } : {}),
     shots,
   });
 }

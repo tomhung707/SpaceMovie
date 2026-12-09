@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { RemotionCaptionSchema, TimingSourceSchema } from './audio.schema.ts';
+import { MotionSceneSpecSchema, MotionTimelineSpecSchema } from './motion.schema.ts';
 import {
   BriefEventSchema,
   CameraPresetSchema,
@@ -47,6 +48,7 @@ export const StoryboardShotSchema = z.object({
   camera: CameraPresetSchema,
   transitionIn: TransitionSpecSchema,
   cosmicScene: CosmicSceneSpecSchema.optional(),
+  motionScene: MotionSceneSpecSchema.optional(),
   dialogueText: z.string().optional(),
   voiceId: z.string().min(1).optional(),
   speakerId: z.string().min(1).optional(),
@@ -77,6 +79,7 @@ export const StoryboardSchema = z
     qualityProfile: QualityProfileSchema.optional(),
     showProgressBar: z.boolean().optional(),
     showTitleBanner: z.boolean().optional(),
+    motionTimeline: MotionTimelineSpecSchema.optional(),
     shots: z.array(StoryboardShotSchema).min(1),
   })
   .superRefine((sb, ctx) => {
