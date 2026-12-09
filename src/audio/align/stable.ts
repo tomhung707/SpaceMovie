@@ -16,7 +16,7 @@ export function stableAligner(candidate: AlignmentCandidate = 'faster-base'): Fo
       const normalizedText = normalizeText(text);
       if (!normalizedText || language !== 'vi') throw new Error('Vietnamese alignment requires a transcript');
       const wav = await fs.readFile(audioPath);
-      const inputs = { wavHash: hash(wav), normalizedText, id, version: '2.19.1/2', language };
+      const inputs = { wavHash: hash(wav), normalizedText, id, version: '2.19.1/3', language };
       const key = hash(JSON.stringify(inputs));
       const cached = captionSchema.safeParse((await readCache(namespace, key))?.payload);
       if (cached.success && isOrdered(cached.data)) return cached.data;

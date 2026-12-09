@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { performance } from 'node:perf_hooks';
+import { VoManifestSchema } from '../../contracts/audio.schema.ts';
 import { BriefSchema } from '../../contracts/brief.schema.ts';
 import { AudioRegistrySchema, VisualRegistrySchema } from '../../contracts/registry.schema.ts';
 import { buildStoryboard } from '../../src/compiler/storyboard-builder.ts';
@@ -36,7 +37,11 @@ function main() {
 
   const start = performance.now();
   const brief = BriefSchema.parse(readJson(briefPath));
-  const storyboard = buildStoryboard(brief);
+  const voManifestPath = path.join(path.dirname(briefPath), 'vo.manifest.json');
+  const voManifest = fs.existsSync(voManifestPath)
+    ? VoManifestSchema.parse(readJson(voManifestPath))
+    : undefined;
+  const storyboard = buildStoryboard(brief, voManifest);
   const timeline = compileTimeline(storyboard, {
     contactExtractor: extractMotionContacts,
     visualRegistry,

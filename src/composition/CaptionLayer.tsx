@@ -32,7 +32,7 @@ export const CaptionLayer: React.FC<CaptionLayerProps> = ({
 
   const { pages } = createTikTokStyleCaptions({
     captions: remotionCaptions,
-    combineTokensWithinMilliseconds: 4500,
+    combineTokensWithinMilliseconds: 1200,
   });
 
   const currentMs = frameToMs(localFrame, fps);

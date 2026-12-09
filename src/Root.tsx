@@ -35,12 +35,16 @@ export const Root: React.FC = () => (
     defaultProps={{ timeline: defaultTimeline }}
     calculateMetadata={({ props }) => {
       const validated = CompiledTimelineSchema.parse(props.timeline);
+      const masterAudioPath =
+        typeof (props as { masterAudioPath?: unknown }).masterAudioPath === 'string'
+          ? (props as { masterAudioPath?: string }).masterAudioPath
+          : undefined;
       return {
         durationInFrames: validated.totalFrames,
         fps: validated.fps,
         width: validated.width,
         height: validated.height,
-        props: { timeline: validated },
+        props: { timeline: validated, masterAudioPath },
       };
     }}
   />

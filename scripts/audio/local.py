@@ -93,27 +93,62 @@ def align(model, item):
     duration = wav_info(audio_path)["durationMs"]
     result = model.align(audio_path, text, language="vi", verbose=None, regroup=False,
                          remove_instant_words=False)
-    captions = []
-    previous_end = 0
+    raw_tokens = []
     leading_punctuation = ""
     for segment in result.segments if result else []:
         for word in segment.words or []:
             if not word.word.strip():
                 continue
             if not letters(word.word):
-                if captions:
-                    captions[-1]["text"] += word.word
+                if raw_tokens:
+                    raw_tokens[-1]["text"] += word.word
                 else:
                     leading_punctuation += word.word
                 continue
-            start = max(previous_end, round(word.start * 1000))
-            end = min(duration, round(word.end * 1000))
-            if end <= start:
-                raise ValueError(f"No acoustic span for {word.word!r} at {start} ms")
-            captions.append({"text": unicodedata.normalize("NFC", leading_punctuation + word.word), "startMs": start,
-                             "endMs": end, "timestampMs": start, "confidence": word.probability})
+            raw_tokens.append({
+                "text": unicodedata.normalize("NFC", leading_punctuation + word.word),
+                "raw_start": max(0, round(word.start * 1000)),
+                "raw_end": min(duration, round(word.end * 1000)),
+                "confidence": word.probability,
+            })
             leading_punctuation = ""
-            previous_end = end
+
+    captions = []
+    previous_end = 0
+    for idx, tok in enumerate(raw_tokens):
+        remaining = len(raw_tokens) - idx
+        max_start = max(0, duration - remaining)
+        start = min(max_start, max(previous_end, tok["raw_start"]))
+        if tok["raw_end"] > start:
+            end = min(duration - (remaining - 1), tok["raw_end"])
+        else:
+            # DTW instant-word collapse (start == end): borrow a small span before next anchor.
+            next_anchor = duration
+            for nxt in raw_tokens[idx + 1:]:
+                if nxt["raw_start"] > start:
+                    next_anchor = min(duration, nxt["raw_start"])
+                    break
+            lookahead_count = 1
+            for nxt in raw_tokens[idx + 1:]:
+                if nxt["raw_start"] > start:
+                    break
+                lookahead_count += 1
+            budget = max(1, next_anchor - start)
+            step = max(1, min(60, budget // lookahead_count))
+            end = min(duration - (remaining - 1), start + step)
+
+        if end <= start:
+            end = min(duration - (remaining - 1), start + 1)
+
+        captions.append({
+            "text": tok["text"],
+            "startMs": start,
+            "endMs": end,
+            "timestampMs": start,
+            "confidence": tok["confidence"],
+        })
+        previous_end = end
+
     if not captions or letters("".join(c["text"] for c in captions)) != letters(text):
         raise ValueError("Forced alignment did not cover the Vietnamese transcript")
     return captions

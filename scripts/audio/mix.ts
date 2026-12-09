@@ -75,11 +75,15 @@ try {
 
   const raw = measureLoudness(premaster);
   if (!Number.isFinite(raw.integratedLufs)) throw new Error('The mix has no measurable program loudness');
-  const gainDb = Math.min(loudnessTarget.integrated - raw.integratedLufs, -1.1 - raw.truePeakDbtp);
+  const targetGainDb = loudnessTarget.integrated - raw.integratedLufs;
+  const peakLimited = raw.truePeakDbtp + targetGainDb > -1.1;
+  const masterFilter = peakLimited
+    ? `volume=${targetGainDb}dB,alimiter=limit=0.87:level=false:attack=5:release=50`
+    : `volume=${targetGainDb}dB`;
   const master = path.join(temp, 'master.wav');
-  ffmpeg(['-v', 'error', '-i', premaster, '-af', `volume=${gainDb}dB`, '-c:a', 'pcm_s24le', master]);
+  ffmpeg(['-v', 'error', '-i', premaster, '-af', masterFilter, '-c:a', 'pcm_s24le', master]);
   const qc = verifyLoudness(master);
-  console.log(JSON.stringify({ premaster: raw, gainDb, master: qc }, null, 2));
+  console.log(JSON.stringify({ premaster: raw, gainDb: targetGainDb, peakLimited, master: qc }, null, 2));
   if (!qc.pass) throw new Error('Mix exceeds the loudness/true-peak budget. Adjust cue levels or source dynamics.');
   await writeAtomic(path.resolve(output), await fs.readFile(master));
 } finally {
