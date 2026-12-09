@@ -2,7 +2,7 @@
 import React from 'react';
 import type { CosmicBodySpec, CosmicSceneSpec } from '../../../contracts/brief.schema.ts';
 import { clamp, ease } from '../rigs/geometry.ts';
-import { Badge, Body, ContinuityFocus, GhostStar, Label } from './CosmicGraphics.tsx';
+import { Badge, Body, ContinuityFocus, DiagramLabel, GhostStar, Label } from './CosmicGraphics.tsx';
 import { diagramBody, elapsedMetric, orbitDeparts, type DiagramTheme } from './scene.ts';
 
 export type DiagramProps = {
@@ -42,35 +42,64 @@ export function HookDiagram({ scene, theme, progress, time, motion }: DiagramPro
   </g>;
 }
 
-export function ScaleDiagram({ scene, theme, progress, motion }: DiagramProps) {
+function scaleComparison(scene: CosmicSceneSpec, theme: DiagramTheme) {
   const [left = star(theme), right = planet(theme)] = scene.bodies ?? [];
   const ratio = scene.compareRatio;
   const leftValue = Number(ratio?.leftValue);
   const rightValue = Number(ratio?.rightValue);
-  const leftLarger = ratio && leftValue > 0 && rightValue > 0 ? leftValue >= rightValue : left.radiusPct >= right.radiusPct;
-  const factor = ratio ? Math.max(ratio.scaleFactor, 1 / ratio.scaleFactor) : Math.max(left.radiusPct, right.radiusPct) / Math.min(left.radiusPct, right.radiusPct);
+  const leftLarger = leftValue > 0 && rightValue > 0 ? leftValue >= rightValue : left.radiusPct >= right.radiusPct;
+  const entries = [
+    { body: left, label: ratio?.leftLabel ?? left.label, value: ratio?.leftValue },
+    { body: right, label: ratio?.rightLabel ?? right.label, value: ratio?.rightValue },
+  ];
+  const scaleFactor = ratio?.scaleFactor;
+  const factor = scaleFactor === undefined
+    ? Math.max(left.radiusPct, right.radiusPct) / Math.min(left.radiusPct, right.radiusPct)
+    : Math.max(scaleFactor, 1 / scaleFactor);
+  const badge = scaleFactor !== undefined && ratio?.showMultiplierBadge !== false ? '×' + scaleFactor : undefined;
+  const twoBlackHoles = left.kind === 'black-hole' && right.kind === 'black-hole';
+  return { entries, leftLarger, factor, badge, twoBlackHoles, hasNotes: !!(left.zoneNote || right.zoneNote) };
+}
+
+function ScaleBody({ body, x, y, r, theme, disruptionInside }: React.ComponentProps<typeof Body> & {
+  disruptionInside: boolean;
+}) {
+  const blackHole = body.kind === 'black-hole';
+  return <>
+    <Body {...{ body, x, y, r, theme }} showOrbitalDetails={!blackHole} />
+    {blackHole && <circle data-tidal-disruption={disruptionInside ? 'inside' : 'outside'} data-body-id={body.id}
+      cx={x} cy={y} r={r * (disruptionInside ? 0.68 : 1.2)} fill="none" stroke={theme.highlight}
+      strokeWidth={Math.min(3, r * 0.06)} strokeDasharray="5 6" opacity=".88" />}
+  </>;
+}
+
+export function ScaleDiagram({ scene, theme, progress, motion }: DiagramProps) {
+  const { entries, leftLarger, factor, badge, twoBlackHoles, hasNotes } = scaleComparison(scene, theme);
   const relative = leftLarger ? [1, 1 / factor] : [1 / factor, 1];
   const reveal = motion === 'scale-reveal' ? ease(clamp(progress * 2.4, 0, 1)) : 1;
   return <g>
     <path d="M480 64V393" stroke={theme.muted} strokeOpacity=".24" strokeDasharray="4 10" />
-    {[left, right].map((body, index) => {
+    {entries.map(({ body, label, value }, index) => {
       const x = index === 0 ? 262 : 698;
+      const y = hasNotes ? 185 : 229;
       const r = Math.max(4, relative[index] * 123 * (index === 1 ? 0.2 + 0.8 * reveal : 1));
-      const label = (index === 0 ? ratio?.leftLabel : ratio?.rightLabel) ?? body.label;
-      const value = index === 0 ? ratio?.leftValue : ratio?.rightValue;
       return <g key={index}>
-        <circle cx={x} cy="229" r="143" fill="none" stroke={theme.muted} strokeOpacity=".23" strokeDasharray="4 9" />
-        <Body body={body} x={x} y={229} r={r} theme={theme} />
-        {label && <Label x={x} y={396} text={label} size={27} width={370} fill={theme.highlight} />}
-        {value && <Label x={x} y={428} text={value} size={22} width={360} fill={theme.secondary} />}
-        <line x1={x - 123} x2={x - 123 + relative[index] * 246} y1="457" y2="457"
-          stroke={body.color} strokeWidth="6" strokeLinecap="round" opacity={0.48 + 0.52 * reveal} />
-        <path d={`M${x - 123} 482h246`} stroke={theme.muted} opacity=".63" />
-        {Array.from({ length: 13 }, (_, i) => <path key={i}
-          d={`M${x - 123 + i * 20.5} 482v${i % 3 === 0 ? 13 : 7}`} stroke={theme.muted} opacity=".68" />)}
+        {body.kind !== 'black-hole' && <circle cx={x} cy={y} r="143" fill="none"
+          stroke={theme.muted} strokeOpacity=".23" strokeDasharray="4 9" />}
+        <ScaleBody {...{ body, x, y, r, theme }} disruptionInside={twoBlackHoles && (index === 0) === leftLarger} />
+        {label && <Label x={x} y={hasNotes ? 346 : 396} text={label} size={27} width={370} fill={theme.highlight} />}
+        {value && <Label x={x} y={hasNotes ? 383 : 428} text={value} size={22} width={360} fill={theme.secondary} />}
+        <DiagramLabel x={x} y={value ? 421 : 385} text={body.zoneNote} size={24} width={390} fill={theme.muted} />
+        {!hasNotes && <>
+          <line x1={x - 123} x2={x - 123 + relative[index] * 246} y1="457" y2="457"
+            stroke={body.color} strokeWidth="6" strokeLinecap="round" opacity={0.48 + 0.52 * reveal} />
+          <path d={`M${x - 123} 482h246`} stroke={theme.muted} opacity=".63" />
+          {Array.from({ length: 13 }, (_, i) => <path key={i}
+            d={`M${x - 123 + i * 20.5} 482v${i % 3 === 0 ? 13 : 7}`} stroke={theme.muted} opacity=".68" />)}
+        </>}
       </g>;
     })}
-    {ratio && <Badge x={480} y={229} text={`×${ratio.scaleFactor}`} theme={theme} width={140} />}
+    {badge && <Badge x={480} y={hasNotes ? 185 : 229} text={badge} theme={theme} width={140} />}
   </g>;
 }
 
@@ -226,18 +255,9 @@ export function PortraitLight({ scene, theme, progress, time, motion }: DiagramP
 }
 
 export function PortraitScale({ scene, theme, progress, motion }: DiagramProps) {
-  const [left, right] = scene.bodies ?? [];
-  const ratio = scene.compareRatio;
-  const entries = [
-    { body: left ?? star(theme), label: ratio?.leftLabel, value: ratio?.leftValue },
-    { body: right ?? planet(theme), label: ratio?.rightLabel, value: ratio?.rightValue },
-  ];
-  const leftLarger = ratio && Number(ratio.leftValue) > 0 && Number(ratio.rightValue) > 0
-    ? Number(ratio.leftValue) >= Number(ratio.rightValue) : entries[0].body.radiusPct >= entries[1].body.radiusPct;
+  const { entries, leftLarger, factor, badge, twoBlackHoles, hasNotes } = scaleComparison(scene, theme);
   const [upper, lower] = leftLarger ? entries : [entries[1], entries[0]];
-  const factor = ratio ? Math.max(ratio.scaleFactor, 1 / ratio.scaleFactor)
-    : upper.body.radiusPct / lower.body.radiusPct;
-  const upperRadius = 223;
+  const upperRadius = hasNotes ? 175 : 223;
   const lowerRadius = upperRadius / factor;
   const reveal = motion === 'scale-reveal' ? ease(clamp(progress * 2.4, 0, 1)) : 1;
   if (lowerRadius > 45) return <g>
@@ -248,39 +268,49 @@ export function PortraitScale({ scene, theme, progress, motion }: DiagramProps) 
       const r = body === upper.body ? 128 : 128 / factor;
       return <g key={index} opacity={body === upper.body ? 1 : 0.5 + 0.5 * reveal}>
         <ContinuityFocus {...{ scene, theme, progress, x, r }} y={346} target={body.id}>
-          <Body {...{ body, x, r, theme }} y={346} />
+          <ScaleBody {...{ body, x, r, theme }} y={346} disruptionInside={twoBlackHoles && body === upper.body} />
         </ContinuityFocus>
-        <Label x={x} y={555} size={36} width={352} fill={theme.highlight} text={label ?? body.label} />
+        <Label x={x} y={555} size={36} width={352} fill={theme.highlight} text={label} />
         {value && <Label x={x} y={602} size={33} width={352} fill={theme.secondary} text={value} />}
+        <DiagramLabel x={x} y={value ? 652 : 604} text={body.zoneNote} size={25} width={352} fill={theme.muted} />
       </g>;
     })}
-    {ratio && <Badge x={400} y={685} text={'×' + factor} theme={theme} width={165} />}
+    {badge && <Badge x={400} y={hasNotes ? 145 : 685} text={badge} theme={theme} width={165} />}
   </g>;
   const lowerX = 163;
-  const lowerY = 654;
+  const lowerY = hasNotes ? 616 : 654;
+  const actualY = hasNotes ? 582 : lowerY;
+  const lensRadius = hasNotes ? 64 : 91;
+  const upperY = hasNotes ? 228 : 269;
+  const dividerY = hasNotes ? 544 : 521;
   const lensX = 636;
   return <g>
-    <ContinuityFocus {...{ scene, theme, progress }} x={400} y={269} r={upperRadius} target={upper.body.id}>
-      <Body body={upper.body} x={400} y={269} r={upperRadius} theme={theme} />
+    <ContinuityFocus {...{ scene, theme, progress }} x={400} y={upperY} r={upperRadius} target={upper.body.id}>
+      <ScaleBody body={upper.body} x={400} y={upperY} r={upperRadius} theme={theme} disruptionInside={twoBlackHoles} />
     </ContinuityFocus>
-    <path d="M177 268v25 M177 280h446 M623 268v25" fill="none" stroke={theme.highlight} strokeWidth="2" opacity=".66" />
-    <rect x="236" y="197" width="328" height="74" rx="16" fill={theme.ink} fillOpacity=".87" />
-    <Label x={400} y={249} size={38} width={293} fill={theme.highlight} text={upper.label ?? upper.body.label} />
-    {upper.value && <Label x={400} y={343} size={42} width={367} fill={theme.ink} weight={760} text={upper.value} />}
-    <path d="M30 521h740" stroke={theme.muted} strokeOpacity=".52" />
-    {ratio && <Badge x={400} y={521} text={'×' + factor} theme={theme} width={165} />}
+    {upper.body.kind !== 'black-hole' && <path
+      d={`M${400 - upperRadius} ${upperY - 1}v25 M${400 - upperRadius} ${upperY + 11}h${2 * upperRadius} M${400 + upperRadius} ${upperY - 1}v25`}
+      fill="none" stroke={theme.highlight} strokeWidth="2" opacity=".66" />}
+    <rect x="236" y={upperY - 72} width="328" height="74" rx="16" fill={theme.ink} fillOpacity=".87" />
+    <Label x={400} y={upperY - 20} size={38} width={293} fill={theme.highlight} text={upper.label} />
+    {upper.value && <Label x={400} y={upperY + 74} size={42} width={367}
+      fill={upper.body.kind === 'black-hole' ? theme.secondary : theme.ink} weight={760} text={upper.value} />}
+    <DiagramLabel x={400} y={466} text={upper.body.zoneNote} size={25} width={674} fill={theme.muted} />
+    <path d={`M30 ${dividerY}h740`} stroke={theme.muted} strokeOpacity=".52" />
+    {badge && <Badge x={400} y={dividerY} text={badge} theme={theme} width={165} />}
     <g opacity={0.45 + 0.55 * reveal}>
-      <circle cx={lowerX} cy={lowerY} r="25" fill="none" stroke={theme.secondary} strokeWidth="2" />
-      <circle data-scale-body="actual" cx={lowerX} cy={lowerY} r={lowerRadius} fill={lower.body.color} />
-      <path d="M188 654H543L570 629" fill="none" stroke={theme.secondary} strokeWidth="1.5" strokeDasharray="4 7" />
-      <circle cx={lensX} cy={lowerY} r="91" fill={theme.paper} stroke={theme.secondary} strokeWidth="2.5" />
-      <ContinuityFocus {...{ scene, theme, progress }} x={lensX} y={lowerY} r={70} target={lower.body.id}>
-        <Body body={lower.body} x={lensX} y={lowerY} r={60} theme={theme} />
+      <circle cx={lowerX} cy={actualY} r="25" fill="none" stroke={theme.secondary} strokeWidth="2" />
+      <circle data-scale-body="actual" cx={lowerX} cy={actualY} r={lowerRadius} fill={lower.body.color} />
+      <path d={`M188 ${actualY}H543L570 ${lowerY - 25}`} fill="none" stroke={theme.secondary} strokeWidth="1.5" strokeDasharray="4 7" />
+      <circle cx={lensX} cy={lowerY} r={lensRadius} fill={theme.paper} stroke={theme.secondary} strokeWidth="2.5" />
+      <ContinuityFocus {...{ scene, theme, progress }} x={lensX} y={lowerY} r={hasNotes ? 50 : 70} target={lower.body.id}>
+        <ScaleBody body={lower.body} x={lensX} y={lowerY} r={hasNotes ? 43 : 60} theme={theme} disruptionInside={false} />
       </ContinuityFocus>
-      <Label x={lensX} y={781} size={25} width={240} fill={theme.secondary} text="Phóng đại" />
+      <Label x={lensX} y={lowerY + lensRadius + 36} size={25} width={240} fill={theme.secondary} text="Phóng đại" />
     </g>
-    <Label x={lowerX} y={734} size={36} width={270} fill={theme.highlight} text={lower.label ?? lower.body.label} />
-    {lower.value && <Label x={lowerX} y={776} size={27} width={270} fill={theme.secondary} text={lower.value} />}
+    <Label x={lowerX} y={hasNotes ? 651 : 734} size={36} width={270} fill={theme.highlight} text={lower.label} />
+    {lower.value && <Label x={lowerX} y={hasNotes ? 682 : 776} size={27} width={270} fill={theme.secondary} text={lower.value} />}
+    <DiagramLabel x={227} y={lower.value ? 712 : 681} text={lower.body.zoneNote} size={24} width={391} fill={theme.muted} />
   </g>;
 }
 

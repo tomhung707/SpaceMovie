@@ -4,18 +4,49 @@ import type { CosmicBodySpec, CosmicSceneSpec } from '../../../contracts/brief.s
 import { clamp, ease } from '../rigs/geometry.ts';
 import { diagramFont, plotHeight, plotWidth, starSample, type DiagramTheme } from './scene.ts';
 
+function labelEms(text: string) {
+  return Array.from(text.normalize('NFC')).reduce((total, glyph) =>
+    total + (/\s/u.test(glyph) ? 0.34 : /[ilI1:.,']/u.test(glyph) ? 0.35
+      : /[MW@%mw]/u.test(glyph) ? 1 : /\p{Ll}/u.test(glyph) ? 0.62 : 0.72), 0);
+}
+
 export function Label({ x, y, text, size, width, fill, weight = 600, anchor = 'middle', outline }: {
   x: number; y: number; text: string; size: number; width: number; fill: string;
   weight?: number; anchor?: 'start' | 'middle' | 'end'; outline?: string;
 }) {
-  const glyphs = Array.from(text.normalize('NFC'));
-  const ems = glyphs.reduce((total, glyph) =>
-    total + (/\s/u.test(glyph) ? 0.34 : /[ilI1:.,']/u.test(glyph) ? 0.35
-      : /[MW@%mw]/u.test(glyph) ? 1 : /\p{Ll}/u.test(glyph) ? 0.62 : 0.72), 0);
+  const ems = labelEms(text);
   return <text x={x} y={y} textAnchor={anchor} fill={fill} fontFamily={diagramFont}
     stroke={outline} strokeWidth={outline ? 6 : undefined} strokeLinejoin={outline ? 'round' : undefined}
     paintOrder={outline ? 'stroke' : undefined}
     fontWeight={weight} style={{ fontVariantNumeric: 'tabular-nums' }} fontSize={Math.min(size, width / Math.max(1, ems))}>{text}</text>;
+}
+
+export function DiagramLabel({ text, size, width, y, ...props }: Omit<React.ComponentProps<typeof Label>, 'text'> & {
+  text?: string;
+}) {
+  if (!text) return null;
+  const lines: string[] = [];
+  let line = '';
+  for (const word of text.normalize('NFC').trim().split(/\s+/u)) {
+    const candidate = line ? line + ' ' + word : word;
+    if (labelEms(candidate) * size <= width) {
+      line = candidate;
+      continue;
+    }
+    if (line) lines.push(line);
+    line = '';
+    for (const glyph of word) {
+      if (labelEms(line + glyph) * size > width) {
+        lines.push(line);
+        line = '';
+      }
+      line += glyph;
+    }
+  }
+  if (line) lines.push(line);
+  return <g data-diagram-label="">
+    {lines.map((text, index) => <Label key={index} {...{ ...props, size, width, text }} y={y + index * (size + 5)} />)}
+  </g>;
 }
 
 export function Badge({ x, y, text, theme, width = 320, anchor = 'middle' }: {
@@ -105,8 +136,8 @@ export function GuideProbe({ x, y, time, theme, scale = 1 }: {
   </g>;
 }
 
-export function Body({ body, x, y, r, theme }: {
-  body: CosmicBodySpec; x: number; y: number; r: number; theme: DiagramTheme;
+export function Body({ body, x, y, r, theme, showOrbitalDetails = true }: {
+  body: CosmicBodySpec; x: number; y: number; r: number; theme: DiagramTheme; showOrbitalDetails?: boolean;
 }) {
   const { color, kind } = body;
   const light = body.secondaryColor ?? theme.highlight;
@@ -119,9 +150,9 @@ export function Body({ body, x, y, r, theme }: {
     <ellipse rx="76" ry="43" strokeOpacity=".48" strokeDasharray="7 11" />
   </g>;
   if (kind === 'black-hole') return <g data-celestial-body={kind} transform={transform}>
-    <ellipse rx="140" ry="46" transform="rotate(-16)" fill="none" stroke={color} strokeWidth="8" opacity=".56" />
+    {showOrbitalDetails && <ellipse rx="140" ry="46" transform="rotate(-16)" fill="none" stroke={color} strokeWidth="8" opacity=".56" />}
     <circle r="94" fill={theme.ink} stroke={color} strokeWidth="7" />
-    <path d="M-109 29Q-8 68 123 -38" fill="none" stroke={light} strokeWidth="5" opacity=".8" />
+    {showOrbitalDetails && <path d="M-109 29Q-8 68 123 -38" fill="none" stroke={light} strokeWidth="5" opacity=".8" />}
   </g>;
   return <g data-celestial-body={kind} transform={transform}>
     {kind === 'comet' && <path d="M-275 46Q-140 -92 -28 -82L35 64Q-108 99 -275 46Z"
@@ -130,7 +161,7 @@ export function Body({ body, x, y, r, theme }: {
       <circle r="132" fill={color} fillOpacity=".1" />
       <circle r="117" fill={color} fillOpacity=".18" stroke={color} strokeWidth="1.5" strokeOpacity=".35" />
     </>}
-    {kind === 'ringed-planet' && <ellipse rx="143" ry="39" transform="rotate(-18)"
+    {kind === 'ringed-planet' && showOrbitalDetails && <ellipse rx="143" ry="39" transform="rotate(-18)"
       fill="none" stroke={light} strokeWidth="9" strokeOpacity=".55" />}
     <circle r="100" fill={color} stroke={light} strokeWidth="2" strokeOpacity=".4" />
     <path d="M-62 -78A100 100 0 0 1 62 78A108 108 0 0 0 -62 -78Z" fill={theme.ink}
@@ -139,7 +170,7 @@ export function Body({ body, x, y, r, theme }: {
       strokeWidth="4" strokeLinecap="round" />
     {kind === 'moon' && <path d="M-57 28a11 11 0 1 0 22 0 11 11 0 1 0-22 0 M3 -38a15 15 0 1 0 30 0 15 15 0 1 0-30 0"
       fill={theme.ink} opacity=".19" />}
-    {kind === 'ringed-planet' && <path d="M-135 55Q-18 78 125 -43" fill="none" stroke={light}
+    {kind === 'ringed-planet' && showOrbitalDetails && <path d="M-135 55Q-18 78 125 -43" fill="none" stroke={light}
       strokeWidth="8" strokeOpacity=".8" strokeLinecap="round" />}
   </g>;
 }
