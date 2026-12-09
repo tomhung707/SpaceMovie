@@ -1,5 +1,5 @@
 import type { MotionContactInput } from '../../../contracts/visual.types.ts';
-import type { Vec3 } from './scene-types.ts';
+import type { Direction, Vec3 } from './scene-types.ts';
 import { walkTiming } from '../motions/timing.ts';
 
 export const spriteMotions = [
@@ -65,6 +65,17 @@ export function spriteContacts({ motion, durationFrames, fps, surface, interacti
     case 'carry': return [{ type: 'cloth', localFrame: grip, intensity: 0.34 }];
     default: return [];
   }
+}
+
+export const tomhungDirections = ['front','three-quarter-right','right','back','left','three-quarter-left'] as const;
+const cardinalViews: readonly Direction[] = ['front','right','back','left'];
+
+export function turnDirection(direction: Direction, action: 'turn'|'look-around', t: number, sixViews: boolean) {
+  const views: readonly Direction[] = sixViews ? tomhungDirections : cardinalViews;
+  const initial = views.indexOf(direction);
+  const start = initial >= 0 ? initial : direction === 'three-quarter-right' ? 1 : 3;
+  const advance = action === 'turn' ? Math.floor(t*(sixViews ? 3.99 : 2.99)) : t<.25 ? 0 : t<.56 ? 1 : t<.82 ? -1 : 0;
+  return views[(start+advance+views.length)%views.length];
 }
 
 /** One planted sole stays fixed in world space while the other traverses its next stride. */

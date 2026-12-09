@@ -10,8 +10,9 @@ import { AudioRegistrySchema, VisualRegistrySchema } from '../../contracts/regis
 import { StylePackSchema, type StyleDimension } from '../../contracts/style.schema.ts';
 import { Film } from '../composition/Film.tsx';
 import benchmarkBriefJson from '../visual/benchmark.brief.json';
-import { interactionActions } from '../visual/hd2d/motion.ts';
-import { compileVisualPreview, hd2dSampleBrief, hd2dSampleShots } from '../visual/hd2d/preview.ts';
+import { interactionActions, tomhungDirections } from '../visual/hd2d/motion.ts';
+import { compileVisualPreview, hd2dSampleBrief, hd2dSampleShots, tomhungPortrait } from '../visual/hd2d/preview.ts';
+import { tomhungId } from '../visual/hd2d/tomhung.ts';
 import { getStylePack, listStylePacks } from '../visual/styles/index.ts';
 import { PlaybackControls } from './PlaybackControls.tsx';
 import { KeyframeStrip, SelectField } from './SceneControls.tsx';
@@ -21,7 +22,7 @@ const visualRegistry = VisualRegistrySchema.parse(visualRegistryJson);
 const audioRegistry = AudioRegistrySchema.parse(audioRegistryJson);
 const benchmarkBrief = BriefSchema.parse(benchmarkBriefJson);
 const storageKey = 'animation-studio:stylepack:';
-const shotLabels: Record<string, string> = { dialogue: 'Hội thoại', walk: 'Đi bộ', reaction: 'Phản ứng' };
+const shotLabels: Record<string, string> = { 'tomhung-portrait':'TomHưng', dialogue: 'Hội thoại', walk: 'Đi bộ', reaction: 'Phản ứng' };
 const captions = [
   ['color', 'Chữ'], ['highlight', 'Tô từ'], ['outline', 'Viền'],
 ] as const;
@@ -31,6 +32,7 @@ const paletteLabels: Record<string, string> = {
 const assetLabels: Record<string, string> = {
   room: 'Phòng', street: 'Phố', desk: 'Góc bàn', garden: 'Vườn',
   idle: 'Nghỉ', think: 'Suy nghĩ', talk: 'Nói chuyện', walk: 'Đi bộ', celebrate: 'Ăn mừng',
+  sad:'Buồn', scared:'Sợ hãi', suspicious:'Nghi ngờ', determined:'Quyết tâm',
   neutral: 'Trung tính', worried: 'Lo lắng', happy: 'Vui', surprised: 'Ngạc nhiên', focused: 'Tập trung',
 };
 
@@ -46,6 +48,7 @@ function loadCaption(id: string): CaptionStyle {
 
 const options = <T extends string>(values: readonly T[]) => values.map((value) => ({ value,label:value }));
 const hd2dRig = 'hd2d-sprite-v1';
+const explorerHd2dShots = [...hd2dSampleShots,tomhungPortrait];
 const legacyRig = 'stickman-v1';
 
 function editShot(shot: BriefShot, changes: Partial<BriefShot>, propId?: string): BriefShot {
@@ -75,9 +78,20 @@ function editShot(shot: BriefShot, changes: Partial<BriefShot>, propId?: string)
   return updated;
 }
 
+function editTomhungPose(shot: BriefShot, pose: { facing?: typeof tomhungDirections[number]; hood?: 'up'|'down' }) {
+  return {
+    ...shot,
+    characters:shot.characters?.map((actor) => actor.id === shot.character ? {
+      ...actor, facing:pose.facing ?? actor.facing,
+      variant:pose.hood ? {...actor.variant,hood:pose.hood} : actor.variant,
+    } : actor),
+  };
+}
+
 function initialShot(query: URLSearchParams, hd2d: boolean) {
-  const samples = hd2d ? hd2dSampleShots : benchmarkBrief.shots;
-  const base = samples.find((shot) => shot.id === query.get('shot')) ?? samples[0];
+  const samples = hd2d ? explorerHd2dShots : benchmarkBrief.shots;
+  const sample = query.get('shot') ?? (hd2d && query.get('character') === tomhungId ? 'tomhung-portrait' : '');
+  const base = samples.find((shot) => shot.id === sample) ?? samples[0];
   const rig = hd2d ? hd2dRig : legacyRig;
   function asset(key: 'character' | 'background' | 'motion' | 'expression', entries: { id: string }[]) {
     return entries.find((entry) => entry.id === query.get(key))?.id ?? base[key];
@@ -91,7 +105,11 @@ function initialShot(query: URLSearchParams, hd2d: boolean) {
   },hd2d ? query.get('prop') ?? undefined : undefined);
   const state = query.get('state');
   if (hd2d && state && scene.props?.[0]) scene.props[0] = {...scene.props[0],state};
-  return scene;
+  const hood = query.get('hood');
+  return scene.character === tomhungId ? editTomhungPose(scene,{
+    hood:hood === 'up' || hood === 'down' ? hood : undefined,
+    facing:tomhungDirections.find((direction) => direction === query.get('facing')),
+  }) : scene;
 }
 
 export const StyleExplorerApp: React.FC = () => {
@@ -111,12 +129,13 @@ export const StyleExplorerApp: React.FC = () => {
   const style = getStylePack(styleId);
   const hd2d = style.dimension === 'hd-2d';
   const landscape = aspect === '16:9';
-  const samples = hd2d ? hd2dSampleShots : benchmarkBrief.shots;
+  const samples = hd2d ? explorerHd2dShots : benchmarkBrief.shots;
   const visibleStyles = listStylePacks(filter);
   const characterOptions = visualRegistry.characters.filter(({ rigId }) => style.compatibleRigs?.includes(rigId));
   const backgroundOptions = visualRegistry.backgrounds.filter(({ supportedDimensions }) => supportedDimensions.includes(style.dimension));
   const motionOptions = visualRegistry.motions.filter(({compatibleRigs}) => compatibleRigs?.some((rig) => style.compatibleRigs?.includes(rig)));
   const prop = shot.props?.find(({id,instanceId}) => shot.interaction?.targetPropId === (instanceId ?? id)) ?? shot.props?.[0];
+  const selectedActor = shot.characters?.find(({id}) => id === shot.character);
   const caption = drafts[styleId];
   const selectedStyle = useMemo(() => ({
     ...style,captionDefaults:caption,renderer:hd2d ? renderer : style.renderer,
@@ -302,6 +321,12 @@ export const StyleExplorerApp: React.FC = () => {
               <SelectField label="Máy quay" value={shot.camera}
                 options={options(hd2d ? CameraPresetSchema.options : ['static','push','pull','pan-left','pan-right'] as const)}
                 change={(camera) => setShot({...shot,camera})} />
+              {hd2d && shot.character === tomhungId && <>
+                <SelectField label="Mũ trùm" value={selectedActor?.variant?.hood ?? 'down'}
+                  options={options(['down','up'] as const)} change={(hood) => setShot(editTomhungPose(shot,{hood}))} />
+                <SelectField label="Hướng nhìn" value={selectedActor?.facing ?? (['walk','run','carry'].includes(shot.motion) ? 'right' : 'front')} options={options(tomhungDirections)}
+                  change={(facing) => setShot(editTomhungPose(shot,{facing}))} />
+              </>}
               {hd2d && <>
                 <SelectField label="Ánh sáng" value={shot.lighting ?? 'daylight'} options={options(LightingPresetSchema.options)}
                   change={(lighting) => setShot({...shot,lighting})} />

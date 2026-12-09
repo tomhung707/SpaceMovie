@@ -442,6 +442,80 @@
           ]
         }
       }
+    },
+    {
+      "id": "tomhung-v1",
+      "name": "TomHưng",
+      "version": "1.0.0",
+      "source": "original-phase6a",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cinematic-pixel-v1&character=tomhung-v1&shot=tomhung-portrait",
+      "compatibleRigs": [
+        "hd2d-sprite-v1"
+      ],
+      "rigId": "hd2d-sprite-v1",
+      "archetype": "traveler",
+      "locked": true,
+      "lockVersion": "1.0.0",
+      "conceptReference": "docs/references/tomhung-concept.jpg",
+      "characterBibleRef": "docs/CHARACTER_BIBLE_TOMHUNG.md",
+      "defaultVoiceId": "voice-tomhung",
+      "palette": {
+        "shirt": "#DAC8AD",
+        "head": "#DFB189",
+        "accent": "#D79D3B"
+      },
+      "spriteSpec": {
+        "frameWidth": 64,
+        "frameHeight": 96,
+        "pivot": {
+          "x": 0.5,
+          "y": 1
+        },
+        "anchor": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "bounds": {
+          "width": 1.5,
+          "height": 2.03
+        },
+        "scale": 1,
+        "directions": [
+          "front",
+          "back",
+          "left",
+          "right",
+          "three-quarter-left",
+          "three-quarter-right"
+        ],
+        "animations": [
+          "idle",
+          "walk",
+          "run",
+          "turn",
+          "sit",
+          "reach",
+          "pick-up",
+          "carry",
+          "open-door",
+          "place-object",
+          "look-around",
+          "shock"
+        ],
+        "variants": {
+          "hair": [],
+          "outfit": [],
+          "accessories": [],
+          "props": [
+            "lantern",
+            "compass",
+            "book",
+            "key"
+          ]
+        }
+      }
     }
   ],
   "backgrounds": [
@@ -932,6 +1006,46 @@
       ]
     },
     {
+      "id": "sad",
+      "version": "1.0.0",
+      "source": "original-phase6a",
+      "license": "ORIGINAL-INTERNAL",
+      "compatibleRigs": [
+        "hd2d-sprite-v1"
+      ],
+      "preview": "explorer.html?style=cinematic-pixel-v1&character=tomhung-v1&shot=tomhung-portrait&expression=sad"
+    },
+    {
+      "id": "scared",
+      "version": "1.0.0",
+      "source": "original-phase6a",
+      "license": "ORIGINAL-INTERNAL",
+      "compatibleRigs": [
+        "hd2d-sprite-v1"
+      ],
+      "preview": "explorer.html?style=cinematic-pixel-v1&character=tomhung-v1&shot=tomhung-portrait&expression=scared"
+    },
+    {
+      "id": "suspicious",
+      "version": "1.0.0",
+      "source": "original-phase6a",
+      "license": "ORIGINAL-INTERNAL",
+      "compatibleRigs": [
+        "hd2d-sprite-v1"
+      ],
+      "preview": "explorer.html?style=cinematic-pixel-v1&character=tomhung-v1&shot=tomhung-portrait&expression=suspicious"
+    },
+    {
+      "id": "determined",
+      "version": "1.0.0",
+      "source": "original-phase6a",
+      "license": "ORIGINAL-INTERNAL",
+      "compatibleRigs": [
+        "hd2d-sprite-v1"
+      ],
+      "preview": "explorer.html?style=cinematic-pixel-v1&character=tomhung-v1&shot=tomhung-portrait&expression=determined"
+    },
+    {
       "id": "blink",
       "version": "2.0.0",
       "source": "original-phase5",
@@ -972,6 +1086,35 @@
       },
       "carryable": true,
       "emitsLight": true
+    },
+    {
+      "id": "compass",
+      "version": "1.0.0",
+      "source": "original-phase6a",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cinematic-pixel-v1&character=tomhung-v1&shot=tomhung-portrait&prop=compass&camera=insert",
+      "compatibleRigs": [
+        "hd2d-sprite-v1"
+      ],
+      "kind": "compass",
+      "carryable": true,
+      "bounds": {
+        "width": 0.36,
+        "height": 0.411,
+        "depth": 0.086
+      },
+      "interactionAnchors": {
+        "grip": {
+          "x": 0,
+          "y": 0.405,
+          "z": 0
+        },
+        "surface": {
+          "x": 0,
+          "y": 0.16,
+          "z": 0.042
+        }
+      }
     },
     {
       "id": "table-chair",

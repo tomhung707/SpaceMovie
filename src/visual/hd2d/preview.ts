@@ -5,6 +5,8 @@ import { compileTimeline } from '../../compiler/timeline-compiler.ts';
 import { extractMotionContacts } from '../motions/contacts.ts';
 import { cinematicPixelV1 } from '../styles/cinematic-pixel-v1/style.ts';
 
+import { tomhungId } from './tomhung.ts';
+
 export const hd2dSampleShots = BriefSchema.shape.shots.parse([
   {
     id:'forest-fog-walk', silent:true, durationFrames:96, background:'forest', character:'traveler',
@@ -36,6 +38,12 @@ export const hd2dSampleShots = BriefSchema.shape.shots.parse([
     interaction:{actorId:'mysterious',targetPropId:'ruin-key',anchor:'grip',action:'pick-up'},
   },
 ]);
+
+export const tomhungPortrait = BriefSchema.shape.shots.element.parse({
+  id:'tomhung-portrait', silent:true, durationFrames:90, background:'inn',
+  character:tomhungId, motion:'idle', expression:'neutral', camera:'close-up', lighting:'candlelight',
+  characters:[{id:tomhungId,motion:'idle',expression:'neutral',facing:'front',position:{x:-.75,y:0,z:.65}}],
+});
 
 export function hd2dSampleBrief(shots: BriefShot[] = hd2dSampleShots): Brief {
   return BriefSchema.parse({

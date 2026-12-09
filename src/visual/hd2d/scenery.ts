@@ -83,6 +83,16 @@ export function propBlocks(kind: string, doorAngle = 0, state?: string): Block[]
         block(0,.128,0,.49,.042,.36,'#A95559'), block(-.22,.072,0,.04,.12,.36,'#743147'),
         block(.09,.155,0,.09,.011,.23,brass),
       ];
+    case 'compass':
+      return [
+        block(0,.162,0,.30,.218,.075,'#69472E'),
+        block(0,.162,0,.244,.288,.075,'#8E642F'),
+        block(0,.315,0,.089,.053,.064,'#C99742'),
+        block(-.039,.367,0,.021,.064,.04,'#A97524'),
+        block(.039,.367,0,.021,.064,.04,'#A97524'),
+        block(0,.401,0,.098,.020,.043,'#DDB16A'),
+        {...plane(0,.16,.042,.36,.32,white,'compass-face'),unlit:true},
+      ];
     case 'key':
       return [{...floorTile(0,.087,0,.4,.25,white,'key-face'),unlit:true}];
     case 'signpost':

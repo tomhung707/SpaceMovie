@@ -1,6 +1,8 @@
 import { drawPixelArm, type Pixel, type PixelBrush } from './arm.ts';
 import type { Actor, Vec3 } from './scene-types.ts';
 
+import { drawTomhung, tomhungId } from './tomhung.ts';
+
 export const spriteFrame = { width:64, height:96 } as const;
 
 export function raster(width: number, height: number) {
@@ -51,6 +53,13 @@ export type SpriteMapping = { width: number; height: number; x: number; y: numbe
 export function drawActor(ctx: CanvasRenderingContext2D, actor: Actor, mapping?: SpriteMapping) {
   const { asset, direction, expression, action, gesture, variant } = actor;
   const width = mapping?.width ?? ctx.canvas.width, height = mapping?.height ?? ctx.canvas.height;
+  const pivot = asset.spriteSpec?.pivot ?? {x:.5,y:1};
+  ctx.clearRect(0,0,ctx.canvas.width,ctx.canvas.height);
+  const brush = pixelBrush(ctx,width/64,height/96,(mapping?.x ?? 0)+width*(pivot.x-.5),(mapping?.y ?? 0)+height*(pivot.y-1));
+  if (asset.id === tomhungId) {
+    drawTomhung(brush,actor,mapping?.point);
+    return;
+  }
   const ink = '#222335', deep = '#343047';
   const { shirt, head, accent = '#E8A660' } = asset.palette;
   const clothShadow = tint(shirt,-34,-5), clothRim = tint(shirt,39,-8), clothFold = tint(shirt,-17,-5);
@@ -67,9 +76,6 @@ export function drawActor(ctx: CanvasRenderingContext2D, actor: Actor, mapping?:
   const bend = Math.round(actor.bend*17+actor.breath*1.4);
   const swing = Math.round(gesture*7);
   const cloth = Math.round((actor.cloth+actor.breath*.12)*5);
-  const pivot = asset.spriteSpec?.pivot ?? {x:.5,y:1};
-  ctx.clearRect(0,0,ctx.canvas.width,ctx.canvas.height);
-  const brush = pixelBrush(ctx,width/64,height/96,(mapping?.x ?? 0)+width*(pivot.x-.5),(mapping?.y ?? 0)+height*(pivot.y-1));
   const mirror = ([x,y]: Pixel): Pixel => [32+flip*(x-32),y];
   const poly = (points: Pixel[],color: string) => brush.poly(points.map(mirror),color);
   const rect = (x: number,y: number,w: number,h: number,color: string) =>

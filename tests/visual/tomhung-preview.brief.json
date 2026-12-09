@@ -1,0 +1,405 @@
+{
+  "schemaVersion": "2.0",
+  "id": "tomhung-motion-test",
+  "title": "TomHưng motion test",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "seed": 681,
+  "style": "cinematic-pixel-v1",
+  "timingSource": "synthetic",
+  "caption": {
+    "fontFamily": "Arial",
+    "fontSize": 42,
+    "color": "#F2DAB5",
+    "highlight": "#F2DAB5",
+    "outline": "#211D28",
+    "outlineWidth": 2,
+    "position": "bottom",
+    "safeZone": "landscape-16x9",
+    "maxLines": 2
+  },
+  "captionMode": "off",
+  "qualityProfile": "preview",
+  "showProgressBar": false,
+  "showTitleBanner": false,
+  "shots": [
+    {
+      "id": "walk",
+      "durationFrames": 72,
+      "background": "forest",
+      "camera": "tracking",
+      "lighting": "moonlight",
+      "silent": true,
+      "character": "tomhung-v1",
+      "motion": "walk",
+      "expression": "determined",
+      "characters": [
+        {
+          "id": "tomhung-v1",
+          "motion": "walk",
+          "expression": "determined",
+          "position": {
+            "x": -1.75,
+            "y": 0,
+            "z": 0.75
+          },
+          "facing": "three-quarter-right"
+        }
+      ],
+      "vfx": [
+        "fog",
+        "wind"
+      ]
+    },
+    {
+      "id": "turn",
+      "durationFrames": 54,
+      "background": "forest",
+      "camera": "close-up",
+      "lighting": "moonlight",
+      "silent": true,
+      "character": "tomhung-v1",
+      "motion": "turn",
+      "expression": "suspicious",
+      "characters": [
+        {
+          "id": "tomhung-v1",
+          "motion": "turn",
+          "expression": "suspicious",
+          "position": {
+            "x": -0.18,
+            "y": 0,
+            "z": 0.75
+          },
+          "facing": "three-quarter-left"
+        }
+      ]
+    },
+    {
+      "id": "hood-up",
+      "durationFrames": 42,
+      "background": "forest",
+      "camera": "close-up",
+      "lighting": "moonlight",
+      "silent": true,
+      "character": "tomhung-v1",
+      "motion": "idle",
+      "expression": "suspicious",
+      "characters": [
+        {
+          "id": "tomhung-v1",
+          "motion": "idle",
+          "expression": "suspicious",
+          "position": {
+            "x": -0.18,
+            "y": 0,
+            "z": 0.75
+          },
+          "facing": "right",
+          "variant": {
+            "hood": "up"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lantern",
+      "durationFrames": 72,
+      "background": "ancient-village",
+      "camera": "tracking",
+      "lighting": "moonlight",
+      "silent": true,
+      "character": "tomhung-v1",
+      "motion": "carry",
+      "expression": "focused",
+      "characters": [
+        {
+          "id": "tomhung-v1",
+          "motion": "carry",
+          "expression": "focused",
+          "position": {
+            "x": -1.54,
+            "y": 0,
+            "z": 0.64
+          },
+          "facing": "right",
+          "variant": {
+            "hood": "up",
+            "prop": "lantern"
+          }
+        }
+      ],
+      "vfx": [
+        "fog",
+        "fireflies"
+      ]
+    },
+    {
+      "id": "compass",
+      "durationFrames": 60,
+      "background": "inn",
+      "camera": "insert",
+      "lighting": "candlelight",
+      "silent": true,
+      "character": "tomhung-v1",
+      "motion": "pick-up",
+      "expression": "surprised",
+      "characters": [
+        {
+          "id": "tomhung-v1",
+          "motion": "pick-up",
+          "expression": "surprised",
+          "position": {
+            "x": -1.04,
+            "y": 0,
+            "z": 0.68
+          },
+          "facing": "right"
+        }
+      ],
+      "props": [
+        {
+          "id": "compass",
+          "position": {
+            "x": 0.08,
+            "y": 1.148,
+            "z": 0.44
+          }
+        },
+        {
+          "id": "table-chair",
+          "position": {
+            "x": -0.14,
+            "y": 0,
+            "z": 0.21
+          }
+        },
+        {
+          "id": "lantern",
+          "position": {
+            "x": 0.66,
+            "y": 1.14,
+            "z": 0.05
+          },
+          "state": "lit"
+        }
+      ],
+      "interaction": {
+        "actorId": "tomhung-v1",
+        "targetPropId": "compass",
+        "anchor": "grip",
+        "action": "pick-up"
+      }
+    },
+    {
+      "id": "book",
+      "durationFrames": 60,
+      "background": "inn",
+      "camera": "close-up",
+      "lighting": "candlelight",
+      "silent": true,
+      "character": "tomhung-v1",
+      "motion": "reach",
+      "expression": "sad",
+      "characters": [
+        {
+          "id": "tomhung-v1",
+          "motion": "reach",
+          "expression": "sad",
+          "position": {
+            "x": -1.02,
+            "y": 0,
+            "z": 0.67
+          },
+          "facing": "right"
+        }
+      ],
+      "props": [
+        {
+          "id": "book",
+          "position": {
+            "x": 0.25,
+            "y": 1.14,
+            "z": 0.09
+          },
+          "state": "open"
+        },
+        {
+          "id": "table-chair",
+          "position": {
+            "x": -0.53,
+            "y": 0,
+            "z": 0.04
+          }
+        },
+        {
+          "id": "lantern",
+          "position": {
+            "x": 0.67,
+            "y": 1.14,
+            "z": -0.18
+          },
+          "state": "lit"
+        }
+      ],
+      "interaction": {
+        "actorId": "tomhung-v1",
+        "targetPropId": "book",
+        "anchor": "surface",
+        "action": "reach"
+      }
+    },
+    {
+      "id": "door",
+      "durationFrames": 72,
+      "background": "inn",
+      "camera": "medium",
+      "lighting": "candlelight",
+      "silent": true,
+      "character": "tomhung-v1",
+      "motion": "open-door",
+      "expression": "determined",
+      "characters": [
+        {
+          "id": "tomhung-v1",
+          "motion": "open-door",
+          "expression": "determined",
+          "position": {
+            "x": -1.58,
+            "y": 0,
+            "z": 0.73
+          },
+          "facing": "right"
+        }
+      ],
+      "props": [
+        {
+          "id": "wooden-door",
+          "position": {
+            "x": 0.6,
+            "y": 0,
+            "z": 0.1
+          }
+        },
+        {
+          "id": "lantern",
+          "position": {
+            "x": 1.75,
+            "y": 0,
+            "z": 0.4
+          },
+          "state": "lit"
+        }
+      ],
+      "interaction": {
+        "actorId": "tomhung-v1",
+        "targetPropId": "wooden-door",
+        "anchor": "grip",
+        "action": "open-door"
+      }
+    },
+    {
+      "id": "key",
+      "durationFrames": 72,
+      "background": "ancient-ruins",
+      "camera": "insert",
+      "lighting": "lantern",
+      "silent": true,
+      "character": "tomhung-v1",
+      "motion": "pick-up",
+      "expression": "scared",
+      "characters": [
+        {
+          "id": "tomhung-v1",
+          "motion": "pick-up",
+          "expression": "scared",
+          "position": {
+            "x": -0.82,
+            "y": 0,
+            "z": 0.47
+          },
+          "facing": "right"
+        }
+      ],
+      "props": [
+        {
+          "id": "key",
+          "position": {
+            "x": 0.31,
+            "y": 0.181,
+            "z": -0.065
+          }
+        },
+        {
+          "id": "chest",
+          "position": {
+            "x": 0.24,
+            "y": 0,
+            "z": 0.12
+          },
+          "state": "open"
+        },
+        {
+          "id": "lantern",
+          "position": {
+            "x": 1.16,
+            "y": 0,
+            "z": 0.22
+          },
+          "state": "lit"
+        }
+      ],
+      "vfx": [
+        "dust"
+      ],
+      "interaction": {
+        "actorId": "tomhung-v1",
+        "targetPropId": "key",
+        "anchor": "grip",
+        "action": "pick-up"
+      }
+    },
+    {
+      "id": "reaction",
+      "durationFrames": 36,
+      "background": "ancient-ruins",
+      "camera": "close-up",
+      "lighting": "lantern",
+      "silent": true,
+      "character": "tomhung-v1",
+      "motion": "idle",
+      "expression": "happy",
+      "characters": [
+        {
+          "id": "tomhung-v1",
+          "motion": "idle",
+          "expression": "happy",
+          "position": {
+            "x": -0.68,
+            "y": 0,
+            "z": 0.54
+          },
+          "facing": "three-quarter-right",
+          "variant": {
+            "prop": "key"
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "lantern",
+          "position": {
+            "x": 0.63,
+            "y": 0,
+            "z": 0.22
+          },
+          "state": "lit"
+        }
+      ],
+      "vfx": [
+        "dust"
+      ]
+    }
+  ]
+}

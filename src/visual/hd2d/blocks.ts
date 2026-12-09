@@ -2,7 +2,7 @@ import type { Vec3 } from './scene-types.ts';
 
 export type Surface = 'wood' | 'stone' | 'ground' | 'roof-slate' | 'roof-clay' | 'timber'
   | 'cobble' | 'stone-brick' | 'foliage' | 'bark' | 'rug' | 'warning' | 'parchment' | 'glass'
-  | 'tree-crown' | 'tree-trunk' | 'fir' | 'fern' | 'log-end' | 'key-face' | 'trail' | 'ridge';
+  | 'tree-crown' | 'tree-trunk' | 'fir' | 'fern' | 'log-end' | 'key-face' | 'compass-face' | 'trail' | 'ridge';
 export type Block = {
   at: Vec3;
   size: Vec3;
