@@ -16,22 +16,52 @@ const floorTile = (x: number,y: number,z: number,w: number,d: number,color: stri
 const round = (x: number,y: number,z: number,w: number,h: number,d: number,color: string,grain?: Block['grain']) =>
   shaped('round',x,y,z,w,h,d,color,grain);
 
-export function windowBlocks(state: string): Block[] {
+const windowHalfWidth = .72;
+const windowBottom = .16;
+const windowTop = 1.45;
+
+export function windowBlocks(state: string, clearPane = false): Block[] {
   const lit = state === 'lit';
   const shuttered = state === 'dark' || state === 'shuttered';
   const panels = shuttered ? [-.48,.48].flatMap((x) => [
     block(x,.81,.135,.41,1.16,.087,'#393C58','wood'),
     ...[.51,1.12].map((y) => block(x,y,.184,.39,.07,.025,'#51566D','wood')),
   ]) : [];
+  const pane = clearPane ? [
+    {...shaped('plane',-.54,1.14,.037,.018,.34,1,'#60819B',undefined,.22),unlit:true},
+    {...shaped('plane',.44,1.16,.037,.015,.25,1,'#60819B',undefined,.22),unlit:true},
+    {...shaped('plane',.58,.51,.037,.014,.23,1,'#60819B',undefined,.22),unlit:true},
+  ] : [{...block(0,.81,0,1.45,1.26,.12,lit ? '#F8B365' : shuttered ? '#465478' : '#A0AFC7',
+    lit ? undefined : 'glass'),glow:lit,unlit:state === 'misty'}];
   return [
-    {...block(0,.81,0,1.45,1.26,.12,lit ? '#F8B365' : shuttered ? '#465478' : '#A0AFC7',
-      lit ? undefined : 'glass'),glow:lit,unlit:state === 'misty'},
+    ...pane,
     ...(lit ? [glow(block(-.18,.64,.065,1.07,.62,.009,'#FFD186'))] : []),
-    ...[-.72,0,.72].map((x) => block(x,.82,.09,.108,1.39,.13,beam,'wood')),
-    ...[.16,.83,1.45].map((y) => block(0,y,.093,1.61,.126,.18,beam,'wood')),
+    ...(clearPane ? [-windowHalfWidth,windowHalfWidth] : [-windowHalfWidth,0,windowHalfWidth])
+      .map((x) => block(x,.82,.09,.108,1.39,.13,beam,'wood')),
+    ...[windowBottom,.83,windowTop].map((y) => block(0,y,.093,1.61,.126,.18,beam,'wood')),
     block(0,.125,.15,1.65,.12,.29,oak,'wood'),
     ...panels,
   ];
+}
+
+export function innWindowWall(at: Vec3): Block[] {
+  const floor = Math.min(-at[1],0), ceiling = windowTop+1.6;
+  const sideWidth = 5.6, width = sideWidth*2+windowHalfWidth*2;
+  const boards = '#6B525D', trim = '#4D3A45';
+  return move([
+    ...[-1,1].map((side) => block(side*(windowHalfWidth+sideWidth/2),(floor+ceiling)/2,-.025,
+      sideWidth,ceiling-floor,.25,boards,'timber')),
+    block(0,(floor+windowBottom)/2,-.025,windowHalfWidth*2,windowBottom-floor,.25,boards,'wood'),
+    block(0,(windowTop+ceiling)/2,-.025,windowHalfWidth*2,ceiling-windowTop,.25,boards,'timber'),
+    block(0,(floor+windowBottom)/2,.109,width,windowBottom-floor,.10,'#624953','wood'),
+    block(0,windowBottom-.10,.164,width,.12,.12,trim,'wood'),
+    block(0,windowTop+.13,.102,width,.19,.20,trim,'wood'),
+    ...[-3.9,-.85,.85,3.9].map((x) => block(x,(floor+ceiling)/2,.15,.16,ceiling-floor,.15,trim,'wood')),
+    // Cool exterior depth behind the actor gives the clear pane an outdoor view.
+    {...block(1.8,.79,-1.09,7.2,4.6,.18,'#526680'),unlit:true},
+    ...[[.6,2.4],[2.14,2.8],[3.5,2.35]].map(([x,h]) =>
+      ({...plane(x,h/2+floor,-.91,h*.78,h,'#52677F','fir'),unlit:true})),
+  ],at);
 }
 
 export function propBlocks(kind: string, doorAngle = 0, state?: string): Block[] {
