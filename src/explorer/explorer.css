@@ -122,6 +122,8 @@ button.primary:hover { background: #ddffab; }
 .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 #caption-heading ~ .fields, .color-fields { margin-top: .65rem; }
 #caption-heading ~ label + label { margin-top: .55rem; }
+.sound-preview audio { display: block; width: 100%; margin-top: .55rem; }
+.sound-preview p { margin-top: .55rem; font-size: .85rem; color: var(--quiet); }
 
 @media (max-width: 690px) {
   .explorer-header { grid-template-columns: 1fr auto; grid-template-areas: "heading actions" "status status"; row-gap: 0; }
