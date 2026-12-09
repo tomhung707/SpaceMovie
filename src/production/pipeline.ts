@@ -602,8 +602,9 @@ export function renderProjectPreview(options: ProductionStageOptions) {
     saveProductionState(projectDir, state);
 
     const t0 = performance.now();
+    const remotionBin = path.join(root, 'node_modules/@remotion/cli/remotion-cli.js');
     const args = [
-      'remotion',
+      remotionBin,
       'render',
       'src/index.ts',
       'Demo',
@@ -614,9 +615,9 @@ export function renderProjectPreview(options: ProductionStageOptions) {
       `--concurrency=${options.concurrency ?? 1}`,
     ];
     if (fs.existsSync(DEFAULT_CHROME)) {
-      args.push(`--browser-executable=${DEFAULT_CHROME}`);
+      args.push('--browser-executable', DEFAULT_CHROME);
     }
-    execFileSync('npx.cmd', args, { cwd: root, stdio: 'inherit', shell: true });
+    execFileSync(process.execPath, args, { cwd: root, stdio: 'inherit' });
     previewWallMs = Math.round(performance.now() - t0);
     previewCache = 'miss';
     recordStageCompletion(state, 'preview', {
@@ -839,8 +840,9 @@ export function renderProjectMaster(options: ProductionStageOptions) {
 
   const masterPath = path.join(outDir, `${brief.id}-1080x1920.mp4`);
   const t0 = performance.now();
+  const remotionBin = path.join(root, 'node_modules/@remotion/cli/remotion-cli.js');
   const args = [
-    'remotion',
+    remotionBin,
     'render',
     'src/index.ts',
     'Demo',
@@ -850,9 +852,9 @@ export function renderProjectMaster(options: ProductionStageOptions) {
     `--concurrency=${options.concurrency ?? 1}`,
   ];
   if (fs.existsSync(DEFAULT_CHROME)) {
-    args.push(`--browser-executable=${DEFAULT_CHROME}`);
+    args.push('--browser-executable', DEFAULT_CHROME);
   }
-  execFileSync('npx.cmd', args, { cwd: root, stdio: 'inherit', shell: true });
+  execFileSync(process.execPath, args, { cwd: root, stdio: 'inherit' });
   const wallMs = Math.round(performance.now() - t0);
 
   recordStageCompletion(state, 'master', {
