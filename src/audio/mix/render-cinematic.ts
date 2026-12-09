@@ -1,17 +1,41 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
-import type { AudioRegistry } from '../../../contracts/registry.schema.ts';
 import type { CompiledTimeline } from '../../../contracts/timeline.schema.ts';
 import { temporaryAudioDir } from '../local-runtime.ts';
 import {
   buildCinematicPlan, buildDuckedMasterGraph, buildTrackGraph, cinematicTracks,
-  duckingKeyframes, masterSampleRate, type MixClip,
+  duckingKeyframes, masterSampleRate, publicAudioPath, type MixClip,
 } from './cinematic.ts';
 import { ffmpeg, loudnessTarget, measureLoudness } from './ffmpeg.ts';
 import { measureLoopSeam, verifyMasterQc } from './master-qc.ts';
+import type { CinematicAudioRegistry } from './sound-library.ts';
 
 const maxInputs = 20;
+
+export async function buildAvailableCinematicPlan(timeline: CompiledTimeline, registry: CinematicAudioRegistry, publicDir: string) {
+  const takes = new Set(registry.sfx.flatMap((asset) => asset.variantIds ?? []));
+  const unavailable = await Promise.all(registry.sfx.filter(({ id }) => takes.has(id)).map(async (asset) => {
+    try {
+      const stat = await fs.stat(publicAudioPath(publicDir, asset.path));
+      return stat.isFile() ? undefined : asset.id;
+    } catch (error) {
+      const code = (error as NodeJS.ErrnoException).code;
+      if (code === 'ENOENT' || code === 'ENOTDIR') return asset.id;
+      throw error;
+    }
+  }));
+  const unavailableVariants = unavailable.filter((id) => id !== undefined);
+  const missing = new Set(unavailableVariants);
+  const available = missing.size ? {
+    ...registry,
+    sfx: registry.sfx.map((asset) => asset.variantIds
+      ? { ...asset, variantIds: asset.variantIds.filter((id) => !missing.has(id)) }
+      : asset),
+  } : registry;
+  // Keep the registered entries so an explicitly named missing take still fails during render.
+  return { ...buildCinematicPlan(timeline, available, publicDir), unavailableVariants };
+}
 
 async function renderFloat(temp: string, destination: string, render: { inputs: string[]; graph: string }) {
   const graphPath = path.join(temp, 'mix.ffgraph');
@@ -78,11 +102,11 @@ async function publish(source: string, output: string) {
 }
 
 export async function mixCinematic(input: {
-  timeline: CompiledTimeline; registry: AudioRegistry; publicDir: string; output: string;
+  timeline: CompiledTimeline; registry: CinematicAudioRegistry; publicDir: string; output: string;
   encodedOutput?: string; video?: string; stemsDir?: string;
 }) {
   const { timeline, registry, publicDir, output, encodedOutput, video, stemsDir } = input;
-  const plan = buildCinematicPlan(timeline, registry, publicDir);
+  const plan = await buildAvailableCinematicPlan(timeline, registry, publicDir);
   const loopQc = await Promise.all(plan.loops.map(measureLoopSeam));
   const failedLoops = loopQc.filter((loop) => !loop.pass);
   if (failedLoops.length) throw new Error(`Loop seam QC failed: ${JSON.stringify(failedLoops)}`);
@@ -129,7 +153,7 @@ export async function mixCinematic(input: {
         }
         if (encodedOutput) await publish(encoded, encodedOutput);
         await publish(master, output);
-        return { premaster: raw, masteringGainDb: gain, limiterCeilingDb: ceiling, attempt, loopQc, qc };
+        return { premaster: raw, masteringGainDb: gain, limiterCeilingDb: ceiling, attempt, unavailableVariants: plan.unavailableVariants, loopQc, qc };
       }
       if (attempt === 3 || !qc.formatPass || !qc.syncPass || allowSilence) {
         throw new Error(`Master QC failed: ${JSON.stringify(qc, formatAudioReport)}`);

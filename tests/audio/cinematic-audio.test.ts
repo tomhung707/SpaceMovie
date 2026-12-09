@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import test from 'node:test';
@@ -7,6 +8,8 @@ import { CompiledTimelineSchema, type CompiledTimeline, type ContinuousAudioSpan
 import { root } from '../../src/audio/local-runtime.ts';
 import { buildCinematicPlan, buildDuckedMasterGraph, buildTrackGraph, cinematicTracks, duckingKeyframes } from '../../src/audio/mix/cinematic.ts';
 import { measureLoopSeam } from '../../src/audio/mix/master-qc.ts';
+import { buildAvailableCinematicPlan } from '../../src/audio/mix/render-cinematic.ts';
+import { CinematicAudioRegistrySchema } from '../../src/audio/mix/sound-library.ts';
 import { formatSubtitles, subtitleCues } from '../../src/audio/subtitles/export.ts';
 import { loadAudioRegistry, resolveVoice, restorePronunciation } from '../../src/audio/tts/voices.ts';
 
@@ -196,4 +199,71 @@ test('cinematic mixer follows contact frames, crossfades beds and keeps score ph
   assert.ok(gains[33] < gains[36] && gains[36] < gains[39]);
   const broken: CompiledTimeline = { ...data, shots: data.shots.map((shot) => ({ ...shot, contactEvents: [] })) };
   assert.throws(() => buildCinematicPlan(broken, registry, publicDir), /no matching shot contact/u);
+});
+
+test('surface-based variant families repeat deterministically and cycle through distinct registered takes', () => {
+  const data = timeline();
+  const wood = registry.sfx.find(({ id }) => id === 'footstep-wood')!;
+  const alternatives = [2, 3].map((number) => ({ ...wood, id: `wood-take-${number}`, path: `sfx/wood-take-${number}.wav` }));
+  const effects = registry.sfx.map((asset) => asset.id === wood.id
+    ? { ...asset, variantIds: alternatives.map(({ id }) => id) }
+    : asset);
+  const library = CinematicAudioRegistrySchema.parse({ ...registry, sfx: [...effects, ...alternatives] });
+  data.sfxCues = [18, 25, 32, 39, 46].map((frame) => ({
+    ...data.sfxCues[0], id: `step-${frame}`, globalFrame: frame, localFrame: frame,
+  }));
+  data.shots[0].contactEvents = data.sfxCues.map(({ type, localFrame, volume }) => ({ type, localFrame, intensity: volume }));
+
+  const takePaths = () => buildCinematicPlan(data, library, publicDir).tracks.foley.map(({ filename }) => path.basename(filename));
+  const paths = takePaths();
+  assert.deepEqual(takePaths(), paths);
+  assert.deepEqual(new Set(paths.slice(0, 3)), new Set(['footstep-wood.wav', 'wood-take-2.wav', 'wood-take-3.wav']));
+  assert.deepEqual(paths.slice(0, 2), paths.slice(3));
+  assert.throws(() => CinematicAudioRegistrySchema.parse({ ...registry, sfx: effects }), /distinct registered SFX variant/u);
+});
+
+test('absent optional takes fall back to the base recording while explicit references keep their path', async () => {
+  const data = timeline();
+  const wood = registry.sfx.find(({ id }) => id === 'footstep-wood')!;
+  const missing = { ...wood, id: 'wood-take-unavailable', path: 'sfx/wood-take-unavailable.wav' };
+  const effects = registry.sfx.map((asset) => asset.id === wood.id ? { ...asset, variantIds: [missing.id] } : asset);
+  const library = CinematicAudioRegistrySchema.parse({ ...registry, sfx: [...effects, missing] });
+
+  let plan = await buildAvailableCinematicPlan(data, library, publicDir);
+  assert.deepEqual(plan.unavailableVariants, [missing.id]);
+  assert.equal(plan.tracks.foley[0].filename, path.resolve(publicDir, wood.path));
+
+  data.sfxCues[0].sfxAssetId = missing.id;
+  plan = await buildAvailableCinematicPlan(data, library, publicDir);
+  assert.equal(plan.tracks.foley[0].filename, path.resolve(publicDir, missing.path));
+});
+
+test('reverb preset renders a wet tail and dry override preserves the original sound', () => {
+  const data = timeline();
+  data.sfxCues[0].spatial!.environment = 'forest';
+  assert.equal(buildCinematicPlan(data, registry, publicDir).tracks.foley[0].reverb, undefined);
+  const library = CinematicAudioRegistrySchema.parse({
+    ...registry, sfx: registry.sfx.map((asset) => asset.id === 'footstep-wood' ? { ...asset, reverbPreset: 'stone-hall' } : asset),
+  });
+  const wet = buildCinematicPlan(data, library, publicDir).tracks.foley[0];
+  data.sfxCues[0].spatial!.environment = 'reverb:dry';
+  const dry = buildCinematicPlan(data, library, publicDir).tracks.foley[0];
+  assert.equal(wet.reverb?.preset, 'stone-hall');
+  assert.equal(wet.end - dry.end, 337 * 48);
+  assert.equal(dry.reverb, undefined);
+
+  const render = (clip: typeof dry) => {
+    const { inputs, graph } = buildTrackGraph([clip], clip.start, wet.end);
+    return execFileSync('ffmpeg', ['-v', 'error', ...inputs, '-filter_complex', graph, '-map', '[mix]', '-f', 'f32le', '-']);
+  };
+  const wetAudio = render(wet);
+  const dryAudio = render(dry);
+  const tailOffset = (dry.end - dry.start) * 2 * 4;
+  assert.equal(wetAudio.length, dryAudio.length);
+  assert.ok(dryAudio.subarray(tailOffset).every((byte) => byte === 0));
+  let peak = 0;
+  for (let byte = tailOffset; byte < wetAudio.length; byte += 4) {
+    peak = Math.max(peak, Math.abs(wetAudio.readFloatLE(byte)));
+  }
+  assert.ok(peak > 0.001, `wet tail peak ${peak}`);
 });
