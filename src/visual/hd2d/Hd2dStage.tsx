@@ -1,33 +1,28 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { AbsoluteFill } from 'remotion';
 import type { Hd2dStageProps } from '../../../contracts/visual.types.ts';
+import { Atmosphere } from './Atmosphere.tsx';
+import { Hd2dLayeredFallback } from './Hd2dLayeredFallback.tsx';
+import { Hd2dWebgl } from './Hd2dWebgl.tsx';
+import { hd2dOptions, prepareScene, sampleStageFrame } from './frame.ts';
 
-/**
- * Minimal Lead placeholder for HD-2D rendering before Codex Visual implements
- * the full Three.js / @remotion/three & layered 2.5D fallback stage in Gate A.
- */
-export const Hd2dStage: React.FC<Hd2dStageProps> = ({
-  shot,
-  localFrame,
-  stylePack,
-  qualityProfile,
-}) => {
+export function Hd2dStage(props: Hd2dStageProps) {
+  const { shot,visualRegistry,stylePack,qualityProfile,width,height } = props;
+  const scene = useMemo(() => prepareScene({shot,visualRegistry}),[shot,visualRegistry]);
+  const frame = sampleStageFrame(props,scene);
+  const config = hd2dOptions(stylePack);
+  const profile = qualityProfile === 'final' ? config.finalProfile : config.previewProfile;
+  const layered = stylePack.renderer === 'hd2d-25d';
   return (
-    <AbsoluteFill
-      style={{
-        backgroundColor: stylePack.palette.paper,
-        color: stylePack.palette.ink,
-        justifyContent: 'center',
-        alignItems: 'center',
-        fontFamily: 'monospace',
-      }}
-    >
-      <div style={{ textAlign: 'center', opacity: 0.75 }}>
-        <div>HD-2D Stage Stub ({qualityProfile})</div>
-        <div>
-          {shot.id} | {shot.background} | {shot.character} | frame {localFrame}
-        </div>
-      </div>
+    <AbsoluteFill style={{overflow:'hidden'}} data-hd2d-renderer={layered ? 'hd2d-25d' : 'hd2d-three'}>
+      {layered
+        ? <Hd2dLayeredFallback frame={frame} width={width} height={height} pixelScale={profile.pixelScale} shadows={config.shadowsEnabled} />
+        : <Hd2dWebgl frame={frame} width={width} height={height} options={{
+          pixelScale:profile.pixelScale,shadowMapSize:profile.shadowMapSize,pixelDensity:config.pixelDensity,shadows:config.shadowsEnabled,
+        }} />}
+      <Atmosphere frame={frame} width={width} height={height} pixelScale={profile.pixelScale}
+        bloom={config.bloomEnabled ? profile.bloomIntensity : 0}
+        tilt={config.tiltShiftAmount*(.6+.4*profile.dofSamples/32)} vignette={config.vignetteIntensity} />
     </AbsoluteFill>
   );
-};
+}

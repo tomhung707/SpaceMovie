@@ -36,6 +36,19 @@
       ],
       "dimension": "2.5d",
       "modulePath": "src/visual/styles/paper-cutout-v1/style.ts"
+    },
+    {
+      "id": "cinematic-pixel-v1",
+      "version": "1.0.0",
+      "source": "original-phase4",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cinematic-pixel-v1",
+      "compatibleRigs": [
+        "hd2d-sprite-v1"
+      ],
+      "dimension": "hd-2d",
+      "renderer": "hd2d-three",
+      "modulePath": "src/visual/styles/cinematic-pixel-v1/style.ts"
     }
   ],
   "rigs": [
@@ -49,6 +62,17 @@
       "compatibleRigs": [
         "stickman-v1"
       ]
+    },
+    {
+      "id": "hd2d-sprite-v1",
+      "version": "1.0.0",
+      "source": "original-phase4",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cinematic-pixel-v1",
+      "compatibleRigs": [
+        "hd2d-sprite-v1"
+      ],
+      "rigType": "hd2d-directional-pixel-sprite"
     }
   ],
   "characters": [
@@ -101,6 +125,322 @@
         "shirt": "#506EB1",
         "head": "#BB805F",
         "accent": "#F2AC58"
+      }
+    },
+    {
+      "id": "traveler",
+      "version": "1.0.0",
+      "source": "original-phase4",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cinematic-pixel-v1&character=traveler",
+      "compatibleRigs": [
+        "hd2d-sprite-v1"
+      ],
+      "name": "Traveler",
+      "rigId": "hd2d-sprite-v1",
+      "archetype": "traveler",
+      "palette": {
+        "shirt": "#497B79",
+        "head": "#DFAB7A",
+        "accent": "#E7AA53"
+      },
+      "spriteSpec": {
+        "frameWidth": 24,
+        "frameHeight": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 1
+        },
+        "anchor": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "bounds": {
+          "width": 1.5,
+          "height": 2
+        },
+        "scale": 1,
+        "directions": [
+          "left",
+          "right",
+          "front",
+          "back"
+        ],
+        "animations": [
+          "idle",
+          "walk",
+          "run",
+          "turn",
+          "sit",
+          "reach",
+          "pick-up",
+          "carry",
+          "open-door",
+          "place-object",
+          "look-around",
+          "shock"
+        ],
+        "variants": {
+          "hair": [
+            "cropped",
+            "braid",
+            "silver"
+          ],
+          "outfit": [
+            "cloak",
+            "vest",
+            "leather",
+            "robe"
+          ],
+          "accessories": [
+            "hood",
+            "hat",
+            "scarf"
+          ],
+          "props": [
+            "lantern",
+            "book",
+            "key"
+          ]
+        }
+      }
+    },
+    {
+      "id": "villager",
+      "version": "1.0.0",
+      "source": "original-phase4",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cinematic-pixel-v1&character=villager",
+      "compatibleRigs": [
+        "hd2d-sprite-v1"
+      ],
+      "name": "Villager",
+      "rigId": "hd2d-sprite-v1",
+      "archetype": "villager",
+      "palette": {
+        "shirt": "#A55548",
+        "head": "#EDBB8D",
+        "accent": "#E0C678"
+      },
+      "spriteSpec": {
+        "frameWidth": 24,
+        "frameHeight": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 1
+        },
+        "anchor": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "bounds": {
+          "width": 1.5,
+          "height": 2
+        },
+        "scale": 1,
+        "directions": [
+          "left",
+          "right",
+          "front",
+          "back"
+        ],
+        "animations": [
+          "idle",
+          "walk",
+          "run",
+          "turn",
+          "sit",
+          "reach",
+          "pick-up",
+          "carry",
+          "open-door",
+          "place-object",
+          "look-around",
+          "shock"
+        ],
+        "variants": {
+          "hair": [
+            "cropped",
+            "braid",
+            "silver"
+          ],
+          "outfit": [
+            "cloak",
+            "vest",
+            "leather",
+            "robe"
+          ],
+          "accessories": [
+            "hood",
+            "hat",
+            "scarf"
+          ],
+          "props": [
+            "lantern",
+            "book",
+            "key"
+          ]
+        }
+      }
+    },
+    {
+      "id": "gatekeeper",
+      "version": "1.0.0",
+      "source": "original-phase4",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cinematic-pixel-v1&character=gatekeeper",
+      "compatibleRigs": [
+        "hd2d-sprite-v1"
+      ],
+      "name": "Gatekeeper",
+      "rigId": "hd2d-sprite-v1",
+      "archetype": "gatekeeper",
+      "palette": {
+        "shirt": "#658395",
+        "head": "#BC8A67",
+        "accent": "#D5A765"
+      },
+      "spriteSpec": {
+        "frameWidth": 24,
+        "frameHeight": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 1
+        },
+        "anchor": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "bounds": {
+          "width": 1.5,
+          "height": 2
+        },
+        "scale": 1,
+        "directions": [
+          "left",
+          "right",
+          "front",
+          "back"
+        ],
+        "animations": [
+          "idle",
+          "walk",
+          "run",
+          "turn",
+          "sit",
+          "reach",
+          "pick-up",
+          "carry",
+          "open-door",
+          "place-object",
+          "look-around",
+          "shock"
+        ],
+        "variants": {
+          "hair": [
+            "cropped",
+            "braid",
+            "silver"
+          ],
+          "outfit": [
+            "cloak",
+            "vest",
+            "leather",
+            "robe"
+          ],
+          "accessories": [
+            "hood",
+            "hat",
+            "scarf"
+          ],
+          "props": [
+            "lantern",
+            "book",
+            "key"
+          ]
+        }
+      }
+    },
+    {
+      "id": "mysterious",
+      "version": "1.0.0",
+      "source": "original-phase4",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cinematic-pixel-v1&character=mysterious",
+      "compatibleRigs": [
+        "hd2d-sprite-v1"
+      ],
+      "name": "Mysterious",
+      "rigId": "hd2d-sprite-v1",
+      "archetype": "mysterious",
+      "palette": {
+        "shirt": "#63536F",
+        "head": "#C0A3A3",
+        "accent": "#AF889A"
+      },
+      "spriteSpec": {
+        "frameWidth": 24,
+        "frameHeight": 32,
+        "pivot": {
+          "x": 0.5,
+          "y": 1
+        },
+        "anchor": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "bounds": {
+          "width": 1.5,
+          "height": 2
+        },
+        "scale": 1,
+        "directions": [
+          "left",
+          "right",
+          "front",
+          "back"
+        ],
+        "animations": [
+          "idle",
+          "walk",
+          "run",
+          "turn",
+          "sit",
+          "reach",
+          "pick-up",
+          "carry",
+          "open-door",
+          "place-object",
+          "look-around",
+          "shock"
+        ],
+        "variants": {
+          "hair": [
+            "cropped",
+            "braid",
+            "silver"
+          ],
+          "outfit": [
+            "cloak",
+            "vest",
+            "leather",
+            "robe"
+          ],
+          "accessories": [
+            "hood",
+            "hat",
+            "scarf"
+          ],
+          "props": [
+            "lantern",
+            "book",
+            "key"
+          ]
+        }
       }
     }
   ],
@@ -164,6 +504,154 @@
         "2d",
         "2.5d"
       ]
+    },
+    {
+      "id": "ancient-village",
+      "version": "1.0.0",
+      "source": "original-phase4",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cinematic-pixel-v1&background=ancient-village",
+      "compatibleRigs": [
+        "hd2d-sprite-v1"
+      ],
+      "kind": "ancient-village",
+      "supportedDimensions": [
+        "hd-2d"
+      ],
+      "surfaceType": "dirt",
+      "anchors": {
+        "actor": {
+          "x": -0.85,
+          "y": 0,
+          "z": 0.65
+        },
+        "entry": {
+          "x": -4,
+          "y": 0,
+          "z": 0.65
+        },
+        "prop": {
+          "x": 1,
+          "y": 0,
+          "z": 0.35
+        },
+        "exit": {
+          "x": 4,
+          "y": 0,
+          "z": 0.65
+        }
+      }
+    },
+    {
+      "id": "forest",
+      "version": "1.0.0",
+      "source": "original-phase4",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cinematic-pixel-v1&background=forest",
+      "compatibleRigs": [
+        "hd2d-sprite-v1"
+      ],
+      "kind": "forest",
+      "supportedDimensions": [
+        "hd-2d"
+      ],
+      "surfaceType": "grass",
+      "anchors": {
+        "actor": {
+          "x": -0.85,
+          "y": 0,
+          "z": 0.65
+        },
+        "entry": {
+          "x": -4,
+          "y": 0,
+          "z": 0.65
+        },
+        "prop": {
+          "x": 1,
+          "y": 0,
+          "z": 0.35
+        },
+        "exit": {
+          "x": 4,
+          "y": 0,
+          "z": 0.65
+        }
+      }
+    },
+    {
+      "id": "inn",
+      "version": "1.0.0",
+      "source": "original-phase4",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cinematic-pixel-v1&background=inn",
+      "compatibleRigs": [
+        "hd2d-sprite-v1"
+      ],
+      "kind": "inn",
+      "supportedDimensions": [
+        "hd-2d"
+      ],
+      "surfaceType": "wood",
+      "anchors": {
+        "actor": {
+          "x": -0.85,
+          "y": 0,
+          "z": 0.65
+        },
+        "entry": {
+          "x": -4,
+          "y": 0,
+          "z": 0.65
+        },
+        "prop": {
+          "x": 1,
+          "y": 0,
+          "z": 0.35
+        },
+        "exit": {
+          "x": 4,
+          "y": 0,
+          "z": 0.65
+        }
+      }
+    },
+    {
+      "id": "ancient-ruins",
+      "version": "1.0.0",
+      "source": "original-phase4",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cinematic-pixel-v1&background=ancient-ruins",
+      "compatibleRigs": [
+        "hd2d-sprite-v1"
+      ],
+      "kind": "ancient-ruins",
+      "supportedDimensions": [
+        "hd-2d"
+      ],
+      "surfaceType": "stone",
+      "anchors": {
+        "actor": {
+          "x": -0.85,
+          "y": 0,
+          "z": 0.65
+        },
+        "entry": {
+          "x": -4,
+          "y": 0,
+          "z": 0.65
+        },
+        "prop": {
+          "x": 1,
+          "y": 0,
+          "z": 0.35
+        },
+        "exit": {
+          "x": 4,
+          "y": 0,
+          "z": 0.65
+        }
+      }
     }
   ],
   "motions": [
@@ -176,21 +664,27 @@
       "license": "ORIGINAL-INTERNAL",
       "preview": "explorer.html?motion=idle",
       "compatibleRigs": [
-        "stickman-v1"
+        "stickman-v1",
+        "hd2d-sprite-v1"
       ]
     },
     {
       "id": "walk",
       "category": "action",
       "emitsContacts": [
-        "footstep"
+        "footstep",
+        "footstep-dirt",
+        "footstep-wood",
+        "footstep-grass",
+        "footstep-stone"
       ],
       "version": "1.1.0",
       "source": "original-mvp",
       "license": "ORIGINAL-INTERNAL",
       "preview": "explorer.html?motion=walk",
       "compatibleRigs": [
-        "stickman-v1"
+        "stickman-v1",
+        "hd2d-sprite-v1"
       ]
     },
     {
@@ -230,6 +724,155 @@
       ],
       "category": "attention",
       "emitsContacts": []
+    },
+    {
+      "id": "run",
+      "version": "1.0.0",
+      "source": "original-phase4",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cinematic-pixel-v1&motion=run",
+      "compatibleRigs": [
+        "hd2d-sprite-v1"
+      ],
+      "category": "locomotion",
+      "emitsContacts": [
+        "footstep",
+        "footstep-dirt",
+        "footstep-wood",
+        "footstep-grass",
+        "footstep-stone"
+      ]
+    },
+    {
+      "id": "carry",
+      "version": "1.0.0",
+      "source": "original-phase4",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cinematic-pixel-v1&motion=carry",
+      "compatibleRigs": [
+        "hd2d-sprite-v1"
+      ],
+      "category": "locomotion",
+      "emitsContacts": [
+        "footstep",
+        "footstep-dirt",
+        "footstep-wood",
+        "footstep-grass",
+        "footstep-stone",
+        "cloth"
+      ]
+    },
+    {
+      "id": "turn",
+      "version": "1.0.0",
+      "source": "original-phase4",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cinematic-pixel-v1&motion=turn",
+      "compatibleRigs": [
+        "hd2d-sprite-v1"
+      ],
+      "category": "attention",
+      "emitsContacts": [
+        "cloth"
+      ]
+    },
+    {
+      "id": "sit",
+      "version": "1.0.0",
+      "source": "original-phase4",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cinematic-pixel-v1&motion=sit&prop=table-chair",
+      "compatibleRigs": [
+        "hd2d-sprite-v1"
+      ],
+      "category": "interaction",
+      "emitsContacts": [
+        "cloth"
+      ]
+    },
+    {
+      "id": "reach",
+      "version": "1.0.0",
+      "source": "original-phase4",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cinematic-pixel-v1&motion=reach&prop=chest",
+      "compatibleRigs": [
+        "hd2d-sprite-v1"
+      ],
+      "category": "interaction",
+      "emitsContacts": [
+        "cloth"
+      ]
+    },
+    {
+      "id": "pick-up",
+      "version": "1.0.0",
+      "source": "original-phase4",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cinematic-pixel-v1&motion=pick-up&prop=lantern",
+      "compatibleRigs": [
+        "hd2d-sprite-v1"
+      ],
+      "category": "interaction",
+      "emitsContacts": [
+        "object-pick"
+      ]
+    },
+    {
+      "id": "open-door",
+      "version": "1.0.0",
+      "source": "original-phase4",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cinematic-pixel-v1&motion=open-door&prop=wooden-door",
+      "compatibleRigs": [
+        "hd2d-sprite-v1"
+      ],
+      "category": "interaction",
+      "emitsContacts": [
+        "wooden-door"
+      ]
+    },
+    {
+      "id": "place-object",
+      "version": "1.0.0",
+      "source": "original-phase4",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cinematic-pixel-v1&motion=place-object&prop=table-chair",
+      "compatibleRigs": [
+        "hd2d-sprite-v1"
+      ],
+      "category": "interaction",
+      "emitsContacts": [
+        "object-place"
+      ]
+    },
+    {
+      "id": "look-around",
+      "version": "1.0.0",
+      "source": "original-phase4",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cinematic-pixel-v1&motion=look-around",
+      "compatibleRigs": [
+        "hd2d-sprite-v1"
+      ],
+      "category": "attention",
+      "emitsContacts": [
+        "cloth"
+      ]
+    },
+    {
+      "id": "shock",
+      "version": "1.0.0",
+      "source": "original-phase4",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cinematic-pixel-v1&motion=shock",
+      "compatibleRigs": [
+        "hd2d-sprite-v1"
+      ],
+      "category": "emotion",
+      "emitsContacts": [
+        "cloth"
+      ]
     }
   ],
   "expressions": [
@@ -240,7 +883,8 @@
       "license": "ORIGINAL-INTERNAL",
       "preview": "explorer.html?expression=neutral",
       "compatibleRigs": [
-        "stickman-v1"
+        "stickman-v1",
+        "hd2d-sprite-v1"
       ]
     },
     {
@@ -250,7 +894,8 @@
       "license": "ORIGINAL-INTERNAL",
       "preview": "explorer.html?expression=worried",
       "compatibleRigs": [
-        "stickman-v1"
+        "stickman-v1",
+        "hd2d-sprite-v1"
       ]
     },
     {
@@ -260,7 +905,8 @@
       "license": "ORIGINAL-INTERNAL",
       "preview": "explorer.html?expression=happy",
       "compatibleRigs": [
-        "stickman-v1"
+        "stickman-v1",
+        "hd2d-sprite-v1"
       ]
     },
     {
@@ -270,7 +916,8 @@
       "license": "ORIGINAL-INTERNAL",
       "preview": "explorer.html?expression=surprised",
       "compatibleRigs": [
-        "stickman-v1"
+        "stickman-v1",
+        "hd2d-sprite-v1"
       ]
     },
     {
@@ -280,9 +927,290 @@
       "license": "ORIGINAL-INTERNAL",
       "preview": "explorer.html?expression=focused",
       "compatibleRigs": [
-        "stickman-v1"
+        "stickman-v1",
+        "hd2d-sprite-v1"
       ]
     }
   ],
-  "props": []
+  "props": [
+    {
+      "id": "lantern",
+      "version": "1.0.0",
+      "source": "original-phase4",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cinematic-pixel-v1&prop=lantern",
+      "compatibleRigs": [
+        "hd2d-sprite-v1"
+      ],
+      "kind": "lantern",
+      "bounds": {
+        "width": 0.48,
+        "height": 0.82,
+        "depth": 0.4
+      },
+      "interactionAnchors": {
+        "grip": {
+          "x": 0,
+          "y": 0.79,
+          "z": 0
+        },
+        "light": {
+          "x": 0,
+          "y": 0.44,
+          "z": 0
+        }
+      },
+      "carryable": true,
+      "emitsLight": true
+    },
+    {
+      "id": "table-chair",
+      "version": "1.0.0",
+      "source": "original-phase4",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cinematic-pixel-v1&prop=table-chair",
+      "compatibleRigs": [
+        "hd2d-sprite-v1"
+      ],
+      "kind": "table-chair",
+      "bounds": {
+        "width": 2.5,
+        "height": 1.35,
+        "depth": 1.12
+      },
+      "interactionAnchors": {
+        "surface": {
+          "x": 0.33,
+          "y": 1.13,
+          "z": 0.1
+        },
+        "seat": {
+          "x": -0.97,
+          "y": 0.49,
+          "z": 0.34
+        },
+        "grip": {
+          "x": 0.7,
+          "y": 1.12,
+          "z": 0.48
+        }
+      }
+    },
+    {
+      "id": "wooden-door",
+      "version": "1.0.0",
+      "source": "original-phase4",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cinematic-pixel-v1&prop=wooden-door",
+      "compatibleRigs": [
+        "hd2d-sprite-v1"
+      ],
+      "kind": "wooden-door",
+      "bounds": {
+        "width": 1.66,
+        "height": 2.77,
+        "depth": 0.32
+      },
+      "interactionAnchors": {
+        "hinge": {
+          "x": -0.65,
+          "y": 0,
+          "z": 0
+        },
+        "grip": {
+          "x": 0.49,
+          "y": 1.31,
+          "z": 0.18
+        },
+        "threshold": {
+          "x": 0,
+          "y": 0,
+          "z": -0.44
+        }
+      }
+    },
+    {
+      "id": "barrel",
+      "version": "1.0.0",
+      "source": "original-phase4",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cinematic-pixel-v1&prop=barrel",
+      "compatibleRigs": [
+        "hd2d-sprite-v1"
+      ],
+      "kind": "barrel",
+      "bounds": {
+        "width": 0.87,
+        "height": 1.1,
+        "depth": 0.77
+      },
+      "interactionAnchors": {
+        "grip": {
+          "x": 0.26,
+          "y": 0.82,
+          "z": 0.31
+        },
+        "surface": {
+          "x": 0,
+          "y": 1.08,
+          "z": 0
+        }
+      }
+    },
+    {
+      "id": "book",
+      "version": "1.0.0",
+      "source": "original-phase4",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cinematic-pixel-v1&prop=book",
+      "compatibleRigs": [
+        "hd2d-sprite-v1"
+      ],
+      "kind": "book",
+      "bounds": {
+        "width": 0.49,
+        "height": 0.15,
+        "depth": 0.36
+      },
+      "interactionAnchors": {
+        "grip": {
+          "x": 0,
+          "y": 0.13,
+          "z": 0
+        },
+        "surface": {
+          "x": 0,
+          "y": 0.15,
+          "z": 0
+        }
+      },
+      "carryable": true
+    },
+    {
+      "id": "key",
+      "version": "1.0.0",
+      "source": "original-phase4",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cinematic-pixel-v1&prop=key",
+      "compatibleRigs": [
+        "hd2d-sprite-v1"
+      ],
+      "kind": "key",
+      "bounds": {
+        "width": 0.37,
+        "height": 0.13,
+        "depth": 0.18
+      },
+      "interactionAnchors": {
+        "grip": {
+          "x": 0,
+          "y": 0.09,
+          "z": 0
+        }
+      },
+      "carryable": true
+    },
+    {
+      "id": "signpost",
+      "version": "1.0.0",
+      "source": "original-phase4",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cinematic-pixel-v1&prop=signpost",
+      "compatibleRigs": [
+        "hd2d-sprite-v1"
+      ],
+      "kind": "signpost",
+      "bounds": {
+        "width": 1.5,
+        "height": 1.97,
+        "depth": 0.27
+      },
+      "interactionAnchors": {
+        "grip": {
+          "x": 0.05,
+          "y": 1.1,
+          "z": 0.13
+        }
+      }
+    },
+    {
+      "id": "foliage-rock",
+      "version": "1.0.0",
+      "source": "original-phase4",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cinematic-pixel-v1&prop=foliage-rock",
+      "compatibleRigs": [
+        "hd2d-sprite-v1"
+      ],
+      "kind": "foliage-rock",
+      "bounds": {
+        "width": 1.29,
+        "height": 0.79,
+        "depth": 0.87
+      },
+      "interactionAnchors": {
+        "surface": {
+          "x": 0,
+          "y": 0.62,
+          "z": 0.08
+        }
+      }
+    },
+    {
+      "id": "chest",
+      "version": "1.0.0",
+      "source": "original-phase4",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cinematic-pixel-v1&prop=chest",
+      "compatibleRigs": [
+        "hd2d-sprite-v1"
+      ],
+      "kind": "chest",
+      "bounds": {
+        "width": 1.33,
+        "height": 0.78,
+        "depth": 0.64
+      },
+      "interactionAnchors": {
+        "grip": {
+          "x": 0,
+          "y": 0.61,
+          "z": 0.33
+        },
+        "surface": {
+          "x": 0,
+          "y": 0.78,
+          "z": 0
+        }
+      }
+    },
+    {
+      "id": "window",
+      "version": "1.0.0",
+      "source": "original-phase4",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cinematic-pixel-v1&prop=window",
+      "compatibleRigs": [
+        "hd2d-sprite-v1"
+      ],
+      "kind": "window",
+      "bounds": {
+        "width": 1.65,
+        "height": 1.54,
+        "depth": 0.23
+      },
+      "interactionAnchors": {
+        "grip": {
+          "x": 0.07,
+          "y": 0.44,
+          "z": 0.12
+        },
+        "surface": {
+          "x": 0,
+          "y": 0.16,
+          "z": 0.21
+        }
+      }
+    }
+  ]
 }
