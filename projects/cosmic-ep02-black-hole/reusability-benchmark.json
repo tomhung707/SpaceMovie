@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "1.0",
+  "phase": "phase9",
+  "projectId": "cosmic-ep02-black-hole",
+  "measured": {
+    "templates": {
+      "auditedCapabilities": 12,
+      "briefsAudited": 4,
+      "shotsAudited": 27,
+      "reusedTemplatesInAudit": 10,
+      "newTemplatesCreated": 0,
+      "video02TemplatesUsed": [
+        "starfield-hook",
+        "gravity-well",
+        "orbit-diagram",
+        "light-travel",
+        "scale-compare",
+        "cutaway-layers",
+        "timeline-sweep"
+      ],
+      "video02NewTemplates": 0
+    },
+    "assets": {
+      "reusedStylePack": "cosmic-explainer-v1",
+      "reusedVoicePreset": "narrator-vi-explainer",
+      "reusedAudioBeds": [
+        "public/ambience/deep-space-bed.wav",
+        "public/bgm/cosmic-curiosity-bed.wav"
+      ],
+      "video02SfxCuesReused": 8,
+      "newVisualAssetsCreated": 0,
+      "newAudioAssetsCreated": 0
+    },
+    "runtimeChanges": {
+      "runtimeFilesChangedInPhase9": 5,
+      "visualBoundsViolations": 0,
+      "browserFramesChecked": 1956,
+      "elementChecks": 16906,
+      "minEffectiveLabelPx": 21.3
+    },
+    "video02Production": {
+      "shots": 7,
+      "totalFrames": 1094,
+      "fps": 30,
+      "totalDurationSec": 36.47,
+      "audioSynthAndAlignWallSec": 203.965,
+      "compileWallMs": 45.41,
+      "mixWallSec": 18.515,
+      "totalPrepWallSec": 223.148,
+      "renderPreview540x960WallSec": 83.8,
+      "previewBytes": 2894678,
+      "synthCacheHits": 0,
+      "alignCacheHits": 0,
+      "synthCacheHitRate": 0,
+      "alignCacheHitRate": 0,
+      "mixIntegratedLufs": -16.01,
+      "mixTruePeakDbtp": -1.65,
+      "factCheckStatus": "VERIFIED",
+      "verifiedClaims": 6,
+      "totalClaims": 6,
+      "qaStatus": "PASS_WITH_WARNINGS",
+      "deadAirShotCount": 0,
+      "avgBeatSec": 5.33
+    },
+    "pilotV2Polished": {
+      "shots": 8,
+      "totalFrames": 1489,
+      "fps": 30,
+      "totalDurationSec": 49.63,
+      "audioSynthAndAlignWallSec": 187.437,
+      "compileWallMs": 47.09,
+      "mixWallSec": 16.115,
+      "totalPrepWallSec": 204.075,
+      "renderPreview540x960WallSec": 125.18,
+      "synthCacheHits": 0,
+      "alignCacheHits": 5,
+      "alignCacheHitRate": 0.625,
+      "mixIntegratedLufs": -16.03,
+      "mixTruePeakDbtp": -1.64,
+      "factCheckStatus": "VERIFIED",
+      "verifiedClaims": 8,
+      "totalClaims": 8,
+      "qaStatus": "PASS_WITH_WARNINGS",
+      "deadAirShotCount": 0
+    },
+    "workerTelemetry": {
+      "codexVisual": {
+        "wallTime": "17m43s",
+        "inputTokens": 5490469,
+        "cachedInputTokens": 5362048,
+        "outputTokens": 28925,
+        "reasoningOutputTokens": 7120
+      },
+      "codexAudio": {
+        "wallTime": "6m24s",
+        "inputTokens": 1075090,
+        "cachedInputTokens": 1027200,
+        "outputTokens": 8873,
+        "reasoningOutputTokens": 3272
+      }
+    },
+    "fixIterations": {
+      "postAuditBriefFixes": 2,
+      "notes": [
+        "Added bh-core and far-observer continuity IDs in cosmic-ep02-black-hole/brief.json",
+        "Set venus kind='planet' in cosmic-ep04-venus-heat/brief.json"
+      ]
+    }
+  },
+  "unavailableOrNotMeasured": {
+    "leadResearchAndScriptingWallSec": "Not instrumented by timer",
+    "leadTokenUsage": "Not emitted to workspace logs",
+    "video02VsPilotEndToEndWallClock": "Pilot V2 and Video 02 ran in sequential CLI steps; Lead + worker + render combined wall clock is not summed into a single automated trace"
+  }
+}

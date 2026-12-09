@@ -1,4 +1,5 @@
 import type { DuckingConfig, SfxCue } from '../../contracts/audio.schema.ts';
+import type { MotionEventMarker } from '../../contracts/motion.schema.ts';
 import type { AudioRegistry, VisualRegistry } from '../../contracts/registry.schema.ts';
 import { StoryboardSchema, type Storyboard } from '../../contracts/storyboard.schema.ts';
 import {
@@ -17,11 +18,22 @@ import {
 } from '../../contracts/timeline.schema.ts';
 import type { MotionContactExtractor } from '../../contracts/visual.types.ts';
 
+export type MotionSfxMapper = (
+  markers: MotionEventMarker[],
+  options: { fps: number; audioRegistry: AudioRegistry },
+) => Array<{
+  type: string;
+  frame: number;
+  volume?: number;
+  pan?: number;
+}>;
+
 export type CompileTimelineOptions = {
   contactExtractor: MotionContactExtractor;
   visualRegistry: VisualRegistry;
   audioRegistry: AudioRegistry;
   duckingConfig?: DuckingConfig;
+  motionSfxMapper?: MotionSfxMapper;
 };
 
 const DEFAULT_DUCKING: DuckingConfig = {
@@ -267,12 +279,39 @@ export function compileTimeline(
             },
           }
         : {}),
+      ...(shot.motionScene ? { motionScene: shot.motionScene } : {}),
+      ...(sb.motionTimeline ? { motionTimeline: sb.motionTimeline } : {}),
+      shotGlobalStartFrame: globalStartFrame,
     });
+
+    const motionSfxEvents =
+      shot.motionScene?.motionEvents?.length
+        ? options.motionSfxMapper
+          ? options.motionSfxMapper(shot.motionScene.motionEvents, {
+              fps: sb.fps,
+              audioRegistry,
+            })
+          : shot.motionScene.motionEvents
+              .filter((m) => m.sfxAssetId && sfxMap.has(m.sfxAssetId))
+              .map((m) => ({
+                type: m.sfxAssetId!,
+                frame: m.frame,
+                volume: m.intensity,
+                ...(m.pan !== undefined ? { pan: m.pan } : {}),
+              }))
+        : [];
+
+    const motionCinematicSfx = motionSfxEvents.map((m) => ({
+      id: m.type,
+      frame: m.frame,
+      volume: m.volume ?? 0.65,
+      ...(m.pan !== undefined ? { pan: m.pan } : {}),
+    }));
 
     const mergedEvents = mergeContactEvents(
       motionContacts,
       shot.manualEvents,
-      shot.audioCues?.cinematicSfx,
+      [...(shot.audioCues?.cinematicSfx ?? []), ...motionCinematicSfx],
       shot.durationFrames,
     );
 
@@ -372,6 +411,7 @@ export function compileTimeline(
       camera: shot.camera,
       ...(shot.editing ? { editing: shot.editing } : {}),
       ...(shot.cosmicScene ? { cosmicScene: shot.cosmicScene } : {}),
+      ...(shot.motionScene ? { motionScene: shot.motionScene } : {}),
       seed: shotSeed,
       captions,
       contactEvents,
@@ -479,6 +519,7 @@ export function compileTimeline(
     ...(sb.qualityProfile ? { qualityProfile: sb.qualityProfile } : {}),
     ...(sb.showProgressBar !== undefined ? { showProgressBar: sb.showProgressBar } : {}),
     ...(sb.showTitleBanner !== undefined ? { showTitleBanner: sb.showTitleBanner } : {}),
+    ...(sb.motionTimeline ? { motionTimeline: sb.motionTimeline } : {}),
     shots: compiledShots,
     voSpans,
     sfxCues,

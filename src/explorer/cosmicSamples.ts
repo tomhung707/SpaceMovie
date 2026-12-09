@@ -10,6 +10,10 @@ const sun: CosmicBodySpec = { id: 'sun', label: 'Mặt Trời', kind: 'star', co
 const earth: CosmicBodySpec = { id: 'earth', label: 'Trái Đất', kind: 'planet', color: secondary, radiusPct: 12 };
 const moon: CosmicBodySpec = { id: 'moon', label: 'Mặt Trăng', kind: 'moon', color: '#CBD5E1', radiusPct: 10 };
 const ghost: CosmicBodySpec = { ...sun, id: 'sun-ghost', label: 'Tâm quỹ đạo cũ', color: muted, radiusPct: 16 };
+const blackHole: CosmicBodySpec = { id: 'black-hole', label: 'Hố đen', kind: 'black-hole', color: accent, radiusPct: 24 };
+const probe: CosmicBodySpec = { id: 'probe', label: 'Tàu thăm dò', kind: 'probe', color: secondary, radiusPct: 14 };
+const saturn: CosmicBodySpec = { id: 'saturn', label: 'Sao Thổ', kind: 'ringed-planet', color: accent, radiusPct: 18 };
+const enceladus: CosmicBodySpec = { ...moon, id: 'enceladus', label: 'Enceladus', color: secondary, radiusPct: 8 };
 const notToScaleLabel = 'Minh họa không theo tỉ lệ';
 
 function sample(background: string, motion: string, scene: Omit<CosmicSceneSpec, 'showGuideProbe'>, caption: string): BriefShot {
@@ -67,7 +71,7 @@ export const cosmicSampleShots = [
     notToScaleLabel,
     continuity: { persistBodyId: 'sun', transitionMotion: 'pan-down', focusTarget: 'photon-stream' },
     headline: 'Ánh sáng đến Trái Đất sau bao lâu?',
-    sublabel: 'Từ Mặt Trời đến Trái Đất',
+    sublabel: 'Từ Mặt Trời đến Trái Đất · 149,6 triệu km',
     metricValue: '8:20',
     metricUnit: 'phút : giây',
     calloutBadge: 'Khoảng cách trung bình',
@@ -85,6 +89,7 @@ export const cosmicSampleShots = [
   sample('planetary-scale', 'scale-reveal', {
     template: 'reflected-sunlight',
     headline: 'Mặt Trăng chỉ phản chiếu',
+    calloutBadge: 'Không tự phát sáng',
     sublabel: 'Từ Mặt Trời qua Mặt Trăng tới Trái Đất',
     notToScaleLabel,
     continuity: { persistBodyId: 'moon', transitionMotion: 'cut', focusTarget: 'moon-silhouette' },
@@ -127,6 +132,61 @@ export const cosmicSampleShots = [
     metricUnit: 'triệu km',
     calloutBadge: 'Một đơn vị thiên văn',
   }, 'Khoảng cách trung bình là 149,6 triệu ki-lô-mét.'),
+  sample('deep-space', 'trajectory', {
+    template: 'boundary-crossing',
+    headline: 'Qua chân trời sự kiện',
+    sublabel: 'Ranh giới một chiều quanh hố đen',
+    notToScaleLabel,
+    bodies: [blackHole, probe],
+    visualParams: {
+      boundaryMode: 'one-way-horizon',
+      boundaryLabel: 'Chân trời sự kiện',
+      inboundLabel: 'Tàu và ánh sáng đi vào',
+      outboundLabel: 'Tia sáng không thể thoát ra',
+    },
+  }, 'Ánh sáng bên trong chân trời sự kiện không thể thoát ra ngoài.'),
+  sample('deep-space', 'pulse-callout', {
+    template: 'dual-clock',
+    headline: 'Hai đồng hồ, hai nhịp',
+    sublabel: 'So sánh từ góc nhìn của người quan sát ở xa',
+    notToScaleLabel,
+    bodies: [earth, probe],
+    visualParams: {
+      leftClockLabel: 'Đồng hồ ở xa',
+      leftClockRate: 1,
+      leftClockNote: 'Nhịp tham chiếu',
+      rightClockLabel: 'Đồng hồ gần hố đen',
+      rightClockRate: 0.22,
+      rightClockNote: 'Tín hiệu đến thưa và yếu hơn',
+    },
+  }, 'Người quan sát ở xa thấy đồng hồ đang rơi chạy chậm hơn.'),
+  sample('gravity-grid', 'trajectory', {
+    template: 'tidal-deformation',
+    headline: 'Lực thủy triều kéo giãn',
+    sublabel: 'Hai đầu con tàu chịu lực hút khác nhau',
+    notToScaleLabel,
+    bodies: [blackHole, probe],
+    visualParams: {
+      stretchFactor: 2.3,
+      nearForceLabel: 'Đầu gần: lực hút mạnh hơn',
+      farForceLabel: 'Đầu xa: lực hút yếu hơn',
+    },
+  }, 'Đầu tàu gần hố đen hơn bị hút mạnh hơn.'),
+  sample('solar-orbit', 'orbit', {
+    template: 'particle-field',
+    headline: 'Những hạt băng quanh Sao Thổ',
+    sublabel: 'Mặt trăng chăn cừu giữ mép vành, Enceladus nuôi vành E',
+    notToScaleLabel,
+    bodies: [saturn, enceladus],
+    visualParams: {
+      particleCount: 100,
+      bandInnerPct: 34,
+      bandOuterPct: 70,
+      gapLabel: 'Mặt trăng chăn cừu trong khe',
+      plumeMoonLabel: enceladus.label,
+      plumeTargetLabel: 'Luồng băng nuôi vành E',
+    },
+  }, 'Các hạt băng quay quanh Sao Thổ trên những quỹ đạo riêng.'),
 ];
 
 export const cosmicShotLabels: Record<CosmicSceneSpec['template'], string> = {
@@ -140,6 +200,10 @@ export const cosmicShotLabels: Record<CosmicSceneSpec['template'], string> = {
   'hydrothermal-ecosystem': 'Hệ sinh thái miệng phun',
   'timeline-sweep': 'Dòng thời gian',
   'fact-callout': 'Số liệu nổi bật',
+  'boundary-crossing': 'Vượt qua ranh giới',
+  'dual-clock': 'Hai nhịp đồng hồ',
+  'tidal-deformation': 'Biến dạng thủy triều',
+  'particle-field': 'Vành đai hạt băng',
 };
 
 export const cosmicLayoutLabels = {

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "projectId": "cosmic-ep03-saturn-rings",
-  "verifiedAt": "2026-12-09",
+  "verifiedAt": "2026-12-10",
   "sources": [
     {
       "id": "SRC-NASA-SATURN",
@@ -12,7 +12,18 @@
       "factsSupported": [
         "Saturn's rings are made of billions of small chunks of ice and rock coated with dust, ranging from micrometer grains to mountain-sized blocks",
         "Rings are thought to be pieces of comets, asteroids, or shattered moons torn apart by Saturn's powerful gravity before reaching the planet",
-        "Saturn has shepherd moons sculpting ring gaps and active icy moons like Enceladus supplying outer E-ring material"
+        "Saturn's shepherd moons sculpt gaps and maintain sharp edges between rings"
+      ]
+    },
+    {
+      "id": "SRC-NASA-ENCELADUS",
+      "publisher": "NASA Science",
+      "title": "Enceladus: Saturn's Icy Moon",
+      "url": "https://science.nasa.gov/saturn/moons/enceladus/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Active cryovolcanic plumes erupting from south-polar fractures on Enceladus eject water-ice grains into space",
+        "Material escaping Enceladus supplies Saturn's expansive outer E ring"
       ]
     }
   ]

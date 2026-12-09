@@ -56,6 +56,10 @@ export function diagramBody(
   return { id: kind, kind, label, color, radiusPct };
 }
 
+export function orbitDeparts(scene: CosmicSceneSpec, motion: string) {
+  return motion === 'trajectory' || scene.bodies?.some(({ id }) => id.endsWith('-ghost')) === true;
+}
+
 export function progressAt(frame: number, duration: number) {
   return duration <= 1 ? 1 : clamp(frame / (duration - 1), 0, 1);
 }
@@ -97,6 +101,10 @@ const portraitDefaults: Record<CosmicSceneSpec['template'], NativeLayout> = {
   'hydrothermal-ecosystem': 'immersive-diagram',
   'timeline-sweep': 'cinematic-data',
   'fact-callout': 'cinematic-data',
+  'boundary-crossing': 'vertical-flow',
+  'dual-clock': 'split-comparison',
+  'tidal-deformation': 'immersive-diagram',
+  'particle-field': 'immersive-diagram',
 };
 
 type PortraitLayout = {

@@ -27,7 +27,7 @@
       "id": "s01_hook",
       "chapterId": "ch01_hook",
       "chapterTitle": "Nếu rơi vào hố đen?",
-      "narrativePurpose": "Immediate 3-second hook framing falling into a black hole as a relativistic thought experiment",
+      "narrativePurpose": "Immediate 3-second hook framing idealized free-fall into an isolated black hole ignoring accretion disk hazards",
       "background": "deep-space",
       "character": "cosmic-probe",
       "motion": "pulse-callout",
@@ -36,7 +36,7 @@
       "transitionIn": { "type": "cut", "overlapFrames": 0 },
       "role": "narrator",
       "voiceId": "narrator-vi-explainer",
-      "dialogueText": "Nếu bạn rơi vào một hố đen, đồng hồ của bạn và người đứng xa sẽ chạy khác hẳn nhau.",
+      "dialogueText": "Giả sử bạn rơi tự do vào một hố đen cô lập, bỏ qua đĩa bồi tụ nóng rực, đồng hồ của bạn và người đứng xa sẽ chạy khác hẳn nhau.",
       "editing": { "trimVoSilence": true, "leadInMs": 80, "tailOutMs": 140, "cameraMotif": "establish" },
       "audioCues": {
         "ambience": "deep-space-bed",
@@ -50,15 +50,14 @@
         "template": "starfield-hook",
         "layout": "full-bleed-hero",
         "headline": "RƠI VÀO HỐ ĐEN?",
-        "sublabel": "Thí nghiệm mô phỏng theo Thuyết Tương đối rộng",
-        "metricValue": "c < v_esc",
+        "sublabel": "Giả định rơi tự do · Bỏ qua đĩa bồi tụ thực tế",
         "calloutBadge": "Giả định mô phỏng",
         "notToScaleLabel": "Minh họa không theo tỉ lệ",
         "claimIds": ["BH-01", "BH-04"],
-        "continuity": { "persistBodyId": "black-hole", "transitionMotion": "zoom-in", "focusTarget": "black-hole" },
+        "continuity": { "persistBodyId": "bh-core", "transitionMotion": "zoom-in", "focusTarget": "bh-core" },
         "showGuideProbe": false,
         "bodies": [
-          { "id": "black-hole", "label": "Hố đen", "kind": "black-hole", "color": "#F5A623", "secondaryColor": "#070B1E", "radiusPct": 32 },
+          { "id": "bh-core", "label": "Hố đen cô lập", "kind": "black-hole", "color": "#F5A623", "secondaryColor": "#070B1E", "radiusPct": 32 },
           { "id": "probe", "label": "Tàu thăm dò", "kind": "probe", "color": "#4CC9F0", "radiusPct": 9 }
         ]
       }
@@ -90,26 +89,26 @@
         "calloutBadge": "Trường hấp dẫn cực hạn",
         "notToScaleLabel": "Minh họa không theo tỉ lệ",
         "claimIds": ["BH-02", "BH-03"],
-        "continuity": { "persistBodyId": "black-hole", "transitionMotion": "morph", "focusTarget": "spacetime-well" },
+        "continuity": { "persistBodyId": "bh-core", "transitionMotion": "morph", "focusTarget": "spacetime-well" },
         "showGuideProbe": false,
         "bodies": [
-          { "id": "black-hole", "label": "Vùng hấp dẫn cực sâu", "kind": "black-hole", "color": "#F5A623", "radiusPct": 18 }
+          { "id": "bh-core", "label": "Vùng hấp dẫn cực sâu", "kind": "black-hole", "color": "#F5A623", "radiusPct": 18 }
         ]
       }
     },
     {
       "id": "s03_event_horizon",
       "chapterId": "ch02_horizon",
-      "narrativePurpose": "Explain event horizon as boundary of no return rather than solid surface",
-      "background": "solar-orbit",
+      "narrativePurpose": "Show the event horizon as a one-way causal boundary rather than a solid surface or orbit",
+      "background": "deep-space",
       "character": "cosmic-probe",
-      "motion": "orbit",
+      "motion": "trajectory",
       "expression": "focused",
       "camera": "push",
       "transitionIn": { "type": "cut", "overlapFrames": 0 },
       "role": "narrator",
       "voiceId": "narrator-vi-explainer",
-      "dialogueText": "Chân trời sự kiện không phải bề mặt rắn, nhưng vượt qua nó thì ngay cả ánh sáng cũng không thoát ra được.",
+      "dialogueText": "Chân trời sự kiện không phải bề mặt rắn, nhưng vượt qua ranh giới một chiều này thì ngay cả ánh sáng cũng không thoát ra được.",
       "editing": { "trimVoSilence": true, "leadInMs": 80, "tailOutMs": 140 },
       "audioCues": {
         "ambience": "deep-space-bed",
@@ -117,34 +116,40 @@
         "cinematicSfx": [{ "id": "cosmic-orbit-chime", "frame": 8, "volume": 0.55 }]
       },
       "cosmicScene": {
-        "template": "orbit-diagram",
-        "layout": "immersive-diagram",
+        "template": "boundary-crossing",
+        "layout": "vertical-flow",
         "headline": "CHÂN TRỜI SỰ KIỆN",
         "sublabel": "Ranh giới một chiều · Ánh sáng không thể thoát ra",
         "calloutBadge": "Không phải bề mặt rắn",
         "notToScaleLabel": "Minh họa không theo tỉ lệ",
         "claimIds": ["BH-03"],
-        "continuity": { "persistBodyId": "black-hole", "transitionMotion": "zoom-in", "focusTarget": "horizon" },
+        "continuity": { "persistBodyId": "bh-core", "transitionMotion": "zoom-in", "focusTarget": "bh-core" },
         "showGuideProbe": false,
+        "visualParams": {
+          "boundaryMode": "one-way-horizon",
+          "boundaryLabel": "Chân trời sự kiện · Ranh giới một chiều",
+          "inboundLabel": "Vật thể & ánh sáng đi vào",
+          "outboundLabel": "Tia sáng không thể quay ra"
+        },
         "bodies": [
-          { "id": "bh-core", "label": "Chân trời sự kiện", "kind": "star", "color": "#182254", "secondaryColor": "#F5A623", "radiusPct": 20 },
-          { "id": "photon", "label": "Tia sáng bị giữ lại", "kind": "comet", "color": "#F5A623", "radiusPct": 8, "orbitPct": 30, "phaseDeg": -60 }
+          { "id": "bh-core", "label": "Vùng bên trong chân trời", "kind": "black-hole", "color": "#F5A623", "secondaryColor": "#070B1E", "radiusPct": 24 },
+          { "id": "probe", "label": "Tàu thăm dò vượt ranh giới", "kind": "probe", "color": "#4CC9F0", "radiusPct": 10 }
         ]
       }
     },
     {
       "id": "s04_time_dilation",
       "chapterId": "ch02_horizon",
-      "narrativePurpose": "Show outside observer seeing light from infalling probe slow and fade near horizon",
+      "narrativePurpose": "Contrast proper time on the infalling clock against the slowed, fading clock seen by a distant observer",
       "background": "deep-space",
       "character": "cosmic-probe",
-      "motion": "trajectory",
+      "motion": "pulse-callout",
       "expression": "surprised",
       "camera": "static",
       "transitionIn": { "type": "fade", "overlapFrames": 6 },
       "role": "narrator",
       "voiceId": "narrator-vi-explainer",
-      "dialogueText": "Người nhìn từ xa sẽ thấy bạn chậm dần rồi mờ đi sát ranh giới ấy.",
+      "dialogueText": "Người nhìn từ xa sẽ thấy đồng hồ của bạn chậm dần rồi mờ đi sát ranh giới ấy, trong khi bạn vẫn thấy thời gian trôi bình thường.",
       "editing": { "trimVoSilence": true, "leadInMs": 80, "tailOutMs": 140 },
       "audioCues": {
         "ambience": "deep-space-bed",
@@ -152,35 +157,42 @@
         "cinematicSfx": [{ "id": "cosmic-scale-ping", "frame": 10, "volume": 0.52 }]
       },
       "cosmicScene": {
-        "template": "light-travel",
-        "layout": "vertical-flow",
-        "headline": "GIÃN NỞ THỜI GIAN",
-        "sublabel": "Tín hiệu ánh sáng truyền ra xa yếu dần và chậm dần",
-        "metricValue": "Δt",
-        "metricUnit": "GÓC NHÌN NGƯỜI ĐỨNG XA",
+        "template": "dual-clock",
+        "layout": "split-comparison",
+        "headline": "HAI NHỊP ĐỒNG HỒ",
+        "sublabel": "Giãn nở thời gian và dịch chuyển đỏ gần chân trời",
+        "calloutBadge": "Khác biệt hệ quy chiếu",
         "notToScaleLabel": "Minh họa không theo tỉ lệ",
         "claimIds": ["BH-04"],
-        "continuity": { "persistBodyId": "probe", "transitionMotion": "pan-down", "focusTarget": "observer" },
+        "continuity": { "persistBodyId": "far-observer", "transitionMotion": "pan-down", "focusTarget": "far-observer" },
         "showGuideProbe": false,
+        "visualParams": {
+          "leftClockLabel": "Đồng hồ của bạn",
+          "leftClockRate": 1,
+          "leftClockNote": "Vẫn trôi bình thường",
+          "rightClockLabel": "Người đứng xa thấy",
+          "rightClockRate": 0.22,
+          "rightClockNote": "Chậm dần rồi mờ đi"
+        },
         "bodies": [
-          { "id": "horizon-emitter", "label": "Gần chân trời", "kind": "black-hole", "color": "#F5A623", "radiusPct": 18 },
-          { "id": "far-observer", "label": "Người quan sát xa", "kind": "probe", "color": "#4CC9F0", "radiusPct": 12 }
+          { "id": "probe", "label": "Người rơi tự do", "kind": "probe", "color": "#4CC9F0", "radiusPct": 12 },
+          { "id": "far-observer", "label": "Người quan sát xa", "kind": "moon", "color": "#F5A623", "radiusPct": 12 }
         ]
       }
     },
     {
       "id": "s05_tidal_stretch",
       "chapterId": "ch03_tidal",
-      "narrativePurpose": "Contrast head vs feet gravitational pull creating tidal stretching",
-      "background": "planetary-scale",
+      "narrativePurpose": "Deform a falling probe radially under near-vs-far tidal gravity gradient vectors without fabricated multipliers",
+      "background": "gravity-grid",
       "character": "cosmic-probe",
-      "motion": "scale-reveal",
+      "motion": "trajectory",
       "expression": "worried",
       "camera": "static",
       "transitionIn": { "type": "cut", "overlapFrames": 0 },
       "role": "narrator",
       "voiceId": "narrator-vi-explainer",
-      "dialogueText": "Nhưng với chính bạn, thời gian vẫn trôi bình thường, còn lực thủy triều sẽ kéo giãn bạn theo chiều rơi.",
+      "dialogueText": "Cùng lúc đó, phía gần hố đen chịu lực hút mạnh hơn phần xa hơn, kéo giãn cơ thể hay tàu thăm dò theo chiều rơi.",
       "editing": { "trimVoSilence": true, "leadInMs": 80, "tailOutMs": 140 },
       "audioCues": {
         "ambience": "deep-space-bed",
@@ -188,40 +200,39 @@
         "cinematicSfx": [{ "id": "cosmic-whoosh", "frame": 6, "volume": 0.58 }]
       },
       "cosmicScene": {
-        "template": "scale-compare",
-        "layout": "split-comparison",
+        "template": "tidal-deformation",
+        "layout": "immersive-diagram",
         "headline": "LỰC THỦY TRIỀU KÉO GIÃN",
-        "sublabel": "Đầu gần tâm chịu lực hút mạnh hơn phần xa tâm",
+        "sublabel": "Phía gần tâm chịu lực hút mạnh hơn phần xa tâm",
         "calloutBadge": "Spaghettification",
         "notToScaleLabel": "Minh họa không theo tỉ lệ",
         "claimIds": ["BH-05"],
         "showGuideProbe": false,
-        "compareRatio": {
-          "leftLabel": "Phía gần hố đen",
-          "rightLabel": "Phía xa hơn",
-          "leftValue": "Hút mạnh hơn",
-          "rightValue": "Hút yếu hơn",
-          "scaleFactor": 4
+        "visualParams": {
+          "stretchFactor": 2.3,
+          "nearForceLabel": "Phía gần: lực hút mạnh hơn",
+          "farForceLabel": "Phía xa: lực hút yếu hơn",
+          "shatterIntoFragments": false
         },
         "bodies": [
-          { "id": "near-pull", "label": "Lực hút phía gần", "kind": "star", "color": "#F5A623", "radiusPct": 28 },
-          { "id": "far-pull", "label": "Lực hút phía xa", "kind": "planet", "color": "#4CC9F0", "radiusPct": 12 }
+          { "id": "bh-core", "label": "Tâm hố đen", "kind": "black-hole", "color": "#F5A623", "radiusPct": 22 },
+          { "id": "probe", "label": "Tàu thăm dò bị kéo giãn", "kind": "probe", "color": "#4CC9F0", "radiusPct": 14 }
         ]
       }
     },
     {
       "id": "s06_mass_difference",
       "chapterId": "ch03_tidal",
-      "narrativePurpose": "Compare stellar-mass vs supermassive black hole horizon survival depth",
+      "narrativePurpose": "Compare stellar-mass vs supermassive black holes directly using black-hole silhouettes and tidal disruption zones",
       "background": "planetary-scale",
       "character": "cosmic-probe",
-      "motion": "pulse-callout",
+      "motion": "scale-reveal",
       "expression": "focused",
       "camera": "push",
       "transitionIn": { "type": "fade", "overlapFrames": 6 },
       "role": "narrator",
       "voiceId": "narrator-vi-explainer",
-      "dialogueText": "Ở hố đen nhỏ, bạn bị xé trước chân trời; còn hố đen siêu khối lượng cho phép bạn lọt qua trước khi bị kéo giãn sâu bên trong.",
+      "dialogueText": "Ở hố đen khối lượng sao, lực thủy triều xé rách bạn trước chân trời; còn hố đen siêu khối lượng cho phép lọt qua trước khi bị kéo giãn sâu bên trong.",
       "editing": { "trimVoSilence": true, "leadInMs": 80, "tailOutMs": 140 },
       "audioCues": {
         "ambience": "deep-space-bed",
@@ -229,25 +240,31 @@
         "cinematicSfx": [{ "id": "cosmic-pop", "frame": 8, "volume": 0.55 }]
       },
       "cosmicScene": {
-        "template": "cutaway-layers",
-        "layout": "vertical-flow",
+        "template": "scale-compare",
+        "layout": "split-comparison",
         "headline": "TÙY KHỐI LƯỢNG HỐ ĐEN",
-        "sublabel": "Chân trời rộng hơn giúp lực thủy triều tại rìa êm hơn",
+        "sublabel": "Chân trời càng rộng, lực thủy triều tại rìa càng êm hơn",
         "calloutBadge": "Khối lượng sao vs Siêu khối lượng",
         "notToScaleLabel": "Minh họa không theo tỉ lệ",
         "claimIds": ["BH-06"],
         "showGuideProbe": false,
+        "compareRatio": {
+          "leftLabel": "Hố đen khối lượng sao",
+          "rightLabel": "Hố đen siêu khối lượng",
+          "leftValue": "Xé ngoài chân trời",
+          "rightValue": "Qua chân trời rồi xé",
+          "showMultiplierBadge": false
+        },
         "bodies": [
-          { "id": "outer", "label": "Ngoài chân trời", "kind": "planet", "color": "#4CC9F0", "radiusPct": 30 },
-          { "id": "horizon", "label": "Chân trời sự kiện", "kind": "planet", "color": "#3B82F6", "radiusPct": 22 },
-          { "id": "deep", "label": "Vùng xé thủy triều", "kind": "star", "color": "#F5A623", "radiusPct": 14 }
+          { "id": "stellar-bh", "label": "Hố đen khối lượng sao", "kind": "black-hole", "color": "#E76E50", "radiusPct": 15, "zoneNote": "Vùng xé nằm ngoài chân trời" },
+          { "id": "supermassive-bh", "label": "Hố đen siêu khối lượng", "kind": "black-hole", "color": "#4CC9F0", "radiusPct": 30, "zoneNote": "Lọt qua rìa mới bị kéo giãn" }
         ]
       }
     },
     {
       "id": "s07_payoff",
       "chapterId": "ch04_payoff",
-      "narrativePurpose": "Close the central question tying time dilation, horizon, and mass-dependent tidal forces",
+      "narrativePurpose": "Close the central question tying idealized model conditions, one-way horizon, and mass-dependent tidal disruption",
       "background": "deep-space",
       "character": "cosmic-probe",
       "motion": "orbit",
@@ -256,7 +273,7 @@
       "transitionIn": { "type": "fade", "overlapFrames": 6 },
       "role": "narrator",
       "voiceId": "narrator-vi-explainer",
-      "dialogueText": "Vậy rơi vào hố đen là hành trình một chiều, nơi khối lượng hố đen quyết định thời điểm bạn bị lực thủy triều phá hủy.",
+      "dialogueText": "Vậy trong mô hình rơi tự do lý tưởng, rơi vào hố đen là hành trình một chiều, và khối lượng hố đen quyết định nơi lực thủy triều phá hủy vật thể.",
       "editing": { "trimVoSilence": true, "leadInMs": 100, "tailOutMs": 220 },
       "audioCues": {
         "ambience": "deep-space-bed",
@@ -267,15 +284,15 @@
         "template": "timeline-sweep",
         "layout": "cinematic-data",
         "headline": "HÀNH TRÌNH MỘT CHIỀU",
-        "sublabel": "Khối lượng hố đen quyết định nơi lực thủy triều thắng thế",
-        "calloutBadge": "COSMIC EXPLAINER · EP 02",
+        "sublabel": "Kết quả phụ thuộc mô hình lý tưởng & khối lượng hố đen",
+        "calloutBadge": "Cosmic Explainer · Hố đen",
         "claimIds": ["BH-01", "BH-03", "BH-05", "BH-06"],
         "showGuideProbe": false,
         "bodies": [
-          { "id": "m1", "label": "Giả định rơi tự do", "kind": "probe", "color": "#4CC9F0", "radiusPct": 11 },
-          { "id": "m2", "label": "Giãn nở thời gian", "kind": "planet", "color": "#8FA3CC", "radiusPct": 11 },
-          { "id": "m3", "label": "Chân trời sự kiện", "kind": "black-hole", "color": "#F5A623", "radiusPct": 12 },
-          { "id": "m4", "label": "Kéo giãn thủy triều", "kind": "star", "color": "#E76E50", "radiusPct": 12 }
+          { "id": "m1", "label": "Giả định rơi cô lập", "kind": "probe", "color": "#4CC9F0", "radiusPct": 11 },
+          { "id": "m2", "label": "Hai nhịp đồng hồ", "kind": "moon", "color": "#8FA3CC", "radiusPct": 11 },
+          { "id": "m3", "label": "Chân trời một chiều", "kind": "black-hole", "color": "#F5A623", "radiusPct": 12 },
+          { "id": "m4", "label": "Thủy triều theo khối lượng", "kind": "black-hole", "color": "#E76E50", "radiusPct": 12 }
         ]
       }
     }

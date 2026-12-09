@@ -136,18 +136,18 @@
       "reason": "Matched verified asset in project registry."
     },
     {
-      "kind": "sfx",
-      "requestedId": "cosmic-scale-ping",
-      "action": "reuse-exact",
-      "resolvedId": "cosmic-scale-ping",
-      "license": "ORIGINAL-INTERNAL",
-      "reason": "Matched verified asset in project registry."
-    },
-    {
       "kind": "motion",
       "requestedId": "orbit",
       "action": "reuse-exact",
       "resolvedId": "orbit",
+      "license": "ORIGINAL-INTERNAL",
+      "reason": "Matched verified asset in project registry."
+    },
+    {
+      "kind": "sfx",
+      "requestedId": "cosmic-scale-ping",
+      "action": "reuse-exact",
+      "resolvedId": "cosmic-scale-ping",
       "license": "ORIGINAL-INTERNAL",
       "reason": "Matched verified asset in project registry."
     }

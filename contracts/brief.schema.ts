@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { TimingSourceSchema } from './audio.schema.ts';
+import { MotionSceneSpecSchema, MotionTimelineSpecSchema } from './motion.schema.ts';
 import { HexColorSchema } from './registry.schema.ts';
 
 const nonNegInt = z.number().int().nonnegative();
@@ -163,6 +164,7 @@ export const CosmicBodySpecSchema = z.object({
   radiusPct: z.number().min(2).max(45),
   orbitPct: z.number().min(0).max(48).optional(),
   phaseDeg: z.number().optional(),
+  zoneNote: z.string().min(1).max(64).optional(),
 });
 export type CosmicBodySpec = z.infer<typeof CosmicBodySpecSchema>;
 
@@ -178,6 +180,10 @@ export const CosmicSceneSpecSchema = z.object({
     'hydrothermal-ecosystem',
     'timeline-sweep',
     'fact-callout',
+    'boundary-crossing',
+    'dual-clock',
+    'tidal-deformation',
+    'particle-field',
   ]),
   layout: z
     .enum([
@@ -221,7 +227,33 @@ export const CosmicSceneSpecSchema = z.object({
       rightLabel: z.string().min(1),
       leftValue: z.string().min(1),
       rightValue: z.string().min(1),
-      scaleFactor: z.number().positive(),
+      scaleFactor: z.number().positive().optional(),
+      showMultiplierBadge: z.boolean().optional(),
+    })
+    .optional(),
+  visualParams: z
+    .object({
+      boundaryMode: z.enum(['one-way-horizon', 'radiation-trap', 'radiation-escape']).optional(),
+      boundaryLabel: z.string().min(1).max(64).optional(),
+      inboundLabel: z.string().min(1).max(64).optional(),
+      outboundLabel: z.string().min(1).max(64).optional(),
+      leftClockLabel: z.string().min(1).max(48).optional(),
+      rightClockLabel: z.string().min(1).max(48).optional(),
+      leftClockRate: z.number().min(0.05).max(5).optional(),
+      rightClockRate: z.number().min(0.05).max(5).optional(),
+      leftClockNote: z.string().min(1).max(64).optional(),
+      rightClockNote: z.string().min(1).max(64).optional(),
+      stretchFactor: z.number().min(1).max(3.5).optional(),
+      nearForceLabel: z.string().min(1).max(48).optional(),
+      farForceLabel: z.string().min(1).max(48).optional(),
+      shatterIntoFragments: z.boolean().optional(),
+      particleCount: z.number().int().min(12).max(240).optional(),
+      bandInnerPct: z.number().min(10).max(80).optional(),
+      bandOuterPct: z.number().min(20).max(95).optional(),
+      gapLabel: z.string().min(1).max(48).optional(),
+      plumeMoonLabel: z.string().min(1).max(48).optional(),
+      plumeTargetLabel: z.string().min(1).max(48).optional(),
+      arbitraryVisualNumberNote: z.string().min(1).max(80).optional(),
     })
     .optional(),
   calloutBadge: z.string().min(1).max(48).optional(),
@@ -253,7 +285,18 @@ export const CaptionStyleSchema = z.object({
 export type CaptionStyle = z.infer<typeof CaptionStyleSchema>;
 
 export const TransitionSpecSchema = z.object({
-  type: z.enum(['cut', 'fade', 'slide', 'wipe']),
+  type: z.enum([
+    'cut',
+    'fade',
+    'slide',
+    'wipe',
+    'match-cut',
+    'camera-zoom',
+    'scale-handoff',
+    'iris-portal',
+    'morph',
+    'layer-occlusion',
+  ]),
   overlapFrames: nonNegInt,
 });
 
@@ -302,6 +345,7 @@ export const BriefShotSchema = z.object({
   camera: CameraPresetSchema,
   transitionIn: TransitionSpecSchema.default({ type: 'cut', overlapFrames: 0 }),
   cosmicScene: CosmicSceneSpecSchema.optional(),
+  motionScene: MotionSceneSpecSchema.optional(),
   dialogueText: z.string().optional(),
   voiceId: z.string().min(1).optional(),
   speakerId: z.string().min(1).optional(),
@@ -333,6 +377,7 @@ export const BriefSchema = z
     qualityProfile: QualityProfileSchema.optional(),
     showProgressBar: z.boolean().optional(),
     showTitleBanner: z.boolean().optional(),
+    motionTimeline: MotionTimelineSpecSchema.optional(),
     shots: z.array(BriefShotSchema).min(1),
   })
   .superRefine((brief, ctx) => {

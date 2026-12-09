@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-ep04-venus-heat",
+  "status": "awaiting-approval",
+  "updatedAt": "2026-12-09T18:00:50.014Z",
+  "heartbeatAt": "2026-12-09T18:00:50.014Z",
+  "lastError": null,
+  "stages": {
+    "validate": {
+      "status": "completed",
+      "inputHash": "7709a1fbc2dbe97007a90c40f74e8d43a906ef7de293eb532befd778a2139356",
+      "completedAt": "2026-12-09T17:56:34.001Z",
+      "wallMs": 181,
+      "cacheStatus": "miss",
+      "outputs": [
+        "projects/cosmic-ep04-venus-heat/brief.json",
+        "projects/cosmic-ep04-venus-heat/source-ledger.json",
+        "projects/cosmic-ep04-venus-heat/claim-ledger.json"
+      ]
+    },
+    "asset-plan": {
+      "status": "completed",
+      "inputHash": "1d684b3738d0731430fa71a4482369f5f32dcbb78b315b831092c44e435be435",
+      "completedAt": "2026-12-09T17:56:34.036Z",
+      "wallMs": 7,
+      "cacheStatus": "miss",
+      "outputs": [
+        "projects/cosmic-ep04-venus-heat/asset-resolution.json",
+        "projects/cosmic-ep04-venus-heat/asset-plan.json"
+      ]
+    },
+    "speech": {
+      "status": "completed",
+      "inputHash": "93416408f28ac3de0d4e164dd506612de980776169f4cd7ed3fe11bba8e12341",
+      "completedAt": "2026-12-09T18:00:41.173Z",
+      "wallMs": 180,
+      "cacheStatus": "hit",
+      "outputs": [
+        "projects/cosmic-ep04-venus-heat/vo.manifest.json"
+      ]
+    },
+    "compile": {
+      "status": "completed",
+      "inputHash": "b841c3073aa8e832d899819490457b915f0ea0d1130c213e257634bd11af217d",
+      "completedAt": "2026-12-09T17:58:21.813Z",
+      "wallMs": 30,
+      "cacheStatus": "miss",
+      "outputs": [
+        "projects/cosmic-ep04-venus-heat/storyboard.json",
+        "projects/cosmic-ep04-venus-heat/timeline.json"
+      ]
+    },
+    "mix": {
+      "status": "completed",
+      "inputHash": "b841c3073aa8e832d899819490457b915f0ea0d1130c213e257634bd11af217d",
+      "completedAt": "2026-12-09T17:58:34.830Z",
+      "wallMs": 13013,
+      "cacheStatus": "miss",
+      "outputs": [
+        "public/audio/cosmic-ep04-venus-heat/master.wav",
+        "out/cosmic-ep04-venus-heat/master-audio.m4a",
+        "out/cosmic-ep04-venus-heat/mix-report.json",
+        "out/cosmic-ep04-venus-heat/render-props.json",
+        "out/cosmic-ep04-venus-heat/subtitles.srt"
+      ]
+    },
+    "qa": {
+      "status": "completed",
+      "inputHash": "edaad165be1b3359dbf383206e04cfdc4762136fc2eff355d2f0743a166732ea",
+      "completedAt": "2026-12-09T17:58:34.894Z",
+      "wallMs": 20,
+      "cacheStatus": "miss",
+      "outputs": [
+        "projects/cosmic-ep04-venus-heat/qa-report.json",
+        "projects/cosmic-ep04-venus-heat/pacing-report.json"
+      ]
+    },
+    "preview": {
+      "status": "completed",
+      "inputHash": "d189ac6aebe0273b77c8d6569ef5a4a01ace28b9c96d4cf8c0a60536e51c4a61",
+      "completedAt": "2026-12-09T17:59:50.322Z",
+      "wallMs": 75390,
+      "cacheStatus": "miss",
+      "outputs": [
+        "out/cosmic-ep04-venus-heat/video04-preview.mp4"
+      ]
+    },
+    "contact-sheet": {
+      "status": "completed",
+      "inputHash": "11fb8f7fd12431d7dc856e9886fc340fe492bb0e21ffcdae7b5b9f75cda4c5c3",
+      "completedAt": "2026-12-09T17:59:52.246Z",
+      "wallMs": 1905,
+      "cacheStatus": "miss",
+      "outputs": [
+        "out/cosmic-ep04-venus-heat/video04-contact-sheet.webp"
+      ]
+    },
+    "publish-package": {
+      "status": "completed",
+      "inputHash": "9bb6c0722854cc5e9b317b3b3e067fc6abf67bd923ff35d91887f99022181024",
+      "completedAt": "2026-12-09T17:59:52.289Z",
+      "wallMs": 26,
+      "cacheStatus": "miss",
+      "outputs": [
+        "projects/cosmic-ep04-venus-heat/publish-package/metadata.json",
+        "projects/cosmic-ep04-venus-heat/publish-package/description.txt",
+        "projects/cosmic-ep04-venus-heat/publish-package/credits-and-licenses.md"
+      ]
+    }
+  },
+  "approval": {
+    "status": "pending",
+    "approvedBy": null,
+    "approvedAt": null,
+    "previewHash": null,
+    "notes": "Awaiting human review of preview video."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-ep02-black-hole",
+  "auditedAt": "2026-12-10",
+  "overallFactCheckStatus": "VERIFIED",
+  "totalClaims": 6,
+  "verifiedClaims": 6,
+  "unsourcedQuantitativeClaims": 0,
+  "claimCoveragePct": 100,
+  "thoughtExperimentsExplicitlyLabeled": true,
+  "notes": [
+    "All 6 claims (BH-01..BH-06) trace directly to NASA Science (Black Holes & What Happens When Something Gets Too Close to a Black Hole).",
+    "Phase 10 semantic polish: removed ungrounded 'c < v_esc' hook formula and ungrounded 'x4' multiplier badge.",
+    "Replaced orbit-diagram with one-way boundary-crossing in s03_event_horizon, added dual-clock comparison in s04_time_dilation, added radial probe tidal deformation + force vectors in s05_tidal_stretch, and replaced planetary cutaway with dual black-hole comparison in s06_mass_difference.",
+    "Explicitly distinguishes idealized isolated free-fall ignoring accretion-disk hazards from real active black holes."
+  ]
+}

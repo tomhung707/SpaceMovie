@@ -1,0 +1,1521 @@
+{
+  "schemaVersion": "2.0",
+  "briefId": "cosmic-ep04-venus-heat",
+  "title": "Tại sao Sao Kim nóng hơn Sao Thủy?",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "seed": 904,
+  "style": "cosmic-explainer-v1",
+  "timingSource": "aligned-vo",
+  "captionStyle": {
+    "fontFamily": "Segoe UI, Arial, sans-serif",
+    "fontSize": 54,
+    "color": "#FFF6E8",
+    "highlight": "#F5A623",
+    "outline": "#070B1E",
+    "outlineWidth": 8,
+    "lineSpacing": 1.24,
+    "maxLines": 2,
+    "safeZone": "mobile-9x16"
+  },
+  "captionMode": "karaoke",
+  "showProgressBar": true,
+  "showTitleBanner": false,
+  "shots": [
+    {
+      "id": "s01_hook",
+      "index": 0,
+      "chapterId": "ch01_hook",
+      "chapterTitle": "Nghịch lý Sao Kim và Sao Thủy",
+      "narrativePurpose": "Hook contrasting Mercury's proximity vs Venus's extreme heat",
+      "durationFrames": 134,
+      "durationSource": "audio-vo",
+      "padStartFrames": 2,
+      "padEndFrames": 4,
+      "background": "deep-space",
+      "character": "cosmic-probe",
+      "motion": "pulse-callout",
+      "expression": "surprised",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [
+          {
+            "id": "cosmic-whoosh",
+            "frame": 2,
+            "volume": 0.54
+          }
+        ]
+      },
+      "camera": "push",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "cosmicScene": {
+        "template": "starfield-hook",
+        "layout": "full-bleed-hero",
+        "headline": "SAO KIM NÓNG HƠN SAO THỦY?",
+        "sublabel": "Hành tinh thứ hai nhưng nóng nhất Hệ Mặt Trời",
+        "notToScaleLabel": "Minh họa không theo tỉ lệ",
+        "claimIds": [
+          "VH-01",
+          "VH-04"
+        ],
+        "bodies": [
+          {
+            "id": "venus",
+            "label": "Sao Kim",
+            "kind": "planet",
+            "color": "#F5A623",
+            "radiusPct": 30
+          },
+          {
+            "id": "mercury",
+            "label": "Sao Thủy",
+            "kind": "moon",
+            "color": "#8FA3CC",
+            "radiusPct": 11
+          }
+        ],
+        "calloutBadge": "≈ 465°C trên Sao Kim",
+        "showGuideProbe": false
+      },
+      "dialogueText": "Sao Thủy nằm sát Mặt Trời nhất, nhưng hành tinh nóng nhất Hệ Mặt Trời lại là Sao Kim.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "voPath": "audio/vo/2b90721de4f8a3b43a229eed1ba655ae64b4f943f38a3021e7535dda6ea292f1.wav",
+      "voSourceStartMs": 160,
+      "voSourceEndMs": 4420,
+      "editing": {
+        "leadInMs": 80,
+        "tailOutMs": 140,
+        "trimVoSilence": true,
+        "cameraMotif": "establish"
+      },
+      "captions": [
+        {
+          "text": " Sao",
+          "startMs": 107,
+          "endMs": 227,
+          "timestampMs": 107,
+          "confidence": 0.4288492240011692
+        },
+        {
+          "text": " Thủy",
+          "startMs": 227,
+          "endMs": 587,
+          "timestampMs": 227,
+          "confidence": 0.6506373584270477
+        },
+        {
+          "text": " nằm",
+          "startMs": 587,
+          "endMs": 747,
+          "timestampMs": 587,
+          "confidence": 0.6979021827379862
+        },
+        {
+          "text": " sát",
+          "startMs": 747,
+          "endMs": 967,
+          "timestampMs": 747,
+          "confidence": 0.8350831270217896
+        },
+        {
+          "text": " Mặt Trời",
+          "startMs": 967,
+          "endMs": 1327,
+          "timestampMs": 967,
+          "confidence": 0.09857754409313202
+        },
+        {
+          "text": " nhất,",
+          "startMs": 1327,
+          "endMs": 1547,
+          "timestampMs": 1327,
+          "confidence": 0.6886378228664398
+        },
+        {
+          "text": " nhưng hành",
+          "startMs": 2007,
+          "endMs": 2187,
+          "timestampMs": 2007,
+          "confidence": 0.0026945872232317924
+        },
+        {
+          "text": " tinh nóng",
+          "startMs": 2187,
+          "endMs": 2647,
+          "timestampMs": 2187,
+          "confidence": 0.1386004352366399
+        },
+        {
+          "text": " nhất",
+          "startMs": 2647,
+          "endMs": 2727,
+          "timestampMs": 2647,
+          "confidence": 0.9933621883392334
+        },
+        {
+          "text": " Hệ",
+          "startMs": 2727,
+          "endMs": 2967,
+          "timestampMs": 2727,
+          "confidence": 0.37302155047655106
+        },
+        {
+          "text": " Mặt",
+          "startMs": 2967,
+          "endMs": 3207,
+          "timestampMs": 2967,
+          "confidence": 0.9602662920951843
+        },
+        {
+          "text": " Trời",
+          "startMs": 3227,
+          "endMs": 3407,
+          "timestampMs": 3227,
+          "confidence": 0.9715932905673981
+        },
+        {
+          "text": " lại",
+          "startMs": 3407,
+          "endMs": 3607,
+          "timestampMs": 3407,
+          "confidence": 0.9534024596214294
+        },
+        {
+          "text": " là",
+          "startMs": 3607,
+          "endMs": 3767,
+          "timestampMs": 3607,
+          "confidence": 0.8804237842559814
+        },
+        {
+          "text": " Sao",
+          "startMs": 3767,
+          "endMs": 4007,
+          "timestampMs": 3767,
+          "confidence": 0.6811107099056244
+        },
+        {
+          "text": " Kim.",
+          "startMs": 4007,
+          "endMs": 4267,
+          "timestampMs": 4007,
+          "confidence": 0.7479768395423889
+        }
+      ],
+      "manualEvents": []
+    },
+    {
+      "id": "s02_distance_compare",
+      "index": 1,
+      "chapterId": "ch01_hook",
+      "narrativePurpose": "Show orbital positions of Mercury vs Venus around the Sun",
+      "durationFrames": 157,
+      "durationSource": "audio-vo",
+      "padStartFrames": 2,
+      "padEndFrames": 4,
+      "background": "solar-orbit",
+      "character": "cosmic-probe",
+      "motion": "orbit",
+      "expression": "focused",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [
+          {
+            "id": "cosmic-orbit-chime",
+            "frame": 8,
+            "volume": 0.54
+          }
+        ]
+      },
+      "camera": "static",
+      "transitionIn": {
+        "type": "fade",
+        "overlapFrames": 6
+      },
+      "cosmicScene": {
+        "template": "orbit-diagram",
+        "layout": "immersive-diagram",
+        "headline": "VỊ TRÍ QUỸ ĐẠO",
+        "sublabel": "Sao Kim đứng thứ hai sau Sao Thủy",
+        "notToScaleLabel": "Minh họa không theo tỉ lệ",
+        "claimIds": [
+          "VH-01"
+        ],
+        "bodies": [
+          {
+            "id": "sun",
+            "label": "Mặt Trời",
+            "kind": "star",
+            "color": "#F5A623",
+            "radiusPct": 18
+          },
+          {
+            "id": "mercury",
+            "label": "Sao Thủy",
+            "kind": "moon",
+            "color": "#8FA3CC",
+            "radiusPct": 8,
+            "orbitPct": 24,
+            "phaseDeg": -20
+          },
+          {
+            "id": "venus",
+            "label": "Sao Kim",
+            "kind": "planet",
+            "color": "#E76E50",
+            "radiusPct": 11,
+            "orbitPct": 38,
+            "phaseDeg": 90
+          }
+        ],
+        "showGuideProbe": false
+      },
+      "dialogueText": "Dù ở xa Mặt Trời hơn Sao Thủy, nhiệt độ bề mặt Sao Kim luôn giữ ở mức cực cao suốt ngày đêm.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "voPath": "audio/vo/0a1ba3b0a5ad72dccd519a26ddea53c297e31947006b8efcd87544e32e83130d.wav",
+      "voSourceStartMs": 100,
+      "voSourceEndMs": 5120,
+      "editing": {
+        "leadInMs": 80,
+        "tailOutMs": 140,
+        "trimVoSilence": true
+      },
+      "captions": [
+        {
+          "text": " Dù",
+          "startMs": 107,
+          "endMs": 227,
+          "timestampMs": 107,
+          "confidence": 0.47829340025782585
+        },
+        {
+          "text": " ở",
+          "startMs": 227,
+          "endMs": 347,
+          "timestampMs": 227,
+          "confidence": 0.7466835379600525
+        },
+        {
+          "text": " xa",
+          "startMs": 347,
+          "endMs": 567,
+          "timestampMs": 347,
+          "confidence": 0.5501557365059853
+        },
+        {
+          "text": " Mặt",
+          "startMs": 567,
+          "endMs": 727,
+          "timestampMs": 567,
+          "confidence": 0.2396222585812211
+        },
+        {
+          "text": " Trời",
+          "startMs": 747,
+          "endMs": 907,
+          "timestampMs": 747,
+          "confidence": 0.3954586125910282
+        },
+        {
+          "text": " hơn",
+          "startMs": 907,
+          "endMs": 1087,
+          "timestampMs": 907,
+          "confidence": 0.8441933393478394
+        },
+        {
+          "text": " Sao",
+          "startMs": 1087,
+          "endMs": 1327,
+          "timestampMs": 1087,
+          "confidence": 0.46881460188888013
+        },
+        {
+          "text": " Thủy,",
+          "startMs": 1327,
+          "endMs": 1967,
+          "timestampMs": 1327,
+          "confidence": 0.8190889954566956
+        },
+        {
+          "text": " nhiệt độ",
+          "startMs": 1967,
+          "endMs": 2127,
+          "timestampMs": 1967,
+          "confidence": 0.0036038660869053274
+        },
+        {
+          "text": " bề",
+          "startMs": 2127,
+          "endMs": 2327,
+          "timestampMs": 2127,
+          "confidence": 0.5343648567795753
+        },
+        {
+          "text": " mặt",
+          "startMs": 2327,
+          "endMs": 2507,
+          "timestampMs": 2327,
+          "confidence": 0.6693926006555557
+        },
+        {
+          "text": " Sao",
+          "startMs": 2507,
+          "endMs": 2727,
+          "timestampMs": 2507,
+          "confidence": 0.9178958833217621
+        },
+        {
+          "text": " Kim",
+          "startMs": 2727,
+          "endMs": 2887,
+          "timestampMs": 2727,
+          "confidence": 0.8247824311256409
+        },
+        {
+          "text": " luôn",
+          "startMs": 2887,
+          "endMs": 3247,
+          "timestampMs": 2887,
+          "confidence": 0.5350276827812195
+        },
+        {
+          "text": " giữ",
+          "startMs": 3247,
+          "endMs": 3567,
+          "timestampMs": 3247,
+          "confidence": 0.7681690752506256
+        },
+        {
+          "text": " ở",
+          "startMs": 3567,
+          "endMs": 3747,
+          "timestampMs": 3567,
+          "confidence": 0.9076796174049377
+        },
+        {
+          "text": " mức",
+          "startMs": 3747,
+          "endMs": 3927,
+          "timestampMs": 3747,
+          "confidence": 0.6090229898691177
+        },
+        {
+          "text": " cực",
+          "startMs": 3927,
+          "endMs": 4147,
+          "timestampMs": 3927,
+          "confidence": 0.8567212820053101
+        },
+        {
+          "text": " cao",
+          "startMs": 4187,
+          "endMs": 4367,
+          "timestampMs": 4187,
+          "confidence": 0.9670262634754181
+        },
+        {
+          "text": " suốt",
+          "startMs": 4367,
+          "endMs": 4567,
+          "timestampMs": 4367,
+          "confidence": 0.4746515452861786
+        },
+        {
+          "text": " ngày",
+          "startMs": 4587,
+          "endMs": 4687,
+          "timestampMs": 4587,
+          "confidence": 0.4110432267189026
+        },
+        {
+          "text": " đêm.",
+          "startMs": 4687,
+          "endMs": 5027,
+          "timestampMs": 4687,
+          "confidence": 0.7942559868097305
+        }
+      ],
+      "manualEvents": []
+    },
+    {
+      "id": "s03_mercury_escape",
+      "index": 2,
+      "chapterId": "ch02_atmosphere",
+      "narrativePurpose": "Show inbound solar energy vs rapid outbound thermal radiation escape through Mercury's thin exosphere",
+      "durationFrames": 241,
+      "durationSource": "audio-vo",
+      "padStartFrames": 2,
+      "padEndFrames": 4,
+      "background": "deep-space",
+      "character": "cosmic-probe",
+      "motion": "trajectory",
+      "expression": "neutral",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [
+          {
+            "id": "cosmic-pop",
+            "frame": 6,
+            "volume": 0.54
+          }
+        ]
+      },
+      "camera": "static",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "cosmicScene": {
+        "template": "boundary-crossing",
+        "layout": "vertical-flow",
+        "headline": "SAO THỦY KHÔNG GIỮ NHIỆT",
+        "sublabel": "Ngoại quyển mỏng khiến bức xạ nhiệt thoát nhanh ban đêm",
+        "notToScaleLabel": "Minh họa không theo tỉ lệ",
+        "claimIds": [
+          "VH-02"
+        ],
+        "bodies": [
+          {
+            "id": "mercury",
+            "label": "Bề mặt Sao Thủy",
+            "kind": "moon",
+            "color": "#8FA3CC",
+            "radiusPct": 24
+          }
+        ],
+        "visualParams": {
+          "boundaryMode": "radiation-escape",
+          "boundaryLabel": "Ngoại quyển Sao Thủy cực mỏng",
+          "inboundLabel": "Ánh sáng Mặt Trời đi vào",
+          "outboundLabel": "Bức xạ nhiệt thoát nhanh ra ngoài"
+        },
+        "calloutBadge": "Không có lớp khí giữ nhiệt",
+        "showGuideProbe": false
+      },
+      "dialogueText": "Sao Thủy chỉ có lớp ngoại quyển cực mỏng nên không giữ được nhiệt; khi quay vào ban đêm, bức xạ nhiệt thoát rất nhanh ra không gian khiến bề mặt lạnh sâu.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "voPath": "audio/vo/de3dbc0a84fdb938d29030d77f089ca85050fd9dc26db45e1e481bf7f0454146.wav",
+      "voSourceStartMs": 80,
+      "voSourceEndMs": 7900,
+      "editing": {
+        "leadInMs": 80,
+        "tailOutMs": 140,
+        "trimVoSilence": true
+      },
+      "captions": [
+        {
+          "text": " Sao",
+          "startMs": 107,
+          "endMs": 227,
+          "timestampMs": 107,
+          "confidence": 0.49728699505794793
+        },
+        {
+          "text": " Thủy",
+          "startMs": 227,
+          "endMs": 507,
+          "timestampMs": 227,
+          "confidence": 0.5951084171732267
+        },
+        {
+          "text": " chỉ",
+          "startMs": 507,
+          "endMs": 607,
+          "timestampMs": 507,
+          "confidence": 0.9828919172286987
+        },
+        {
+          "text": " có",
+          "startMs": 607,
+          "endMs": 767,
+          "timestampMs": 607,
+          "confidence": 0.9912432432174683
+        },
+        {
+          "text": " lớp",
+          "startMs": 767,
+          "endMs": 927,
+          "timestampMs": 767,
+          "confidence": 0.9604240655899048
+        },
+        {
+          "text": " ngoại",
+          "startMs": 927,
+          "endMs": 1127,
+          "timestampMs": 927,
+          "confidence": 0.9136353731155396
+        },
+        {
+          "text": " quyển",
+          "startMs": 1127,
+          "endMs": 1327,
+          "timestampMs": 1127,
+          "confidence": 0.37663924880325794
+        },
+        {
+          "text": " cực",
+          "startMs": 1327,
+          "endMs": 1627,
+          "timestampMs": 1327,
+          "confidence": 0.8707717657089233
+        },
+        {
+          "text": " mỏng",
+          "startMs": 1627,
+          "endMs": 1887,
+          "timestampMs": 1627,
+          "confidence": 0.7933182120323181
+        },
+        {
+          "text": " nên không",
+          "startMs": 1947,
+          "endMs": 2267,
+          "timestampMs": 1947,
+          "confidence": 0.0757349282503128
+        },
+        {
+          "text": " giữ",
+          "startMs": 2267,
+          "endMs": 2507,
+          "timestampMs": 2267,
+          "confidence": 0.8321081399917603
+        },
+        {
+          "text": " được",
+          "startMs": 2507,
+          "endMs": 2647,
+          "timestampMs": 2507,
+          "confidence": 0.9492607712745667
+        },
+        {
+          "text": " nhiệt;",
+          "startMs": 2647,
+          "endMs": 3347,
+          "timestampMs": 2647,
+          "confidence": 0.4003072034101933
+        },
+        {
+          "text": " khi quay",
+          "startMs": 3347,
+          "endMs": 3647,
+          "timestampMs": 3347,
+          "confidence": 0.03443675860762596
+        },
+        {
+          "text": " vào",
+          "startMs": 3647,
+          "endMs": 3807,
+          "timestampMs": 3647,
+          "confidence": 0.8728792667388916
+        },
+        {
+          "text": " ban",
+          "startMs": 3807,
+          "endMs": 4027,
+          "timestampMs": 3807,
+          "confidence": 0.5604897737503052
+        },
+        {
+          "text": " đêm,",
+          "startMs": 4027,
+          "endMs": 4287,
+          "timestampMs": 4027,
+          "confidence": 0.815610334277153
+        },
+        {
+          "text": " bức",
+          "startMs": 4687,
+          "endMs": 4787,
+          "timestampMs": 4687,
+          "confidence": 0.6017048060894012
+        },
+        {
+          "text": " xạ nhiệt",
+          "startMs": 4787,
+          "endMs": 5207,
+          "timestampMs": 4787,
+          "confidence": 0.11336664855480194
+        },
+        {
+          "text": " thoát",
+          "startMs": 5267,
+          "endMs": 5407,
+          "timestampMs": 5267,
+          "confidence": 0.2476298839028459
+        },
+        {
+          "text": " rất",
+          "startMs": 5407,
+          "endMs": 5667,
+          "timestampMs": 5407,
+          "confidence": 0.880088746547699
+        },
+        {
+          "text": " nhanh",
+          "startMs": 5667,
+          "endMs": 5987,
+          "timestampMs": 5667,
+          "confidence": 0.8016493121782938
+        },
+        {
+          "text": " ra",
+          "startMs": 5987,
+          "endMs": 6127,
+          "timestampMs": 5987,
+          "confidence": 0.8242700695991516
+        },
+        {
+          "text": " không",
+          "startMs": 6127,
+          "endMs": 6307,
+          "timestampMs": 6127,
+          "confidence": 0.854487955570221
+        },
+        {
+          "text": " gian",
+          "startMs": 6307,
+          "endMs": 6567,
+          "timestampMs": 6307,
+          "confidence": 0.5409319698810577
+        },
+        {
+          "text": " khiến",
+          "startMs": 6567,
+          "endMs": 6887,
+          "timestampMs": 6567,
+          "confidence": 0.9640360772609711
+        },
+        {
+          "text": " bề",
+          "startMs": 6887,
+          "endMs": 7027,
+          "timestampMs": 6887,
+          "confidence": 0.7894060611724854
+        },
+        {
+          "text": " mặt",
+          "startMs": 7027,
+          "endMs": 7247,
+          "timestampMs": 7027,
+          "confidence": 0.9352594912052155
+        },
+        {
+          "text": " lạnh",
+          "startMs": 7307,
+          "endMs": 7407,
+          "timestampMs": 7307,
+          "confidence": 0.8883697390556335
+        },
+        {
+          "text": " sâu.",
+          "startMs": 7407,
+          "endMs": 7827,
+          "timestampMs": 7407,
+          "confidence": 0.7385732531547546
+        }
+      ],
+      "manualEvents": []
+    },
+    {
+      "id": "s04_venus_greenhouse",
+      "index": 3,
+      "chapterId": "ch02_atmosphere",
+      "narrativePurpose": "Distinguish incoming sunlight penetrating Venus's atmosphere from trapped outgoing thermal radiation in ~96% CO2",
+      "durationFrames": 276,
+      "durationSource": "audio-vo",
+      "padStartFrames": 2,
+      "padEndFrames": 4,
+      "background": "planetary-scale",
+      "character": "cosmic-probe",
+      "motion": "pulse-callout",
+      "expression": "surprised",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [
+          {
+            "id": "cosmic-impact-soft",
+            "frame": 14,
+            "volume": 0.58
+          }
+        ]
+      },
+      "camera": "push",
+      "transitionIn": {
+        "type": "fade",
+        "overlapFrames": 6
+      },
+      "cosmicScene": {
+        "template": "boundary-crossing",
+        "layout": "immersive-diagram",
+        "headline": "LỚP KHÍ QUYỂN ~96% CO2",
+        "sublabel": "Áp suất bề mặt gấp ~93 lần Trái Đất (NASA)",
+        "notToScaleLabel": "Minh họa không theo tỉ lệ",
+        "claimIds": [
+          "VH-03"
+        ],
+        "bodies": [
+          {
+            "id": "venus",
+            "label": "Bề mặt Sao Kim",
+            "kind": "planet",
+            "color": "#E76E50",
+            "radiusPct": 26
+          }
+        ],
+        "visualParams": {
+          "boundaryMode": "radiation-trap",
+          "boundaryLabel": "Khí quyển dày (~96% CO2) + tầng mây",
+          "inboundLabel": "Ánh sáng Mặt Trời đi xuống",
+          "outboundLabel": "Bức xạ nhiệt bị giữ & phản xạ lại"
+        },
+        "calloutBadge": "Hiệu ứng nhà kính",
+        "showGuideProbe": false
+      },
+      "dialogueText": "Ngược lại, ánh sáng Mặt Trời xuyên xuống làm nóng bề mặt Sao Kim, nhưng lớp khí quyển dày khoảng chín mươi sáu phần trăm CO2 lại giữ chặt bức xạ nhiệt thoát ra ngoài.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "voPath": "audio/vo/aee5f19cfca9d6bc7903ec667c9903422e70bbbac82339e4824618f023408fc3.wav",
+      "voSourceStartMs": 100,
+      "voSourceEndMs": 9100,
+      "editing": {
+        "leadInMs": 80,
+        "tailOutMs": 140,
+        "trimVoSilence": true
+      },
+      "captions": [
+        {
+          "text": " Ngược",
+          "startMs": 107,
+          "endMs": 187,
+          "timestampMs": 107,
+          "confidence": 0.38650041446089745
+        },
+        {
+          "text": " lại,",
+          "startMs": 187,
+          "endMs": 467,
+          "timestampMs": 187,
+          "confidence": 0.9336643218994141
+        },
+        {
+          "text": " ánh",
+          "startMs": 947,
+          "endMs": 1067,
+          "timestampMs": 947,
+          "confidence": 0.3909524641931057
+        },
+        {
+          "text": " sáng",
+          "startMs": 1147,
+          "endMs": 1247,
+          "timestampMs": 1147,
+          "confidence": 0.6182974874973297
+        },
+        {
+          "text": " Mặt",
+          "startMs": 1247,
+          "endMs": 1407,
+          "timestampMs": 1247,
+          "confidence": 0.35174477426335216
+        },
+        {
+          "text": " Trời",
+          "startMs": 1487,
+          "endMs": 1627,
+          "timestampMs": 1487,
+          "confidence": 0.251697089523077
+        },
+        {
+          "text": " xuyên",
+          "startMs": 1627,
+          "endMs": 1887,
+          "timestampMs": 1627,
+          "confidence": 0.6742521648605665
+        },
+        {
+          "text": " xuống",
+          "startMs": 1887,
+          "endMs": 2127,
+          "timestampMs": 1887,
+          "confidence": 0.898567795753479
+        },
+        {
+          "text": " làm",
+          "startMs": 2127,
+          "endMs": 2267,
+          "timestampMs": 2127,
+          "confidence": 0.2929062843322754
+        },
+        {
+          "text": " nóng",
+          "startMs": 2267,
+          "endMs": 2667,
+          "timestampMs": 2267,
+          "confidence": 0.6707596331834793
+        },
+        {
+          "text": " bề",
+          "startMs": 2667,
+          "endMs": 2767,
+          "timestampMs": 2667,
+          "confidence": 0.6504153460264206
+        },
+        {
+          "text": " mặt",
+          "startMs": 2767,
+          "endMs": 2927,
+          "timestampMs": 2767,
+          "confidence": 0.9287107586860657
+        },
+        {
+          "text": " Sao",
+          "startMs": 2927,
+          "endMs": 3147,
+          "timestampMs": 2927,
+          "confidence": 0.45600423587166006
+        },
+        {
+          "text": " Kim,",
+          "startMs": 3147,
+          "endMs": 3867,
+          "timestampMs": 3147,
+          "confidence": 0.5803192853927612
+        },
+        {
+          "text": " nhưng",
+          "startMs": 3887,
+          "endMs": 3927,
+          "timestampMs": 3887,
+          "confidence": 0.2999451458454132
+        },
+        {
+          "text": " lớp",
+          "startMs": 3927,
+          "endMs": 4247,
+          "timestampMs": 3927,
+          "confidence": 0.8416812419891357
+        },
+        {
+          "text": " khí",
+          "startMs": 4247,
+          "endMs": 4347,
+          "timestampMs": 4247,
+          "confidence": 0.6782932877540588
+        },
+        {
+          "text": " quyển",
+          "startMs": 4347,
+          "endMs": 4607,
+          "timestampMs": 4347,
+          "confidence": 0.4667270556092262
+        },
+        {
+          "text": " dày",
+          "startMs": 4607,
+          "endMs": 4867,
+          "timestampMs": 4607,
+          "confidence": 0.44721607863903046
+        },
+        {
+          "text": " khoảng",
+          "startMs": 4867,
+          "endMs": 5087,
+          "timestampMs": 4867,
+          "confidence": 0.9695450663566589
+        },
+        {
+          "text": " chín mươi",
+          "startMs": 5087,
+          "endMs": 5467,
+          "timestampMs": 5087,
+          "confidence": 0.03981438539267401
+        },
+        {
+          "text": " sáu",
+          "startMs": 5507,
+          "endMs": 5607,
+          "timestampMs": 5507,
+          "confidence": 0.3366543237740795
+        },
+        {
+          "text": " phần",
+          "startMs": 5607,
+          "endMs": 5727,
+          "timestampMs": 5607,
+          "confidence": 0.7884027063846588
+        },
+        {
+          "text": " trăm CO2",
+          "startMs": 5727,
+          "endMs": 6707,
+          "timestampMs": 5727,
+          "confidence": 0.02275041025131941
+        },
+        {
+          "text": " lại",
+          "startMs": 6707,
+          "endMs": 7147,
+          "timestampMs": 6707,
+          "confidence": 0.1744823455810547
+        },
+        {
+          "text": " giữ",
+          "startMs": 7147,
+          "endMs": 7367,
+          "timestampMs": 7147,
+          "confidence": 0.7525746822357178
+        },
+        {
+          "text": " chặt",
+          "startMs": 7367,
+          "endMs": 7587,
+          "timestampMs": 7367,
+          "confidence": 0.6055331230163574
+        },
+        {
+          "text": " bức",
+          "startMs": 7587,
+          "endMs": 7827,
+          "timestampMs": 7587,
+          "confidence": 0.8250239491462708
+        },
+        {
+          "text": " xạ nhiệt",
+          "startMs": 7867,
+          "endMs": 8227,
+          "timestampMs": 7867,
+          "confidence": 0.052338527515530586
+        },
+        {
+          "text": " thoát",
+          "startMs": 8227,
+          "endMs": 8547,
+          "timestampMs": 8227,
+          "confidence": 0.24390017848054413
+        },
+        {
+          "text": " ra ngoài.",
+          "startMs": 8567,
+          "endMs": 9007,
+          "timestampMs": 8567,
+          "confidence": 0.08897266536951065
+        }
+      ],
+      "manualEvents": []
+    },
+    {
+      "id": "s05_surface_heat",
+      "index": 4,
+      "chapterId": "ch03_payoff",
+      "narrativePurpose": "Highlight ~465°C surface temperature melting lead",
+      "durationFrames": 196,
+      "durationSource": "audio-vo",
+      "padStartFrames": 2,
+      "padEndFrames": 4,
+      "background": "deep-space",
+      "character": "cosmic-probe",
+      "motion": "scale-reveal",
+      "expression": "surprised",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [
+          {
+            "id": "cosmic-scale-ping",
+            "frame": 6,
+            "volume": 0.58
+          }
+        ]
+      },
+      "camera": "static",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "cosmicScene": {
+        "template": "fact-callout",
+        "layout": "cinematic-data",
+        "headline": "NHIỆT ĐỘ BỀ MẶT SAO KIM",
+        "sublabel": "Đủ nóng để làm nóng chảy chì (NASA Science)",
+        "metricValue": "≈ 465°C",
+        "metricUnit": "HIỆU ỨNG NHÀ KÍNH MẤT KIỂM SOÁT",
+        "claimIds": [
+          "VH-03",
+          "VH-04"
+        ],
+        "calloutBadge": "~93× áp suất Trái Đất",
+        "showGuideProbe": false
+      },
+      "dialogueText": "Hiệu ứng nhà kính mất kiểm soát đẩy nhiệt độ bề mặt Sao Kim lên khoảng bốn trăm sáu mươi lăm độ C, đủ làm nóng chảy chì.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "voPath": "audio/vo/4705e222d71780df88f8cafb63299051d1be3ae93da2d24226a325a240548959.wav",
+      "voSourceStartMs": 40,
+      "voSourceEndMs": 6360,
+      "editing": {
+        "leadInMs": 80,
+        "tailOutMs": 140,
+        "trimVoSilence": true
+      },
+      "captions": [
+        {
+          "text": " Hiệu ứng",
+          "startMs": 107,
+          "endMs": 387,
+          "timestampMs": 107,
+          "confidence": 0.15254813118372113
+        },
+        {
+          "text": " nhà",
+          "startMs": 387,
+          "endMs": 547,
+          "timestampMs": 387,
+          "confidence": 0.9425688982009888
+        },
+        {
+          "text": " kính",
+          "startMs": 547,
+          "endMs": 747,
+          "timestampMs": 547,
+          "confidence": 0.6986690759658813
+        },
+        {
+          "text": " mất",
+          "startMs": 747,
+          "endMs": 947,
+          "timestampMs": 747,
+          "confidence": 0.8610764741897583
+        },
+        {
+          "text": " kiểm",
+          "startMs": 1027,
+          "endMs": 1127,
+          "timestampMs": 1027,
+          "confidence": 0.7654013931751251
+        },
+        {
+          "text": " soát",
+          "startMs": 1127,
+          "endMs": 1427,
+          "timestampMs": 1127,
+          "confidence": 0.812733918428421
+        },
+        {
+          "text": " đẩy",
+          "startMs": 1447,
+          "endMs": 1607,
+          "timestampMs": 1447,
+          "confidence": 0.6223469488322735
+        },
+        {
+          "text": " nhiệt",
+          "startMs": 1607,
+          "endMs": 1807,
+          "timestampMs": 1607,
+          "confidence": 0.49676861241459846
+        },
+        {
+          "text": " độ",
+          "startMs": 1807,
+          "endMs": 1907,
+          "timestampMs": 1807,
+          "confidence": 0.867007851600647
+        },
+        {
+          "text": " bề",
+          "startMs": 1907,
+          "endMs": 2207,
+          "timestampMs": 1907,
+          "confidence": 0.5070842504501343
+        },
+        {
+          "text": " mặt",
+          "startMs": 2207,
+          "endMs": 2427,
+          "timestampMs": 2207,
+          "confidence": 0.8913377821445465
+        },
+        {
+          "text": " Sao",
+          "startMs": 2667,
+          "endMs": 2807,
+          "timestampMs": 2667,
+          "confidence": 0.4853835742978845
+        },
+        {
+          "text": " Kim",
+          "startMs": 2807,
+          "endMs": 2967,
+          "timestampMs": 2807,
+          "confidence": 0.6984838843345642
+        },
+        {
+          "text": " lên",
+          "startMs": 2967,
+          "endMs": 3207,
+          "timestampMs": 2967,
+          "confidence": 0.7835158109664917
+        },
+        {
+          "text": " khoảng",
+          "startMs": 3207,
+          "endMs": 3547,
+          "timestampMs": 3207,
+          "confidence": 0.9844000935554504
+        },
+        {
+          "text": " bốn",
+          "startMs": 3547,
+          "endMs": 3767,
+          "timestampMs": 3547,
+          "confidence": 0.3909278364444617
+        },
+        {
+          "text": " trăm sáu",
+          "startMs": 3767,
+          "endMs": 4107,
+          "timestampMs": 3767,
+          "confidence": 0.009981442905598215
+        },
+        {
+          "text": " mươi lăm độ C,",
+          "startMs": 4107,
+          "endMs": 4887,
+          "timestampMs": 4107,
+          "confidence": 0.0004447182936928584
+        },
+        {
+          "text": " đủ",
+          "startMs": 5307,
+          "endMs": 5387,
+          "timestampMs": 5307,
+          "confidence": 0.5248389095067978
+        },
+        {
+          "text": " làm nóng",
+          "startMs": 5387,
+          "endMs": 5827,
+          "timestampMs": 5387,
+          "confidence": 0.0493348129093647
+        },
+        {
+          "text": " chảy",
+          "startMs": 5827,
+          "endMs": 6067,
+          "timestampMs": 5827,
+          "confidence": 0.2546532948811849
+        },
+        {
+          "text": " chì.",
+          "startMs": 6067,
+          "endMs": 6327,
+          "timestampMs": 6067,
+          "confidence": 0.24148111790418625
+        }
+      ],
+      "manualEvents": []
+    },
+    {
+      "id": "s06_payoff",
+      "index": 5,
+      "chapterId": "ch03_payoff",
+      "narrativePurpose": "Compare Venus vs Mercury atmospheres cleanly without overgeneralizing all planets",
+      "durationFrames": 239,
+      "durationSource": "audio-vo",
+      "padStartFrames": 3,
+      "padEndFrames": 7,
+      "background": "planetary-scale",
+      "character": "cosmic-probe",
+      "motion": "scale-reveal",
+      "expression": "happy",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [
+          {
+            "id": "cosmic-pop",
+            "frame": 6,
+            "volume": 0.54
+          }
+        ]
+      },
+      "camera": "pull",
+      "transitionIn": {
+        "type": "fade",
+        "overlapFrames": 6
+      },
+      "cosmicScene": {
+        "template": "scale-compare",
+        "layout": "split-comparison",
+        "headline": "KHÍ QUYỂN TẠO KHÁC BIỆT",
+        "sublabel": "So sánh Sao Kim (~96% CO2) và Sao Thủy (ngoại quyển mỏng)",
+        "claimIds": [
+          "VH-04"
+        ],
+        "bodies": [
+          {
+            "id": "venus",
+            "label": "Sao Kim",
+            "kind": "planet",
+            "color": "#F5A623",
+            "radiusPct": 28,
+            "zoneNote": "Khí quyển dày giữ bức xạ nhiệt"
+          },
+          {
+            "id": "mercury",
+            "label": "Sao Thủy",
+            "kind": "moon",
+            "color": "#8FA3CC",
+            "radiusPct": 12,
+            "zoneNote": "Ban đêm thoát nhiệt rất nhanh"
+          }
+        ],
+        "compareRatio": {
+          "leftLabel": "Sao Kim",
+          "rightLabel": "Sao Thủy",
+          "leftValue": "≈ 465°C · Giữ nhiệt",
+          "rightValue": "Ngoại quyển mỏng",
+          "showMultiplierBadge": false
+        },
+        "calloutBadge": "Cosmic Explainer · Sao Kim",
+        "showGuideProbe": false
+      },
+      "dialogueText": "Vì vậy, khi so sánh Sao Kim và Sao Thủy, chính lớp khí quyển dày giữ nhiệt mới khiến Sao Kim nóng hơn nhiều, dù nó ở xa Mặt Trời hơn.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "voPath": "audio/vo/7057585de39c7c6ddea16974cad8127d8c2d5f5021de9c8bb21489b1d6a916c7.wav",
+      "voSourceStartMs": 40,
+      "voSourceEndMs": 7660,
+      "editing": {
+        "leadInMs": 100,
+        "tailOutMs": 220,
+        "trimVoSilence": true
+      },
+      "captions": [
+        {
+          "text": " Vì",
+          "startMs": 140,
+          "endMs": 240,
+          "timestampMs": 140,
+          "confidence": 0.47817031224258244
+        },
+        {
+          "text": " vậy,",
+          "startMs": 240,
+          "endMs": 400,
+          "timestampMs": 240,
+          "confidence": 0.8540679812431335
+        },
+        {
+          "text": " khi",
+          "startMs": 960,
+          "endMs": 1020,
+          "timestampMs": 960,
+          "confidence": 0.2206917256116867
+        },
+        {
+          "text": " so",
+          "startMs": 1020,
+          "endMs": 1180,
+          "timestampMs": 1020,
+          "confidence": 0.38351836800575256
+        },
+        {
+          "text": " sánh",
+          "startMs": 1180,
+          "endMs": 1380,
+          "timestampMs": 1180,
+          "confidence": 0.9309538304805756
+        },
+        {
+          "text": " Sao",
+          "startMs": 1380,
+          "endMs": 1660,
+          "timestampMs": 1380,
+          "confidence": 0.4630190447787754
+        },
+        {
+          "text": " Kim",
+          "startMs": 1660,
+          "endMs": 1800,
+          "timestampMs": 1660,
+          "confidence": 0.8273510932922363
+        },
+        {
+          "text": " và",
+          "startMs": 1800,
+          "endMs": 2080,
+          "timestampMs": 1800,
+          "confidence": 0.8439385294914246
+        },
+        {
+          "text": " Sao",
+          "startMs": 2080,
+          "endMs": 2320,
+          "timestampMs": 2080,
+          "confidence": 0.9739583730697632
+        },
+        {
+          "text": " Thủy,",
+          "startMs": 2320,
+          "endMs": 2980,
+          "timestampMs": 2320,
+          "confidence": 0.7575457493464153
+        },
+        {
+          "text": " chính lớp",
+          "startMs": 2980,
+          "endMs": 3160,
+          "timestampMs": 2980,
+          "confidence": 0.004029068164527416
+        },
+        {
+          "text": " khí",
+          "startMs": 3160,
+          "endMs": 3260,
+          "timestampMs": 3160,
+          "confidence": 0.5099281966686249
+        },
+        {
+          "text": " quyển",
+          "startMs": 3260,
+          "endMs": 3500,
+          "timestampMs": 3260,
+          "confidence": 0.5148343145847321
+        },
+        {
+          "text": " dày",
+          "startMs": 3500,
+          "endMs": 3720,
+          "timestampMs": 3500,
+          "confidence": 0.24722830951213837
+        },
+        {
+          "text": " giữ",
+          "startMs": 3720,
+          "endMs": 3920,
+          "timestampMs": 3720,
+          "confidence": 0.4983103573322296
+        },
+        {
+          "text": " nhiệt",
+          "startMs": 3920,
+          "endMs": 4140,
+          "timestampMs": 3920,
+          "confidence": 0.6149519830942154
+        },
+        {
+          "text": " mới",
+          "startMs": 4140,
+          "endMs": 4300,
+          "timestampMs": 4140,
+          "confidence": 0.503669261932373
+        },
+        {
+          "text": " khiến",
+          "startMs": 4300,
+          "endMs": 4840,
+          "timestampMs": 4300,
+          "confidence": 0.5074622295796871
+        },
+        {
+          "text": " Sao",
+          "startMs": 4840,
+          "endMs": 5060,
+          "timestampMs": 4840,
+          "confidence": 0.961006373167038
+        },
+        {
+          "text": " Kim",
+          "startMs": 5080,
+          "endMs": 5180,
+          "timestampMs": 5080,
+          "confidence": 0.9695374965667725
+        },
+        {
+          "text": " nóng",
+          "startMs": 5180,
+          "endMs": 5480,
+          "timestampMs": 5180,
+          "confidence": 0.5945078879594803
+        },
+        {
+          "text": " hơn",
+          "startMs": 5480,
+          "endMs": 5580,
+          "timestampMs": 5480,
+          "confidence": 0.7602919340133667
+        },
+        {
+          "text": " nhiều,",
+          "startMs": 5580,
+          "endMs": 5900,
+          "timestampMs": 5580,
+          "confidence": 0.9039526879787445
+        },
+        {
+          "text": " dù",
+          "startMs": 6300,
+          "endMs": 6400,
+          "timestampMs": 6300,
+          "confidence": 0.6544457674026489
+        },
+        {
+          "text": " nó",
+          "startMs": 6400,
+          "endMs": 6560,
+          "timestampMs": 6400,
+          "confidence": 0.4921131432056427
+        },
+        {
+          "text": " ở",
+          "startMs": 6560,
+          "endMs": 6740,
+          "timestampMs": 6560,
+          "confidence": 0.9829613566398621
+        },
+        {
+          "text": " xa",
+          "startMs": 6740,
+          "endMs": 6980,
+          "timestampMs": 6740,
+          "confidence": 0.6401368975639343
+        },
+        {
+          "text": " Mặt",
+          "startMs": 6980,
+          "endMs": 7160,
+          "timestampMs": 6980,
+          "confidence": 0.2280545923858881
+        },
+        {
+          "text": " Trời",
+          "startMs": 7200,
+          "endMs": 7360,
+          "timestampMs": 7200,
+          "confidence": 0.6713252067565918
+        },
+        {
+          "text": " hơn.",
+          "startMs": 7360,
+          "endMs": 7660,
+          "timestampMs": 7360,
+          "confidence": 0.730996161699295
+        }
+      ],
+      "manualEvents": []
+    }
+  ]
+}

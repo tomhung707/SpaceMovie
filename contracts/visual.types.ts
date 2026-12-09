@@ -1,6 +1,7 @@
+import type { MotionSceneSpec, MotionTimelineSpec } from './motion.schema.ts';
 import type { VisualRegistry } from './registry.schema.ts';
 import type { StylePack } from './style.schema.ts';
-import type { CompiledShot, ContactEvent } from './timeline.schema.ts';
+import type { CompiledShot, CompiledTimeline, ContactEvent } from './timeline.schema.ts';
 
 export type PoseState = {
   x: number;
@@ -24,6 +25,9 @@ export type MotionContactInput = {
     targetPropId: string;
     action: string;
   };
+  motionScene?: MotionSceneSpec;
+  motionTimeline?: MotionTimelineSpec;
+  shotGlobalStartFrame?: number;
 };
 
 /**
@@ -40,6 +44,11 @@ export type VisualStageProps = {
   height?: number;
   stylePack: StylePack;
   visualRegistry: VisualRegistry;
+  timeline?: CompiledTimeline;
+  globalFrame?: number;
+  prevShot?: CompiledShot | null;
+  prevLocalFrame?: number;
+  transitionProgress?: number;
 };
 
 export type Hd2dStageProps = VisualStageProps & {

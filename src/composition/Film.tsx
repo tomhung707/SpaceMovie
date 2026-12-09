@@ -42,11 +42,12 @@ export const Film: React.FC<FilmProps> = ({
     stylePack.renderer === 'hd2d-three' ||
     stylePack.renderer === 'hd2d-25d';
   const isCosmic = stylePack.renderer === 'svg-cosmic';
+  const isMotion = stylePack.renderer === 'svg-motion';
   const resolvedQuality: QualityProfile = qualityProfile ?? timeline.qualityProfile ?? 'final';
   const resolvedCaptionMode =
     timeline.captionMode ?? (timeline.width === 1920 ? 'cinematic' : 'karaoke');
-  const showProgressBar = timeline.showProgressBar ?? (!isHd2d && (!isCosmic || timeline.width === 1080));
-  const showTitleBanner = timeline.showTitleBanner ?? (!isHd2d && !isCosmic);
+  const showProgressBar = timeline.showProgressBar ?? (!isHd2d && ((!isCosmic && !isMotion) || timeline.width === 1080));
+  const showTitleBanner = timeline.showTitleBanner ?? (!isHd2d && !isCosmic && !isMotion);
 
   const progressPct = ((frame + 1) / Math.max(1, timeline.totalFrames)) * 100;
 
@@ -76,9 +77,14 @@ export const Film: React.FC<FilmProps> = ({
         height={timeline.height}
         stylePack={stylePack}
         visualRegistry={visualRegistry}
+        timeline={timeline}
+        globalFrame={frame}
+        prevShot={prevShot}
+        prevLocalFrame={prevLocalFrame}
+        transitionProgress={inTransition ? transT : 1}
       />
     );
-    if (!inTransition) return stage;
+    if (!inTransition || isMotion) return stage;
     if (shot.transitionIn.type === 'fade') {
       return <g opacity={transT}>{stage}</g>;
     }
@@ -162,7 +168,7 @@ export const Film: React.FC<FilmProps> = ({
         renderHd2dStages()
       ) : (
         <svg viewBox={`0 0 ${timeline.width} ${timeline.height}`} width="100%" height="100%">
-          {prevShot && (
+          {prevShot && !isMotion && (
             <VisualStage
               shot={prevShot}
               localFrame={prevLocalFrame}
@@ -171,6 +177,8 @@ export const Film: React.FC<FilmProps> = ({
               height={timeline.height}
               stylePack={stylePack}
               visualRegistry={visualRegistry}
+              timeline={timeline}
+              globalFrame={frame}
             />
           )}
           {renderSvgIncomingShot()}

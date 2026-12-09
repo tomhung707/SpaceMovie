@@ -26,6 +26,7 @@
     {
       "id": "s01_hook",
       "chapterId": "ch01_hook",
+      "chapterTitle": "Nghịch lý Sao Kim và Sao Thủy",
       "narrativePurpose": "Hook contrasting Mercury's proximity vs Venus's extreme heat",
       "background": "deep-space",
       "character": "cosmic-probe",
@@ -36,15 +37,20 @@
       "role": "narrator",
       "voiceId": "narrator-vi-explainer",
       "dialogueText": "Sao Thủy nằm sát Mặt Trời nhất, nhưng hành tinh nóng nhất Hệ Mặt Trời lại là Sao Kim.",
-      "audioCues": { "ambience": "deep-space-bed", "scoreMood": "cosmic-curiosity-bed", "cinematicSfx": [{ "id": "cosmic-whoosh", "frame": 2, "volume": 0.54 }] },
+      "editing": { "trimVoSilence": true, "leadInMs": 80, "tailOutMs": 140, "cameraMotif": "establish" },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [{ "id": "cosmic-whoosh", "frame": 2, "volume": 0.54 }]
+      },
       "cosmicScene": {
         "template": "starfield-hook",
         "layout": "full-bleed-hero",
         "headline": "SAO KIM NÓNG HƠN SAO THỦY?",
-        "sublabel": "Nghịch lý hành tinh thứ hai nóng nhất Hệ Mặt Trời",
+        "sublabel": "Hành tinh thứ hai nhưng nóng nhất Hệ Mặt Trời",
         "calloutBadge": "≈ 465°C trên Sao Kim",
         "notToScaleLabel": "Minh họa không theo tỉ lệ",
-        "claimIds": ["VH-01"],
+        "claimIds": ["VH-01", "VH-04"],
         "showGuideProbe": false,
         "bodies": [
           { "id": "venus", "label": "Sao Kim", "kind": "planet", "color": "#F5A623", "radiusPct": 30 },
@@ -55,7 +61,7 @@
     {
       "id": "s02_distance_compare",
       "chapterId": "ch01_hook",
-      "narrativePurpose": "Show orbital positions of Mercury vs Venus",
+      "narrativePurpose": "Show orbital positions of Mercury vs Venus around the Sun",
       "background": "solar-orbit",
       "character": "cosmic-probe",
       "motion": "orbit",
@@ -65,7 +71,12 @@
       "role": "narrator",
       "voiceId": "narrator-vi-explainer",
       "dialogueText": "Dù ở xa Mặt Trời hơn Sao Thủy, nhiệt độ bề mặt Sao Kim luôn giữ ở mức cực cao suốt ngày đêm.",
-      "audioCues": { "ambience": "deep-space-bed", "scoreMood": "cosmic-curiosity-bed", "cinematicSfx": [{ "id": "cosmic-orbit-chime", "frame": 8, "volume": 0.54 }] },
+      "editing": { "trimVoSilence": true, "leadInMs": 80, "tailOutMs": 140 },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [{ "id": "cosmic-orbit-chime", "frame": 8, "volume": 0.54 }]
+      },
       "cosmicScene": {
         "template": "orbit-diagram",
         "layout": "immersive-diagram",
@@ -84,7 +95,7 @@
     {
       "id": "s03_mercury_escape",
       "chapterId": "ch02_atmosphere",
-      "narrativePurpose": "Show Mercury losing heat rapidly due to near-absent atmosphere",
+      "narrativePurpose": "Show inbound solar energy vs rapid outbound thermal radiation escape through Mercury's thin exosphere",
       "background": "deep-space",
       "character": "cosmic-probe",
       "motion": "trajectory",
@@ -93,26 +104,37 @@
       "transitionIn": { "type": "cut", "overlapFrames": 0 },
       "role": "narrator",
       "voiceId": "narrator-vi-explainer",
-      "dialogueText": "Sao Thủy chỉ có lớp khí cực mỏng nên không giữ được nhiệt; ban đêm nhiệt lập tức thoát ra không gian.",
-      "audioCues": { "ambience": "deep-space-bed", "scoreMood": "cosmic-curiosity-bed", "cinematicSfx": [{ "id": "cosmic-pop", "frame": 6, "volume": 0.54 }] },
+      "dialogueText": "Sao Thủy chỉ có lớp ngoại quyển cực mỏng nên không giữ được nhiệt; khi quay vào ban đêm, bức xạ nhiệt thoát rất nhanh ra không gian khiến bề mặt lạnh sâu.",
+      "editing": { "trimVoSilence": true, "leadInMs": 80, "tailOutMs": 140 },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [{ "id": "cosmic-pop", "frame": 6, "volume": 0.54 }]
+      },
       "cosmicScene": {
-        "template": "light-travel",
+        "template": "boundary-crossing",
         "layout": "vertical-flow",
         "headline": "SAO THỦY KHÔNG GIỮ NHIỆT",
-        "sublabel": "Ngoại quyển mỏng khiến nhiệt bức xạ thoát ra nhanh",
+        "sublabel": "Ngoại quyển mỏng khiến bức xạ nhiệt thoát nhanh ban đêm",
+        "calloutBadge": "Không có lớp khí giữ nhiệt",
         "notToScaleLabel": "Minh họa không theo tỉ lệ",
         "claimIds": ["VH-02"],
         "showGuideProbe": false,
+        "visualParams": {
+          "boundaryMode": "radiation-escape",
+          "boundaryLabel": "Ngoại quyển Sao Thủy cực mỏng",
+          "inboundLabel": "Ánh sáng Mặt Trời đi vào",
+          "outboundLabel": "Bức xạ nhiệt thoát nhanh ra ngoài"
+        },
         "bodies": [
-          { "id": "mercury", "label": "Bề mặt Sao Thủy", "kind": "moon", "color": "#8FA3CC", "radiusPct": 16 },
-          { "id": "space", "label": "Thoát ra không gian", "kind": "comet", "color": "#4CC9F0", "radiusPct": 10 }
+          { "id": "mercury", "label": "Bề mặt Sao Thủy", "kind": "moon", "color": "#8FA3CC", "radiusPct": 24 }
         ]
       }
     },
     {
       "id": "s04_venus_greenhouse",
       "chapterId": "ch02_atmosphere",
-      "narrativePurpose": "Show Venus thick ~96% CO2 atmosphere trapping heat",
+      "narrativePurpose": "Distinguish incoming sunlight penetrating Venus's atmosphere from trapped outgoing thermal radiation in ~96% CO2",
       "background": "planetary-scale",
       "character": "cosmic-probe",
       "motion": "pulse-callout",
@@ -121,21 +143,30 @@
       "transitionIn": { "type": "fade", "overlapFrames": 6 },
       "role": "narrator",
       "voiceId": "narrator-vi-explainer",
-      "dialogueText": "Ngược lại, Sao Kim bọc trong lớp khí quyển dày tới chín mươi sáu phần trăm CO2, giữ chặt bức xạ nhiệt bên trong.",
-      "audioCues": { "ambience": "deep-space-bed", "scoreMood": "cosmic-curiosity-bed", "cinematicSfx": [{ "id": "cosmic-impact-soft", "frame": 14, "volume": 0.58 }] },
+      "dialogueText": "Ngược lại, ánh sáng Mặt Trời xuyên xuống làm nóng bề mặt Sao Kim, nhưng lớp khí quyển dày khoảng chín mươi sáu phần trăm CO2 lại giữ chặt bức xạ nhiệt thoát ra ngoài.",
+      "editing": { "trimVoSilence": true, "leadInMs": 80, "tailOutMs": 140 },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [{ "id": "cosmic-impact-soft", "frame": 14, "volume": 0.58 }]
+      },
       "cosmicScene": {
-        "template": "cutaway-layers",
-        "layout": "vertical-flow",
+        "template": "boundary-crossing",
+        "layout": "immersive-diagram",
         "headline": "LỚP KHÍ QUYỂN ~96% CO2",
         "sublabel": "Áp suất bề mặt gấp ~93 lần Trái Đất (NASA)",
         "calloutBadge": "Hiệu ứng nhà kính",
         "notToScaleLabel": "Minh họa không theo tỉ lệ",
         "claimIds": ["VH-03"],
         "showGuideProbe": false,
+        "visualParams": {
+          "boundaryMode": "radiation-trap",
+          "boundaryLabel": "Khí quyển dày (~96% CO2) + tầng mây",
+          "inboundLabel": "Ánh sáng Mặt Trời đi xuống",
+          "outboundLabel": "Bức xạ nhiệt bị giữ & phản xạ lại"
+        },
         "bodies": [
-          { "id": "co2", "label": "Khí quyển CO2 dày", "kind": "planet", "color": "#F5A623", "radiusPct": 30 },
-          { "id": "clouds", "label": "Tầng mây giữ nhiệt", "kind": "planet", "color": "#E76E50", "radiusPct": 22 },
-          { "id": "surface", "label": "Bề mặt nung nóng", "kind": "star", "color": "#FFF6E8", "radiusPct": 14 }
+          { "id": "venus", "label": "Bề mặt Sao Kim", "kind": "planet", "color": "#E76E50", "radiusPct": 26 }
         ]
       }
     },
@@ -151,8 +182,13 @@
       "transitionIn": { "type": "cut", "overlapFrames": 0 },
       "role": "narrator",
       "voiceId": "narrator-vi-explainer",
-      "dialogueText": "Hiệu ứng nhà kính mất kiểm soát đẩy nhiệt độ bề mặt Sao Kim lên khoảng bốn trăm sáu mươi lăm độ C, đủ làm chảy chì.",
-      "audioCues": { "ambience": "deep-space-bed", "scoreMood": "cosmic-curiosity-bed", "cinematicSfx": [{ "id": "cosmic-scale-ping", "frame": 6, "volume": 0.58 }] },
+      "dialogueText": "Hiệu ứng nhà kính mất kiểm soát đẩy nhiệt độ bề mặt Sao Kim lên khoảng bốn trăm sáu mươi lăm độ C, đủ làm nóng chảy chì.",
+      "editing": { "trimVoSilence": true, "leadInMs": 80, "tailOutMs": 140 },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [{ "id": "cosmic-scale-ping", "frame": 6, "volume": 0.58 }]
+      },
       "cosmicScene": {
         "template": "fact-callout",
         "layout": "cinematic-data",
@@ -168,7 +204,7 @@
     {
       "id": "s06_payoff",
       "chapterId": "ch03_payoff",
-      "narrativePurpose": "Compare trapping atmosphere vs distance cleanly",
+      "narrativePurpose": "Compare Venus vs Mercury atmospheres cleanly without overgeneralizing all planets",
       "background": "planetary-scale",
       "character": "cosmic-probe",
       "motion": "scale-reveal",
@@ -177,19 +213,31 @@
       "transitionIn": { "type": "fade", "overlapFrames": 6 },
       "role": "narrator",
       "voiceId": "narrator-vi-explainer",
-      "dialogueText": "Vì vậy, trong khí hậu hành tinh, lớp khí quyển giữ nhiệt quan trọng hơn cả việc đứng gần hay xa Mặt Trời.",
-      "audioCues": { "ambience": "deep-space-bed", "scoreMood": "cosmic-curiosity-bed", "cinematicSfx": [{ "id": "cosmic-pop", "frame": 6, "volume": 0.54 }] },
+      "dialogueText": "Vì vậy, khi so sánh Sao Kim và Sao Thủy, chính lớp khí quyển dày giữ nhiệt mới khiến Sao Kim nóng hơn nhiều, dù nó ở xa Mặt Trời hơn.",
+      "editing": { "trimVoSilence": true, "leadInMs": 100, "tailOutMs": 220 },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [{ "id": "cosmic-pop", "frame": 6, "volume": 0.54 }]
+      },
       "cosmicScene": {
         "template": "scale-compare",
         "layout": "split-comparison",
-        "headline": "KHÍ QUYỂN QUYẾT ĐỊNH TẤT CẢ",
-        "sublabel": "Sao Kim (~465°C) vs Sao Thủy (không giữ nhiệt)",
-        "calloutBadge": "COSMIC EXPLAINER · EP 04",
+        "headline": "KHÍ QUYỂN TẠO KHÁC BIỆT",
+        "sublabel": "So sánh Sao Kim (~96% CO2) và Sao Thủy (ngoại quyển mỏng)",
+        "calloutBadge": "Cosmic Explainer · Sao Kim",
         "claimIds": ["VH-04"],
         "showGuideProbe": false,
+        "compareRatio": {
+          "leftLabel": "Sao Kim",
+          "rightLabel": "Sao Thủy",
+          "leftValue": "≈ 465°C · Giữ nhiệt",
+          "rightValue": "Ngoại quyển mỏng",
+          "showMultiplierBadge": false
+        },
         "bodies": [
-          { "id": "venus", "label": "Sao Kim (~465°C)", "kind": "star", "color": "#F5A623", "radiusPct": 28 },
-          { "id": "mercury", "label": "Sao Thủy", "kind": "moon", "color": "#8FA3CC", "radiusPct": 11 }
+          { "id": "venus", "label": "Sao Kim", "kind": "planet", "color": "#F5A623", "radiusPct": 28, "zoneNote": "Khí quyển dày giữ bức xạ nhiệt" },
+          { "id": "mercury", "label": "Sao Thủy", "kind": "moon", "color": "#8FA3CC", "radiusPct": 12, "zoneNote": "Ban đêm thoát nhiệt rất nhanh" }
         ]
       }
     }

@@ -29,7 +29,7 @@
         "label": "Frame & Transition Boundaries",
         "status": "pass",
         "details": [
-          "Verified 9 shots and transition overlaps cleanly."
+          "Verified 8 shots and transition overlaps cleanly."
         ]
       },
       {
@@ -37,13 +37,12 @@
         "label": "Mobile-Safe Caption Zone & Contrast",
         "status": "warn",
         "details": [
-          "Shot s02_light_delay has 142 caption chars (>120); consider splitting into shorter sentences for mobile-safe box.",
+          "Shot s02_light_delay has 172 caption chars (>120); consider splitting into shorter sentences for mobile-safe box.",
           "Shot s04_tangent_escape has 138 caption chars (>120); consider splitting into shorter sentences for mobile-safe box.",
           "Shot s05_moon_reflected has 125 caption chars (>120); consider splitting into shorter sentences for mobile-safe box.",
-          "Shot s06_surface_freeze has 133 caption chars (>120); consider splitting into shorter sentences for mobile-safe box.",
-          "Shot s07_scale_context has 134 caption chars (>120); consider splitting into shorter sentences for mobile-safe box.",
-          "Shot s08_hydrothermal_life has 135 caption chars (>120); consider splitting into shorter sentences for mobile-safe box.",
-          "Shot s09_payoff has 123 caption chars (>120); consider splitting into shorter sentences for mobile-safe box."
+          "Shot s06_surface_freeze has 167 caption chars (>120); consider splitting into shorter sentences for mobile-safe box.",
+          "Shot s07_hydrothermal_life has 175 caption chars (>120); consider splitting into shorter sentences for mobile-safe box.",
+          "Shot s08_payoff has 123 caption chars (>120); consider splitting into shorter sentences for mobile-safe box."
         ]
       },
       {
@@ -51,19 +50,19 @@
         "label": "SFX Timing & Contact Coverage",
         "status": "pass",
         "details": [
-          "Verified 10 SFX cues within timeline bounds and matching motion contacts."
+          "Verified 9 SFX cues within timeline bounds and matching motion contacts."
         ]
       }
     ],
     "benchmarks": {
-      "compileTimeMs": 31.21,
-      "shotCount": 9,
-      "totalFrames": 1514,
-      "totalDurationSec": 50.47,
-      "avgShotSec": 5.61,
-      "transitionCount": 5,
-      "captionTokenCount": 189,
-      "sfxCueCount": 10
+      "compileTimeMs": 47.09,
+      "shotCount": 8,
+      "totalFrames": 1489,
+      "totalDurationSec": 49.63,
+      "avgShotSec": 6.2,
+      "transitionCount": 4,
+      "captionTokenCount": 180,
+      "sfxCueCount": 9
     }
   },
   "explainerChecks": [
@@ -72,7 +71,7 @@
       "label": "3-Second Hook & Cause-Effect Narrative Flow",
       "status": "pass",
       "details": [
-        "Hook opens cleanly at 67ms; all 9 shots declare narrativePurpose."
+        "Hook opens cleanly at 67ms; all 8 shots declare narrativePurpose."
       ]
     },
     {
@@ -80,7 +79,7 @@
       "label": "Science Claim Coverage & Source Ledger Grounding",
       "status": "pass",
       "details": [
-        "100% shot claim coverage across 9 verified claims and 7 HTTP-200 canonical sources; 0 unsourced quantitative claims."
+        "100% shot claim coverage across 8 verified claims and 8 HTTP-200 canonical sources; 0 unsourced quantitative claims."
       ]
     },
     {
@@ -104,7 +103,7 @@
       "label": "Semantic Beat Pacing & Dead Air Audit",
       "status": "pass",
       "details": [
-        "Zero dead air across 9 shots; beat range 5.07s-6.4s (avg 5.72s)."
+        "Zero dead air across 8 shots; beat range 5.07s-7.27s (avg 6.3s)."
       ]
     }
   ],
@@ -114,10 +113,10 @@
   "pacingReport": {
     "schemaVersion": "1.0",
     "briefId": "cosmic-pilot-sun-vanish",
-    "totalDurationSec": 50.47,
-    "shotCount": 9,
-    "avgBeatSec": 5.72,
-    "maxBeatSec": 6.4,
+    "totalDurationSec": 49.63,
+    "shotCount": 8,
+    "avgBeatSec": 6.3,
+    "maxBeatSec": 7.27,
     "minBeatSec": 5.07,
     "deadAirShotIds": [],
     "beats": [
@@ -137,13 +136,13 @@
         "shotId": "s02_light_delay",
         "template": "light-travel",
         "layout": "vertical-flow",
-        "durationSec": 6.1,
-        "spokenStartMs": 107,
-        "spokenEndMs": 5907,
-        "leadingSilenceMs": 107,
-        "trailingSilenceMs": 193,
+        "durationSec": 7.17,
+        "spokenStartMs": 87,
+        "spokenEndMs": 6967,
+        "leadingSilenceMs": 87,
+        "trailingSilenceMs": 200,
         "hasDeadAir": false,
-        "captionTokens": 19
+        "captionTokens": 23
       },
       {
         "shotId": "s03_gravity_wave",
@@ -185,40 +184,28 @@
         "shotId": "s06_surface_freeze",
         "template": "cutaway-layers",
         "layout": "vertical-flow",
-        "durationSec": 5.43,
+        "durationSec": 7.23,
         "spokenStartMs": 107,
-        "spokenEndMs": 5227,
+        "spokenEndMs": 7027,
         "leadingSilenceMs": 107,
         "trailingSilenceMs": 206,
-        "hasDeadAir": false,
-        "captionTokens": 21
-      },
-      {
-        "shotId": "s07_scale_context",
-        "template": "scale-compare",
-        "layout": "split-comparison",
-        "durationSec": 5.6,
-        "spokenStartMs": 107,
-        "spokenEndMs": 5387,
-        "leadingSilenceMs": 107,
-        "trailingSilenceMs": 213,
         "hasDeadAir": false,
         "captionTokens": 24
       },
       {
-        "shotId": "s08_hydrothermal_life",
+        "shotId": "s07_hydrothermal_life",
         "template": "hydrothermal-ecosystem",
         "layout": "immersive-diagram",
-        "durationSec": 5.57,
+        "durationSec": 7.27,
         "spokenStartMs": 107,
-        "spokenEndMs": 5367,
+        "spokenEndMs": 7067,
         "leadingSilenceMs": 107,
         "trailingSilenceMs": 200,
         "hasDeadAir": false,
-        "captionTokens": 21
+        "captionTokens": 29
       },
       {
-        "shotId": "s09_payoff",
+        "shotId": "s08_payoff",
         "template": "timeline-sweep",
         "layout": "cinematic-data",
         "durationSec": 6.4,

@@ -14,8 +14,9 @@ import {
   CutawayDiagram, FactDiagram, GravityDiagram, TimelineDiagram, HydrothermalDiagram,
   PortraitCutaway, PortraitFact, PortraitGravity, PortraitTimeline,
 } from './ExplanatoryDiagrams.tsx';
+import { BoundaryCrossing, DualClock, ParticleField, TidalDeformation } from './SemanticDiagrams.tsx';
 import {
-  diagramTheme, fallbackScene, layoutFor, nativePortraitLayout, plotHeight, plotWidth, portraitDiagramSize, progressAt, shortsSafe,
+  diagramTheme, fallbackScene, layoutFor, nativePortraitLayout, orbitDeparts, plotHeight, plotWidth, portraitDiagramSize, progressAt, shortsSafe,
 } from './scene.ts';
 
 type CosmicStageProps = Omit<VisualStageProps, 'visualRegistry' | 'width' | 'height'> & {
@@ -23,7 +24,15 @@ type CosmicStageProps = Omit<VisualStageProps, 'visualRegistry' | 'width' | 'hei
   height: number;
 };
 
+const semanticTemplates = {
+  'boundary-crossing': BoundaryCrossing,
+  'dual-clock': DualClock,
+  'tidal-deformation': TidalDeformation,
+  'particle-field': ParticleField,
+};
+
 const templates = {
+  ...semanticTemplates,
   'starfield-hook': HookDiagram,
   'scale-compare': ScaleDiagram,
   'orbit-diagram': OrbitDiagram,
@@ -37,6 +46,7 @@ const templates = {
 } satisfies Record<CosmicSceneSpec['template'], React.FC<DiagramProps>>;
 
 const portraitTemplates = {
+  ...semanticTemplates,
   'starfield-hook': PortraitHook,
   'scale-compare': PortraitScale,
   'orbit-diagram': PortraitOrbit,
@@ -76,7 +86,7 @@ export function CosmicExplainerStage({ shot, localFrame, fps, width, height, sty
   const headingSize = portrait ? 63 : 57;
   const leading = headingSize * 1.12;
   const metricInDiagram = scene.template === 'light-travel' || scene.template === 'fact-callout'
-    || (scene.template === 'orbit-diagram' && scene.bodies?.some(({ id }) => id === 'sun-ghost'));
+    || (scene.template === 'orbit-diagram' && orbitDeparts(scene, shot.motion));
   const metric = metricInDiagram ? '' : [scene.metricValue, scene.metricUnit].filter(Boolean).join(' ');
   const lines = scene.headline ? headlineLines(scene.headline, portrait ? 37 : 54) : [];
   const lastBaseline = headingY + Math.max(0, lines.length - 1) * leading;
@@ -158,11 +168,11 @@ function NativePortrait({ shot, width, height, localFrame, native, diagramProps 
   const mid = portraitDiagramSize / 2;
   const Diagram = portraitTemplates[scene.template];
   const hidesMetric = scene.template === 'starfield-hook' || scene.template === 'light-travel' || scene.template === 'fact-callout'
-    || (scene.template === 'orbit-diagram' && (shot.motion === 'trajectory' || scene.bodies?.some(({ id }) => id === 'sun-ghost')))
+    || (scene.template === 'orbit-diagram' && orbitDeparts(scene, shot.motion))
     || (scene.template === 'timeline-sweep' && scene.bodies?.some(({ label }) => label.split(' · ')[0] === scene.metricValue));
   const metric = hidesMetric ? '' : [scene.metricValue, scene.metricUnit].filter(Boolean).join(' ');
   const guide = scene.showGuideProbe && scene.template !== 'fact-callout';
-  const wideBadge = align === 'middle' && !metric;
+  const wideBadge = !metric;
   const annotationBadge = (position: (typeof annotationPositions)[number], x: number, y: number, anchor: 'start' | 'end') => {
     const note = slots[position];
     return note && <Badge {...{ x, y, theme, anchor }} width={391} text={[note.label, note.value].filter(Boolean).join(' · ')} />;
@@ -184,10 +194,10 @@ function NativePortrait({ shot, width, height, localFrame, native, diagramProps 
         {sublabels.map((line, index) => <Label key={index} x={headingX} y={sublabelY + index * 31} anchor={align}
           width={sizeText} size={31} text={line} fill={theme.muted} />)}
         {metric && <Label x={align === 'middle' && !scene.calloutBadge ? center : 86} y={footerY + 11}
-          anchor={align === 'middle' && !scene.calloutBadge ? 'middle' : 'start'} width={scene.calloutBadge ? 412 : 749}
+          anchor={align === 'middle' && !scene.calloutBadge ? 'middle' : 'start'} width={scene.calloutBadge ? 336 : 749}
           size={native.name === 'cinematic-data' ? 55 : 41} text={metric} fill={theme.highlight} weight={730} />}
         {scene.calloutBadge && <Badge x={wideBadge ? center : 892} y={footerY} anchor={wideBadge ? 'middle' : 'end'}
-          width={wideBadge ? 498 : 355} text={scene.calloutBadge} theme={theme} />}
+          width={wideBadge ? 498 : 448} text={scene.calloutBadge} theme={theme} />}
         {scene.notToScaleLabel && <Badge x={76} y={1367} anchor="start" text={scene.notToScaleLabel} theme={theme} width={409} />}
         {guide && <GuideProbe x={823} y={177} time={time} theme={theme} scale={0.34} />}
         {annotationBadge('top', 76, 175, 'start')}

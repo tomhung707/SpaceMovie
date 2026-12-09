@@ -16,10 +16,18 @@ import { generateVoManifest } from '../audio/manifest.ts';
 
 async function main() {
   const root = process.cwd();
-  const projectDir = path.resolve(root, 'projects/cosmic-pilot-sun-vanish');
-  const outDir = path.resolve(root, 'out/cosmic-pilot-short');
+  const projectArg =
+    process.argv.find((a) => a.startsWith('--project='))?.slice('--project='.length) ??
+    'projects/cosmic-pilot-sun-vanish';
+  const outArg = process.argv.find((a) => a.startsWith('--out='))?.slice('--out='.length);
+  const projectDir = path.resolve(root, projectArg);
+  const projectId = path.basename(projectDir);
+  const outDir = path.resolve(
+    root,
+    outArg ?? (projectId === 'cosmic-pilot-sun-vanish' ? 'out/cosmic-pilot-short' : `out/${projectId}`),
+  );
   const briefPath = path.join(projectDir, 'brief.json');
-  const audioMasterWav = path.join(root, 'public/audio/cosmic-pilot-sun-vanish/master.wav');
+  const audioMasterWav = path.join(root, 'public/audio', projectId, 'master.wav');
   const audioMasterM4a = path.join(outDir, 'master-audio.m4a');
 
   fs.mkdirSync(outDir, { recursive: true });
@@ -103,7 +111,7 @@ async function main() {
     `${JSON.stringify(
       {
         timeline,
-        masterAudioPath: 'audio/cosmic-pilot-sun-vanish/master.wav',
+        masterAudioPath: `audio/${projectId}/master.wav`,
       },
       null,
       2,

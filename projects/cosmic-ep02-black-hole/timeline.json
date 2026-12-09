@@ -1,0 +1,2894 @@
+{
+  "schemaVersion": "2.0",
+  "briefId": "cosmic-ep02-black-hole",
+  "title": "Nếu bạn rơi vào hố đen thì sao?",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "totalFrames": 1401,
+  "totalDurationMs": 46700,
+  "style": "cosmic-explainer-v1",
+  "timingSource": "aligned-vo",
+  "captionStyle": {
+    "fontFamily": "Segoe UI, Arial, sans-serif",
+    "fontSize": 54,
+    "color": "#FFF6E8",
+    "highlight": "#F5A623",
+    "outline": "#070B1E",
+    "outlineWidth": 8,
+    "lineSpacing": 1.24,
+    "maxLines": 2,
+    "safeZone": "mobile-9x16"
+  },
+  "captionMode": "karaoke",
+  "showProgressBar": true,
+  "showTitleBanner": false,
+  "shots": [
+    {
+      "id": "s01_hook",
+      "index": 0,
+      "chapterId": "ch01_hook",
+      "chapterTitle": "Nếu rơi vào hố đen?",
+      "narrativePurpose": "Immediate 3-second hook framing idealized free-fall into an isolated black hole ignoring accretion disk hazards",
+      "localDurationFrames": 224,
+      "globalStartFrame": 0,
+      "globalEndFrame": 224,
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "background": "deep-space",
+      "character": "cosmic-probe",
+      "motion": "pulse-callout",
+      "expression": "surprised",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [
+          {
+            "id": "cosmic-whoosh",
+            "frame": 2,
+            "volume": 0.54
+          },
+          {
+            "id": "cosmic-impact-soft",
+            "frame": 28,
+            "volume": 0.62
+          }
+        ]
+      },
+      "camera": "push",
+      "editing": {
+        "leadInMs": 80,
+        "tailOutMs": 140,
+        "trimVoSilence": true,
+        "cameraMotif": "establish"
+      },
+      "cosmicScene": {
+        "template": "starfield-hook",
+        "layout": "full-bleed-hero",
+        "headline": "RƠI VÀO HỐ ĐEN?",
+        "sublabel": "Giả định rơi tự do · Bỏ qua đĩa bồi tụ thực tế",
+        "notToScaleLabel": "Minh họa không theo tỉ lệ",
+        "continuity": {
+          "persistBodyId": "bh-core",
+          "transitionMotion": "zoom-in",
+          "focusTarget": "bh-core"
+        },
+        "claimIds": [
+          "BH-01",
+          "BH-04"
+        ],
+        "bodies": [
+          {
+            "id": "bh-core",
+            "label": "Hố đen cô lập",
+            "kind": "black-hole",
+            "color": "#F5A623",
+            "secondaryColor": "#070B1E",
+            "radiusPct": 32
+          },
+          {
+            "id": "probe",
+            "label": "Tàu thăm dò",
+            "kind": "probe",
+            "color": "#4CC9F0",
+            "radiusPct": 9
+          }
+        ],
+        "calloutBadge": "Giả định mô phỏng",
+        "showGuideProbe": false
+      },
+      "seed": 902,
+      "captions": [
+        {
+          "text": " Giả sử",
+          "startMs": 107,
+          "endMs": 487,
+          "timestampMs": 107,
+          "confidence": 0.08520637475885451,
+          "startFrame": 3,
+          "endFrame": 15,
+          "globalStartFrame": 3,
+          "globalEndFrame": 15
+        },
+        {
+          "text": " bạn",
+          "startMs": 487,
+          "endMs": 687,
+          "timestampMs": 487,
+          "confidence": 0.4274735748767853,
+          "startFrame": 15,
+          "endFrame": 21,
+          "globalStartFrame": 15,
+          "globalEndFrame": 21
+        },
+        {
+          "text": " rơi",
+          "startMs": 687,
+          "endMs": 927,
+          "timestampMs": 687,
+          "confidence": 0.1610459815710783,
+          "startFrame": 21,
+          "endFrame": 28,
+          "globalStartFrame": 21,
+          "globalEndFrame": 28
+        },
+        {
+          "text": " tự",
+          "startMs": 927,
+          "endMs": 1147,
+          "timestampMs": 927,
+          "confidence": 0.30600230509207904,
+          "startFrame": 28,
+          "endFrame": 34,
+          "globalStartFrame": 28,
+          "globalEndFrame": 34
+        },
+        {
+          "text": " do",
+          "startMs": 1147,
+          "endMs": 1327,
+          "timestampMs": 1147,
+          "confidence": 0.7471295595169067,
+          "startFrame": 34,
+          "endFrame": 40,
+          "globalStartFrame": 34,
+          "globalEndFrame": 40
+        },
+        {
+          "text": " vào",
+          "startMs": 1327,
+          "endMs": 1507,
+          "timestampMs": 1327,
+          "confidence": 0.44421708583831787,
+          "startFrame": 40,
+          "endFrame": 45,
+          "globalStartFrame": 40,
+          "globalEndFrame": 45
+        },
+        {
+          "text": " một",
+          "startMs": 1507,
+          "endMs": 1667,
+          "timestampMs": 1507,
+          "confidence": 0.9147228598594666,
+          "startFrame": 45,
+          "endFrame": 50,
+          "globalStartFrame": 45,
+          "globalEndFrame": 50
+        },
+        {
+          "text": " hố",
+          "startMs": 1667,
+          "endMs": 1867,
+          "timestampMs": 1667,
+          "confidence": 0.4378257431089878,
+          "startFrame": 50,
+          "endFrame": 56,
+          "globalStartFrame": 50,
+          "globalEndFrame": 56
+        },
+        {
+          "text": " đen",
+          "startMs": 1867,
+          "endMs": 2047,
+          "timestampMs": 1867,
+          "confidence": 0.5403945595026016,
+          "startFrame": 56,
+          "endFrame": 61,
+          "globalStartFrame": 56,
+          "globalEndFrame": 61
+        },
+        {
+          "text": " cô",
+          "startMs": 2047,
+          "endMs": 2227,
+          "timestampMs": 2047,
+          "confidence": 0.42169809341430664,
+          "startFrame": 61,
+          "endFrame": 67,
+          "globalStartFrame": 61,
+          "globalEndFrame": 67
+        },
+        {
+          "text": " lập,",
+          "startMs": 2227,
+          "endMs": 2927,
+          "timestampMs": 2227,
+          "confidence": 0.5408766344189644,
+          "startFrame": 67,
+          "endFrame": 88,
+          "globalStartFrame": 67,
+          "globalEndFrame": 88
+        },
+        {
+          "text": " bỏ",
+          "startMs": 2967,
+          "endMs": 3047,
+          "timestampMs": 2967,
+          "confidence": 0.9246315062046051,
+          "startFrame": 89,
+          "endFrame": 91,
+          "globalStartFrame": 89,
+          "globalEndFrame": 91
+        },
+        {
+          "text": " qua",
+          "startMs": 3047,
+          "endMs": 3247,
+          "timestampMs": 3047,
+          "confidence": 0.944526195526123,
+          "startFrame": 91,
+          "endFrame": 97,
+          "globalStartFrame": 91,
+          "globalEndFrame": 97
+        },
+        {
+          "text": " đĩa",
+          "startMs": 3247,
+          "endMs": 3427,
+          "timestampMs": 3247,
+          "confidence": 0.432963573684295,
+          "startFrame": 97,
+          "endFrame": 103,
+          "globalStartFrame": 97,
+          "globalEndFrame": 103
+        },
+        {
+          "text": " bồi",
+          "startMs": 3427,
+          "endMs": 3567,
+          "timestampMs": 3427,
+          "confidence": 0.7064154148101807,
+          "startFrame": 103,
+          "endFrame": 107,
+          "globalStartFrame": 103,
+          "globalEndFrame": 107
+        },
+        {
+          "text": " tụ",
+          "startMs": 3567,
+          "endMs": 3767,
+          "timestampMs": 3567,
+          "confidence": 0.2833579212456243,
+          "startFrame": 107,
+          "endFrame": 113,
+          "globalStartFrame": 107,
+          "globalEndFrame": 113
+        },
+        {
+          "text": " nóng",
+          "startMs": 3767,
+          "endMs": 4107,
+          "timestampMs": 3767,
+          "confidence": 0.4988500792533159,
+          "startFrame": 113,
+          "endFrame": 123,
+          "globalStartFrame": 113,
+          "globalEndFrame": 123
+        },
+        {
+          "text": " rực,",
+          "startMs": 4107,
+          "endMs": 4587,
+          "timestampMs": 4107,
+          "confidence": 0.4509525280445814,
+          "startFrame": 123,
+          "endFrame": 138,
+          "globalStartFrame": 123,
+          "globalEndFrame": 138
+        },
+        {
+          "text": " đồng",
+          "startMs": 4587,
+          "endMs": 4667,
+          "timestampMs": 4587,
+          "confidence": 0.5602686852216721,
+          "startFrame": 138,
+          "endFrame": 140,
+          "globalStartFrame": 138,
+          "globalEndFrame": 140
+        },
+        {
+          "text": " hồ",
+          "startMs": 4667,
+          "endMs": 4847,
+          "timestampMs": 4667,
+          "confidence": 0.8596164286136627,
+          "startFrame": 140,
+          "endFrame": 145,
+          "globalStartFrame": 140,
+          "globalEndFrame": 145
+        },
+        {
+          "text": " của",
+          "startMs": 4847,
+          "endMs": 5007,
+          "timestampMs": 4847,
+          "confidence": 0.966821014881134,
+          "startFrame": 145,
+          "endFrame": 150,
+          "globalStartFrame": 145,
+          "globalEndFrame": 150
+        },
+        {
+          "text": " bạn",
+          "startMs": 5007,
+          "endMs": 5187,
+          "timestampMs": 5007,
+          "confidence": 0.969099760055542,
+          "startFrame": 150,
+          "endFrame": 156,
+          "globalStartFrame": 150,
+          "globalEndFrame": 156
+        },
+        {
+          "text": " và",
+          "startMs": 5387,
+          "endMs": 5487,
+          "timestampMs": 5387,
+          "confidence": 0.8345546722412109,
+          "startFrame": 162,
+          "endFrame": 165,
+          "globalStartFrame": 162,
+          "globalEndFrame": 165
+        },
+        {
+          "text": " người",
+          "startMs": 5487,
+          "endMs": 5667,
+          "timestampMs": 5487,
+          "confidence": 0.9805179834365845,
+          "startFrame": 165,
+          "endFrame": 170,
+          "globalStartFrame": 165,
+          "globalEndFrame": 170
+        },
+        {
+          "text": " đứng",
+          "startMs": 5667,
+          "endMs": 5907,
+          "timestampMs": 5667,
+          "confidence": 0.8794082403182983,
+          "startFrame": 170,
+          "endFrame": 177,
+          "globalStartFrame": 170,
+          "globalEndFrame": 177
+        },
+        {
+          "text": " xa",
+          "startMs": 5907,
+          "endMs": 6147,
+          "timestampMs": 5907,
+          "confidence": 0.8103392124176025,
+          "startFrame": 177,
+          "endFrame": 184,
+          "globalStartFrame": 177,
+          "globalEndFrame": 184
+        },
+        {
+          "text": " sẽ",
+          "startMs": 6147,
+          "endMs": 6307,
+          "timestampMs": 6147,
+          "confidence": 0.9400275945663452,
+          "startFrame": 184,
+          "endFrame": 189,
+          "globalStartFrame": 184,
+          "globalEndFrame": 189
+        },
+        {
+          "text": " chạy",
+          "startMs": 6307,
+          "endMs": 6507,
+          "timestampMs": 6307,
+          "confidence": 0.6386021574338278,
+          "startFrame": 189,
+          "endFrame": 195,
+          "globalStartFrame": 189,
+          "globalEndFrame": 195
+        },
+        {
+          "text": " khác",
+          "startMs": 6507,
+          "endMs": 6667,
+          "timestampMs": 6507,
+          "confidence": 0.4901708960533142,
+          "startFrame": 195,
+          "endFrame": 200,
+          "globalStartFrame": 195,
+          "globalEndFrame": 200
+        },
+        {
+          "text": " hẳn",
+          "startMs": 6667,
+          "endMs": 6947,
+          "timestampMs": 6667,
+          "confidence": 0.6723730750381947,
+          "startFrame": 200,
+          "endFrame": 208,
+          "globalStartFrame": 200,
+          "globalEndFrame": 208
+        },
+        {
+          "text": " nhau.",
+          "startMs": 6947,
+          "endMs": 7247,
+          "timestampMs": 6947,
+          "confidence": 0.8749430477619171,
+          "startFrame": 208,
+          "endFrame": 217,
+          "globalStartFrame": 208,
+          "globalEndFrame": 217
+        }
+      ],
+      "contactEvents": [
+        {
+          "type": "cosmic-whoosh",
+          "localFrame": 2,
+          "intensity": 0.54
+        },
+        {
+          "type": "cosmic-impact-soft",
+          "localFrame": 28,
+          "intensity": 0.62
+        }
+      ]
+    },
+    {
+      "id": "s02_gravity_warp",
+      "index": 1,
+      "chapterId": "ch01_hook",
+      "narrativePurpose": "Illustrate extreme spacetime curvature caused by concentrated mass",
+      "localDurationFrames": 144,
+      "globalStartFrame": 218,
+      "globalEndFrame": 362,
+      "transitionIn": {
+        "type": "fade",
+        "overlapFrames": 6
+      },
+      "background": "gravity-grid",
+      "character": "cosmic-probe",
+      "motion": "pulse-callout",
+      "expression": "focused",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [
+          {
+            "id": "cosmic-impact-soft",
+            "frame": 16,
+            "volume": 0.56
+          }
+        ]
+      },
+      "camera": "static",
+      "editing": {
+        "leadInMs": 80,
+        "tailOutMs": 140,
+        "trimVoSilence": true
+      },
+      "cosmicScene": {
+        "template": "gravity-well",
+        "layout": "immersive-diagram",
+        "headline": "BẺ CONG KHÔNG-THỜI GIAN",
+        "sublabel": "Khối lượng lớn nén gọn tạo giếng hấp dẫn cực sâu",
+        "notToScaleLabel": "Minh họa không theo tỉ lệ",
+        "continuity": {
+          "persistBodyId": "bh-core",
+          "transitionMotion": "morph",
+          "focusTarget": "spacetime-well"
+        },
+        "claimIds": [
+          "BH-02",
+          "BH-03"
+        ],
+        "bodies": [
+          {
+            "id": "bh-core",
+            "label": "Vùng hấp dẫn cực sâu",
+            "kind": "black-hole",
+            "color": "#F5A623",
+            "radiusPct": 18
+          }
+        ],
+        "calloutBadge": "Trường hấp dẫn cực hạn",
+        "showGuideProbe": false
+      },
+      "seed": 1003,
+      "captions": [
+        {
+          "text": " Hố",
+          "startMs": 107,
+          "endMs": 187,
+          "timestampMs": 107,
+          "confidence": 0.32096981815993786,
+          "startFrame": 3,
+          "endFrame": 6,
+          "globalStartFrame": 221,
+          "globalEndFrame": 224
+        },
+        {
+          "text": " đen",
+          "startMs": 187,
+          "endMs": 407,
+          "timestampMs": 187,
+          "confidence": 0.5691049844026566,
+          "startFrame": 6,
+          "endFrame": 12,
+          "globalStartFrame": 224,
+          "globalEndFrame": 230
+        },
+        {
+          "text": " nén",
+          "startMs": 407,
+          "endMs": 607,
+          "timestampMs": 407,
+          "confidence": 0.5624487102031708,
+          "startFrame": 12,
+          "endFrame": 18,
+          "globalStartFrame": 230,
+          "globalEndFrame": 236
+        },
+        {
+          "text": " khối",
+          "startMs": 607,
+          "endMs": 847,
+          "timestampMs": 607,
+          "confidence": 0.5086673647165298,
+          "startFrame": 18,
+          "endFrame": 25,
+          "globalStartFrame": 236,
+          "globalEndFrame": 243
+        },
+        {
+          "text": " lượng",
+          "startMs": 847,
+          "endMs": 1007,
+          "timestampMs": 847,
+          "confidence": 0.7308064103126526,
+          "startFrame": 25,
+          "endFrame": 30,
+          "globalStartFrame": 243,
+          "globalEndFrame": 248
+        },
+        {
+          "text": " khổng",
+          "startMs": 1007,
+          "endMs": 1247,
+          "timestampMs": 1007,
+          "confidence": 0.5166455109914144,
+          "startFrame": 30,
+          "endFrame": 37,
+          "globalStartFrame": 248,
+          "globalEndFrame": 255
+        },
+        {
+          "text": " lồ",
+          "startMs": 1247,
+          "endMs": 1407,
+          "timestampMs": 1247,
+          "confidence": 0.6379532963037491,
+          "startFrame": 37,
+          "endFrame": 42,
+          "globalStartFrame": 255,
+          "globalEndFrame": 260
+        },
+        {
+          "text": " vào",
+          "startMs": 1407,
+          "endMs": 1587,
+          "timestampMs": 1407,
+          "confidence": 0.7020620703697205,
+          "startFrame": 42,
+          "endFrame": 48,
+          "globalStartFrame": 260,
+          "globalEndFrame": 266
+        },
+        {
+          "text": " vùng",
+          "startMs": 1587,
+          "endMs": 1767,
+          "timestampMs": 1587,
+          "confidence": 0.9353892505168915,
+          "startFrame": 48,
+          "endFrame": 53,
+          "globalStartFrame": 266,
+          "globalEndFrame": 271
+        },
+        {
+          "text": " cực",
+          "startMs": 1767,
+          "endMs": 2027,
+          "timestampMs": 1767,
+          "confidence": 0.922205905119578,
+          "startFrame": 53,
+          "endFrame": 61,
+          "globalStartFrame": 271,
+          "globalEndFrame": 279
+        },
+        {
+          "text": " nhỏ,",
+          "startMs": 2027,
+          "endMs": 2227,
+          "timestampMs": 2027,
+          "confidence": 0.6089064851403236,
+          "startFrame": 61,
+          "endFrame": 67,
+          "globalStartFrame": 279,
+          "globalEndFrame": 285
+        },
+        {
+          "text": " làm không-thời",
+          "startMs": 2547,
+          "endMs": 2927,
+          "timestampMs": 2547,
+          "confidence": 0.07394327223300934,
+          "startFrame": 76,
+          "endFrame": 88,
+          "globalStartFrame": 294,
+          "globalEndFrame": 306
+        },
+        {
+          "text": " gian",
+          "startMs": 2927,
+          "endMs": 3067,
+          "timestampMs": 2927,
+          "confidence": 0.6277734190225601,
+          "startFrame": 88,
+          "endFrame": 92,
+          "globalStartFrame": 306,
+          "globalEndFrame": 310
+        },
+        {
+          "text": " quanh",
+          "startMs": 3067,
+          "endMs": 3367,
+          "timestampMs": 3067,
+          "confidence": 0.5149249043315649,
+          "startFrame": 92,
+          "endFrame": 101,
+          "globalStartFrame": 310,
+          "globalEndFrame": 319
+        },
+        {
+          "text": " nó",
+          "startMs": 3367,
+          "endMs": 3467,
+          "timestampMs": 3367,
+          "confidence": 0.686160147190094,
+          "startFrame": 101,
+          "endFrame": 104,
+          "globalStartFrame": 319,
+          "globalEndFrame": 322
+        },
+        {
+          "text": " bị",
+          "startMs": 3467,
+          "endMs": 3667,
+          "timestampMs": 3467,
+          "confidence": 0.962085485458374,
+          "startFrame": 104,
+          "endFrame": 110,
+          "globalStartFrame": 322,
+          "globalEndFrame": 328
+        },
+        {
+          "text": " bẻ",
+          "startMs": 3667,
+          "endMs": 3907,
+          "timestampMs": 3667,
+          "confidence": 0.6589994430541992,
+          "startFrame": 110,
+          "endFrame": 117,
+          "globalStartFrame": 328,
+          "globalEndFrame": 335
+        },
+        {
+          "text": " cong dữ",
+          "startMs": 4007,
+          "endMs": 4367,
+          "timestampMs": 4007,
+          "confidence": 0.036943171289749444,
+          "startFrame": 120,
+          "endFrame": 131,
+          "globalStartFrame": 338,
+          "globalEndFrame": 349
+        },
+        {
+          "text": " dội.",
+          "startMs": 4367,
+          "endMs": 4587,
+          "timestampMs": 4367,
+          "confidence": 0.35575981065630913,
+          "startFrame": 131,
+          "endFrame": 138,
+          "globalStartFrame": 349,
+          "globalEndFrame": 356
+        }
+      ],
+      "contactEvents": [
+        {
+          "type": "cosmic-impact-soft",
+          "localFrame": 16,
+          "intensity": 0.56
+        }
+      ]
+    },
+    {
+      "id": "s03_event_horizon",
+      "index": 2,
+      "chapterId": "ch02_horizon",
+      "narrativePurpose": "Show the event horizon as a one-way causal boundary rather than a solid surface or orbit",
+      "localDurationFrames": 188,
+      "globalStartFrame": 362,
+      "globalEndFrame": 550,
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "background": "deep-space",
+      "character": "cosmic-probe",
+      "motion": "trajectory",
+      "expression": "focused",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [
+          {
+            "id": "cosmic-orbit-chime",
+            "frame": 8,
+            "volume": 0.55
+          }
+        ]
+      },
+      "camera": "push",
+      "editing": {
+        "leadInMs": 80,
+        "tailOutMs": 140,
+        "trimVoSilence": true
+      },
+      "cosmicScene": {
+        "template": "boundary-crossing",
+        "layout": "vertical-flow",
+        "headline": "CHÂN TRỜI SỰ KIỆN",
+        "sublabel": "Ranh giới một chiều · Ánh sáng không thể thoát ra",
+        "notToScaleLabel": "Minh họa không theo tỉ lệ",
+        "continuity": {
+          "persistBodyId": "bh-core",
+          "transitionMotion": "zoom-in",
+          "focusTarget": "bh-core"
+        },
+        "claimIds": [
+          "BH-03"
+        ],
+        "bodies": [
+          {
+            "id": "bh-core",
+            "label": "Vùng bên trong chân trời",
+            "kind": "black-hole",
+            "color": "#F5A623",
+            "secondaryColor": "#070B1E",
+            "radiusPct": 24
+          },
+          {
+            "id": "probe",
+            "label": "Tàu thăm dò vượt ranh giới",
+            "kind": "probe",
+            "color": "#4CC9F0",
+            "radiusPct": 10
+          }
+        ],
+        "visualParams": {
+          "boundaryMode": "one-way-horizon",
+          "boundaryLabel": "Chân trời sự kiện · Ranh giới một chiều",
+          "inboundLabel": "Vật thể & ánh sáng đi vào",
+          "outboundLabel": "Tia sáng không thể quay ra"
+        },
+        "calloutBadge": "Không phải bề mặt rắn",
+        "showGuideProbe": false
+      },
+      "seed": 1104,
+      "captions": [
+        {
+          "text": " Chân",
+          "startMs": 107,
+          "endMs": 207,
+          "timestampMs": 107,
+          "confidence": 0.48412766493856907,
+          "startFrame": 3,
+          "endFrame": 6,
+          "globalStartFrame": 365,
+          "globalEndFrame": 368
+        },
+        {
+          "text": " trời",
+          "startMs": 207,
+          "endMs": 447,
+          "timestampMs": 207,
+          "confidence": 0.30284194763377553,
+          "startFrame": 6,
+          "endFrame": 13,
+          "globalStartFrame": 368,
+          "globalEndFrame": 375
+        },
+        {
+          "text": " sự",
+          "startMs": 447,
+          "endMs": 587,
+          "timestampMs": 447,
+          "confidence": 0.9274585843086243,
+          "startFrame": 13,
+          "endFrame": 18,
+          "globalStartFrame": 375,
+          "globalEndFrame": 380
+        },
+        {
+          "text": " kiện",
+          "startMs": 587,
+          "endMs": 827,
+          "timestampMs": 587,
+          "confidence": 0.950087696313858,
+          "startFrame": 18,
+          "endFrame": 25,
+          "globalStartFrame": 380,
+          "globalEndFrame": 387
+        },
+        {
+          "text": " không",
+          "startMs": 827,
+          "endMs": 1047,
+          "timestampMs": 827,
+          "confidence": 0.9769200086593628,
+          "startFrame": 25,
+          "endFrame": 31,
+          "globalStartFrame": 387,
+          "globalEndFrame": 393
+        },
+        {
+          "text": " phải",
+          "startMs": 1047,
+          "endMs": 1227,
+          "timestampMs": 1047,
+          "confidence": 0.9985067248344421,
+          "startFrame": 31,
+          "endFrame": 37,
+          "globalStartFrame": 393,
+          "globalEndFrame": 399
+        },
+        {
+          "text": " bề",
+          "startMs": 1227,
+          "endMs": 1447,
+          "timestampMs": 1227,
+          "confidence": 0.5785858035087585,
+          "startFrame": 37,
+          "endFrame": 43,
+          "globalStartFrame": 399,
+          "globalEndFrame": 405
+        },
+        {
+          "text": " mặt",
+          "startMs": 1447,
+          "endMs": 1627,
+          "timestampMs": 1447,
+          "confidence": 0.7128405570983887,
+          "startFrame": 43,
+          "endFrame": 49,
+          "globalStartFrame": 405,
+          "globalEndFrame": 411
+        },
+        {
+          "text": " rắn,",
+          "startMs": 1627,
+          "endMs": 2307,
+          "timestampMs": 1627,
+          "confidence": 0.4136070697568357,
+          "startFrame": 49,
+          "endFrame": 69,
+          "globalStartFrame": 411,
+          "globalEndFrame": 431
+        },
+        {
+          "text": " nhưng vượt",
+          "startMs": 2387,
+          "endMs": 2747,
+          "timestampMs": 2387,
+          "confidence": 0.7670607964197794,
+          "startFrame": 72,
+          "endFrame": 82,
+          "globalStartFrame": 434,
+          "globalEndFrame": 444
+        },
+        {
+          "text": " qua",
+          "startMs": 2787,
+          "endMs": 2907,
+          "timestampMs": 2787,
+          "confidence": 0.9234473705291748,
+          "startFrame": 84,
+          "endFrame": 87,
+          "globalStartFrame": 446,
+          "globalEndFrame": 449
+        },
+        {
+          "text": " ranh",
+          "startMs": 2907,
+          "endMs": 3147,
+          "timestampMs": 2907,
+          "confidence": 0.492885992382071,
+          "startFrame": 87,
+          "endFrame": 94,
+          "globalStartFrame": 449,
+          "globalEndFrame": 456
+        },
+        {
+          "text": " giới",
+          "startMs": 3147,
+          "endMs": 3287,
+          "timestampMs": 3147,
+          "confidence": 0.7317628562450409,
+          "startFrame": 94,
+          "endFrame": 99,
+          "globalStartFrame": 456,
+          "globalEndFrame": 461
+        },
+        {
+          "text": " một",
+          "startMs": 3287,
+          "endMs": 3427,
+          "timestampMs": 3287,
+          "confidence": 0.7786045074462891,
+          "startFrame": 99,
+          "endFrame": 103,
+          "globalStartFrame": 461,
+          "globalEndFrame": 465
+        },
+        {
+          "text": " chiều",
+          "startMs": 3427,
+          "endMs": 3627,
+          "timestampMs": 3427,
+          "confidence": 0.7418563961982727,
+          "startFrame": 103,
+          "endFrame": 109,
+          "globalStartFrame": 465,
+          "globalEndFrame": 471
+        },
+        {
+          "text": " này",
+          "startMs": 3627,
+          "endMs": 3847,
+          "timestampMs": 3627,
+          "confidence": 0.9795374870300293,
+          "startFrame": 109,
+          "endFrame": 115,
+          "globalStartFrame": 471,
+          "globalEndFrame": 477
+        },
+        {
+          "text": " thì",
+          "startMs": 4187,
+          "endMs": 4287,
+          "timestampMs": 4187,
+          "confidence": 0.18095005296443864,
+          "startFrame": 126,
+          "endFrame": 129,
+          "globalStartFrame": 488,
+          "globalEndFrame": 491
+        },
+        {
+          "text": " ngay",
+          "startMs": 4287,
+          "endMs": 4547,
+          "timestampMs": 4287,
+          "confidence": 0.9112314283847809,
+          "startFrame": 129,
+          "endFrame": 136,
+          "globalStartFrame": 491,
+          "globalEndFrame": 498
+        },
+        {
+          "text": " cả",
+          "startMs": 4547,
+          "endMs": 4667,
+          "timestampMs": 4547,
+          "confidence": 0.8885310888290405,
+          "startFrame": 136,
+          "endFrame": 140,
+          "globalStartFrame": 498,
+          "globalEndFrame": 502
+        },
+        {
+          "text": " ánh",
+          "startMs": 4767,
+          "endMs": 4887,
+          "timestampMs": 4767,
+          "confidence": 0.451095886528492,
+          "startFrame": 143,
+          "endFrame": 147,
+          "globalStartFrame": 505,
+          "globalEndFrame": 509
+        },
+        {
+          "text": " sáng",
+          "startMs": 4887,
+          "endMs": 5067,
+          "timestampMs": 4887,
+          "confidence": 0.9385500252246857,
+          "startFrame": 147,
+          "endFrame": 152,
+          "globalStartFrame": 509,
+          "globalEndFrame": 514
+        },
+        {
+          "text": " cũng",
+          "startMs": 5067,
+          "endMs": 5267,
+          "timestampMs": 5067,
+          "confidence": 0.975174605846405,
+          "startFrame": 152,
+          "endFrame": 158,
+          "globalStartFrame": 514,
+          "globalEndFrame": 520
+        },
+        {
+          "text": " không",
+          "startMs": 5267,
+          "endMs": 5467,
+          "timestampMs": 5267,
+          "confidence": 0.969131588935852,
+          "startFrame": 158,
+          "endFrame": 164,
+          "globalStartFrame": 520,
+          "globalEndFrame": 526
+        },
+        {
+          "text": " thoát",
+          "startMs": 5467,
+          "endMs": 5787,
+          "timestampMs": 5467,
+          "confidence": 0.2080904687391012,
+          "startFrame": 164,
+          "endFrame": 174,
+          "globalStartFrame": 526,
+          "globalEndFrame": 536
+        },
+        {
+          "text": " ra",
+          "startMs": 5787,
+          "endMs": 5847,
+          "timestampMs": 5787,
+          "confidence": 0.6198267936706543,
+          "startFrame": 174,
+          "endFrame": 175,
+          "globalStartFrame": 536,
+          "globalEndFrame": 537
+        },
+        {
+          "text": " được.",
+          "startMs": 5847,
+          "endMs": 6067,
+          "timestampMs": 5847,
+          "confidence": 0.6988456100225449,
+          "startFrame": 175,
+          "endFrame": 182,
+          "globalStartFrame": 537,
+          "globalEndFrame": 544
+        }
+      ],
+      "contactEvents": [
+        {
+          "type": "cosmic-orbit-chime",
+          "localFrame": 8,
+          "intensity": 0.55
+        }
+      ]
+    },
+    {
+      "id": "s04_time_dilation",
+      "index": 3,
+      "chapterId": "ch02_horizon",
+      "narrativePurpose": "Contrast proper time on the infalling clock against the slowed, fading clock seen by a distant observer",
+      "localDurationFrames": 196,
+      "globalStartFrame": 544,
+      "globalEndFrame": 740,
+      "transitionIn": {
+        "type": "fade",
+        "overlapFrames": 6
+      },
+      "background": "deep-space",
+      "character": "cosmic-probe",
+      "motion": "pulse-callout",
+      "expression": "surprised",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [
+          {
+            "id": "cosmic-scale-ping",
+            "frame": 10,
+            "volume": 0.52
+          }
+        ]
+      },
+      "camera": "static",
+      "editing": {
+        "leadInMs": 80,
+        "tailOutMs": 140,
+        "trimVoSilence": true
+      },
+      "cosmicScene": {
+        "template": "dual-clock",
+        "layout": "split-comparison",
+        "headline": "HAI NHỊP ĐỒNG HỒ",
+        "sublabel": "Giãn nở thời gian và dịch chuyển đỏ gần chân trời",
+        "notToScaleLabel": "Minh họa không theo tỉ lệ",
+        "continuity": {
+          "persistBodyId": "far-observer",
+          "transitionMotion": "pan-down",
+          "focusTarget": "far-observer"
+        },
+        "claimIds": [
+          "BH-04"
+        ],
+        "bodies": [
+          {
+            "id": "probe",
+            "label": "Người rơi tự do",
+            "kind": "probe",
+            "color": "#4CC9F0",
+            "radiusPct": 12
+          },
+          {
+            "id": "far-observer",
+            "label": "Người quan sát xa",
+            "kind": "moon",
+            "color": "#F5A623",
+            "radiusPct": 12
+          }
+        ],
+        "visualParams": {
+          "leftClockLabel": "Đồng hồ của bạn",
+          "rightClockLabel": "Người đứng xa thấy",
+          "leftClockRate": 1,
+          "rightClockRate": 0.22,
+          "leftClockNote": "Vẫn trôi bình thường",
+          "rightClockNote": "Chậm dần rồi mờ đi"
+        },
+        "calloutBadge": "Khác biệt hệ quy chiếu",
+        "showGuideProbe": false
+      },
+      "seed": 1205,
+      "captions": [
+        {
+          "text": " Người",
+          "startMs": 107,
+          "endMs": 187,
+          "timestampMs": 107,
+          "confidence": 0.4937783684581518,
+          "startFrame": 3,
+          "endFrame": 6,
+          "globalStartFrame": 547,
+          "globalEndFrame": 550
+        },
+        {
+          "text": " nhìn",
+          "startMs": 187,
+          "endMs": 347,
+          "timestampMs": 187,
+          "confidence": 0.8922414481639862,
+          "startFrame": 6,
+          "endFrame": 10,
+          "globalStartFrame": 550,
+          "globalEndFrame": 554
+        },
+        {
+          "text": " từ xa",
+          "startMs": 347,
+          "endMs": 787,
+          "timestampMs": 347,
+          "confidence": 0.03730379568438972,
+          "startFrame": 10,
+          "endFrame": 24,
+          "globalStartFrame": 554,
+          "globalEndFrame": 568
+        },
+        {
+          "text": " sẽ",
+          "startMs": 787,
+          "endMs": 927,
+          "timestampMs": 787,
+          "confidence": 0.9167969822883606,
+          "startFrame": 24,
+          "endFrame": 28,
+          "globalStartFrame": 568,
+          "globalEndFrame": 572
+        },
+        {
+          "text": " thấy đồng",
+          "startMs": 927,
+          "endMs": 1267,
+          "timestampMs": 927,
+          "confidence": 0.014004346303408965,
+          "startFrame": 28,
+          "endFrame": 38,
+          "globalStartFrame": 572,
+          "globalEndFrame": 582
+        },
+        {
+          "text": " hồ",
+          "startMs": 1287,
+          "endMs": 1447,
+          "timestampMs": 1287,
+          "confidence": 0.693296030163765,
+          "startFrame": 39,
+          "endFrame": 43,
+          "globalStartFrame": 583,
+          "globalEndFrame": 587
+        },
+        {
+          "text": " của",
+          "startMs": 1447,
+          "endMs": 1567,
+          "timestampMs": 1447,
+          "confidence": 0.9597893357276917,
+          "startFrame": 43,
+          "endFrame": 47,
+          "globalStartFrame": 587,
+          "globalEndFrame": 591
+        },
+        {
+          "text": " bạn",
+          "startMs": 1567,
+          "endMs": 1747,
+          "timestampMs": 1567,
+          "confidence": 0.9005759954452515,
+          "startFrame": 47,
+          "endFrame": 52,
+          "globalStartFrame": 591,
+          "globalEndFrame": 596
+        },
+        {
+          "text": " chậm",
+          "startMs": 1747,
+          "endMs": 2047,
+          "timestampMs": 1747,
+          "confidence": 0.5123426417509714,
+          "startFrame": 52,
+          "endFrame": 61,
+          "globalStartFrame": 596,
+          "globalEndFrame": 605
+        },
+        {
+          "text": " dần",
+          "startMs": 2047,
+          "endMs": 2267,
+          "timestampMs": 2047,
+          "confidence": 0.5996324419975281,
+          "startFrame": 61,
+          "endFrame": 68,
+          "globalStartFrame": 605,
+          "globalEndFrame": 612
+        },
+        {
+          "text": " rồi",
+          "startMs": 2267,
+          "endMs": 2547,
+          "timestampMs": 2267,
+          "confidence": 0.6688970923423767,
+          "startFrame": 68,
+          "endFrame": 76,
+          "globalStartFrame": 612,
+          "globalEndFrame": 620
+        },
+        {
+          "text": " mờ",
+          "startMs": 2547,
+          "endMs": 2807,
+          "timestampMs": 2547,
+          "confidence": 0.4670627973973751,
+          "startFrame": 76,
+          "endFrame": 84,
+          "globalStartFrame": 620,
+          "globalEndFrame": 628
+        },
+        {
+          "text": " đi",
+          "startMs": 2807,
+          "endMs": 2947,
+          "timestampMs": 2807,
+          "confidence": 0.8891257643699646,
+          "startFrame": 84,
+          "endFrame": 88,
+          "globalStartFrame": 628,
+          "globalEndFrame": 632
+        },
+        {
+          "text": " sát",
+          "startMs": 2947,
+          "endMs": 3167,
+          "timestampMs": 2947,
+          "confidence": 0.6373370885848999,
+          "startFrame": 88,
+          "endFrame": 95,
+          "globalStartFrame": 632,
+          "globalEndFrame": 639
+        },
+        {
+          "text": " ranh",
+          "startMs": 3167,
+          "endMs": 3487,
+          "timestampMs": 3167,
+          "confidence": 0.48959697665895874,
+          "startFrame": 95,
+          "endFrame": 105,
+          "globalStartFrame": 639,
+          "globalEndFrame": 649
+        },
+        {
+          "text": " giới",
+          "startMs": 3487,
+          "endMs": 3627,
+          "timestampMs": 3487,
+          "confidence": 0.2968555949628353,
+          "startFrame": 105,
+          "endFrame": 109,
+          "globalStartFrame": 649,
+          "globalEndFrame": 653
+        },
+        {
+          "text": " ấy,",
+          "startMs": 3627,
+          "endMs": 3887,
+          "timestampMs": 3627,
+          "confidence": 0.6133269518613815,
+          "startFrame": 109,
+          "endFrame": 117,
+          "globalStartFrame": 653,
+          "globalEndFrame": 661
+        },
+        {
+          "text": " trong",
+          "startMs": 4307,
+          "endMs": 4347,
+          "timestampMs": 4307,
+          "confidence": 0.2803556413030795,
+          "startFrame": 129,
+          "endFrame": 130,
+          "globalStartFrame": 673,
+          "globalEndFrame": 674
+        },
+        {
+          "text": " khi",
+          "startMs": 4347,
+          "endMs": 4547,
+          "timestampMs": 4347,
+          "confidence": 0.9279475808143616,
+          "startFrame": 130,
+          "endFrame": 136,
+          "globalStartFrame": 674,
+          "globalEndFrame": 680
+        },
+        {
+          "text": " bạn",
+          "startMs": 4547,
+          "endMs": 4787,
+          "timestampMs": 4547,
+          "confidence": 0.95919269323349,
+          "startFrame": 136,
+          "endFrame": 144,
+          "globalStartFrame": 680,
+          "globalEndFrame": 688
+        },
+        {
+          "text": " vẫn",
+          "startMs": 4787,
+          "endMs": 4947,
+          "timestampMs": 4787,
+          "confidence": 0.8582156300544739,
+          "startFrame": 144,
+          "endFrame": 148,
+          "globalStartFrame": 688,
+          "globalEndFrame": 692
+        },
+        {
+          "text": " thấy",
+          "startMs": 4947,
+          "endMs": 5187,
+          "timestampMs": 4947,
+          "confidence": 0.15452638070564717,
+          "startFrame": 148,
+          "endFrame": 156,
+          "globalStartFrame": 692,
+          "globalEndFrame": 700
+        },
+        {
+          "text": " thời gian",
+          "startMs": 5187,
+          "endMs": 5607,
+          "timestampMs": 5187,
+          "confidence": 0.015899245062125072,
+          "startFrame": 156,
+          "endFrame": 168,
+          "globalStartFrame": 700,
+          "globalEndFrame": 712
+        },
+        {
+          "text": " trôi",
+          "startMs": 5607,
+          "endMs": 5847,
+          "timestampMs": 5607,
+          "confidence": 0.22399082505732318,
+          "startFrame": 168,
+          "endFrame": 175,
+          "globalStartFrame": 712,
+          "globalEndFrame": 719
+        },
+        {
+          "text": " bình",
+          "startMs": 5847,
+          "endMs": 5967,
+          "timestampMs": 5847,
+          "confidence": 0.6404039412736893,
+          "startFrame": 175,
+          "endFrame": 179,
+          "globalStartFrame": 719,
+          "globalEndFrame": 723
+        },
+        {
+          "text": " thường.",
+          "startMs": 5967,
+          "endMs": 6327,
+          "timestampMs": 5967,
+          "confidence": 0.4446113142633597,
+          "startFrame": 179,
+          "endFrame": 190,
+          "globalStartFrame": 723,
+          "globalEndFrame": 734
+        }
+      ],
+      "contactEvents": [
+        {
+          "type": "cosmic-scale-ping",
+          "localFrame": 10,
+          "intensity": 0.52
+        }
+      ]
+    },
+    {
+      "id": "s05_tidal_stretch",
+      "index": 4,
+      "chapterId": "ch03_tidal",
+      "narrativePurpose": "Deform a falling probe radially under near-vs-far tidal gravity gradient vectors without fabricated multipliers",
+      "localDurationFrames": 197,
+      "globalStartFrame": 740,
+      "globalEndFrame": 937,
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "background": "gravity-grid",
+      "character": "cosmic-probe",
+      "motion": "trajectory",
+      "expression": "worried",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [
+          {
+            "id": "cosmic-whoosh",
+            "frame": 6,
+            "volume": 0.58
+          }
+        ]
+      },
+      "camera": "static",
+      "editing": {
+        "leadInMs": 80,
+        "tailOutMs": 140,
+        "trimVoSilence": true
+      },
+      "cosmicScene": {
+        "template": "tidal-deformation",
+        "layout": "immersive-diagram",
+        "headline": "LỰC THỦY TRIỀU KÉO GIÃN",
+        "sublabel": "Phía gần tâm chịu lực hút mạnh hơn phần xa tâm",
+        "notToScaleLabel": "Minh họa không theo tỉ lệ",
+        "claimIds": [
+          "BH-05"
+        ],
+        "bodies": [
+          {
+            "id": "bh-core",
+            "label": "Tâm hố đen",
+            "kind": "black-hole",
+            "color": "#F5A623",
+            "radiusPct": 22
+          },
+          {
+            "id": "probe",
+            "label": "Tàu thăm dò bị kéo giãn",
+            "kind": "probe",
+            "color": "#4CC9F0",
+            "radiusPct": 14
+          }
+        ],
+        "visualParams": {
+          "stretchFactor": 2.3,
+          "nearForceLabel": "Phía gần: lực hút mạnh hơn",
+          "farForceLabel": "Phía xa: lực hút yếu hơn",
+          "shatterIntoFragments": false
+        },
+        "calloutBadge": "Spaghettification",
+        "showGuideProbe": false
+      },
+      "seed": 1306,
+      "captions": [
+        {
+          "text": " Cùng",
+          "startMs": 107,
+          "endMs": 227,
+          "timestampMs": 107,
+          "confidence": 0.4672240037471056,
+          "startFrame": 3,
+          "endFrame": 7,
+          "globalStartFrame": 743,
+          "globalEndFrame": 747
+        },
+        {
+          "text": " lúc",
+          "startMs": 367,
+          "endMs": 467,
+          "timestampMs": 367,
+          "confidence": 0.9523743987083435,
+          "startFrame": 11,
+          "endFrame": 14,
+          "globalStartFrame": 751,
+          "globalEndFrame": 754
+        },
+        {
+          "text": " đó,",
+          "startMs": 467,
+          "endMs": 667,
+          "timestampMs": 467,
+          "confidence": 0.9472987353801727,
+          "startFrame": 14,
+          "endFrame": 20,
+          "globalStartFrame": 754,
+          "globalEndFrame": 760
+        },
+        {
+          "text": " phía",
+          "startMs": 1107,
+          "endMs": 1187,
+          "timestampMs": 1107,
+          "confidence": 0.453031268902123,
+          "startFrame": 33,
+          "endFrame": 36,
+          "globalStartFrame": 773,
+          "globalEndFrame": 776
+        },
+        {
+          "text": " gần",
+          "startMs": 1187,
+          "endMs": 1387,
+          "timestampMs": 1187,
+          "confidence": 0.7543703615665436,
+          "startFrame": 36,
+          "endFrame": 42,
+          "globalStartFrame": 776,
+          "globalEndFrame": 782
+        },
+        {
+          "text": " hố",
+          "startMs": 1447,
+          "endMs": 1567,
+          "timestampMs": 1447,
+          "confidence": 0.541909746825695,
+          "startFrame": 43,
+          "endFrame": 47,
+          "globalStartFrame": 783,
+          "globalEndFrame": 787
+        },
+        {
+          "text": " đen",
+          "startMs": 1567,
+          "endMs": 1747,
+          "timestampMs": 1567,
+          "confidence": 0.535688079893589,
+          "startFrame": 47,
+          "endFrame": 52,
+          "globalStartFrame": 787,
+          "globalEndFrame": 792
+        },
+        {
+          "text": " chịu",
+          "startMs": 1747,
+          "endMs": 2047,
+          "timestampMs": 1747,
+          "confidence": 0.5404122956097126,
+          "startFrame": 52,
+          "endFrame": 61,
+          "globalStartFrame": 792,
+          "globalEndFrame": 801
+        },
+        {
+          "text": " lực",
+          "startMs": 2047,
+          "endMs": 2187,
+          "timestampMs": 2047,
+          "confidence": 0.5972720682621002,
+          "startFrame": 61,
+          "endFrame": 66,
+          "globalStartFrame": 801,
+          "globalEndFrame": 806
+        },
+        {
+          "text": " hút",
+          "startMs": 2247,
+          "endMs": 2347,
+          "timestampMs": 2247,
+          "confidence": 0.6500227153301239,
+          "startFrame": 67,
+          "endFrame": 70,
+          "globalStartFrame": 807,
+          "globalEndFrame": 810
+        },
+        {
+          "text": " mạnh",
+          "startMs": 2347,
+          "endMs": 2547,
+          "timestampMs": 2347,
+          "confidence": 0.9381983280181885,
+          "startFrame": 70,
+          "endFrame": 76,
+          "globalStartFrame": 810,
+          "globalEndFrame": 816
+        },
+        {
+          "text": " hơn",
+          "startMs": 2547,
+          "endMs": 2767,
+          "timestampMs": 2547,
+          "confidence": 0.9222726225852966,
+          "startFrame": 76,
+          "endFrame": 83,
+          "globalStartFrame": 816,
+          "globalEndFrame": 823
+        },
+        {
+          "text": " phần",
+          "startMs": 2767,
+          "endMs": 3067,
+          "timestampMs": 2767,
+          "confidence": 0.9031824767589569,
+          "startFrame": 83,
+          "endFrame": 92,
+          "globalStartFrame": 823,
+          "globalEndFrame": 832
+        },
+        {
+          "text": " xa",
+          "startMs": 3067,
+          "endMs": 3307,
+          "timestampMs": 3067,
+          "confidence": 0.7748075127601624,
+          "startFrame": 92,
+          "endFrame": 99,
+          "globalStartFrame": 832,
+          "globalEndFrame": 839
+        },
+        {
+          "text": " hơn,",
+          "startMs": 3307,
+          "endMs": 3887,
+          "timestampMs": 3307,
+          "confidence": 0.7905340492725372,
+          "startFrame": 99,
+          "endFrame": 117,
+          "globalStartFrame": 839,
+          "globalEndFrame": 857
+        },
+        {
+          "text": " kéo",
+          "startMs": 3907,
+          "endMs": 3987,
+          "timestampMs": 3907,
+          "confidence": 0.5122872795909643,
+          "startFrame": 117,
+          "endFrame": 120,
+          "globalStartFrame": 857,
+          "globalEndFrame": 860
+        },
+        {
+          "text": " giãn",
+          "startMs": 3987,
+          "endMs": 4287,
+          "timestampMs": 3987,
+          "confidence": 0.3547202777117491,
+          "startFrame": 120,
+          "endFrame": 129,
+          "globalStartFrame": 860,
+          "globalEndFrame": 869
+        },
+        {
+          "text": " cơ",
+          "startMs": 4307,
+          "endMs": 4427,
+          "timestampMs": 4307,
+          "confidence": 0.8210748136043549,
+          "startFrame": 129,
+          "endFrame": 133,
+          "globalStartFrame": 869,
+          "globalEndFrame": 873
+        },
+        {
+          "text": " thể hay",
+          "startMs": 4427,
+          "endMs": 4927,
+          "timestampMs": 4427,
+          "confidence": 0.08588997004214131,
+          "startFrame": 133,
+          "endFrame": 148,
+          "globalStartFrame": 873,
+          "globalEndFrame": 888
+        },
+        {
+          "text": " tàu",
+          "startMs": 4927,
+          "endMs": 5227,
+          "timestampMs": 4927,
+          "confidence": 0.2524138322487488,
+          "startFrame": 148,
+          "endFrame": 157,
+          "globalStartFrame": 888,
+          "globalEndFrame": 897
+        },
+        {
+          "text": " thăm dò",
+          "startMs": 5267,
+          "endMs": 5587,
+          "timestampMs": 5267,
+          "confidence": 0.01830774053814821,
+          "startFrame": 158,
+          "endFrame": 168,
+          "globalStartFrame": 898,
+          "globalEndFrame": 908
+        },
+        {
+          "text": " theo chiều",
+          "startMs": 5587,
+          "endMs": 6047,
+          "timestampMs": 5587,
+          "confidence": 0.144745649866915,
+          "startFrame": 168,
+          "endFrame": 181,
+          "globalStartFrame": 908,
+          "globalEndFrame": 921
+        },
+        {
+          "text": " rơi.",
+          "startMs": 6047,
+          "endMs": 6347,
+          "timestampMs": 6047,
+          "confidence": 0.6385130807757378,
+          "startFrame": 181,
+          "endFrame": 190,
+          "globalStartFrame": 921,
+          "globalEndFrame": 930
+        }
+      ],
+      "contactEvents": [
+        {
+          "type": "cosmic-whoosh",
+          "localFrame": 6,
+          "intensity": 0.58
+        }
+      ]
+    },
+    {
+      "id": "s06_mass_difference",
+      "index": 5,
+      "chapterId": "ch03_tidal",
+      "narrativePurpose": "Compare stellar-mass vs supermassive black holes directly using black-hole silhouettes and tidal disruption zones",
+      "localDurationFrames": 247,
+      "globalStartFrame": 931,
+      "globalEndFrame": 1178,
+      "transitionIn": {
+        "type": "fade",
+        "overlapFrames": 6
+      },
+      "background": "planetary-scale",
+      "character": "cosmic-probe",
+      "motion": "scale-reveal",
+      "expression": "focused",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [
+          {
+            "id": "cosmic-pop",
+            "frame": 8,
+            "volume": 0.55
+          }
+        ]
+      },
+      "camera": "push",
+      "editing": {
+        "leadInMs": 80,
+        "tailOutMs": 140,
+        "trimVoSilence": true
+      },
+      "cosmicScene": {
+        "template": "scale-compare",
+        "layout": "split-comparison",
+        "headline": "TÙY KHỐI LƯỢNG HỐ ĐEN",
+        "sublabel": "Chân trời càng rộng, lực thủy triều tại rìa càng êm hơn",
+        "notToScaleLabel": "Minh họa không theo tỉ lệ",
+        "claimIds": [
+          "BH-06"
+        ],
+        "bodies": [
+          {
+            "id": "stellar-bh",
+            "label": "Hố đen khối lượng sao",
+            "kind": "black-hole",
+            "color": "#E76E50",
+            "radiusPct": 15,
+            "zoneNote": "Vùng xé nằm ngoài chân trời"
+          },
+          {
+            "id": "supermassive-bh",
+            "label": "Hố đen siêu khối lượng",
+            "kind": "black-hole",
+            "color": "#4CC9F0",
+            "radiusPct": 30,
+            "zoneNote": "Lọt qua rìa mới bị kéo giãn"
+          }
+        ],
+        "compareRatio": {
+          "leftLabel": "Hố đen khối lượng sao",
+          "rightLabel": "Hố đen siêu khối lượng",
+          "leftValue": "Xé ngoài chân trời",
+          "rightValue": "Qua chân trời rồi xé",
+          "showMultiplierBadge": false
+        },
+        "calloutBadge": "Khối lượng sao vs Siêu khối lượng",
+        "showGuideProbe": false
+      },
+      "seed": 1407,
+      "captions": [
+        {
+          "text": " Ở",
+          "startMs": 107,
+          "endMs": 187,
+          "timestampMs": 107,
+          "confidence": 0.49454834312200546,
+          "startFrame": 3,
+          "endFrame": 6,
+          "globalStartFrame": 934,
+          "globalEndFrame": 937
+        },
+        {
+          "text": " hố",
+          "startMs": 187,
+          "endMs": 407,
+          "timestampMs": 187,
+          "confidence": 0.3779291734099388,
+          "startFrame": 6,
+          "endFrame": 12,
+          "globalStartFrame": 937,
+          "globalEndFrame": 943
+        },
+        {
+          "text": " đen",
+          "startMs": 407,
+          "endMs": 587,
+          "timestampMs": 407,
+          "confidence": 0.6227372586727142,
+          "startFrame": 12,
+          "endFrame": 18,
+          "globalStartFrame": 943,
+          "globalEndFrame": 949
+        },
+        {
+          "text": " khối",
+          "startMs": 587,
+          "endMs": 847,
+          "timestampMs": 587,
+          "confidence": 0.8414833843708038,
+          "startFrame": 18,
+          "endFrame": 25,
+          "globalStartFrame": 949,
+          "globalEndFrame": 956
+        },
+        {
+          "text": " lượng",
+          "startMs": 847,
+          "endMs": 1007,
+          "timestampMs": 847,
+          "confidence": 0.9342290461063385,
+          "startFrame": 25,
+          "endFrame": 30,
+          "globalStartFrame": 956,
+          "globalEndFrame": 961
+        },
+        {
+          "text": " sao,",
+          "startMs": 1007,
+          "endMs": 1687,
+          "timestampMs": 1007,
+          "confidence": 0.46861666440963745,
+          "startFrame": 30,
+          "endFrame": 51,
+          "globalStartFrame": 961,
+          "globalEndFrame": 982
+        },
+        {
+          "text": " lực",
+          "startMs": 1687,
+          "endMs": 1807,
+          "timestampMs": 1687,
+          "confidence": 0.6814070045948029,
+          "startFrame": 51,
+          "endFrame": 54,
+          "globalStartFrame": 982,
+          "globalEndFrame": 985
+        },
+        {
+          "text": " thủy",
+          "startMs": 1847,
+          "endMs": 2047,
+          "timestampMs": 1847,
+          "confidence": 0.38121686289377976,
+          "startFrame": 55,
+          "endFrame": 61,
+          "globalStartFrame": 986,
+          "globalEndFrame": 992
+        },
+        {
+          "text": " triều",
+          "startMs": 2067,
+          "endMs": 2227,
+          "timestampMs": 2067,
+          "confidence": 0.20307489264178002,
+          "startFrame": 62,
+          "endFrame": 67,
+          "globalStartFrame": 993,
+          "globalEndFrame": 998
+        },
+        {
+          "text": " xé rách",
+          "startMs": 2227,
+          "endMs": 2627,
+          "timestampMs": 2227,
+          "confidence": 0.11715831980109215,
+          "startFrame": 67,
+          "endFrame": 79,
+          "globalStartFrame": 998,
+          "globalEndFrame": 1010
+        },
+        {
+          "text": " bạn trước",
+          "startMs": 2627,
+          "endMs": 3127,
+          "timestampMs": 2627,
+          "confidence": 0.11691578477621078,
+          "startFrame": 79,
+          "endFrame": 94,
+          "globalStartFrame": 1010,
+          "globalEndFrame": 1025
+        },
+        {
+          "text": " chân trời;",
+          "startMs": 3127,
+          "endMs": 3927,
+          "timestampMs": 3127,
+          "confidence": 0.14866237655466344,
+          "startFrame": 94,
+          "endFrame": 118,
+          "globalStartFrame": 1025,
+          "globalEndFrame": 1049
+        },
+        {
+          "text": " còn hố",
+          "startMs": 3927,
+          "endMs": 4207,
+          "timestampMs": 3927,
+          "confidence": 0.00009459962893743068,
+          "startFrame": 118,
+          "endFrame": 126,
+          "globalStartFrame": 1049,
+          "globalEndFrame": 1057
+        },
+        {
+          "text": " đen",
+          "startMs": 4207,
+          "endMs": 4447,
+          "timestampMs": 4207,
+          "confidence": 0.9674409329891205,
+          "startFrame": 126,
+          "endFrame": 133,
+          "globalStartFrame": 1057,
+          "globalEndFrame": 1064
+        },
+        {
+          "text": " siêu",
+          "startMs": 4447,
+          "endMs": 4667,
+          "timestampMs": 4447,
+          "confidence": 0.5885699763894081,
+          "startFrame": 133,
+          "endFrame": 140,
+          "globalStartFrame": 1064,
+          "globalEndFrame": 1071
+        },
+        {
+          "text": " khối",
+          "startMs": 4667,
+          "endMs": 4887,
+          "timestampMs": 4667,
+          "confidence": 0.9541241824626923,
+          "startFrame": 140,
+          "endFrame": 147,
+          "globalStartFrame": 1071,
+          "globalEndFrame": 1078
+        },
+        {
+          "text": " lượng",
+          "startMs": 4887,
+          "endMs": 5107,
+          "timestampMs": 4887,
+          "confidence": 0.973686009645462,
+          "startFrame": 147,
+          "endFrame": 153,
+          "globalStartFrame": 1078,
+          "globalEndFrame": 1084
+        },
+        {
+          "text": " cho",
+          "startMs": 5107,
+          "endMs": 5287,
+          "timestampMs": 5107,
+          "confidence": 0.871720016002655,
+          "startFrame": 153,
+          "endFrame": 159,
+          "globalStartFrame": 1084,
+          "globalEndFrame": 1090
+        },
+        {
+          "text": " phép",
+          "startMs": 5287,
+          "endMs": 5507,
+          "timestampMs": 5287,
+          "confidence": 0.7743882834911346,
+          "startFrame": 159,
+          "endFrame": 165,
+          "globalStartFrame": 1090,
+          "globalEndFrame": 1096
+        },
+        {
+          "text": " lọt",
+          "startMs": 5507,
+          "endMs": 5827,
+          "timestampMs": 5507,
+          "confidence": 0.8158660928408304,
+          "startFrame": 165,
+          "endFrame": 175,
+          "globalStartFrame": 1096,
+          "globalEndFrame": 1106
+        },
+        {
+          "text": " qua",
+          "startMs": 5887,
+          "endMs": 6007,
+          "timestampMs": 5887,
+          "confidence": 0.919032096862793,
+          "startFrame": 177,
+          "endFrame": 180,
+          "globalStartFrame": 1108,
+          "globalEndFrame": 1111
+        },
+        {
+          "text": " trước",
+          "startMs": 6007,
+          "endMs": 6447,
+          "timestampMs": 6007,
+          "confidence": 0.318568622834088,
+          "startFrame": 180,
+          "endFrame": 193,
+          "globalStartFrame": 1111,
+          "globalEndFrame": 1124
+        },
+        {
+          "text": " khi",
+          "startMs": 6447,
+          "endMs": 6647,
+          "timestampMs": 6447,
+          "confidence": 0.623052716255188,
+          "startFrame": 193,
+          "endFrame": 199,
+          "globalStartFrame": 1124,
+          "globalEndFrame": 1130
+        },
+        {
+          "text": " bị",
+          "startMs": 6647,
+          "endMs": 6847,
+          "timestampMs": 6647,
+          "confidence": 0.997082531452179,
+          "startFrame": 199,
+          "endFrame": 205,
+          "globalStartFrame": 1130,
+          "globalEndFrame": 1136
+        },
+        {
+          "text": " kéo",
+          "startMs": 6847,
+          "endMs": 7107,
+          "timestampMs": 6847,
+          "confidence": 0.48680953308939934,
+          "startFrame": 205,
+          "endFrame": 213,
+          "globalStartFrame": 1136,
+          "globalEndFrame": 1144
+        },
+        {
+          "text": " giãn",
+          "startMs": 7107,
+          "endMs": 7367,
+          "timestampMs": 7107,
+          "confidence": 0.4272485375404358,
+          "startFrame": 213,
+          "endFrame": 221,
+          "globalStartFrame": 1144,
+          "globalEndFrame": 1152
+        },
+        {
+          "text": " sâu",
+          "startMs": 7367,
+          "endMs": 7567,
+          "timestampMs": 7367,
+          "confidence": 0.7855021953582764,
+          "startFrame": 221,
+          "endFrame": 227,
+          "globalStartFrame": 1152,
+          "globalEndFrame": 1158
+        },
+        {
+          "text": " bên",
+          "startMs": 7567,
+          "endMs": 7707,
+          "timestampMs": 7567,
+          "confidence": 0.7274442911148071,
+          "startFrame": 227,
+          "endFrame": 231,
+          "globalStartFrame": 1158,
+          "globalEndFrame": 1162
+        },
+        {
+          "text": " trong.",
+          "startMs": 7707,
+          "endMs": 8027,
+          "timestampMs": 7707,
+          "confidence": 0.43479211085650604,
+          "startFrame": 231,
+          "endFrame": 241,
+          "globalStartFrame": 1162,
+          "globalEndFrame": 1172
+        }
+      ],
+      "contactEvents": [
+        {
+          "type": "cosmic-pop",
+          "localFrame": 8,
+          "intensity": 0.55
+        }
+      ]
+    },
+    {
+      "id": "s07_payoff",
+      "index": 6,
+      "chapterId": "ch04_payoff",
+      "narrativePurpose": "Close the central question tying idealized model conditions, one-way horizon, and mass-dependent tidal disruption",
+      "localDurationFrames": 229,
+      "globalStartFrame": 1172,
+      "globalEndFrame": 1401,
+      "transitionIn": {
+        "type": "fade",
+        "overlapFrames": 6
+      },
+      "background": "deep-space",
+      "character": "cosmic-probe",
+      "motion": "orbit",
+      "expression": "happy",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [
+          {
+            "id": "cosmic-scale-ping",
+            "frame": 6,
+            "volume": 0.58
+          }
+        ]
+      },
+      "camera": "pull",
+      "editing": {
+        "leadInMs": 100,
+        "tailOutMs": 220,
+        "trimVoSilence": true
+      },
+      "cosmicScene": {
+        "template": "timeline-sweep",
+        "layout": "cinematic-data",
+        "headline": "HÀNH TRÌNH MỘT CHIỀU",
+        "sublabel": "Kết quả phụ thuộc mô hình lý tưởng & khối lượng hố đen",
+        "claimIds": [
+          "BH-01",
+          "BH-03",
+          "BH-05",
+          "BH-06"
+        ],
+        "bodies": [
+          {
+            "id": "m1",
+            "label": "Giả định rơi cô lập",
+            "kind": "probe",
+            "color": "#4CC9F0",
+            "radiusPct": 11
+          },
+          {
+            "id": "m2",
+            "label": "Hai nhịp đồng hồ",
+            "kind": "moon",
+            "color": "#8FA3CC",
+            "radiusPct": 11
+          },
+          {
+            "id": "m3",
+            "label": "Chân trời một chiều",
+            "kind": "black-hole",
+            "color": "#F5A623",
+            "radiusPct": 12
+          },
+          {
+            "id": "m4",
+            "label": "Thủy triều theo khối lượng",
+            "kind": "black-hole",
+            "color": "#E76E50",
+            "radiusPct": 12
+          }
+        ],
+        "calloutBadge": "Cosmic Explainer · Hố đen",
+        "showGuideProbe": false
+      },
+      "seed": 1508,
+      "captions": [
+        {
+          "text": " Vậy",
+          "startMs": 100,
+          "endMs": 240,
+          "timestampMs": 100,
+          "confidence": 0.26880928548052907,
+          "startFrame": 3,
+          "endFrame": 7,
+          "globalStartFrame": 1175,
+          "globalEndFrame": 1179
+        },
+        {
+          "text": " trong",
+          "startMs": 240,
+          "endMs": 440,
+          "timestampMs": 240,
+          "confidence": 0.32233500959591765,
+          "startFrame": 7,
+          "endFrame": 13,
+          "globalStartFrame": 1179,
+          "globalEndFrame": 1185
+        },
+        {
+          "text": " mô",
+          "startMs": 440,
+          "endMs": 580,
+          "timestampMs": 440,
+          "confidence": 0.7737881541252136,
+          "startFrame": 13,
+          "endFrame": 17,
+          "globalStartFrame": 1185,
+          "globalEndFrame": 1189
+        },
+        {
+          "text": " hình",
+          "startMs": 580,
+          "endMs": 740,
+          "timestampMs": 580,
+          "confidence": 0.8516366481781006,
+          "startFrame": 17,
+          "endFrame": 22,
+          "globalStartFrame": 1189,
+          "globalEndFrame": 1194
+        },
+        {
+          "text": " rơi",
+          "startMs": 740,
+          "endMs": 980,
+          "timestampMs": 740,
+          "confidence": 0.5113852955400944,
+          "startFrame": 22,
+          "endFrame": 29,
+          "globalStartFrame": 1194,
+          "globalEndFrame": 1201
+        },
+        {
+          "text": " tự",
+          "startMs": 980,
+          "endMs": 1120,
+          "timestampMs": 980,
+          "confidence": 0.30145386832873555,
+          "startFrame": 29,
+          "endFrame": 34,
+          "globalStartFrame": 1201,
+          "globalEndFrame": 1206
+        },
+        {
+          "text": " do",
+          "startMs": 1120,
+          "endMs": 1300,
+          "timestampMs": 1120,
+          "confidence": 0.46134066581726074,
+          "startFrame": 34,
+          "endFrame": 39,
+          "globalStartFrame": 1206,
+          "globalEndFrame": 1211
+        },
+        {
+          "text": " lý",
+          "startMs": 1300,
+          "endMs": 1540,
+          "timestampMs": 1300,
+          "confidence": 0.8753770589828491,
+          "startFrame": 39,
+          "endFrame": 46,
+          "globalStartFrame": 1211,
+          "globalEndFrame": 1218
+        },
+        {
+          "text": " tưởng,",
+          "startMs": 1540,
+          "endMs": 2260,
+          "timestampMs": 1540,
+          "confidence": 0.49013482134614605,
+          "startFrame": 46,
+          "endFrame": 68,
+          "globalStartFrame": 1218,
+          "globalEndFrame": 1240
+        },
+        {
+          "text": " rơi",
+          "startMs": 2300,
+          "endMs": 2380,
+          "timestampMs": 2300,
+          "confidence": 0.5935555920004845,
+          "startFrame": 69,
+          "endFrame": 71,
+          "globalStartFrame": 1241,
+          "globalEndFrame": 1243
+        },
+        {
+          "text": " vào",
+          "startMs": 2380,
+          "endMs": 2520,
+          "timestampMs": 2380,
+          "confidence": 0.24990274012088776,
+          "startFrame": 71,
+          "endFrame": 76,
+          "globalStartFrame": 1243,
+          "globalEndFrame": 1248
+        },
+        {
+          "text": " hố",
+          "startMs": 2520,
+          "endMs": 2680,
+          "timestampMs": 2520,
+          "confidence": 0.3403809852898121,
+          "startFrame": 76,
+          "endFrame": 80,
+          "globalStartFrame": 1248,
+          "globalEndFrame": 1252
+        },
+        {
+          "text": " đen",
+          "startMs": 2680,
+          "endMs": 2840,
+          "timestampMs": 2680,
+          "confidence": 0.3825892508029938,
+          "startFrame": 80,
+          "endFrame": 85,
+          "globalStartFrame": 1252,
+          "globalEndFrame": 1257
+        },
+        {
+          "text": " là",
+          "startMs": 2840,
+          "endMs": 3140,
+          "timestampMs": 2840,
+          "confidence": 0.9402791261672974,
+          "startFrame": 85,
+          "endFrame": 94,
+          "globalStartFrame": 1257,
+          "globalEndFrame": 1266
+        },
+        {
+          "text": " hành",
+          "startMs": 3140,
+          "endMs": 3300,
+          "timestampMs": 3140,
+          "confidence": 0.4931103214621544,
+          "startFrame": 94,
+          "endFrame": 99,
+          "globalStartFrame": 1266,
+          "globalEndFrame": 1271
+        },
+        {
+          "text": " trình",
+          "startMs": 3300,
+          "endMs": 3520,
+          "timestampMs": 3300,
+          "confidence": 0.27625299898378824,
+          "startFrame": 99,
+          "endFrame": 106,
+          "globalStartFrame": 1271,
+          "globalEndFrame": 1278
+        },
+        {
+          "text": " một",
+          "startMs": 3520,
+          "endMs": 3660,
+          "timestampMs": 3520,
+          "confidence": 0.8815720677375793,
+          "startFrame": 106,
+          "endFrame": 110,
+          "globalStartFrame": 1278,
+          "globalEndFrame": 1282
+        },
+        {
+          "text": " chiều,",
+          "startMs": 3660,
+          "endMs": 3940,
+          "timestampMs": 3660,
+          "confidence": 0.5166028067469597,
+          "startFrame": 110,
+          "endFrame": 118,
+          "globalStartFrame": 1282,
+          "globalEndFrame": 1290
+        },
+        {
+          "text": " và",
+          "startMs": 4440,
+          "endMs": 4480,
+          "timestampMs": 4440,
+          "confidence": 0.7004268169403076,
+          "startFrame": 133,
+          "endFrame": 134,
+          "globalStartFrame": 1305,
+          "globalEndFrame": 1306
+        },
+        {
+          "text": " khối",
+          "startMs": 4480,
+          "endMs": 4700,
+          "timestampMs": 4480,
+          "confidence": 0.9471601247787476,
+          "startFrame": 134,
+          "endFrame": 141,
+          "globalStartFrame": 1306,
+          "globalEndFrame": 1313
+        },
+        {
+          "text": " lượng",
+          "startMs": 4700,
+          "endMs": 4860,
+          "timestampMs": 4700,
+          "confidence": 0.9659023284912109,
+          "startFrame": 141,
+          "endFrame": 146,
+          "globalStartFrame": 1313,
+          "globalEndFrame": 1318
+        },
+        {
+          "text": " hố",
+          "startMs": 4860,
+          "endMs": 5040,
+          "timestampMs": 4860,
+          "confidence": 0.9707503318786621,
+          "startFrame": 146,
+          "endFrame": 151,
+          "globalStartFrame": 1318,
+          "globalEndFrame": 1323
+        },
+        {
+          "text": " đen",
+          "startMs": 5040,
+          "endMs": 5240,
+          "timestampMs": 5040,
+          "confidence": 0.9808347523212433,
+          "startFrame": 151,
+          "endFrame": 157,
+          "globalStartFrame": 1323,
+          "globalEndFrame": 1329
+        },
+        {
+          "text": " quyết",
+          "startMs": 5380,
+          "endMs": 5480,
+          "timestampMs": 5380,
+          "confidence": 0.9625492095947266,
+          "startFrame": 161,
+          "endFrame": 164,
+          "globalStartFrame": 1333,
+          "globalEndFrame": 1336
+        },
+        {
+          "text": " định",
+          "startMs": 5480,
+          "endMs": 5640,
+          "timestampMs": 5480,
+          "confidence": 0.996487021446228,
+          "startFrame": 164,
+          "endFrame": 169,
+          "globalStartFrame": 1336,
+          "globalEndFrame": 1341
+        },
+        {
+          "text": " nơi",
+          "startMs": 5700,
+          "endMs": 5840,
+          "timestampMs": 5700,
+          "confidence": 0.9438479244709015,
+          "startFrame": 171,
+          "endFrame": 175,
+          "globalStartFrame": 1343,
+          "globalEndFrame": 1347
+        },
+        {
+          "text": " lực",
+          "startMs": 5840,
+          "endMs": 6000,
+          "timestampMs": 5840,
+          "confidence": 0.8349742889404297,
+          "startFrame": 175,
+          "endFrame": 180,
+          "globalStartFrame": 1347,
+          "globalEndFrame": 1352
+        },
+        {
+          "text": " thủy",
+          "startMs": 6060,
+          "endMs": 6160,
+          "timestampMs": 6060,
+          "confidence": 0.24715444957837462,
+          "startFrame": 182,
+          "endFrame": 185,
+          "globalStartFrame": 1354,
+          "globalEndFrame": 1357
+        },
+        {
+          "text": " triều phá",
+          "startMs": 6160,
+          "endMs": 6700,
+          "timestampMs": 6160,
+          "confidence": 0.13837932067690417,
+          "startFrame": 185,
+          "endFrame": 201,
+          "globalStartFrame": 1357,
+          "globalEndFrame": 1373
+        },
+        {
+          "text": " hủy",
+          "startMs": 6700,
+          "endMs": 6920,
+          "timestampMs": 6700,
+          "confidence": 0.6508319973945618,
+          "startFrame": 201,
+          "endFrame": 208,
+          "globalStartFrame": 1373,
+          "globalEndFrame": 1380
+        },
+        {
+          "text": " vật",
+          "startMs": 6920,
+          "endMs": 7100,
+          "timestampMs": 6920,
+          "confidence": 0.8950255513191223,
+          "startFrame": 208,
+          "endFrame": 213,
+          "globalStartFrame": 1380,
+          "globalEndFrame": 1385
+        },
+        {
+          "text": " thể.",
+          "startMs": 7100,
+          "endMs": 7320,
+          "timestampMs": 7100,
+          "confidence": 0.44036726986329694,
+          "startFrame": 213,
+          "endFrame": 220,
+          "globalStartFrame": 1385,
+          "globalEndFrame": 1392
+        }
+      ],
+      "contactEvents": [
+        {
+          "type": "cosmic-scale-ping",
+          "localFrame": 6,
+          "intensity": 0.58
+        }
+      ]
+    }
+  ],
+  "voSpans": [
+    {
+      "shotId": "s01_hook",
+      "audioPath": "audio/vo/64b218a8d458886770103398ef0ce0988fc161e5481ca6fd567ec3f82330f146.wav",
+      "globalStartFrame": 2,
+      "globalEndFrame": 220,
+      "durationFrames": 218,
+      "sourceStartMs": 60,
+      "sourceEndMs": 7300,
+      "track": "narration"
+    },
+    {
+      "shotId": "s02_gravity_warp",
+      "audioPath": "audio/vo/009bffe55e61d55393fe69c31d68dbe84a09c768b7ee389b634153873bac027a.wav",
+      "globalStartFrame": 220,
+      "globalEndFrame": 358,
+      "durationFrames": 138,
+      "sourceStartMs": 40,
+      "sourceEndMs": 4620,
+      "track": "narration"
+    },
+    {
+      "shotId": "s03_event_horizon",
+      "audioPath": "audio/vo/2217dd5625df5bde7a7313dd8bc95a221ba5c66bf527d41c84beee43ccfe2fde.wav",
+      "globalStartFrame": 364,
+      "globalEndFrame": 546,
+      "durationFrames": 182,
+      "sourceStartMs": 60,
+      "sourceEndMs": 6120,
+      "track": "narration"
+    },
+    {
+      "shotId": "s04_time_dilation",
+      "audioPath": "audio/vo/82aced6021cd411187cee911792e30614ff9767db8c16c6bede62590cfbb2b34.wav",
+      "globalStartFrame": 546,
+      "globalEndFrame": 736,
+      "durationFrames": 190,
+      "sourceStartMs": 80,
+      "sourceEndMs": 6400,
+      "track": "narration"
+    },
+    {
+      "shotId": "s05_tidal_stretch",
+      "audioPath": "audio/vo/0477cb525779df53b228b2ab0f667c0a0603eb2d52b2fdb5b78de2fa54534649.wav",
+      "globalStartFrame": 742,
+      "globalEndFrame": 933,
+      "durationFrames": 191,
+      "sourceStartMs": 0,
+      "sourceEndMs": 6340,
+      "track": "narration"
+    },
+    {
+      "shotId": "s06_mass_difference",
+      "audioPath": "audio/vo/e2a1ba536a5bcaa9a0ce5e75248c61ac5d1328a0dfa09c8758f24a6c7426d677.wav",
+      "globalStartFrame": 933,
+      "globalEndFrame": 1174,
+      "durationFrames": 241,
+      "sourceStartMs": 20,
+      "sourceEndMs": 8040,
+      "track": "narration"
+    },
+    {
+      "shotId": "s07_payoff",
+      "audioPath": "audio/vo/849439b50cdf7837ef9750be6fda2a59c0534f049cdee538cb14a18c42e7fb0a.wav",
+      "globalStartFrame": 1175,
+      "globalEndFrame": 1394,
+      "durationFrames": 219,
+      "sourceStartMs": 0,
+      "sourceEndMs": 7280,
+      "track": "narration"
+    }
+  ],
+  "sfxCues": [
+    {
+      "id": "s01_hook-cosmic-whoosh-2-0",
+      "type": "cosmic-whoosh",
+      "sfxAssetId": "cosmic-whoosh",
+      "shotId": "s01_hook",
+      "localFrame": 2,
+      "globalFrame": 2,
+      "durationFrames": 14,
+      "volume": 0.54,
+      "source": "manual-brief",
+      "track": "cinematicSfx",
+      "spatial": {
+        "pan": 0,
+        "distance": 1,
+        "environment": "deep-space"
+      }
+    },
+    {
+      "id": "s01_hook-cosmic-impact-soft-28-1",
+      "type": "cosmic-impact-soft",
+      "sfxAssetId": "cosmic-impact-soft",
+      "shotId": "s01_hook",
+      "localFrame": 28,
+      "globalFrame": 28,
+      "durationFrames": 18,
+      "volume": 0.62,
+      "source": "manual-brief",
+      "track": "cinematicSfx",
+      "spatial": {
+        "pan": 0,
+        "distance": 1,
+        "environment": "deep-space"
+      }
+    },
+    {
+      "id": "s02_gravity_warp-cosmic-impact-soft-16-0",
+      "type": "cosmic-impact-soft",
+      "sfxAssetId": "cosmic-impact-soft",
+      "shotId": "s02_gravity_warp",
+      "localFrame": 16,
+      "globalFrame": 234,
+      "durationFrames": 18,
+      "volume": 0.56,
+      "source": "manual-brief",
+      "track": "cinematicSfx",
+      "spatial": {
+        "pan": 0,
+        "distance": 1,
+        "environment": "gravity-grid"
+      }
+    },
+    {
+      "id": "s03_event_horizon-cosmic-orbit-chime-8-0",
+      "type": "cosmic-orbit-chime",
+      "sfxAssetId": "cosmic-orbit-chime",
+      "shotId": "s03_event_horizon",
+      "localFrame": 8,
+      "globalFrame": 370,
+      "durationFrames": 21,
+      "volume": 0.55,
+      "source": "manual-brief",
+      "track": "cinematicSfx",
+      "spatial": {
+        "pan": 0,
+        "distance": 1,
+        "environment": "deep-space"
+      }
+    },
+    {
+      "id": "s04_time_dilation-cosmic-scale-ping-10-0",
+      "type": "cosmic-scale-ping",
+      "sfxAssetId": "cosmic-scale-ping",
+      "shotId": "s04_time_dilation",
+      "localFrame": 10,
+      "globalFrame": 554,
+      "durationFrames": 16,
+      "volume": 0.52,
+      "source": "manual-brief",
+      "track": "cinematicSfx",
+      "spatial": {
+        "pan": 0,
+        "distance": 1,
+        "environment": "deep-space"
+      }
+    },
+    {
+      "id": "s05_tidal_stretch-cosmic-whoosh-6-0",
+      "type": "cosmic-whoosh",
+      "sfxAssetId": "cosmic-whoosh",
+      "shotId": "s05_tidal_stretch",
+      "localFrame": 6,
+      "globalFrame": 746,
+      "durationFrames": 14,
+      "volume": 0.58,
+      "source": "manual-brief",
+      "track": "cinematicSfx",
+      "spatial": {
+        "pan": 0,
+        "distance": 1,
+        "environment": "gravity-grid"
+      }
+    },
+    {
+      "id": "s06_mass_difference-cosmic-pop-8-0",
+      "type": "cosmic-pop",
+      "sfxAssetId": "cosmic-pop",
+      "shotId": "s06_mass_difference",
+      "localFrame": 8,
+      "globalFrame": 939,
+      "durationFrames": 6,
+      "volume": 0.55,
+      "source": "manual-brief",
+      "track": "cinematicSfx",
+      "spatial": {
+        "pan": 0,
+        "distance": 1,
+        "environment": "planetary-scale"
+      }
+    },
+    {
+      "id": "s07_payoff-cosmic-scale-ping-6-0",
+      "type": "cosmic-scale-ping",
+      "sfxAssetId": "cosmic-scale-ping",
+      "shotId": "s07_payoff",
+      "localFrame": 6,
+      "globalFrame": 1178,
+      "durationFrames": 16,
+      "volume": 0.58,
+      "source": "manual-brief",
+      "track": "cinematicSfx",
+      "spatial": {
+        "pan": 0,
+        "distance": 1,
+        "environment": "deep-space"
+      }
+    }
+  ],
+  "ambienceSpans": [
+    {
+      "id": "ambience-1-deep-space-bed",
+      "assetId": "deep-space-bed",
+      "track": "ambience",
+      "chapterId": "ch01_hook",
+      "globalStartFrame": 0,
+      "globalEndFrame": 1401,
+      "volume": 0.35,
+      "fadeInFrames": 15,
+      "fadeOutFrames": 15
+    }
+  ],
+  "scoreSpans": [
+    {
+      "id": "score-1-cosmic-curiosity-bed",
+      "assetId": "cosmic-curiosity-bed",
+      "track": "score",
+      "chapterId": "ch01_hook",
+      "globalStartFrame": 0,
+      "globalEndFrame": 1401,
+      "volume": 0.42,
+      "fadeInFrames": 15,
+      "fadeOutFrames": 15
+    }
+  ],
+  "ducking": {
+    "baseGain": 0.65,
+    "duckedGain": 0.25,
+    "attackFrames": 3,
+    "releaseFrames": 6
+  }
+}

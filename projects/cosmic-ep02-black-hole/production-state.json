@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-ep02-black-hole",
+  "status": "awaiting-approval",
+  "updatedAt": "2026-12-09T18:00:49.731Z",
+  "heartbeatAt": "2026-12-09T18:00:49.731Z",
+  "lastError": null,
+  "stages": {
+    "validate": {
+      "status": "completed",
+      "inputHash": "a781640fbea0a23f2088ce80a01b8d4cba5bc3b68231fa3a2f525ff375c31fba",
+      "completedAt": "2026-12-09T17:41:39.942Z",
+      "wallMs": 69,
+      "cacheStatus": "miss",
+      "outputs": [
+        "projects/cosmic-ep02-black-hole/brief.json",
+        "projects/cosmic-ep02-black-hole/source-ledger.json",
+        "projects/cosmic-ep02-black-hole/claim-ledger.json"
+      ]
+    },
+    "asset-plan": {
+      "status": "completed",
+      "inputHash": "725c1724e3faf4136d0758e62078c7f9ae91361578354648448f3e6fb4272f63",
+      "completedAt": "2026-12-09T17:41:39.964Z",
+      "wallMs": 6,
+      "cacheStatus": "miss",
+      "outputs": [
+        "projects/cosmic-ep02-black-hole/asset-resolution.json",
+        "projects/cosmic-ep02-black-hole/asset-plan.json"
+      ]
+    },
+    "speech": {
+      "status": "completed",
+      "inputHash": "fc479a0bd704ad03ace88db3aa9fbb0cd66b8a5dacf9e85366ec65a07d342699",
+      "completedAt": "2026-12-09T17:46:01.533Z",
+      "wallMs": 261563,
+      "cacheStatus": "miss",
+      "outputs": [
+        "projects/cosmic-ep02-black-hole/vo.manifest.json"
+      ]
+    },
+    "compile": {
+      "status": "completed",
+      "inputHash": "c6c97351e6bccdb0d90e712d6a9974fabc74872b93ca670101f916174c373539",
+      "completedAt": "2026-12-09T17:46:01.696Z",
+      "wallMs": 43,
+      "cacheStatus": "miss",
+      "outputs": [
+        "projects/cosmic-ep02-black-hole/storyboard.json",
+        "projects/cosmic-ep02-black-hole/timeline.json"
+      ]
+    },
+    "mix": {
+      "status": "completed",
+      "inputHash": "c6c97351e6bccdb0d90e712d6a9974fabc74872b93ca670101f916174c373539",
+      "completedAt": "2026-12-09T17:46:22.185Z",
+      "wallMs": 20486,
+      "cacheStatus": "miss",
+      "outputs": [
+        "public/audio/cosmic-ep02-black-hole/master.wav",
+        "out/cosmic-ep02-black-hole/master-audio.m4a",
+        "out/cosmic-ep02-black-hole/mix-report.json",
+        "out/cosmic-ep02-black-hole/render-props.json",
+        "out/cosmic-ep02-black-hole/subtitles.srt"
+      ]
+    },
+    "qa": {
+      "status": "completed",
+      "inputHash": "e621a2b0fd8b13302cb41f7a06a6b1505a9e43d6b0da6cc761520b44f391dcf3",
+      "completedAt": "2026-12-09T17:46:22.283Z",
+      "wallMs": 17,
+      "cacheStatus": "miss",
+      "outputs": [
+        "projects/cosmic-ep02-black-hole/qa-report.json",
+        "projects/cosmic-ep02-black-hole/pacing-report.json"
+      ]
+    },
+    "preview": {
+      "status": "completed",
+      "inputHash": "f101c947b9d52198c1847ed09e045d7bbd17893015a2deb3a36a495a91e2221b",
+      "completedAt": "2026-12-09T17:52:15.263Z",
+      "wallMs": 140426,
+      "cacheStatus": "miss",
+      "outputs": [
+        "out/cosmic-ep02-black-hole/video02-preview.mp4"
+      ]
+    },
+    "contact-sheet": {
+      "status": "completed",
+      "inputHash": "ec7f4ed4479cb8a313cf4a911c3c37252a77db86fbc9da6bb0511b7ff831f968",
+      "completedAt": "2026-12-09T17:52:21.020Z",
+      "wallMs": 5743,
+      "cacheStatus": "miss",
+      "outputs": [
+        "out/cosmic-ep02-black-hole/video02-contact-sheet.webp"
+      ]
+    },
+    "publish-package": {
+      "status": "completed",
+      "inputHash": "e227712d2809814c55d3756421df153b4d048f47b0158af19f496299a6ff8a7c",
+      "completedAt": "2026-12-09T17:52:21.056Z",
+      "wallMs": 22,
+      "cacheStatus": "miss",
+      "outputs": [
+        "projects/cosmic-ep02-black-hole/publish-package/metadata.json",
+        "projects/cosmic-ep02-black-hole/publish-package/description.txt",
+        "projects/cosmic-ep02-black-hole/publish-package/credits-and-licenses.md"
+      ]
+    }
+  },
+  "approval": {
+    "status": "pending",
+    "approvedBy": null,
+    "approvedAt": null,
+    "previewHash": null,
+    "notes": "Awaiting human review of preview video."
+  }
+}

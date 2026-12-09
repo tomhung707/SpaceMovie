@@ -4,7 +4,7 @@ import { AssetMetadataSchema, HexColorSchema } from './registry.schema.ts';
 export const StyleDimensionSchema = z.enum(['2d', '2.5d', 'hd-2d']);
 export type StyleDimension = z.infer<typeof StyleDimensionSchema>;
 
-export const StyleRendererSchema = z.enum(['svg', 'svg-cosmic', 'hd2d-three', 'hd2d-25d']);
+export const StyleRendererSchema = z.enum(['svg', 'svg-cosmic', 'svg-motion', 'hd2d-three', 'hd2d-25d']);
 export type StyleRenderer = z.infer<typeof StyleRendererSchema>;
 
 export const Hd2dProfileOverridesSchema = z.object({

@@ -26,6 +26,7 @@
     {
       "id": "s01_hook",
       "chapterId": "ch01_hook",
+      "chapterTitle": "Bí mật vành đai Sao Thổ",
       "narrativePurpose": "Hook challenging the solid-disk illusion of Saturn's rings",
       "background": "deep-space",
       "character": "cosmic-probe",
@@ -36,15 +37,21 @@
       "role": "narrator",
       "voiceId": "narrator-vi-explainer",
       "dialogueText": "Nhìn từ xa vành đai Sao Thổ trông như một chiếc đĩa đặc, nhưng nếu bay sát lại, nó hoàn toàn rỗng giữa các mảnh.",
-      "audioCues": { "ambience": "deep-space-bed", "scoreMood": "cosmic-curiosity-bed", "cinematicSfx": [{ "id": "cosmic-whoosh", "frame": 2, "volume": 0.54 }] },
+      "editing": { "trimVoSilence": true, "leadInMs": 80, "tailOutMs": 140, "cameraMotif": "establish" },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [{ "id": "cosmic-whoosh", "frame": 2, "volume": 0.54 }]
+      },
       "cosmicScene": {
         "template": "starfield-hook",
         "layout": "full-bleed-hero",
         "headline": "VÀNH ĐAI SAO THỔ LÀ GÌ?",
-        "sublabel": "Không phải vòng cứng liền khối",
+        "sublabel": "Không phải đĩa đặc liền khối",
         "calloutBadge": "Hàng tỷ mảnh băng đá",
         "notToScaleLabel": "Minh họa không theo tỉ lệ",
         "claimIds": ["SR-01"],
+        "continuity": { "persistBodyId": "saturn", "transitionMotion": "zoom-in", "focusTarget": "saturn" },
         "showGuideProbe": false,
         "bodies": [{ "id": "saturn", "label": "Sao Thổ", "kind": "ringed-planet", "color": "#F5A623", "radiusPct": 30 }]
       }
@@ -52,60 +59,89 @@
     {
       "id": "s02_composition",
       "chapterId": "ch01_hook",
-      "narrativePurpose": "Explain ice and dust particle composition",
-      "background": "planetary-scale",
+      "narrativePurpose": "Depict billions of separate orbiting ice and rock grains rather than a solid ring",
+      "background": "deep-space",
       "character": "cosmic-probe",
-      "motion": "scale-reveal",
+      "motion": "orbit",
       "expression": "focused",
       "camera": "static",
       "transitionIn": { "type": "fade", "overlapFrames": 6 },
       "role": "narrator",
       "voiceId": "narrator-vi-explainer",
-      "dialogueText": "Vành đai này được ghép từ hàng tỷ mảnh băng và đá nhỏ, từ hạt bụi mịn tới khối lớn cỡ ngôi nhà.",
-      "audioCues": { "ambience": "deep-space-bed", "scoreMood": "cosmic-curiosity-bed", "cinematicSfx": [{ "id": "cosmic-pop", "frame": 6, "volume": 0.55 }] },
+      "dialogueText": "Vành đai này thực chất gồm hàng tỷ hạt băng và mảnh đá quay độc lập quanh hành tinh, từ hạt bụi mịn tới khối lớn cỡ ngôi nhà.",
+      "editing": { "trimVoSilence": true, "leadInMs": 80, "tailOutMs": 140 },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [{ "id": "cosmic-pop", "frame": 6, "volume": 0.55 }]
+      },
       "cosmicScene": {
-        "template": "scale-compare",
-        "layout": "split-comparison",
-        "headline": "TỪ HẠT BỤI ĐẾN KHỐI BĂNG",
-        "sublabel": "Vật liệu băng đá phản chiếu ánh sáng Mặt Trời",
+        "template": "particle-field",
+        "layout": "immersive-diagram",
+        "headline": "HÀNG TỶ HẠT BĂNG RỜI RẠC",
+        "sublabel": "Từ hạt bụi siêu mịn đến khối băng lớn cỡ ngôi nhà",
+        "calloutBadge": "Quay độc lập quanh xích đạo",
         "notToScaleLabel": "Minh họa không theo tỉ lệ",
         "claimIds": ["SR-01"],
+        "continuity": { "persistBodyId": "saturn", "transitionMotion": "morph", "focusTarget": "saturn" },
         "showGuideProbe": false,
+        "visualParams": {
+          "particleCount": 110,
+          "bandInnerPct": 38,
+          "bandOuterPct": 78
+        },
         "bodies": [
-          { "id": "boulder", "label": "Khối băng lớn", "kind": "moon", "color": "#CBD5E1", "radiusPct": 24 },
-          { "id": "grain", "label": "Hạt băng mịn", "kind": "comet", "color": "#4CC9F0", "radiusPct": 8 }
+          { "id": "saturn", "label": "Sao Thổ", "kind": "ringed-planet", "color": "#F5A623", "radiusPct": 20 },
+          { "id": "boulder", "label": "Khối băng lớn", "kind": "moon", "color": "#CBD5E1", "radiusPct": 8 },
+          { "id": "grain", "label": "Hạt băng mịn", "kind": "comet", "color": "#4CC9F0", "radiusPct": 6 }
         ]
       }
     },
     {
       "id": "s03_tidal_breakup",
       "chapterId": "ch02_origin",
-      "narrativePurpose": "Show tidal breakup inside gravitational zone",
+      "narrativePurpose": "Frame ring origin cautiously as a hypothesis of tidal breakup when icy bodies approach Saturn",
       "background": "gravity-grid",
       "character": "cosmic-probe",
-      "motion": "pulse-callout",
+      "motion": "trajectory",
       "expression": "surprised",
       "camera": "static",
       "transitionIn": { "type": "cut", "overlapFrames": 0 },
       "role": "narrator",
       "voiceId": "narrator-vi-explainer",
-      "dialogueText": "Các nhà khoa học cho rằng khi sao chổi hoặc mặt trăng băng tiến quá gần, lực thủy triều của Sao Thổ đã xé vụn chúng.",
-      "audioCues": { "ambience": "deep-space-bed", "scoreMood": "cosmic-curiosity-bed", "cinematicSfx": [{ "id": "cosmic-impact-soft", "frame": 18, "volume": 0.58 }] },
+      "dialogueText": "Một giả thuyết phổ biến cho rằng khi sao chổi, tiểu hành tinh hoặc mặt trăng băng tiến quá gần, lực thủy triều của Sao Thổ đã xé vụn chúng.",
+      "editing": { "trimVoSilence": true, "leadInMs": 80, "tailOutMs": 140 },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [{ "id": "cosmic-impact-soft", "frame": 18, "volume": 0.58 }]
+      },
       "cosmicScene": {
-        "template": "gravity-well",
-        "layout": "immersive-diagram",
-        "headline": "BỊ XÉ BỞI LỰC THỦY TRIỀU",
-        "sublabel": "Sao chổi hoặc mặt trăng băng vỡ vụn gần Sao Thổ",
+        "template": "tidal-deformation",
+        "layout": "vertical-flow",
+        "headline": "GIẢ THUYẾT XÉ THỦY TRIỀU",
+        "sublabel": "Sao chổi hay mặt trăng băng vỡ vụn gần giới hạn hấp dẫn",
+        "calloutBadge": "Giả thuyết nguồn gốc",
         "notToScaleLabel": "Minh họa không theo tỉ lệ",
         "claimIds": ["SR-02"],
+        "continuity": { "persistBodyId": "saturn", "transitionMotion": "zoom-out", "focusTarget": "icy-moon" },
         "showGuideProbe": false,
-        "bodies": [{ "id": "saturn", "label": "Trường hấp dẫn Sao Thổ", "kind": "ringed-planet", "color": "#F5A623", "radiusPct": 20 }]
+        "visualParams": {
+          "stretchFactor": 2.0,
+          "nearForceLabel": "Lực thủy triều kéo mạnh hơn",
+          "farForceLabel": "Phần ngoài bị giữ lại",
+          "shatterIntoFragments": true
+        },
+        "bodies": [
+          { "id": "saturn", "label": "Sao Thổ", "kind": "ringed-planet", "color": "#F5A623", "radiusPct": 22 },
+          { "id": "icy-moon", "label": "Thiên thể băng vỡ vụn", "kind": "moon", "color": "#4CC9F0", "radiusPct": 13 }
+        ]
       }
     },
     {
       "id": "s04_orbit_disk",
       "chapterId": "ch02_origin",
-      "narrativePurpose": "Show orbital velocity keeping debris in rings",
+      "narrativePurpose": "Show orbital velocity balancing gravity to sustain equatorial debris rings",
       "background": "solar-orbit",
       "character": "cosmic-probe",
       "motion": "orbit",
@@ -114,26 +150,31 @@
       "transitionIn": { "type": "fade", "overlapFrames": 6 },
       "role": "narrator",
       "voiceId": "narrator-vi-explainer",
-      "dialogueText": "Nhờ tốc độ quỹ đạo, các mảnh vỡ không rơi thẳng xuống mà dàn trải thành vòng quanh xích đạo.",
-      "audioCues": { "ambience": "deep-space-bed", "scoreMood": "cosmic-curiosity-bed", "cinematicSfx": [{ "id": "cosmic-orbit-chime", "frame": 8, "volume": 0.54 }] },
+      "dialogueText": "Nhờ tốc độ quỹ đạo cân bằng với lực hút, các mảnh băng đá không rơi thẳng xuống mà dàn trải thành vành phẳng quanh xích đạo.",
+      "editing": { "trimVoSilence": true, "leadInMs": 80, "tailOutMs": 140 },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [{ "id": "cosmic-orbit-chime", "frame": 8, "volume": 0.54 }]
+      },
       "cosmicScene": {
         "template": "orbit-diagram",
         "layout": "immersive-diagram",
         "headline": "QUỸ ĐẠO GIỮ VÀNH ĐAI",
-        "sublabel": "Cân bằng giữa hấp dẫn và vận tốc quay",
+        "sublabel": "Cân bằng giữa lực hấp dẫn và vận tốc quay",
         "notToScaleLabel": "Minh họa không theo tỉ lệ",
         "claimIds": ["SR-03"],
         "showGuideProbe": false,
         "bodies": [
-          { "id": "saturn", "label": "Sao Thổ", "kind": "star", "color": "#F5A623", "radiusPct": 18 },
-          { "id": "debris1", "label": "Mảnh băng", "kind": "moon", "color": "#4CC9F0", "radiusPct": 8, "orbitPct": 34, "phaseDeg": -40 }
+          { "id": "saturn", "label": "Sao Thổ", "kind": "ringed-planet", "color": "#F5A623", "radiusPct": 19 },
+          { "id": "debris1", "label": "Mảnh băng quay", "kind": "moon", "color": "#4CC9F0", "radiusPct": 8, "orbitPct": 34, "phaseDeg": -40 }
         ]
       }
     },
     {
       "id": "s05_shepherd_moons",
       "chapterId": "ch03_moons",
-      "narrativePurpose": "Illustrate shepherd moons and reflected sunlight on icy rings",
+      "narrativePurpose": "Distinguish shepherd moons sculpting ring gaps from Enceladus cryovolcanic plumes feeding the outer E ring",
       "background": "deep-space",
       "character": "cosmic-probe",
       "motion": "orbit",
@@ -142,27 +183,40 @@
       "transitionIn": { "type": "cut", "overlapFrames": 0 },
       "role": "narrator",
       "voiceId": "narrator-vi-explainer",
-      "dialogueText": "Những mặt trăng nhỏ còn tạo rãnh trống giữ mép vành và tiếp tục phun thêm hạt băng mới.",
-      "audioCues": { "ambience": "deep-space-bed", "scoreMood": "cosmic-curiosity-bed", "cinematicSfx": [{ "id": "cosmic-pop", "frame": 8, "volume": 0.54 }] },
+      "dialogueText": "Các mặt trăng chăn cừu dùng hấp dẫn giữ sắc nét mép vành đai, còn mặt trăng Enceladus phun luồng băng nuôi riêng vành E ở phía ngoài.",
+      "editing": { "trimVoSilence": true, "leadInMs": 80, "tailOutMs": 140 },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [{ "id": "cosmic-pop", "frame": 8, "volume": 0.54 }]
+      },
       "cosmicScene": {
-        "template": "reflected-sunlight",
-        "layout": "vertical-flow",
-        "headline": "MẶT TRĂNG CHĂN CỪU",
-        "sublabel": "Định hình rãnh vành và phản chiếu ánh nắng",
+        "template": "particle-field",
+        "layout": "split-comparison",
+        "headline": "CHĂN CỪU & ENCELADUS",
+        "sublabel": "Giữ ranh giới vành chính vs Phun băng nuôi vành E",
+        "calloutBadge": "Hai vai trò mặt trăng khác nhau",
         "notToScaleLabel": "Minh họa không theo tỉ lệ",
-        "claimIds": ["SR-04"],
+        "claimIds": ["SR-04", "SR-05"],
         "showGuideProbe": false,
+        "visualParams": {
+          "particleCount": 95,
+          "bandInnerPct": 34,
+          "bandOuterPct": 70,
+          "gapLabel": "Mặt trăng chăn cừu giữ mép vành",
+          "plumeMoonLabel": "Enceladus",
+          "plumeTargetLabel": "Phun băng nuôi vành E"
+        },
         "bodies": [
-          { "id": "sun", "label": "Mặt Trời", "kind": "star", "color": "#F5A623", "radiusPct": 14 },
-          { "id": "saturn", "label": "Sao Thổ", "kind": "ringed-planet", "color": "#F5A623", "radiusPct": 18 },
-          { "id": "moon", "label": "Mặt trăng băng", "kind": "moon", "color": "#CBD5E1", "radiusPct": 9 }
+          { "id": "saturn", "label": "Sao Thổ", "kind": "ringed-planet", "color": "#F5A623", "radiusPct": 17 },
+          { "id": "enceladus", "label": "Enceladus", "kind": "moon", "color": "#4CC9F0", "radiusPct": 8 }
         ]
       }
     },
     {
       "id": "s06_payoff",
       "chapterId": "ch03_moons",
-      "narrativePurpose": "Summarize Saturn ring origin",
+      "narrativePurpose": "Summarize ring formation hypothesis and ongoing gravitational sculpting",
       "background": "deep-space",
       "character": "cosmic-probe",
       "motion": "orbit",
@@ -171,21 +225,26 @@
       "transitionIn": { "type": "fade", "overlapFrames": 6 },
       "role": "narrator",
       "voiceId": "narrator-vi-explainer",
-      "dialogueText": "Vậy vành đai Sao Thổ chính là tàn tích của những thiên thể cổ bị lực hấp dẫn xé nhỏ và giữ lại trên quỹ đạo.",
-      "audioCues": { "ambience": "deep-space-bed", "scoreMood": "cosmic-curiosity-bed", "cinematicSfx": [{ "id": "cosmic-scale-ping", "frame": 6, "volume": 0.56 }] },
+      "dialogueText": "Nhiều khả năng vành đai Sao Thổ là tàn tích băng đá trên quỹ đạo, được lực hấp dẫn và các mặt trăng nhỏ định hình theo thời gian.",
+      "editing": { "trimVoSilence": true, "leadInMs": 100, "tailOutMs": 220 },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [{ "id": "cosmic-scale-ping", "frame": 6, "volume": 0.56 }]
+      },
       "cosmicScene": {
         "template": "timeline-sweep",
         "layout": "cinematic-data",
         "headline": "VÒNG BĂNG TÀN TÍCH",
-        "sublabel": "Hấp dẫn xé nhỏ · Quỹ đạo định hình",
-        "calloutBadge": "COSMIC EXPLAINER · EP 03",
+        "sublabel": "Giả thuyết hấp dẫn · Các mặt trăng định hình",
+        "calloutBadge": "Cosmic Explainer · Sao Thổ",
         "claimIds": ["SR-02", "SR-04"],
         "showGuideProbe": false,
         "bodies": [
           { "id": "m1", "label": "Thiên thể tiến gần", "kind": "comet", "color": "#8FA3CC", "radiusPct": 10 },
           { "id": "m2", "label": "Thủy triều xé vụn", "kind": "planet", "color": "#F5A623", "radiusPct": 11 },
-          { "id": "m3", "label": "Mặt trăng định hình", "kind": "moon", "color": "#CBD5E1", "radiusPct": 10 },
-          { "id": "m4", "label": "Vành đai Sao Thổ", "kind": "ringed-planet", "color": "#4CC9F0", "radiusPct": 13 }
+          { "id": "m3", "label": "Quỹ đạo phẳng hóa", "kind": "moon", "color": "#CBD5E1", "radiusPct": 10 },
+          { "id": "m4", "label": "Chăn cừu & Enceladus", "kind": "ringed-planet", "color": "#4CC9F0", "radiusPct": 13 }
         ]
       }
     }
