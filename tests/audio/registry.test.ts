@@ -26,6 +26,38 @@ test('registered contact sounds cover all motions and have measured WAV duration
   assert.ok(audio.voices.some((voice) => voice.id === DEFAULT_VOICE));
 });
 
+test('calm-pulse-bgm is registered with a matching stereo PCM WAV', () => {
+  const audio = AudioRegistrySchema.parse(JSON.parse(fs.readFileSync('assets/audio.registry.json', 'utf8')));
+  const asset = audio.bgm.find(({ id }) => id === 'calm-pulse-bgm');
+  assert.ok(asset, 'calm-pulse-bgm must be registered');
+  const wav = fs.readFileSync(asset.preview);
+
+  assert.ok(wav.length >= 44, 'WAV must contain a complete PCM header');
+  assert.equal(wav.toString('ascii', 0, 4), 'RIFF');
+  assert.equal(wav.readUInt32LE(4), wav.length - 8);
+  assert.equal(wav.toString('ascii', 8, 12), 'WAVE');
+  assert.equal(wav.toString('ascii', 12, 16), 'fmt ');
+  assert.equal(wav.readUInt32LE(16), 16);
+  assert.equal(wav.readUInt16LE(20), 1, 'WAV must use integer PCM');
+
+  const channels = wav.readUInt16LE(22);
+  const sampleRate = wav.readUInt32LE(24);
+  const byteRate = wav.readUInt32LE(28);
+  const blockAlign = wav.readUInt16LE(32);
+  const bitsPerSample = wav.readUInt16LE(34);
+  assert.equal(channels, 2);
+  assert.equal(sampleRate, 48_000);
+  assert.equal(bitsPerSample, 16);
+  assert.equal(blockAlign, channels * bitsPerSample / 8);
+  assert.equal(byteRate, sampleRate * blockAlign);
+
+  assert.equal(wav.toString('ascii', 36, 40), 'data');
+  const dataBytes = wav.readUInt32LE(40);
+  assert.equal(dataBytes, wav.length - 44);
+  assert.equal(dataBytes % blockAlign, 0);
+  assert.equal(dataBytes * 1000 / byteRate, asset.durationMs);
+});
+
 test('text normalization preserves accents and Vietnamese multi-syllable spelling', () => {
   assert.equal(normalizeText(`  ${'Đà Nẵng'.normalize('NFD')}\r\n Nguyễn\tThị Ánh! `), 'Đà Nẵng Nguyễn Thị Ánh!');
 });
