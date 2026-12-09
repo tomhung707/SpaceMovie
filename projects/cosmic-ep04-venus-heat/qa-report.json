@@ -1,0 +1,247 @@
+{
+  "schemaVersion": "1.0",
+  "rubric": "space-explainer-v3",
+  "briefId": "cosmic-ep04-venus-heat",
+  "automatedChecks": {
+    "schemaVersion": "1.0",
+    "briefId": "cosmic-ep04-venus-heat",
+    "timingSource": "aligned-vo",
+    "overallStatus": "PASS",
+    "checks": [
+      {
+        "id": "assets-and-licenses",
+        "label": "Asset Registry & License Gate",
+        "status": "pass",
+        "details": [
+          "All referenced styles, characters, rigs, backgrounds, motions, expressions, and SFX exist with valid licenses."
+        ]
+      },
+      {
+        "id": "timeline-integrity",
+        "label": "Timeline Schema & Timing Authority",
+        "status": "pass",
+        "details": [
+          "Timeline schema, single 30fps timebase, and aligned-vo authority verified."
+        ]
+      },
+      {
+        "id": "frames-and-transitions",
+        "label": "Frame & Transition Boundaries",
+        "status": "pass",
+        "details": [
+          "Verified 6 shots and transition overlaps cleanly."
+        ]
+      },
+      {
+        "id": "caption-safe-zone",
+        "label": "Mobile-Safe Caption Zone & Contrast",
+        "status": "pass",
+        "details": [
+          "Font 54px, outline 8px, contrast 18.22/9.63 inside mobile-safe box (left:90, right:90, bottom:285)."
+        ]
+      },
+      {
+        "id": "sfx-timing",
+        "label": "SFX Timing & Contact Coverage",
+        "status": "pass",
+        "details": [
+          "Verified 6 SFX cues within timeline bounds and matching motion contacts."
+        ]
+      }
+    ],
+    "benchmarks": {
+      "compileTimeMs": 0,
+      "shotCount": 6,
+      "totalFrames": 1225,
+      "totalDurationSec": 40.83,
+      "avgShotSec": 6.8,
+      "transitionCount": 3,
+      "captionTokenCount": 151,
+      "sfxCueCount": 6
+    }
+  },
+  "explainerChecks": [
+    {
+      "id": "hook-and-causal-chain",
+      "label": "3-Second Hook & Cause-Effect Narrative Flow",
+      "status": "pass",
+      "details": [
+        "Hook opens cleanly at 67ms; all 6 shots declare narrativePurpose."
+      ]
+    },
+    {
+      "id": "science-claim-coverage",
+      "label": "Bidirectional Science Claim Coverage & Source Grounding",
+      "status": "pass",
+      "details": [
+        "100% bidirectional claim coverage across 4 verified claims and 2 HTTP-200 canonical sources."
+      ]
+    },
+    {
+      "id": "on-screen-numbers-and-sources",
+      "label": "On-Screen Quantitative Grounding & Multiplier Guard",
+      "status": "pass",
+      "details": [
+        "Every on-screen numeric figure and comparison factor traces to verified claims/sources or explicit arbitrary-illustration notes."
+      ]
+    },
+    {
+      "id": "semantic-template-fitness",
+      "label": "Semantic Template Fitness & Visual-to-Narration Match",
+      "status": "pass",
+      "details": [
+        "All templates match physical/scientific semantics cleanly (no cutaway black holes, no orbital event-horizon misuse, no unexplained symbols)."
+      ]
+    },
+    {
+      "id": "no-placeholder-or-debug-labels",
+      "label": "Zero Placeholder or Debug Labels",
+      "status": "pass",
+      "details": [
+        "No TODO/TBD/FIXME/DEBUG/placeholder/NaN/undefined strings found in brief or scene specs."
+      ]
+    },
+    {
+      "id": "vertical-composition-and-safe-zone",
+      "label": "Native Vertical Layouts, Diversity & YouTube Shorts Safe Zone",
+      "status": "pass",
+      "details": [
+        "Uses 5 distinct native vertical layouts (full-bleed-hero, immersive-diagram, vertical-flow, cinematic-data, split-comparison) with zero boxed-legacy fallback."
+      ]
+    },
+    {
+      "id": "caption-pages-safe-zone",
+      "label": "Page-Level Caption Safe Zone & Sync Continuity",
+      "status": "pass",
+      "details": [
+        "Verified 32 rendered karaoke pages cleanly (max 37 chars/page <= 46)."
+      ]
+    },
+    {
+      "id": "pronunciation-and-sync",
+      "label": "Vietnamese Pronunciation Map & Forced Alignment Integrity",
+      "status": "pass",
+      "details": [
+        "All foreign/scientific tokens have registered Vietnamese pronunciations and aligned captions."
+      ]
+    },
+    {
+      "id": "pacing-and-dead-air",
+      "label": "Semantic Beat Pacing & Dead Air Audit",
+      "status": "warn",
+      "details": [
+        "Shot s04_venus_greenhouse exceeds 8.5s (9.20s); consider splitting beat."
+      ]
+    }
+  ],
+  "overallStatus": "PASS_WITH_WARNINGS",
+  "claimCoveragePct": 100,
+  "unsourcedClaims": [],
+  "pacingReport": {
+    "schemaVersion": "1.0",
+    "briefId": "cosmic-ep04-venus-heat",
+    "totalDurationSec": 40.83,
+    "shotCount": 6,
+    "avgBeatSec": 6.9,
+    "maxBeatSec": 9.2,
+    "minBeatSec": 4.47,
+    "deadAirShotIds": [],
+    "beats": [
+      {
+        "shotId": "s01_hook",
+        "template": "starfield-hook",
+        "layout": "full-bleed-hero",
+        "durationSec": 4.47,
+        "spokenStartMs": 107,
+        "spokenEndMs": 4267,
+        "leadingSilenceMs": 107,
+        "trailingSilenceMs": 200,
+        "hasDeadAir": false,
+        "captionTokens": 16,
+        "captionPageCount": 4,
+        "maxPageChars": 27
+      },
+      {
+        "shotId": "s02_distance_compare",
+        "template": "orbit-diagram",
+        "layout": "immersive-diagram",
+        "durationSec": 5.23,
+        "spokenStartMs": 107,
+        "spokenEndMs": 5027,
+        "leadingSilenceMs": 107,
+        "trailingSilenceMs": 206,
+        "hasDeadAir": false,
+        "captionTokens": 22,
+        "captionPageCount": 4,
+        "maxPageChars": 25
+      },
+      {
+        "shotId": "s03_mercury_escape",
+        "template": "boundary-crossing",
+        "layout": "vertical-flow",
+        "durationSec": 8.03,
+        "spokenStartMs": 107,
+        "spokenEndMs": 7827,
+        "leadingSilenceMs": 107,
+        "trailingSilenceMs": 206,
+        "hasDeadAir": false,
+        "captionTokens": 30,
+        "captionPageCount": 6,
+        "maxPageChars": 31
+      },
+      {
+        "shotId": "s04_venus_greenhouse",
+        "template": "boundary-crossing",
+        "layout": "immersive-diagram",
+        "durationSec": 9.2,
+        "spokenStartMs": 107,
+        "spokenEndMs": 9007,
+        "leadingSilenceMs": 107,
+        "trailingSilenceMs": 193,
+        "hasDeadAir": false,
+        "captionTokens": 31,
+        "captionPageCount": 7,
+        "maxPageChars": 30
+      },
+      {
+        "shotId": "s05_surface_heat",
+        "template": "fact-callout",
+        "layout": "cinematic-data",
+        "durationSec": 6.53,
+        "spokenStartMs": 107,
+        "spokenEndMs": 6327,
+        "leadingSilenceMs": 107,
+        "trailingSilenceMs": 206,
+        "hasDeadAir": false,
+        "captionTokens": 22,
+        "captionPageCount": 5,
+        "maxPageChars": 31
+      },
+      {
+        "shotId": "s06_payoff",
+        "template": "scale-compare",
+        "layout": "split-comparison",
+        "durationSec": 7.97,
+        "spokenStartMs": 140,
+        "spokenEndMs": 7660,
+        "leadingSilenceMs": 140,
+        "trailingSilenceMs": 307,
+        "hasDeadAir": false,
+        "captionTokens": 30,
+        "captionPageCount": 6,
+        "maxPageChars": 37
+      }
+    ]
+  },
+  "aiReview": {
+    "status": "pending",
+    "disclaimer": "Automated safe-zone, schema, and semantic ledger checks pass deterministically, but do not substitute for AI visual inspection or human approval.",
+    "notes": []
+  },
+  "humanApproval": {
+    "status": "pending",
+    "approvedBy": null,
+    "approvedAt": null,
+    "notes": "Awaiting human review of preview video and Review Bundle ZIP."
+  }
+}

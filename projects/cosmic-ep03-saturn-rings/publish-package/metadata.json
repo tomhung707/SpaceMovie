@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-ep03-saturn-rings",
+  "title": "Tại sao Sao Thổ lại có vành đai?",
+  "language": "vi",
+  "format": "youtube-shorts-9x16",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationSec": 39.37,
+  "hashtags": [
+    "#kienthucvutru",
+    "#khoahoc",
+    "#thienvan",
+    "#shorts",
+    "#saotho"
+  ],
+  "description": "Tại sao Sao Thổ lại có vành đai?\n\nVành đai rực rỡ quanh Sao Thổ thực chất là gì và những cơ chế nào đã tạo nên, duy trì nó?\n\nNguồn tham khảo khoa học:\n- NASA Science — Saturn Facts: https://science.nasa.gov/saturn/facts/\n- NASA Science — Enceladus: Saturn's Icy Moon: https://science.nasa.gov/saturn/moons/enceladus/\n\n#kienthucvutru #khoahoc #thienvan #shorts #saotho",
+  "sources": [
+    {
+      "id": "SRC-NASA-SATURN",
+      "publisher": "NASA Science",
+      "title": "Saturn Facts",
+      "url": "https://science.nasa.gov/saturn/facts/"
+    },
+    {
+      "id": "SRC-NASA-ENCELADUS",
+      "publisher": "NASA Science",
+      "title": "Enceladus: Saturn's Icy Moon",
+      "url": "https://science.nasa.gov/saturn/moons/enceladus/"
+    }
+  ],
+  "creditsAndLicenses": {
+    "stylePack": {
+      "id": "cosmic-explainer-v1",
+      "license": "ORIGINAL-INTERNAL",
+      "source": "animation-studio-original:phase8a-reference-study"
+    },
+    "voice": [
+      "narrator-vi-explainer"
+    ],
+    "audioAssets": [
+      {
+        "id": "deep-space-bed",
+        "license": "ORIGINAL-INTERNAL",
+        "origin": "scripts/audio/make_cosmic_assets.py"
+      },
+      {
+        "id": "cosmic-curiosity-bed",
+        "license": "ORIGINAL-INTERNAL",
+        "origin": "scripts/audio/make_cosmic_assets.py"
+      },
+      {
+        "id": "cosmic-whoosh",
+        "license": "ORIGINAL-INTERNAL",
+        "origin": "scripts/audio/make_cosmic_assets.py"
+      },
+      {
+        "id": "cosmic-pop",
+        "license": "ORIGINAL-INTERNAL",
+        "origin": "scripts/audio/make_cosmic_assets.py"
+      },
+      {
+        "id": "cosmic-impact-soft",
+        "license": "ORIGINAL-INTERNAL",
+        "origin": "scripts/audio/make_cosmic_assets.py"
+      },
+      {
+        "id": "cosmic-orbit-chime",
+        "license": "ORIGINAL-INTERNAL",
+        "origin": "scripts/audio/make_cosmic_assets.py"
+      },
+      {
+        "id": "cosmic-scale-ping",
+        "license": "ORIGINAL-INTERNAL",
+        "origin": "scripts/audio/make_cosmic_assets.py"
+      }
+    ]
+  },
+  "files": {
+    "subtitlesSrt": "projects/cosmic-ep03-saturn-rings/publish-package/subtitles.srt",
+    "descriptionTxt": "projects/cosmic-ep03-saturn-rings/publish-package/description.txt",
+    "creditsMd": "projects/cosmic-ep03-saturn-rings/publish-package/credits-and-licenses.md",
+    "masterVideo": null
+  },
+  "autoUpload": false,
+  "humanApprovalStatus": "pending",
+  "masterRenderApproved": false
+}

@@ -2,7 +2,7 @@
   "schemaVersion": "1.0",
   "briefId": "cosmic-ep02-black-hole",
   "okForProduction": true,
-  "reusedCount": 18,
+  "reusedCount": 17,
   "variantCandidateCount": 0,
   "missingCount": 0,
   "licenseBlockedCount": 0,
@@ -88,18 +88,10 @@
       "reason": "Matched verified asset in project registry."
     },
     {
-      "kind": "background",
-      "requestedId": "solar-orbit",
-      "action": "reuse-exact",
-      "resolvedId": "solar-orbit",
-      "license": "ORIGINAL-INTERNAL",
-      "reason": "Matched verified asset in project registry."
-    },
-    {
       "kind": "motion",
-      "requestedId": "orbit",
+      "requestedId": "trajectory",
       "action": "reuse-exact",
-      "resolvedId": "orbit",
+      "resolvedId": "trajectory",
       "license": "ORIGINAL-INTERNAL",
       "reason": "Matched verified asset in project registry."
     },
@@ -108,14 +100,6 @@
       "requestedId": "cosmic-orbit-chime",
       "action": "reuse-exact",
       "resolvedId": "cosmic-orbit-chime",
-      "license": "ORIGINAL-INTERNAL",
-      "reason": "Matched verified asset in project registry."
-    },
-    {
-      "kind": "motion",
-      "requestedId": "trajectory",
-      "action": "reuse-exact",
-      "resolvedId": "trajectory",
       "license": "ORIGINAL-INTERNAL",
       "reason": "Matched verified asset in project registry."
     },
@@ -148,6 +132,14 @@
       "requestedId": "cosmic-pop",
       "action": "reuse-exact",
       "resolvedId": "cosmic-pop",
+      "license": "ORIGINAL-INTERNAL",
+      "reason": "Matched verified asset in project registry."
+    },
+    {
+      "kind": "motion",
+      "requestedId": "orbit",
+      "action": "reuse-exact",
+      "resolvedId": "orbit",
       "license": "ORIGINAL-INTERNAL",
       "reason": "Matched verified asset in project registry."
     }

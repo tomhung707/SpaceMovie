@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-ep03-saturn-rings",
+  "status": "awaiting-approval",
+  "updatedAt": "2026-12-09T18:00:49.858Z",
+  "heartbeatAt": "2026-12-09T18:00:49.858Z",
+  "lastError": null,
+  "stages": {
+    "validate": {
+      "status": "completed",
+      "inputHash": "3bebb32998399a6f38d94aa63c8649533b73041210ce8ecb495b271ac16b97d4",
+      "completedAt": "2026-12-09T17:52:23.347Z",
+      "wallMs": 184,
+      "cacheStatus": "miss",
+      "outputs": [
+        "projects/cosmic-ep03-saturn-rings/brief.json",
+        "projects/cosmic-ep03-saturn-rings/source-ledger.json",
+        "projects/cosmic-ep03-saturn-rings/claim-ledger.json"
+      ]
+    },
+    "asset-plan": {
+      "status": "completed",
+      "inputHash": "019998b843d191e659d113c55a5dea19666a905b79858537f31c31aa0f9a8bad",
+      "completedAt": "2026-12-09T17:52:23.371Z",
+      "wallMs": 3,
+      "cacheStatus": "miss",
+      "outputs": [
+        "projects/cosmic-ep03-saturn-rings/asset-resolution.json",
+        "projects/cosmic-ep03-saturn-rings/asset-plan.json"
+      ]
+    },
+    "speech": {
+      "status": "completed",
+      "inputHash": "de262c306cd515b80d3a9cccfa72313fb65d3b6e9d2cce022abdfa6f7702cf4a",
+      "completedAt": "2026-12-09T17:54:56.570Z",
+      "wallMs": 153187,
+      "cacheStatus": "miss",
+      "outputs": [
+        "projects/cosmic-ep03-saturn-rings/vo.manifest.json"
+      ]
+    },
+    "compile": {
+      "status": "completed",
+      "inputHash": "d8ec3b03296c86d12a0b7b828f15c69398eaed74b2431a4c1cdab98a03d6a035",
+      "completedAt": "2026-12-09T17:54:56.633Z",
+      "wallMs": 38,
+      "cacheStatus": "miss",
+      "outputs": [
+        "projects/cosmic-ep03-saturn-rings/storyboard.json",
+        "projects/cosmic-ep03-saturn-rings/timeline.json"
+      ]
+    },
+    "mix": {
+      "status": "completed",
+      "inputHash": "d8ec3b03296c86d12a0b7b828f15c69398eaed74b2431a4c1cdab98a03d6a035",
+      "completedAt": "2026-12-09T17:55:10.086Z",
+      "wallMs": 13451,
+      "cacheStatus": "miss",
+      "outputs": [
+        "public/audio/cosmic-ep03-saturn-rings/master.wav",
+        "out/cosmic-ep03-saturn-rings/master-audio.m4a",
+        "out/cosmic-ep03-saturn-rings/mix-report.json",
+        "out/cosmic-ep03-saturn-rings/render-props.json",
+        "out/cosmic-ep03-saturn-rings/subtitles.srt"
+      ]
+    },
+    "qa": {
+      "status": "completed",
+      "inputHash": "e7dcf3f52e6d3464dfc3caba62e64fab4b1edda85bbd926935dd9e79cf5b3570",
+      "completedAt": "2026-12-09T17:55:10.120Z",
+      "wallMs": 10,
+      "cacheStatus": "miss",
+      "outputs": [
+        "projects/cosmic-ep03-saturn-rings/qa-report.json",
+        "projects/cosmic-ep03-saturn-rings/pacing-report.json"
+      ]
+    },
+    "preview": {
+      "status": "completed",
+      "inputHash": "4b4872f386cd6611f51222d62ab2fe3d1be1b1f655d08020c5ead482d9171f7b",
+      "completedAt": "2026-12-09T17:56:30.011Z",
+      "wallMs": 79867,
+      "cacheStatus": "miss",
+      "outputs": [
+        "out/cosmic-ep03-saturn-rings/video03-preview.mp4"
+      ]
+    },
+    "contact-sheet": {
+      "status": "completed",
+      "inputHash": "19b67fcb9952739fdbcc8f957935e2c4ca714ba2aaa679ad98202dae29cce6b2",
+      "completedAt": "2026-12-09T17:56:31.984Z",
+      "wallMs": 1959,
+      "cacheStatus": "miss",
+      "outputs": [
+        "out/cosmic-ep03-saturn-rings/video03-contact-sheet.webp"
+      ]
+    },
+    "publish-package": {
+      "status": "completed",
+      "inputHash": "0828bacfe1904a0ccc17f4c98ec6f2a96fe1f848414afb2ba2267e0de74894a5",
+      "completedAt": "2026-12-09T17:56:32.028Z",
+      "wallMs": 23,
+      "cacheStatus": "miss",
+      "outputs": [
+        "projects/cosmic-ep03-saturn-rings/publish-package/metadata.json",
+        "projects/cosmic-ep03-saturn-rings/publish-package/description.txt",
+        "projects/cosmic-ep03-saturn-rings/publish-package/credits-and-licenses.md"
+      ]
+    }
+  },
+  "approval": {
+    "status": "pending",
+    "approvedBy": null,
+    "approvedAt": null,
+    "previewHash": null,
+    "notes": "Awaiting human review of preview video."
+  }
+}

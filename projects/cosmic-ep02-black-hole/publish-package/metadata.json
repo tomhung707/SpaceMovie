@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-ep02-black-hole",
+  "title": "Nếu bạn rơi vào hố đen thì sao?",
+  "language": "vi",
+  "format": "youtube-shorts-9x16",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationSec": 46.7,
+  "hashtags": [
+    "#kienthucvutru",
+    "#khoahoc",
+    "#thienvan",
+    "#shorts",
+    "#hoden"
+  ],
+  "description": "Nếu bạn rơi vào hố đen thì sao?\n\nTrong giả định rơi tự do lý tưởng (bỏ qua đĩa bồi tụ), thời gian và cơ thể của bạn sẽ trải qua những gì theo Thuyết Tương đối rộng?\n\nNguồn tham khảo khoa học:\n- NASA Science — Black Holes: https://science.nasa.gov/universe/black-holes/\n- NASA Science — What Happens When Something Gets Too Close to a Black Hole?: https://science.nasa.gov/universe/what-happens-when-something-gets-too-close-to-a-black-hole/\n\n#kienthucvutru #khoahoc #thienvan #shorts #hoden",
+  "sources": [
+    {
+      "id": "SRC-NASA-BH",
+      "publisher": "NASA Science",
+      "title": "Black Holes",
+      "url": "https://science.nasa.gov/universe/black-holes/"
+    },
+    {
+      "id": "SRC-NASA-CLOSE-BH",
+      "publisher": "NASA Science",
+      "title": "What Happens When Something Gets Too Close to a Black Hole?",
+      "url": "https://science.nasa.gov/universe/what-happens-when-something-gets-too-close-to-a-black-hole/"
+    }
+  ],
+  "creditsAndLicenses": {
+    "stylePack": {
+      "id": "cosmic-explainer-v1",
+      "license": "ORIGINAL-INTERNAL",
+      "source": "animation-studio-original:phase8a-reference-study"
+    },
+    "voice": [
+      "narrator-vi-explainer"
+    ],
+    "audioAssets": [
+      {
+        "id": "deep-space-bed",
+        "license": "ORIGINAL-INTERNAL",
+        "origin": "scripts/audio/make_cosmic_assets.py"
+      },
+      {
+        "id": "cosmic-curiosity-bed",
+        "license": "ORIGINAL-INTERNAL",
+        "origin": "scripts/audio/make_cosmic_assets.py"
+      },
+      {
+        "id": "cosmic-whoosh",
+        "license": "ORIGINAL-INTERNAL",
+        "origin": "scripts/audio/make_cosmic_assets.py"
+      },
+      {
+        "id": "cosmic-impact-soft",
+        "license": "ORIGINAL-INTERNAL",
+        "origin": "scripts/audio/make_cosmic_assets.py"
+      },
+      {
+        "id": "cosmic-orbit-chime",
+        "license": "ORIGINAL-INTERNAL",
+        "origin": "scripts/audio/make_cosmic_assets.py"
+      },
+      {
+        "id": "cosmic-scale-ping",
+        "license": "ORIGINAL-INTERNAL",
+        "origin": "scripts/audio/make_cosmic_assets.py"
+      },
+      {
+        "id": "cosmic-pop",
+        "license": "ORIGINAL-INTERNAL",
+        "origin": "scripts/audio/make_cosmic_assets.py"
+      }
+    ]
+  },
+  "files": {
+    "subtitlesSrt": "projects/cosmic-ep02-black-hole/publish-package/subtitles.srt",
+    "descriptionTxt": "projects/cosmic-ep02-black-hole/publish-package/description.txt",
+    "creditsMd": "projects/cosmic-ep02-black-hole/publish-package/credits-and-licenses.md",
+    "masterVideo": null
+  },
+  "autoUpload": false,
+  "humanApprovalStatus": "pending",
+  "masterRenderApproved": false
+}

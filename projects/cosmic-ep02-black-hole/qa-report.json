@@ -1,12 +1,12 @@
 {
   "schemaVersion": "1.0",
-  "rubric": "space-explainer-v2",
+  "rubric": "space-explainer-v3",
   "briefId": "cosmic-ep02-black-hole",
   "automatedChecks": {
     "schemaVersion": "1.0",
     "briefId": "cosmic-ep02-black-hole",
     "timingSource": "aligned-vo",
-    "overallStatus": "PASS_WITH_WARNINGS",
+    "overallStatus": "PASS",
     "checks": [
       {
         "id": "assets-and-licenses",
@@ -35,11 +35,9 @@
       {
         "id": "caption-safe-zone",
         "label": "Mobile-Safe Caption Zone & Contrast",
-        "status": "warn",
+        "status": "pass",
         "details": [
-          "Shot s03_event_horizon has 127 caption chars (>120); consider splitting into shorter sentences for mobile-safe box.",
-          "Shot s06_mass_difference has 151 caption chars (>120); consider splitting into shorter sentences for mobile-safe box.",
-          "Shot s07_payoff has 140 caption chars (>120); consider splitting into shorter sentences for mobile-safe box."
+          "Font 54px, outline 8px, contrast 18.22/9.63 inside mobile-safe box (left:90, right:90, bottom:285)."
         ]
       },
       {
@@ -52,13 +50,13 @@
       }
     ],
     "benchmarks": {
-      "compileTimeMs": 45.41,
+      "compileTimeMs": 0,
       "shotCount": 7,
-      "totalFrames": 1094,
-      "totalDurationSec": 36.47,
-      "avgShotSec": 5.21,
+      "totalFrames": 1401,
+      "totalDurationSec": 46.7,
+      "avgShotSec": 6.67,
       "transitionCount": 4,
-      "captionTokenCount": 140,
+      "captionTokenCount": 186,
       "sfxCueCount": 8
     }
   },
@@ -73,18 +71,34 @@
     },
     {
       "id": "science-claim-coverage",
-      "label": "Science Claim Coverage & Source Ledger Grounding",
+      "label": "Bidirectional Science Claim Coverage & Source Grounding",
       "status": "pass",
       "details": [
-        "100% shot claim coverage across 6 verified claims and 2 HTTP-200 canonical sources; 0 unsourced quantitative claims."
+        "100% bidirectional claim coverage across 6 verified claims and 2 HTTP-200 canonical sources."
       ]
     },
     {
-      "id": "visual-narration-match",
-      "label": "Visual-to-Narration Match & Non-To-Scale Disclaimers",
+      "id": "on-screen-numbers-and-sources",
+      "label": "On-Screen Quantitative Grounding & Multiplier Guard",
       "status": "pass",
       "details": [
-        "Moon reflection, orbital tangent, hydrothermal seafloor ecosystem, and scale disclaimers all match narration cleanly."
+        "Every on-screen numeric figure and comparison factor traces to verified claims/sources or explicit arbitrary-illustration notes."
+      ]
+    },
+    {
+      "id": "semantic-template-fitness",
+      "label": "Semantic Template Fitness & Visual-to-Narration Match",
+      "status": "pass",
+      "details": [
+        "All templates match physical/scientific semantics cleanly (no cutaway black holes, no orbital event-horizon misuse, no unexplained symbols)."
+      ]
+    },
+    {
+      "id": "no-placeholder-or-debug-labels",
+      "label": "Zero Placeholder or Debug Labels",
+      "status": "pass",
+      "details": [
+        "No TODO/TBD/FIXME/DEBUG/placeholder/NaN/undefined strings found in brief or scene specs."
       ]
     },
     {
@@ -96,38 +110,56 @@
       ]
     },
     {
+      "id": "caption-pages-safe-zone",
+      "label": "Page-Level Caption Safe Zone & Sync Continuity",
+      "status": "pass",
+      "details": [
+        "Verified 36 rendered karaoke pages cleanly (max 33 chars/page <= 46)."
+      ]
+    },
+    {
+      "id": "pronunciation-and-sync",
+      "label": "Vietnamese Pronunciation Map & Forced Alignment Integrity",
+      "status": "pass",
+      "details": [
+        "All foreign/scientific tokens have registered Vietnamese pronunciations and aligned captions."
+      ]
+    },
+    {
       "id": "pacing-and-dead-air",
       "label": "Semantic Beat Pacing & Dead Air Audit",
       "status": "pass",
       "details": [
-        "Zero dead air across 7 shots; beat range 3.47s-7.37s (avg 5.33s)."
+        "Zero dead air across 7 shots; beat range 4.8s-8.23s (avg 6.79s)."
       ]
     }
   ],
-  "overallStatus": "PASS_WITH_WARNINGS",
+  "overallStatus": "PASS",
   "claimCoveragePct": 100,
   "unsourcedClaims": [],
   "pacingReport": {
     "schemaVersion": "1.0",
     "briefId": "cosmic-ep02-black-hole",
-    "totalDurationSec": 36.47,
+    "totalDurationSec": 46.7,
     "shotCount": 7,
-    "avgBeatSec": 5.33,
-    "maxBeatSec": 7.37,
-    "minBeatSec": 3.47,
+    "avgBeatSec": 6.79,
+    "maxBeatSec": 8.23,
+    "minBeatSec": 4.8,
     "deadAirShotIds": [],
     "beats": [
       {
         "shotId": "s01_hook",
         "template": "starfield-hook",
         "layout": "full-bleed-hero",
-        "durationSec": 4.7,
+        "durationSec": 7.47,
         "spokenStartMs": 107,
-        "spokenEndMs": 4487,
+        "spokenEndMs": 7247,
         "leadingSilenceMs": 107,
-        "trailingSilenceMs": 213,
+        "trailingSilenceMs": 220,
         "hasDeadAir": false,
-        "captionTokens": 20
+        "captionTokens": 31,
+        "captionPageCount": 5,
+        "maxPageChars": 29
       },
       {
         "shotId": "s02_gravity_warp",
@@ -139,74 +171,91 @@
         "leadingSilenceMs": 107,
         "trailingSilenceMs": 213,
         "hasDeadAir": false,
-        "captionTokens": 19
+        "captionTokens": 19,
+        "captionPageCount": 4,
+        "maxPageChars": 32
       },
       {
         "shotId": "s03_event_horizon",
-        "template": "orbit-diagram",
-        "layout": "immersive-diagram",
-        "durationSec": 5.37,
+        "template": "boundary-crossing",
+        "layout": "vertical-flow",
+        "durationSec": 6.27,
         "spokenStartMs": 107,
-        "spokenEndMs": 5147,
+        "spokenEndMs": 6067,
         "leadingSilenceMs": 107,
-        "trailingSilenceMs": 220,
+        "trailingSilenceMs": 200,
         "hasDeadAir": false,
-        "captionTokens": 22
+        "captionTokens": 26,
+        "captionPageCount": 5,
+        "maxPageChars": 33
       },
       {
         "shotId": "s04_time_dilation",
-        "template": "light-travel",
-        "layout": "vertical-flow",
-        "durationSec": 3.47,
+        "template": "dual-clock",
+        "layout": "split-comparison",
+        "durationSec": 6.53,
         "spokenStartMs": 107,
-        "spokenEndMs": 3247,
+        "spokenEndMs": 6327,
         "leadingSilenceMs": 107,
-        "trailingSilenceMs": 220,
+        "trailingSilenceMs": 206,
         "hasDeadAir": false,
-        "captionTokens": 14
+        "captionTokens": 26,
+        "captionPageCount": 5,
+        "maxPageChars": 32
       },
       {
         "shotId": "s05_tidal_stretch",
-        "template": "scale-compare",
-        "layout": "split-comparison",
-        "durationSec": 5.57,
+        "template": "tidal-deformation",
+        "layout": "immersive-diagram",
+        "durationSec": 6.57,
         "spokenStartMs": 107,
-        "spokenEndMs": 5347,
+        "spokenEndMs": 6347,
         "leadingSilenceMs": 107,
         "trailingSilenceMs": 220,
         "hasDeadAir": false,
-        "captionTokens": 16
+        "captionTokens": 23,
+        "captionPageCount": 5,
+        "maxPageChars": 28
       },
       {
         "shotId": "s06_mass_difference",
-        "template": "cutaway-layers",
-        "layout": "vertical-flow",
-        "durationSec": 7.37,
+        "template": "scale-compare",
+        "layout": "split-comparison",
+        "durationSec": 8.23,
         "spokenStartMs": 107,
-        "spokenEndMs": 7147,
+        "spokenEndMs": 8027,
         "leadingSilenceMs": 107,
-        "trailingSilenceMs": 220,
+        "trailingSilenceMs": 206,
         "hasDeadAir": false,
-        "captionTokens": 26
+        "captionTokens": 29,
+        "captionPageCount": 6,
+        "maxPageChars": 32
       },
       {
         "shotId": "s07_payoff",
         "template": "timeline-sweep",
         "layout": "cinematic-data",
-        "durationSec": 6,
-        "spokenStartMs": 140,
-        "spokenEndMs": 5680,
-        "leadingSilenceMs": 140,
-        "trailingSilenceMs": 320,
+        "durationSec": 7.63,
+        "spokenStartMs": 100,
+        "spokenEndMs": 7320,
+        "leadingSilenceMs": 100,
+        "trailingSilenceMs": 313,
         "hasDeadAir": false,
-        "captionTokens": 23
+        "captionTokens": 32,
+        "captionPageCount": 6,
+        "maxPageChars": 32
       }
     ]
+  },
+  "aiReview": {
+    "status": "pending",
+    "disclaimer": "Automated safe-zone, schema, and semantic ledger checks pass deterministically, but do not substitute for AI visual inspection or human approval.",
+    "notes": []
   },
   "humanApproval": {
     "status": "pending",
     "approvedBy": null,
     "approvedAt": null,
-    "notes": "Awaiting human review of V2 540x960 preview and phase8b-cosmic-pilot-review.zip."
+    "notes": "Awaiting human review of preview video and Review Bundle ZIP."
   }
 }
