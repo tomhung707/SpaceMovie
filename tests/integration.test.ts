@@ -24,8 +24,9 @@ const visualRegistry = VisualRegistrySchema.parse(readJson('assets/visual.regist
 const audioRegistry = AudioRegistrySchema.parse(readJson('assets/audio.registry.json'));
 
 test('Gate 3: two unrelated 60s shorts in same integrated style compile and pass QA without runtime edits', () => {
-  assert.equal(listStylePacks().length, 3);
+  assert.equal(listStylePacks().length, 4);
   assert.equal(getStylePack('paper-cutout-v1').dimension, '2.5d');
+  assert.equal(getStylePack('cosmic-explainer-v1').renderer, 'svg-cosmic');
 
   const shortAInput = {
     schemaVersion: '1.0',
