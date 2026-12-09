@@ -84,7 +84,7 @@ export const InventoryItemMemorySchema = z.object({
 });
 
 export const EpisodeSummaryMemorySchema = z.object({
-  episodeNumber: z.number().int().positive(),
+  episodeNumber: z.number().int().nonnegative(),
   episodeId: z.string().min(1),
   title: z.string().min(1),
   logline: z.string().min(1),

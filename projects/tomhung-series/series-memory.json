@@ -1,0 +1,265 @@
+{
+  "schemaVersion": "1.0",
+  "seriesId": "tomhung-series",
+  "seriesTitle": "TomHưng — Biên niên sử Khói Sương & Đèn Dầu",
+  "updatedAt": "2026-12-09T14:00:00+07:00",
+  "protagonist": {
+    "characterId": "tomhung-v1",
+    "lockVersion": "1.0.0",
+    "voiceId": "voice-tomhung",
+    "displayName": "TomHưng",
+    "locked": true,
+    "characterBibleRef": "docs/CHARACTER_BIBLE_TOMHUNG.md",
+    "conceptReference": "docs/references/tomhung-concept.jpg",
+    "spriteSpecSummary": {
+      "frameWidth": 64,
+      "frameHeight": 96,
+      "directions": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "three-quarter-left",
+        "three-quarter-right"
+      ],
+      "hoodVariants": ["down", "up"],
+      "requiredExpressions": [
+        "happy",
+        "sad",
+        "scared",
+        "surprised",
+        "suspicious",
+        "determined"
+      ]
+    },
+    "immutableTraits": [
+      "Tóc nâu đen hơi rối",
+      "Áo choàng xanh teal viền hoa văn vàng và họa tiết thoi sau lưng",
+      "Khăn quàng vàng có tua rua",
+      "Quần tối màu, áo sơ mi yến mạch xắn tay, ủng da nâu buộc dây",
+      "Túi da đeo chéo bên hông",
+      "La bàn đồng chữ T, đèn dầu cổ và sổ ghi chép"
+    ],
+    "palette": {
+      "cloakTeal": "#254A54",
+      "scarfGold": "#D79D3B",
+      "hairBrown": "#3D2B22",
+      "skinWarm": "#DFB189",
+      "shirtOatmeal": "#DAC8AD",
+      "trousersDark": "#3C3534",
+      "leatherBrown": "#6B452C",
+      "brassCompass": "#C99742"
+    },
+    "signatureGear": [
+      "lantern",
+      "compass",
+      "book"
+    ]
+  },
+  "worldRules": [
+    {
+      "id": "rule-lantern-covenant",
+      "rule": "Ánh lửa đèn dầu xua tan màn sương mê cổ; những ngôi làng sợ ký ức cũ thường đặt lệ tắt đèn sau nửa đêm.",
+      "status": "approved-canon",
+      "introducedEpisode": "pilot-lantern-village",
+      "tags": ["lantern", "fog", "village"]
+    },
+    {
+      "id": "rule-brass-compass",
+      "rule": "La bàn đồng khắc chữ T của TomHưng rung nhẹ và lệch kim khi tiếp cận di vật mang ký ức phong ấn.",
+      "status": "approved-canon",
+      "tags": ["compass", "relic", "mystery"]
+    },
+    {
+      "id": "rule-grounded-folk-mystery",
+      "rule": "Mọi bí ẩn bắt nguồn từ lựa chọn và ký ức con người; luôn có manh mối vật lý để suy luận.",
+      "status": "approved-canon",
+      "tags": ["mystery", "story"]
+    }
+  ],
+  "locations": [
+    {
+      "id": "misty-forest",
+      "backgroundId": "forest",
+      "name": "Rừng thông ngoài thung lũng",
+      "summary": "Con đường đất ẩm và sương đêm nối giữa các làng cổ.",
+      "status": "approved-canon",
+      "knownSecrets": ["Lối mòn đá dẫn về các di tích trước khi có biển chỉ dẫn mới."],
+      "tags": ["forest", "travel", "fog"]
+    },
+    {
+      "id": "lantern-village-lane",
+      "backgroundId": "ancient-village",
+      "name": "Làng Không Đèn",
+      "summary": "Ngôi làng đá cuội cổ từng giữ lệ tắt hết đèn ngoài hiên sau canh ba.",
+      "status": "approved-canon",
+      "knownSecrets": ["Ánh đèn đầu tiên được thắp lại đã giải tỏa nỗi sợ bóng tối sau nhiều thập kỷ."],
+      "tags": ["village", "lantern", "pilot"]
+    },
+    {
+      "id": "wayfarer-inn",
+      "backgroundId": "inn",
+      "name": "Quán trọ Cổ Bên Đường",
+      "summary": "Quán trọ gỗ ấm ánh lửa lò sưởi, nơi lưu giữ sổ ghi chép lữ khách và tin đồn khắp thung lũng.",
+      "status": "approved-canon",
+      "knownSecrets": ["Dưới nền ván cạnh lò sưởi còn dấu hộc khóa cũ lưu danh sách khách qua đèo."],
+      "tags": ["inn", "lantern", "book"]
+    },
+    {
+      "id": "shrine-ruins",
+      "backgroundId": "ancient-ruins",
+      "name": "Di tích Đá Rêu",
+      "summary": "Bệ đá cổ ẩn giữa rừng sâu với những ký tự khắc giống họa tiết trên la bàn đồng.",
+      "status": "approved-canon",
+      "knownSecrets": ["Nơi cất chiếc rương kỷ vật chứa chìa khóa dẫn đường."],
+      "tags": ["ruins", "compass", "key"]
+    }
+  ],
+  "characters": [
+    {
+      "id": "tomhung-v1",
+      "displayName": "TomHưng",
+      "archetypeOrId": "tomhung-v1",
+      "role": "Nhân vật chính — Lữ khách giải mã bí ẩn",
+      "status": "approved-canon",
+      "traits": ["tò mò", "thông minh", "tốt bụng", "đôi khi liều lĩnh"],
+      "currentArcState": "Khởi hành hành trình mới mang theo đèn dầu, sổ tay và chiếc la bàn chữ T cũ.",
+      "developmentHistory": [
+        {
+          "episodeId": "ep00-pilot",
+          "change": "Phát hiện lệ cấm đèn dầu xuất phát từ nỗi sợ bỏ quên ký ức, củng cố niềm tin vào ánh sáng dẫn đường."
+        }
+      ],
+      "tags": ["protagonist", "lantern", "compass"]
+    },
+    {
+      "id": "gatekeeper",
+      "displayName": "Ông Gác Cổng",
+      "archetypeOrId": "gatekeeper",
+      "role": "Người giữ lệ cũ vùng ven thung lũng",
+      "status": "approved-canon",
+      "traits": ["cảnh giác", "bảo thủ", "mang nỗi day dứt cũ"],
+      "currentArcState": "Bắt đầu cởi mở sau khi bí mật chiếc rương được hé lộ.",
+      "developmentHistory": [],
+      "tags": ["village", "gate"]
+    },
+    {
+      "id": "villager",
+      "displayName": "Người Dân Làng",
+      "archetypeOrId": "villager",
+      "role": "Nhân chứng truyền thuyết địa phương",
+      "status": "approved-canon",
+      "traits": ["e dè", "thật thà"],
+      "currentArcState": "Đã dám mở cửa sổ đón ánh đèn sau nửa đêm.",
+      "developmentHistory": [],
+      "tags": ["village", "inn"]
+    },
+    {
+      "id": "mysterious",
+      "displayName": "Bóng Người Trong Sương",
+      "archetypeOrId": "mysterious",
+      "role": "Nhân chứng ẩn danh ngoài rìa sương mù",
+      "status": "approved-canon",
+      "traits": ["lặng lẽ", "khó đoán"],
+      "currentArcState": "Quan sát những người giữ đèn từ khoảng cách an toàn.",
+      "developmentHistory": [],
+      "tags": ["fog", "ruins", "mystery"]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rel-tomhung-gatekeeper",
+      "fromId": "tomhung-v1",
+      "toId": "gatekeeper",
+      "relation": "Từ đối đầu nghi kỵ chuyển sang tôn trọng lẫn nhau",
+      "trustLevel": 2,
+      "notes": "Ông Gác Cổng vẫn dè chừng khi TomHưng hỏi về những cái tên cũ trong sổ lữ khách.",
+      "status": "approved-canon"
+    }
+  ],
+  "inventory": [
+    {
+      "id": "inv-t-compass",
+      "propId": "compass",
+      "name": "La bàn đồng khắc chữ T",
+      "ownerId": "tomhung-v1",
+      "state": "active-slight-drift",
+      "significance": "Kỷ vật bí ẩn dẫn hướng về các di vật bị phong ấn.",
+      "status": "approved-canon",
+      "tags": ["compass", "mystery"]
+    },
+    {
+      "id": "inv-oil-lantern",
+      "propId": "lantern",
+      "name": "Đèn dầu đồng của TomHưng",
+      "ownerId": "tomhung-v1",
+      "state": "lit",
+      "significance": "Nguồn sáng chính soi đường và mở màn sương mê.",
+      "status": "approved-canon",
+      "tags": ["lantern"]
+    },
+    {
+      "id": "inv-field-notebook",
+      "propId": "book",
+      "name": "Sổ ghi chép hành trình",
+      "ownerId": "tomhung-v1",
+      "state": "half-filled",
+      "significance": "Lưu giữ bản phác họa các ký hiệu và tên làng đã đi qua.",
+      "status": "approved-canon",
+      "tags": ["book", "inn"]
+    },
+    {
+      "id": "inv-relic-key",
+      "propId": "key",
+      "name": "Chìa khóa đồng cổ trong rương",
+      "ownerId": "tomhung-v1",
+      "state": "kept-in-satchel",
+      "significance": "Chìa khóa cổ khắc ký tự trùng với mặt sau la bàn chữ T.",
+      "status": "approved-canon",
+      "tags": ["key", "ruins"]
+    }
+  ],
+  "previousEpisodes": [
+    {
+      "episodeNumber": 0,
+      "episodeId": "ep00-pilot",
+      "title": "Ngôi làng không được thắp đèn sau nửa đêm (Pilot)",
+      "logline": "Một lữ khách phá lệ thắp đèn đêm để vén màn bí mật lời cấm trong làng cổ.",
+      "outcome": "Mở rương kỷ vật, thắp sáng lại ngôi làng và đặt nền tảng cho chuyến đi kế tiếp.",
+      "locationIds": ["misty-forest", "lantern-village-lane", "wayfarer-inn", "shrine-ruins"],
+      "characterIds": ["gatekeeper", "villager", "mysterious"],
+      "status": "approved-canon"
+    }
+  ],
+  "unresolvedMysteries": [
+    {
+      "id": "myst-t-engraving-origin",
+      "question": "Ai là thợ rèn đã khắc chữ T lên chiếc la bàn đồng và chiếc chìa khóa cổ?",
+      "introducedEpisode": "ep00-pilot",
+      "cluesFound": ["Ký hiệu rìa sách trong quán trọ giống nét chạm trên vành la bàn."],
+      "mysteryStatus": "partially-answered",
+      "canonStatus": "approved-canon",
+      "tags": ["compass", "key", "inn"]
+    }
+  ],
+  "timeline": [
+    {
+      "order": 1,
+      "episodeId": "ep00-pilot",
+      "whenLabel": "Đêm rằm đầu thu",
+      "event": "Lệ cấm tắt đèn tại Làng Không Đèn được hóa giải.",
+      "status": "approved-canon"
+    }
+  ],
+  "unapprovedIdeas": [
+    {
+      "id": "idea-gatec-ep01",
+      "category": "episode",
+      "title": "TomHưng — Vị khách cuối cùng của quán trọ",
+      "pitch": "Bản nháp Gate C: TomHưng trú mưa tại quán trọ cổ và phát hiện tên một vị khách mất tích 12 năm trước vẫn tự hiện nét mực mới trên sổ trọ mỗi canh ba.",
+      "proposedBy": "user-roadmap-gate-c",
+      "createdAt": "2026-12-09T14:00:00+07:00",
+      "status": "draft-idea"
+    }
+  ]
+}
