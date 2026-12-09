@@ -58,6 +58,11 @@ export function buildCinematicPlan(timeline: CompiledTimeline, registry: Cinemat
   const effects = new Map(registry.sfx.map((asset) => [asset.id, asset]));
   const nextTake = new Map<string, number>();
   const loops = new Set<string>();
+  const sfxTakes = [];
+  const spokenShots = new Set(timeline.voSpans.map(({ shotId }) => shotId));
+  const scoreSilences = timeline.timingSource === 'aligned-vo'
+    ? timeline.shots.filter((shot) => !spokenShots.has(shot.id) && shot.audioCues?.ambience && !shot.audioCues.scoreMood)
+    : [];
 
   for (const vo of timeline.voSpans) {
     if (vo.track && !voiceTracks.has(vo.track)) throw new Error(`Invalid VO track on shot ${vo.shotId}: ${vo.track}`);
@@ -98,6 +103,7 @@ export function buildCinematicPlan(timeline: CompiledTimeline, registry: Cinemat
     const dryLength = Math.min(totalSamples - start, preset ? Math.min(length, assetLength) : length);
     const tail = preset ? (reverbPresets[preset].delays.at(-1) ?? 0) * masterSampleRate / 1_000 : 0;
     const end = Math.min(totalSamples, start + dryLength + tail);
+    sfxTakes.push({ cueId: cue.id, assetId: asset.id, track });
     tracks[track].push({
       filename: publicAudioPath(publicDir, asset.path),
       start, end,
@@ -121,15 +127,26 @@ export function buildCinematicPlan(timeline: CompiledTimeline, registry: Cinemat
       if (asset.loopable) loops.add(filename);
       const prior = spans[index - 1];
       const next = spans[index + 1];
-      const start = samples(span.globalStartFrame);
-      const continuesPhase = prior?.assetId === span.assetId && prior.globalEndFrame >= span.globalStartFrame;
-      if (!continuesPhase) phaseStart = start;
-      const sourceStart = start - phaseStart;
+      let startFrame = span.globalStartFrame;
+      const continuesPhase = prior?.assetId === span.assetId && prior.globalEndFrame >= startFrame;
+      if (!continuesPhase) phaseStart = samples(startFrame);
       const atTransition = next && next.globalStartFrame <= span.globalEndFrame;
       const overlap = atTransition ? Math.min(span.fadeOutFrames, next.fadeInFrames) : 0;
-      const requestedEnd = atTransition
+      let requestedEnd = atTransition
         ? Math.max(span.globalEndFrame, Math.min(next.globalEndFrame, next.globalStartFrame + overlap))
         : span.globalEndFrame + (track === 'score' ? span.fadeOutFrames : 0);
+      if (track === 'score') {
+        // A shot with authored ambience and no score can carry a dramatic music break.
+        for (const silence of scoreSilences) {
+          if (span.globalStartFrame < silence.globalStartFrame) {
+            requestedEnd = Math.min(requestedEnd, silence.globalStartFrame);
+            break;
+          }
+          startFrame = Math.max(startFrame, silence.globalEndFrame);
+        }
+      }
+      const start = samples(startFrame);
+      const sourceStart = start - phaseStart;
       const sourceSamples = Math.round(asset.durationMs * masterSampleRate / 1_000);
       const clipEnd = Math.min(samples(requestedEnd), totalSamples, loop ? Infinity : start + sourceSamples - sourceStart);
       if (clipEnd <= start) continue;
@@ -144,7 +161,7 @@ export function buildCinematicPlan(timeline: CompiledTimeline, registry: Cinemat
     }
   }
 
-  return { tracks, loops: [...loops], totalSamples, samplesPerFrame };
+  return { tracks, loops: [...loops], totalSamples, samplesPerFrame, sfxTakes };
 }
 
 export function buildTrackGraph(clips: MixClip[], start: number, end: number) {

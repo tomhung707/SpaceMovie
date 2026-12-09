@@ -201,6 +201,19 @@ test('cinematic mixer follows contact frames, crossfades beds and keeps score ph
   assert.throws(() => buildCinematicPlan(broken, registry, publicDir), /no matching shot contact/u);
 });
 
+test('an ambience-only shot without VO cuts the score tail at its first frame', () => {
+  const data = timeline();
+  const silent = data.shots[1];
+  silent.audioCues = { ambience: 'inn-hearth-ambience' };
+  silent.captions = [];
+  data.voSpans = data.voSpans.filter(({ shotId }) => shotId !== silent.id);
+  const plan = buildCinematicPlan(data, registry, publicDir);
+  assert.equal(plan.tracks.score.length, 1);
+  assert.equal(plan.tracks.score[0].end, silent.globalStartFrame * plan.samplesPerFrame);
+  assert.equal(plan.tracks.ambience.length, 2);
+  assert.equal(plan.tracks.cinematicSfx.length, 1);
+});
+
 test('surface-based variant families repeat deterministically and cycle through distinct registered takes', () => {
   const data = timeline();
   const wood = registry.sfx.find(({ id }) => id === 'footstep-wood')!;
