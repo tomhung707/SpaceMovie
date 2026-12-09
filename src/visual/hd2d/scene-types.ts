@@ -15,10 +15,12 @@ export type Actor = {
   lift: number;
   bend: number;
   gesture: number;
+  breath: number;
+  cloth: number;
+  feet: { at: Vec3; raised: boolean }[];
   expression: string;
   variant?: ShotCharacterPlacement['variant'];
   hand?: Vec3;
-  shoulder?: Vec3;
 };
 
 export type Light = { at: Vec3; color: string; power: number; radius: number };
@@ -33,7 +35,7 @@ export type Camera = {
 };
 export type Lighting = {
   sky: string; mist: string; ambient: string; fill: number; key: string; strength: number;
-  sun: Vec3; practical?: string;
+  sun: Vec3;
 };
 export type StageFrame = {
   blocks: Block[];

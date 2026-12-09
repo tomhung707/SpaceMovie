@@ -86,8 +86,11 @@ function initialShot(query: URLSearchParams, hd2d: boolean) {
     character: asset('character', visualRegistry.characters.filter(({rigId}) => rigId === rig)),
     background: asset('background', visualRegistry.backgrounds.filter(({compatibleRigs}) => compatibleRigs?.includes(rig))),
     motion: asset('motion', visualRegistry.motions.filter(({compatibleRigs}) => compatibleRigs?.includes(rig))),
-    expression: asset('expression', visualRegistry.expressions),
+    expression: asset('expression', visualRegistry.expressions.filter(({compatibleRigs}) => compatibleRigs?.includes(rig))),
+    ...(hd2d && query.get('camera') === 'insert' ? {camera:'insert' as const} : {}),
   },hd2d ? query.get('prop') ?? undefined : undefined);
+  const state = query.get('state');
+  if (hd2d && state && scene.props?.[0]) scene.props[0] = {...scene.props[0],state};
   return scene;
 }
 
@@ -284,7 +287,8 @@ export const StyleExplorerApp: React.FC = () => {
                 ['character', 'Nhân vật', characterOptions],
                 ['background', 'Bối cảnh', backgroundOptions],
                 ['motion', 'Chuyển động', motionOptions],
-                ['expression', 'Biểu cảm', visualRegistry.expressions],
+                ['expression', 'Biểu cảm', visualRegistry.expressions.filter(({compatibleRigs}) =>
+                  compatibleRigs?.some((rig) => style.compatibleRigs?.includes(rig)))],
               ] as const).map(([key, label, entries]) => (
                 <label key={key}>
                   <span>{label}</span>

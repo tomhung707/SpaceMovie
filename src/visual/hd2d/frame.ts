@@ -1,7 +1,7 @@
 import type { ShotCharacterPlacement, ShotPropPlacement } from '../../../contracts/brief.schema.ts';
 import type { Hd2dStageProps } from '../../../contracts/visual.types.ts';
 import { add, block, move, noise, rotate, type Block } from './blocks.ts';
-import { actionTiming, gaitTiming, mix, range, resolveAction, smooth } from './motion.ts';
+import { actionAnticipation, actionTiming, approachFeet, gaitTiming, mix, range, resolveAction, sampleGait } from './motion.ts';
 import { cameraAt, lightingPresets, particlesAt } from './presets.ts';
 import { makeScenery, propBlocks } from './scenery.ts';
 import type { Actor, Direction, Light, StageFrame, Vec3 } from './scene-types.ts';
@@ -47,7 +47,11 @@ export function prepareScene({ shot, visualRegistry }: Pick<Hd2dStageProps,'shot
   const target = action && (props.find(({key}) => key === action.targetPropId) ?? props.find(({asset}) => asset.id === action.targetPropId));
   const anchor = action && target?.asset.interactionAnchors?.[action.anchor];
   const kind = background?.supportedDimensions.includes('hd-2d') ? background.kind : 'ancient-village';
-  const scenery = makeScenery(kind,shot.seed);
+  const curfew = kind === 'ancient-village' && (shot.lighting === 'night' || shot.lighting === 'moonlight');
+  const payoff = shot.entryState?.includes('reawakening') || shot.entryState?.includes('warm_lantern') ||
+    props.some(({asset,state}) => asset.kind === 'window' && state === 'lit');
+  const windowState = curfew && !payoff ? 'dark' : kind === 'inn' ? 'misty' : 'lit';
+  const {parts:scenery,lights:setLights} = makeScenery(kind,shot.seed,windowState);
   const entry = kind === 'inn' && props.find(({asset}) => asset.kind === 'wooden-door');
   if (entry) {
     const partition = [
@@ -59,7 +63,7 @@ export function prepareScene({ shot, visualRegistry }: Pick<Hd2dStageProps,'shot
     ];
     scenery.push(...move(partition,entry.at));
   }
-  return { scenery, characters, props, target, anchor: anchor && vec(anchor),
+  return { scenery, setLights, windowState, characters, props, target, anchor: anchor && vec(anchor),
     route: Math.max(1, Math.abs(sceneAt('exit',[4,0,.65])[0]-sceneAt('entry',[-4,0,.65])[0])) };
 }
 
@@ -96,14 +100,21 @@ export function sampleStageFrame(props: Hd2dStageProps, scene = prepareScene(pro
   const focus = target && targetOffset ? add(target.at,targetOffset) : undefined;
   const initialFocus = target && anchor ? add(target.at,anchor) : undefined;
   const blocks: Block[] = [];
-  const lights: Light[] = [];
+  const lights: Light[] = scene.setLights.map((light,i) => ({
+    ...light,power:light.power*(1+Math.sin(elapsed*9+noise(shot.seed,i)*6.28)*.035),
+  }));
 
-  function placeProp(asset: PropAsset, at: Vec3, angle = 0, salt = 0) {
-    blocks.push(...move(propBlocks(asset.kind,angle),at));
-    if (asset.emitsLight) {
+  function placeProp(asset: PropAsset, at: Vec3, angle = 0, salt = 0, state?: string) {
+    const effective = asset.kind === 'window'
+      ? scene.windowState === 'dark' ? 'dark' : state ?? scene.windowState : state;
+    blocks.push(...move(propBlocks(asset.kind,angle,effective),at));
+    if (asset.kind === 'window' && effective === 'lit') {
+      lights.push({ at:add(at,[0,.82,.62]),color:'#FFD08C',power:5.2,radius:3.6 });
+    }
+    if (asset.emitsLight && effective !== 'dark' && effective !== 'unlit') {
       const flicker = 1 + Math.sin(elapsed*11+noise(shot.seed,salt)*6.28)*.08 + Math.sin(elapsed*23)*.035;
       lights.push({ at:add(at,vec(asset.interactionAnchors?.light ?? {x:0,y:.45,z:0})),
-        color:'#FFBA6A',power:9.5*flicker,radius:4.2 });
+        color:'#FFBA6A',power:7.6*flicker,radius:4.2 });
     }
   }
 
@@ -116,16 +127,16 @@ export function sampleStageFrame(props: Hd2dStageProps, scene = prepareScene(pro
     const strideCount = timings.end/gait.interval;
     const stride = walking ? Math.min(action === 'run' ? .88 : .65, scene.route/Math.max(1,strideCount)) : 0;
     const cycle = (localFrame-gait.first)/gait.interval;
-    const progress = cycle-Math.floor(cycle);
-    const foot = Math.floor(cycle)%2 === 0 ? 1 : -1;
-    const step = (progress-.5)*stride*foot;
-    const lift = walking ? Math.sin(progress*Math.PI)*Math.sign(foot) : 0;
+    const movement = heading[direction];
+    const feetPose = sampleGait(cycle,stride,action === 'run' ? .26 : .17);
     const travel = localFrame/gait.interval*stride;
     let at = add(start,[heading[direction][0]*travel,0,heading[direction][2]*travel]);
-    let bend = action === 'sit' ? range(localFrame,0,timings.grip) : 0;
+    const anticipation = ['reach','pick-up','open-door','shock'].includes(action)
+      ? actionAnticipation(localFrame,shot.localDurationFrames) : 0;
+    let bend = action === 'sit' ? range(localFrame,0,timings.grip) : .31*anticipation;
     let gesture = 0;
-    let shoulder: Vec3 | undefined;
     let hand: Vec3 | undefined;
+    let plantedFeet: Actor['feet'] | undefined;
 
     const pulse = range(localFrame,timings.approach,timings.grip) * (1-range(localFrame,timings.release,timings.end));
     if (action === 'turn') direction = facing[(facing.indexOf(direction)+Math.floor(t*2.99))%4];
@@ -140,18 +151,20 @@ export function sampleStageFrame(props: Hd2dStageProps, scene = prepareScene(pro
       const actorSide = start[0] <= initialFocus[0] ? -1 : 1;
       direction = actorSide < 0 ? 'right' : 'left';
       const sitting = action === 'sit';
-      const stance = sitting ? initialFocus : add(initialFocus,[actorSide*.66,0,.29]);
+      const stanceDepth = target?.asset.kind === 'book' ? .64 : target?.asset.kind === 'key' ? .45 : .29;
+      const stance = sitting ? initialFocus : add(initialFocus,[actorSide*.66,0,stanceDepth]);
       const stanceFloor: Vec3 = [stance[0],sitting ? 0 : start[1],stance[2]];
       const approach = range(localFrame,0,timings.approach);
       at = blend(start,stanceFloor,approach);
+      plantedFeet = approachFeet(start,stanceFloor,approach);
       if (sitting) {
         at = add(at,[0,Math.max(0,stance[1]-.27)*bend,0]);
         direction = 'front';
       } else {
-        bend = Math.max(0,1.04-focus[1])*.61*pulse;
-        shoulder = add(at,[-actorSide*.23,1.09-bend*.67,.13]);
+        bend += Math.max(0,1.15-focus[1])*.68*pulse;
+        const shoulder = add(at,[-actorSide*.23,1.09-bend*.67,.13]);
         const resting = add(shoulder,[-actorSide*.14,-.41,.02]);
-        const carried = add(at,[-actorSide*.51,.83,.21]);
+        const carried = add(at,[-actorSide*.51,1.00,.21]);
         const reach = range(localFrame,timings.approach,timings.grip);
         if (action === 'pick-up' || action === 'carry') {
           hand = localFrame < timings.grip ? blend(resting,focus,reach)
@@ -162,18 +175,38 @@ export function sampleStageFrame(props: Hd2dStageProps, scene = prepareScene(pro
           hand = blend(resting,focus,pulse);
         }
         if (action === 'open-door') {
-          at = add(at,[.48*range(localFrame,timings.release,timings.end),0,-.83*range(localFrame,timings.release,timings.end)]);
-          shoulder = add(at,[-actorSide*.23,1.09-bend*.67,.13]);
+          if (localFrame > timings.release) {
+            const crossed = range(localFrame,timings.release,timings.end);
+            const threshold = add(stanceFloor,[.48,0,-.83]);
+            plantedFeet = approachFeet(stanceFloor,threshold,crossed);
+            at = blend(stanceFloor,threshold,crossed);
+            hand = blend(focus,add(at,[-actorSide*.37,.68,.15]),crossed);
+          }
         }
       }
     }
     const blink = ((localFrame + Math.floor(noise(shot.seed,i)*95))%Math.round(fps*3.8))/fps;
-    const actor: Actor = { id:placement.id, asset, at, direction, action, step, lift, bend, gesture,
-      expression:blink < .095 ? 'blink' : placement.expression, variant:placement.variant, hand, shoulder };
+    const breath = Math.sin(elapsed*Math.PI*1.27+noise(shot.seed,i,6)*6.28);
+    const lagFrame = Math.max(0,localFrame-2-(i%2));
+    const lagged = walking ? Math.sin((lagFrame-gait.first)*Math.PI/gait.interval)
+      : range(lagFrame,timings.approach,timings.grip)*(1-range(lagFrame,timings.release,timings.end));
+    const cloth = .62*lagged+.18*Math.sin(lagFrame/fps*4.5+noise(shot.seed,i,4)*6.28);
+    const feet = plantedFeet ?? [0,1].map((j) => {
+      const offset = feetPose.step*(j ? 1 : -1);
+      const side = (j ? 1 : -1)*(walking || engages ? .067 : .13);
+      const across: Vec3 = Math.abs(movement[0]) > .98
+        ? [side,0,side*.55] : [side*movement[2],0,-side*movement[0]];
+      const raised = (j === feetPose.swinging && feetPose.raised > 1e-9) || (action === 'shock' && pulse > 0);
+      return {at:add(at,[movement[0]*offset+across[0],raised && action !== 'shock' ? feetPose.raised : 0,movement[2]*offset+across[2]]),raised};
+    });
+    const actor: Actor = { id:placement.id, asset, at, direction, action, step:feetPose.step, lift:feetPose.lift,
+      bend,gesture,breath,cloth,feet,expression:blink < .095 ? 'blink' : placement.expression,
+      variant:placement.variant,hand };
     const variantProp = props.visualRegistry.props.find(({id,carryable}) => carryable && id === placement.variant?.prop);
     if (variantProp && !(engages && target?.asset.id === variantProp.id)) {
       const grip = variantProp.interactionAnchors?.grip;
-      const defaultHand = add(at,[direction === 'left' ? -.51 : .51,.82,.16]);
+      const defaultHand = add(at,[direction === 'left' ? -.51 : .51,1.00-bend*.22,.17]);
+      if (!hand) actor.hand = defaultHand;
       const released = engages && action === 'place-object' && localFrame >= timings.release && focus;
       const held = hand ?? defaultHand;
       const objectAt = released ? focus : grip ? subtract(held,vec(grip)) : held;
@@ -191,14 +224,10 @@ export function sampleStageFrame(props: Hd2dStageProps, scene = prepareScene(pro
       if (attached) at = subtract(actor.hand,anchor);
     }
     const angle = prop === target && active ? doorAngle : prop.state === 'open' ? 1.37 : 0;
-    placeProp(prop.asset,at,angle);
+    placeProp(prop.asset,at,angle,0,prop.state);
   }
 
-  if (lighting.practical && lights.length === 0) {
-    lights.push({ at:add(actor.at,[1.25,1.3,.8]),color:lighting.practical,
-      power:(shot.lighting === 'candlelight' ? 8.5 : 5.2)*(1+Math.sin(elapsed*9+noise(shot.seed,0)*5)*.065),radius:5 });
-  }
-  if (vfx.includes('fire')) {
+  if (vfx.includes('fire') && scene.setLights.length === 0) {
     lights.push({at:[-2,.54,-.9],color:'#FF8B46',power:5+Math.sin(elapsed*14)*.6,radius:3.3});
   }
   const swaying = vfx.includes('wind') ? [
@@ -211,8 +240,14 @@ export function sampleStageFrame(props: Hd2dStageProps, scene = prepareScene(pro
   const initialCenter = scene.characters[actors.indexOf(actor)]?.start ?? actor.at;
   const cameraActor = shot.camera === 'wide' || shot.camera === 'static'
     ? initialCenter : actor.at;
-  const camera = cameraAt(shot.camera,t,cameraActor,focus,width/height,config.cameraFovDeg,config.cameraPitchDeg);
-  const fog = config.fogDensity*(vfx.includes('fog') ? .135 : vfx.includes('rain') ? .09 : .057);
+  const insertProp = target?.asset.kind === 'key'
+    ? scene.props.find(({asset}) => asset.kind === 'chest') ?? target
+    : target ?? scene.props.find(({asset}) => ['signpost','book','chest','key','lantern','wooden-door'].includes(asset.kind));
+  const insertHeights: Record<string,number> = {signpost:1.43,book:.12,chest:.52,key:.09,lantern:.47,'wooden-door':1.36};
+  const insertFocus = insertProp && add(insertProp.at,[0,insertHeights[insertProp.asset.kind] ?? .86,.08]);
+  const cameraFocus = shot.camera === 'insert' ? insertFocus ?? focus : focus;
+  const camera = cameraAt(shot.camera,t,cameraActor,cameraFocus,width/height,config.cameraFovDeg,config.cameraPitchDeg);
+  const fog = config.fogDensity*(vfx.includes('fog') ? .102 : vfx.includes('rain') ? .075 : .059);
   return {
     scenery:scene.scenery, blocks:[...blocks,...swaying], actors, lights, lighting, camera, fog,
     particles:particlesAt(vfx,localFrame,fps,shot.seed,profile.fogParticles,lights[0]?.at ?? [-2,.35,-.9]),

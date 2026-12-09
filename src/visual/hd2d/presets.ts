@@ -6,27 +6,27 @@ import type { Camera, Lighting, Particle, Vec3 } from './scene-types.ts';
 export const lightingPresets: Record<LightingPreset, Lighting> = {
   daylight:    { sky:'#829DA6',mist:'#A7B5AF',ambient:'#D9E5F2',fill:1.75,key:'#FFF0C9',strength:2.6,sun:[-5,8,3] },
   sunset:      { sky:'#664E68',mist:'#C48683',ambient:'#AF9BC6',fill:1.05,key:'#FFC18B',strength:3.2,sun:[-7,4,0] },
-  night:       { sky:'#101927',mist:'#384B67',ambient:'#879FD9',fill:.62,key:'#90ACF6',strength:1.55,sun:[5,7,-4],practical:'#FFC47A' },
-  lantern:     { sky:'#1C2840',mist:'#536078',ambient:'#9DAFCF',fill:.84,key:'#A2B6F6',strength:1.35,sun:[5,7,-4],practical:'#FFC078' },
-  candlelight: { sky:'#302332',mist:'#71505A',ambient:'#CBAABB',fill:.85,key:'#CAA7CC',strength:1.28,sun:[-4,5,1],practical:'#FFC284' },
-  moonlight:   { sky:'#1B2941',mist:'#536E88',ambient:'#A6BAE3',fill:1.02,key:'#B4D6FF',strength:2.05,sun:[4,8,-3] },
+  night:       { sky:'#182437',mist:'#263852',ambient:'#91A9DC',fill:.81,key:'#AAC5FF',strength:2.15,sun:[-5,8,3] },
+  lantern:     { sky:'#1C2840',mist:'#263852',ambient:'#9AACC9',fill:.78,key:'#BBCBF3',strength:1.55,sun:[-5,7,3] },
+  candlelight: { sky:'#302332',mist:'#634957',ambient:'#D3A3BA',fill:.82,key:'#F0C2AD',strength:1.35,sun:[-4,5,3] },
+  moonlight:   { sky:'#263A54',mist:'#263852',ambient:'#93ABD7',fill:.84,key:'#B2D6F1',strength:2.08,sun:[-4,8,3] },
   storm:       { sky:'#30374D',mist:'#626C87',ambient:'#A3ADC7',fill:1.2,key:'#BBC8E9',strength:1.7,sun:[-2,8,2] },
 };
 
-type Framing = [distance: number, x: number, height: number, follow: number];
+type Framing = [distance: number, x: number, height: number, follow: number, pitch: number];
 const framings: Record<CameraPreset, readonly [Framing, Framing?]> = {
-  wide:       [[15.6, 3.3, 1.54, .08]],
-  medium:     [[9.8, 1.25, 1.36, .65]],
-  'close-up': [[5.3, 1.4, 1.44, 1]],
-  insert:     [[3.4, .92, .89, 1]],
-  tracking:   [[9.4, 2.6, 1.53, .94], [9.4, 1.8, 1.53, .94]],
-  push:       [[14, 2.4, 1.57, .5], [8, 1.35, 1.38, .7]],
-  pull:       [[7.5, 1.3, 1.39, .75], [14.3, 3.4, 1.62, .26]],
-  'pan-left': [[13.2, 4.3, 1.51, .3], [13.2, -3.6, 1.51, .3]],
-  'pan-right':[[13.2, -3.6, 1.51, .3], [13.2, 4.3, 1.51, .3]],
-  reveal:     [[12.1, -6, 1.32, .32], [11.3, 3.7, 1.64, .55]],
-  ots:        [[6.9, -2.7, 1.47, .72]],
-  static:     [[11.8, 2.1, 1.45, 0]],
+  wide:       [[12.9, 1.35, 1.94, .22, 21]],
+  medium:     [[8.2, 1.25, 1.25, .72, 13]],
+  'close-up': [[4.9, .5, 1.28, 1, 10]],
+  insert:     [[2.49, .24, .89, 1, 28]],
+  tracking:   [[8.5, 1.1, 1.42, .85, 16], [8.5, .48, 1.43, .85, 15]],
+  push:       [[12.7, 2.1, 1.57, .5, 19], [6.75, .82, 1.38, .88, 12]],
+  pull:       [[6.8, .9, 1.39, .83, 12], [12.3, 2.0, 1.75, .35, 20]],
+  'pan-left': [[11.9, 3.8, 1.51, .3, 18], [11.9, -3.2, 1.51, .3, 18]],
+  'pan-right':[[11.9, -3.2, 1.51, .3, 18], [11.9, 3.8, 1.51, .3, 18]],
+  reveal:     [[11.7, -3.9, 1.52, .39, 20], [10.4, 2.6, 1.67, .55, 17]],
+  ots:        [[5.55, -2.08, 1.39, .82, 11]],
+  static:     [[11.5, 1.8, 1.55, 0, 19]],
 };
 
 export function cameraAt(
@@ -35,16 +35,17 @@ export function cameraAt(
 ): Camera {
   const [start, end = start] = framings[preset];
   const t = smooth(progress);
-  const [distance, x, height, follow] = start.map((value, i) => mix(value, end[i], t));
-  const subject = focus && (preset === 'insert' || preset === 'ots') ? focus : actor;
+  const [distance, x, height, follow, pitchDeg] = start.map((value, i) => mix(value, end[i], t));
+  const subject = focus && (preset === 'insert' || preset === 'ots') ? focus
+    : focus && preset === 'close-up' ? [mix(actor[0],focus[0],.43),actor[1],mix(actor[2],focus[2],.26)] as Vec3 : actor;
   const center = preset === 'pan-left' || preset === 'pan-right' ? (t - .5)*Math.sign(end[1]-start[1])*3 : 0;
   const target: Vec3 = [
     mix(center, subject[0] + (preset === 'ots' ? .32 : 0), follow),
-    preset === 'insert' && focus ? Math.max(.38, focus[1]) : height + subject[1],
+    preset === 'insert' && focus ? Math.max(.20, focus[1]) : height + subject[1],
     mix(-.65, subject[2], follow),
   ];
   const distanceForAspect = distance / Math.min(1, aspect * 1.34);
-  const rise = distanceForAspect * Math.tan(pitch * Math.PI/180);
+  const rise = Math.hypot(distanceForAspect,x) * Math.tan((pitchDeg+pitch-24) * Math.PI/180);
   return {
     target, eye: [target[0]+x, target[1]+rise, target[2]+distanceForAspect],
     fov, aspect, orthographic: preset === 'static',
@@ -54,7 +55,7 @@ export function cameraAt(
 
 const particleStyles: Record<VfxPreset, { count: number; size: number; color: string; opacity: number }> = {
   rain:      { count: 2, size:.11, color:'#B3CADF', opacity:.58 },
-  fog:       { count: 1, size:1.65, color:'#A7C3CA', opacity:.19 },
+  fog:       { count: .6, size:.68, color:'#263852', opacity:.10 },
   smoke:     { count: .7, size:.63, color:'#B8A4AC', opacity:.3 },
   fire:      { count: .8, size:.075, color:'#FFA656', opacity:.92 },
   dust:      { count: 1.2, size:.039, color:'#C9B797', opacity:.63 },
@@ -84,9 +85,11 @@ export function particlesAt(
         at[0] = source[0]+(a-.5)*.8+age*age*(kind === 'smoke' ? 1.7 : .45);
         at[1] = source[1]+age*(kind === 'smoke' ? 2.7 : 1.8);
         at[2] = source[2]+(b-.5)*.65;
+        if (kind === 'smoke') alpha *= .58;
         alpha *= Math.sin(age*Math.PI);
       } else if (kind === 'fog') {
-        at[1] = .18+b*.85;
+        at[1] = .04+b*.29;
+        alpha = .06+b*.04;
       } else {
         at[1] += Math.sin(phase*2)*.35;
         alpha *= .58+.42*Math.sin(phase*3)**2;

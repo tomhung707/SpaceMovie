@@ -39,8 +39,8 @@
     },
     {
       "id": "cinematic-pixel-v1",
-      "version": "1.0.0",
-      "source": "original-phase4",
+      "version": "2.0.0",
+      "source": "original-phase5",
       "license": "ORIGINAL-INTERNAL",
       "preview": "explorer.html?style=cinematic-pixel-v1",
       "compatibleRigs": [
@@ -65,8 +65,8 @@
     },
     {
       "id": "hd2d-sprite-v1",
-      "version": "1.0.0",
-      "source": "original-phase4",
+      "version": "2.0.0",
+      "source": "original-phase5",
       "license": "ORIGINAL-INTERNAL",
       "preview": "explorer.html?style=cinematic-pixel-v1",
       "compatibleRigs": [
@@ -129,8 +129,8 @@
     },
     {
       "id": "traveler",
-      "version": "1.0.0",
-      "source": "original-phase4",
+      "version": "2.0.0",
+      "source": "original-phase5",
       "license": "ORIGINAL-INTERNAL",
       "preview": "explorer.html?style=cinematic-pixel-v1&character=traveler",
       "compatibleRigs": [
@@ -145,8 +145,8 @@
         "accent": "#E7AA53"
       },
       "spriteSpec": {
-        "frameWidth": 24,
-        "frameHeight": 32,
+        "frameWidth": 64,
+        "frameHeight": 96,
         "pivot": {
           "x": 0.5,
           "y": 1
@@ -208,8 +208,8 @@
     },
     {
       "id": "villager",
-      "version": "1.0.0",
-      "source": "original-phase4",
+      "version": "2.0.0",
+      "source": "original-phase5",
       "license": "ORIGINAL-INTERNAL",
       "preview": "explorer.html?style=cinematic-pixel-v1&character=villager",
       "compatibleRigs": [
@@ -224,8 +224,8 @@
         "accent": "#E0C678"
       },
       "spriteSpec": {
-        "frameWidth": 24,
-        "frameHeight": 32,
+        "frameWidth": 64,
+        "frameHeight": 96,
         "pivot": {
           "x": 0.5,
           "y": 1
@@ -287,8 +287,8 @@
     },
     {
       "id": "gatekeeper",
-      "version": "1.0.0",
-      "source": "original-phase4",
+      "version": "2.0.0",
+      "source": "original-phase5",
       "license": "ORIGINAL-INTERNAL",
       "preview": "explorer.html?style=cinematic-pixel-v1&character=gatekeeper",
       "compatibleRigs": [
@@ -303,8 +303,8 @@
         "accent": "#D5A765"
       },
       "spriteSpec": {
-        "frameWidth": 24,
-        "frameHeight": 32,
+        "frameWidth": 64,
+        "frameHeight": 96,
         "pivot": {
           "x": 0.5,
           "y": 1
@@ -366,8 +366,8 @@
     },
     {
       "id": "mysterious",
-      "version": "1.0.0",
-      "source": "original-phase4",
+      "version": "2.0.0",
+      "source": "original-phase5",
       "license": "ORIGINAL-INTERNAL",
       "preview": "explorer.html?style=cinematic-pixel-v1&character=mysterious",
       "compatibleRigs": [
@@ -382,8 +382,8 @@
         "accent": "#AF889A"
       },
       "spriteSpec": {
-        "frameWidth": 24,
-        "frameHeight": 32,
+        "frameWidth": 64,
+        "frameHeight": 96,
         "pivot": {
           "x": 0.5,
           "y": 1
@@ -507,8 +507,8 @@
     },
     {
       "id": "ancient-village",
-      "version": "1.0.0",
-      "source": "original-phase4",
+      "version": "2.0.0",
+      "source": "original-phase5",
       "license": "ORIGINAL-INTERNAL",
       "preview": "explorer.html?style=cinematic-pixel-v1&background=ancient-village",
       "compatibleRigs": [
@@ -544,8 +544,8 @@
     },
     {
       "id": "forest",
-      "version": "1.0.0",
-      "source": "original-phase4",
+      "version": "2.0.0",
+      "source": "original-phase5",
       "license": "ORIGINAL-INTERNAL",
       "preview": "explorer.html?style=cinematic-pixel-v1&background=forest",
       "compatibleRigs": [
@@ -581,8 +581,8 @@
     },
     {
       "id": "inn",
-      "version": "1.0.0",
-      "source": "original-phase4",
+      "version": "2.0.0",
+      "source": "original-phase5",
       "license": "ORIGINAL-INTERNAL",
       "preview": "explorer.html?style=cinematic-pixel-v1&background=inn",
       "compatibleRigs": [
@@ -618,8 +618,8 @@
     },
     {
       "id": "ancient-ruins",
-      "version": "1.0.0",
-      "source": "original-phase4",
+      "version": "2.0.0",
+      "source": "original-phase5",
       "license": "ORIGINAL-INTERNAL",
       "preview": "explorer.html?style=cinematic-pixel-v1&background=ancient-ruins",
       "compatibleRigs": [
@@ -727,8 +727,8 @@
     },
     {
       "id": "run",
-      "version": "1.0.0",
-      "source": "original-phase4",
+      "version": "2.0.0",
+      "source": "original-phase5",
       "license": "ORIGINAL-INTERNAL",
       "preview": "explorer.html?style=cinematic-pixel-v1&motion=run",
       "compatibleRigs": [
@@ -745,8 +745,8 @@
     },
     {
       "id": "carry",
-      "version": "1.0.0",
-      "source": "original-phase4",
+      "version": "2.0.0",
+      "source": "original-phase5",
       "license": "ORIGINAL-INTERNAL",
       "preview": "explorer.html?style=cinematic-pixel-v1&motion=carry",
       "compatibleRigs": [
@@ -764,8 +764,8 @@
     },
     {
       "id": "turn",
-      "version": "1.0.0",
-      "source": "original-phase4",
+      "version": "2.0.0",
+      "source": "original-phase5",
       "license": "ORIGINAL-INTERNAL",
       "preview": "explorer.html?style=cinematic-pixel-v1&motion=turn",
       "compatibleRigs": [
@@ -778,8 +778,8 @@
     },
     {
       "id": "sit",
-      "version": "1.0.0",
-      "source": "original-phase4",
+      "version": "2.0.0",
+      "source": "original-phase5",
       "license": "ORIGINAL-INTERNAL",
       "preview": "explorer.html?style=cinematic-pixel-v1&motion=sit&prop=table-chair",
       "compatibleRigs": [
@@ -792,8 +792,8 @@
     },
     {
       "id": "reach",
-      "version": "1.0.0",
-      "source": "original-phase4",
+      "version": "2.0.0",
+      "source": "original-phase5",
       "license": "ORIGINAL-INTERNAL",
       "preview": "explorer.html?style=cinematic-pixel-v1&motion=reach&prop=chest",
       "compatibleRigs": [
@@ -806,8 +806,8 @@
     },
     {
       "id": "pick-up",
-      "version": "1.0.0",
-      "source": "original-phase4",
+      "version": "2.0.0",
+      "source": "original-phase5",
       "license": "ORIGINAL-INTERNAL",
       "preview": "explorer.html?style=cinematic-pixel-v1&motion=pick-up&prop=lantern",
       "compatibleRigs": [
@@ -820,8 +820,8 @@
     },
     {
       "id": "open-door",
-      "version": "1.0.0",
-      "source": "original-phase4",
+      "version": "2.0.0",
+      "source": "original-phase5",
       "license": "ORIGINAL-INTERNAL",
       "preview": "explorer.html?style=cinematic-pixel-v1&motion=open-door&prop=wooden-door",
       "compatibleRigs": [
@@ -834,8 +834,8 @@
     },
     {
       "id": "place-object",
-      "version": "1.0.0",
-      "source": "original-phase4",
+      "version": "2.0.0",
+      "source": "original-phase5",
       "license": "ORIGINAL-INTERNAL",
       "preview": "explorer.html?style=cinematic-pixel-v1&motion=place-object&prop=table-chair",
       "compatibleRigs": [
@@ -848,8 +848,8 @@
     },
     {
       "id": "look-around",
-      "version": "1.0.0",
-      "source": "original-phase4",
+      "version": "2.0.0",
+      "source": "original-phase5",
       "license": "ORIGINAL-INTERNAL",
       "preview": "explorer.html?style=cinematic-pixel-v1&motion=look-around",
       "compatibleRigs": [
@@ -862,8 +862,8 @@
     },
     {
       "id": "shock",
-      "version": "1.0.0",
-      "source": "original-phase4",
+      "version": "2.0.0",
+      "source": "original-phase5",
       "license": "ORIGINAL-INTERNAL",
       "preview": "explorer.html?style=cinematic-pixel-v1&motion=shock",
       "compatibleRigs": [
@@ -930,13 +930,23 @@
         "stickman-v1",
         "hd2d-sprite-v1"
       ]
+    },
+    {
+      "id": "blink",
+      "version": "2.0.0",
+      "source": "original-phase5",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cinematic-pixel-v1&expression=blink",
+      "compatibleRigs": [
+        "hd2d-sprite-v1"
+      ]
     }
   ],
   "props": [
     {
       "id": "lantern",
-      "version": "1.0.0",
-      "source": "original-phase4",
+      "version": "2.0.0",
+      "source": "original-phase5",
       "license": "ORIGINAL-INTERNAL",
       "preview": "explorer.html?style=cinematic-pixel-v1&prop=lantern",
       "compatibleRigs": [
@@ -965,8 +975,8 @@
     },
     {
       "id": "table-chair",
-      "version": "1.0.0",
-      "source": "original-phase4",
+      "version": "2.0.0",
+      "source": "original-phase5",
       "license": "ORIGINAL-INTERNAL",
       "preview": "explorer.html?style=cinematic-pixel-v1&prop=table-chair",
       "compatibleRigs": [
@@ -998,8 +1008,8 @@
     },
     {
       "id": "wooden-door",
-      "version": "1.0.0",
-      "source": "original-phase4",
+      "version": "2.0.0",
+      "source": "original-phase5",
       "license": "ORIGINAL-INTERNAL",
       "preview": "explorer.html?style=cinematic-pixel-v1&prop=wooden-door",
       "compatibleRigs": [
@@ -1031,8 +1041,8 @@
     },
     {
       "id": "barrel",
-      "version": "1.0.0",
-      "source": "original-phase4",
+      "version": "2.0.0",
+      "source": "original-phase5",
       "license": "ORIGINAL-INTERNAL",
       "preview": "explorer.html?style=cinematic-pixel-v1&prop=barrel",
       "compatibleRigs": [
@@ -1059,10 +1069,10 @@
     },
     {
       "id": "book",
-      "version": "1.0.0",
-      "source": "original-phase4",
+      "version": "2.0.0",
+      "source": "original-phase5",
       "license": "ORIGINAL-INTERNAL",
-      "preview": "explorer.html?style=cinematic-pixel-v1&prop=book",
+      "preview": "explorer.html?style=cinematic-pixel-v1&prop=book&camera=insert&state=open",
       "compatibleRigs": [
         "hd2d-sprite-v1"
       ],
@@ -1088,8 +1098,8 @@
     },
     {
       "id": "key",
-      "version": "1.0.0",
-      "source": "original-phase4",
+      "version": "2.0.0",
+      "source": "original-phase5",
       "license": "ORIGINAL-INTERNAL",
       "preview": "explorer.html?style=cinematic-pixel-v1&prop=key",
       "compatibleRigs": [
@@ -1112,10 +1122,10 @@
     },
     {
       "id": "signpost",
-      "version": "1.0.0",
-      "source": "original-phase4",
+      "version": "2.0.0",
+      "source": "original-phase5",
       "license": "ORIGINAL-INTERNAL",
-      "preview": "explorer.html?style=cinematic-pixel-v1&prop=signpost",
+      "preview": "explorer.html?style=cinematic-pixel-v1&prop=signpost&camera=insert&state=curfew-warning",
       "compatibleRigs": [
         "hd2d-sprite-v1"
       ],
@@ -1135,8 +1145,8 @@
     },
     {
       "id": "foliage-rock",
-      "version": "1.0.0",
-      "source": "original-phase4",
+      "version": "2.0.0",
+      "source": "original-phase5",
       "license": "ORIGINAL-INTERNAL",
       "preview": "explorer.html?style=cinematic-pixel-v1&prop=foliage-rock",
       "compatibleRigs": [
@@ -1158,10 +1168,10 @@
     },
     {
       "id": "chest",
-      "version": "1.0.0",
-      "source": "original-phase4",
+      "version": "2.0.0",
+      "source": "original-phase5",
       "license": "ORIGINAL-INTERNAL",
-      "preview": "explorer.html?style=cinematic-pixel-v1&prop=chest",
+      "preview": "explorer.html?style=cinematic-pixel-v1&prop=chest&camera=insert&state=open",
       "compatibleRigs": [
         "hd2d-sprite-v1"
       ],
@@ -1186,8 +1196,8 @@
     },
     {
       "id": "window",
-      "version": "1.0.0",
-      "source": "original-phase4",
+      "version": "2.0.0",
+      "source": "original-phase5",
       "license": "ORIGINAL-INTERNAL",
       "preview": "explorer.html?style=cinematic-pixel-v1&prop=window",
       "compatibleRigs": [
