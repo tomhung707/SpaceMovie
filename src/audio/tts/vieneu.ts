@@ -3,7 +3,7 @@ import path from 'node:path';
 import { VoUtteranceSchema } from '../../../contracts/audio.schema.ts';
 import { cachePath, hash, localWorker, normalizeText, readCache, root, temporaryAudioDir, writeAtomic, writeCache } from '../local-runtime.ts';
 import type { TtsProvider } from './provider.ts';
-import { loadAudioRegistry, preparePronunciation, resolveVoice, speechOptionsSchema } from './voices.ts';
+import { loadAudioRegistry, preparePronunciation, resolveVoice, speechOptionsSchema, speechTimingOptions } from './voices.ts';
 
 export const VIENEU_MODEL = 'vieneu-v3-turbo';
 export const DEFAULT_VOICE = 'Hải Đăng';
@@ -36,12 +36,9 @@ export function vieneuProvider(
       preset ??= voiceId;
       const pronunciation = Object.entries(delivery.pronunciationMap ?? {}).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0);
       const spoken = preparePronunciation(normalizedText, Object.fromEntries(pronunciation)).spoken;
-      const punctuationPauses = Object.fromEntries(Object.entries(delivery.punctuationPauses ?? {}).sort());
       const speech = {
         voiceId: preset, text: spoken,
-        ...(delivery.speed !== undefined && delivery.speed !== 1 ? { speed: delivery.speed } : {}),
-        ...(Object.keys(punctuationPauses).length ? { punctuationPauses } : {}),
-        ...(delivery.pauseAfterMs ? { pauseAfterMs: delivery.pauseAfterMs } : {}),
+        ...speechTimingOptions(delivery),
       };
       const changed = preset !== voiceId || pronunciation.length > 0 || Object.keys(speech).length > 2;
       const inputs = {
