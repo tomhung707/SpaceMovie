@@ -1,6 +1,11 @@
 # Character Bible — TomHưng (`tomhung-v1`)
 
-> **Trạng thái:** Design Lock Candidate — Phase 6A. Sau khi người dùng duyệt bản visual (`out/tomhung-v1/tomhung-preview-sheet.png`, `out/tomhung-v1/tomhung-motion-test-18s.mp4`) và voice samples (`out/tomhung-v1/voice-samples/`), `tomhung-v1` + `voice-tomhung` được **khóa vĩnh viễn** qua tất cả các tập phim dài trong series. Không tự ý đổi trang phục, kiểu tóc, bảng màu hay chất giọng giữa các tập.
+> **Trạng thái:** **LOCKED v1.0.0 (Approved 2026-12-09)** — Đã duyệt & khóa chính thức sau Phase 6A.
+> - **Visual Lock:** `caa41f9` (merged `1cd079f`) · `tomhung-v1` (`64x96` nearest-neighbor, 6 hướng, `hood: up/down`, 6 biểu cảm, la bàn chữ `T`)
+> - **Audio Lock:** `10e40ff` (merged `bc8abb0`) · `voice-tomhung` (preset `Xuân Vĩnh`, `pnnbao-ump/VieNeu-TTS-v3-Turbo@b5daee790bf7f94da74232259b4d8388dd2b80a7`, 5 sắc thái cảm xúc)
+> - **Story Engine Lock:** `d5e4000`
+>
+> Không được tự ý thay đổi thiết kế, bảng màu hay chất giọng `tomhung-v1` + `voice-tomhung` giữa các tập phim.
 
 ---
 

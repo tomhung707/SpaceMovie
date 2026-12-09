@@ -1,0 +1,453 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "ep01-last-guest",
+  "timingNote": "Pre-production estimated timing; Stage IV replaces spoken durations with authoritative VieNeu-TTS + stable-ts alignment.",
+  "estimatedDurationSec": 358.9,
+  "estimatedFrames": 10767,
+  "shotCount": 44,
+  "resolutionReport": {
+    "schemaVersion": "1.0",
+    "briefId": "ep01-last-guest",
+    "okForProduction": true,
+    "reusedCount": 54,
+    "variantCandidateCount": 0,
+    "missingCount": 0,
+    "licenseBlockedCount": 0,
+    "items": [
+      {
+        "kind": "style",
+        "requestedId": "cinematic-pixel-v1",
+        "action": "reuse-exact",
+        "resolvedId": "cinematic-pixel-v1",
+        "license": "ORIGINAL-INTERNAL",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "character",
+        "requestedId": "tomhung-v1",
+        "action": "reuse-exact",
+        "resolvedId": "tomhung-v1",
+        "license": "ORIGINAL-INTERNAL",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "background",
+        "requestedId": "forest",
+        "action": "reuse-exact",
+        "resolvedId": "forest",
+        "license": "ORIGINAL-INTERNAL",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "motion",
+        "requestedId": "walk",
+        "action": "reuse-exact",
+        "resolvedId": "walk",
+        "license": "ORIGINAL-INTERNAL",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "prop",
+        "requestedId": "foliage-rock",
+        "action": "reuse-exact",
+        "resolvedId": "foliage-rock",
+        "license": "ORIGINAL-INTERNAL",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "voice",
+        "requestedId": "voice-tomhung",
+        "action": "reuse-exact",
+        "resolvedId": "voice-tomhung",
+        "license": "Apache-2.0",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "ambience",
+        "requestedId": "forest-wind-ambience",
+        "action": "reuse-exact",
+        "resolvedId": "forest-wind-ambience",
+        "license": "ORIGINAL-INTERNAL",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "bgm",
+        "requestedId": "mystery-intro-score",
+        "action": "reuse-exact",
+        "resolvedId": "mystery-intro-score",
+        "license": "ORIGINAL-INTERNAL",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "sfx",
+        "requestedId": "rain",
+        "action": "reuse-exact",
+        "resolvedId": "rain",
+        "license": "ORIGINAL-INTERNAL",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "sfx",
+        "requestedId": "thunder",
+        "action": "reuse-exact",
+        "resolvedId": "thunder",
+        "license": "ORIGINAL-INTERNAL",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "motion",
+        "requestedId": "reach",
+        "action": "reuse-exact",
+        "resolvedId": "reach",
+        "license": "ORIGINAL-INTERNAL",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "prop",
+        "requestedId": "signpost",
+        "action": "reuse-exact",
+        "resolvedId": "signpost",
+        "license": "ORIGINAL-INTERNAL",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "motion",
+        "requestedId": "pick-up",
+        "action": "reuse-exact",
+        "resolvedId": "pick-up",
+        "license": "ORIGINAL-INTERNAL",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "prop",
+        "requestedId": "compass",
+        "action": "reuse-exact",
+        "resolvedId": "compass",
+        "license": "ORIGINAL-INTERNAL",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "sfx",
+        "requestedId": "object-pick",
+        "action": "reuse-exact",
+        "resolvedId": "object-pick",
+        "license": "ORIGINAL-INTERNAL",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "background",
+        "requestedId": "ancient-village",
+        "action": "reuse-exact",
+        "resolvedId": "ancient-village",
+        "license": "ORIGINAL-INTERNAL",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "prop",
+        "requestedId": "wooden-door",
+        "action": "reuse-exact",
+        "resolvedId": "wooden-door",
+        "license": "ORIGINAL-INTERNAL",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "prop",
+        "requestedId": "barrel",
+        "action": "reuse-exact",
+        "resolvedId": "barrel",
+        "license": "ORIGINAL-INTERNAL",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "voice",
+        "requestedId": "narrator-vi-cinematic",
+        "action": "reuse-exact",
+        "resolvedId": "narrator-vi-cinematic",
+        "license": "Apache-2.0",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "ambience",
+        "requestedId": "night-village-ambience",
+        "action": "reuse-exact",
+        "resolvedId": "night-village-ambience",
+        "license": "ORIGINAL-INTERNAL",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "sfx",
+        "requestedId": "object-place",
+        "action": "reuse-exact",
+        "resolvedId": "object-place",
+        "license": "ORIGINAL-INTERNAL",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "sfx",
+        "requestedId": "tension-drone",
+        "action": "reuse-exact",
+        "resolvedId": "tension-drone",
+        "license": "ORIGINAL-INTERNAL",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "motion",
+        "requestedId": "shock",
+        "action": "reuse-exact",
+        "resolvedId": "shock",
+        "license": "ORIGINAL-INTERNAL",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "character",
+        "requestedId": "gatekeeper",
+        "action": "reuse-exact",
+        "resolvedId": "gatekeeper",
+        "license": "ORIGINAL-INTERNAL",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "motion",
+        "requestedId": "open-door",
+        "action": "reuse-exact",
+        "resolvedId": "open-door",
+        "license": "ORIGINAL-INTERNAL",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "voice",
+        "requestedId": "voice-gatekeeper",
+        "action": "reuse-exact",
+        "resolvedId": "voice-gatekeeper",
+        "license": "Apache-2.0",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "sfx",
+        "requestedId": "wooden-door",
+        "action": "reuse-exact",
+        "resolvedId": "wooden-door",
+        "license": "ORIGINAL-INTERNAL",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "background",
+        "requestedId": "inn",
+        "action": "reuse-exact",
+        "resolvedId": "inn",
+        "license": "ORIGINAL-INTERNAL",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "prop",
+        "requestedId": "table-chair",
+        "action": "reuse-exact",
+        "resolvedId": "table-chair",
+        "license": "ORIGINAL-INTERNAL",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "ambience",
+        "requestedId": "inn-hearth-ambience",
+        "action": "reuse-exact",
+        "resolvedId": "inn-hearth-ambience",
+        "license": "ORIGINAL-INTERNAL",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "sfx",
+        "requestedId": "cloth",
+        "action": "reuse-exact",
+        "resolvedId": "cloth",
+        "license": "ORIGINAL-INTERNAL",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "motion",
+        "requestedId": "idle",
+        "action": "reuse-exact",
+        "resolvedId": "idle",
+        "license": "ORIGINAL-INTERNAL",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "prop",
+        "requestedId": "lantern",
+        "action": "reuse-exact",
+        "resolvedId": "lantern",
+        "license": "ORIGINAL-INTERNAL",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "prop",
+        "requestedId": "book",
+        "action": "reuse-exact",
+        "resolvedId": "book",
+        "license": "ORIGINAL-INTERNAL",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "sfx",
+        "requestedId": "fire",
+        "action": "reuse-exact",
+        "resolvedId": "fire",
+        "license": "ORIGINAL-INTERNAL",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "bgm",
+        "requestedId": "lantern-tension-score",
+        "action": "reuse-exact",
+        "resolvedId": "lantern-tension-score",
+        "license": "ORIGINAL-INTERNAL",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "motion",
+        "requestedId": "place-object",
+        "action": "reuse-exact",
+        "resolvedId": "place-object",
+        "license": "ORIGINAL-INTERNAL",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "motion",
+        "requestedId": "look-around",
+        "action": "reuse-exact",
+        "resolvedId": "look-around",
+        "license": "ORIGINAL-INTERNAL",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "prop",
+        "requestedId": "window",
+        "action": "reuse-exact",
+        "resolvedId": "window",
+        "license": "ORIGINAL-INTERNAL",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "sfx",
+        "requestedId": "footstep-wood",
+        "action": "reuse-exact",
+        "resolvedId": "footstep-wood",
+        "license": "ORIGINAL-INTERNAL",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "character",
+        "requestedId": "mysterious",
+        "action": "reuse-exact",
+        "resolvedId": "mysterious",
+        "license": "ORIGINAL-INTERNAL",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "voice",
+        "requestedId": "voice-villager",
+        "action": "reuse-exact",
+        "resolvedId": "voice-villager",
+        "license": "Apache-2.0",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "sfx",
+        "requestedId": "wind",
+        "action": "reuse-exact",
+        "resolvedId": "wind",
+        "license": "ORIGINAL-INTERNAL",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "sfx",
+        "requestedId": "cinematic-impact",
+        "action": "reuse-exact",
+        "resolvedId": "cinematic-impact",
+        "license": "ORIGINAL-INTERNAL",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "motion",
+        "requestedId": "carry",
+        "action": "reuse-exact",
+        "resolvedId": "carry",
+        "license": "ORIGINAL-INTERNAL",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "background",
+        "requestedId": "ancient-ruins",
+        "action": "reuse-exact",
+        "resolvedId": "ancient-ruins",
+        "license": "ORIGINAL-INTERNAL",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "prop",
+        "requestedId": "chest",
+        "action": "reuse-exact",
+        "resolvedId": "chest",
+        "license": "ORIGINAL-INTERNAL",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "sfx",
+        "requestedId": "footstep-dirt",
+        "action": "reuse-exact",
+        "resolvedId": "footstep-dirt",
+        "license": "ORIGINAL-INTERNAL",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "prop",
+        "requestedId": "key",
+        "action": "reuse-exact",
+        "resolvedId": "key",
+        "license": "ORIGINAL-INTERNAL",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "motion",
+        "requestedId": "turn",
+        "action": "reuse-exact",
+        "resolvedId": "turn",
+        "license": "ORIGINAL-INTERNAL",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "bgm",
+        "requestedId": "revelation-outro-score",
+        "action": "reuse-exact",
+        "resolvedId": "revelation-outro-score",
+        "license": "ORIGINAL-INTERNAL",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "sfx",
+        "requestedId": "reveal-sting",
+        "action": "reuse-exact",
+        "resolvedId": "reveal-sting",
+        "license": "ORIGINAL-INTERNAL",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "character",
+        "requestedId": "villager",
+        "action": "reuse-exact",
+        "resolvedId": "villager",
+        "license": "ORIGINAL-INTERNAL",
+        "reason": "Matched verified asset in project registry."
+      },
+      {
+        "kind": "motion",
+        "requestedId": "talk",
+        "action": "reuse-exact",
+        "resolvedId": "talk",
+        "license": "ORIGINAL-INTERNAL",
+        "reason": "Matched verified asset in project registry."
+      }
+    ]
+  },
+  "newAssetsNeeded": [],
+  "reusePolicy": "100% existing registered assets reused (tomhung-v1 locked, voice-tomhung locked, HD-2D props/scenery/ambience/scores); 0 new assets needed before user review."
+}

@@ -1,0 +1,258 @@
+{
+  "schemaVersion": "1.0",
+  "episodeId": "ep01-last-guest",
+  "episodeNumber": 1,
+  "title": "TomHưng — Vị khách cuối cùng của quán trọ",
+  "targetDurationSec": 395,
+  "protagonistId": "tomhung-v1",
+  "protagonistVoiceId": "voice-tomhung",
+  "narratorVoiceId": "narrator-vi-cinematic",
+  "hook": {
+    "openingQuestion": "Vì sao một quán trọ khóa trái cửa trong đêm bão vẫn vang ba tiếng gõ chậm đáp lại từ bên trong khi chiếc đèn bàn góc vẫn sáng cho một vị khách mất tích 12 năm trước?",
+    "firstVisualMystery": "Giữa cơn mưa sấm sét rừng thông, kim la bàn đồng chữ T của TomHưng đột ngột xoay tít trước cánh cửa gỗ khóa chốt của quán trọ có khe sáng vàng hắt ra.",
+    "hookWithinSeconds": 12,
+    "episodePromise": "TomHưng sẽ giải mã danh tính vị khách cuối cùng, chủ nhân của nét mực mới trong sổ trọ và bí mật dấu chữ T."
+  },
+  "motivation": {
+    "externalGoal": "Tìm nơi trú cơn bão đêm và lần theo nguồn từ tính bất thường đang kéo lệch chiếc la bàn đồng chữ T.",
+    "internalNeed": "Xác minh xem những lời đồn ma ám có đang che khuất một người vô tội cần được minh oan hay một manh mối về nguồn gốc chiếc la bàn của mình.",
+    "stakesIfFailed": "Nếu Ông Tám đốt quyển sổ trọ vào lò sưởi lúc rạng sáng, toàn bộ manh mối 12 năm và sơ đồ thợ rèn chữ T sẽ hóa tro vĩnh viễn."
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "act": 1,
+      "storyCircleStep": "1-you",
+      "saveTheCatTag": "Opening Image",
+      "heroStage": "Ordinary World",
+      "locationId": "misty-forest",
+      "summary": "Đêm bão sương đổ xuống thung lũng; TomHưng kéo mũ trùm giơ cao đèn dầu bước qua lối đá rêu hướng về biển chỉ đường.",
+      "visualAction": "TomHưng hood-up soi đèn dầu đi chậm trên nền cỏ sũng mưa trước biển chỉ đường cổ giữa chớp bão xa.",
+      "spokenOrVoiceCount": 1,
+      "propsUsed": ["lantern", "signpost"],
+      "conflictTension": 2.5,
+      "emotionalShift": "Cảnh giác trước thời tiết",
+      "isTwist": false
+    },
+    {
+      "id": "b02",
+      "act": 1,
+      "storyCircleStep": "2-need",
+      "saveTheCatTag": "Catalyst",
+      "heroStage": "Call to Adventure",
+      "locationId": "lantern-village-lane",
+      "summary": "Tới hiên quán trọ khóa cửa bên rìa làng, chiếc la bàn chữ T rung mạnh; TomHưng gõ cửa thì có ba tiếng gõ đáp chậm lại sau cánh gỗ tối.",
+      "visualAction": "Insert cận la bàn chữ T quay tít khi TomHưng chạm tay vào cánh cửa gỗ khóa chốt có khe sáng hắt ra.",
+      "spokenOrVoiceCount": 2,
+      "propsUsed": ["compass", "wooden-door", "lantern"],
+      "conflictTension": 4,
+      "emotionalShift": "Ngạc nhiên, tò mò dâng cao",
+      "revealsClue": "La bàn chữ T phản ứng ngay ngưỡng cửa quán trọ nơi có tiếng gõ đáp lại.",
+      "isTwist": false
+    },
+    {
+      "id": "b03",
+      "act": 1,
+      "storyCircleStep": "2-need",
+      "saveTheCatTag": "Debate",
+      "heroStage": "Refusal / Caution",
+      "locationId": "wayfarer-inn",
+      "summary": "Ông Tám hé cửa cho TomHưng vào trú mưa nhưng lập tức cảnh cáo không được lại gần bàn góc đang đặt chiếc đèn dầu cháy sẵn.",
+      "visualAction": "Ông Tám chắn trước cửa gỗ, tay chỉ cảnh giác về phía bàn góc bỏ trống trên tấm thảm đỏ cạnh lò sưởi.",
+      "spokenOrVoiceCount": 2,
+      "propsUsed": ["wooden-door", "table-chair", "lantern"],
+      "conflictTension": 4.5,
+      "emotionalShift": "Nghi hoặc dè chừng",
+      "isTwist": false
+    },
+    {
+      "id": "b04",
+      "act": 1,
+      "storyCircleStep": "3-go",
+      "saveTheCatTag": "Break into Two",
+      "heroStage": "Crossing the Threshold",
+      "locationId": "wayfarer-inn",
+      "summary": "Hạ mũ trùm bên lò sưởi, TomHưng nhân lúc Ông Tám quay vào bếp tiến sát bàn góc, mở cuốn sổ trọ và phát hiện ngày ký bên dưới tên Lê Khắc Tín vẫn ướt mực.",
+      "visualAction": "TomHưng hood-down đặt đèn dầu xuống bàn gỗ, mở trang cuối cuốn sổ ghi chép dưới ánh nến.",
+      "spokenOrVoiceCount": 1,
+      "propsUsed": ["book", "table-chair", "lantern"],
+      "conflictTension": 5.5,
+      "emotionalShift": "Bất ngờ tập trung cao độ",
+      "revealsClue": "Nét mực mới ghi ngày hôm nay xuất hiện bên dưới tên người khách mất tích 12 năm trước.",
+      "isTwist": false
+    },
+    {
+      "id": "b05",
+      "act": 2,
+      "storyCircleStep": "4-search",
+      "saveTheCatTag": "Fun and Games",
+      "heroStage": "Tests & Clues",
+      "locationId": "wayfarer-inn",
+      "summary": "Đặt la bàn chữ T lên mép sổ, TomHưng nhận ra nửa vết sáp nến hình chữ T đồng thời thoáng thấy một bóng áo choàng ngoài cửa sổ đặt bấc đèn khô lên thùng gỗ.",
+      "visualAction": "Insert trang sổ kề la bàn đồng có vết sáp nửa chữ T; cắt sang khung cửa sổ thấy bóng trùm mũ đặt bấc đèn bên thùng gỗ.",
+      "spokenOrVoiceCount": 2,
+      "propsUsed": ["compass", "book", "window", "barrel"],
+      "conflictTension": 6.5,
+      "emotionalShift": "Suy luận sắc bén pha cảnh giác",
+      "revealsClue": "Vết sáp nửa chữ T khớp hình dáng la bàn; bóng người ngoài mưa mang bấc đèn khô tới tiếp dầu chứ không phá hoại.",
+      "isTwist": false
+    },
+    {
+      "id": "b06",
+      "act": 2,
+      "storyCircleStep": "5-find",
+      "saveTheCatTag": "Midpoint",
+      "heroStage": "False Defeat / Red Herring",
+      "locationId": "wayfarer-inn",
+      "summary": "Cơn gió giật mở tung cửa sổ thổi tắt nến bàn góc; Ông Tám tin chắc oan hồn quay lại đốt quán, hoảng loạn giật cuốn sổ định ném vào lò sưởi.",
+      "visualAction": "Ông Tám vung tay giật cuốn sổ hướng về lò sưởi rực lửa; TomHưng lao tới đỡ lấy mép sổ giữa gian phòng.",
+      "spokenOrVoiceCount": 2,
+      "propsUsed": ["window", "book", "lantern"],
+      "conflictTension": 7.5,
+      "emotionalShift": "Căng thẳng đối đầu",
+      "isTwist": false
+    },
+    {
+      "id": "b07",
+      "act": 2,
+      "storyCircleStep": "6-take",
+      "saveTheCatTag": "Bad Guys Close In",
+      "heroStage": "Approach to Inmost Cave",
+      "locationId": "lantern-village-lane",
+      "summary": "Bảo toàn cuốn sổ, TomHưng kéo mũ trùm bật cửa hậu bám theo dấu bùn và tàn tro mờ dưới mưa đêm xuyên qua lối rìa làng.",
+      "visualAction": "TomHưng hood-up mở cửa hậu xông ra mưa bão, hạ thấp đèn dầu soi từng dấu chân bùn trên đá cuội.",
+      "spokenOrVoiceCount": 1,
+      "propsUsed": ["wooden-door", "lantern"],
+      "conflictTension": 8,
+      "emotionalShift": "Gấp gáp kiên quyết",
+      "isTwist": false
+    },
+    {
+      "id": "b08",
+      "act": 2,
+      "storyCircleStep": "6-take",
+      "saveTheCatTag": "All Is Lost",
+      "heroStage": "Ordeal",
+      "locationId": "shrine-ruins",
+      "summary": "Giữa khu di tích đá rêu mịt mù, tiếng sấm rền vang; bóng áo choàng quay người giơ vật sắc phòng thủ bên chiếc rương khóa cổ khiến không khí nghẹt thở.",
+      "visualAction": "Ánh chớp xé màn sương rọi rõ bóng áo choàng đứng chắn trước chiếc rương rêu khi TomHưng bước tới giơ đèn.",
+      "spokenOrVoiceCount": 2,
+      "propsUsed": ["lantern", "chest", "foliage-rock"],
+      "conflictTension": 9,
+      "emotionalShift": "Hoảng thốt căng thẳng tột độ",
+      "isTwist": false
+    },
+    {
+      "id": "b09",
+      "act": 3,
+      "storyCircleStep": "7-return",
+      "saveTheCatTag": "Finale Clue Lock",
+      "heroStage": "Seizing the Sword",
+      "locationId": "shrine-ruins",
+      "summary": "TomHưng giơ la bàn chữ T và tra chiếc chìa khóa đồng cổ mở bật nắp rương: bên trong hiện bản đồ thung lũng khắc ấn chữ T khớp khít vết sáp trên sổ trọ.",
+      "visualAction": "Insert cận chìa khóa mở nắp rương, lộ tấm bản đồ chạm chữ T đặt cạnh cuộn bấc đèn khô y hệt ngoài quán trọ.",
+      "spokenOrVoiceCount": 2,
+      "propsUsed": ["key", "chest", "compass"],
+      "conflictTension": 8,
+      "emotionalShift": "Ngỡ ngàng vỡ lẽ",
+      "revealsClue": "Ấn chữ T trong rương và cuộn bấc khô nối liền chứng cứ ở quán trọ với di tích.",
+      "isTwist": false
+    },
+    {
+      "id": "b10",
+      "act": 3,
+      "storyCircleStep": "7-return",
+      "saveTheCatTag": "Prepared Twist",
+      "heroStage": "Resurrection",
+      "locationId": "shrine-ruins",
+      "summary": "Bóng áo choàng hạ mũ trùm: đó là Anh Thư, em gái thợ rèn Lê Khắc Tín; anh cô năm xưa cố tình giữ sáng bàn góc để dụ toán cướp rừng ra khỏi quán trọ cứu mọi người.",
+      "visualAction": "Nhân vật nữ hạ mũ trùm trong ánh đèn vàng ấm của TomHưng, khẽ đặt tay lên tấm bản đồ trong rương rêu.",
+      "spokenOrVoiceCount": 2,
+      "propsUsed": ["chest", "lantern"],
+      "conflictTension": 6.5,
+      "emotionalShift": "Xúc động thấu cảm",
+      "revealsClue": "Hành động giữ đèn suốt 12 năm là lời hứa bảo vệ ký ức ân nhân chứ không phải oan hồn.",
+      "isTwist": true
+    },
+    {
+      "id": "b11",
+      "act": 3,
+      "storyCircleStep": "8-change",
+      "saveTheCatTag": "Reconciliation",
+      "heroStage": "Return Home",
+      "locationId": "wayfarer-inn",
+      "summary": "Trở về quán trọ lúc mưa tạnh, Anh Thư và Ông Tám tháo bỏ nỗi sợ 12 năm; Ông Tám tự tay thắp sáng chiếc đèn bàn góc trong trang nghiêm.",
+      "visualAction": "Ông Tám đặt lại chiếc đèn dầu cháy ấm giữa bàn góc, Anh Thư khép sổ trọ nhẹ nhàng bên ánh lò sưởi.",
+      "spokenOrVoiceCount": 2,
+      "propsUsed": ["lantern", "book", "table-chair"],
+      "conflictTension": 3,
+      "emotionalShift": "Nhẹ nhõm ấm áp",
+      "isTwist": false
+    },
+    {
+      "id": "b12",
+      "act": 3,
+      "storyCircleStep": "8-change",
+      "saveTheCatTag": "Final Image & Series Hook",
+      "heroStage": "Return with Elixir",
+      "locationId": "misty-forest",
+      "summary": "Tảng sáng rời quán trọ, TomHưng chép sơ đồ tam giác ba ngọn hải đăng chữ T vào sổ tay; kim la bàn từ từ xoay về hướng Bắc nơi bóng tháp chuông sương ẩn hiện.",
+      "visualAction": "TomHưng cầm sổ tay mở, kề chiếc la bàn đồng chữ T đang chỉ hướng về rừng sương phía xa rồi bước đi.",
+      "spokenOrVoiceCount": 1,
+      "propsUsed": ["compass", "book", "lantern"],
+      "conflictTension": 2,
+      "emotionalShift": "Thanh thản nhưng trỗi dậy khát vọng khám phá mới",
+      "isTwist": false
+    }
+  ],
+  "setupPayoffs": [
+    {
+      "id": "sp-half-t-wax",
+      "setupBeatId": "b05",
+      "payoffBeatId": "b10",
+      "propOrDetail": "Nửa dấu sáp hình chữ T ở trang cuối sổ trọ khớp khít ấn triện khắc trên bản đồ của thợ rèn trong rương",
+      "foreshadowed": true
+    },
+    {
+      "id": "sp-dry-wick",
+      "setupBeatId": "b05",
+      "payoffBeatId": "b10",
+      "propOrDetail": "Cuộn bấc đèn khô bên thùng gỗ báo trước hành động chăm đèn tri ân của Anh Thư chứ không phải phá hoại",
+      "foreshadowed": true
+    },
+    {
+      "id": "sp-compass-beacons",
+      "setupBeatId": "b02",
+      "payoffBeatId": "b12",
+      "propOrDetail": "La bàn chữ T rung trước quán trọ mở đường tới phát hiện tam giác ba điểm đánh dấu cho Tập 02",
+      "foreshadowed": true
+    }
+  ],
+  "openLoops": [
+    {
+      "id": "loop-guest-identity",
+      "openedAtBeatId": "b04",
+      "question": "Ai là người khách cuối cùng và ai viết nét mực ướt trên sổ trọ mỗi đêm bão?",
+      "resolvedInEpisode": true,
+      "resolvedAtBeatId": "b10"
+    },
+    {
+      "id": "loop-three-beacons",
+      "openedAtBeatId": "b09",
+      "question": "Hai đỉnh còn lại trong sơ đồ tam giác chữ T của người thợ rèn Lê Khắc Tín dẫn tới đâu?",
+      "resolvedInEpisode": false,
+      "carriedToSeriesMysteryId": "myst-t-engraving-origin"
+    }
+  ],
+  "emotionalArc": {
+    "startEmotion": "Cảnh giác tò mò",
+    "midpointEmotion": "Nghi ngờ đối đầu",
+    "climaxEmotion": "Lo âu vỡ òa",
+    "endEmotion": "Nhẹ nhõm hướng tới chân trời mới"
+  },
+  "resolution": {
+    "answersInitialPromise": true,
+    "payoffSummary": "Lật mở danh tính Anh Thư và lý do ngọn đèn bàn góc sáng 12 năm, giải tỏa nỗi ám ảnh cho Ông Tám đồng thời hé lộ dấu vết tháp chuông cho Tập 02.",
+    "characterGrowth": "TomHưng hiểu sâu hơn rằng sự thật phía sau nỗi sợ thường là một nghĩa cử bị lãng quên, thôi thúc anh tiếp tục lần theo dấu ấn chữ T."
+  }
+}

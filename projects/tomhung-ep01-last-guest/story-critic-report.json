@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "1.0",
+  "episodeId": "ep01-last-guest",
+  "deterministicStatus": "PASS",
+  "overallScore": 9.11,
+  "criteria": [
+    {
+      "id": "hook-strength",
+      "label": "Hook có hấp dẫn không? (Visual/Question Hook <= 15s)",
+      "status": "pass",
+      "score": 9,
+      "details": [
+        "Opens at 12s with visual mystery & clear episode promise."
+      ]
+    },
+    {
+      "id": "character-motivation",
+      "label": "Nhân vật có động cơ rõ ràng không?",
+      "status": "pass",
+      "score": 9,
+      "details": [
+        "External goal, internal emotional need, and failure stakes are clearly defined."
+      ]
+    },
+    {
+      "id": "escalating-conflict",
+      "label": "Mâu thuẫn có tăng dần không?",
+      "status": "pass",
+      "score": 9,
+      "details": [
+        "Tension climbs from Act 1 avg 4.1 to Act 2 avg 7.8 (peak 9)."
+      ]
+    },
+    {
+      "id": "clue-logic",
+      "label": "Manh mối có hợp lý không?",
+      "status": "pass",
+      "score": 9,
+      "details": [
+        "Verified 5 prop-grounded clues placed before resolution."
+      ]
+    },
+    {
+      "id": "twist-foreshadowing",
+      "label": "Plot twist có được chuẩn bị trước không?",
+      "status": "pass",
+      "score": 9,
+      "details": [
+        "Verified 1 twist(s) backed by earlier setup/payoff beats."
+      ]
+    },
+    {
+      "id": "no-redundancy",
+      "label": "Có tình tiết thừa hoặc lặp lại không?",
+      "status": "pass",
+      "score": 9,
+      "details": [
+        "Checked 12 beats with zero duplicates."
+      ]
+    },
+    {
+      "id": "promise-payoff",
+      "label": "Kết thúc có giải quyết lời hứa ban đầu không?",
+      "status": "pass",
+      "score": 9,
+      "details": [
+        "Verified initial promise payoff, 3 setup/payoffs, and 2 open loops."
+      ]
+    },
+    {
+      "id": "show-dont-tell",
+      "label": "Hình ảnh có thực sự kể chuyện không? (Show, Don't Tell)",
+      "status": "pass",
+      "score": 9,
+      "details": [
+        "12/12 beats drive narrative via visual props and concrete action."
+      ]
+    },
+    {
+      "id": "character-lock-canon",
+      "label": "Khóa nhân vật TomHưng & Series Canon Compliance",
+      "status": "pass",
+      "score": 10,
+      "details": [
+        "Locked protagonist \"tomhung-v1\" + voice \"voice-tomhung\" verified against canon."
+      ]
+    }
+  ],
+  "humanApproval": {
+    "status": "pending",
+    "notes": "Deterministic Story Critic verified structural rules; editorial/emotional approval remains human-gated."
+  }
+}
