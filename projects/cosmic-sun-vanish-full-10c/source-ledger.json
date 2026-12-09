@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-sun-vanish-full-10c",
+  "verifiedAt": "2026-12-10",
+  "sources": [
+    {
+      "id": "SRC-NASA-SUN",
+      "publisher": "NASA Science",
+      "title": "Sun Facts",
+      "url": "https://science.nasa.gov/sun/facts/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Average Earth-Sun distance ~149.6 million km (1 AU); Sun is the primary radiative light and heat source."
+      ]
+    },
+    {
+      "id": "SRC-NASA-EARTH",
+      "publisher": "NASA Science",
+      "title": "Earth Facts",
+      "url": "https://science.nasa.gov/earth/facts/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Sunlight takes about 8 minutes 20 seconds on average to travel from the Sun to Earth."
+      ]
+    },
+    {
+      "id": "SRC-NASA-EARTHFACT",
+      "publisher": "NASA NSSDC",
+      "title": "Earth Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Mean orbital velocity of Earth: 29.78 km/s."
+      ]
+    },
+    {
+      "id": "SRC-NASA-MOON",
+      "publisher": "NASA Science",
+      "title": "Lunar Phases and Eclipses",
+      "url": "https://science.nasa.gov/moon/lunar-phases-and-eclipses/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Moonlight is reflected sunlight; the Moon generates no visible light of its own."
+      ]
+    },
+    {
+      "id": "SRC-LIGO-GW",
+      "publisher": "LIGO Caltech",
+      "title": "What are Gravitational Waves?",
+      "url": "https://www.ligo.caltech.edu/page/what-are-gw",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Changes in spacetime curvature propagate at the speed of light c (~299,792 km/s), not instantaneously."
+      ]
+    },
+    {
+      "id": "SRC-NSIDC-SEAICE",
+      "publisher": "National Snow and Ice Data Center (NSIDC)",
+      "title": "Why Sea Ice Matters",
+      "url": "https://nsidc.org/learn/parts-cryosphere/sea-ice/why-sea-ice-matters",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Sea ice acts as an insulating barrier between ocean water beneath and cold overlying atmosphere."
+      ]
+    },
+    {
+      "id": "SRC-NOAA-VENTS",
+      "publisher": "NOAA National Ocean Service",
+      "title": "What is a hydrothermal vent?",
+      "url": "https://oceanservice.noaa.gov/facts/vents.html",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Deep ocean hydrothermal vents release superheated mineral-rich fluids in dark ocean depths."
+      ]
+    },
+    {
+      "id": "SRC-NOAA-CHEMO",
+      "publisher": "NOAA National Ocean Service",
+      "title": "Photosynthesis vs Chemosynthesis",
+      "url": "https://oceanservice.noaa.gov/facts/chemosynthesis.html",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Chemosynthetic microbes use chemical energy from chemical reactions rather than sunlight."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-sun-vanish-full-10c",
+  "claims": [
+    {
+      "id": "CL-01",
+      "statement": "Kịch bản Mặt Trời đột ngột biến mất là một thí nghiệm tưởng tượng để minh họa tốc độ ánh sáng và trường hấp dẫn, không phải hiện tượng tự nhiên xảy ra tức thời.",
+      "category": "thought-experiment-premise",
+      "sourceIds": ["SRC-LIGO-GW"],
+      "sourceUrls": ["https://www.ligo.caltech.edu/page/what-are-gw"],
+      "applicabilityConditions": "Giả định mô phỏng; bảo toàn năng lượng/khối lượng ngoài đời không cho phép ngôi sao biến mất tức thì.",
+      "confidence": "certain-framing",
+      "shotIds": ["s01_hook", "s06_vents_and_payoff"]
+    },
+    {
+      "id": "CL-02",
+      "statement": "Ánh sáng từ Mặt Trời đi qua khoảng cách trung bình ~149,6 triệu km tới Trái Đất mất tổng thời gian trung bình khoảng 8 phút 20 giây.",
+      "category": "scientific-fact",
+      "sourceIds": ["SRC-NASA-SUN", "SRC-NASA-EARTH"],
+      "sourceUrls": [
+        "https://science.nasa.gov/sun/facts/",
+        "https://science.nasa.gov/earth/facts/"
+      ],
+      "applicabilityConditions": "Giá trị trung bình tại 1 AU; đồng hồ đếm thời gian mô phỏng đã trôi qua tiến tới mốc 08:20.",
+      "confidence": "high",
+      "shotIds": ["s01_hook", "s02_light_journey", "s06_vents_and_payoff"]
+    },
+    {
+      "id": "CL-03",
+      "statement": "Theo Thuyết Tương đối rộng và quan sát LIGO, biến thiên hấp dẫn lan truyền với tốc độ ánh sáng c, không tác động tức thời qua không gian.",
+      "category": "scientific-fact",
+      "sourceIds": ["SRC-LIGO-GW"],
+      "sourceUrls": ["https://www.ligo.caltech.edu/page/what-are-gw"],
+      "applicabilityConditions": "Sóng ánh sáng và biến thiên hấp dẫn cùng tới Trái Đất sau ~8 phút 20 giây.",
+      "confidence": "high",
+      "shotIds": ["s03_gravity_wave"]
+    },
+    {
+      "id": "CL-04",
+      "statement": "Khi lực hướng tâm chấm dứt sau ~8:20, trong mô hình hai vật thể đơn giản, Trái Đất tiếp tục chuyển động thẳng theo phương tiếp tuyến với tốc độ quỹ đạo trung bình ~29,78 km/s.",
+      "category": "simplified-model",
+      "sourceIds": ["SRC-NASA-EARTHFACT", "SRC-LIGO-GW"],
+      "sourceUrls": [
+        "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+        "https://www.ligo.caltech.edu/page/what-are-gw"
+      ],
+      "applicabilityConditions": "Mô hình hai vật thể giản lược bỏ qua nhiễu loạn từ các hành tinh khác.",
+      "confidence": "high",
+      "shotIds": ["s04_tangent_escape"]
+    },
+    {
+      "id": "CL-05",
+      "statement": "Mặt Trăng không tự phát sáng mà phản xạ ánh nắng; khi tia nắng cuối cùng tắt, Mặt Trăng vẫn tồn tại nhưng tối sầm trên bầu trời đêm.",
+      "category": "scientific-fact",
+      "sourceIds": ["SRC-NASA-MOON"],
+      "sourceUrls": ["https://science.nasa.gov/moon/lunar-phases-and-eclipses/"],
+      "applicabilityConditions": "Áp dụng với ánh sáng khả kiến phản xạ từ bề mặt Mặt Trăng.",
+      "confidence": "high",
+      "shotIds": ["s04_tangent_escape"]
+    },
+    {
+      "id": "CL-06",
+      "statement": "Theo NSIDC, khi nước mặt đóng băng do thiếu bức xạ Mặt Trời, lớp băng biển đóng vai trò hàng rào cách nhiệt hạn chế sự thất thoát nhiệt từ đại dương sâu.",
+      "category": "scientific-fact",
+      "sourceIds": ["SRC-NSIDC-SEAICE", "SRC-NASA-SUN"],
+      "sourceUrls": [
+        "https://nsidc.org/learn/parts-cryosphere/sea-ice/why-sea-ice-matters",
+        "https://science.nasa.gov/sun/facts/"
+      ],
+      "applicabilityConditions": "Cơ chế cách nhiệt của băng mặt biển được xác nhận bởi NSIDC; không đưa mốc nhiệt độ/thời gian đóng băng chưa kiểm chứng.",
+      "confidence": "high",
+      "shotIds": ["s05_ocean_insulation"]
+    },
+    {
+      "id": "CL-07",
+      "statement": "Ở đáy đại dương không có ánh nắng hiện nay, vi khuẩn quanh miệng phun thủy nhiệt vận hành bằng hóa tổng hợp dùng năng lượng từ phản ứng hóa học khoáng chất.",
+      "category": "scientific-fact",
+      "sourceIds": ["SRC-NOAA-VENTS", "SRC-NOAA-CHEMO"],
+      "sourceUrls": [
+        "https://oceanservice.noaa.gov/facts/vents.html",
+        "https://oceanservice.noaa.gov/facts/chemosynthesis.html"
+      ],
+      "applicabilityConditions": "Mô tả cơ chế hóa tổng hợp thực tế hiện nay theo NOAA; không khẳng định chắc chắn hệ sinh thái tồn tại vô hạn hậu Mặt Trời.",
+      "confidence": "high",
+      "shotIds": ["s06_vents_and_payoff"]
+    },
+    {
+      "id": "CL-08",
+      "statement": "Mỗi tia nắng sưởi ấm Trái Đất và ánh trăng ta nhìn thấy đều là tín hiệu đến từ quá khứ hơn 8 phút 20 giây trước.",
+      "category": "scientific-fact",
+      "sourceIds": ["SRC-NASA-SUN", "SRC-NASA-EARTH", "SRC-NASA-MOON"],
+      "sourceUrls": [
+        "https://science.nasa.gov/sun/facts/",
+        "https://science.nasa.gov/earth/facts/",
+        "https://science.nasa.gov/moon/lunar-phases-and-eclipses/"
+      ],
+      "applicabilityConditions": "Tổng kết mạch nhân quả gắn với câu hỏi mở đầu.",
+      "confidence": "high",
+      "shotIds": ["s06_vents_and_payoff"]
+    }
+  ]
+}

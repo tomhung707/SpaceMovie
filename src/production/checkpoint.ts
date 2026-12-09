@@ -96,8 +96,12 @@ export function productionStatePath(projectDir: string): string {
 export function loadOrCreateProductionState(projectDir: string, projectId: string): ProductionState {
   const stateFile = productionStatePath(projectDir);
   if (fs.existsSync(stateFile)) {
-    const parsed = ProductionStateSchema.safeParse(JSON.parse(fs.readFileSync(stateFile, 'utf8')));
-    if (parsed.success) return parsed.data;
+    try {
+      const parsed = ProductionStateSchema.safeParse(JSON.parse(fs.readFileSync(stateFile, 'utf8')));
+      if (parsed.success) return parsed.data;
+    } catch {
+      // Corrupted checkpoint JSON: safely invalidate and regenerate fresh state instead of trusting garbage.
+    }
   }
   const now = new Date().toISOString();
   return {

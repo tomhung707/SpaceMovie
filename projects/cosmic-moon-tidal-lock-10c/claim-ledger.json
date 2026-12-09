@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-moon-tidal-lock-10c",
+  "claims": [
+    {
+      "id": "CL-ML-01",
+      "statement": "Từ Trái Đất, con người luôn quan sát thấy gần như cùng một mặt của Mặt Trăng; mặt khuất chỉ lần đầu được tàu vũ trụ chụp ảnh năm 1959.",
+      "category": "scientific-fact",
+      "sourceIds": ["SRC-NASA-MOON-FACTS"],
+      "sourceUrls": ["https://science.nasa.gov/moon/facts/"],
+      "applicabilityConditions": "Quan sát tổng thể từ bề mặt Trái Đất; minh họa khoảng cách & kích thước không theo tỉ lệ thật.",
+      "confidence": "high",
+      "shotIds": ["s01_hook", "s02_non_rotating_test"]
+    },
+    {
+      "id": "CL-ML-02",
+      "statement": "Mặt Trăng KHÔNG đứng yên không tự quay: nó tự quay đúng một vòng quanh trục trong khoảng 27,32 ngày (655,72 giờ), bằng đúng chu kỳ quay quanh Trái Đất (~27,32 ngày).",
+      "category": "scientific-fact",
+      "sourceIds": ["SRC-NASA-MOON-FACTS", "SRC-NASA-TIDAL-LOCKING", "SRC-NASA-MOONFACT"],
+      "sourceUrls": [
+        "https://science.nasa.gov/moon/facts/",
+        "https://science.nasa.gov/moon/tidal-locking/",
+        "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html"
+      ],
+      "applicabilityConditions": "Chu kỳ quay quanh trục theo sao (sidereal rotation) trùng chu kỳ quỹ đạo ~27,32 ngày (khác chu kỳ tuần trăng giao hội 29,53 ngày).",
+      "confidence": "high",
+      "shotIds": ["s02_non_rotating_test", "s03_synchronous_rotation"]
+    },
+    {
+      "id": "CL-ML-03",
+      "statement": "Hiện tượng này gọi là khóa thủy triều đồng bộ (synchronous tidal locking): lực hấp dẫn Trái Đất kéo phình thủy triều và hãm dần tốc độ tự quay thuở sơ khai cho tới khi nhịp tự quay khớp với quỹ đạo.",
+      "category": "scientific-fact",
+      "sourceIds": ["SRC-NASA-TIDAL-LOCKING", "SRC-NASA-MOON-FACTS"],
+      "sourceUrls": [
+        "https://science.nasa.gov/moon/tidal-locking/",
+        "https://science.nasa.gov/moon/facts/"
+      ],
+      "applicabilityConditions": "Cơ chế vật lý tương tác thủy triều qua lịch sử tiến hóa hệ Trái Đất – Mặt Trăng.",
+      "confidence": "high",
+      "shotIds": ["s04_tidal_braking"]
+    },
+    {
+      "id": "CL-ML-04",
+      "statement": "Do quỹ đạo Mặt Trăng hơi elip (độ lệch tâm 0,0549 khiến vận tốc biến thiên 0,970–1,082 km/s) và trục nghiêng 6,68° so với mặt phẳng quỹ đạo, ta thấy hiệu ứng lắc nhẹ cho phép quan sát hơi nhỉnh hơn một nửa bề mặt theo thời gian.",
+      "category": "scientific-fact",
+      "sourceIds": ["SRC-NASA-MOONFACT", "SRC-NASA-MOON-FACTS"],
+      "sourceUrls": [
+        "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+        "https://science.nasa.gov/moon/facts/"
+      ],
+      "applicabilityConditions": "Giải thích chính xác vì sao câu hỏi dùng cụm 'gần như cùng một mặt' thay vì tuyệt đối chỉ 50,0%.",
+      "confidence": "high",
+      "shotIds": ["s05_libration_payoff"]
+    }
+  ]
+}
