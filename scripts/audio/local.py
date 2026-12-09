@@ -52,7 +52,7 @@ def tts_engine(backend):
 
 PUNCTUATION = re.compile(
     r"""(?:(?P<ellipsis>(?:…|\.\.\.)+)|(?P<sentence>[!?。！？]+|(?<!\d)\.|\.(?!\d))|"""
-    r"""(?P<comma>[,，]+)|(?P<clause>[;:；：–—]+))["”’)\]]*"""
+    r"""(?P<comma>(?!(?<=\d)[,，](?=\d))[,，]+)|(?P<clause>[;:；：–—]+))["”’)\]]*"""
 )
 
 

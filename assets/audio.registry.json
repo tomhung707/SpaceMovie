@@ -1021,7 +1021,8 @@
       "tags": [
         "glass",
         "ping",
-        "metric"
+        "metric",
+        "reveal"
       ],
       "notes": "Glass harmonics for a comparison or metric callout."
     },
@@ -1077,7 +1078,8 @@
       "tags": [
         "impact",
         "sub",
-        "reveal"
+        "reveal",
+        "dramatic-shift"
       ],
       "notes": "Warm sub-pulse for a dramatic reveal."
     }
@@ -1130,12 +1132,12 @@
       "preset": "Thiện Minh",
       "region": "Bắc",
       "delivery": {
-        "speed": 1.04,
+        "speed": 1.0,
         "punctuationPauses": {
-          "commaMs": 130,
-          "sentenceMs": 280,
-          "clauseMs": 190,
-          "ellipsisMs": 360
+          "commaMs": 120,
+          "sentenceMs": 250,
+          "clauseMs": 175,
+          "ellipsisMs": 320
         }
       },
       "provider": "vieneu-v3-turbo",
