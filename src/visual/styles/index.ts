@@ -3,9 +3,10 @@ import { stickmanOriginalV1 } from './stickman-original-v1/style.ts';
 
 import { flatCartoonV1 } from './flat-cartoon-v1/style.ts';
 import { paperCutoutV1 } from './paper-cutout-v1/style.ts';
+import { cosmicExplainerV1 } from './cosmic-explainer-v1/style.ts';
 import { cinematicPixelV1 } from './cinematic-pixel-v1/style.ts';
 
-const STYLE_PACKS: StylePack[] = [stickmanOriginalV1, flatCartoonV1, paperCutoutV1, cinematicPixelV1];
+const STYLE_PACKS: StylePack[] = [stickmanOriginalV1, flatCartoonV1, paperCutoutV1, cinematicPixelV1, cosmicExplainerV1];
 
 export function listStylePacks(dimension?: StyleDimension | 'all'): StylePack[] {
   if (dimension === 'all') return STYLE_PACKS;
