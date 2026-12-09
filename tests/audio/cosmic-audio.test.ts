@@ -145,6 +145,28 @@ test('astronomy terms expand for speech and restore written units within their a
   assert.equal(speechOptionsSchema.safeParse({ pronunciationMap: { km: 'km/s' } }).success, false);
 });
 
+test('CO2 restores to one caption while black hole terms keep their word timings', async () => {
+  const written = 'Chân trời sự kiện, CO2 và lực thủy triều.';
+  const voices = await loadAudioRegistry(root);
+  const { input, pronunciation } = resolveVoice(voices, EXPLAINER_VOICE_ID, written.replace(' CO2', '  CO2').normalize('NFD'));
+  const alignedPieces = ['Chân', ' trời', ' sự', ' kiện,', ' xê', ' ô', ' hai', ' và', ' lực', ' thủy', ' triều.'];
+  assert.equal(input.text, alignedPieces.join(''));
+
+  const aligned = alignedPieces.map((text, index) => ({
+    text, startMs: index * 100, endMs: index * 100 + 90, timestampMs: index * 100,
+    confidence: index === 5 ? 0.8 : 0.95,
+  }));
+  const restored = restorePronunciation(aligned, pronunciation.replacements);
+  assert.equal(restored.map(({ text }) => text).join(''), written);
+  assert.deepEqual(restored, [
+    ...aligned.slice(0, 4),
+    { text: ' CO2', startMs: 400, endMs: 690, timestampMs: 400, confidence: 0.8 },
+    ...aligned.slice(7),
+  ]);
+  assert.equal(preparePronunciation('CO20, XCO2, CO2x và co2.', COSMIC_PRONUNCIATION_MAP).spoken,
+    'CO20, XCO2, CO2x và xê ô hai.');
+});
+
 test('VieNeu receives explainer delivery defaults and shot overrides with an explicit manifest preset', async () => {
   const received = new Error('Speech worker input verified');
   const provider = vieneuProvider('onnx', async (input) => {
