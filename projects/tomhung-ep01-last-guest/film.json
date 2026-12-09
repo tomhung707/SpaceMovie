@@ -27,17 +27,17 @@
     {
       "id": "ch1",
       "title": "Chương 1: Tiếng Gõ Canh Ba",
-      "summary": "TomHưng lần theo kim la bàn chữ T qua rừng bão tới hiên quán trọ khóa kín, nghe ba tiếng gõ đáp lại từ bên trong.",
+      "summary": "Trong 13 giây đầu giữa bão đêm, la bàn chữ T giật mạnh trước quán trọ khóa kín và ba tiếng gõ chậm từ bên trong vọng ra đáp lời TomHưng.",
       "scenes": [
         {
-          "id": "sc1a-storm-forest",
-          "title": "Đường rừng đêm bão",
+          "id": "sc1a-hook-porch",
+          "title": "Bão rừng tới hiên quán trọ",
           "locationId": "misty-forest",
           "shots": [
             {
               "id": "s01",
-              "narrativePurpose": "Mở đầu hình ảnh đêm bão xác lập tạo hình TomHưng hood-up cùng đèn dầu",
-              "beats": [{ "id": "bt01", "description": "TomHưng giơ đèn dầu bước trên lối cỏ ướt trong màn mưa rừng", "emotion": "determined" }],
+              "narrativePurpose": "Mở hình bão đêm dẫn thẳng tới hiên quán trọ khóa kín trong 3.5 giây đầu",
+              "beats": [{ "id": "bt01", "description": "TomHưng hood-up giơ đèn dầu rảo bước trong mưa bão", "emotion": "determined" }],
               "background": "forest",
               "character": "tomhung-v1",
               "motion": "walk",
@@ -47,12 +47,15 @@
                   "id": "tomhung-v1",
                   "motion": "walk",
                   "expression": "determined",
-                  "position": { "x": -1.4, "y": 0, "z": 0.7 },
+                  "position": { "x": -1.35, "y": 0, "z": 0.7 },
                   "facing": "right",
                   "variant": { "hood": "up", "prop": "lantern" }
                 }
               ],
-              "props": [{ "id": "foliage-rock", "position": { "x": 1.2, "y": 0, "z": 0.2 } }],
+              "props": [
+                { "id": "signpost", "position": { "x": 1.15, "y": 0, "z": 0.25 } },
+                { "id": "foliage-rock", "position": { "x": -2.0, "y": 0, "z": 0.2 } }
+              ],
               "camera": "wide",
               "lighting": "storm",
               "vfx": ["rain", "fog", "wind"],
@@ -60,62 +63,25 @@
               "silent": true,
               "padStartFrames": 0,
               "padEndFrames": 0,
-              "durationConstraints": { "minFrames": 165, "targetFrames": 165 },
+              "durationConstraints": { "minFrames": 105, "targetFrames": 105 },
               "audioCues": {
                 "ambience": "forest-wind-ambience",
                 "scoreMood": "mystery-intro-score",
                 "surface": "grass",
                 "cinematicSfx": [
-                  { "id": "rain", "frame": 2, "volume": 0.45, "pan": 0, "distance": 2.0 },
-                  { "id": "thunder", "frame": 36, "volume": 0.42, "pan": -0.35, "distance": 4.2 }
+                  { "id": "rain", "frame": 2, "volume": 0.48, "pan": 0, "distance": 2.0 },
+                  { "id": "thunder", "frame": 24, "volume": 0.44, "pan": -0.35, "distance": 3.8 }
                 ]
               },
               "entryState": "storm_road_start",
-              "exitState": "approaching_crossroad_sign",
-              "continuityRequirements": ["TomHưng kéo mũ trùm (hood up) và cầm đèn dầu"]
+              "exitState": "reaches_inn_threshold",
+              "continuityRequirements": ["TomHưng hood-up cầm đèn dầu đi thẳng tới ngã rẽ quán trọ"]
             },
             {
               "id": "s02",
-              "narrativePurpose": "Động cơ tìm chỗ trú và hướng chỉ dẫn đầu tiên",
-              "beats": [{ "id": "bt02", "description": "TomHưng chạm tay gạt nước mưa đọc biển chỉ đường rêu phủ", "emotion": "curious" }],
-              "background": "forest",
-              "character": "tomhung-v1",
-              "motion": "reach",
-              "expression": "suspicious",
-              "characters": [
-                {
-                  "id": "tomhung-v1",
-                  "motion": "reach",
-                  "expression": "suspicious",
-                  "position": { "x": -0.35, "y": 0, "z": 0.6 },
-                  "facing": "three-quarter-right",
-                  "variant": { "hood": "up", "prop": "lantern" }
-                }
-              ],
-              "props": [{ "id": "signpost", "position": { "x": 0.65, "y": 0, "z": 0.25 } }],
-              "interaction": { "actorId": "tomhung-v1", "targetPropId": "signpost", "anchor": "grip", "action": "reach" },
-              "camera": "medium",
-              "lighting": "storm",
-              "vfx": ["rain", "fog"],
-              "transitionIn": { "type": "cut", "overlapFrames": 0 },
-              "silent": false,
-              "dialogueText": "Lối tắt qua đèo bị ngập rồi… Phía trước hình như vẫn còn một quán trọ cũ.",
-              "voiceId": "voice-tomhung",
-              "speakerId": "tomhung-v1",
-              "role": "dialogue",
-              "padStartFrames": 8,
-              "padEndFrames": 12,
-              "durationConstraints": { "minFrames": 210, "targetFrames": 225 },
-              "audioCues": { "ambience": "forest-wind-ambience", "scoreMood": "mystery-intro-score", "surface": "dirt" },
-              "entryState": "at_signpost",
-              "exitState": "turns_toward_compass",
-              "continuityRequirements": ["Biển chỉ đường ẩm rêu, hood up"]
-            },
-            {
-              "id": "s03",
-              "narrativePurpose": "Hook dị thường: kim la bàn chữ T tự xoay loạn hướng về quán trọ",
-              "beats": [{ "id": "bt03", "description": "Insert la bàn đồng chữ T rung mạnh giữa màn mưa", "emotion": "surprised" }],
-              "background": "forest",
+              "narrativePurpose": "Hook tức thì (giây thứ 3.5–8): kim la bàn đồng chữ T giật mạnh trước khe cửa sáng vàng",
+              "beats": [{ "id": "bt02", "description": "Insert la bàn đồng chữ T rung bất thường hướng về cửa khóa", "emotion": "surprised" }],
+              "background": "ancient-village",
               "character": "tomhung-v1",
               "motion": "pick-up",
               "expression": "surprised",
@@ -129,79 +95,39 @@
                   "variant": { "hood": "up", "prop": "compass" }
                 }
               ],
-              "props": [{ "id": "compass", "position": { "x": 0.6, "y": 0.85, "z": 0.5 }, "state": "open" }],
+              "props": [
+                { "id": "compass", "position": { "x": 0.58, "y": 0.85, "z": 0.5 }, "state": "open" },
+                { "id": "wooden-door", "position": { "x": 1.15, "y": 0, "z": 0.1 } }
+              ],
               "interaction": { "actorId": "tomhung-v1", "targetPropId": "compass", "anchor": "grip", "action": "pick-up" },
               "camera": "insert",
-              "lighting": "storm",
+              "lighting": "night",
               "vfx": ["rain"],
               "transitionIn": { "type": "cut", "overlapFrames": 0 },
               "silent": false,
-              "dialogueText": "Khoan đã… Sao kim la bàn lại tự quay mạnh như vậy?",
+              "dialogueText": "Ủa… kim la bàn sao lại giật mạnh ngay trước cửa quán trọ?",
               "voiceId": "voice-tomhung",
               "speakerId": "tomhung-v1",
               "role": "dialogue",
               "padStartFrames": 6,
-              "padEndFrames": 12,
-              "durationConstraints": { "minFrames": 195, "targetFrames": 210 },
+              "padEndFrames": 10,
+              "durationConstraints": { "minFrames": 135, "targetFrames": 140 },
               "audioCues": {
-                "ambience": "forest-wind-ambience",
+                "ambience": "rain-eaves-ambience",
                 "scoreMood": "mystery-intro-score",
-                "surface": "dirt",
-                "cinematicSfx": [{ "id": "object-pick", "frame": 14, "volume": 0.45, "pan": 0, "distance": 1.0 }]
+                "surface": "stone",
+                "cinematicSfx": [
+                  { "id": "tomhung-compass-anomaly", "frame": 12, "volume": 0.6, "pan": 0, "distance": 1.0 }
+                ]
               },
-              "entryState": "holding_spinning_compass",
-              "exitState": "drawn_to_inn",
-              "continuityRequirements": ["Chữ T trên mặt la bàn phải đọc rõ trong khung insert"]
-            }
-          ]
-        },
-        {
-          "id": "sc1b-locked-porch",
-          "title": "Hiên quán trọ khóa kín",
-          "locationId": "lantern-village-lane",
-          "shots": [
-            {
-              "id": "s04",
-              "narrativePurpose": "Thiết lập ngoại cảnh quán trọ khóa cửa với khe sáng lạ bên trong",
-              "beats": [{ "id": "bt04", "description": "Wide ngõ đá tối dẫn vào cửa quán trọ hé vệt sáng vàng", "emotion": "mysterious" }],
-              "background": "ancient-village",
-              "character": "tomhung-v1",
-              "motion": "walk",
-              "expression": "suspicious",
-              "characters": [
-                {
-                  "id": "tomhung-v1",
-                  "motion": "walk",
-                  "expression": "suspicious",
-                  "position": { "x": -1.5, "y": 0, "z": 0.8 },
-                  "facing": "right",
-                  "variant": { "hood": "up", "prop": "lantern" }
-                }
-              ],
-              "props": [
-                { "id": "wooden-door", "position": { "x": 1.1, "y": 0, "z": 0.1 } },
-                { "id": "barrel", "position": { "x": 1.85, "y": 0, "z": 0.35 } }
-              ],
-              "camera": "wide",
-              "lighting": "night",
-              "vfx": ["rain", "fog"],
-              "transitionIn": { "type": "fade", "overlapFrames": 12 },
-              "silent": false,
-              "dialogueText": "Quán trọ cổ bên rìa thung lũng vốn khép cửa từ trước canh ba, nhưng đêm nay ngọn đèn góc vẫn chưa từng tắt.",
-              "voiceId": "narrator-vi-cinematic",
-              "role": "narrator",
-              "padStartFrames": 8,
-              "padEndFrames": 12,
-              "durationConstraints": { "minFrames": 270, "targetFrames": 285 },
-              "audioCues": { "ambience": "night-village-ambience", "scoreMood": "mystery-intro-score", "surface": "stone" },
-              "entryState": "village_edge_arrival",
-              "exitState": "at_inn_porch",
-              "continuityRequirements": ["Đèn hiên ngoài tắt, chỉ có ánh đèn dầu trên tay TomHưng"]
+              "entryState": "compass_anomaly_at_porch",
+              "exitState": "tomhung_knocks_door",
+              "continuityRequirements": ["Chữ T trên mặt la bàn hiển thị rõ ngay trong 10 giây đầu"]
             },
             {
-              "id": "s05",
-              "narrativePurpose": "Khoảnh khắc rợn người: gõ cửa và nghe 3 tiếng gõ đáp lại",
-              "beats": [{ "id": "bt05", "description": "BGM rút xuống, TomHưng gõ cửa gỗ và lắng nghe âm thanh đáp lại", "emotion": "tense" }],
+              "id": "s03",
+              "narrativePurpose": "Hook đáp lời (giây thứ 8–13): TomHưng gõ 3 tiếng và có 3 tiếng gõ đáp trả từ bên trong",
+              "beats": [{ "id": "bt03", "description": "BGM ngừng nhẹ khi TomHưng gõ cửa rồi nhận lại 3 tiếng gõ chậm bên trong", "emotion": "suspicious" }],
               "background": "ancient-village",
               "character": "tomhung-v1",
               "motion": "reach",
@@ -211,7 +137,7 @@
                   "id": "tomhung-v1",
                   "motion": "reach",
                   "expression": "suspicious",
-                  "position": { "x": 0.35, "y": 0, "z": 0.4 },
+                  "position": { "x": 0.35, "y": 0, "z": 0.42 },
                   "facing": "right",
                   "variant": { "hood": "up", "prop": "lantern" }
                 }
@@ -225,23 +151,31 @@
               "silent": true,
               "padStartFrames": 0,
               "padEndFrames": 0,
-              "durationConstraints": { "minFrames": 180, "targetFrames": 180 },
+              "durationConstraints": { "minFrames": 150, "targetFrames": 150 },
               "audioCues": {
-                "ambience": "night-village-ambience",
+                "ambience": "rain-eaves-ambience",
                 "surface": "stone",
                 "cinematicSfx": [
-                  { "id": "object-place", "frame": 28, "volume": 0.62, "pan": 0.1, "distance": 0.9 },
-                  { "id": "tension-drone", "frame": 82, "volume": 0.45, "pan": 0.15, "distance": 1.5 }
+                  { "id": "object-place", "frame": 18, "volume": 0.62, "pan": 0.1, "distance": 0.9 },
+                  { "id": "lantern-frame-tap", "frame": 94, "volume": 0.56, "pan": 0.25, "distance": 1.6 },
+                  { "id": "tension-drone", "frame": 108, "volume": 0.42, "pan": 0, "distance": 1.5 }
                 ]
               },
-              "entryState": "knocking_door",
-              "exitState": "startled_by_reply_knock",
-              "continuityRequirements": ["Khoảng lặng BGM 1.5s làm nổi tiếng gõ cửa"]
-            },
+              "entryState": "knock_and_reply_knock",
+              "exitState": "stepped_back_alert",
+              "continuityRequirements": ["Khoảng lặng BGM làm nổi rõ 3 tiếng gõ đáp lại trước mốc 15s"]
+            }
+          ]
+        },
+        {
+          "id": "sc1b-locked-porch",
+          "title": "Hiên quán trọ khóa kín",
+          "locationId": "lantern-village-lane",
+          "shots": [
             {
-              "id": "s06",
-              "narrativePurpose": "TomHưng giật mình lùi bước gọi chủ quán",
-              "beats": [{ "id": "bt06", "description": "TomHưng lùi nửa bước cảnh giác khi nghe tiếng vọng sau cửa", "emotion": "surprised" }],
+              "id": "s04",
+              "narrativePurpose": "Phản ứng giật mình của TomHưng ngay sau tiếng gõ đáp",
+              "beats": [{ "id": "bt04", "description": "TomHưng lùi nửa bước cảnh giác nhìn về cánh cửa khóa", "emotion": "surprised" }],
               "background": "ancient-village",
               "character": "tomhung-v1",
               "motion": "shock",
@@ -251,7 +185,80 @@
                   "id": "tomhung-v1",
                   "motion": "shock",
                   "expression": "surprised",
-                  "position": { "x": 0.1, "y": 0, "z": 0.55 },
+                  "position": { "x": 0.05, "y": 0, "z": 0.58 },
+                  "facing": "three-quarter-right",
+                  "variant": { "hood": "up", "prop": "lantern" }
+                }
+              ],
+              "props": [
+                { "id": "wooden-door", "position": { "x": 1.1, "y": 0, "z": 0.1 } },
+                { "id": "barrel", "position": { "x": 1.85, "y": 0, "z": 0.35 } }
+              ],
+              "camera": "medium",
+              "lighting": "storm",
+              "vfx": ["rain", "fog"],
+              "transitionIn": { "type": "cut", "overlapFrames": 0 },
+              "silent": true,
+              "padStartFrames": 0,
+              "padEndFrames": 0,
+              "durationConstraints": { "minFrames": 135, "targetFrames": 135 },
+              "audioCues": { "ambience": "rain-eaves-ambience", "scoreMood": "mystery-intro-score", "surface": "stone" },
+              "entryState": "recoil_at_porch",
+              "exitState": "observing_dark_inn",
+              "continuityRequirements": ["Áo choàng hood-up giữ nguyên vị trí ngoài mưa"]
+            },
+            {
+              "id": "s05",
+              "narrativePurpose": "Lời dẫn ngắn duy nhất giới thiệu bối cảnh quán trọ tối đèn",
+              "beats": [{ "id": "bt05", "description": "Wide ngõ đá tối dẫn vào cửa quán hé khe sáng nhỏ", "emotion": "mysterious" }],
+              "background": "ancient-village",
+              "character": "tomhung-v1",
+              "motion": "idle",
+              "expression": "suspicious",
+              "characters": [
+                {
+                  "id": "tomhung-v1",
+                  "motion": "idle",
+                  "expression": "suspicious",
+                  "position": { "x": -0.45, "y": 0, "z": 0.68 },
+                  "facing": "right",
+                  "variant": { "hood": "up", "prop": "lantern" }
+                }
+              ],
+              "props": [
+                { "id": "wooden-door", "position": { "x": 1.1, "y": 0, "z": 0.1 } },
+                { "id": "barrel", "position": { "x": 1.85, "y": 0, "z": 0.35 } }
+              ],
+              "camera": "wide",
+              "lighting": "night",
+              "vfx": ["rain", "fog"],
+              "transitionIn": { "type": "cut", "overlapFrames": 0 },
+              "silent": false,
+              "dialogueText": "Quán trọ cổ bên sườn núi vốn tắt đèn từ canh ba, chỉ còn ngọn lửa nhỏ sau cánh cửa này.",
+              "voiceId": "narrator-vi-cinematic",
+              "role": "narrator",
+              "padStartFrames": 6,
+              "padEndFrames": 10,
+              "durationConstraints": { "minFrames": 210, "targetFrames": 225 },
+              "audioCues": { "ambience": "rain-eaves-ambience", "scoreMood": "mystery-intro-score", "surface": "stone" },
+              "entryState": "inn_curfew_context",
+              "exitState": "calls_innkeeper",
+              "continuityRequirements": ["Cửa sổ các gian xung quanh tắt tối dưới night"]
+            },
+            {
+              "id": "s06",
+              "narrativePurpose": "TomHưng tiến sát cửa gọi tự nhiên",
+              "beats": [{ "id": "bt06", "description": "TomHưng đưa tay lên miệng gọi chủ quán giữa tiếng mưa", "emotion": "determined" }],
+              "background": "ancient-village",
+              "character": "tomhung-v1",
+              "motion": "walk",
+              "expression": "surprised",
+              "characters": [
+                {
+                  "id": "tomhung-v1",
+                  "motion": "walk",
+                  "expression": "surprised",
+                  "position": { "x": 0.2, "y": 0, "z": 0.55 },
                   "facing": "three-quarter-right",
                   "variant": { "hood": "up", "prop": "lantern" }
                 }
@@ -262,22 +269,22 @@
               "vfx": ["rain"],
               "transitionIn": { "type": "cut", "overlapFrames": 0 },
               "silent": false,
-              "dialogueText": "Chủ quán ơi! Có ai bên trong không? Tôi chỉ xin trú nhờ qua cơn bão thôi!",
+              "dialogueText": "Chủ quán ơi! Có ai trong nhà không? Cho tôi trú nhờ qua cơn bão với!",
               "voiceId": "voice-tomhung",
               "speakerId": "tomhung-v1",
               "role": "dialogue",
               "padStartFrames": 6,
               "padEndFrames": 10,
-              "durationConstraints": { "minFrames": 240, "targetFrames": 255 },
-              "audioCues": { "ambience": "night-village-ambience", "scoreMood": "mystery-intro-score", "surface": "stone" },
+              "durationConstraints": { "minFrames": 195, "targetFrames": 210 },
+              "audioCues": { "ambience": "rain-eaves-ambience", "scoreMood": "mystery-intro-score", "surface": "stone" },
               "entryState": "calling_out",
-              "exitState": "waiting_door_crack",
-              "continuityRequirements": ["Vẫn đội mũ trùm trong mưa"]
+              "exitState": "door_opens_crack",
+              "continuityRequirements": ["Thoại tự nhiên, gọn gàng"]
             },
             {
               "id": "s07",
-              "narrativePurpose": "Ông Tám hé cửa cảnh giác dò xét vị khách lạ",
-              "beats": [{ "id": "bt07", "description": "OTS từ vai TomHưng nhìn Ông Tám hé cánh cửa gỗ", "emotion": "suspicious" }],
+              "narrativePurpose": "Ông Tám hé cửa dò xét, nhắc ngay tới tiếng động lạ ngoài cửa",
+              "beats": [{ "id": "bt07", "description": "OTS từ vai TomHưng nhìn Ông Tám hé cửa gỗ", "emotion": "suspicious" }],
               "background": "ancient-village",
               "character": "gatekeeper",
               "motion": "open-door",
@@ -306,22 +313,22 @@
               "vfx": ["rain"],
               "transitionIn": { "type": "cut", "overlapFrames": 0 },
               "silent": false,
-              "dialogueText": "Lữ khách đường xa… Cậu nghe thấy gì ngoài hiên mà còn dám gõ vào giờ này?",
+              "dialogueText": "Giờ này bão lớn lắm… Lúc nãy cậu có nghe tiếng gì sau cửa không?",
               "voiceId": "voice-gatekeeper",
               "speakerId": "gatekeeper",
               "role": "dialogue",
-              "padStartFrames": 8,
-              "padEndFrames": 12,
-              "durationConstraints": { "minFrames": 270, "targetFrames": 285 },
+              "padStartFrames": 6,
+              "padEndFrames": 10,
+              "durationConstraints": { "minFrames": 225, "targetFrames": 240 },
               "audioCues": {
-                "ambience": "night-village-ambience",
+                "ambience": "rain-eaves-ambience",
                 "scoreMood": "mystery-intro-score",
                 "surface": "wood",
-                "cinematicSfx": [{ "id": "wooden-door", "frame": 8, "volume": 0.58, "pan": 0.15, "distance": 1.2 }]
+                "cinematicSfx": [{ "id": "wooden-door", "frame": 8, "volume": 0.56, "pan": 0.15, "distance": 1.2 }]
               },
               "entryState": "door_cracked",
               "exitState": "reluctant_entry",
-              "continuityRequirements": ["Cánh cửa chuyển sang trạng thái mở"]
+              "continuityRequirements": ["Cửa chuyển sang state open"]
             }
           ]
         },
@@ -332,8 +339,8 @@
           "shots": [
             {
               "id": "s08",
-              "narrativePurpose": "Ông Tám đặt ra luật cấm về chiếc bàn góc ngay khi TomHưng bước vào",
-              "beats": [{ "id": "bt08", "description": "Ông Tám chỉ tay cảnh cáo về góc phòng có ánh đèn vàng", "emotion": "worried" }],
+              "narrativePurpose": "Vào trong quán, Ông Tám cấm động tới bàn góc có đèn đang cháy",
+              "beats": [{ "id": "bt08", "description": "Ông Tám chỉ tay cảnh cáo về góc phòng", "emotion": "worried" }],
               "background": "inn",
               "character": "gatekeeper",
               "motion": "reach",
@@ -349,7 +356,7 @@
                 },
                 {
                   "id": "tomhung-v1",
-                  "motion": "idle",
+                  "motion": "walk",
                   "expression": "neutral",
                   "position": { "x": -1.45, "y": 0, "z": 0.55 },
                   "facing": "right",
@@ -362,30 +369,35 @@
               "vfx": ["fireflies"],
               "transitionIn": { "type": "fade", "overlapFrames": 12 },
               "silent": false,
-              "dialogueText": "Muốn trú bão thì vào ngay trước sảnh lò sưởi. Tuyệt đối đừng bén mảng tới cái bàn góc kia!",
+              "dialogueText": "Vào sưởi tạm bên lò đi. Nhớ kỹ, cấm đụng vào cái bàn góc kia!",
               "voiceId": "voice-gatekeeper",
               "speakerId": "gatekeeper",
               "role": "dialogue",
-              "padStartFrames": 8,
+              "padStartFrames": 6,
               "padEndFrames": 10,
-              "durationConstraints": { "minFrames": 255, "targetFrames": 270 },
-              "audioCues": { "ambience": "inn-hearth-ambience", "scoreMood": "mystery-intro-score", "surface": "wood" },
+              "durationConstraints": { "minFrames": 210, "targetFrames": 225 },
+              "audioCues": {
+                "ambience": "inn-hearth-ambience",
+                "scoreMood": "mystery-intro-score",
+                "surface": "wood",
+                "cinematicSfx": [{ "id": "cinematic-threshold-whoosh", "frame": 6, "volume": 0.42, "pan": 0, "distance": 1.2 }]
+              },
               "entryState": "inside_inn_threshold",
               "exitState": "warning_issued",
-              "continuityRequirements": ["Lò sưởi ấm tương phản bão lạnh"]
+              "continuityRequirements": ["Chuyển ambience sang inn-hearth-ambience mượt mà"]
             },
             {
               "id": "s09",
-              "narrativePurpose": "TomHưng hạ mũ trùm, tự giới thiệu và đặt câu hỏi mở đầu bí ẩn bàn góc",
-              "beats": [{ "id": "bt09", "description": "TomHưng cởi mũ trùm để lộ tóc nâu đen rối và khăn vàng", "emotion": "curious" }],
+              "narrativePurpose": "TomHưng đóng cửa, cởi mũ trùm, tự giới thiệu và hỏi về chiếc bàn góc",
+              "beats": [{ "id": "bt09", "description": "TomHưng hạ mũ trùm lộ tóc nâu rối", "emotion": "curious" }],
               "background": "inn",
               "character": "tomhung-v1",
-              "motion": "open-door",
+              "motion": "turn",
               "expression": "neutral",
               "characters": [
                 {
                   "id": "tomhung-v1",
-                  "motion": "idle",
+                  "motion": "turn",
                   "expression": "neutral",
                   "position": { "x": -0.95, "y": 0, "z": 0.55 },
                   "facing": "three-quarter-right",
@@ -406,35 +418,38 @@
               "vfx": [],
               "transitionIn": { "type": "cut", "overlapFrames": 0 },
               "silent": false,
-              "dialogueText": "Cảm ơn ông. Tôi tên là TomHưng… Nhưng chiếc bàn đó đang chờ ai sao?",
+              "dialogueText": "Cháu là TomHưng… Cảm ơn bác. Chiếc bàn đó bác giữ cho ai vậy?",
               "voiceId": "voice-tomhung",
               "speakerId": "tomhung-v1",
               "role": "dialogue",
-              "padStartFrames": 8,
+              "padStartFrames": 6,
               "padEndFrames": 10,
-              "durationConstraints": { "minFrames": 225, "targetFrames": 240 },
+              "durationConstraints": { "minFrames": 210, "targetFrames": 225 },
               "audioCues": {
                 "ambience": "inn-hearth-ambience",
                 "scoreMood": "mystery-intro-score",
                 "surface": "wood",
-                "cinematicSfx": [{ "id": "cloth", "frame": 10, "volume": 0.45, "pan": -0.2, "distance": 1.1 }]
+                "cinematicSfx": [
+                  { "id": "wooden-door-close", "frame": 6, "volume": 0.48, "pan": -0.35, "distance": 1.3 },
+                  { "id": "cloth", "frame": 22, "volume": 0.44, "pan": -0.1, "distance": 1.0 }
+                ]
               },
               "entryState": "hood_lowered_indoors",
               "exitState": "asked_about_table",
-              "continuityRequirements": ["Chuyển từ hood-up sang hood-down khi đã vào trong quán"]
+              "continuityRequirements": ["Chuyển sang hood-down khi ở trong quán trọ"]
             },
             {
               "id": "s10",
-              "narrativePurpose": "Ông Tám tiết lộ người khách biến mất 12 năm trước",
-              "beats": [{ "id": "bt10", "description": "Cận mặt Ông Tám né tránh ánh nhìn", "emotion": "worried" }],
+              "narrativePurpose": "Ông Tám lảng tránh nhắc tới vị khách 12 năm trước",
+              "beats": [{ "id": "bt10", "description": "Cận mặt Ông Tám nhìn xuống né tránh câu hỏi", "emotion": "worried" }],
               "background": "inn",
               "character": "gatekeeper",
-              "motion": "idle",
+              "motion": "look-around",
               "expression": "worried",
               "characters": [
                 {
                   "id": "gatekeeper",
-                  "motion": "idle",
+                  "motion": "look-around",
                   "expression": "worried",
                   "position": { "x": 0.25, "y": 0, "z": 0.4 },
                   "facing": "left",
@@ -447,22 +462,22 @@
               "vfx": [],
               "transitionIn": { "type": "cut", "overlapFrames": 0 },
               "silent": false,
-              "dialogueText": "Chờ người khách cuối cùng biến mất đúng mười hai năm trước. Đừng hỏi thêm nữa.",
+              "dialogueText": "Cho người khách cuối cùng mất tích mười hai năm trước. Đừng hỏi nữa.",
               "voiceId": "voice-gatekeeper",
               "speakerId": "gatekeeper",
               "role": "dialogue",
-              "padStartFrames": 8,
-              "padEndFrames": 14,
-              "durationConstraints": { "minFrames": 270, "targetFrames": 285 },
+              "padStartFrames": 6,
+              "padEndFrames": 12,
+              "durationConstraints": { "minFrames": 225, "targetFrames": 240 },
               "audioCues": { "ambience": "inn-hearth-ambience", "scoreMood": "mystery-intro-score", "surface": "wood" },
               "entryState": "gatekeeper_evading",
               "exitState": "innkeeper_withdraws",
-              "continuityRequirements": ["Đặt nền bí ẩn người khách 12 năm"]
+              "continuityRequirements": ["Ông Tám vào bếp để lại khoảng trống quan sát"]
             },
             {
               "id": "s11",
-              "narrativePurpose": "Khoảng lặng hình ảnh phô bày không gian sống của quán trọ và bàn góc bỏ trống",
-              "beats": [{ "id": "bt11", "description": "Wide tĩnh lặng giữa gian phòng ấm lò sưởi và ngọn đèn trên bàn góc", "emotion": "mysterious" }],
+              "narrativePurpose": "Khoảng lặng hình ảnh giới thiệu chiếc bàn góc đặt đèn dầu và sổ mở",
+              "beats": [{ "id": "bt11", "description": "Wide gian phòng ấm lò sưởi dẫn mắt tới bàn góc sáng đèn", "emotion": "mysterious" }],
               "background": "inn",
               "character": "tomhung-v1",
               "motion": "idle",
@@ -489,16 +504,16 @@
               "silent": true,
               "padStartFrames": 0,
               "padEndFrames": 0,
-              "durationConstraints": { "minFrames": 180, "targetFrames": 180 },
+              "durationConstraints": { "minFrames": 150, "targetFrames": 150 },
               "audioCues": {
                 "ambience": "inn-hearth-ambience",
                 "scoreMood": "mystery-intro-score",
                 "surface": "wood",
-                "cinematicSfx": [{ "id": "fire", "frame": 12, "volume": 0.4, "pan": -0.5, "distance": 1.8 }]
+                "cinematicSfx": [{ "id": "fire", "frame": 10, "volume": 0.38, "pan": -0.5, "distance": 1.8 }]
               },
               "entryState": "empty_table_established",
               "exitState": "tomhung_approaching_table",
-              "continuityRequirements": ["Trên bàn góc có sẵn đèn dầu đang cháy và sổ mở"]
+              "continuityRequirements": ["Đèn dầu cháy và sổ mở sẵn trên bàn góc"]
             }
           ]
         }
@@ -507,7 +522,7 @@
     {
       "id": "ch2",
       "title": "Chương 2: Trang Sổ Mực Ướt",
-      "summary": "TomHưng phát hiện vết mực mới và nửa dấu sáp chữ T trên sổ trọ, thấy bóng áo choàng đặt bấc khô ngoài cửa sổ trước khi Ông Tám hoảng loạn đòi đốt sổ.",
+      "summary": "TomHưng phát hiện dòng mực mới ướt và nửa dấu sáp chữ T trên sổ trọ, thấy bóng áo choàng đặt bấc khô ngoài hiên trước khi Ông Tám hoảng loạn đòi đốt sổ.",
       "scenes": [
         {
           "id": "sc2a-ledger-clues",
@@ -516,8 +531,8 @@
           "shots": [
             {
               "id": "s12",
-              "narrativePurpose": "TomHưng chủ động điều tra bàn góc khi chủ trọ khuất bóng",
-              "beats": [{ "id": "bt12", "description": "TomHưng tiến sát bàn gỗ quan sát mặt bàn sạch bóng không bụi", "emotion": "curious" }],
+              "narrativePurpose": "TomHưng tiến sát bàn góc nhận thấy mặt bàn không hề có bụi",
+              "beats": [{ "id": "bt12", "description": "TomHưng bước lại bàn gỗ quan sát mặt bàn sạch bóng", "emotion": "curious" }],
               "background": "inn",
               "character": "tomhung-v1",
               "motion": "walk",
@@ -541,22 +556,22 @@
               "vfx": ["dust"],
               "transitionIn": { "type": "cut", "overlapFrames": 0 },
               "silent": false,
-              "dialogueText": "Ghế không một hạt bụi… Vậy là vẫn có người lau dọn nó hằng đêm.",
+              "dialogueText": "Bàn ghế lau sạch bóng… Vậy là tối nào cũng có người chạm vào đây.",
               "voiceId": "voice-tomhung",
               "speakerId": "tomhung-v1",
               "role": "dialogue",
               "padStartFrames": 6,
               "padEndFrames": 10,
-              "durationConstraints": { "minFrames": 255, "targetFrames": 270 },
+              "durationConstraints": { "minFrames": 210, "targetFrames": 225 },
               "audioCues": { "ambience": "inn-hearth-ambience", "scoreMood": "lantern-tension-score", "surface": "wood" },
               "entryState": "approaching_corner_table",
               "exitState": "beside_ledger",
-              "continuityRequirements": ["TomHưng ở trạng thái hood down trong quán"]
+              "continuityRequirements": ["TomHưng ở trạng thái hood down"]
             },
             {
               "id": "s13",
-              "narrativePurpose": "Phát hiện manh mối trung tâm: dòng ngày ghi đêm nay còn ướt mực",
-              "beats": [{ "id": "bt13", "description": "TomHưng chạm tay mở trang cuối cuốn sổ trọ dưới ánh nến", "emotion": "surprised" }],
+              "narrativePurpose": "TomHưng lật trang sổ trọ thấy tên Lê Khắc Tín và dòng mực ngày hôm nay còn ướt",
+              "beats": [{ "id": "bt13", "description": "TomHưng chạm tay mở trang cuối cuốn sổ", "emotion": "surprised" }],
               "background": "inn",
               "character": "tomhung-v1",
               "motion": "reach",
@@ -582,22 +597,27 @@
               "vfx": [],
               "transitionIn": { "type": "cut", "overlapFrames": 0 },
               "silent": false,
-              "dialogueText": "Lê Khắc Tín… Mười hai năm trước. Nhưng dòng ghi ngày dưới cùng… nét mực vẫn còn ướt!",
+              "dialogueText": "Tên là Lê Khắc Tín, từ mười hai năm trước… Nhưng dòng ngày tháng này vẫn còn ướt mực!",
               "voiceId": "voice-tomhung",
               "speakerId": "tomhung-v1",
               "role": "dialogue",
               "padStartFrames": 6,
               "padEndFrames": 10,
               "durationConstraints": { "minFrames": 240, "targetFrames": 255 },
-              "audioCues": { "ambience": "inn-hearth-ambience", "scoreMood": "lantern-tension-score", "surface": "wood" },
+              "audioCues": {
+                "ambience": "inn-hearth-ambience",
+                "scoreMood": "lantern-tension-score",
+                "surface": "wood",
+                "cinematicSfx": [{ "id": "book-open", "frame": 16, "volume": 0.55, "pan": 0.1, "distance": 1.0 }]
+              },
               "entryState": "reading_wet_ink",
               "exitState": "noticing_wax_seal",
-              "continuityRequirements": ["Đèn dầu đặt gọn trên bàn cạnh sổ"]
+              "continuityRequirements": ["book-open đồng bộ tay chạm trang sổ"]
             },
             {
               "id": "s14",
-              "narrativePurpose": "Insert shot sổ mở để khán giả nhìn rõ chữ và dấu sáp",
-              "beats": [{ "id": "bt14", "description": "Insert trang sổ mở có nét mực mới và vết sáp nến", "emotion": "mysterious" }],
+              "narrativePurpose": "Insert trang sổ mở kề vết sáp nửa chữ T",
+              "beats": [{ "id": "bt14", "description": "Insert sổ mở quay rõ trang giấy và dấu sáp", "emotion": "mysterious" }],
               "background": "inn",
               "character": "tomhung-v1",
               "motion": "idle",
@@ -622,21 +642,21 @@
               "vfx": [],
               "transitionIn": { "type": "cut", "overlapFrames": 0 },
               "silent": false,
-              "dialogueText": "Ai đó vừa đặt bút trước khi TomHưng gõ cửa chỉ vài phút.",
+              "dialogueText": "Ai đó vừa ghé viết lên trang giấy này chỉ vài phút trước khi TomHưng tới.",
               "voiceId": "narrator-vi-cinematic",
               "role": "narrator",
               "padStartFrames": 6,
-              "padEndFrames": 12,
-              "durationConstraints": { "minFrames": 285, "targetFrames": 300 },
+              "padEndFrames": 10,
+              "durationConstraints": { "minFrames": 225, "targetFrames": 240 },
               "audioCues": { "ambience": "inn-hearth-ambience", "scoreMood": "lantern-tension-score", "surface": "wood" },
               "entryState": "ledger_closeup",
               "exitState": "placing_compass",
-              "continuityRequirements": ["Sổ mở quay rõ ký hiệu"]
+              "continuityRequirements": ["Trang sổ đọc rõ chi tiết"]
             },
             {
               "id": "s15",
-              "narrativePurpose": "Setup quan trọng: đặt la bàn chữ T khớp nửa dấu sáp trước cửa sổ",
-              "beats": [{ "id": "bt15", "description": "TomHưng đặt la bàn chữ T cạnh mép sổ và thấy kim lệch về cửa sổ", "emotion": "determined" }],
+              "narrativePurpose": "Đặt la bàn chữ T khớp nửa dấu sáp và thấy kim lệch hướng ra cửa sổ sau",
+              "beats": [{ "id": "bt15", "description": "TomHưng đặt la bàn chữ T cạnh dấu sáp, phát hiện rãnh khớp nhau", "emotion": "determined" }],
               "background": "inn",
               "character": "tomhung-v1",
               "motion": "place-object",
@@ -662,26 +682,29 @@
               "vfx": [],
               "transitionIn": { "type": "cut", "overlapFrames": 0 },
               "silent": false,
-              "dialogueText": "Dấu sáp nửa chữ T… Nó khớp đúng một nửa mặt khắc sau chiếc la bàn của mình!",
+              "dialogueText": "Vết sáp nửa chữ T… Nó khớp đúng với khắc rãnh sau lưng chiếc la bàn của mình!",
               "voiceId": "voice-tomhung",
               "speakerId": "tomhung-v1",
               "role": "dialogue",
               "padStartFrames": 6,
-              "padEndFrames": 12,
-              "durationConstraints": { "minFrames": 255, "targetFrames": 270 },
+              "padEndFrames": 10,
+              "durationConstraints": { "minFrames": 240, "targetFrames": 255 },
               "audioCues": {
                 "ambience": "inn-hearth-ambience",
                 "scoreMood": "lantern-tension-score",
                 "surface": "wood",
-                "cinematicSfx": [{ "id": "object-place", "frame": 28, "volume": 0.48, "pan": 0.1, "distance": 1.0 }]
+                "cinematicSfx": [
+                  { "id": "object-place", "frame": 26, "volume": 0.45, "pan": 0.1, "distance": 1.0 },
+                  { "id": "tomhung-compass-anomaly", "frame": 34, "volume": 0.58, "pan": 0.15, "distance": 1.1 }
+                ]
               },
               "entryState": "compass_on_ledger",
               "exitState": "alerted_by_footstep_outside",
-              "continuityRequirements": ["Setup dấu sáp chữ T cho payoff Hồi 3"]
+              "continuityRequirements": ["Setup khớp nối la bàn + vết sáp chuẩn bị cho s32"]
             },
             {
               "id": "s16",
-              "narrativePurpose": "TomHưng nghe tiếng bước chân khẽ ngoài cửa sổ và ngẩng phắt lên",
+              "narrativePurpose": "Nghe bước chân ngoài cửa sổ và quay phắt lại",
               "beats": [{ "id": "bt16", "description": "TomHưng quay đầu nhìn về ô cửa sổ phía sau", "emotion": "suspicious" }],
               "background": "inn",
               "character": "tomhung-v1",
@@ -705,16 +728,16 @@
               "silent": true,
               "padStartFrames": 0,
               "padEndFrames": 0,
-              "durationConstraints": { "minFrames": 165, "targetFrames": 165 },
+              "durationConstraints": { "minFrames": 135, "targetFrames": 135 },
               "audioCues": {
                 "ambience": "inn-hearth-ambience",
                 "scoreMood": "lantern-tension-score",
                 "surface": "wood",
-                "cinematicSfx": [{ "id": "footstep-wood", "frame": 34, "volume": 0.5, "pan": 0.5, "distance": 2.2 }]
+                "cinematicSfx": [{ "id": "footstep-wood", "frame": 28, "volume": 0.52, "pan": 0.5, "distance": 2.2 }]
               },
               "entryState": "glancing_at_window",
               "exitState": "spots_silhouette",
-              "continuityRequirements": ["Âm thanh bước chân ngoài cửa lệch pan phải"]
+              "continuityRequirements": ["Step pan phải dẫn hướng nhìn ra cửa sổ"]
             }
           ]
         },
@@ -725,8 +748,8 @@
           "shots": [
             {
               "id": "s17",
-              "narrativePurpose": "Bắt gặp bóng áo choàng ngoài hiên trong tia chớp",
-              "beats": [{ "id": "bt17", "description": "OTS nhìn bóng trùm mũ ngoài cửa sổ đang cúi xuống", "emotion": "surprised" }],
+              "narrativePurpose": "Thấy bóng áo choàng trùm kín ngoài mái hiên trong ánh chớp",
+              "beats": [{ "id": "bt17", "description": "OTS nhìn qua cửa sổ thấy bóng áo choàng cúi cạnh thùng gỗ", "emotion": "surprised" }],
               "background": "ancient-village",
               "character": "mysterious",
               "motion": "idle",
@@ -755,27 +778,27 @@
               "vfx": ["rain", "fog"],
               "transitionIn": { "type": "cut", "overlapFrames": 0 },
               "silent": false,
-              "dialogueText": "Khoan! Ngoài kia thật sự có người!",
+              "dialogueText": "Khoan! Ngoài hiên có người thật kìa!",
               "voiceId": "voice-tomhung",
               "speakerId": "tomhung-v1",
               "role": "dialogue",
               "padStartFrames": 6,
               "padEndFrames": 10,
-              "durationConstraints": { "minFrames": 225, "targetFrames": 240 },
+              "durationConstraints": { "minFrames": 180, "targetFrames": 180 },
               "audioCues": {
-                "ambience": "night-village-ambience",
+                "ambience": "rain-eaves-ambience",
                 "scoreMood": "lantern-tension-score",
                 "surface": "stone",
-                "cinematicSfx": [{ "id": "thunder", "frame": 16, "volume": 0.48, "pan": 0.25, "distance": 3.0 }]
+                "cinematicSfx": [{ "id": "thunder", "frame": 14, "volume": 0.48, "pan": 0.25, "distance": 3.0 }]
               },
               "entryState": "spotted_cloaked_figure",
               "exitState": "figure_places_wick",
-              "continuityRequirements": ["Bóng áo choàng trùm kín dưới chớp mưa"]
+              "continuityRequirements": ["Bóng áo choàng (mysterious) chính là Anh Thư mặc áo trùm ngoài mưa"]
             },
             {
               "id": "s18",
-              "narrativePurpose": "Foreshadowing then chốt: bóng người đặt cuộn bấc đèn khô bên thùng gỗ rồi biến mất",
-              "beats": [{ "id": "bt18", "description": "Insert bên thùng gỗ thấy bóng áo choàng đặt vật nhỏ nhẹ nhàng rồi lui đi", "emotion": "mysterious" }],
+              "narrativePurpose": "Foreshadowing: bóng người đặt cuộn bấc đèn khô bên thùng gỗ rồi lùi vào màn mưa",
+              "beats": [{ "id": "bt18", "description": "Insert bên thùng gỗ thấy bóng áo choàng đặt đồ nhẹ nhàng", "emotion": "mysterious" }],
               "background": "ancient-village",
               "character": "mysterious",
               "motion": "place-object",
@@ -799,12 +822,15 @@
               "silent": true,
               "padStartFrames": 0,
               "padEndFrames": 0,
-              "durationConstraints": { "minFrames": 180, "targetFrames": 180 },
+              "durationConstraints": { "minFrames": 150, "targetFrames": 150 },
               "audioCues": {
-                "ambience": "night-village-ambience",
+                "ambience": "rain-eaves-ambience",
                 "scoreMood": "lantern-tension-score",
                 "surface": "stone",
-                "cinematicSfx": [{ "id": "cloth", "frame": 20, "volume": 0.48, "pan": 0.1, "distance": 1.2 }]
+                "cinematicSfx": [
+                  { "id": "cloth", "frame": 16, "volume": 0.48, "pan": 0.1, "distance": 1.2 },
+                  { "id": "object-place", "frame": 34, "volume": 0.46, "pan": -0.1, "distance": 1.0 }
+                ]
               },
               "entryState": "dry_wick_placed",
               "exitState": "wind_bursts_inn",
@@ -812,8 +838,8 @@
             },
             {
               "id": "s19",
-              "narrativePurpose": "Cơn gió giật bật cửa sổ dập tắt nến, đẩy cao trào nghi ngờ",
-              "beats": [{ "id": "bt19", "description": "Gió bão quật vào cửa sổ khiến TomHưng giật mình che cuốn sổ", "emotion": "scared" }],
+              "narrativePurpose": "Gió bão giật bật chốt cửa sổ thổi tắt đèn góc",
+              "beats": [{ "id": "bt19", "description": "Gió bão quật vào phòng khiến TomHưng giật mình che sổ", "emotion": "scared" }],
               "background": "inn",
               "character": "tomhung-v1",
               "motion": "shock",
@@ -839,24 +865,24 @@
               "silent": true,
               "padStartFrames": 0,
               "padEndFrames": 0,
-              "durationConstraints": { "minFrames": 165, "targetFrames": 165 },
+              "durationConstraints": { "minFrames": 150, "targetFrames": 150 },
               "audioCues": {
                 "ambience": "inn-hearth-ambience",
                 "scoreMood": "lantern-tension-score",
                 "surface": "wood",
                 "cinematicSfx": [
-                  { "id": "wind", "frame": 6, "volume": 0.65, "pan": 0.2, "distance": 1.2 },
-                  { "id": "wooden-door", "frame": 16, "volume": 0.6, "pan": 0.4, "distance": 1.4 }
+                  { "id": "wind", "frame": 6, "volume": 0.64, "pan": 0.2, "distance": 1.2 },
+                  { "id": "wooden-door-close", "frame": 16, "volume": 0.62, "pan": 0.4, "distance": 1.4 }
                 ]
               },
               "entryState": "window_blown_open",
               "exitState": "innkeeper_panics",
-              "continuityRequirements": ["Cửa sổ bật mở tạo bước ngoặt căng thẳng"]
+              "continuityRequirements": ["Đèn bàn góc vừa tắt đẩy Ông Tám vào cơn hoảng loạn"]
             },
             {
               "id": "s20",
-              "narrativePurpose": "Giả thuyết sai đạt đỉnh: Ông Tám tin oan hồn đòi đốt quán",
-              "beats": [{ "id": "bt20", "description": "Ông Tám hoảng loạn chỉ về cửa sổ và cuốn sổ", "emotion": "scared" }],
+              "narrativePurpose": "Giả thuyết sai của Ông Tám bùng phát khi đèn góc phụt tắt",
+              "beats": [{ "id": "bt20", "description": "Ông Tám lao ra tái mặt chỉ về cửa sổ và cuốn sổ", "emotion": "scared" }],
               "background": "inn",
               "character": "gatekeeper",
               "motion": "shock",
@@ -877,22 +903,22 @@
               "vfx": ["smoke"],
               "transitionIn": { "type": "cut", "overlapFrames": 0 },
               "silent": false,
-              "dialogueText": "Hắn lại tới nữa rồi! Mười hai năm nào cứ hễ nổi bão là cái tên ấy lại tự hiện lên đòi đốt sạch quán trọ!",
+              "dialogueText": "Lại nữa rồi! Cứ hễ tắt ngọn đèn góc là cái tên đó hiện về đốt quán mất thôi!",
               "voiceId": "voice-gatekeeper",
               "speakerId": "gatekeeper",
               "role": "dialogue",
               "padStartFrames": 6,
               "padEndFrames": 10,
-              "durationConstraints": { "minFrames": 270, "targetFrames": 285 },
+              "durationConstraints": { "minFrames": 240, "targetFrames": 255 },
               "audioCues": { "ambience": "inn-hearth-ambience", "scoreMood": "lantern-tension-score", "surface": "wood" },
               "entryState": "false_hypothesis_climax",
               "exitState": "lunges_for_ledger",
-              "continuityRequirements": ["Bày tỏ nỗi sợ 12 năm của Ông Tám"]
+              "continuityRequirements": ["Thoại ngắn gọn giàu cảm xúc hoảng sợ"]
             },
             {
               "id": "s21",
-              "narrativePurpose": "Xung đột trực tiếp: Ông Tám định đốt sổ, TomHưng giữ lại manh mối",
-              "beats": [{ "id": "bt21", "description": "Ông Tám vươn tay giật cuốn sổ; TomHưng lao vào chặn lại quyết đoán", "emotion": "determined" }],
+              "narrativePurpose": "Xung đột đỉnh điểm: Ông Tám đòi đốt sổ, TomHưng chặn lại",
+              "beats": [{ "id": "bt21", "description": "Ông Tám vồ cuốn sổ về phía lò sưởi; TomHưng lao vào giữ chặt", "emotion": "determined" }],
               "background": "inn",
               "character": "tomhung-v1",
               "motion": "pick-up",
@@ -922,27 +948,27 @@
               "vfx": ["fire"],
               "transitionIn": { "type": "cut", "overlapFrames": 0 },
               "silent": false,
-              "dialogueText": "Ông Tám, bình tĩnh lại! Nếu ném cuốn sổ vào lửa, ông sẽ tự tay thiêu hủy luôn câu trả lời thật!",
+              "dialogueText": "Bác Tám, khoan đã! Đốt cuốn sổ là đốt luôn manh mối duy nhất giải oan cho cả nhà bác đấy!",
               "voiceId": "voice-tomhung",
               "speakerId": "tomhung-v1",
               "role": "dialogue",
               "padStartFrames": 6,
               "padEndFrames": 10,
-              "durationConstraints": { "minFrames": 270, "targetFrames": 285 },
+              "durationConstraints": { "minFrames": 240, "targetFrames": 255 },
               "audioCues": {
                 "ambience": "inn-hearth-ambience",
                 "scoreMood": "lantern-tension-score",
                 "surface": "wood",
-                "cinematicSfx": [{ "id": "cinematic-impact", "frame": 14, "volume": 0.5, "pan": 0, "distance": 1.2 }]
+                "cinematicSfx": [{ "id": "cinematic-impact", "frame": 12, "volume": 0.52, "pan": 0, "distance": 1.2 }]
               },
               "entryState": "tug_over_ledger",
               "exitState": "ledger_saved",
-              "continuityRequirements": ["TomHưng giành giữ an toàn cuốn sổ"]
+              "continuityRequirements": ["Giữ sổ an toàn trước lò sưởi"]
             },
             {
               "id": "s22",
-              "narrativePurpose": "Ông Tám chùng xuống thú nhận sự bất lực",
-              "beats": [{ "id": "bt22", "description": "Ông Tám hạ tay thở dốc bên mép bàn", "emotion": "worried" }],
+              "narrativePurpose": "Ông Tám hé lộ vì sao suốt 12 năm không dám để lửa tắt",
+              "beats": [{ "id": "bt22", "description": "Ông Tám chùng tay thở dốc thừa nhận nỗi sợ", "emotion": "sad" }],
               "background": "inn",
               "character": "gatekeeper",
               "motion": "idle",
@@ -970,22 +996,22 @@
               "vfx": [],
               "transitionIn": { "type": "cut", "overlapFrames": 0 },
               "silent": false,
-              "dialogueText": "Cậu không hiểu đâu… Mỗi lần gió dập tắt cây nến đó, cả nhà tôi lại sợ đến sáng!",
+              "dialogueText": "Cậu không hiểu đâu… Mười hai năm nay tôi không dám tắt lửa cũng chỉ vì sợ đêm nay lặp lại!",
               "voiceId": "voice-gatekeeper",
               "speakerId": "gatekeeper",
               "role": "dialogue",
               "padStartFrames": 6,
-              "padEndFrames": 12,
-              "durationConstraints": { "minFrames": 255, "targetFrames": 270 },
+              "padEndFrames": 10,
+              "durationConstraints": { "minFrames": 240, "targetFrames": 255 },
               "audioCues": { "ambience": "inn-hearth-ambience", "scoreMood": "lantern-tension-score", "surface": "wood" },
               "entryState": "innkeeper_calming",
               "exitState": "tomhung_gearing_up",
-              "continuityRequirements": ["TomHưng giữ sổ an toàn"]
+              "continuityRequirements": ["Nối sang lời quyết tâm đuổi theo của TomHưng"]
             },
             {
               "id": "s23",
-              "narrativePurpose": "TomHưng chỉ ra điểm phi lý của tin đồn ma ám và quyết định đuổi theo ngay trong bão",
-              "beats": [{ "id": "bt23", "description": "TomHưng cất sổ vào túi da, kéo hood-up và xách đèn dầu", "emotion": "determined" }],
+              "narrativePurpose": "TomHưng bác bỏ giả thuyết ma ám bằng chi tiết bấc đèn khô rồi xông ra bão",
+              "beats": [{ "id": "bt23", "description": "TomHưng kéo hood-up và xách đèn dầu bước ra cửa hậu", "emotion": "determined" }],
               "background": "inn",
               "character": "tomhung-v1",
               "motion": "carry",
@@ -1014,22 +1040,22 @@
               "vfx": [],
               "transitionIn": { "type": "cut", "overlapFrames": 0 },
               "silent": false,
-              "dialogueText": "Bóng người ngoài cửa sổ chỉ mang theo bấc đèn khô để giữ lửa, không phải để đốt quán. Chờ tôi ở đây!",
+              "dialogueText": "Người ngoài cửa sổ chỉ mang bấc khô tới thay dầu, họ không định hại ai đâu. Bác cứ đóng cửa chờ cháu!",
               "voiceId": "voice-tomhung",
               "speakerId": "tomhung-v1",
               "role": "dialogue",
               "padStartFrames": 6,
-              "padEndFrames": 12,
-              "durationConstraints": { "minFrames": 270, "targetFrames": 285 },
+              "padEndFrames": 10,
+              "durationConstraints": { "minFrames": 240, "targetFrames": 255 },
               "audioCues": {
                 "ambience": "inn-hearth-ambience",
                 "scoreMood": "lantern-tension-score",
                 "surface": "wood",
-                "cinematicSfx": [{ "id": "cloth", "frame": 16, "volume": 0.45, "pan": 0.1, "distance": 1.0 }]
+                "cinematicSfx": [{ "id": "cloth", "frame": 14, "volume": 0.45, "pan": 0.1, "distance": 1.0 }]
               },
               "entryState": "tomhung_hooded_for_chase",
               "exitState": "exiting_backdoor",
-              "continuityRequirements": ["Chuyển sang hood-up trước khi bước ra bão"]
+              "continuityRequirements": ["Chuyển sang hood-up trước khi bước ra mưa"]
             }
           ]
         }
@@ -1037,8 +1063,8 @@
     },
     {
       "id": "ch3",
-      "title": "Chương 3: Dấu Sáp & Chiếc Rương Rêu",
-      "summary": "Lần theo dấu bùn tro vào di tích đá cổ, TomHưng dùng chìa khóa đồng mở rương và khám phá chân tướng Anh Thư cùng tấm lòng cứu người 12 năm trước.",
+      "title": "Chương 3: Dấu Sáp & Ổ Khóa Hai Tầng",
+      "summary": "Theo dấu bùn tro vào di tích đá, TomHưng kết hợp chìa đồng nhặt ở lò rèn bỏ hoang và từ lực la bàn chữ T phá khóa rương rỉ, hé lộ chân tướng Anh Thư.",
       "scenes": [
         {
           "id": "sc3a-back-trail",
@@ -1047,8 +1073,8 @@
           "shots": [
             {
               "id": "s24",
-              "narrativePurpose": "Chuyển cảnh gấp gáp ra ngoài mưa đêm qua cửa hậu",
-              "beats": [{ "id": "bt24", "description": "TomHưng mở cửa bước ra lối đá ướt giữa mưa", "emotion": "determined" }],
+              "narrativePurpose": "Mở cửa hậu lao ra ngõ mưa bão",
+              "beats": [{ "id": "bt24", "description": "TomHưng hood-up mở cửa hậu xông ra ngõ đá", "emotion": "determined" }],
               "background": "ancient-village",
               "character": "tomhung-v1",
               "motion": "open-door",
@@ -1072,24 +1098,24 @@
               "silent": true,
               "padStartFrames": 0,
               "padEndFrames": 0,
-              "durationConstraints": { "minFrames": 180, "targetFrames": 180 },
+              "durationConstraints": { "minFrames": 150, "targetFrames": 150 },
               "audioCues": {
-                "ambience": "night-village-ambience",
+                "ambience": "rain-eaves-ambience",
                 "scoreMood": "lantern-tension-score",
                 "surface": "stone",
                 "cinematicSfx": [
-                  { "id": "wooden-door", "frame": 10, "volume": 0.55, "pan": -0.25, "distance": 1.3 },
-                  { "id": "rain", "frame": 18, "volume": 0.5, "pan": 0, "distance": 1.8 }
+                  { "id": "wooden-door", "frame": 8, "volume": 0.55, "pan": -0.25, "distance": 1.3 },
+                  { "id": "cinematic-threshold-whoosh", "frame": 14, "volume": 0.45, "pan": 0, "distance": 1.1 }
                 ]
               },
               "entryState": "chasing_outside",
               "exitState": "inspecting_ground_trail",
-              "continuityRequirements": ["Đèn hiên làng vẫn tối, ánh đèn cầm tay chiếu mặt đường đá"]
+              "continuityRequirements": ["Ánh đèn cầm tay rọi đường đá tối"]
             },
             {
               "id": "s25",
-              "narrativePurpose": "Manh mối điều hướng: dấu bùn trộn tro dẫn lên bệ đá di tích",
-              "beats": [{ "id": "bt25", "description": "TomHưng hạ thấp đèn soi dấu bùn tro bên hàng rào", "emotion": "suspicious" }],
+              "narrativePurpose": "Nhận diện vết bùn trộn tro lò sưởi dẫn lên đồi di tích",
+              "beats": [{ "id": "bt25", "description": "TomHưng cúi thấp đèn soi vệt bùn tro trên đất", "emotion": "suspicious" }],
               "background": "ancient-village",
               "character": "tomhung-v1",
               "motion": "pick-up",
@@ -1110,29 +1136,29 @@
               "vfx": ["rain", "fog"],
               "transitionIn": { "type": "cut", "overlapFrames": 0 },
               "silent": false,
-              "dialogueText": "Vết bùn mới còn lẫn tro lò sưởi… Người đó vừa đi về hướng bệ đá cổ sau đồi.",
+              "dialogueText": "Vết bùn còn trộn cả tro lò sưởi… Họ mới chạy lên khu di tích sau đồi thôi.",
               "voiceId": "voice-tomhung",
               "speakerId": "tomhung-v1",
               "role": "dialogue",
               "padStartFrames": 6,
-              "padEndFrames": 12,
-              "durationConstraints": { "minFrames": 240, "targetFrames": 255 },
-              "audioCues": { "ambience": "night-village-ambience", "scoreMood": "lantern-tension-score", "surface": "dirt" },
+              "padEndFrames": 10,
+              "durationConstraints": { "minFrames": 210, "targetFrames": 225 },
+              "audioCues": { "ambience": "rain-eaves-ambience", "scoreMood": "lantern-tension-score", "surface": "dirt" },
               "entryState": "found_soot_trail",
               "exitState": "arriving_ruins",
-              "continuityRequirements": ["Theo dấu về hướng di tích"]
+              "continuityRequirements": ["Lần dấu lên di tích đá"]
             }
           ]
         },
         {
           "id": "sc3b-ruins-confrontation",
-          "title": "Đối mặt nơi di tích đá rêu",
+          "title": "Thử thách mở khóa tại di tích đá",
           "locationId": "shrine-ruins",
           "shots": [
             {
               "id": "s26",
-              "narrativePurpose": "Bố cục rộng không gian di tích đá cổ và bóng áo choàng bên rương",
-              "beats": [{ "id": "bt26", "description": "Wide bệ đá rêu xanh có bóng trùm mũ quỳ bên chiếc rương đồng", "emotion": "tense" }],
+              "narrativePurpose": "Phát hiện bóng áo choàng đang khóa vội chiếc rương đồng trong sương di tích",
+              "beats": [{ "id": "bt26", "description": "Wide cột đá rêu có bóng trùm mũ quỳ bên chiếc rương", "emotion": "tense" }],
               "background": "ancient-ruins",
               "character": "mysterious",
               "motion": "idle",
@@ -1155,22 +1181,19 @@
               "lighting": "moonlight",
               "vfx": ["fog", "rain"],
               "transitionIn": { "type": "fade", "overlapFrames": 12 },
-              "silent": false,
-              "dialogueText": "Dưới tán thông già, hành trình mười hai năm chỉ còn cách một chiếc khóa đồng cổ.",
-              "voiceId": "narrator-vi-cinematic",
-              "role": "narrator",
-              "padStartFrames": 8,
-              "padEndFrames": 12,
-              "durationConstraints": { "minFrames": 255, "targetFrames": 270 },
+              "silent": true,
+              "padStartFrames": 0,
+              "padEndFrames": 0,
+              "durationConstraints": { "minFrames": 150, "targetFrames": 150 },
               "audioCues": { "ambience": "forest-wind-ambience", "scoreMood": "lantern-tension-score", "surface": "stone" },
               "entryState": "ruins_wide_reveal",
               "exitState": "tomhung_steps_on_twig",
-              "continuityRequirements": ["Rương cổ còn đóng kín trước khi tra chìa"]
+              "continuityRequirements": ["Bóng áo choàng (mysterious) chuẩn bị đối mặt"]
             },
             {
               "id": "s27",
-              "narrativePurpose": "Căng thẳng đối mặt cực điểm: tiếng cành khô gãy trong bão sấm",
-              "beats": [{ "id": "bt27", "description": "Bóng áo choàng giật mình quay ngoắt chắn trước rương", "emotion": "scared" }],
+              "narrativePurpose": "Cành khô gãy, bóng người bật dậy che chắn trước rương",
+              "beats": [{ "id": "bt27", "description": "Bóng áo choàng giật mình chắn trước rương giữa ánh chớp", "emotion": "scared" }],
               "background": "ancient-ruins",
               "character": "mysterious",
               "motion": "shock",
@@ -1193,24 +1216,24 @@
               "silent": true,
               "padStartFrames": 0,
               "padEndFrames": 0,
-              "durationConstraints": { "minFrames": 165, "targetFrames": 165 },
+              "durationConstraints": { "minFrames": 135, "targetFrames": 135 },
               "audioCues": {
                 "ambience": "forest-wind-ambience",
                 "scoreMood": "lantern-tension-score",
                 "surface": "stone",
                 "cinematicSfx": [
-                  { "id": "footstep-dirt", "frame": 16, "volume": 0.6, "pan": -0.4, "distance": 1.4 },
-                  { "id": "thunder", "frame": 42, "volume": 0.56, "pan": 0.2, "distance": 2.4 }
+                  { "id": "footstep-dirt", "frame": 14, "volume": 0.6, "pan": -0.4, "distance": 1.4 },
+                  { "id": "thunder", "frame": 34, "volume": 0.56, "pan": 0.2, "distance": 2.4 }
                 ]
               },
               "entryState": "confrontation_tense",
               "exitState": "tomhung_speaks_calmly",
-              "continuityRequirements": ["Sấm sét xé sáng không gian"]
+              "continuityRequirements": ["Tạo xung đột trực tiếp trước khi đàm phán"]
             },
             {
               "id": "s28",
-              "narrativePurpose": "TomHưng bước tới chủ động hòa giải thay vì tấn công",
-              "beats": [{ "id": "bt28", "description": "TomHưng giơ đèn dầu bước chậm lại thể hiện thiện chí", "emotion": "determined" }],
+              "narrativePurpose": "TomHưng chủ động giải thích thiện ý giữa đêm mưa",
+              "beats": [{ "id": "bt28", "description": "TomHưng bước chậm giơ cao đèn dầu", "emotion": "determined" }],
               "background": "ancient-ruins",
               "character": "tomhung-v1",
               "motion": "walk",
@@ -1239,22 +1262,22 @@
               "vfx": ["rain"],
               "transitionIn": { "type": "cut", "overlapFrames": 0 },
               "silent": false,
-              "dialogueText": "Đừng sợ. Tôi không phải cướp rừng, cũng không định phá chiếc rương đó. Hãy cho tôi xem ấn triện bên trong!",
+              "dialogueText": "Chờ đã! Tôi chỉ muốn xem dấu ấn trong rương thôi, tôi không phải người của toán cướp năm xưa!",
               "voiceId": "voice-tomhung",
               "speakerId": "tomhung-v1",
               "role": "dialogue",
               "padStartFrames": 6,
               "padEndFrames": 10,
-              "durationConstraints": { "minFrames": 255, "targetFrames": 270 },
+              "durationConstraints": { "minFrames": 240, "targetFrames": 255 },
               "audioCues": { "ambience": "forest-wind-ambience", "scoreMood": "lantern-tension-score", "surface": "stone" },
               "entryState": "negotiation_starts",
               "exitState": "mysterious_questions_compass",
-              "continuityRequirements": ["Ánh đèn giữ khoảng cách an toàn"]
+              "continuityRequirements": ["Đặt nền lý do Anh Thư nghi ngờ cướp rừng"]
             },
             {
               "id": "s29",
-              "narrativePurpose": "Bóng áo choàng nhận ra chiếc la bàn chữ T bên hông TomHưng",
-              "beats": [{ "id": "bt29", "description": "Cận giọng nói dè chừng qua lớp mũ trùm", "emotion": "worried" }],
+              "narrativePurpose": "Anh Thư gặng hỏi về chiếc la bàn chữ T",
+              "beats": [{ "id": "bt29", "description": "Cận giọng nói run cảnh giác sau mũ trùm", "emotion": "worried" }],
               "background": "ancient-ruins",
               "character": "mysterious",
               "motion": "idle",
@@ -1275,22 +1298,22 @@
               "vfx": ["fog"],
               "transitionIn": { "type": "cut", "overlapFrames": 0 },
               "silent": false,
-              "dialogueText": "Sao cậu biết trên rương có ấn triện? Chiếc la bàn bên hông cậu… cậu lấy nó ở đâu?",
+              "dialogueText": "Sao cậu biết bên trong có dấu ấn? Chiếc la bàn chữ T bên hông cậu lấy từ đâu?",
               "voiceId": "voice-villager",
               "speakerId": "villager",
               "role": "dialogue",
-              "padStartFrames": 8,
-              "padEndFrames": 12,
-              "durationConstraints": { "minFrames": 255, "targetFrames": 270 },
+              "padStartFrames": 6,
+              "padEndFrames": 10,
+              "durationConstraints": { "minFrames": 225, "targetFrames": 240 },
               "audioCues": { "ambience": "forest-wind-ambience", "scoreMood": "lantern-tension-score", "surface": "stone" },
               "entryState": "noticing_tomhung_compass",
               "exitState": "tomhung_presents_key",
-              "continuityRequirements": ["Bắt nhịp vào di vật chìa khóa của TomHưng"]
+              "continuityRequirements": ["Cùng giọng voice-villager giữ mạch nhân vật"]
             },
             {
               "id": "s30",
-              "narrativePurpose": "TomHưng đưa chiếc chìa khóa đồng cổ chứng minh thiện ý và liên kết với tập Pilot",
-              "beats": [{ "id": "bt30", "description": "TomHưng giơ chìa khóa đồng ngang ánh đèn", "emotion": "determined" }],
+              "narrativePurpose": "TomHưng kể rõ nguồn gốc chiếc chìa khóa đồng từ lò rèn bỏ hoang (không phụ thuộc pilot)",
+              "beats": [{ "id": "bt30", "description": "TomHưng rút chìa đồng từ túi da đưa ngang ánh đèn", "emotion": "normal" }],
               "background": "ancient-ruins",
               "character": "tomhung-v1",
               "motion": "reach",
@@ -1323,31 +1346,36 @@
               "vfx": [],
               "transitionIn": { "type": "cut", "overlapFrames": 0 },
               "silent": false,
-              "dialogueText": "Tôi là TomHưng. Tôi tìm thấy chiếc chìa này ở di tích làng bên… Hãy để nó trả lời cho cả hai chúng ta.",
+              "dialogueText": "Tôi là TomHưng. Tuần trước khi trú mưa trong một lò rèn bỏ hoang dọc hẻm núi, tôi nhặt được chiếc chìa đồng khắc nửa chữ T này… rồi kim la bàn kéo tôi thẳng tới quán bác Tám.",
               "voiceId": "voice-tomhung",
               "speakerId": "tomhung-v1",
               "role": "dialogue",
               "padStartFrames": 6,
-              "padEndFrames": 12,
-              "durationConstraints": { "minFrames": 270, "targetFrames": 285 },
-              "audioCues": { "ambience": "forest-wind-ambience", "scoreMood": "lantern-tension-score", "surface": "stone" },
-              "entryState": "key_presented",
-              "exitState": "mysterious_steps_aside",
-              "continuityRequirements": ["Kết nối trực tiếp inventory inv-relic-key từ Series Memory"]
+              "padEndFrames": 10,
+              "durationConstraints": { "minFrames": 285, "targetFrames": 300 },
+              "audioCues": {
+                "ambience": "forest-wind-ambience",
+                "scoreMood": "lantern-tension-score",
+                "surface": "stone",
+                "cinematicSfx": [{ "id": "tomhung-compass-click", "frame": 16, "volume": 0.55, "pan": -0.1, "distance": 1.0 }]
+              },
+              "entryState": "key_presented_with_context",
+              "exitState": "lock_challenge_stated",
+              "continuityRequirements": ["Đủ context cho khán giả mới hiểu xuất xứ chiếc chìa"]
             },
             {
               "id": "s31",
-              "narrativePurpose": "Nhân vật bí ẩn lùi bước cho TomHưng mở rương",
-              "beats": [{ "id": "bt31", "description": "Bóng áo choàng khẽ gật đầu nhường lối bên rương đá", "emotion": "hopeful" }],
+              "narrativePurpose": "Thử thách thực tế: ổ khóa rỉ kẹt suốt nhiều năm, Anh Thư thách kiểm chứng",
+              "beats": [{ "id": "bt31", "description": "Anh Thư lùi nửa bước bảo vệ rương thử thách TomHưng", "emotion": "worried" }],
               "background": "ancient-ruins",
               "character": "mysterious",
               "motion": "turn",
-              "expression": "neutral",
+              "expression": "worried",
               "characters": [
                 {
                   "id": "mysterious",
                   "motion": "turn",
-                  "expression": "neutral",
+                  "expression": "worried",
                   "position": { "x": 0.75, "y": 0, "z": 0.2 },
                   "facing": "right",
                   "variant": { "outfit": "robe", "accessory": "hood" }
@@ -1367,39 +1395,40 @@
               "vfx": [],
               "transitionIn": { "type": "cut", "overlapFrames": 0 },
               "silent": false,
-              "dialogueText": "Nếu chìa khớp khóa… thì đúng là anh tôi từng tiên liệu có người như cậu tới đây.",
+              "dialogueText": "Ổ khóa đó rỉ kẹt suốt nhiều năm nay rồi. Nếu chìa không thật sự khớp… cậu đừng hòng mở nổi!",
               "voiceId": "voice-villager",
               "speakerId": "villager",
               "role": "dialogue",
               "padStartFrames": 6,
-              "padEndFrames": 12,
+              "padEndFrames": 10,
               "durationConstraints": { "minFrames": 240, "targetFrames": 255 },
               "audioCues": { "ambience": "forest-wind-ambience", "scoreMood": "lantern-tension-score", "surface": "stone" },
-              "entryState": "permission_granted",
-              "exitState": "unlocking_chest",
-              "continuityRequirements": ["Đều chuyển sang hướng rương"]
+              "entryState": "lock_challenge_accepted",
+              "exitState": "solving_two_part_lock",
+              "continuityRequirements": ["Đều chuyển ánh nhìn về ổ khóa rương"]
             },
             {
               "id": "s32",
-              "narrativePurpose": "Insert mở rương bằng chìa đồng, lộ bản đồ chữ T & cuộn bấc khô dự phòng",
-              "beats": [{ "id": "bt32", "description": "Insert chìa khóa mở nắp rương để lộ bản đồ khắc chữ T", "emotion": "amazed" }],
+              "narrativePurpose": "Cao trào hành động chủ động: TomHưng kết hợp chìa đồng + ép sát la bàn chữ T mở chốt từ tính ẩn",
+              "beats": [{ "id": "bt32", "description": "Insert TomHưng xoay chìa kết hợp áp la bàn lên ổ khóa rương bật mở", "emotion": "determined" }],
               "background": "ancient-ruins",
               "character": "tomhung-v1",
               "motion": "pick-up",
-              "expression": "surprised",
+              "expression": "determined",
               "characters": [
                 {
                   "id": "tomhung-v1",
                   "motion": "pick-up",
-                  "expression": "surprised",
+                  "expression": "determined",
                   "position": { "x": 0.95, "y": 0, "z": 0.5 },
                   "facing": "right",
-                  "variant": { "hood": "up", "prop": "key" }
+                  "variant": { "hood": "up", "prop": "compass" }
                 }
               ],
               "props": [
                 { "id": "chest", "position": { "x": 1.55, "y": 0, "z": 0.35 }, "state": "open" },
                 { "id": "key", "position": { "x": 1.55, "y": 0.62, "z": 0.58 } },
+                { "id": "compass", "position": { "x": 1.4, "y": 0.68, "z": 0.42 }, "state": "open" },
                 { "id": "lantern", "position": { "x": 1.15, "y": 0, "z": 0.65 } }
               ],
               "interaction": { "actorId": "tomhung-v1", "targetPropId": "chest", "anchor": "grip", "action": "pick-up" },
@@ -1407,27 +1436,32 @@
               "lighting": "lantern",
               "vfx": ["fireflies"],
               "transitionIn": { "type": "cut", "overlapFrames": 0 },
-              "silent": true,
-              "padStartFrames": 0,
-              "padEndFrames": 0,
-              "durationConstraints": { "minFrames": 195, "targetFrames": 195 },
+              "silent": false,
+              "dialogueText": "Chìa khóa đồng kết hợp từ lực la bàn… Vào khớp rồi!",
+              "voiceId": "voice-tomhung",
+              "speakerId": "tomhung-v1",
+              "role": "dialogue",
+              "padStartFrames": 6,
+              "padEndFrames": 10,
+              "durationConstraints": { "minFrames": 240, "targetFrames": 255 },
               "audioCues": {
                 "ambience": "forest-wind-ambience",
                 "scoreMood": "revelation-outro-score",
                 "surface": "stone",
                 "cinematicSfx": [
-                  { "id": "object-pick", "frame": 16, "volume": 0.55, "pan": 0.1, "distance": 1.0 },
-                  { "id": "reveal-sting", "frame": 42, "volume": 0.52, "pan": 0, "distance": 1.0 }
+                  { "id": "tomhung-compass-activate", "frame": 16, "volume": 0.62, "pan": 0.05, "distance": 1.0 },
+                  { "id": "gate-latch-metal", "frame": 42, "volume": 0.58, "pan": 0.1, "distance": 1.0 },
+                  { "id": "reveal-sting", "frame": 62, "volume": 0.5, "pan": 0, "distance": 1.1 }
                 ]
               },
-              "entryState": "chest_opened",
-              "exitState": "verifying_t_seal",
-              "continuityRequirements": ["Rương ở trạng thái open với ánh vàng phản chiếu"]
+              "entryState": "chest_puzzle_solved",
+              "exitState": "inspecting_chest_contents",
+              "continuityRequirements": ["Âm thanh tomhung-compass-activate + gate-latch-metal đồng bộ mở rương"]
             },
             {
               "id": "s33",
-              "narrativePurpose": "Payoff dấu sáp nửa chữ T & la bàn khớp ấn triện thợ rèn",
-              "beats": [{ "id": "bt33", "description": "Insert đặt la bàn chữ T vào dấu chạm trên bản đồ trong rương", "emotion": "surprised" }],
+              "narrativePurpose": "Insert bản đồ chữ T và cuộn bấc khô trong rương xác nhận toàn bộ chứng cứ",
+              "beats": [{ "id": "bt33", "description": "Insert TomHưng nhìn bản đồ chạm chữ T đặt cạnh cuộn bấc khô", "emotion": "surprised" }],
               "background": "ancient-ruins",
               "character": "tomhung-v1",
               "motion": "place-object",
@@ -1452,22 +1486,22 @@
               "vfx": [],
               "transitionIn": { "type": "cut", "overlapFrames": 0 },
               "silent": false,
-              "dialogueText": "Nửa vết sáp trong sổ trọ, chiếc chìa này, và la bàn của tôi… Tất cả đều do cùng một người thợ rèn tạo ra!",
+              "dialogueText": "Nửa dấu sáp, chìa khóa, bấc đèn và tấm bản đồ… Tất cả cùng thuộc về một người!",
               "voiceId": "voice-tomhung",
               "speakerId": "tomhung-v1",
               "role": "dialogue",
               "padStartFrames": 6,
-              "padEndFrames": 12,
-              "durationConstraints": { "minFrames": 270, "targetFrames": 285 },
+              "padEndFrames": 10,
+              "durationConstraints": { "minFrames": 240, "targetFrames": 255 },
               "audioCues": { "ambience": "forest-wind-ambience", "scoreMood": "revelation-outro-score", "surface": "stone" },
               "entryState": "seal_matched",
               "exitState": "unmasking_moment",
-              "continuityRequirements": ["Payoff cho sp-half-t-wax và clue-compass-spin"]
+              "continuityRequirements": ["Khớp chứng cứ từ bấc khô + dấu sáp quán trọ"]
             },
             {
               "id": "s34",
-              "narrativePurpose": "Khoảng lặng cởi mũ trùm trước lời thú nhận thật sự",
-              "beats": [{ "id": "bt34", "description": "Bóng áo choàng từ từ gỡ mũ trùm dưới ánh trăng dịu dần", "emotion": "emotional" }],
+              "narrativePurpose": "Khoảng lặng cởi mũ trùm: chuyển mượt từ mysterious sang villager tại cùng vị trí",
+              "beats": [{ "id": "bt34", "description": "Anh Thư hạ mũ trùm trong ánh đèn vàng ấm", "emotion": "emotional" }],
               "background": "ancient-ruins",
               "character": "villager",
               "motion": "idle",
@@ -1498,20 +1532,20 @@
               "silent": true,
               "padStartFrames": 0,
               "padEndFrames": 0,
-              "durationConstraints": { "minFrames": 165, "targetFrames": 165 },
+              "durationConstraints": { "minFrames": 135, "targetFrames": 135 },
               "audioCues": {
                 "ambience": "forest-wind-ambience",
                 "surface": "stone",
-                "cinematicSfx": [{ "id": "cloth", "frame": 24, "volume": 0.45, "pan": -0.1, "distance": 1.0 }]
+                "cinematicSfx": [{ "id": "cloth", "frame": 22, "volume": 0.45, "pan": -0.1, "distance": 1.0 }]
               },
               "entryState": "hood_removed_reveal",
               "exitState": "anh_thu_speaks",
-              "continuityRequirements": ["BGM lắng 1.5s, lộ rõ sprite villager (Anh Thư)"]
+              "continuityRequirements": ["Giữ đúng tọa độ {0.75,0,0.25} chuyển sang villager (Anh Thư)"]
             },
             {
               "id": "s35",
-              "narrativePurpose": "Prepared Twist: Giải mã vị khách cuối cùng là hành động hy sinh cứu cả quán trọ của thợ rèn Lê Khắc Tín",
-              "beats": [{ "id": "bt35", "description": "Cận mặt Anh Thư kể lại đêm 12 năm trước", "emotion": "sad" }],
+              "narrativePurpose": "Lật mở rõ lý do Anh Thư giấu mặt suốt 12 năm để bảo vệ quán trọ và bản đồ",
+              "beats": [{ "id": "bt35", "description": "Cận mặt Anh Thư nghẹn ngào giải thích chuyện 12 năm", "emotion": "sad" }],
               "background": "ancient-ruins",
               "character": "villager",
               "motion": "talk",
@@ -1540,17 +1574,17 @@
               "vfx": ["fireflies"],
               "transitionIn": { "type": "cut", "overlapFrames": 0 },
               "silent": false,
-              "dialogueText": "Tôi là Anh Thư, em gái anh Lê Khắc Tín. Mười hai năm trước, anh ấy tự thắp đèn ở bàn góc để dụ toán cướp rừng chạy khỏi quán trọ… cứu mạng cả nhà ông Tám.",
+              "dialogueText": "Em là Anh Thư, em gái anh Lê Khắc Tín. Đêm đó anh em dụ bọn cướp rừng chạy khỏi quán để cứu nhà bác Tám. Em phải giấu mặt mười hai năm vì sợ chúng quay lại trả thù, chờ đúng người mang la bàn chữ T thật tới.",
               "voiceId": "voice-villager",
               "speakerId": "villager",
               "role": "dialogue",
-              "padStartFrames": 8,
-              "padEndFrames": 16,
-              "durationConstraints": { "minFrames": 330, "targetFrames": 345 },
+              "padStartFrames": 6,
+              "padEndFrames": 14,
+              "durationConstraints": { "minFrames": 360, "targetFrames": 375 },
               "audioCues": { "ambience": "forest-wind-ambience", "scoreMood": "revelation-outro-score", "surface": "stone" },
               "entryState": "twist_revealed",
               "exitState": "returning_to_inn",
-              "continuityRequirements": ["Đóng trọn vẹn loop-ep01-guest-identity"]
+              "continuityRequirements": ["Trả lời rõ lý do anh trai hy sinh và lý do cô ẩn mặt 12 năm"]
             }
           ]
         }
@@ -1559,17 +1593,17 @@
     {
       "id": "ch4",
       "title": "Chương 4: Ngọn Đèn Giữ Lời Hứa",
-      "summary": "Trở lại quán trọ hòa giải với Ông Tám và khép sổ trọ bình yên; kim la bàn xoay về hướng Bắc hé mở hành trình Tập 02 tới Tháp Chuông Sương.",
+      "summary": "Giải thích tiếng gõ cửa, Ông Tám tâm sự lý do giữ đèn bàn góc và hòa giải với Anh Thư; sáng hôm sau la bàn chỉ TomHưng tới Tháp Chuông Sương.",
       "scenes": [
         {
           "id": "sc4a-inn-reconciliation",
-          "title": "Hòa giải bên ngọn đèn bàn góc",
+          "title": "Giải thích & Hòa giải bên ngọn đèn bàn góc",
           "locationId": "wayfarer-inn",
           "shots": [
             {
               "id": "s36",
-              "narrativePurpose": "Anh Thư giải thích nốt lý do thay bấc đèn và ghi ngày suốt 12 năm",
-              "beats": [{ "id": "bt36", "description": "Trong quán trọ ấm áp, Anh Thư nói khẽ bên bàn gỗ", "emotion": "warm" }],
+              "narrativePurpose": "Anh Thư giải thích rõ nguồn gốc 3 tiếng gõ đáp lại ở 15 giây đầu",
+              "beats": [{ "id": "bt36", "description": "Trong quán trọ ấm áp, Anh Thư kể lại chuyện viết sổ và gõ cửa lúc tối", "emotion": "warm" }],
               "background": "inn",
               "character": "villager",
               "motion": "talk",
@@ -1606,22 +1640,22 @@
               "vfx": [],
               "transitionIn": { "type": "fade", "overlapFrames": 15 },
               "silent": false,
-              "dialogueText": "Anh tôi bảo chừng nào ngọn đèn bàn góc còn sáng, khách lỡ đường sẽ biết nơi này an toàn. Tôi chỉ lén thay bấc đèn và ghi ngày để không ai quên anh.",
+              "dialogueText": "Lúc nãy em mới viết vội ngày tháng vào sổ và đặt bấc khô ngoài hiên. Nghe tiếng bác và cậu tới, em gõ ba tiếng vào ván cửa sau để đánh lạc hướng rồi lẩn ra ngoài.",
               "voiceId": "voice-villager",
               "speakerId": "villager",
               "role": "dialogue",
-              "padStartFrames": 8,
+              "padStartFrames": 6,
               "padEndFrames": 12,
               "durationConstraints": { "minFrames": 315, "targetFrames": 330 },
               "audioCues": { "ambience": "inn-hearth-ambience", "scoreMood": "revelation-outro-score", "surface": "wood" },
               "entryState": "inside_inn_reconciling",
-              "exitState": "innkeeper_apologizes",
-              "continuityRequirements": ["TomHưng hood down sau khi trở lại trong nhà"]
+              "exitState": "innkeeper_confesses_lantern",
+              "continuityRequirements": ["Giải đáp trọn vẹn vòng lặp mở từ s03"]
             },
             {
               "id": "s37",
-              "narrativePurpose": "Ông Tám nhận lỗi vì 12 năm hiểu nhầm ân nhân thành lời nguyền",
-              "beats": [{ "id": "bt37", "description": "Ông Tám đặt tay lên bìa sổ trọ nói lời xin lỗi", "emotion": "remorseful" }],
+              "narrativePurpose": "Ông Tám nói rõ lý do giữ đèn 12 năm: giữ lời thề tri ân ân nhân cứu gia đình",
+              "beats": [{ "id": "bt37", "description": "Ông Tám đặt tay lên bìa sổ trọ nói lời xin lỗi nghẹn ngào", "emotion": "remorseful" }],
               "background": "inn",
               "character": "gatekeeper",
               "motion": "reach",
@@ -1650,22 +1684,22 @@
               "vfx": [],
               "transitionIn": { "type": "cut", "overlapFrames": 0 },
               "silent": false,
-              "dialogueText": "Suốt mười hai năm qua… tôi lại đem lòng biết ơn của cậu ấy đi sợ hãi thành oan hồn. Xin lỗi cô, em gái…",
+              "dialogueText": "Đêm anh cháu cầm đèn chạy ra cứu cả nhà bác, bác thề không bao giờ để bàn đó tối đèn. Sợ lâu quá lại hóa hoang mang… Bác xin lỗi hai anh em.",
               "voiceId": "voice-gatekeeper",
               "speakerId": "gatekeeper",
               "role": "dialogue",
-              "padStartFrames": 8,
+              "padStartFrames": 6,
               "padEndFrames": 12,
               "durationConstraints": { "minFrames": 300, "targetFrames": 315 },
               "audioCues": { "ambience": "inn-hearth-ambience", "scoreMood": "revelation-outro-score", "surface": "wood" },
               "entryState": "apology_spoken",
               "exitState": "placing_memorial_lantern",
-              "continuityRequirements": ["Chuyển sắc thái nhân vật Ông Tám từ sợ hãi sang biết ơn"]
+              "continuityRequirements": ["Trả lời trọn vẹn lý do Ông Tám duy trì đèn bàn góc"]
             },
             {
               "id": "s38",
-              "narrativePurpose": "Đóng trọn vòng hứa ban đầu: Ông Tám tự tay đặt ngọn đèn ấm lên bàn góc",
-              "beats": [{ "id": "bt38", "description": "Ông Tám đặt lại chiếc đèn dầu ngay ngắn trên bàn góc", "emotion": "happy" }],
+              "narrativePurpose": "Ông Tám đặt lại ngọn đèn vàng ấm lên bàn góc trong bình yên",
+              "beats": [{ "id": "bt38", "description": "Ông Tám đặt chiếc đèn dầu lên bàn góc và mỉm cười", "emotion": "happy" }],
               "background": "inn",
               "character": "gatekeeper",
               "motion": "place-object",
@@ -1690,18 +1724,21 @@
               "vfx": ["fireflies"],
               "transitionIn": { "type": "cut", "overlapFrames": 0 },
               "silent": false,
-              "dialogueText": "Từ đêm nay, quán trọ này sẽ không khóa cửa trước người cần ánh sáng nữa.",
+              "dialogueText": "Từ nay ngọn đèn này chỉ để đón khách lỡ đường thôi.",
               "voiceId": "voice-gatekeeper",
               "speakerId": "gatekeeper",
               "role": "dialogue",
-              "padStartFrames": 8,
-              "padEndFrames": 12,
-              "durationConstraints": { "minFrames": 255, "targetFrames": 270 },
+              "padStartFrames": 6,
+              "padEndFrames": 10,
+              "durationConstraints": { "minFrames": 210, "targetFrames": 225 },
               "audioCues": {
                 "ambience": "inn-hearth-ambience",
                 "scoreMood": "revelation-outro-score",
                 "surface": "wood",
-                "cinematicSfx": [{ "id": "object-place", "frame": 28, "volume": 0.48, "pan": 0.15, "distance": 1.0 }]
+                "cinematicSfx": [
+                  { "id": "lantern-frame-tap", "frame": 18, "volume": 0.42, "pan": 0.15, "distance": 1.0 },
+                  { "id": "object-place", "frame": 28, "volume": 0.48, "pan": 0.15, "distance": 1.0 }
+                ]
               },
               "entryState": "honoring_empty_table",
               "exitState": "tomhung_reflection",
@@ -1709,8 +1746,8 @@
             },
             {
               "id": "s39",
-              "narrativePurpose": "Chiêm nghiệm nội tâm nhẹ nhõm của TomHưng sau hành trình",
-              "beats": [{ "id": "bt39", "description": "TomHưng mỉm cười nhẹ nhõm bên sổ tay ghi chép", "emotion": "relieved" }],
+              "narrativePurpose": "TomHưng mỉm cười nhẹ nhõm ghi nốt vào sổ tay",
+              "beats": [{ "id": "bt39", "description": "TomHưng nhẹ nhõm cất bút sau khi ghi chép xong", "emotion": "relieved" }],
               "background": "inn",
               "character": "tomhung-v1",
               "motion": "idle",
@@ -1730,22 +1767,22 @@
               "vfx": [],
               "transitionIn": { "type": "cut", "overlapFrames": 0 },
               "silent": false,
-              "dialogueText": "Hóa ra lời nguyền đáng sợ nhất đôi khi chỉ là một lời hứa bị lãng quên trong bóng tối.",
+              "dialogueText": "Thì ra thứ giữ quán trọ đứng vững suốt mười hai năm… chưa bao giờ là lời nguyền cả.",
               "voiceId": "voice-tomhung",
               "speakerId": "tomhung-v1",
               "role": "dialogue",
-              "padStartFrames": 8,
-              "padEndFrames": 14,
-              "durationConstraints": { "minFrames": 270, "targetFrames": 285 },
+              "padStartFrames": 6,
+              "padEndFrames": 12,
+              "durationConstraints": { "minFrames": 240, "targetFrames": 255 },
               "audioCues": { "ambience": "inn-hearth-ambience", "scoreMood": "revelation-outro-score", "surface": "wood" },
               "entryState": "relieved_smile",
               "exitState": "warm_inn_tableau",
-              "continuityRequirements": ["Biểu cảm happy / nhẹ nhõm đúng tomhung-v1"]
+              "continuityRequirements": ["Giọng TomHưng preset emotion relieved"]
             },
             {
               "id": "s40",
-              "narrativePurpose": "Tableau kết thúc hồi hòa giải bên ánh lửa ấm",
-              "beats": [{ "id": "bt40", "description": "Wide ba nhân vật trong ánh đèn quán trọ yên bình", "emotion": "peaceful" }],
+              "narrativePurpose": "Tableau ba nhân vật bên gian phòng ấm áp trước bình minh",
+              "beats": [{ "id": "bt40", "description": "Wide ba nhân vật trong ánh lửa quán trọ yên bình", "emotion": "peaceful" }],
               "background": "inn",
               "character": "tomhung-v1",
               "motion": "idle",
@@ -1784,11 +1821,11 @@
               "silent": true,
               "padStartFrames": 0,
               "padEndFrames": 0,
-              "durationConstraints": { "minFrames": 165, "targetFrames": 165 },
+              "durationConstraints": { "minFrames": 135, "targetFrames": 135 },
               "audioCues": { "ambience": "inn-hearth-ambience", "scoreMood": "revelation-outro-score", "surface": "wood" },
               "entryState": "warm_peace",
               "exitState": "morning_departure",
-              "continuityRequirements": ["Đủ 3 nhân vật tách khoảng cách rõ nét"]
+              "continuityRequirements": ["Khoảng cách 3 nhân vật cân đối"]
             }
           ]
         },
@@ -1799,8 +1836,8 @@
           "shots": [
             {
               "id": "s41",
-              "narrativePurpose": "Anh Thư hé lộ dấu vết tiếp theo trên bản đồ thợ rèn cho Tập 02",
-              "beats": [{ "id": "bt41", "description": "Ngoài bìa rừng sáng sớm, Anh Thư tiễn TomHưng và chỉ hướng Bắc", "emotion": "hopeful" }],
+              "narrativePurpose": "Anh Thư chỉ hai điểm chữ T còn lại trên bản đồ hướng Tháp Chuông Sương",
+              "beats": [{ "id": "bt41", "description": "Sáng sớm ngoài rừng thông, Anh Thư tiễn TomHưng chỉ lên đỉnh núi Bắc", "emotion": "hopeful" }],
               "background": "forest",
               "character": "villager",
               "motion": "reach",
@@ -1829,22 +1866,22 @@
               "vfx": ["fog"],
               "transitionIn": { "type": "fade", "overlapFrames": 15 },
               "silent": false,
-              "dialogueText": "Trong bản đồ anh tôi giấu, ngoài quán trọ này vẫn còn hai dấu chữ T nữa… Một cái nằm sâu trên đỉnh Tháp Chuông Sương.",
+              "dialogueText": "Trên bản đồ anh em để lại còn hai dấu chữ T nữa… Một dấu nằm ngay trên Tháp Chuông Sương.",
               "voiceId": "voice-villager",
               "speakerId": "villager",
               "role": "dialogue",
-              "padStartFrames": 8,
-              "padEndFrames": 12,
-              "durationConstraints": { "minFrames": 270, "targetFrames": 285 },
+              "padStartFrames": 6,
+              "padEndFrames": 10,
+              "durationConstraints": { "minFrames": 240, "targetFrames": 255 },
               "audioCues": { "ambience": "forest-wind-ambience", "scoreMood": "revelation-outro-score", "surface": "grass" },
               "entryState": "dawn_farewell",
               "exitState": "inspecting_triangle_map",
-              "continuityRequirements": ["Ánh sáng ban mai daylight dịu nhẹ"]
+              "continuityRequirements": ["Ánh sáng daylight ban mai dịu"]
             },
             {
               "id": "s42",
-              "narrativePurpose": "Insert sổ tay & la bàn chỉ đỉnh tiếp theo nối vòng lặp series",
-              "beats": [{ "id": "bt42", "description": "Insert sổ tay mở đặt cạnh la bàn chữ T chỉ về phía Bắc", "emotion": "intrigue" }],
+              "narrativePurpose": "Insert sổ tay và la bàn chỉ thẳng hướng Bắc nối vòng lặp Tập 02",
+              "beats": [{ "id": "bt42", "description": "Insert sổ tay mở đặt cạnh la bàn chữ T chỉ Bắc", "emotion": "intrigue" }],
               "background": "forest",
               "character": "tomhung-v1",
               "motion": "idle",
@@ -1868,21 +1905,26 @@
               "vfx": ["fireflies"],
               "transitionIn": { "type": "cut", "overlapFrames": 0 },
               "silent": false,
-              "dialogueText": "Mỗi di vật khép lại một bí ẩn cũ, lại mở ra một phương hướng mới trên tấm bản đồ chưa hoàn chỉnh.",
+              "dialogueText": "Một bí ẩn khép lại, nhưng bản đồ của người thợ rèn vẫn còn hai ngọn đèn chưa từng giải mã.",
               "voiceId": "narrator-vi-cinematic",
               "role": "narrator",
-              "padStartFrames": 8,
-              "padEndFrames": 12,
-              "durationConstraints": { "minFrames": 270, "targetFrames": 285 },
-              "audioCues": { "ambience": "forest-wind-ambience", "scoreMood": "revelation-outro-score", "surface": "grass" },
+              "padStartFrames": 6,
+              "padEndFrames": 10,
+              "durationConstraints": { "minFrames": 225, "targetFrames": 240 },
+              "audioCues": {
+                "ambience": "forest-wind-ambience",
+                "scoreMood": "revelation-outro-score",
+                "surface": "grass",
+                "cinematicSfx": [{ "id": "book-open", "frame": 12, "volume": 0.48, "pan": 0.05, "distance": 1.0 }]
+              },
               "entryState": "series_bridge_insert",
               "exitState": "tomhung_commits_next_journey",
-              "continuityRequirements": ["Tạo hook sang Tập 02 nối myst-t-engraving-origin"]
+              "continuityRequirements": ["Mở đầu mối nối Tập 02 Tháp Chuông Sương"]
             },
             {
               "id": "s43",
-              "narrativePurpose": "Lời hứa cho chặng tiếp theo",
-              "beats": [{ "id": "bt43", "description": "Cận mặt TomHưng quyết tâm nhìn theo hướng la bàn", "emotion": "determined" }],
+              "narrativePurpose": "Chốt quyết tâm lên đường tới Tháp Chuông Sương",
+              "beats": [{ "id": "bt43", "description": "Cận mặt TomHưng quyết tâm nhìn theo kim la bàn", "emotion": "determined" }],
               "background": "forest",
               "character": "tomhung-v1",
               "motion": "idle",
@@ -1902,22 +1944,27 @@
               "vfx": [],
               "transitionIn": { "type": "cut", "overlapFrames": 0 },
               "silent": false,
-              "dialogueText": "Vậy thì chặng tiếp theo… sẽ là Tháp Chuông Sương.",
+              "dialogueText": "Chặng tiếp theo… Tháp Chuông Sương.",
               "voiceId": "voice-tomhung",
               "speakerId": "tomhung-v1",
               "role": "dialogue",
-              "padStartFrames": 8,
-              "padEndFrames": 12,
-              "durationConstraints": { "minFrames": 210, "targetFrames": 225 },
-              "audioCues": { "ambience": "forest-wind-ambience", "scoreMood": "revelation-outro-score", "surface": "grass" },
+              "padStartFrames": 6,
+              "padEndFrames": 10,
+              "durationConstraints": { "minFrames": 180, "targetFrames": 195 },
+              "audioCues": {
+                "ambience": "forest-wind-ambience",
+                "scoreMood": "revelation-outro-score",
+                "surface": "grass",
+                "cinematicSfx": [{ "id": "tomhung-compass-activate", "frame": 14, "volume": 0.55, "pan": 0, "distance": 1.0 }]
+              },
               "entryState": "next_target_locked",
               "exitState": "walking_into_dawn_mist",
-              "continuityRequirements": ["Biểu cảm determined sắc nét"]
+              "continuityRequirements": ["Tiếng la bàn tách gọn xác nhận hướng"]
             },
             {
               "id": "s44",
-              "narrativePurpose": "Final Image đối xứng với Opening Image: TomHưng bước vào bình minh sương mù",
-              "beats": [{ "id": "bt44", "description": "Wide TomHưng đi xa dần vào rừng sáng ban mai", "emotion": "inspired" }],
+              "narrativePurpose": "Cảnh kết đối xứng mở đầu: TomHưng bước vào rừng sương bình minh",
+              "beats": [{ "id": "bt44", "description": "Pull rộng khi TomHưng sải bước xa dần về phía thung lũng", "emotion": "inspired" }],
               "background": "forest",
               "character": "tomhung-v1",
               "motion": "walk",
@@ -1940,11 +1987,11 @@
               "silent": true,
               "padStartFrames": 0,
               "padEndFrames": 0,
-              "durationConstraints": { "minFrames": 195, "targetFrames": 195 },
+              "durationConstraints": { "minFrames": 165, "targetFrames": 165 },
               "audioCues": { "ambience": "forest-wind-ambience", "scoreMood": "revelation-outro-score", "surface": "dirt" },
               "entryState": "departure_into_morning",
               "exitState": "episode_complete",
-              "continuityRequirements": ["Hood down bình yên đối xứng với hood up s01 đêm bão"]
+              "continuityRequirements": ["Hood-down dưới nắng mai đối xứng s01 hood-up đêm bão"]
             }
           ]
         }
