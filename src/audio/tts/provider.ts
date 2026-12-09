@@ -1,4 +1,5 @@
 import type { VoUtterance } from '../../../contracts/audio.schema.ts';
+import type { SpeechOptions } from './voices.ts';
 
 export type TtsSynthesisRequest = {
   shotId: string;
@@ -7,6 +8,8 @@ export type TtsSynthesisRequest = {
   model: string;
   speed?: number;
   emotion?: string;
+  preset?: string;
+  options?: SpeechOptions;
   outPath: string;
 };
 

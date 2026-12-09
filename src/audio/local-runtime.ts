@@ -9,7 +9,7 @@ import { CacheManifestEntrySchema, type CacheNamespace } from '../../contracts/c
 export const root = fileURLToPath(new URL('../..', import.meta.url));
 const cacheRoot = path.join(root, '.cache');
 const exec = promisify(execFile);
-const python = path.join(root, '.venv-audio', process.platform === 'win32' ? 'Scripts/python.exe' : 'bin/python');
+export const python = path.join(root, '.venv-audio', process.platform === 'win32' ? 'Scripts/python.exe' : 'bin/python');
 
 export function hash(value: string | Buffer) {
   return createHash('sha256').update(value).digest('hex');
@@ -35,6 +35,17 @@ export async function temporaryAudioDir() {
   return fs.mkdtemp(path.join(cacheRoot, 'audio-work-'));
 }
 
+export function speechEnvironment() {
+  return {
+    ...process.env,
+    HF_HOME: process.env.HF_HOME ?? path.join(cacheRoot, 'huggingface'),
+    HF_HUB_OFFLINE: process.env.HF_HUB_OFFLINE ?? '1',
+    HF_HUB_DISABLE_TELEMETRY: '1',
+    HF_HUB_DISABLE_IMPLICIT_TOKEN: '1',
+    PYTHONDONTWRITEBYTECODE: '1',
+  };
+}
+
 export async function localWorker(mode: 'tts' | 'align', input: object): Promise<unknown> {
   const temp = await temporaryAudioDir();
   const inputPath = path.join(temp, 'input.json');
@@ -43,12 +54,7 @@ export async function localWorker(mode: 'tts' | 'align', input: object): Promise
     await fs.writeFile(inputPath, JSON.stringify(input));
     await exec(python, ['-X', 'utf8', path.join(root, 'scripts/audio/local.py'), mode, inputPath, outputPath], {
       cwd: root,
-      env: {
-        ...process.env,
-        HF_HOME: process.env.HF_HOME ?? path.join(cacheRoot, 'huggingface'),
-        HF_HUB_DISABLE_TELEMETRY: '1',
-        HF_HUB_DISABLE_IMPLICIT_TOKEN: '1',
-      },
+      env: speechEnvironment(),
       maxBuffer: 4 * 1024 * 1024,
     });
     return JSON.parse(await fs.readFile(outputPath, 'utf8'));
