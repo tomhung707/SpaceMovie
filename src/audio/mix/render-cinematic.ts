@@ -141,7 +141,8 @@ export async function mixCinematic(input: {
       const encode = video
         ? ['-i', video, '-i', master, '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy']
         : ['-i', master, '-map', '0:a:0'];
-      ffmpeg(['-v', 'error', '-y', ...encode, '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', encoded]);
+      ffmpeg(['-v', 'error', '-y', ...encode, '-c:a', 'aac', '-b:a', '256k',
+        '-movie_timescale', String(masterSampleRate), '-movflags', '+faststart', encoded]);
       const qc = verifyMasterQc({
         master, encoded, totalFrames: timeline.totalFrames, fps: timeline.fps, allowSilence, expectVideo: Boolean(video),
       });

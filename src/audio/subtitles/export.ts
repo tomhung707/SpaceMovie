@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import type { CompiledTimeline } from '../../../contracts/timeline.schema.ts';
+import { frameToMs } from '../../../contracts/timebase.ts';
 import { writeAtomic } from '../local-runtime.ts';
 
 type Cue = { startMs: number; endMs: number; lines: string[] };
@@ -37,20 +38,45 @@ function wrap(words: Word[], limit: number): string[] | undefined {
   return best?.lines;
 }
 
-export function subtitleCues(timeline: Pick<CompiledTimeline, 'shots' | 'fps' | 'totalFrames' | 'width' | 'height'>, lineWidth = timeline.width > timeline.height ? 42 : 30): Cue[] {
+type SubtitleTimeline = Pick<CompiledTimeline, 'shots' | 'fps' | 'totalFrames' | 'width' | 'height'>
+  & Partial<Pick<CompiledTimeline, 'voSpans'>>;
+
+export function subtitleCues(timeline: SubtitleTimeline, lineWidth = timeline.width > timeline.height ? 42 : 30): Cue[] {
   if (!Number.isInteger(lineWidth) || lineWidth < 1) throw new Error('Subtitle line width must be a positive integer');
   const cues: Cue[] = [];
+  const hasVoiceCuts = timeline.shots.some(({ editing }) => editing?.audioPrelapFrames || editing?.voiceCarryToShotIds?.length);
+  const spans = timeline.voSpans ?? [];
+  const wordsByShot = new Map<string, Word[]>();
   for (const shot of timeline.shots) {
     const offset = shot.globalStartFrame * 1_000 / timeline.fps;
-    const end = Math.round(shot.globalEndFrame * 1_000 / timeline.fps);
+    const end = frameToMs(shot.globalEndFrame, timeline.fps);
     const words: Word[] = [];
+    wordsByShot.set(shot.id, words);
+    const carryFrom = shot.editing?.voiceCarryFromShotId;
+    const carried = carryFrom ? spans.find(({ shotId }) => shotId === carryFrom) : undefined;
+    const carriedWords = carried && wordsByShot.get(carried.shotId);
     for (const token of shot.captions) {
       const text = token.text.replace(/[\u0000-\u001f\u007f\s]+/gu, ' ').trim();
       if (!text) continue;
-      const startMs = Math.min(end - 1, Math.round(offset + token.startMs));
-      const endMs = Math.min(end, Math.max(startMs + 1, Math.round(offset + token.endMs)));
-      words.push(...text.split(' ').map((part) => ({ text: part, startMs, endMs })));
+      // The compiler routes J/L-cut tokens to the covering shot. Use its global
+      // frame boundaries on those timelines, preserving subframe timing on straight cuts.
+      const startMs = hasVoiceCuts
+        ? frameToMs(token.globalStartFrame, timeline.fps)
+        : Math.min(end - 1, Math.round(offset + token.startMs));
+      const endMs = hasVoiceCuts
+        ? frameToMs(token.globalEndFrame, timeline.fps)
+        : Math.min(end, Math.max(startMs + 1, Math.round(offset + token.endMs)));
+      // Let a continuing sentence survive the picture cut when only its voice spans the token.
+      const isCarried = carried && carriedWords &&
+        token.globalStartFrame >= carried.globalStartFrame && token.globalEndFrame <= carried.globalEndFrame &&
+        !spans.some((span) => span !== carried &&
+          span.globalStartFrame < token.globalEndFrame && span.globalEndFrame > token.globalStartFrame);
+      const group = isCarried ? carriedWords : words;
+      group.push(...text.split(' ').map((part) => ({ text: part, startMs, endMs })));
     }
+  }
+  for (const words of wordsByShot.values()) {
+    if (hasVoiceCuts) words.sort((a, b) => a.startMs - b.startMs);
     for (let start = 0; start < words.length;) {
       let stop = start + 1;
       let lines = wrap(words.slice(start, stop), lineWidth)!;
@@ -66,12 +92,12 @@ export function subtitleCues(timeline: Pick<CompiledTimeline, 'shots' | 'fps' | 
         }
         lines = candidate;
       }
-      cues.push({ startMs: words[start].startMs, endMs: words[stop - 1].endMs, lines });
+      cues.push({ startMs: words[start].startMs, endMs: Math.max(...words.slice(start, stop).map((word) => word.endMs)), lines });
       start = stop;
     }
   }
 
-  const end = Math.round(timeline.totalFrames * 1_000 / timeline.fps);
+  const end = frameToMs(timeline.totalFrames, timeline.fps);
   if (cues.length > end) throw new Error('Subtitle cues exceed the available millisecond timebase');
   cues.sort((a, b) => a.startMs - b.startMs);
   let previousEnd = 0;
