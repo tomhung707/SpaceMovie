@@ -75,12 +75,17 @@ export function CutawayDiagram({ scene, theme, progress }: DiagramProps) {
   </g>;
 }
 
-export function TimelineDiagram({ scene, theme, progress }: DiagramProps) {
-  const milestones = scene.bodies?.length ? scene.bodies : [
+function timelineMilestones({ scene, theme }: DiagramProps) {
+  return scene.bodies?.length ? scene.bodies : [
     diagramBody('star', 'Bắt đầu', theme.accent, 12),
     diagramBody('planet', 'Tiếp diễn', theme.secondary, 10),
     diagramBody('moon', 'Kết thúc', theme.muted, 8),
   ];
+}
+
+export function TimelineDiagram(props: DiagramProps) {
+  const { theme, progress } = props;
+  const milestones = timelineMilestones(props);
   const y = 288;
   const left = milestones.length > 1 ? 111 : 480;
   const right = milestones.length > 1 ? 849 : 480;
@@ -129,93 +134,105 @@ export function FactDiagram({ scene, theme, time, motion }: DiagramProps) {
 export function PortraitGravity({ scene, theme, progress }: DiagramProps) {
   const cx = 390;
   const cy = 398;
-  const earthRadius = 342;
-  const earthAngle = 0.74;
+  const fieldRadius = 342;
+  const markerAngle = 0.74;
   const stretch = 0.48;
-  const wave = clamp((progress - 0.04) / 0.83, 0, 1) * earthRadius;
-  const radii = Array.from({ length: 10 }, (_, i) => 34.2 * (i + 1));
-  const center = scene.bodies?.[0] ?? { ...diagramBody('star', 'Mặt Trời', theme.accent, 18), id: 'sun' };
-  const earth = scene.bodies?.[1] ?? { ...diagramBody('planet', 'Trái Đất', theme.secondary, 11), id: 'earth' };
-  const dip = (r: number) => (140 - 97 * ease(clamp((wave - r) / 63, 0, 1))) * Math.exp(-((r / 164) ** 2));
+  const showsWave = scene.continuity?.focusTarget === 'spacetime-wave';
+  const wave = clamp((progress - 0.04) / 0.83, 0, 1) * fieldRadius;
+  const radii = Array.from({ length: 10 }, (_, i) => fieldRadius / 10 * (i + 1));
+  const [center = diagramBody('planet', '', theme.secondary, 18), companion] = scene.bodies ?? [];
+  const depth = center.kind === 'black-hole' ? 190 : 140;
+  const dip = (r: number) => (depth - (showsWave ? 97 * ease(clamp((wave - r) / 63, 0, 1)) : 0))
+    * Math.exp(-((r / 164) ** 2));
   const gridX = (r: number, angle: number) => cx + r * Math.cos(angle);
   const gridY = (r: number, angle: number) => cy + r * stretch * Math.sin(angle) + dip(r);
-  const ex = gridX(earthRadius, earthAngle);
-  const ey = gridY(earthRadius, earthAngle);
+  const markerX = gridX(fieldRadius, markerAngle);
+  const markerY = gridY(fieldRadius, markerAngle);
+  const centerRadius = clamp(center.radiusPct * 4.5, 48, 85);
   return <g>
     <path d="M390 82v587" stroke={theme.muted} strokeOpacity=".27" strokeDasharray="4 10" />
-    {radii.map((r, i) => <ellipse key={r} cx={cx} cy={cy + dip(r)} rx={r} ry={r * stretch}
-      stroke={i < 4 ? theme.secondary : theme.muted} strokeOpacity={i < 4 ? 0.52 : 0.4} strokeWidth="2" fill="none" />)}
-    {Array.from({ length: 24 }, (_, i) => <polyline key={i}
-      points={[0, ...radii].map((r) => gridX(r, i * tau / 24) + ',' + gridY(r, i * tau / 24)).join(' ')}
-      stroke={theme.muted} strokeOpacity=".38" strokeWidth="1.5" fill="none" />)}
-    <path d={'M' + cx + ' ' + gridY(0, 0) + 'Q' + gridX(175, earthAngle) + ' ' + gridY(175, earthAngle) + ' ' + ex + ' ' + ey}
-      stroke={theme.secondary} strokeOpacity=".45" strokeDasharray="3 9" fill="none" />
-    <ContinuityFocus {...{ scene, theme, progress }} x={cx} y={cy + dip(wave)} r={Math.min(wave, 78)} target="spacetime-wave">
+    <ContinuityFocus {...{ scene, theme, progress }} x={cx} y={cy + dip(0)} r={72} target="spacetime-well">
+      {radii.map((r, i) => <ellipse key={r} cx={cx} cy={cy + dip(r)} rx={r} ry={r * stretch}
+        stroke={i < 4 ? theme.secondary : theme.muted} strokeOpacity={i < 4 ? 0.52 : 0.4} strokeWidth="2" fill="none" />)}
+      {Array.from({ length: 24 }, (_, i) => <polyline key={i}
+        points={[0, ...radii].map((r) => gridX(r, i * tau / 24) + ',' + gridY(r, i * tau / 24)).join(' ')}
+        stroke={theme.muted} strokeOpacity=".38" strokeWidth="1.5" fill="none" />)}
+    </ContinuityFocus>
+    {companion && <path d={'M' + cx + ' ' + gridY(0, 0) + 'Q' + gridX(175, markerAngle) + ' ' + gridY(175, markerAngle) + ' '
+      + markerX + ' ' + markerY} stroke={theme.secondary} strokeOpacity=".45" strokeDasharray="3 9" fill="none" />}
+    {showsWave && <ContinuityFocus {...{ scene, theme, progress }} x={cx} y={cy + dip(wave)} r={Math.min(wave, 78)} target="spacetime-wave">
       <g data-gravity-wave="" fill="none" stroke={theme.secondary} opacity={Math.min(1, wave / 28)}>
         <ellipse cx={cx} cy={cy + dip(wave)} rx={wave} ry={wave * stretch} strokeWidth="17" opacity=".17" />
         <ellipse cx={cx} cy={cy + dip(wave)} rx={wave} ry={wave * stretch} strokeWidth="4" />
-        <circle cx={gridX(wave, earthAngle)} cy={gridY(wave, earthAngle)} r="7.5" fill={theme.highlight} />
+        <circle cx={gridX(wave, markerAngle)} cy={gridY(wave, markerAngle)} r="7.5" fill={theme.highlight} />
       </g>
+    </ContinuityFocus>}
+    <ContinuityFocus {...{ scene, theme, progress }} x={cx} y={249} r={centerRadius} target={center.id}>
+      {showsWave && center.kind === 'star' ? <GhostStar x={cx} y={249} r={centerRadius} color={theme.accent} />
+        : <Body body={center} x={cx} y={249} r={centerRadius} theme={theme} />}
     </ContinuityFocus>
-    <ContinuityFocus {...{ scene, theme, progress }} x={cx} y={249} r={75} target={center.id}>
-      {center.kind === 'star' ? <GhostStar x={cx} y={249} r={clamp(center.radiusPct * 4.5, 48, 85)} color={theme.accent} />
-        : <Body body={center} x={cx} y={249} r={clamp(center.radiusPct * 4.5, 48, 85)} theme={theme} />}
-    </ContinuityFocus>
-    <ContinuityFocus {...{ scene, theme, progress }} x={ex} y={ey} r={47} target={earth.id}>
-      <Body body={earth} x={ex} y={ey} r={43} theme={theme} />
-    </ContinuityFocus>
-    <Label x={ex} y={ey + 87} size={31} width={230} fill={theme.highlight} text={earth.label} />
-    <path d="M65 681h53" stroke={theme.secondary} strokeWidth="4" />
-    <Label x={138} y={691} anchor="start" size={33} width={617} fill={theme.secondary} text="Biến thiên hấp dẫn lan ra" />
+    {companion && <g>
+      <ContinuityFocus {...{ scene, theme, progress }} x={markerX} y={markerY} r={47} target={companion.id}>
+        <Body body={companion} x={markerX} y={markerY} r={43} theme={theme} />
+      </ContinuityFocus>
+      <Label x={markerX} y={markerY + 87} size={31} width={230} fill={theme.highlight} text={companion.label} />
+    </g>}
+    {center.label && <g>
+      <path d="M65 681h53" stroke={theme.secondary} strokeWidth="4" />
+      <Label x={138} y={691} anchor="start" size={33} width={617} fill={theme.secondary} text={center.label} />
+    </g>}
   </g>;
 }
 
-export function PortraitCutaway({ scene, theme, progress, time }: DiagramProps) {
-  const cx = 367;
-  const cy = 417;
-  const r = 289;
-  const id = scene.bodies?.find(({ id }) => id === 'earth')?.id ?? 'earth';
-  const [ice, ocean, core] = scene.bodies ?? [];
-  const open = 0.6 + 0.4 * ease(clamp(progress / 0.37, 0, 1));
-  const upper = -1.07;
-  const lower = 0.84;
-  const layers = [
-    { radius: r, color: ice?.color ?? '#C6E9FB' },
-    { radius: 265, color: ocean?.color ?? '#347DC8' },
-    { radius: 214, color: '#26395B' },
-    { radius: 139, color: '#884943' },
-    { radius: 91, color: core?.color ?? theme.accent },
-  ];
-  const leaders = [
-    { d: 'M445 152L392 83H85', x: 85, y: 64, width: 295, text: ice?.label ?? 'Lớp băng bề mặt', color: layers[0].color },
-    { d: 'M556 248L654 125H755', x: 514, y: 105, width: 260, text: ocean?.label ?? 'Đại dương lỏng', color: layers[1].color },
-    { d: 'M440 454L643 650V743H743', x: 643, y: 776, width: 280, text: core?.label ?? 'Nguồn địa nhiệt', color: layers[4].color },
-  ];
+export function PortraitCutaway({ scene, theme, progress }: DiagramProps) {
+  const cx = 253;
+  const cy = 413;
+  const radius = 222;
+  const open = 0.58 + 0.42 * ease(clamp(progress / 0.37, 0, 1));
+  const upper = -1.14;
+  const lower = 0.95;
+  const bodies = [...(scene.bodies?.length ? scene.bodies : [
+    diagramBody('planet', 'Lớp ngoài', theme.secondary, 30),
+    diagramBody('planet', 'Lớp giữa', theme.accent, 22),
+    diagramBody('planet', 'Lớp trong', theme.highlight, 14),
+  ])].sort((a, b) => b.radiusPct - a.radiusPct);
+  const layers = bodies.map((body, index) => ({
+    body,
+    r: radius * (0.72 * body.radiusPct / bodies[0].radiusPct + 0.28 * (1 - index / bodies.length)),
+  }));
+  const subject = scene.continuity?.persistBodyId ?? bodies[0].id;
+  const focus = scene.continuity?.focusTarget ?? subject;
+  const cutaway = <g>
+    <circle cx={cx} cy={cy} r={radius} fill={bodies[0].color} stroke={theme.highlight} strokeOpacity=".5" strokeWidth="3" />
+    <circle cx={cx} cy={cy} r={radius - 4} fill={theme.ink} opacity=".43" />
+    <path d={'M' + (cx - 205) + ' ' + (cy - 78) + 'Q' + cx + ' ' + (cy - 153) + ' ' + (cx + 180) + ' ' + (cy - 61)}
+      fill="none" stroke={theme.highlight} strokeOpacity=".26" strokeWidth="3" />
+    <g opacity={open}>
+      {layers.map(({ body, r }, index) => <path key={index} data-cutaway-layer={body.id}
+        d={'M' + cx + ' ' + cy + 'L' + point(cx, cy, r, upper) + 'A' + r + ' ' + r + ' 0 0 1 '
+          + point(cx, cy, r, lower) + 'Z'} fill={body.color} stroke={theme.ink} strokeWidth="2.5" />)}
+    </g>
+  </g>;
   return <g>
-    <circle cx={cx} cy={cy} r="316" fill="none" stroke={theme.secondary} strokeOpacity=".22" strokeDasharray="4 12" strokeWidth="2" />
-    <ContinuityFocus {...{ scene, theme, progress }} x={cx} y={cy} r={r} target={id}>
-      <ContinuityFocus {...{ scene, theme, progress }} x={cx} y={cy} r={r} target="earth-interior">
-        <circle cx={cx} cy={cy} r={r} fill="#31577C" stroke="#BEE8FA" strokeWidth="3" />
-        <path d="M83 369Q147 181 289 143Q433 102 568 219
-          L496 208 450 237 392 212 351 247 301 231 242 273 206 267 158 326Z" fill="#D3ECF2" />
-        <path d="M95 457Q191 381 553 285 M120 534Q253 460 573 333 M178 607Q364 530 613 431"
-          stroke="#A8D3EB" strokeOpacity=".33" strokeWidth="4" fill="none" />
-        <g opacity={open}>
-          {layers.map(({ radius, color }) => <path key={radius}
-            d={'M' + cx + ' ' + cy + 'L' + point(cx, cy, radius, upper) + 'A' + radius + ' ' + radius + ' 0 0 1 '
-              + point(cx, cy, radius, lower) + 'Z'}
-            fill={color} stroke={theme.ink} strokeWidth="2.5" />)}
-          {[0, 1, 2].map((i) => <g key={i} transform={'rotate(' + (-33 + i * 29) + ' ' + cx + ' ' + cy + ')'}
-            stroke="#FFE0A3" fill="none" strokeWidth="4" strokeLinecap="round" opacity={0.6 + 0.35 * Math.sin(time * 4 - i)}>
-            <path d="M431 417q17 -9 33 0t32 0l-11 -8m11 8-11 8" />
-          </g>)}
-        </g>
-      </ContinuityFocus>
+    <circle cx={cx} cy={cy} r={radius + 24} fill="none" stroke={theme.secondary} strokeOpacity=".22"
+      strokeDasharray="4 12" strokeWidth="2" />
+    <ContinuityFocus {...{ scene, theme, progress, x: cx, y: cy, r: radius }} target={subject}>
+      {focus === subject ? cutaway : <ContinuityFocus {...{ scene, theme, progress, x: cx, y: cy, r: radius }} target={focus}>
+        {cutaway}
+      </ContinuityFocus>}
     </ContinuityFocus>
-    {leaders.map(({ d, x, y, width, text, color }, i) => <g key={i}>
-      <path d={d} stroke={color} strokeWidth="2" fill="none" />
-      <Label {...{ x, y, width, text }} anchor={i === 2 ? 'middle' : 'start'} size={29} fill={theme.highlight} />
-    </g>)}
+    {layers.map(({ body, r }, index) => {
+      const inner = layers[index + 1]?.r ?? 0;
+      const turn = layers.length === 1 ? 0 : index / (layers.length - 1) - 0.5;
+      const y = cy + turn * Math.min(400, 124 * (layers.length - 1));
+      const bendX = cx + radius + 28 - index * 3;
+      const marker = point(cx, cy, (r + inner) / 2, turn * 1.6);
+      return <g key={index}>
+        <path d={'M' + marker + 'L' + bendX + ' ' + y + 'H771'} stroke={body.color} strokeWidth="2" fill="none" />
+        <rect x="496" y={y - 26} width="279" height="52" rx="11" fill={theme.ink} stroke={body.color} strokeOpacity=".78" />
+        <Label x={635.5} y={y + 10} width={260} size={32} text={body.label} fill={theme.highlight} />
+      </g>;
+    })}
   </g>;
 }
 
@@ -300,19 +317,15 @@ export function HydrothermalDiagram(props: DiagramProps) {
       <path d="M249 589L194 530H43" stroke="#ABD6AA" />
       <path d="M553 608L615 700H755" stroke="#D9A8AE" />
     </g>
-    <Label x={500} y={428} anchor="start" size={26} width={260} fill={theme.highlight} text="Miệng phun thủy nhiệt" />
+    <Label x={485} y={428} anchor="start" size={29} width={303} fill={theme.highlight} text="Miệng phun thủy nhiệt" />
     <Label x={43} y={519} anchor="start" size={28} width={298} fill="#B4E1BF" text="Vi khuẩn hóa tổng hợp" />
     <Label x={755} y={734} anchor="end" size={28} width={220} fill="#F2BCC3" text="Giun ống" />
   </g>;
 }
 
-export function PortraitTimeline({ scene, theme, progress, time }: DiagramProps) {
-  const milestones = scene.bodies?.length ? scene.bodies : [
-    diagramBody('star', '00:00 · Giả định', theme.accent, 11),
-    diagramBody('planet', '8:20 · Sáng & Hấp dẫn', theme.secondary, 12),
-    diagramBody('moon', 'Tiếp tuyến & Trăng tối', theme.muted, 11),
-    diagramBody('planet', 'Hóa tổng hợp', '#588BEB', 12),
-  ];
+export function PortraitTimeline(props: DiagramProps) {
+  const { scene, theme, progress, time } = props;
+  const milestones = timelineMilestones(props);
   const x = 149;
   const upper = milestones.length === 1 ? 360 : 88;
   const lower = milestones.length === 1 ? 360 : 686;

@@ -67,7 +67,7 @@ export const cosmicSampleShots = [
     notToScaleLabel,
     continuity: { persistBodyId: 'sun', transitionMotion: 'pan-down', focusTarget: 'photon-stream' },
     headline: 'Ánh sáng đến Trái Đất sau bao lâu?',
-    sublabel: 'Từ Mặt Trời đến Trái Đất',
+    sublabel: 'Từ Mặt Trời đến Trái Đất · 149,6 triệu km',
     metricValue: '8:20',
     metricUnit: 'phút : giây',
     calloutBadge: 'Khoảng cách trung bình',
@@ -85,6 +85,7 @@ export const cosmicSampleShots = [
   sample('planetary-scale', 'scale-reveal', {
     template: 'reflected-sunlight',
     headline: 'Mặt Trăng chỉ phản chiếu',
+    calloutBadge: 'Không tự phát sáng',
     sublabel: 'Từ Mặt Trời qua Mặt Trăng tới Trái Đất',
     notToScaleLabel,
     continuity: { persistBodyId: 'moon', transitionMotion: 'cut', focusTarget: 'moon-silhouette' },
