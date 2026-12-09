@@ -146,3 +146,10 @@ button.primary:hover { background: #ddffab; }
 .motion-specimens svg { display: block; }
 .motion-specimens [role="button"]:focus-visible { outline: none; }
 .motion-specimens [role="button"]:focus-visible > rect { stroke: #ffc36e; stroke-width: 3px; }
+
+.host-fields select { text-overflow: ellipsis; }
+.host-specimen-gallery { display: grid; gap: .8rem; }
+.host-specimen-gallery > div:last-child { padding-bottom: .15rem; }
+.host-specimen-gallery button { min-height: 2rem; font-size: .75rem; }
+.host-specimen-gallery div > button + svg { margin-top: .3rem; }
+.host-pose-picker { display: flex; flex-wrap: wrap; gap: .3rem; }

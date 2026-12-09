@@ -221,7 +221,7 @@ test('all transitions render through VisualStage with one persistent ID and usab
     if (type !== 'iris-portal') assert.equal(markup.match(/data-motion-object="orb"/g)?.length, 1);
     if (type === 'iris-portal') assert.match(markup, /clipPath.*<circle/);
     assert.match(markup, /data-motion-text="vietnamese"/);
-    assert.match(markup, /data-motion-full-text="Đặt hệ đo ở giữa"/);
+    assert.match(markup, /data-motion-main-text="Đặt hệ đo ở giữa"/);
     assert.match(markup, /data-motion-role="callout" data-noread="1"/);
   }
   assert.equal(formatMotionMetric(500, { from: 0, to: 500, format: 'clock-mmss', decimals: 0 }), '08:20');

@@ -1,14 +1,19 @@
 // ORIGINAL-INTERNAL deterministic SVG renderer for Cosmic Motion.
-import React, { useId } from 'react';
-import type { ContinuousTransition, MotionObjectKind, MotionTheme, MotionVec2 } from '../../../contracts/motion.schema.ts';
+import React, { createContext, useContext, useId } from 'react';
+import type { ContinuousTransition, ExplorerDebugOverlay, MotionObjectKind, MotionTheme, MotionVec2 } from '../../../contracts/motion.schema.ts';
 import type { VisualStageProps } from '../../../contracts/visual.types.ts';
-import { artworkSeed, MorphArtwork, OriginalAssetSpecimenSvg } from './artwork.tsx';
+import { artworkSeed, MorphArtwork, OriginalAssetSpecimenSvg, tomHungCanHold } from './artwork.tsx';
 import { applyAffine, layerTransform, svgMatrix, worldToScreen } from './camera.ts';
+import { motionSafeArea } from './compositions.ts';
 import { legacyMotionScene } from './legacy.ts';
-import { lerp, mulberry32, segmentProgress } from './math.ts';
-import { activeProbeState, evaluateMotionScene, worldToObject, type EvaluatedMotionScene, type EvaluatedObject } from './scene-graph.ts';
+import { clamp, lerp, mulberry32, segmentProgress } from './math.ts';
+import { activeProbeState, activeTomHungAttachment, evaluateMotionScene, worldToObject, type EvaluatedMotionScene, type EvaluatedObject } from './scene-graph.ts';
 import { MotionTransition, transitionSceneState } from './transitions.tsx';
 import { KineticText } from './typography.tsx';
+import { tomHungStateInterval } from './tomhung-rig.ts';
+
+// Film stays shared with production. Explorer provides inspection flags around its Player.
+export const MotionExplorerDebugContext = createContext<ExplorerDebugOverlay | undefined>(undefined);
 
 export { OriginalAssetSpecimenSvg };
 
@@ -79,11 +84,16 @@ function Atmosphere({ state, theme, id, seed }: { state: EvaluatedMotionScene; t
   </g>;
 }
 
-function ObjectDrawing({ object, state, id, fps, opacity = 1 }: {
-  object: SceneObject; state: EvaluatedMotionScene; id: string; fps: number; opacity?: number;
+function ObjectDrawing({ object, state, id, fps, opacity = 1, debugRig }: {
+  object: SceneObject; state: EvaluatedMotionScene; id: string; fps: number; opacity?: number; debugRig?: boolean;
 }) {
   const { width, height } = state.viewport;
   const { spec, layer, matrix, depth, trail, next } = object;
+  if (tomHungCanHold(spec.kind)) {
+    const holder = state.objectsOrdered.find((candidate) => candidate.opacity * candidate.layer.opacity > 0
+      && activeTomHungAttachment(candidate, fps)?.spec.objectId === spec.id);
+    if (holder) opacity *= clamp(((activeTomHungAttachment(holder, fps)?.release ?? 0) - .75) / .25);
+  }
   if (object.opacity * layer.opacity * opacity <= 0) return null;
   const cameraMatrix = layerTransform(state.camera, depth, width, height);
   const artScale = spec.baseRadius / 100;
@@ -93,6 +103,22 @@ function ObjectDrawing({ object, state, id, fps, opacity = 1 }: {
   };
   const targetPoint = (target: EvaluatedObject, offset: MotionVec2 = { x: 0, y: 0 }) =>
     toArt(worldToScreen(state.camera, applyAffine(target.matrix, offset), target.depth, width, height));
+  const poseSpace = spec.kind === 'tomhung-cosmic-v1' || next?.spec.kind === 'tomhung-cosmic-v1' ? {
+    resolveObject: (objectId: string) => {
+      const resolved = state.objectsMap.get(objectId);
+      return resolved && targetPoint(resolved);
+    },
+    worldToArt: (p: MotionVec2) => toArt(worldToScreen(state.camera, p, 1, width, height)),
+    artToScreen: (p: MotionVec2) => applyAffine(cameraMatrix, applyAffine(matrix, { x: p.x * artScale, y: p.y * artScale })),
+  } : undefined;
+  const attachmentId = poseSpace && activeTomHungAttachment(object, fps)?.spec.objectId;
+  const attachmentObject = attachmentId ? state.objectsMap.get(attachmentId) : undefined;
+  const heldObject = attachmentObject && tomHungCanHold(attachmentObject.spec.kind) ? {
+    spec: attachmentObject.spec,
+    center: targetPoint(attachmentObject),
+    scale: Math.hypot(targetPoint(attachmentObject, { x: attachmentObject.spec.baseRadius, y: 0 }).x - targetPoint(attachmentObject).x,
+      targetPoint(attachmentObject, { x: attachmentObject.spec.baseRadius, y: 0 }).y - targetPoint(attachmentObject).y) / 100,
+  } : undefined;
   const probe = activeProbeState(spec, object.frame);
   const targetId = probe?.lookAtObjectId ?? spec.targetObjectId;
   const target = targetId ? state.objectsMap.get(targetId) : undefined;
@@ -108,12 +134,13 @@ function ObjectDrawing({ object, state, id, fps, opacity = 1 }: {
   const seed = artworkSeed(spec.id);
   const attrs = {
     kind: spec.kind, spec, seconds: object.seconds, frame: object.frame, fps, seed,
-    emitProgress: object.emitProgress, masses, target: target ? targetPoint(target, probe?.lookOffset) : undefined,
+    emitProgress: object.emitProgress, masses, poseSpace, heldObject, debugRig, target: target ? targetPoint(target, probe?.lookOffset) : undefined,
   };
   const artChanged = next && (next.spec.color !== spec.color || next.spec.secondaryColor !== spec.secondaryColor
     || next.spec.accentColor !== spec.accentColor || next.spec.variant !== spec.variant
     || JSON.stringify(next.spec.metadata) !== JSON.stringify(spec.metadata)
-    || spec.kind === 'guide-probe-v1' && JSON.stringify(next.spec.probeStates) !== JSON.stringify(spec.probeStates));
+    || spec.kind === 'guide-probe-v1' && JSON.stringify(next.spec.probeStates) !== JSON.stringify(spec.probeStates)
+    || spec.kind === 'tomhung-cosmic-v1' && JSON.stringify(next.spec.tomhungStates) !== JSON.stringify(spec.tomhungStates));
   const smoothTarget = trail.length && next?.trail.length
     ? trail.map((p, index) => next.trail[index] ? {
       x: lerp(p.x, next.trail[index].x, nextMix), y: lerp(p.y, next.trail[index].y, nextMix),
@@ -121,6 +148,7 @@ function ObjectDrawing({ object, state, id, fps, opacity = 1 }: {
     : trail;
   const points = [object.position, ...smoothTarget];
   return <g data-motion-object={spec.id} data-motion-kind={spec.kind}
+    data-hero-object={spec.isHero && spec.kind !== 'tomhung-cosmic-v1' ? '1' : undefined}
     transform={svgMatrix(cameraMatrix)} opacity={object.opacity * layer.opacity * opacity}
     style={{ mixBlendMode: layer.blendMode === 'lighter' ? 'plus-lighter' : layer.blendMode }}>
     {points.slice(1).map((point, index) => <line key={index} x1={point.x} y1={point.y}
@@ -145,17 +173,18 @@ function ObjectDrawing({ object, state, id, fps, opacity = 1 }: {
   </g>;
 }
 
-function sceneLayers(frameScene: FrameScene, stylePack: StageProps['stylePack'], id: string, fps: number, seed: number) {
+function sceneLayers(frameScene: FrameScene, stylePack: StageProps['stylePack'], id: string, fps: number, seed: number, debugRig?: boolean) {
   const { state, shot, local } = frameScene;
   const theme = resolveTheme(state, stylePack);
   const { width, height } = state.viewport;
   const scaleLabel = shot.motionScene?.notToScaleLabel;
   return {
     background: <Atmosphere state={state} theme={theme} id={id} seed={seed} />,
-    world: state.objectsOrdered.map((object, i) => <ObjectDrawing key={object.spec.id} object={object} state={state} id={`${id}-object-${i}`} fps={fps} />),
+    world: state.objectsOrdered.map((object, i) => <ObjectDrawing key={object.spec.id} object={object} state={state} id={`${id}-object-${i}`} fps={fps} debugRig={debugRig} />),
     text: <g>
       {(shot.motionScene?.textCues ?? []).map((cue, i) => <KineticText key={cue.id} id={`${id}-text-${i}`}
-        cue={cue} frame={local} fps={fps} scene={state} color={theme.ink} accent={theme.accent}
+        cue={cue.role === 'title' && cue.space === 'screen' && cue.x === 0 && cue.y === 0 && state.composition
+          ? { ...cue, ...state.composition.title } : cue} frame={local} fps={fps} scene={state} color={theme.ink} accent={theme.accent}
         fontFamily={stylePack.captionDefaults.fontFamily}
         outline={{ color: stylePack.captionDefaults.outline, width: stylePack.captionDefaults.outlineWidth }} />)}
       {scaleLabel && <text x={width * (height > width ? .075 : .06)} y={height * (height > width ? .715 : .845)}
@@ -165,8 +194,37 @@ function sceneLayers(frameScene: FrameScene, stylePack: StageProps['stylePack'],
   };
 }
 
+function InspectionOverlay({ state, flags }: { state: EvaluatedMotionScene; flags: ExplorerDebugOverlay }) {
+  const { width, height } = state.viewport;
+  const { left, right, top, bottom } = motionSafeArea(width, height);
+  const screen = (object: EvaluatedObject) => worldToScreen(state.camera, object.position, object.depth, width, height);
+  const host = state.objectsOrdered.find(({ spec, opacity }) => spec.kind === 'tomhung-cosmic-v1' && opacity > 0);
+  const aim = host && tomHungStateInterval(host.spec.tomhungStates, host.frame).state;
+  const targetId = state.focalTarget ?? aim?.gestureTargetObjectId ?? aim?.lookAtObjectId;
+  const target = targetId ? state.objectsMap.get(targetId) : undefined;
+  const hero = state.objectsOrdered.find(({ spec, opacity }) => spec.isHero && opacity > 0);
+  const aimPoint = aim?.gestureTargetPoint ?? aim?.lookAtPoint;
+  const focal = target ? screen(target) : aimPoint ? worldToScreen(state.camera, aimPoint, 1, width, height)
+    : hero ? screen(hero) : { x: width / 2, y: height / 2 };
+  return <g pointerEvents="none" aria-hidden="true" fill="none" strokeWidth="2.5">
+    {flags.safeZones && <rect data-motion-debug="safeZones" x={left} y={top} width={right - left} height={bottom - top}
+      stroke="#C8F9C0" strokeDasharray="10 8" />}
+    {flags.focalTarget && <g data-motion-debug="focalTarget" transform={`translate(${focal.x} ${focal.y})`} stroke="#FFEF80">
+      <circle r="17" /><path d="M-25 0H25M0 -25V25" />
+    </g>}
+    {flags.collision && <g data-motion-debug="collision" stroke="#FF9B75" strokeDasharray="6 5">
+      {state.objectsOrdered.filter(({ opacity, spec }) => opacity > 0 && (spec.collisionRadius || spec.isHero || spec.kind === 'tomhung-cosmic-v1'))
+        .map(({ spec, matrix, depth }) => <g key={spec.id} transform={svgMatrix(layerTransform(state.camera, depth, width, height))}>
+          <circle transform={svgMatrix(matrix)} r={spec.collisionRadius ?? spec.baseRadius} vectorEffect="non-scaling-stroke" />
+        </g>)}
+    </g>}
+  </g>;
+}
+
 export function CosmicMotionStage(props: StageProps) {
   const { timeline, shot, localFrame, fps, width, height, stylePack } = props;
+  const explorerDebug = useContext(MotionExplorerDebugContext);
+  const debug = props.debugOverlay ?? explorerDebug;
   const id = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const globalFrame = props.globalFrame ?? shot.globalStartFrame + localFrame;
   const adapted = (source: StageProps['shot']) => source.motionScene ? source
@@ -189,15 +247,20 @@ export function CosmicMotionStage(props: StageProps) {
   });
   const incoming = frameScene(incomingShot, localFrame);
   const backgroundSeed = artworkSeed(timeline?.briefId ?? 'cosmic-motion');
+  const overlay = (state: EvaluatedMotionScene) => debug && (debug.safeZones || debug.collision || debug.focalTarget)
+    ? <InspectionOverlay state={state} flags={debug} /> : null;
+  const stageAttrs = (state: EvaluatedMotionScene) => ({
+    'data-cosmic-motion': '1', 'data-composition-family': state.composition?.family, 'data-color-mood': state.colorMood,
+  });
   if (!isOverlap || !previous) {
-    const layers = sceneLayers(incoming, stylePack, id, fps, backgroundSeed);
-    return <g data-cosmic-motion="1">{layers.background}{layers.world}{layers.text}</g>;
+    const layers = sceneLayers(incoming, stylePack, id, fps, backgroundSeed, debug?.rig);
+    return <g {...stageAttrs(incoming.state)}>{layers.background}{layers.world}{layers.text}{overlay(incoming.state)}</g>;
   }
   const outgoing = frameScene(adapted(previous), props.prevShot && props.prevLocalFrame !== undefined
     ? props.prevLocalFrame : Math.max(0, Math.min(previous.localDurationFrames - 1, globalFrame - previous.globalStartFrame)));
   if (progress <= 0) {
-    const layers = sceneLayers(outgoing, stylePack, id, fps, backgroundSeed);
-    return <g data-cosmic-motion="1">{layers.background}{layers.world}{layers.text}</g>;
+    const layers = sceneLayers(outgoing, stylePack, id, fps, backgroundSeed, debug?.rig);
+    return <g {...stageAttrs(outgoing.state)}>{layers.background}{layers.world}{layers.text}{overlay(outgoing.state)}</g>;
   }
   const mixed = transitionSceneState(outgoing.state, incoming.state, transition, progress);
   const anchors = transition.portalObjectId;
@@ -207,8 +270,8 @@ export function CosmicMotionStage(props: StageProps) {
   const b = to && worldToScreen(incoming.state.camera, to.position, to.depth, width, height);
   const center = a && b ? { x: lerp(a.x, b.x, mixed.progress), y: lerp(a.y, b.y, mixed.progress) }
     : a ?? b ?? transition.portalTargetCenter ?? { x: width / 2, y: height / 2 };
-  const outgoingLayers = sceneLayers({ ...outgoing, state: mixed.outgoing }, stylePack, `${id}-before`, fps, backgroundSeed);
-  const incomingLayers = sceneLayers({ ...incoming, state: mixed.incoming }, stylePack, `${id}-after`, fps, backgroundSeed);
+  const outgoingLayers = sceneLayers({ ...outgoing, state: mixed.outgoing }, stylePack, `${id}-before`, fps, backgroundSeed, debug?.rig);
+  const incomingLayers = sceneLayers({ ...incoming, state: mixed.incoming }, stylePack, `${id}-after`, fps, backgroundSeed, debug?.rig);
   const allLayers = new Map([...mixed.outgoing.layers, ...mixed.incoming.layers].map((layer, index) => [layer.id, index]));
   const world = [
     ...mixed.outgoing.objectsOrdered.map((object) => ({ object, state: mixed.outgoing, opacity: 1 - mixed.progress, group: 'before' })),
@@ -216,10 +279,11 @@ export function CosmicMotionStage(props: StageProps) {
     ...mixed.persistent.objectsOrdered.map((object) => ({ object, state: mixed.persistent, opacity: 1, group: 'persistent' })),
   ].sort((a, b) => (allLayers.get(a.object.layer.id) ?? allLayers.size) - (allLayers.get(b.object.layer.id) ?? allLayers.size));
   const blendedWorld = world.map(({ object, state, opacity, group }, index) => <ObjectDrawing
-    key={`${group}-${object.spec.id}`} object={object} state={state} id={`${id}-blended-${index}`} fps={fps} opacity={opacity} />);
-  return <g data-cosmic-motion="1">
+    key={`${group}-${object.spec.id}`} object={object} state={state} id={`${id}-blended-${index}`} fps={fps} opacity={opacity} debugRig={debug?.rig} />);
+  return <g {...stageAttrs(incoming.state)}>
     <MotionTransition id={id} type={transition.type} progress={mixed.progress} width={width} height={height} center={center}
       color={transition.occluderColor ?? resolveTheme(incoming.state, stylePack).accent}
       outgoing={outgoingLayers} incoming={incomingLayers} blendedWorld={blendedWorld} />
+    {overlay(incoming.state)}
   </g>;
 }

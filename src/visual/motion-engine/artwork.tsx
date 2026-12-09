@@ -3,9 +3,11 @@
 import React, { useId, useState } from 'react';
 import { MotionObjectSpecSchema, type MotionObjectKind, type MotionObjectSpec, type MotionVec2 } from '../../../contracts/motion.schema.ts';
 import { GuideProbe, probePoses } from './guide-probe.tsx';
-import { clamp, mulberry32 } from './math.ts';
+import { clamp, lerp, mulberry32 } from './math.ts';
 import { activeProbeState } from './scene-graph.ts';
 import { MotionPrimitive } from './primitives.tsx';
+import { HumanSilhouette, TomHungCosmic, TomHungInstrument } from './tomhung-cosmic.tsx';
+import { evaluateTomHungPose, tomHungBodyPoint, TOMHUNG_PROP_KINDS, type TomHungPoseInput } from './tomhung-rig.ts';
 
 type ArtProps = {
   id: string;
@@ -18,6 +20,9 @@ type ArtProps = {
   target?: MotionVec2;
   masses?: { center: MotionVec2; radius: number }[];
   emitProgress?: number;
+  poseSpace?: Pick<TomHungPoseInput, 'resolveObject' | 'worldToArt' | 'artToScreen'>;
+  heldObject?: { spec: MotionObjectSpec; center: MotionVec2; scale: number };
+  debugRig?: boolean;
 };
 type SurfaceProps = Pick<ArtProps, 'id' | 'seconds' | 'seed' | 'spec'>;
 const tau = Math.PI * 2;
@@ -115,6 +120,14 @@ function Earth({ id, seconds, seed, spec }: SurfaceProps) {
       <path d={terminator} fill={url(`${id}-night`)} />
     </g>
     <circle r="99" fill="none" stroke={url(`${id}-limb`)} strokeWidth="3" />
+    {spec.variant === 'cutaway' && <g data-motion-cutaway="earth" transform="rotate(24)">
+      <defs><clipPath id={`${id}-cutaway`}><path d="M0 -100A100 100 0 0 1 0 100Z" /></clipPath></defs>
+      <g clipPath={url(`${id}-cutaway`)} stroke="#301C37" strokeWidth="1.8">
+        <circle r="100" fill="#B76741" /><circle r="96" fill="#BA553F" /><circle r="73" fill="#E78A49" />
+        <circle r="55" fill="#FFB852" /><circle r="19" fill="#FFF1A1" />
+        <path d="M0 -97V97" stroke="#FFE0A3" strokeOpacity=".65" />
+      </g>
+    </g>}
   </g>;
 }
 
@@ -358,6 +371,39 @@ export function OriginalAssetSpecimenSvg({ seconds = 1, className, interactive =
   </svg>;
 }
 
+export function tomHungCanHold(kind: MotionObjectKind) {
+  return Object.values(TOMHUNG_PROP_KINDS).some((prop) => prop === kind);
+}
+
+function TomHungArtwork({ id, spec, frame = 0, fps = 30, seed, seconds, poseSpace, heldObject, debugRig }: ArtProps) {
+  const pose = evaluateTomHungPose({ ...poseSpace, frame, fps, seed, states: spec.tomhungStates });
+  const grip = pose.attachment;
+  const propKind = grip?.spec.propKind && TOMHUNG_PROP_KINDS[grip.spec.propKind];
+  const attached = heldObject?.spec ?? (propKind && MotionObjectSpecSchema.parse({
+    id: `${id}-prop`, kind: propKind, metadata: { propLabel: grip?.spec.label },
+  }));
+  let attachment: React.ReactNode;
+  if (grip && attached && grip.release < 1 && tomHungCanHold(attached.kind)) {
+    const sphere = attached.kind === 'earth' || attached.kind === 'marble';
+    const heldScale = (grip.spec.scale ?? 1) * (sphere ? .29 : .68);
+    const inHand = tomHungBodyPoint(pose, grip.grip);
+    const sphereLift = grip.spec.hand === 'both' ? 18 : 32;
+    const start = { x: inHand.x, y: inHand.y - (sphere ? sphereLift * (grip.spec.scale ?? 1) : 0) };
+    const end = heldObject?.center ?? { x: start.x + (pose.gestureHand === 'left' ? -86 : 86), y: start.y + 52 };
+    const t = grip.release;
+    const x = lerp(start.x, end.x, t);
+    const y = lerp(start.y, end.y, t) - Math.sin(Math.PI * t) * 42;
+    const scale = lerp(heldScale, heldObject?.scale ?? heldScale, t);
+    const handedness = grip.spec.hand === 'left' && !sphere && !heldObject ? -1 : 1;
+    attachment = <g data-tomhung-attachment={attached.kind} data-tomhung-attachment-hand={grip.spec.hand}
+      transform={`translate(${x} ${y}) scale(${scale * handedness} ${scale})`}
+      opacity={heldObject ? 1 - clamp((t - .75) / .25) : 1 - t ** 4}>
+      <MotionArtwork id={`${id}-held`} kind={attached.kind} spec={attached} seconds={seconds} seed={artworkSeed(attached.id)} />
+    </g>;
+  }
+  return <TomHungCosmic id={id} pose={pose} seed={seed} seconds={seconds} isHero={spec.isHero} debugRig={debugRig} attachment={attachment} />;
+}
+
 export function MotionArtwork(props: ArtProps) {
   const { id, kind, spec, seconds, frame = 0, fps = 30, target } = props;
   switch (kind) {
@@ -374,6 +420,13 @@ export function MotionArtwork(props: ArtProps) {
       const state = activeProbeState(spec, frame);
       return <GuideProbe id={id} seconds={seconds} state={state} elapsed={(frame - (state?.frame ?? 0)) / fps} target={target} />;
     }
+    case 'tomhung-cosmic-v1': return <TomHungArtwork {...props} />;
+    case 'human-silhouette': return <HumanSilhouette spec={spec} />;
+    case 'prop-pointer':
+    case 'prop-magnifying-glass':
+    case 'prop-ruler':
+    case 'prop-telescope':
+    case 'prop-notebook': return <TomHungInstrument kind={kind} spec={spec} />;
     default: return <MotionPrimitive {...props} />;
   }
 }

@@ -2,6 +2,7 @@
 // lemomo-ai/lemo-opuscar (MIT), styles/flat-space-explainer/demo/film.js.
 import React from 'react';
 import type { KineticTextCue, MotionVec2 } from '../../../contracts/motion.schema.ts';
+import { motionSafeArea } from './compositions.ts';
 import { applyAffine, worldToScreen } from './camera.ts';
 import { clamp, easeOutCubic, easingProgress, lerp, segmentProgress } from './math.ts';
 import type { EvaluatedMotionScene } from './scene-graph.ts';
@@ -64,9 +65,7 @@ export function KineticText({ cue, frame, fps, scene, id, color, accent, fontFam
 }) {
   if (frame < cue.startFrame || frame >= cue.endFrame) return null;
   const { width, height } = scene.viewport;
-  const portrait = height > width;
-  const safe = portrait ? { left: width * .075, right: width * .85, top: height * .09, bottom: height * .723 }
-    : { left: width * .06, right: width * .94, top: height * .078, bottom: height * .82 };
+  const safe = motionSafeArea(width, height);
   const target = cue.anchorObjectId ? scene.objectsMap.get(cue.anchorObjectId) : undefined;
   const project = (offset = { x: 0, y: 0 }) => target && worldToScreen(
     scene.camera, applyAffine(target.matrix, offset), target.depth, width, height,
@@ -108,13 +107,16 @@ export function KineticText({ cue, frame, fps, scene, id, color, accent, fontFam
   const widthOfStroke = Math.min(outline?.width ?? 4, mainSize * .12);
   const accentColor = cue.accentColor ?? accent;
   const pop = cue.animation === 'emphasis-pop' ? .92 + .08 * easingProgress(t, 'back-out', undefined, 1.2) : 1;
+  const revealOpacity = clamp((t + .03) * 3);
   let baseline = y;
   return <g opacity={fade}>
     {cue.leaderLine?.enabled && leaderTarget && <LeaderLine
       start={{ x: leaderTarget.x < left + textWidth / 2 ? left - 4 : left + textWidth + 4, y: y - mainSize * .32 }}
       end={leaderTarget} progress={active} style={cue.leaderLine.style} color={accentColor} />}
-    <g data-motion-text={cue.id} data-motion-full-text={cue.text} data-motion-role={cue.role}
-      data-noread={cue.noReadCheck ? '1' : undefined} opacity={clamp((t + .03) * 3)}
+    <g data-motion-text={cue.id} data-motion-full-text={cue.subtext ? `${cue.text} ${cue.subtext}` : cue.text}
+      data-motion-main-text={cue.text} data-motion-subtext={cue.subtext ?? ''}
+      data-motion-effective-opacity={fade * revealOpacity} data-motion-role={cue.role}
+      data-noread={cue.noReadCheck ? '1' : undefined} opacity={revealOpacity}
       style={{ fontFamily: `${fontFamily}, ${defaultFont}` }}>
       {lines.map(({ line, size: rawSize, secondary }, index) => {
         const lineSize = rawSize * fit;
