@@ -2,12 +2,14 @@ import type { Vec3 } from './scene-types.ts';
 
 export type Surface = 'wood' | 'stone' | 'ground' | 'roof-slate' | 'roof-clay' | 'timber'
   | 'cobble' | 'stone-brick' | 'foliage' | 'bark' | 'rug' | 'warning' | 'parchment' | 'glass'
-  | 'tree-crown' | 'tree-trunk' | 'fir' | 'fern' | 'log-end' | 'key-face' | 'compass-face' | 'trail' | 'ridge';
+  | 'tree-crown' | 'tree-trunk' | 'fir' | 'fern' | 'log-end' | 'key-face' | 'compass-face' | 'trail' | 'ridge'
+  | 'ledger-page' | 'route-map' | 'north-compass-face';
 export type Block = {
   at: Vec3;
   size: Vec3;
   color: string;
   yaw?: number;
+  pitch?: number;
   roll?: number;
   shape?: 'box' | 'plane' | 'tile' | 'gable' | 'rock' | 'round';
   grain?: Surface;
@@ -28,6 +30,11 @@ export function rotate([x, y, z]: Vec3, yaw: number): Vec3 {
   const sin = Math.sin(yaw);
   const cos = Math.cos(yaw);
   return [x * cos + z * sin, y, -x * sin + z * cos];
+}
+export function pitchPoint([x, y, z]: Vec3, pitch: number): Vec3 {
+  const sin = Math.sin(pitch);
+  const cos = Math.cos(pitch);
+  return [x, y*cos-z*sin, y*sin+z*cos];
 }
 export function move(blocks: Block[], origin: Vec3, yaw = 0): Block[] {
   return blocks.map((part) => ({

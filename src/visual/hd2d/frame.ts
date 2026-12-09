@@ -1,6 +1,8 @@
 import type { ShotCharacterPlacement, ShotPropPlacement } from '../../../contracts/brief.schema.ts';
 import type { Hd2dStageProps } from '../../../contracts/visual.types.ts';
-import { add, block, move, noise, rotate, type Block } from './blocks.ts';
+import { add, block, move, noise, pitchPoint, rotate, shaped, type Block } from './blocks.ts';
+import { clueStaging, flatCompassPitch, idleSpeaker, openChestKeyGrip, stageClueProps,
+  type PropAsset, type StageProp } from './episode-clues.ts';
 import { actionAnticipation, actionTiming, approachFeet, gaitTiming, mix, range, resolveAction, sampleGait, turnDirection } from './motion.ts';
 import { cameraAt, lightingPresets, particlesAt } from './presets.ts';
 import { makeScenery, propBlocks } from './scenery.ts';
@@ -23,10 +25,8 @@ const heading: Record<Direction,Vec3> = {
   'three-quarter-left':[-0.707107,0,0.707107],
   'three-quarter-right':[0.707107,0,0.707107],
 };
-type PropAsset = Hd2dStageProps['visualRegistry']['props'][number];
-type Prop = { key: string; at: Vec3; asset: PropAsset; state?: string };
-
 export function prepareScene({ shot, visualRegistry }: Pick<Hd2dStageProps,'shot'|'visualRegistry'>) {
+  const cues = clueStaging(shot);
   const background = visualRegistry.backgrounds.find(({id}) => id === shot.background);
   const fallbackActor = visualRegistry.characters.find(({spriteSpec}) => spriteSpec) ?? visualRegistry.characters[0];
   const sceneAt = (name: string, fallback: Vec3) => {
@@ -42,23 +42,41 @@ export function prepareScene({ shot, visualRegistry }: Pick<Hd2dStageProps,'shot
   const characters = placements.map((placement,i) => ({
     placement,
     asset: visualRegistry.characters.find(({id,spriteSpec}) => id === placement.id && spriteSpec) ?? fallbackActor,
-    start: placement.position ? vec(placement.position) : add(actorAt,[i*1.52,0,-i*.82]),
+    start: add(placement.position ? vec(placement.position) : add(actorAt,[i*1.52,0,-i*.82]),
+      (cues.hoodReveal || cues.revealConversation) && placement.id === tomhungId ? [1.40,0,.23] : [0,0,0]),
   }));
 
-  const props: Prop[] = (shot.props ?? []).flatMap((placement: ShotPropPlacement,i) => {
+  const props: StageProp[] = (shot.props ?? []).flatMap((placement: ShotPropPlacement,i) => {
     const asset = visualRegistry.props.find(({id}) => id === placement.id);
     return asset ? [{ key: placement.instanceId ?? `${placement.id}-${i}`, asset, state: placement.state,
       at: placement.position ? vec(placement.position) : add(propAt,[i*1.45,0,-i*.24]) }] : [];
   });
+  stageClueProps(props,cues);
   const action = shot.interaction;
   const target = action && (props.find(({key}) => key === action.targetPropId) ?? props.find(({asset}) => asset.id === action.targetPropId));
-  const anchor = action && target?.asset.interactionAnchors?.[action.anchor];
+  const contact = action && target?.asset.interactionAnchors?.[action.anchor];
+  const anchor: Vec3 | undefined = contact && (cues.compassOnLedger && target?.asset.kind === 'compass'
+    ? pitchPoint(vec(contact),flatCompassPitch)
+    : cues.chestSolve && target?.asset.kind === 'chest' ? openChestKeyGrip : vec(contact));
   const kind = background?.supportedDimensions.includes('hd-2d') ? background.kind : 'ancient-village';
-  const curfew = kind === 'ancient-village' && (shot.lighting === 'night' || shot.lighting === 'moonlight');
+  const curfew = kind === 'ancient-village' && (shot.lighting === 'night' || shot.lighting === 'moonlight' || shot.lighting === 'storm');
   const payoff = shot.entryState?.includes('reawakening') || shot.entryState?.includes('warm_lantern') ||
     props.some(({asset,state}) => asset.kind === 'window' && state === 'lit');
   const windowState = curfew && !payoff ? 'dark' : kind === 'inn' ? 'misty' : 'lit';
   const {parts:scenery,lights:setLights} = makeScenery(kind,shot.seed,windowState);
+  const porch = shot.sceneId === 'sc1a-hook-porch' || shot.sceneId === 'sc1b-locked-porch' || cues.porchExit;
+  const porchDoor = porch && kind === 'ancient-village' && props.find(({asset}) => asset.kind === 'wooden-door');
+  if (porchDoor) {
+    scenery.push(...move([
+      ...[-1.75,1.75].flatMap((x) => [
+        block(x,1.54,-.21,2.05,3.08,.27,'#594550','wood'),
+        block(x,.22,-.02,2.05,.44,.32,'#616379','stone-brick'),
+      ]),
+      block(0,2.92,-.16,5.55,.42,.54,'#533848','timber'),
+      block(0,3.22,-.42,5.8,.21,1.1,'#3D475A','roof-slate'),
+      block(0,.036,.28,1.75,.066,.85,'#63566E','wood'),
+    ],porchDoor.at));
+  }
   const entry = kind === 'inn' && props.find(({asset}) => asset.kind === 'wooden-door');
   if (entry) {
     const partition = [
@@ -70,7 +88,7 @@ export function prepareScene({ shot, visualRegistry }: Pick<Hd2dStageProps,'shot
     ];
     scenery.push(...move(partition,entry.at));
   }
-  return { scenery, setLights, windowState, characters, props, target, anchor: anchor && vec(anchor),
+  return { scenery, setLights, windowState, characters, props, target, anchor, cues, kind,
     route: Math.max(1, Math.abs(sceneAt('exit',[4,0,.65])[0]-sceneAt('entry',[-4,0,.65])[0])) };
 }
 
@@ -94,7 +112,7 @@ export function sampleStageFrame(props: Hd2dStageProps, scene = prepareScene(pro
   const lighting = flash ? {...baseLighting,fill:baseLighting.fill+flash*.9,strength:baseLighting.strength+flash*3.1}
     : baseLighting;
   const vfx = shot.vfx ?? [];
-  const [target, anchor] = [scene.target, scene.anchor];
+  const { target, anchor, cues } = scene;
   const targetActor = scene.characters.find(({placement}) => placement.id === shot.interaction?.actorId);
   const active = targetActor && target && anchor;
   const interaction = active ? resolveAction(targetActor.placement.motion,shot.interaction?.action) : '';
@@ -106,16 +124,38 @@ export function sampleStageFrame(props: Hd2dStageProps, scene = prepareScene(pro
     : anchor;
   const focus = target && targetOffset ? add(target.at,targetOffset) : undefined;
   const initialFocus = target && anchor ? add(target.at,anchor) : undefined;
+  const knockAt = cues.knock ? shot.contactEvents.find(({type}) => type === 'object-place')?.localFrame : undefined;
+  const wick = (cues.carryWick || cues.placeWick) && props.visualRegistry.props.find(({id}) => id === 'lamp-wick');
+  const book = scene.props.find(({asset}) => asset.kind === 'book');
+  const chest = scene.props.find(({asset}) => asset.kind === 'chest');
+  const compass = scene.props.find(({asset}) => asset.kind === 'compass');
+  const coveringHood = cues.hoodReveal && t < .28
+    ? props.visualRegistry.characters.find(({id}) => id === 'mysterious') : undefined;
+  const compassPitch = cues.compassOnLedger
+    ? flatCompassPitch*range(localFrame,timings.approach,timings.grip) : cues.routeMap ? flatCompassPitch : 0;
   const blocks: Block[] = [];
   let compassAt: Vec3 | undefined;
   const lights: Light[] = scene.setLights.map((light,i) => ({
     ...light,power:light.power*(1+Math.sin(elapsed*9+noise(shot.seed,i)*6.28)*.035),
   }));
+  const porchDoor = cues.anomaly && scene.props.find(({asset}) => asset.kind === 'wooden-door');
+  if (porchDoor) {
+    const crack = add(porchDoor.at,[-.647,.85,.113]);
+    blocks.push({...block(...crack,.014,1.33,.005,'#CE8E4E'),unlit:true});
+    lights.push({at:add(crack,[0,0,.055]),color:'#F8B572',power:1.3,radius:1.45});
+  }
 
-  function placeProp(asset: PropAsset, at: Vec3, angle = 0, salt = 0, state?: string) {
+  function placeProp(asset: PropAsset, at: Vec3, angle = 0, salt = 0, state?: string, pitch = 0) {
     const effective = asset.kind === 'window'
       ? scene.windowState === 'dark' ? 'dark' : state ?? scene.windowState : state;
-    blocks.push(...move(propBlocks(asset.kind,angle,effective),at));
+    const parts = propBlocks(asset.kind,angle,effective);
+    if (asset.kind === 'compass' && cues.anomaly) {
+      const swing = Math.sin(elapsed*17)*.075;
+      const roll = Math.sin(elapsed*17)*.45;
+      parts.push({...shaped('plane',swing*.24,.264,.044,.025,.044,1,'#F9D88D',undefined,roll),unlit:true});
+      parts.push({...shaped('plane',swing*.43,.283,.045,.042,.014,1,'#9C4C35',undefined,roll),unlit:true});
+    }
+    blocks.push(...move(pitch ? parts.map((part) => ({...part,at:pitchPoint(part.at,pitch),pitch})) : parts,at));
     if (asset.kind === 'compass' && !compassAt) compassAt = at;
     if (asset.kind === 'window' && effective === 'lit') {
       lights.push({ at:add(at,[0,.82,.62]),color:'#FFD08C',power:5.2,radius:3.6 });
@@ -123,7 +163,7 @@ export function sampleStageFrame(props: Hd2dStageProps, scene = prepareScene(pro
     if (asset.emitsLight && effective !== 'dark' && effective !== 'unlit') {
       const flicker = 1 + Math.sin(elapsed*11+noise(shot.seed,salt)*6.28)*.08 + Math.sin(elapsed*23)*.035;
       lights.push({ at:add(at,vec(asset.interactionAnchors?.light ?? {x:0,y:.45,z:0})),
-        color:'#FFBA6A',power:7.6*flicker,radius:4.2 });
+        color:'#FFBA6A',power:(cues.ledger ? 4.4 : 7.6)*flicker,radius:4.2 });
     }
   }
 
@@ -161,9 +201,10 @@ export function sampleStageFrame(props: Hd2dStageProps, scene = prepareScene(pro
       direction = actorSide < 0 ? 'right' : 'left';
       const sitting = action === 'sit';
       const stanceDepth = target?.asset.kind === 'book' ? .64 : target?.asset.kind === 'key' ? .45 : .29;
-      const stance = sitting ? initialFocus : add(initialFocus,[actorSide*.66,0,stanceDepth]);
+      const stance = cues.compassOnLedger && book && target?.asset.kind === 'compass'
+        ? add(book.at,[-.31,0,.57]) : sitting ? initialFocus : add(initialFocus,[actorSide*.66,0,stanceDepth]);
       const stanceFloor: Vec3 = [stance[0],sitting ? 0 : start[1],stance[2]];
-      const approach = range(localFrame,0,timings.approach);
+      const approach = range(localFrame,0,knockAt === undefined ? timings.approach : Math.max(1,knockAt-7));
       at = blend(start,stanceFloor,approach);
       plantedFeet = approachFeet(start,stanceFloor,approach);
       if (sitting) {
@@ -175,11 +216,20 @@ export function sampleStageFrame(props: Hd2dStageProps, scene = prepareScene(pro
         const resting = add(shoulder,[-actorSide*.14,-.41,.02]);
         const carried = add(at,[-actorSide*.51,target?.asset.kind === 'compass' ? 1.32 : 1.00,.21]);
         const reach = range(localFrame,timings.approach,timings.grip);
-        if (action === 'pick-up' || action === 'carry') {
+        if (knockAt !== undefined) {
+          const span = Math.max(2,Math.round(fps*.27));
+          const taps = [knockAt,knockAt+span,knockAt+2*span];
+          const tap = Math.max(...taps.map((beat) => 1-range(Math.abs(localFrame-beat),0,Math.max(1,span/2))));
+          const raised = range(localFrame,knockAt-span,knockAt)*(1-range(localFrame,taps[2],taps[2]+span));
+          hand = blend(resting,focus,raised*(.78+.22*tap));
+        } else if (action === 'pick-up' || action === 'carry') {
           hand = localFrame < timings.grip ? blend(resting,focus,reach)
             : blend(focus,carried,range(localFrame,timings.grip,timings.release));
         } else if (action === 'place-object') {
-          hand = localFrame <= timings.release ? blend(carried,focus,reach) : blend(focus,resting,1-pulse);
+          const retract = cues.compassOnLedger || cues.placeWick
+            ? range(localFrame,timings.release,Math.min(timings.end,timings.release+Math.ceil(fps*.65))) : 1-pulse;
+          hand = localFrame <= timings.release ? blend(carried,focus,reach)
+            : blend(focus,resting,retract);
         } else {
           hand = blend(resting,focus,pulse);
         }
@@ -196,6 +246,14 @@ export function sampleStageFrame(props: Hd2dStageProps, scene = prepareScene(pro
     }
     const blink = ((localFrame + Math.floor(noise(shot.seed,i)*95))%Math.round(fps*3.8))/fps;
     const breath = Math.sin(elapsed*Math.PI*1.27+noise(shot.seed,i,6)*6.28);
+    const speaking = idleSpeaker(shot,action,placement.id);
+    const envelope = Math.sin(elapsed*2.2+noise(shot.seed,i,11)*6.28);
+    const vocalFrame = shot.captions.length
+      ? shot.captions.some(({startFrame,endFrame}) => localFrame >= startFrame && localFrame < endFrame)
+      : elapsed >= .25 && localFrame < timings.end-fps*.3;
+    const syllable = .63*Math.sin(elapsed*22)+.37*Math.sin(elapsed*39+envelope);
+    const mouth = speaking && vocalFrame && syllable > -.17 ? syllable > .37 ? 2 : 1 : 0;
+    const revealNod = cues.hoodReveal && placement.id === 'villager' ? 4*(1-range(Math.abs(t-.28),0,.15)) : 0;
     const lagFrame = Math.max(0,localFrame-2-(i%2));
     const lagged = walking ? Math.sin((lagFrame-gait.first)*Math.PI/gait.interval)
       : range(lagFrame,timings.approach,timings.grip)*(1-range(lagFrame,timings.release,timings.end));
@@ -210,39 +268,73 @@ export function sampleStageFrame(props: Hd2dStageProps, scene = prepareScene(pro
     });
     const expression = blink < .095 && !(isTomhung && tomhungExpressions.some((name) => name === placement.expression))
       ? 'blink' : placement.expression;
-    const actor: Actor = { id:placement.id, asset, at, direction, action, step:feetPose.step, lift:feetPose.lift,
+    const appearance = placement.id === 'villager' ? coveringHood ?? asset : asset;
+    const actor: Actor = { id:placement.id, asset:appearance, at, direction, action, step:feetPose.step, lift:feetPose.lift,
       bend,gesture,breath,cloth,feet,expression,
-      variant:placement.variant,hand };
-    const variantProp = props.visualRegistry.props.find(({id,carryable}) => carryable && id === placement.variant?.prop);
+      variant:appearance === asset ? placement.variant : undefined,hand };
+    if (speaking || revealNod) actor.nod = Math.round((speaking ? envelope*1.7 : 0)+revealNod);
+    if (speaking) actor.mouth = mouth;
+    if (isTomhung && cues.routeMap && book) actor.hand = add(book.at,[-.39,.014,-.02]);
+    const variantProp = cues.carryWick && placement.id === 'mysterious' && wick ? wick
+      : props.visualRegistry.props.find(({id,carryable}) => carryable && id === placement.variant?.prop);
     if (variantProp && !(engages && target?.asset.id === variantProp.id)) {
       const grip = variantProp.interactionAnchors?.grip;
-      const defaultHand = add(at,[direction === 'left' || (isTomhung && direction === 'three-quarter-left') ? -.51 : .51,1.00-bend*.22,.17]);
-      if (!hand) actor.hand = defaultHand;
-      const released = engages && action === 'place-object' && localFrame >= timings.release && focus;
-      const held = hand ?? defaultHand;
-      const objectAt = released ? focus : grip ? subtract(held,vec(grip)) : held;
-      placeProp(variantProp,objectAt,0,i);
+      const side = direction === 'left' || (isTomhung && direction === 'three-quarter-left') ? -1 : 1;
+      const defaultHand = add(at,[side*.51,1.00-bend*.22+(speaking ? breath*.023 : 0),.17]);
+      if (isTomhung && cues.chestSolve && compass && grip && variantProp.id === compass.asset.id) {
+        actor.otherHand = add(at,[.43,1.36,.20]);
+      } else if (!(cues.routeMap && compass?.asset.id === variantProp.id)) {
+        if (isTomhung && (cues.knock || cues.porchExit) && hand) {
+          actor.otherHand = add(at,[-side*.35,.89+breath*.021,.16]);
+        }
+        const held = actor.otherHand ?? hand ?? defaultHand;
+        if (!hand) actor.hand = held;
+        const released = engages && action === 'place-object' && localFrame >= timings.release && focus;
+        const objectAt = released ? focus : grip ? subtract(held,vec(grip)) : held;
+        placeProp(variantProp,objectAt,0,i);
+      }
     }
     return actor;
   });
 
   const actor = actors.find(({id}) => id === shot.interaction?.actorId) ?? actors[0];
+  if (wick && cues.placeWick && focus && actor.hand) {
+    placeProp(wick,localFrame <= timings.release ? actor.hand : focus);
+  }
+  if (cues.chestConfirm && chest && !scene.props.some(({asset}) => asset.kind === 'key')) {
+    const key = props.visualRegistry.props.find(({id}) => id === 'key');
+    if (key?.interactionAnchors?.grip) {
+      placeProp(key,add(chest.at,subtract(openChestKeyGrip,vec(key.interactionAnchors.grip))),0,0,'at-lock');
+    }
+  }
   for (const prop of scene.props) {
     let at = prop.at;
+    if (cues.chestSolve && actor.hand && prop.asset.kind === 'key' && localFrame >= timings.grip) {
+      const grip = prop.asset.interactionAnchors?.grip;
+      if (grip) at = subtract(actor.hand,vec(grip));
+    }
+    if (cues.chestSolve && prop === compass && actor.otherHand) {
+      const grip = prop.asset.interactionAnchors?.grip;
+      if (grip) at = subtract(actor.otherHand,vec(grip));
+    }
     if (prop === target && anchor && actor.hand && actor.id === shot.interaction?.actorId && prop.asset.carryable) {
       const attached = (interaction === 'pick-up' || interaction === 'carry') && localFrame >= timings.grip
         || interaction === 'place-object' && localFrame <= timings.release;
-      if (attached) at = subtract(actor.hand,anchor);
+      if (attached) {
+        const grip = cues.compassOnLedger && prop.asset.kind === 'compass' ? prop.asset.interactionAnchors?.grip : undefined;
+        at = subtract(actor.hand,grip ? pitchPoint(vec(grip),compassPitch) : anchor);
+      }
     }
     const angle = prop === target && active ? doorAngle : prop.state === 'open' ? 1.37 : 0;
-    placeProp(prop.asset,at,angle,0,prop.state);
+    const state = cues.chestSolve && prop.asset.kind === 'key' ? 'at-lock' : prop.state;
+    placeProp(prop.asset,at,angle,0,state,prop.asset.kind === 'compass' ? compassPitch : 0);
     if (prop.asset.kind === 'compass' && (prop === target || !target && prop === scene.props[0])) compassAt = at;
   }
 
   if (vfx.includes('fire') && scene.setLights.length === 0) {
     lights.push({at:[-2,.54,-.9],color:'#FF8B46',power:5+Math.sin(elapsed*14)*.6,radius:3.3});
   }
-  const swaying = vfx.includes('wind') ? [
+  const swaying = scene.kind !== 'inn' && vfx.includes('wind') ? [
     ...[-3.2,-2.65,2.9,3.4,-4.3,4.2].map((x,i) => ({
       ...block(x+Math.sin(elapsed*3+i)*.13,.33,1.65-i*.24,.16,.49,.15,'#718963'),
       yaw:Math.sin(elapsed*2.7+i)*.42,
@@ -254,14 +346,20 @@ export function sampleStageFrame(props: Hd2dStageProps, scene = prepareScene(pro
     ? initialCenter : actor.at;
   const insertProp = target?.asset.kind === 'key'
     ? scene.props.find(({asset}) => asset.kind === 'chest') ?? target
-    : target ?? scene.props.find(({asset}) => ['signpost','book','chest','key','lantern','wooden-door'].includes(asset.kind));
-  const insertHeights: Record<string,number> = {signpost:1.43,book:.12,chest:.52,key:.09,lantern:.47,'wooden-door':1.36};
+    : target ?? scene.props.find(({asset}) => ['signpost','book','chest','key','lantern','wooden-door','lamp-wick'].includes(asset.kind));
+  const insertHeights: Record<string,number> = {signpost:1.43,book:.12,chest:.52,key:.09,lantern:.47,'wooden-door':1.36,'lamp-wick':.03};
   const insertFocus = insertProp && add(insertProp.at,[0,insertHeights[insertProp.asset.kind] ?? .86,.08]);
   const compassDetail = target ? target.asset.kind === 'compass' : scene.props[0]?.asset.kind === 'compass' || !insertProp;
   const compassFocus = compassAt && compassDetail ? add(compassAt,[0,.16,.06]) : undefined;
-  const cameraFocus = shot.camera === 'insert' ? compassFocus ?? insertFocus ?? focus : compassFocus ?? focus;
-  const camera = cameraAt(shot.camera,t,cameraActor,cameraFocus,width/height,config.cameraFovDeg,config.cameraPitchDeg);
-  if (compassFocus && shot.camera === 'insert') camera.eye = blend(camera.target,camera.eye,.54);
+  const deskFocus = shot.camera === 'insert' && (cues.ledger || cues.routeMap) && book
+    ? add(book.at,[cues.compassOnLedger ? .29 : .07,.115,.02]) : undefined;
+  const puzzleFocus = shot.camera === 'insert' && (cues.chestSolve || cues.chestConfirm) && chest
+    ? add(chest.at,[-.17,.58,.13]) : undefined;
+  const cameraFocus = shot.camera === 'insert' ? deskFocus || puzzleFocus || compassFocus || insertFocus || focus : compassFocus ?? focus;
+  const extraPitch = deskFocus ? 19 : puzzleFocus ? 7 : 0;
+  const camera = cameraAt(shot.camera,t,cameraActor,cameraFocus,width/height,config.cameraFovDeg,config.cameraPitchDeg+extraPitch);
+  if (cues.routeMap && deskFocus) camera.eye = blend(camera.target,camera.eye,.79);
+  if (compassFocus && shot.camera === 'insert' && !deskFocus && !puzzleFocus) camera.eye = blend(camera.target,camera.eye,.54);
   if (compassFocus && shot.camera === 'close-up') {
     const offset: Vec3 = [0,(compassFocus[1]-camera.target[1])*.45,0];
     camera.target = add(camera.target,offset);

@@ -1211,6 +1211,18 @@
       }
     },
     {
+      "id": "lamp-wick",
+      "version": "1.0.0",
+      "source": "original-phase6c",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cinematic-pixel-v1&prop=lamp-wick&camera=insert",
+      "compatibleRigs": ["hd2d-sprite-v1"],
+      "kind": "lamp-wick",
+      "bounds": {"width": 0.53, "height": 0.15, "depth": 0.28},
+      "interactionAnchors": {"grip": {"x": 0, "y": 0, "z": 0}},
+      "carryable": true
+    },
+    {
       "id": "book",
       "version": "2.0.0",
       "source": "original-phase5",

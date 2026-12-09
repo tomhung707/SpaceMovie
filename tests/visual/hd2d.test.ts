@@ -49,7 +49,7 @@ test('cinematic style, sprite rig, assets and sample briefs resolve from the reg
     ['ancient-village','dirt'],['forest','grass'],['inn','wood'],['ancient-ruins','stone'],
   ]);
   assert.deepEqual(visualRegistry.props.map(({id}) => id),[
-    'lantern','compass','table-chair','wooden-door','barrel','book','key','signpost','foliage-rock','chest','window',
+    'lantern','compass','table-chair','wooden-door','barrel','lamp-wick','book','key','signpost','foliage-rock','chest','window',
   ]);
   for (const prop of visualRegistry.props) {
     assert.ok(prop.bounds && Object.keys(prop.interactionAnchors ?? {}).length);

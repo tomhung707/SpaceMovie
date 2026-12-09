@@ -81,7 +81,7 @@ export function drawActor(ctx: CanvasRenderingContext2D, actor: Actor, mapping?:
   const rect = (x: number,y: number,w: number,h: number,color: string) =>
     brush.rect(flip === 1 ? x : 64-x-w,y,w,h,color);
   const torso = 40+bend;
-  const crown = 10+bend;
+  const crown = 10+bend+(actor.nod ?? 0);
   const yBody = (points: Pixel[]) => points.map(([x,y]): Pixel => [x,torso+y]);
   const yHead = (points: Pixel[]) => points.map(([x,y]): Pixel => [x,crown+y]);
   const armBrush = { poly, rect };
@@ -157,8 +157,13 @@ export function drawActor(ctx: CanvasRenderingContext2D, actor: Actor, mapping?:
       }
     }
     const mouth = profile ? 39 : 33;
-    rect(mouth,crown+24,expression === 'happy' ? 5 : 3,expression === 'surprised' ? 3.2 : 1.3,'#754653');
-    if (expression === 'happy') rect(mouth+3,crown+23,2,1.4,'#754653');
+    if (actor.mouth) {
+      rect(mouth-1,crown+24,profile ? 4 : 5,actor.mouth+1,'#593443');
+      if (actor.mouth > 1) rect(mouth,crown+24,3,1,'#FDDEC0');
+    } else {
+      rect(mouth,crown+24,expression === 'happy' ? 5 : 3,expression === 'surprised' ? 3.2 : 1.3,'#754653');
+      if (expression === 'happy') rect(mouth+3,crown+23,2,1.4,'#754653');
+    }
   }
   if (!hood) {
     poly(yHead([[24,-1],[37,-1],[43,4],[45,9],[40,9],[36,7],[32,12],[28,9],[27,15],[23,18],[22,24],
