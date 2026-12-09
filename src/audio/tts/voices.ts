@@ -8,8 +8,8 @@ import profile from './tomhung-voice-profile.json' with { type: 'json' };
 
 const pause = z.number().int().min(0).max(5_000);
 const phrase = z.string().trim().min(1).regex(/^[\p{L}\p{M}]+(?:[ '-][\p{L}\p{M}]+)*$/u);
-// A written unit may contain a slash, while its spoken reading is still a phrase.
-const pronunciationKey = phrase.or(z.string().trim().regex(/^[\p{L}\p{M}]+\/[\p{L}\p{M}]+$/u));
+// Written terms can contain digits or a unit slash, while spoken forms use words.
+const pronunciationKey = z.string().trim().regex(/^[\p{L}\p{M}\p{Nd}]+(?:(?:[ '-][\p{L}\p{M}\p{Nd}]+)*|\/[\p{L}\p{M}\p{Nd}]+)$/u);
 const pausesSchema = z.strictObject({
   commaMs: pause.optional(),
   sentenceMs: pause.optional(),
@@ -28,6 +28,7 @@ export const speechOptionsSchema = z.strictObject({
 export type SpeechOptions = z.infer<typeof speechOptionsSchema>;
 
 export const COSMIC_PRONUNCIATION_MAP = {
+  CO2: 'xê ô hai',
   AU: 'đơn vị thiên văn',
   NASA: 'Na-sa',
   NOAA: 'Nô-a',
