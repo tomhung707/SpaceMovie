@@ -7,7 +7,7 @@
   "fps": 30,
   "seed": 601,
   "style": "cinematic-pixel-v1",
-  "timingSource": "synthetic",
+  "timingSource": "aligned-vo",
   "captionStyle": {
     "fontFamily": "'Segoe UI', 'Noto Sans', Arial, sans-serif",
     "fontSize": 38,
@@ -32,8 +32,8 @@
       "chapterTitle": "Chương 1: Tiếng Gõ Canh Ba",
       "sceneId": "sc1a-storm-arrival",
       "narrativePurpose": "Giới thiệu rõ TomHưng là lữ khách chuyên tìm bí ẩn cổ bằng la bàn chữ T và lý do ghé quán trọ trú mưa bão.",
-      "durationFrames": 90,
-      "durationSource": "brief-manual",
+      "durationFrames": 278,
+      "durationSource": "audio-vo",
       "durationConstraints": {
         "minFrames": 90,
         "maxFrames": 360
@@ -118,13 +118,255 @@
       "voiceId": "narrator-vi-cinematic",
       "speakerId": "narrator",
       "role": "narrator",
+      "voPath": "audio/vo/39d1e08182cfbb7d57d3ba23bd2a3a39bf2918b0e4f9d067537cec716d1f953d.wav",
+      "voSourceStartMs": 160,
+      "voSourceEndMs": 8980,
       "editing": {
         "leadInMs": 167,
         "tailOutMs": 267,
         "trimVoSilence": true,
         "cameraMotif": "establish"
       },
-      "captions": [],
+      "captions": [
+        {
+          "text": " Giữa cơn",
+          "startMs": 207,
+          "endMs": 467,
+          "timestampMs": 207,
+          "confidence": 0.08979090861976147
+        },
+        {
+          "text": " bão",
+          "startMs": 467,
+          "endMs": 667,
+          "timestampMs": 467,
+          "confidence": 0.47875871881842613
+        },
+        {
+          "text": " rừng",
+          "startMs": 667,
+          "endMs": 887,
+          "timestampMs": 667,
+          "confidence": 0.4966178685426712
+        },
+        {
+          "text": " lúc",
+          "startMs": 1047,
+          "endMs": 1147,
+          "timestampMs": 1047,
+          "confidence": 0.8996885418891907
+        },
+        {
+          "text": " nửa",
+          "startMs": 1147,
+          "endMs": 1387,
+          "timestampMs": 1147,
+          "confidence": 0.7761570314566294
+        },
+        {
+          "text": " đêm,",
+          "startMs": 1387,
+          "endMs": 1587,
+          "timestampMs": 1387,
+          "confidence": 0.9421548545360565
+        },
+        {
+          "text": " TomHưng —",
+          "startMs": 1967,
+          "endMs": 2307,
+          "timestampMs": 1967,
+          "confidence": 0.02285271941218525
+        },
+        {
+          "text": " chàng",
+          "startMs": 2587,
+          "endMs": 2707,
+          "timestampMs": 2587,
+          "confidence": 0.2151075112633407
+        },
+        {
+          "text": " lữ",
+          "startMs": 2707,
+          "endMs": 2847,
+          "timestampMs": 2707,
+          "confidence": 0.5801174119114876
+        },
+        {
+          "text": " khách",
+          "startMs": 2847,
+          "endMs": 3007,
+          "timestampMs": 2847,
+          "confidence": 0.8279347717761993
+        },
+        {
+          "text": " trẻ chuyên",
+          "startMs": 3007,
+          "endMs": 3447,
+          "timestampMs": 3007,
+          "confidence": 0.00005481376986911831
+        },
+        {
+          "text": " lần",
+          "startMs": 3447,
+          "endMs": 3647,
+          "timestampMs": 3447,
+          "confidence": 0.23418922536075115
+        },
+        {
+          "text": " theo",
+          "startMs": 3647,
+          "endMs": 3967,
+          "timestampMs": 3647,
+          "confidence": 0.20199784018253317
+        },
+        {
+          "text": " những",
+          "startMs": 3967,
+          "endMs": 4027,
+          "timestampMs": 3967,
+          "confidence": 0.8068631291389465
+        },
+        {
+          "text": " bí",
+          "startMs": 4027,
+          "endMs": 4227,
+          "timestampMs": 4027,
+          "confidence": 0.6211758852005005
+        },
+        {
+          "text": " ẩn",
+          "startMs": 4227,
+          "endMs": 4407,
+          "timestampMs": 4227,
+          "confidence": 0.7257120807965597
+        },
+        {
+          "text": " cổ",
+          "startMs": 4407,
+          "endMs": 4607,
+          "timestampMs": 4407,
+          "confidence": 0.7676914930343628
+        },
+        {
+          "text": " xưa",
+          "startMs": 4607,
+          "endMs": 4887,
+          "timestampMs": 4607,
+          "confidence": 0.4964243099093437
+        },
+        {
+          "text": " với",
+          "startMs": 4887,
+          "endMs": 5047,
+          "timestampMs": 4887,
+          "confidence": 0.9479138255119324
+        },
+        {
+          "text": " chiếc",
+          "startMs": 5047,
+          "endMs": 5287,
+          "timestampMs": 5047,
+          "confidence": 0.8041583398977915
+        },
+        {
+          "text": " la",
+          "startMs": 5287,
+          "endMs": 5387,
+          "timestampMs": 5287,
+          "confidence": 0.3124920129776001
+        },
+        {
+          "text": " bàn",
+          "startMs": 5387,
+          "endMs": 5567,
+          "timestampMs": 5387,
+          "confidence": 0.7874480485916138
+        },
+        {
+          "text": " đồng",
+          "startMs": 5567,
+          "endMs": 5707,
+          "timestampMs": 5567,
+          "confidence": 0.7567944228649139
+        },
+        {
+          "text": " chữ",
+          "startMs": 5707,
+          "endMs": 5967,
+          "timestampMs": 5707,
+          "confidence": 0.7912701070308685
+        },
+        {
+          "text": " T —",
+          "startMs": 6007,
+          "endMs": 6107,
+          "timestampMs": 6007,
+          "confidence": 0.4729321300983429
+        },
+        {
+          "text": " vội",
+          "startMs": 6587,
+          "endMs": 6727,
+          "timestampMs": 6587,
+          "confidence": 0.661744236946106
+        },
+        {
+          "text": " ghé",
+          "startMs": 6727,
+          "endMs": 6987,
+          "timestampMs": 6727,
+          "confidence": 0.2791336253285408
+        },
+        {
+          "text": " lại",
+          "startMs": 6987,
+          "endMs": 7107,
+          "timestampMs": 6987,
+          "confidence": 0.7212138175964355
+        },
+        {
+          "text": " một",
+          "startMs": 7107,
+          "endMs": 7287,
+          "timestampMs": 7107,
+          "confidence": 0.8917089104652405
+        },
+        {
+          "text": " quán",
+          "startMs": 7287,
+          "endMs": 7467,
+          "timestampMs": 7287,
+          "confidence": 0.7556566298007965
+        },
+        {
+          "text": " trọ",
+          "startMs": 7467,
+          "endMs": 7647,
+          "timestampMs": 7467,
+          "confidence": 0.21651053945242893
+        },
+        {
+          "text": " ven đường",
+          "startMs": 7647,
+          "endMs": 8127,
+          "timestampMs": 7647,
+          "confidence": 0.015329379588365555
+        },
+        {
+          "text": " xin",
+          "startMs": 8127,
+          "endMs": 8427,
+          "timestampMs": 8127,
+          "confidence": 0.4177984893321991
+        },
+        {
+          "text": " trú mưa.",
+          "startMs": 8427,
+          "endMs": 8927,
+          "timestampMs": 8427,
+          "confidence": 0.03611245151356949
+        }
+      ],
       "manualEvents": []
     },
     {
@@ -134,8 +376,8 @@
       "chapterTitle": "Chương 1: Tiếng Gõ Canh Ba",
       "sceneId": "sc1a-storm-arrival",
       "narrativePurpose": "Hook tức thì: kim la bàn chữ T rung mạnh bất thường hướng thẳng vào khe cửa quán trọ.",
-      "durationFrames": 75,
-      "durationSource": "brief-manual",
+      "durationFrames": 128,
+      "durationSource": "audio-vo",
       "durationConstraints": {
         "minFrames": 75,
         "maxFrames": 240
@@ -218,13 +460,136 @@
       "voiceId": "voice-tomhung",
       "speakerId": "tomhung-v1",
       "role": "dialogue",
+      "voPath": "audio/vo/9d1e067368610641b7b6153d61abb6d39d53407cfa7b7369aeaa36c7a519f840.wav",
+      "voSourceStartMs": 120,
+      "voSourceEndMs": 3960,
       "editing": {
         "leadInMs": 133,
         "tailOutMs": 267,
         "trimVoSilence": true,
         "cameraMotif": "clue-insert"
       },
-      "captions": [],
+      "captions": [
+        {
+          "text": " Ủa…",
+          "startMs": 173,
+          "endMs": 633,
+          "timestampMs": 173,
+          "confidence": 0.341565288224956
+        },
+        {
+          "text": " chiếc",
+          "startMs": 773,
+          "endMs": 893,
+          "timestampMs": 773,
+          "confidence": 0.5913639833064129
+        },
+        {
+          "text": " la bàn",
+          "startMs": 893,
+          "endMs": 1093,
+          "timestampMs": 893,
+          "confidence": 0.02785896137356758
+        },
+        {
+          "text": " chữ",
+          "startMs": 1093,
+          "endMs": 1233,
+          "timestampMs": 1093,
+          "confidence": 0.685448944568634
+        },
+        {
+          "text": " T của",
+          "startMs": 1233,
+          "endMs": 1513,
+          "timestampMs": 1233,
+          "confidence": 0.000025483157514827326
+        },
+        {
+          "text": " mình",
+          "startMs": 1513,
+          "endMs": 1673,
+          "timestampMs": 1513,
+          "confidence": 0.9848248362541199
+        },
+        {
+          "text": " sao tự",
+          "startMs": 1673,
+          "endMs": 1933,
+          "timestampMs": 1673,
+          "confidence": 0.0005327670369297266
+        },
+        {
+          "text": " dưng",
+          "startMs": 1933,
+          "endMs": 2133,
+          "timestampMs": 1933,
+          "confidence": 0.7030020654201508
+        },
+        {
+          "text": " rung",
+          "startMs": 2133,
+          "endMs": 2313,
+          "timestampMs": 2133,
+          "confidence": 0.4671245440840721
+        },
+        {
+          "text": " mạnh",
+          "startMs": 2313,
+          "endMs": 2453,
+          "timestampMs": 2313,
+          "confidence": 0.616644561290741
+        },
+        {
+          "text": " ngay",
+          "startMs": 2453,
+          "endMs": 2893,
+          "timestampMs": 2453,
+          "confidence": 0.2890533253084868
+        },
+        {
+          "text": " trước",
+          "startMs": 2893,
+          "endMs": 3013,
+          "timestampMs": 2893,
+          "confidence": 0.17790325928102865
+        },
+        {
+          "text": " cánh",
+          "startMs": 3013,
+          "endMs": 3193,
+          "timestampMs": 3013,
+          "confidence": 0.48604609817266464
+        },
+        {
+          "text": " cửa",
+          "startMs": 3193,
+          "endMs": 3493,
+          "timestampMs": 3193,
+          "confidence": 0.4976012706756592
+        },
+        {
+          "text": " khóa",
+          "startMs": 3493,
+          "endMs": 3553,
+          "timestampMs": 3493,
+          "confidence": 0.7124476234118143
+        },
+        {
+          "text": " kín",
+          "startMs": 3553,
+          "endMs": 3733,
+          "timestampMs": 3553,
+          "confidence": 0.3711254306253977
+        },
+        {
+          "text": " này?",
+          "startMs": 3733,
+          "endMs": 3913,
+          "timestampMs": 3733,
+          "confidence": 0.41231188643723726
+        }
+      ],
       "manualEvents": []
     },
     {
@@ -363,8 +728,8 @@
       "chapterTitle": "Chương 1: Tiếng Gõ Canh Ba",
       "sceneId": "sc1b-inn-threshold",
       "narrativePurpose": "J-cut Ông Tám từ bếp ra mở cửa cảnh giác cho trú mưa và cấm chạm bàn góc sát cửa sổ.",
-      "durationFrames": 75,
-      "durationSource": "brief-manual",
+      "durationFrames": 215,
+      "durationSource": "audio-vo",
       "durationConstraints": {
         "minFrames": 75,
         "maxFrames": 260
@@ -457,6 +822,9 @@
       "voiceId": "voice-gatekeeper",
       "speakerId": "gatekeeper",
       "role": "dialogue",
+      "voPath": "audio/vo/9fa602f9495f9aa226dc4ad80e9467a36e544c5d1117d4e283721b12c8c2fa2d.wav",
+      "voSourceStartMs": 160,
+      "voSourceEndMs": 6900,
       "editing": {
         "leadInMs": 133,
         "tailOutMs": 267,
@@ -464,7 +832,155 @@
         "audioPrelapFrames": 6,
         "cameraMotif": "ots"
       },
-      "captions": [],
+      "captions": [
+        {
+          "text": " Cậu",
+          "startMs": 173,
+          "endMs": 373,
+          "timestampMs": 173,
+          "confidence": 0.34665317305674154
+        },
+        {
+          "text": " gõ",
+          "startMs": 373,
+          "endMs": 533,
+          "timestampMs": 373,
+          "confidence": 0.4878043048083782
+        },
+        {
+          "text": " gì",
+          "startMs": 533,
+          "endMs": 733,
+          "timestampMs": 533,
+          "confidence": 0.5446563959121704
+        },
+        {
+          "text": " mà",
+          "startMs": 733,
+          "endMs": 873,
+          "timestampMs": 733,
+          "confidence": 0.5081934928894043
+        },
+        {
+          "text": " lâu",
+          "startMs": 873,
+          "endMs": 1033,
+          "timestampMs": 873,
+          "confidence": 0.5941425412893295
+        },
+        {
+          "text": " thế?",
+          "startMs": 1033,
+          "endMs": 1313,
+          "timestampMs": 1033,
+          "confidence": 0.1919604061865054
+        },
+        {
+          "text": " Vào",
+          "startMs": 1773,
+          "endMs": 1853,
+          "timestampMs": 1773,
+          "confidence": 0.6839371621608734
+        },
+        {
+          "text": " trú mưa",
+          "startMs": 1853,
+          "endMs": 2293,
+          "timestampMs": 1853,
+          "confidence": 0.008638950686872704
+        },
+        {
+          "text": " đi…",
+          "startMs": 3213,
+          "endMs": 3313,
+          "timestampMs": 3213,
+          "confidence": 0.4963684909744188
+        },
+        {
+          "text": " nhưng",
+          "startMs": 3313,
+          "endMs": 3413,
+          "timestampMs": 3313,
+          "confidence": 0.5711885690689087
+        },
+        {
+          "text": " nhớ",
+          "startMs": 3413,
+          "endMs": 3713,
+          "timestampMs": 3413,
+          "confidence": 0.5768500864505768
+        },
+        {
+          "text": " kỹ,",
+          "startMs": 3713,
+          "endMs": 3973,
+          "timestampMs": 3713,
+          "confidence": 0.27660908648977056
+        },
+        {
+          "text": " cấm",
+          "startMs": 4793,
+          "endMs": 4913,
+          "timestampMs": 4793,
+          "confidence": 0.4932439693560203
+        },
+        {
+          "text": " bén mảng",
+          "startMs": 4913,
+          "endMs": 5313,
+          "timestampMs": 4913,
+          "confidence": 0.000032278650905936956
+        },
+        {
+          "text": " tới cái",
+          "startMs": 5313,
+          "endMs": 5613,
+          "timestampMs": 5313,
+          "confidence": 0.0014630627799003075
+        },
+        {
+          "text": " bàn",
+          "startMs": 5613,
+          "endMs": 5733,
+          "timestampMs": 5613,
+          "confidence": 0.27447644993662834
+        },
+        {
+          "text": " góc",
+          "startMs": 5733,
+          "endMs": 5853,
+          "timestampMs": 5733,
+          "confidence": 0.5108067840337753
+        },
+        {
+          "text": " sát",
+          "startMs": 5853,
+          "endMs": 6113,
+          "timestampMs": 5853,
+          "confidence": 0.4643787145614624
+        },
+        {
+          "text": " cửa",
+          "startMs": 6113,
+          "endMs": 6373,
+          "timestampMs": 6113,
+          "confidence": 0.6352676649888357
+        },
+        {
+          "text": " sổ",
+          "startMs": 6393,
+          "endMs": 6513,
+          "timestampMs": 6393,
+          "confidence": 0.2831631526350975
+        },
+        {
+          "text": " kia!",
+          "startMs": 6513,
+          "endMs": 6813,
+          "timestampMs": 6513,
+          "confidence": 0.34911240078508854
+        }
+      ],
       "manualEvents": []
     },
     {
@@ -474,8 +990,8 @@
       "chapterTitle": "Chương 1: Tiếng Gõ Canh Ba",
       "sceneId": "sc1b-inn-threshold",
       "narrativePurpose": "TomHưng cởi mũ trùm trong sảnh ấm, đặt câu hỏi trực diện mở ra lời hứa đợi khách ở bàn góc.",
-      "durationFrames": 75,
-      "durationSource": "brief-manual",
+      "durationFrames": 181,
+      "durationSource": "audio-vo",
       "durationConstraints": {
         "minFrames": 75,
         "maxFrames": 260
@@ -562,13 +1078,164 @@
       "voiceId": "voice-tomhung",
       "speakerId": "tomhung-v1",
       "role": "dialogue",
+      "voPath": "audio/vo/eac0aeb14ab296d740494ba45bcb2cdfe921a8b845566f60a7554af17693ca86.wav",
+      "voSourceStartMs": 160,
+      "voSourceEndMs": 5800,
       "editing": {
         "leadInMs": 133,
         "tailOutMs": 233,
         "trimVoSilence": true,
         "cameraMotif": "reverse-shot"
       },
-      "captions": [],
+      "captions": [
+        {
+          "text": " Cháu",
+          "startMs": 173,
+          "endMs": 273,
+          "timestampMs": 173,
+          "confidence": 0.33848001807928085
+        },
+        {
+          "text": " là TomHưng.",
+          "startMs": 273,
+          "endMs": 893,
+          "timestampMs": 273,
+          "confidence": 0.0824238711502403
+        },
+        {
+          "text": " Cảm",
+          "startMs": 1493,
+          "endMs": 1613,
+          "timestampMs": 1493,
+          "confidence": 0.6014809154439718
+        },
+        {
+          "text": " ơn",
+          "startMs": 1613,
+          "endMs": 1673,
+          "timestampMs": 1613,
+          "confidence": 0.9726383686065674
+        },
+        {
+          "text": " bác",
+          "startMs": 1673,
+          "endMs": 1773,
+          "timestampMs": 1673,
+          "confidence": 0.3709716796875
+        },
+        {
+          "text": " cho",
+          "startMs": 1773,
+          "endMs": 1913,
+          "timestampMs": 1773,
+          "confidence": 0.9710749983787537
+        },
+        {
+          "text": " trú nhờ…",
+          "startMs": 1913,
+          "endMs": 2933,
+          "timestampMs": 1913,
+          "confidence": 0.0383185059885515
+        },
+        {
+          "text": " Nhưng",
+          "startMs": 3053,
+          "endMs": 3173,
+          "timestampMs": 3053,
+          "confidence": 0.604028157889843
+        },
+        {
+          "text": " bàn góc",
+          "startMs": 3173,
+          "endMs": 3473,
+          "timestampMs": 3173,
+          "confidence": 0.046459585428237915
+        },
+        {
+          "text": " kia",
+          "startMs": 3473,
+          "endMs": 3673,
+          "timestampMs": 3473,
+          "confidence": 0.728295773267746
+        },
+        {
+          "text": " thắp",
+          "startMs": 3673,
+          "endMs": 3833,
+          "timestampMs": 3673,
+          "confidence": 0.3483288190618623
+        },
+        {
+          "text": " đèn",
+          "startMs": 3833,
+          "endMs": 3953,
+          "timestampMs": 3833,
+          "confidence": 0.5549728274345398
+        },
+        {
+          "text": " sáng",
+          "startMs": 3953,
+          "endMs": 4273,
+          "timestampMs": 3953,
+          "confidence": 0.5659767836332321
+        },
+        {
+          "text": " như",
+          "startMs": 4273,
+          "endMs": 4413,
+          "timestampMs": 4273,
+          "confidence": 0.9691150784492493
+        },
+        {
+          "text": " đang",
+          "startMs": 4413,
+          "endMs": 4553,
+          "timestampMs": 4413,
+          "confidence": 0.34428200125694275
+        },
+        {
+          "text": " giữ",
+          "startMs": 4553,
+          "endMs": 4793,
+          "timestampMs": 4553,
+          "confidence": 0.5818587094545364
+        },
+        {
+          "text": " lời",
+          "startMs": 4793,
+          "endMs": 4973,
+          "timestampMs": 4793,
+          "confidence": 0.8464541137218475
+        },
+        {
+          "text": " hứa",
+          "startMs": 4973,
+          "endMs": 5173,
+          "timestampMs": 4973,
+          "confidence": 0.4188707545399666
+        },
+        {
+          "text": " đợi",
+          "startMs": 5173,
+          "endMs": 5333,
+          "timestampMs": 5173,
+          "confidence": 0.788614551226298
+        },
+        {
+          "text": " ai",
+          "startMs": 5333,
+          "endMs": 5493,
+          "timestampMs": 5333,
+          "confidence": 0.9035245180130005
+        },
+        {
+          "text": " vậy?",
+          "startMs": 5493,
+          "endMs": 5713,
+          "timestampMs": 5493,
+          "confidence": 0.48686843272298574
+        }
+      ],
       "manualEvents": []
     },
     {
@@ -579,7 +1246,7 @@
       "sceneId": "sc1b-inn-threshold",
       "narrativePurpose": "Ông Tám nêu bí ẩn trung tâm: người khách biến mất 12 năm trước sau khi cứu nhà ông (L-cut sang s07).",
       "durationFrames": 120,
-      "durationSource": "brief-manual",
+      "durationSource": "audio-vo",
       "durationConstraints": {
         "minFrames": 75,
         "maxFrames": 260,
@@ -650,6 +1317,9 @@
       "voiceId": "voice-gatekeeper",
       "speakerId": "gatekeeper",
       "role": "dialogue",
+      "voPath": "audio/vo/f88b02262c1b2857217c463c8cb8b757fbbd51e7d71874a14a9fb339b28dcb95.wav",
+      "voSourceStartMs": 200,
+      "voSourceEndMs": 7100,
       "editing": {
         "leadInMs": 133,
         "tailOutMs": 267,
@@ -659,7 +1329,155 @@
         ],
         "cameraMotif": "reaction"
       },
-      "captions": [],
+      "captions": [
+        {
+          "text": " Bác giữ",
+          "startMs": 173,
+          "endMs": 573,
+          "timestampMs": 173,
+          "confidence": 0.06003754213452339
+        },
+        {
+          "text": " đèn",
+          "startMs": 573,
+          "endMs": 773,
+          "timestampMs": 573,
+          "confidence": 0.32644875533878803
+        },
+        {
+          "text": " suốt mười",
+          "startMs": 773,
+          "endMs": 1213,
+          "timestampMs": 773,
+          "confidence": 0.03068822342902422
+        },
+        {
+          "text": " hai",
+          "startMs": 1213,
+          "endMs": 1393,
+          "timestampMs": 1213,
+          "confidence": 0.6205979585647583
+        },
+        {
+          "text": " năm cho",
+          "startMs": 1393,
+          "endMs": 1933,
+          "timestampMs": 1393,
+          "confidence": 0.1339862048625946
+        },
+        {
+          "text": " người",
+          "startMs": 1933,
+          "endMs": 2093,
+          "timestampMs": 1933,
+          "confidence": 0.9600086212158203
+        },
+        {
+          "text": " khách",
+          "startMs": 2093,
+          "endMs": 2293,
+          "timestampMs": 2093,
+          "confidence": 0.867792159318924
+        },
+        {
+          "text": " cuối",
+          "startMs": 2293,
+          "endMs": 2533,
+          "timestampMs": 2293,
+          "confidence": 0.7663377523422241
+        },
+        {
+          "text": " cùng…",
+          "startMs": 2573,
+          "endMs": 3633,
+          "timestampMs": 2573,
+          "confidence": 0.4892385242274031
+        },
+        {
+          "text": " Đêm",
+          "startMs": 3773,
+          "endMs": 3933,
+          "timestampMs": 3773,
+          "confidence": 0.3657376163373556
+        },
+        {
+          "text": " ấy ông ta",
+          "startMs": 3933,
+          "endMs": 4353,
+          "timestampMs": 3933,
+          "confidence": 0.00007331478491323651
+        },
+        {
+          "text": " cứu",
+          "startMs": 4613,
+          "endMs": 4713,
+          "timestampMs": 4613,
+          "confidence": 0.5114153670147061
+        },
+        {
+          "text": " cả",
+          "startMs": 4713,
+          "endMs": 4773,
+          "timestampMs": 4713,
+          "confidence": 0.927667498588562
+        },
+        {
+          "text": " nhà",
+          "startMs": 4773,
+          "endMs": 4953,
+          "timestampMs": 4773,
+          "confidence": 0.3692605793476105
+        },
+        {
+          "text": " bác",
+          "startMs": 4953,
+          "endMs": 5253,
+          "timestampMs": 4953,
+          "confidence": 0.5464207977056503
+        },
+        {
+          "text": " rồi biến",
+          "startMs": 5633,
+          "endMs": 6033,
+          "timestampMs": 5633,
+          "confidence": 0.059469979256391525
+        },
+        {
+          "text": " mất",
+          "startMs": 6033,
+          "endMs": 6213,
+          "timestampMs": 6033,
+          "confidence": 0.9321965575218201
+        },
+        {
+          "text": " luôn",
+          "startMs": 6233,
+          "endMs": 6333,
+          "timestampMs": 6233,
+          "confidence": 0.7725195288658142
+        },
+        {
+          "text": " ngoài",
+          "startMs": 6333,
+          "endMs": 6593,
+          "timestampMs": 6333,
+          "confidence": 0.8815467953681946
+        },
+        {
+          "text": " rừng",
+          "startMs": 6593,
+          "endMs": 6733,
+          "timestampMs": 6593,
+          "confidence": 0.15888046473264694
+        },
+        {
+          "text": " bão.",
+          "startMs": 6733,
+          "endMs": 6973,
+          "timestampMs": 6733,
+          "confidence": 0.4801097640302032
+        }
+      ],
       "manualEvents": []
     },
     {
@@ -669,11 +1487,11 @@
       "chapterTitle": "Chương 1: Tiếng Gõ Canh Ba",
       "sceneId": "sc1b-inn-threshold",
       "narrativePurpose": "L-cut insert bàn góc sát cửa sổ: đèn dầu sáng đều cạnh cuốn sổ mở trong lúc dứt câu thoại Ông Tám.",
-      "durationFrames": 66,
+      "durationFrames": 99,
       "durationSource": "brief-manual",
       "durationConstraints": {
         "minFrames": 60,
-        "targetFrames": 66
+        "targetFrames": 99
       },
       "padStartFrames": 0,
       "padEndFrames": 0,
@@ -775,8 +1593,8 @@
       "chapterTitle": "Chương 2: Ký Ức Mười Hai Năm & Bóng Ngoài Hiên",
       "sceneId": "sc2a-flashback-past",
       "narrativePurpose": "TomHưng hỏi nguyên nhân trực tiếp mở sang flashback đêm 12 năm trước.",
-      "durationFrames": 60,
-      "durationSource": "brief-manual",
+      "durationFrames": 117,
+      "durationSource": "audio-vo",
       "durationConstraints": {
         "minFrames": 60,
         "maxFrames": 220
@@ -845,6 +1663,9 @@
       "voiceId": "voice-tomhung",
       "speakerId": "tomhung-v1",
       "role": "dialogue",
+      "voPath": "audio/vo/8dc1dacc70e3475455b5a1268e133d45ccca97cd24724dd44d7d3d7eecf54b51.wav",
+      "voSourceStartMs": 160,
+      "voSourceEndMs": 3720,
       "editing": {
         "leadInMs": 100,
         "tailOutMs": 233,
@@ -852,7 +1673,106 @@
         "audioPrelapFrames": 6,
         "cameraMotif": "establish"
       },
-      "captions": [],
+      "captions": [
+        {
+          "text": " Mười hai",
+          "startMs": 140,
+          "endMs": 400,
+          "timestampMs": 140,
+          "confidence": 0.02690951805561781
+        },
+        {
+          "text": " năm",
+          "startMs": 400,
+          "endMs": 540,
+          "timestampMs": 400,
+          "confidence": 0.9458435773849487
+        },
+        {
+          "text": " rồi",
+          "startMs": 540,
+          "endMs": 720,
+          "timestampMs": 540,
+          "confidence": 0.7223687171936035
+        },
+        {
+          "text": " sao bác?",
+          "startMs": 720,
+          "endMs": 1220,
+          "timestampMs": 720,
+          "confidence": 0.08224813640117645
+        },
+        {
+          "text": " Đêm",
+          "startMs": 1900,
+          "endMs": 1980,
+          "timestampMs": 1900,
+          "confidence": 0.403916671872139
+        },
+        {
+          "text": " đó",
+          "startMs": 1980,
+          "endMs": 2100,
+          "timestampMs": 1980,
+          "confidence": 0.8234955072402954
+        },
+        {
+          "text": " rốt",
+          "startMs": 2100,
+          "endMs": 2300,
+          "timestampMs": 2100,
+          "confidence": 0.16472838819026947
+        },
+        {
+          "text": " cuộc",
+          "startMs": 2300,
+          "endMs": 2420,
+          "timestampMs": 2300,
+          "confidence": 0.23388516902923584
+        },
+        {
+          "text": " đã",
+          "startMs": 2420,
+          "endMs": 2580,
+          "timestampMs": 2420,
+          "confidence": 0.22199152410030365
+        },
+        {
+          "text": " xảy",
+          "startMs": 2580,
+          "endMs": 2800,
+          "timestampMs": 2580,
+          "confidence": 0.7433777650197347
+        },
+        {
+          "text": " ra",
+          "startMs": 2800,
+          "endMs": 2880,
+          "timestampMs": 2800,
+          "confidence": 0.5196276903152466
+        },
+        {
+          "text": " chuyện",
+          "startMs": 2880,
+          "endMs": 3120,
+          "timestampMs": 2880,
+          "confidence": 0.6253839731216431
+        },
+        {
+          "text": " gì",
+          "startMs": 3120,
+          "endMs": 3300,
+          "timestampMs": 3120,
+          "confidence": 0.6654129028320312
+        },
+        {
+          "text": " vậy?",
+          "startMs": 3300,
+          "endMs": 3600,
+          "timestampMs": 3300,
+          "confidence": 0.6486192345619202
+        }
+      ],
       "manualEvents": []
     },
     {
@@ -862,8 +1782,8 @@
       "chapterTitle": "Chương 2: Ký Ức Mười Hai Năm & Bóng Ngoài Hiên",
       "sceneId": "sc2a-flashback-past",
       "narrativePurpose": "Ông Tám nhắc lũ cướp rừng tấn công và vai trò cứu mạng của người khách mang dấu T.",
-      "durationFrames": 75,
-      "durationSource": "brief-manual",
+      "durationFrames": 254,
+      "durationSource": "audio-vo",
       "durationConstraints": {
         "minFrames": 75,
         "maxFrames": 280
@@ -919,13 +1839,227 @@
       "voiceId": "voice-gatekeeper",
       "speakerId": "gatekeeper",
       "role": "dialogue",
+      "voPath": "audio/vo/140a19ee36498e33084f0aae21e1910671d5b5645ad4272b84cb6301a9462c9d.wav",
+      "voSourceStartMs": 160,
+      "voSourceEndMs": 8220,
       "editing": {
         "leadInMs": 133,
         "tailOutMs": 267,
         "trimVoSilence": true,
         "cameraMotif": "reaction"
       },
-      "captions": [],
+      "captions": [
+        {
+          "text": " Lũ",
+          "startMs": 173,
+          "endMs": 273,
+          "timestampMs": 173,
+          "confidence": 0.3037883262538041
+        },
+        {
+          "text": " cướp",
+          "startMs": 273,
+          "endMs": 573,
+          "timestampMs": 273,
+          "confidence": 0.6512808203697205
+        },
+        {
+          "text": " rừng",
+          "startMs": 613,
+          "endMs": 793,
+          "timestampMs": 613,
+          "confidence": 0.6589180529117584
+        },
+        {
+          "text": " vây",
+          "startMs": 793,
+          "endMs": 1013,
+          "timestampMs": 793,
+          "confidence": 0.2599821537733078
+        },
+        {
+          "text": " kín",
+          "startMs": 1013,
+          "endMs": 1233,
+          "timestampMs": 1013,
+          "confidence": 0.30124944099225104
+        },
+        {
+          "text": " quán",
+          "startMs": 1233,
+          "endMs": 1493,
+          "timestampMs": 1233,
+          "confidence": 0.30322367837652564
+        },
+        {
+          "text": " lúc",
+          "startMs": 1493,
+          "endMs": 1733,
+          "timestampMs": 1493,
+          "confidence": 0.9352256953716278
+        },
+        {
+          "text": " nửa",
+          "startMs": 1733,
+          "endMs": 1993,
+          "timestampMs": 1733,
+          "confidence": 0.38368234566102427
+        },
+        {
+          "text": " đêm…",
+          "startMs": 1993,
+          "endMs": 2773,
+          "timestampMs": 1993,
+          "confidence": 0.5225805264587203
+        },
+        {
+          "text": " Nếu",
+          "startMs": 2853,
+          "endMs": 3053,
+          "timestampMs": 2853,
+          "confidence": 0.731666773557663
+        },
+        {
+          "text": " không",
+          "startMs": 3133,
+          "endMs": 3233,
+          "timestampMs": 3133,
+          "confidence": 0.965699315071106
+        },
+        {
+          "text": " có",
+          "startMs": 3233,
+          "endMs": 3413,
+          "timestampMs": 3233,
+          "confidence": 0.9556177854537964
+        },
+        {
+          "text": " người",
+          "startMs": 3413,
+          "endMs": 3553,
+          "timestampMs": 3413,
+          "confidence": 0.9257305264472961
+        },
+        {
+          "text": " khách",
+          "startMs": 3553,
+          "endMs": 3733,
+          "timestampMs": 3553,
+          "confidence": 0.5520971715450287
+        },
+        {
+          "text": " mang",
+          "startMs": 3833,
+          "endMs": 3973,
+          "timestampMs": 3833,
+          "confidence": 0.7358245849609375
+        },
+        {
+          "text": " dấu",
+          "startMs": 3973,
+          "endMs": 4213,
+          "timestampMs": 3973,
+          "confidence": 0.3043047161772847
+        },
+        {
+          "text": " chữ T đó",
+          "startMs": 4213,
+          "endMs": 4753,
+          "timestampMs": 4213,
+          "confidence": 0.000002259092525491724
+        },
+        {
+          "text": " cầm",
+          "startMs": 4753,
+          "endMs": 5113,
+          "timestampMs": 4753,
+          "confidence": 0.4793531447649002
+        },
+        {
+          "text": " đèn",
+          "startMs": 5113,
+          "endMs": 5293,
+          "timestampMs": 5113,
+          "confidence": 0.6091610491275787
+        },
+        {
+          "text": " chạy",
+          "startMs": 5293,
+          "endMs": 5533,
+          "timestampMs": 5293,
+          "confidence": 0.4504210551579793
+        },
+        {
+          "text": " ra",
+          "startMs": 5533,
+          "endMs": 5653,
+          "timestampMs": 5533,
+          "confidence": 0.942926287651062
+        },
+        {
+          "text": " dụ",
+          "startMs": 5653,
+          "endMs": 5833,
+          "timestampMs": 5653,
+          "confidence": 0.34421586245298386
+        },
+        {
+          "text": " chúng đi,",
+          "startMs": 5833,
+          "endMs": 6253,
+          "timestampMs": 5833,
+          "confidence": 0.04283241182565689
+        },
+        {
+          "text": " cả",
+          "startMs": 6773,
+          "endMs": 6893,
+          "timestampMs": 6773,
+          "confidence": 0.677775502204895
+        },
+        {
+          "text": " nhà",
+          "startMs": 6933,
+          "endMs": 7033,
+          "timestampMs": 6933,
+          "confidence": 0.34799525141716003
+        },
+        {
+          "text": " bác",
+          "startMs": 7033,
+          "endMs": 7273,
+          "timestampMs": 7033,
+          "confidence": 0.3516393406316638
+        },
+        {
+          "text": " đã",
+          "startMs": 7313,
+          "endMs": 7413,
+          "timestampMs": 7313,
+          "confidence": 0.8324230909347534
+        },
+        {
+          "text": " mất",
+          "startMs": 7413,
+          "endMs": 7593,
+          "timestampMs": 7413,
+          "confidence": 0.9345361292362213
+        },
+        {
+          "text": " mạng",
+          "startMs": 7593,
+          "endMs": 7893,
+          "timestampMs": 7593,
+          "confidence": 0.3711181456844012
+        },
+        {
+          "text": " rồi.",
+          "startMs": 7893,
+          "endMs": 8133,
+          "timestampMs": 7893,
+          "confidence": 0.6593665778636932
+        }
+      ],
       "manualEvents": []
     },
     {
@@ -936,7 +2070,7 @@
       "sceneId": "sc2a-flashback-past",
       "narrativePurpose": "Flashback 1 (sepia): trực quan hóa hành động người khách đeo dấu T cầm đèn chạy ra dụ cướp cứu gia đình Ông Tám.",
       "durationFrames": 126,
-      "durationSource": "brief-manual",
+      "durationSource": "audio-vo",
       "durationConstraints": {
         "minFrames": 75,
         "maxFrames": 260,
@@ -1006,6 +2140,9 @@
       "voiceId": "narrator-vi-cinematic",
       "speakerId": "narrator",
       "role": "narrator",
+      "voPath": "audio/vo/443c8b4eaf3237203565a384ec9bcc86303c9842145a741f8591c54fb7efb9c9.wav",
+      "voSourceStartMs": 0,
+      "voSourceEndMs": 7720,
       "editing": {
         "leadInMs": 133,
         "tailOutMs": 267,
@@ -1016,7 +2153,232 @@
         "visualGrade": "flashback-sepia",
         "cameraMotif": "flashback"
       },
-      "captions": [],
+      "captions": [
+        {
+          "text": " Mười hai",
+          "startMs": 173,
+          "endMs": 433,
+          "timestampMs": 173,
+          "confidence": 0.0452442248351872
+        },
+        {
+          "text": " năm",
+          "startMs": 433,
+          "endMs": 533,
+          "timestampMs": 433,
+          "confidence": 0.9947044253349304
+        },
+        {
+          "text": " trước,",
+          "startMs": 533,
+          "endMs": 813,
+          "timestampMs": 533,
+          "confidence": 0.4329069332700707
+        },
+        {
+          "text": " vị khách",
+          "startMs": 1093,
+          "endMs": 1353,
+          "timestampMs": 1093,
+          "confidence": 0.018029814586043358
+        },
+        {
+          "text": " đeo",
+          "startMs": 1353,
+          "endMs": 1593,
+          "timestampMs": 1353,
+          "confidence": 0.6740102370580038
+        },
+        {
+          "text": " huy",
+          "startMs": 1593,
+          "endMs": 1733,
+          "timestampMs": 1593,
+          "confidence": 0.7292789965867996
+        },
+        {
+          "text": " hiệu",
+          "startMs": 1733,
+          "endMs": 1893,
+          "timestampMs": 1733,
+          "confidence": 0.801203191280365
+        },
+        {
+          "text": " chữ",
+          "startMs": 1893,
+          "endMs": 2153,
+          "timestampMs": 1893,
+          "confidence": 0.37891315668821335
+        },
+        {
+          "text": " T",
+          "startMs": 2153,
+          "endMs": 2293,
+          "timestampMs": 2153,
+          "confidence": 0.18221497535705566
+        },
+        {
+          "text": " đã liều",
+          "startMs": 2293,
+          "endMs": 2873,
+          "timestampMs": 2293,
+          "confidence": 0.12057830393314362
+        },
+        {
+          "text": " mình",
+          "startMs": 2873,
+          "endMs": 3033,
+          "timestampMs": 2873,
+          "confidence": 0.8499968647956848
+        },
+        {
+          "text": " cầm",
+          "startMs": 3033,
+          "endMs": 3293,
+          "timestampMs": 3033,
+          "confidence": 0.9414816697438558
+        },
+        {
+          "text": " ngọn",
+          "startMs": 3293,
+          "endMs": 3433,
+          "timestampMs": 3293,
+          "confidence": 0.3446138948202133
+        },
+        {
+          "text": " đèn",
+          "startMs": 3433,
+          "endMs": 3613,
+          "timestampMs": 3433,
+          "confidence": 0.4884616434574127
+        },
+        {
+          "text": " sáng,",
+          "startMs": 3613,
+          "endMs": 4313,
+          "timestampMs": 3613,
+          "confidence": 0.7166465818881989
+        },
+        {
+          "text": " chạy",
+          "startMs": 4313,
+          "endMs": 4413,
+          "timestampMs": 4313,
+          "confidence": 0.7329833606878916
+        },
+        {
+          "text": " ngược",
+          "startMs": 4413,
+          "endMs": 4593,
+          "timestampMs": 4413,
+          "confidence": 0.9492620229721069
+        },
+        {
+          "text": " ra",
+          "startMs": 4593,
+          "endMs": 4753,
+          "timestampMs": 4593,
+          "confidence": 0.91073077917099
+        },
+        {
+          "text": " rừng",
+          "startMs": 4753,
+          "endMs": 4973,
+          "timestampMs": 4753,
+          "confidence": 0.48957161977887154
+        },
+        {
+          "text": " mưa",
+          "startMs": 4973,
+          "endMs": 5253,
+          "timestampMs": 4973,
+          "confidence": 0.9347513020038605
+        },
+        {
+          "text": " để",
+          "startMs": 5253,
+          "endMs": 5453,
+          "timestampMs": 5253,
+          "confidence": 0.9592807292938232
+        },
+        {
+          "text": " đánh",
+          "startMs": 5453,
+          "endMs": 5633,
+          "timestampMs": 5453,
+          "confidence": 0.8210692405700684
+        },
+        {
+          "text": " lạc",
+          "startMs": 5633,
+          "endMs": 5913,
+          "timestampMs": 5633,
+          "confidence": 0.5332081218560537
+        },
+        {
+          "text": " hướng",
+          "startMs": 5973,
+          "endMs": 6093,
+          "timestampMs": 5973,
+          "confidence": 0.8743343154589335
+        },
+        {
+          "text": " bọn",
+          "startMs": 6093,
+          "endMs": 6193,
+          "timestampMs": 6093,
+          "confidence": 0.8246336877346039
+        },
+        {
+          "text": " cướp",
+          "startMs": 6193,
+          "endMs": 6473,
+          "timestampMs": 6193,
+          "confidence": 0.7168481747309366
+        },
+        {
+          "text": " cứu",
+          "startMs": 6533,
+          "endMs": 6753,
+          "timestampMs": 6533,
+          "confidence": 0.5123918782919645
+        },
+        {
+          "text": " cả",
+          "startMs": 6773,
+          "endMs": 6873,
+          "timestampMs": 6773,
+          "confidence": 0.5770613551139832
+        },
+        {
+          "text": " gia",
+          "startMs": 6873,
+          "endMs": 7073,
+          "timestampMs": 6873,
+          "confidence": 0.9299271702766418
+        },
+        {
+          "text": " đình",
+          "startMs": 7073,
+          "endMs": 7253,
+          "timestampMs": 7073,
+          "confidence": 0.9330353438854218
+        },
+        {
+          "text": " Ông",
+          "startMs": 7253,
+          "endMs": 7513,
+          "timestampMs": 7253,
+          "confidence": 0.5015429332852364
+        },
+        {
+          "text": " Tám.",
+          "startMs": 7513,
+          "endMs": 7793,
+          "timestampMs": 7513,
+          "confidence": 0.6200316827744246
+        }
+      ],
       "manualEvents": []
     },
     {
@@ -1026,11 +2388,11 @@
       "chapterTitle": "Chương 2: Ký Ức Mười Hai Năm & Bóng Ngoài Hiên",
       "sceneId": "sc2a-flashback-past",
       "narrativePurpose": "Flashback 1 tiếp nối L-cut: vị khách mang đèn khuất dần vào rừng bão giữa tiếng sấm.",
-      "durationFrames": 75,
+      "durationFrames": 130,
       "durationSource": "brief-manual",
       "durationConstraints": {
         "minFrames": 60,
-        "targetFrames": 75
+        "targetFrames": 130
       },
       "padStartFrames": 0,
       "padEndFrames": 0,
@@ -1108,11 +2470,11 @@
       "chapterTitle": "Chương 2: Ký Ức Mười Hai Năm & Bóng Ngoài Hiên",
       "sceneId": "sc2a-flashback-past",
       "narrativePurpose": "Trở về hiện tại, giải thích nỗi sợ lời nguyền và lời hứa giữ đèn suốt 12 năm của Ông Tám.",
-      "durationFrames": 75,
-      "durationSource": "brief-manual",
+      "durationFrames": 279,
+      "durationSource": "audio-vo",
       "durationConstraints": {
         "minFrames": 75,
-        "maxFrames": 260
+        "maxFrames": 290
       },
       "padStartFrames": 4,
       "padEndFrames": 8,
@@ -1178,13 +2540,199 @@
       "voiceId": "voice-gatekeeper",
       "speakerId": "gatekeeper",
       "role": "dialogue",
+      "voPath": "audio/vo/fbba795990ef8427714f4a6f6955b296bf31fb0c9bc0925a9742add1288fdbfe.wav",
+      "voSourceStartMs": 80,
+      "voSourceEndMs": 8960,
       "editing": {
         "leadInMs": 133,
         "tailOutMs": 267,
         "trimVoSilence": true,
         "cameraMotif": "reverse-shot"
       },
-      "captions": [],
+      "captions": [
+        {
+          "text": " Bác thề",
+          "startMs": 173,
+          "endMs": 533,
+          "timestampMs": 173,
+          "confidence": 0.0008168774911609944
+        },
+        {
+          "text": " giữ",
+          "startMs": 533,
+          "endMs": 773,
+          "timestampMs": 533,
+          "confidence": 0.5872389376163483
+        },
+        {
+          "text": " đèn",
+          "startMs": 773,
+          "endMs": 933,
+          "timestampMs": 773,
+          "confidence": 0.16814335295930505
+        },
+        {
+          "text": " chờ",
+          "startMs": 933,
+          "endMs": 1193,
+          "timestampMs": 933,
+          "confidence": 0.2819194495677948
+        },
+        {
+          "text": " ngày ông",
+          "startMs": 1193,
+          "endMs": 1513,
+          "timestampMs": 1193,
+          "confidence": 0.011605978012084961
+        },
+        {
+          "text": " ấy",
+          "startMs": 1513,
+          "endMs": 1573,
+          "timestampMs": 1513,
+          "confidence": 0.7871612906455994
+        },
+        {
+          "text": " trở về…",
+          "startMs": 1573,
+          "endMs": 2533,
+          "timestampMs": 1573,
+          "confidence": 0.03484061643636475
+        },
+        {
+          "text": " Nhưng mười",
+          "startMs": 2613,
+          "endMs": 3033,
+          "timestampMs": 2613,
+          "confidence": 0.09247870557010174
+        },
+        {
+          "text": " hai",
+          "startMs": 3033,
+          "endMs": 3193,
+          "timestampMs": 3033,
+          "confidence": 0.800810694694519
+        },
+        {
+          "text": " năm",
+          "startMs": 3193,
+          "endMs": 3333,
+          "timestampMs": 3193,
+          "confidence": 0.9705881476402283
+        },
+        {
+          "text": " không",
+          "startMs": 3333,
+          "endMs": 3573,
+          "timestampMs": 3333,
+          "confidence": 0.9780408143997192
+        },
+        {
+          "text": " tin tức,",
+          "startMs": 3573,
+          "endMs": 4053,
+          "timestampMs": 3573,
+          "confidence": 0.0007284949770109961
+        },
+        {
+          "text": " bác",
+          "startMs": 4513,
+          "endMs": 4633,
+          "timestampMs": 4513,
+          "confidence": 0.7285197973251343
+        },
+        {
+          "text": " chỉ",
+          "startMs": 4693,
+          "endMs": 4793,
+          "timestampMs": 4693,
+          "confidence": 0.7017001509666443
+        },
+        {
+          "text": " sợ",
+          "startMs": 4793,
+          "endMs": 5073,
+          "timestampMs": 4793,
+          "confidence": 0.43123180978000164
+        },
+        {
+          "text": " nếu",
+          "startMs": 5073,
+          "endMs": 5253,
+          "timestampMs": 5073,
+          "confidence": 0.3307713232934475
+        },
+        {
+          "text": " tắt lửa,",
+          "startMs": 5353,
+          "endMs": 5713,
+          "timestampMs": 5353,
+          "confidence": 0.04184823056372503
+        },
+        {
+          "text": " lời",
+          "startMs": 6193,
+          "endMs": 6313,
+          "timestampMs": 6193,
+          "confidence": 0.4330708011984825
+        },
+        {
+          "text": " nguyền",
+          "startMs": 6313,
+          "endMs": 6573,
+          "timestampMs": 6313,
+          "confidence": 0.49867454667886096
+        },
+        {
+          "text": " hay",
+          "startMs": 6573,
+          "endMs": 6733,
+          "timestampMs": 6573,
+          "confidence": 0.8709328770637512
+        },
+        {
+          "text": " tai họa",
+          "startMs": 6733,
+          "endMs": 7173,
+          "timestampMs": 6733,
+          "confidence": 0.06389083975470082
+        },
+        {
+          "text": " năm xưa",
+          "startMs": 7173,
+          "endMs": 7553,
+          "timestampMs": 7173,
+          "confidence": 0.08407732844352722
+        },
+        {
+          "text": " sẽ quay",
+          "startMs": 7553,
+          "endMs": 8313,
+          "timestampMs": 7553,
+          "confidence": 0.13837596774101257
+        },
+        {
+          "text": " lại",
+          "startMs": 8313,
+          "endMs": 8493,
+          "timestampMs": 8313,
+          "confidence": 0.9904284477233887
+        },
+        {
+          "text": " quán",
+          "startMs": 8493,
+          "endMs": 8713,
+          "timestampMs": 8493,
+          "confidence": 0.4059236980974674
+        },
+        {
+          "text": " này.",
+          "startMs": 8713,
+          "endMs": 8953,
+          "timestampMs": 8713,
+          "confidence": 0.7360953092575073
+        }
+      ],
       "manualEvents": []
     },
     {
@@ -1194,8 +2742,8 @@
       "chapterTitle": "Chương 2: Ký Ức Mười Hai Năm & Bóng Ngoài Hiên",
       "sceneId": "sc2b-wet-ink-chase",
       "narrativePurpose": "TomHưng phát hiện dòng ngày kỷ niệm hôm nay trên sổ trọ còn ướt mực.",
-      "durationFrames": 75,
-      "durationSource": "brief-manual",
+      "durationFrames": 176,
+      "durationSource": "audio-vo",
       "durationConstraints": {
         "minFrames": 75,
         "maxFrames": 260
@@ -1273,17 +2821,126 @@
         "type": "cut",
         "overlapFrames": 0
       },
-      "dialogueText": "Khoan đã bác Tám… Dưới tên người khách năm xưa, dòng ghi ngày kỷ niệm hôm nay vẫn còn ướt mực!",
+      "dialogueText": "Khoan đã bác Tám… Trong cuốn sổ trọ mở trên bàn góc, dòng ghi ngày kỷ niệm hôm nay vẫn còn ướt mực!",
       "voiceId": "voice-tomhung",
       "speakerId": "tomhung-v1",
       "role": "dialogue",
+      "voPath": "audio/vo/82f6814091fedf57ded8d955d7bd6e16560fa19b46ed3da1446de8a6aee528b9.wav",
+      "voSourceStartMs": 140,
+      "voSourceEndMs": 5620,
       "editing": {
         "leadInMs": 133,
         "tailOutMs": 233,
         "trimVoSilence": true,
         "cameraMotif": "clue-insert"
       },
-      "captions": [],
+      "captions": [
+        {
+          "text": " Khoan",
+          "startMs": 173,
+          "endMs": 233,
+          "timestampMs": 173,
+          "confidence": 0.49024884833488613
+        },
+        {
+          "text": " đã",
+          "startMs": 233,
+          "endMs": 293,
+          "timestampMs": 233,
+          "confidence": 0.9091961979866028
+        },
+        {
+          "text": " bác Tám…",
+          "startMs": 293,
+          "endMs": 1693,
+          "timestampMs": 293,
+          "confidence": 0.03493606112897396
+        },
+        {
+          "text": " Trong cuốn sổ trọ mở trên",
+          "startMs": 2373,
+          "endMs": 3093,
+          "timestampMs": 2373,
+          "confidence": 0.04561533854575828
+        },
+        {
+          "text": " bàn",
+          "startMs": 3093,
+          "endMs": 3213,
+          "timestampMs": 3093,
+          "confidence": 0.6046774610877037
+        },
+        {
+          "text": " góc,",
+          "startMs": 3213,
+          "endMs": 3473,
+          "timestampMs": 3213,
+          "confidence": 0.21618210105225444
+        },
+        {
+          "text": " dòng",
+          "startMs": 3953,
+          "endMs": 4013,
+          "timestampMs": 3953,
+          "confidence": 0.2740536592900753
+        },
+        {
+          "text": " ghi",
+          "startMs": 4013,
+          "endMs": 4113,
+          "timestampMs": 4013,
+          "confidence": 0.5750168561935425
+        },
+        {
+          "text": " ngày kỷ",
+          "startMs": 4113,
+          "endMs": 4413,
+          "timestampMs": 4113,
+          "confidence": 0.017960667610168457
+        },
+        {
+          "text": " niệm",
+          "startMs": 4413,
+          "endMs": 4573,
+          "timestampMs": 4413,
+          "confidence": 0.7728429238001505
+        },
+        {
+          "text": " hôm",
+          "startMs": 4573,
+          "endMs": 4713,
+          "timestampMs": 4573,
+          "confidence": 0.7596828639507294
+        },
+        {
+          "text": " nay",
+          "startMs": 4713,
+          "endMs": 4873,
+          "timestampMs": 4713,
+          "confidence": 0.981493353843689
+        },
+        {
+          "text": " vẫn",
+          "startMs": 4873,
+          "endMs": 4953,
+          "timestampMs": 4873,
+          "confidence": 0.7597104907035828
+        },
+        {
+          "text": " còn ướt",
+          "startMs": 4953,
+          "endMs": 5353,
+          "timestampMs": 4953,
+          "confidence": 0.14470456540584564
+        },
+        {
+          "text": " mực!",
+          "startMs": 5353,
+          "endMs": 5553,
+          "timestampMs": 5353,
+          "confidence": 0.4054666617885232
+        }
+      ],
       "manualEvents": []
     },
     {
@@ -1293,11 +2950,11 @@
       "chapterTitle": "Chương 2: Ký Ức Mười Hai Năm & Bóng Ngoài Hiên",
       "sceneId": "sc2b-wet-ink-chase",
       "narrativePurpose": "La bàn chữ T chỉ ra cửa sổ, TomHưng bắt gặp bóng áo choàng đang nép ngoài mái hiên rồi vụt chạy.",
-      "durationFrames": 75,
-      "durationSource": "brief-manual",
+      "durationFrames": 241,
+      "durationSource": "audio-vo",
       "durationConstraints": {
         "minFrames": 75,
-        "maxFrames": 240
+        "maxFrames": 290
       },
       "padStartFrames": 4,
       "padEndFrames": 6,
@@ -1391,10 +3048,13 @@
         "type": "cut",
         "overlapFrames": 0
       },
-      "dialogueText": "Ngoài hiên cửa sổ vừa có người lén ghi sổ! Bác ở yên đóng cửa, cháu đuổi theo hỏi cho ra lẽ!",
+      "dialogueText": "Khoan! Ngoài hiên cửa sổ có bóng người trùm áo choàng vừa lén ghi sổ rồi vụt chạy vào mưa! Bác ở yên đóng cửa, cháu đuổi theo ngay!",
       "voiceId": "voice-tomhung",
       "speakerId": "tomhung-v1",
       "role": "dialogue",
+      "voPath": "audio/vo/54251cb22a6a8cbbc5c6a0d72393a40383fbe68835613afc93401a7a79d53b23.wav",
+      "voSourceStartMs": 80,
+      "voSourceEndMs": 7780,
       "editing": {
         "leadInMs": 133,
         "tailOutMs": 200,
@@ -1402,7 +3062,169 @@
         "visualGrade": "tension-vignette",
         "cameraMotif": "ots"
       },
-      "captions": [],
+      "captions": [
+        {
+          "text": " Khoan!",
+          "startMs": 173,
+          "endMs": 533,
+          "timestampMs": 173,
+          "confidence": 0.09679370739225608
+        },
+        {
+          "text": " Ngoài",
+          "startMs": 1053,
+          "endMs": 1153,
+          "timestampMs": 1053,
+          "confidence": 0.1954592183077087
+        },
+        {
+          "text": " hiên cửa",
+          "startMs": 1153,
+          "endMs": 1513,
+          "timestampMs": 1153,
+          "confidence": 0.06301141902804375
+        },
+        {
+          "text": " sổ",
+          "startMs": 1513,
+          "endMs": 1693,
+          "timestampMs": 1513,
+          "confidence": 0.6641481220722198
+        },
+        {
+          "text": " có",
+          "startMs": 1693,
+          "endMs": 1793,
+          "timestampMs": 1693,
+          "confidence": 0.44811299443244934
+        },
+        {
+          "text": " bóng",
+          "startMs": 1853,
+          "endMs": 2033,
+          "timestampMs": 1853,
+          "confidence": 0.6823613544305166
+        },
+        {
+          "text": " người",
+          "startMs": 2033,
+          "endMs": 2133,
+          "timestampMs": 2033,
+          "confidence": 0.8864617347717285
+        },
+        {
+          "text": " trùm áo",
+          "startMs": 2133,
+          "endMs": 2473,
+          "timestampMs": 2133,
+          "confidence": 0.1137055602641226
+        },
+        {
+          "text": " choàng vừa",
+          "startMs": 2513,
+          "endMs": 2793,
+          "timestampMs": 2513,
+          "confidence": 0.025152527960017323
+        },
+        {
+          "text": " lén",
+          "startMs": 2793,
+          "endMs": 2933,
+          "timestampMs": 2793,
+          "confidence": 0.3950314521789551
+        },
+        {
+          "text": " ghi",
+          "startMs": 2933,
+          "endMs": 3153,
+          "timestampMs": 2933,
+          "confidence": 0.47336451057344675
+        },
+        {
+          "text": " sổ",
+          "startMs": 3153,
+          "endMs": 3373,
+          "timestampMs": 3153,
+          "confidence": 0.9811484217643738
+        },
+        {
+          "text": " rồi vụt",
+          "startMs": 4013,
+          "endMs": 4413,
+          "timestampMs": 4013,
+          "confidence": 0.03578085079789162
+        },
+        {
+          "text": " chạy",
+          "startMs": 4413,
+          "endMs": 4553,
+          "timestampMs": 4413,
+          "confidence": 0.8126353025436401
+        },
+        {
+          "text": " vào",
+          "startMs": 4553,
+          "endMs": 4673,
+          "timestampMs": 4553,
+          "confidence": 0.6255512833595276
+        },
+        {
+          "text": " mưa!",
+          "startMs": 4673,
+          "endMs": 5053,
+          "timestampMs": 4673,
+          "confidence": 0.4833302507176995
+        },
+        {
+          "text": " Bác ở",
+          "startMs": 5613,
+          "endMs": 5793,
+          "timestampMs": 5613,
+          "confidence": 0.00527968630194664
+        },
+        {
+          "text": " yên",
+          "startMs": 5793,
+          "endMs": 5993,
+          "timestampMs": 5793,
+          "confidence": 0.5752199962735176
+        },
+        {
+          "text": " đóng",
+          "startMs": 5993,
+          "endMs": 6213,
+          "timestampMs": 5993,
+          "confidence": 0.5047473665326834
+        },
+        {
+          "text": " cửa,",
+          "startMs": 6213,
+          "endMs": 6553,
+          "timestampMs": 6213,
+          "confidence": 0.6230322917302449
+        },
+        {
+          "text": " cháu",
+          "startMs": 7013,
+          "endMs": 7133,
+          "timestampMs": 7013,
+          "confidence": 0.6205827444791794
+        },
+        {
+          "text": " đuổi",
+          "startMs": 7133,
+          "endMs": 7273,
+          "timestampMs": 7133,
+          "confidence": 0.5986649096012115
+        },
+        {
+          "text": " theo ngay!",
+          "startMs": 7273,
+          "endMs": 7773,
+          "timestampMs": 7273,
+          "confidence": 0.0566069747316457
+        }
+      ],
       "manualEvents": []
     },
     {
@@ -1476,6 +3298,20 @@
             "volume": 0.65,
             "pan": 0.1,
             "distance": 1.4
+          },
+          {
+            "id": "rain",
+            "frame": 16,
+            "volume": 0.55,
+            "pan": 0,
+            "distance": 1.8
+          },
+          {
+            "id": "footstep-dirt",
+            "frame": 24,
+            "volume": 0.68,
+            "pan": 0.12,
+            "distance": 1.2
           }
         ]
       },
@@ -1500,8 +3336,8 @@
       "chapterTitle": "Chương 3: Đối Mặt Tại Di Tích & Sự Thật",
       "sceneId": "sc3a-ruins-standoff",
       "narrativePurpose": "TomHưng đuổi kịp bóng áo choàng bên chiếc rương cổ ở khu di tích.",
-      "durationFrames": 60,
-      "durationSource": "brief-manual",
+      "durationFrames": 116,
+      "durationSource": "audio-vo",
       "durationConstraints": {
         "minFrames": 60,
         "maxFrames": 240
@@ -1569,10 +3405,13 @@
         "type": "cut",
         "overlapFrames": 0
       },
-      "dialogueText": "Dừng lại đã! Sao cô lại lén viết vào sổ trọ rồi bỏ chạy giữa bão thế này?",
+      "dialogueText": "Dừng lại đã! Ai vừa lén viết vào sổ trọ rồi bỏ chạy giữa bão thế này?",
       "voiceId": "voice-tomhung",
       "speakerId": "tomhung-v1",
       "role": "dialogue",
+      "voPath": "audio/vo/52e64a45429be4d8f76fb2bea578bc84a025275b4b13202827730ff93a926f47.wav",
+      "voSourceStartMs": 120,
+      "voSourceEndMs": 3600,
       "editing": {
         "leadInMs": 133,
         "tailOutMs": 233,
@@ -1580,7 +3419,92 @@
         "audioPrelapFrames": 6,
         "cameraMotif": "establish"
       },
-      "captions": [],
+      "captions": [
+        {
+          "text": " Dừng",
+          "startMs": 173,
+          "endMs": 273,
+          "timestampMs": 173,
+          "confidence": 0.15755999833345413
+        },
+        {
+          "text": " lại đã!",
+          "startMs": 273,
+          "endMs": 693,
+          "timestampMs": 273,
+          "confidence": 0.09615694917738438
+        },
+        {
+          "text": " Ai vừa",
+          "startMs": 1153,
+          "endMs": 1353,
+          "timestampMs": 1153,
+          "confidence": 0.000013547934031521436
+        },
+        {
+          "text": " lén",
+          "startMs": 1353,
+          "endMs": 1493,
+          "timestampMs": 1353,
+          "confidence": 0.2599507886916399
+        },
+        {
+          "text": " viết",
+          "startMs": 1493,
+          "endMs": 1733,
+          "timestampMs": 1493,
+          "confidence": 0.6519597917795181
+        },
+        {
+          "text": " vào sổ",
+          "startMs": 1733,
+          "endMs": 2013,
+          "timestampMs": 1733,
+          "confidence": 0.00545307295396924
+        },
+        {
+          "text": " trọ rồi",
+          "startMs": 2013,
+          "endMs": 2373,
+          "timestampMs": 2013,
+          "confidence": 0.011379961855709553
+        },
+        {
+          "text": " bỏ",
+          "startMs": 2373,
+          "endMs": 2553,
+          "timestampMs": 2373,
+          "confidence": 0.9747025370597839
+        },
+        {
+          "text": " chạy",
+          "startMs": 2553,
+          "endMs": 2753,
+          "timestampMs": 2553,
+          "confidence": 0.8121201793352762
+        },
+        {
+          "text": " giữa",
+          "startMs": 2753,
+          "endMs": 2893,
+          "timestampMs": 2753,
+          "confidence": 0.31512513756752014
+        },
+        {
+          "text": " bão",
+          "startMs": 2893,
+          "endMs": 3073,
+          "timestampMs": 2893,
+          "confidence": 0.49736413871869445
+        },
+        {
+          "text": " thế này?",
+          "startMs": 3073,
+          "endMs": 3553,
+          "timestampMs": 3073,
+          "confidence": 0.03398161428534271
+        }
+      ],
       "manualEvents": []
     },
     {
@@ -1590,8 +3514,8 @@
       "chapterTitle": "Chương 3: Đối Mặt Tại Di Tích & Sự Thật",
       "sceneId": "sc3a-ruins-standoff",
       "narrativePurpose": "Reverse-shot bóng áo choàng cảnh giác tưởng TomHưng là bọn cướp quay lại đoạt rương.",
-      "durationFrames": 60,
-      "durationSource": "brief-manual",
+      "durationFrames": 137,
+      "durationSource": "audio-vo",
       "durationConstraints": {
         "minFrames": 60,
         "maxFrames": 260
@@ -1662,6 +3586,9 @@
       "voiceId": "voice-villager",
       "speakerId": "villager",
       "role": "dialogue",
+      "voPath": "audio/vo/93a8cfd38b520cbdc0d1fd688a578b337f2f98761bdac21c8412e29f5c5140a2.wav",
+      "voSourceStartMs": 60,
+      "voSourceEndMs": 4260,
       "editing": {
         "leadInMs": 133,
         "tailOutMs": 233,
@@ -1669,7 +3596,141 @@
         "visualGrade": "tension-vignette",
         "cameraMotif": "reverse-shot"
       },
-      "captions": [],
+      "captions": [
+        {
+          "text": " Đứng",
+          "startMs": 173,
+          "endMs": 273,
+          "timestampMs": 173,
+          "confidence": 0.38466858584433794
+        },
+        {
+          "text": " yên!",
+          "startMs": 273,
+          "endMs": 473,
+          "timestampMs": 273,
+          "confidence": 0.25251548923552036
+        },
+        {
+          "text": " Cậu",
+          "startMs": 753,
+          "endMs": 793,
+          "timestampMs": 753,
+          "confidence": 0.5687082608540853
+        },
+        {
+          "text": " là",
+          "startMs": 793,
+          "endMs": 893,
+          "timestampMs": 793,
+          "confidence": 0.9880019426345825
+        },
+        {
+          "text": " người",
+          "startMs": 893,
+          "endMs": 1053,
+          "timestampMs": 893,
+          "confidence": 0.9882070422172546
+        },
+        {
+          "text": " của",
+          "startMs": 1053,
+          "endMs": 1253,
+          "timestampMs": 1053,
+          "confidence": 0.9439659118652344
+        },
+        {
+          "text": " toán",
+          "startMs": 1253,
+          "endMs": 1453,
+          "timestampMs": 1253,
+          "confidence": 0.3090506487296807
+        },
+        {
+          "text": " cướp",
+          "startMs": 1453,
+          "endMs": 1653,
+          "timestampMs": 1453,
+          "confidence": 0.7452770670255026
+        },
+        {
+          "text": " năm",
+          "startMs": 1693,
+          "endMs": 1793,
+          "timestampMs": 1693,
+          "confidence": 0.21109601855278015
+        },
+        {
+          "text": " xưa",
+          "startMs": 1793,
+          "endMs": 2033,
+          "timestampMs": 1793,
+          "confidence": 0.7115660011768341
+        },
+        {
+          "text": " quay",
+          "startMs": 2033,
+          "endMs": 2213,
+          "timestampMs": 2033,
+          "confidence": 0.9329501986503601
+        },
+        {
+          "text": " lại",
+          "startMs": 2213,
+          "endMs": 2333,
+          "timestampMs": 2213,
+          "confidence": 0.9879230856895447
+        },
+        {
+          "text": " phải không?",
+          "startMs": 2333,
+          "endMs": 2813,
+          "timestampMs": 2333,
+          "confidence": 0.007136140484362841
+        },
+        {
+          "text": " Đừng",
+          "startMs": 3093,
+          "endMs": 3153,
+          "timestampMs": 3093,
+          "confidence": 0.7971502244472504
+        },
+        {
+          "text": " hòng",
+          "startMs": 3153,
+          "endMs": 3313,
+          "timestampMs": 3153,
+          "confidence": 0.4552319524809718
+        },
+        {
+          "text": " đụng",
+          "startMs": 3313,
+          "endMs": 3553,
+          "timestampMs": 3313,
+          "confidence": 0.5560106461246809
+        },
+        {
+          "text": " vào chiếc",
+          "startMs": 3553,
+          "endMs": 3893,
+          "timestampMs": 3553,
+          "confidence": 0.022570418193936348
+        },
+        {
+          "text": " rương",
+          "startMs": 3913,
+          "endMs": 4013,
+          "timestampMs": 3913,
+          "confidence": 0.3761833421885967
+        },
+        {
+          "text": " này!",
+          "startMs": 4013,
+          "endMs": 4273,
+          "timestampMs": 4013,
+          "confidence": 0.627534344792366
+        }
+      ],
       "manualEvents": []
     },
     {
@@ -1679,8 +3740,8 @@
       "chapterTitle": "Chương 3: Đối Mặt Tại Di Tích & Sự Thật",
       "sceneId": "sc3a-ruins-standoff",
       "narrativePurpose": "TomHưng trình bày nhất quán: mình ghé trú mưa rồi la bàn chữ T rung dẫn tới đây.",
-      "durationFrames": 75,
-      "durationSource": "brief-manual",
+      "durationFrames": 239,
+      "durationSource": "audio-vo",
       "durationConstraints": {
         "minFrames": 75,
         "maxFrames": 280
@@ -1775,13 +3836,178 @@
       "voiceId": "voice-tomhung",
       "speakerId": "tomhung-v1",
       "role": "dialogue",
+      "voPath": "audio/vo/6ddf0cb88e4562b77a112ad088cf4e34db838724a52f07f48aaec84970fd1bd6.wav",
+      "voSourceStartMs": 120,
+      "voSourceEndMs": 7660,
       "editing": {
         "leadInMs": 133,
         "tailOutMs": 267,
         "trimVoSilence": true,
         "cameraMotif": "ots"
       },
-      "captions": [],
+      "captions": [
+        {
+          "text": " Tôi là",
+          "startMs": 173,
+          "endMs": 333,
+          "timestampMs": 173,
+          "confidence": 0.09733616560697556
+        },
+        {
+          "text": " TomHưng,",
+          "startMs": 333,
+          "endMs": 913,
+          "timestampMs": 333,
+          "confidence": 0.20031363028101623
+        },
+        {
+          "text": " chỉ",
+          "startMs": 1713,
+          "endMs": 1763,
+          "timestampMs": 1713,
+          "confidence": 0.6358240842819214
+        },
+        {
+          "text": " là",
+          "startMs": 1763,
+          "endMs": 1813,
+          "timestampMs": 1763,
+          "confidence": 0.9928412437438965
+        },
+        {
+          "text": " người",
+          "startMs": 1813,
+          "endMs": 1933,
+          "timestampMs": 1813,
+          "confidence": 0.9866004586219788
+        },
+        {
+          "text": " qua đường",
+          "startMs": 1933,
+          "endMs": 2293,
+          "timestampMs": 1933,
+          "confidence": 0.0010249250335618854
+        },
+        {
+          "text": " ghé quán",
+          "startMs": 2293,
+          "endMs": 2593,
+          "timestampMs": 2293,
+          "confidence": 0.1018972359597683
+        },
+        {
+          "text": " bác",
+          "startMs": 2593,
+          "endMs": 2793,
+          "timestampMs": 2593,
+          "confidence": 0.6848776787519455
+        },
+        {
+          "text": " Tám trú",
+          "startMs": 2793,
+          "endMs": 3173,
+          "timestampMs": 2793,
+          "confidence": 0.01644132820183586
+        },
+        {
+          "text": " mưa.",
+          "startMs": 3173,
+          "endMs": 3493,
+          "timestampMs": 3173,
+          "confidence": 0.5945796966552734
+        },
+        {
+          "text": " Nhưng",
+          "startMs": 4013,
+          "endMs": 4073,
+          "timestampMs": 4013,
+          "confidence": 0.39288100600242615
+        },
+        {
+          "text": " chiếc",
+          "startMs": 4073,
+          "endMs": 4253,
+          "timestampMs": 4073,
+          "confidence": 0.5070600273708502
+        },
+        {
+          "text": " la bàn",
+          "startMs": 4253,
+          "endMs": 4533,
+          "timestampMs": 4253,
+          "confidence": 0.056587524712085724
+        },
+        {
+          "text": " chữ",
+          "startMs": 4533,
+          "endMs": 4693,
+          "timestampMs": 4533,
+          "confidence": 0.5126733556389809
+        },
+        {
+          "text": " T này",
+          "startMs": 4693,
+          "endMs": 4933,
+          "timestampMs": 4693,
+          "confidence": 0.006078239064663649
+        },
+        {
+          "text": " rung",
+          "startMs": 4933,
+          "endMs": 5173,
+          "timestampMs": 4933,
+          "confidence": 0.4570450112223625
+        },
+        {
+          "text": " mạnh",
+          "startMs": 5173,
+          "endMs": 5373,
+          "timestampMs": 5173,
+          "confidence": 0.8266820311546326
+        },
+        {
+          "text": " trước cửa",
+          "startMs": 5373,
+          "endMs": 5753,
+          "timestampMs": 5373,
+          "confidence": 0.06491343884924088
+        },
+        {
+          "text": " quán",
+          "startMs": 5793,
+          "endMs": 5973,
+          "timestampMs": 5793,
+          "confidence": 0.5351473726332188
+        },
+        {
+          "text": " rồi",
+          "startMs": 5973,
+          "endMs": 6153,
+          "timestampMs": 5973,
+          "confidence": 0.8022987842559814
+        },
+        {
+          "text": " dẫn",
+          "startMs": 6153,
+          "endMs": 6873,
+          "timestampMs": 6153,
+          "confidence": 0.173496566247195
+        },
+        {
+          "text": " tôi thẳng",
+          "startMs": 6873,
+          "endMs": 7193,
+          "timestampMs": 6873,
+          "confidence": 0.015229460712703258
+        },
+        {
+          "text": " tới đây!",
+          "startMs": 7193,
+          "endMs": 7613,
+          "timestampMs": 7193,
+          "confidence": 0.0033112765037609884
+        }
+      ],
       "manualEvents": []
     },
     {
@@ -1999,11 +4225,11 @@
       "chapterTitle": "Chương 3: Đối Mặt Tại Di Tích & Sự Thật",
       "sceneId": "sc3b-reveal-flashback",
       "narrativePurpose": "Tiết lộ danh tính Anh Thư — em gái người khách mang dấu chữ T 12 năm trước.",
-      "durationFrames": 60,
-      "durationSource": "brief-manual",
+      "durationFrames": 212,
+      "durationSource": "audio-vo",
       "durationConstraints": {
         "minFrames": 60,
-        "maxFrames": 240
+        "maxFrames": 320
       },
       "padStartFrames": 4,
       "padEndFrames": 10,
@@ -2076,17 +4302,210 @@
         "type": "cut",
         "overlapFrames": 0
       },
-      "dialogueText": "Em là Anh Thư… em gái của người khách mang dấu chữ T đã cứu quán trọ mười hai năm trước.",
+      "dialogueText": "Em là Anh Thư… Thấy chiếc la bàn chữ T của anh mở được ổ khóa rương đá, em mới dám hạ mũ trùm áo choàng… Em là em gái của người khách năm xưa.",
       "voiceId": "voice-villager",
       "speakerId": "villager",
       "role": "dialogue",
+      "voPath": "audio/vo/c3b3ef35853f8801ea8045679c197ecea8c2a0332989ebe4650ddccfe2a7a34f.wav",
+      "voSourceStartMs": 60,
+      "voSourceEndMs": 6660,
       "editing": {
         "leadInMs": 133,
         "tailOutMs": 333,
         "trimVoSilence": true,
         "cameraMotif": "reveal-closeup"
       },
-      "captions": [],
+      "captions": [
+        {
+          "text": " Em",
+          "startMs": 173,
+          "endMs": 233,
+          "timestampMs": 173,
+          "confidence": 0.15801827609539032
+        },
+        {
+          "text": " là Anh",
+          "startMs": 233,
+          "endMs": 493,
+          "timestampMs": 233,
+          "confidence": 0.007147239055484533
+        },
+        {
+          "text": " Thư…",
+          "startMs": 993,
+          "endMs": 1093,
+          "timestampMs": 993,
+          "confidence": 0.3806944703295206
+        },
+        {
+          "text": " Thấy",
+          "startMs": 1093,
+          "endMs": 1153,
+          "timestampMs": 1093,
+          "confidence": 0.3209117725491524
+        },
+        {
+          "text": " chiếc",
+          "startMs": 1153,
+          "endMs": 1313,
+          "timestampMs": 1153,
+          "confidence": 0.5564202442765236
+        },
+        {
+          "text": " la bàn",
+          "startMs": 1313,
+          "endMs": 1533,
+          "timestampMs": 1313,
+          "confidence": 0.009227174334228039
+        },
+        {
+          "text": " chữ",
+          "startMs": 1533,
+          "endMs": 1693,
+          "timestampMs": 1533,
+          "confidence": 0.5521270185709
+        },
+        {
+          "text": " T của",
+          "startMs": 1693,
+          "endMs": 1893,
+          "timestampMs": 1693,
+          "confidence": 0.000013935857168689836
+        },
+        {
+          "text": " anh",
+          "startMs": 1913,
+          "endMs": 2093,
+          "timestampMs": 1913,
+          "confidence": 0.6207829713821411
+        },
+        {
+          "text": " mở",
+          "startMs": 2093,
+          "endMs": 2273,
+          "timestampMs": 2093,
+          "confidence": 0.7106391191482544
+        },
+        {
+          "text": " được",
+          "startMs": 2273,
+          "endMs": 2393,
+          "timestampMs": 2273,
+          "confidence": 0.8054419755935669
+        },
+        {
+          "text": " ổ",
+          "startMs": 2393,
+          "endMs": 2573,
+          "timestampMs": 2393,
+          "confidence": 0.3361397385597229
+        },
+        {
+          "text": " khóa",
+          "startMs": 2573,
+          "endMs": 2753,
+          "timestampMs": 2573,
+          "confidence": 0.6504148840904236
+        },
+        {
+          "text": " rương đá,",
+          "startMs": 2753,
+          "endMs": 3193,
+          "timestampMs": 2753,
+          "confidence": 0.06203731149435043
+        },
+        {
+          "text": " em",
+          "startMs": 3573,
+          "endMs": 3613,
+          "timestampMs": 3573,
+          "confidence": 0.6858216524124146
+        },
+        {
+          "text": " mới",
+          "startMs": 3613,
+          "endMs": 3733,
+          "timestampMs": 3613,
+          "confidence": 0.8543924689292908
+        },
+        {
+          "text": " dám",
+          "startMs": 3733,
+          "endMs": 3893,
+          "timestampMs": 3733,
+          "confidence": 0.5776021182537079
+        },
+        {
+          "text": " hạ",
+          "startMs": 3893,
+          "endMs": 4033,
+          "timestampMs": 3893,
+          "confidence": 0.23019091179594398
+        },
+        {
+          "text": " mũ",
+          "startMs": 4033,
+          "endMs": 4173,
+          "timestampMs": 4033,
+          "confidence": 0.5898105998833975
+        },
+        {
+          "text": " trùm áo choàng…",
+          "startMs": 4173,
+          "endMs": 5133,
+          "timestampMs": 4173,
+          "confidence": 0.00980795252447327
+        },
+        {
+          "text": " Em",
+          "startMs": 5133,
+          "endMs": 5233,
+          "timestampMs": 5133,
+          "confidence": 0.5115295052528381
+        },
+        {
+          "text": " là",
+          "startMs": 5233,
+          "endMs": 5333,
+          "timestampMs": 5233,
+          "confidence": 0.936126708984375
+        },
+        {
+          "text": " em",
+          "startMs": 5333,
+          "endMs": 5473,
+          "timestampMs": 5333,
+          "confidence": 0.9133239984512329
+        },
+        {
+          "text": " gái",
+          "startMs": 5473,
+          "endMs": 5653,
+          "timestampMs": 5473,
+          "confidence": 0.8717385530471802
+        },
+        {
+          "text": " của người",
+          "startMs": 5653,
+          "endMs": 6013,
+          "timestampMs": 5653,
+          "confidence": 0.08504381030797958
+        },
+        {
+          "text": " khách",
+          "startMs": 6013,
+          "endMs": 6193,
+          "timestampMs": 6013,
+          "confidence": 0.40361775550991297
+        },
+        {
+          "text": " năm xưa.",
+          "startMs": 6193,
+          "endMs": 6673,
+          "timestampMs": 6193,
+          "confidence": 0.08874232321977615
+        }
+      ],
       "manualEvents": []
     },
     {
@@ -2096,11 +4515,11 @@
       "chapterTitle": "Chương 3: Đối Mặt Tại Di Tích & Sự Thật",
       "sceneId": "sc3b-reveal-flashback",
       "narrativePurpose": "Flashback 2 (cool tone): người anh thoát cướp, giấu bản đồ trong rương di tích và dặn em đợi đúng người giữ la bàn.",
-      "durationFrames": 90,
-      "durationSource": "brief-manual",
+      "durationFrames": 342,
+      "durationSource": "audio-vo",
       "durationConstraints": {
         "minFrames": 90,
-        "maxFrames": 320
+        "maxFrames": 365
       },
       "padStartFrames": 4,
       "padEndFrames": 8,
@@ -2176,6 +4595,9 @@
       "voiceId": "narrator-vi-cinematic",
       "speakerId": "narrator",
       "role": "narrator",
+      "voPath": "audio/vo/8c0bb5e2f2f78be3525ee34674620897f9882fd7b3070231a94219b4530529f7.wav",
+      "voSourceStartMs": 80,
+      "voSourceEndMs": 11060,
       "editing": {
         "leadInMs": 133,
         "tailOutMs": 267,
@@ -2183,7 +4605,316 @@
         "visualGrade": "flashback-cool",
         "cameraMotif": "flashback"
       },
-      "captions": [],
+      "captions": [
+        {
+          "text": " Đêm ấy,",
+          "startMs": 173,
+          "endMs": 573,
+          "timestampMs": 173,
+          "confidence": 0.07329240633407608
+        },
+        {
+          "text": " anh trai",
+          "startMs": 893,
+          "endMs": 1133,
+          "timestampMs": 893,
+          "confidence": 0.28762529882563587
+        },
+        {
+          "text": " Anh Thư",
+          "startMs": 1133,
+          "endMs": 1413,
+          "timestampMs": 1133,
+          "confidence": 0.013791964389383793
+        },
+        {
+          "text": " thoát",
+          "startMs": 1413,
+          "endMs": 1633,
+          "timestampMs": 1413,
+          "confidence": 0.253693245445902
+        },
+        {
+          "text": " được",
+          "startMs": 1673,
+          "endMs": 1773,
+          "timestampMs": 1673,
+          "confidence": 0.5672265291213989
+        },
+        {
+          "text": " bọn",
+          "startMs": 1773,
+          "endMs": 1953,
+          "timestampMs": 1773,
+          "confidence": 0.8606190979480743
+        },
+        {
+          "text": " cướp",
+          "startMs": 2053,
+          "endMs": 2193,
+          "timestampMs": 2053,
+          "confidence": 0.6487201501925787
+        },
+        {
+          "text": " nhưng",
+          "startMs": 2193,
+          "endMs": 2413,
+          "timestampMs": 2193,
+          "confidence": 0.6285396218299866
+        },
+        {
+          "text": " bị",
+          "startMs": 2413,
+          "endMs": 2593,
+          "timestampMs": 2413,
+          "confidence": 0.9855725169181824
+        },
+        {
+          "text": " thương",
+          "startMs": 2593,
+          "endMs": 2813,
+          "timestampMs": 2593,
+          "confidence": 0.30913522506307345
+        },
+        {
+          "text": " nặng.",
+          "startMs": 2813,
+          "endMs": 3033,
+          "timestampMs": 2813,
+          "confidence": 0.6445576598246892
+        },
+        {
+          "text": " Trước",
+          "startMs": 3453,
+          "endMs": 3553,
+          "timestampMs": 3453,
+          "confidence": 0.5169165823608637
+        },
+        {
+          "text": " khi",
+          "startMs": 3553,
+          "endMs": 3733,
+          "timestampMs": 3553,
+          "confidence": 0.9907798767089844
+        },
+        {
+          "text": " biệt",
+          "startMs": 3733,
+          "endMs": 3973,
+          "timestampMs": 3733,
+          "confidence": 0.7410675883293152
+        },
+        {
+          "text": " tích",
+          "startMs": 4013,
+          "endMs": 4173,
+          "timestampMs": 4013,
+          "confidence": 0.28458423251868226
+        },
+        {
+          "text": " để",
+          "startMs": 4313,
+          "endMs": 4413,
+          "timestampMs": 4313,
+          "confidence": 0.9133791327476501
+        },
+        {
+          "text": " tránh",
+          "startMs": 4413,
+          "endMs": 4633,
+          "timestampMs": 4413,
+          "confidence": 0.1529844970088258
+        },
+        {
+          "text": " liên",
+          "startMs": 4633,
+          "endMs": 4853,
+          "timestampMs": 4633,
+          "confidence": 0.7601200342178345
+        },
+        {
+          "text": " lụy gia",
+          "startMs": 4853,
+          "endMs": 5193,
+          "timestampMs": 4853,
+          "confidence": 0.07731681534399588
+        },
+        {
+          "text": " đình,",
+          "startMs": 5193,
+          "endMs": 5453,
+          "timestampMs": 5193,
+          "confidence": 0.8722953051328659
+        },
+        {
+          "text": " anh",
+          "startMs": 5693,
+          "endMs": 5773,
+          "timestampMs": 5693,
+          "confidence": 0.774641752243042
+        },
+        {
+          "text": " giấu",
+          "startMs": 5773,
+          "endMs": 5993,
+          "timestampMs": 5773,
+          "confidence": 0.7229971587657928
+        },
+        {
+          "text": " tấm",
+          "startMs": 5993,
+          "endMs": 6213,
+          "timestampMs": 5993,
+          "confidence": 0.4006137952928839
+        },
+        {
+          "text": " bản",
+          "startMs": 6213,
+          "endMs": 6353,
+          "timestampMs": 6213,
+          "confidence": 0.712849885225296
+        },
+        {
+          "text": " đồ",
+          "startMs": 6353,
+          "endMs": 6453,
+          "timestampMs": 6353,
+          "confidence": 0.6917882859706879
+        },
+        {
+          "text": " trong",
+          "startMs": 6453,
+          "endMs": 6733,
+          "timestampMs": 6453,
+          "confidence": 0.2741662763162746
+        },
+        {
+          "text": " chiếc",
+          "startMs": 6793,
+          "endMs": 6953,
+          "timestampMs": 6793,
+          "confidence": 0.5566548202186823
+        },
+        {
+          "text": " rương",
+          "startMs": 7013,
+          "endMs": 7113,
+          "timestampMs": 7013,
+          "confidence": 0.21004213392734528
+        },
+        {
+          "text": " đá",
+          "startMs": 7113,
+          "endMs": 7273,
+          "timestampMs": 7113,
+          "confidence": 0.49291373789310455
+        },
+        {
+          "text": " này",
+          "startMs": 7273,
+          "endMs": 7493,
+          "timestampMs": 7273,
+          "confidence": 0.9723687767982483
+        },
+        {
+          "text": " và",
+          "startMs": 7493,
+          "endMs": 7853,
+          "timestampMs": 7493,
+          "confidence": 0.3915928900241852
+        },
+        {
+          "text": " dặn",
+          "startMs": 7853,
+          "endMs": 8093,
+          "timestampMs": 7853,
+          "confidence": 0.49824443459510803
+        },
+        {
+          "text": " em",
+          "startMs": 8133,
+          "endMs": 8233,
+          "timestampMs": 8133,
+          "confidence": 0.8463865518569946
+        },
+        {
+          "text": " gái",
+          "startMs": 8233,
+          "endMs": 8413,
+          "timestampMs": 8233,
+          "confidence": 0.6512477546930313
+        },
+        {
+          "text": " đợi",
+          "startMs": 8413,
+          "endMs": 8693,
+          "timestampMs": 8413,
+          "confidence": 0.8996713161468506
+        },
+        {
+          "text": " đúng",
+          "startMs": 8693,
+          "endMs": 8793,
+          "timestampMs": 8693,
+          "confidence": 0.686532273888588
+        },
+        {
+          "text": " người",
+          "startMs": 8793,
+          "endMs": 8993,
+          "timestampMs": 8793,
+          "confidence": 0.9587247967720032
+        },
+        {
+          "text": " giữ",
+          "startMs": 8993,
+          "endMs": 9233,
+          "timestampMs": 8993,
+          "confidence": 0.5147287398576736
+        },
+        {
+          "text": " la",
+          "startMs": 9233,
+          "endMs": 9353,
+          "timestampMs": 9233,
+          "confidence": 0.23171837627887726
+        },
+        {
+          "text": " bàn",
+          "startMs": 9353,
+          "endMs": 9533,
+          "timestampMs": 9353,
+          "confidence": 0.5950203984975815
+        },
+        {
+          "text": " chữ",
+          "startMs": 9533,
+          "endMs": 9773,
+          "timestampMs": 9533,
+          "confidence": 0.6378962993621826
+        },
+        {
+          "text": " T thật sự",
+          "startMs": 9893,
+          "endMs": 10493,
+          "timestampMs": 9893,
+          "confidence": 0.0006496083600116739
+        },
+        {
+          "text": " tìm",
+          "startMs": 10533,
+          "endMs": 10693,
+          "timestampMs": 10533,
+          "confidence": 0.31045111316780094
+        },
+        {
+          "text": " tới.",
+          "startMs": 10693,
+          "endMs": 11053,
+          "timestampMs": 10693,
+          "confidence": 0.29823679657905205
+        }
+      ],
       "manualEvents": []
     },
     {
@@ -2193,11 +4924,11 @@
       "chapterTitle": "Chương 3: Đối Mặt Tại Di Tích & Sự Thật",
       "sceneId": "sc3b-reveal-flashback",
       "narrativePurpose": "Anh Thư giải thích trọn vẹn chuyện viết sổ đúng ngày kỷ niệm qua cửa sổ sau và lý do tiếng gõ chạm.",
-      "durationFrames": 75,
-      "durationSource": "brief-manual",
+      "durationFrames": 359,
+      "durationSource": "audio-vo",
       "durationConstraints": {
         "minFrames": 75,
-        "maxFrames": 320
+        "maxFrames": 365
       },
       "padStartFrames": 4,
       "padEndFrames": 8,
@@ -2261,17 +4992,371 @@
         "type": "fade",
         "overlapFrames": 12
       },
-      "dialogueText": "Cứ đúng ngày kỷ niệm mỗi năm, em lại lén qua cửa sổ sau viết nốt ngày lên sổ trọ cho anh. Lúc nãy nghe cậu gõ cửa trước, em giật mình gõ chạm khung cửa sổ rồi nép dưới mái hiên chờ cậu vào nhà… ai ngờ vẫn bị cậu nhìn thấy.",
+      "dialogueText": "Cứ đúng ngày kỷ niệm mỗi năm, em lại lén qua cửa sổ sau viết nốt ngày lên sổ trọ cho anh. Lúc nãy nghe cậu gõ cửa trước, em vội khép chốt cửa sổ đánh tiếng lạch cạch ba nhịp rồi nép dưới mái hiên chờ cậu vào nhà… ai ngờ vẫn bị cậu nhìn thấy.",
       "voiceId": "voice-villager",
       "speakerId": "villager",
       "role": "dialogue",
+      "voPath": "audio/vo/36a59c98114bd0ba76083de52b875ddeaaa2aeb2802b05df51669f06d8e7c37f.wav",
+      "voSourceStartMs": 60,
+      "voSourceEndMs": 11620,
       "editing": {
         "leadInMs": 133,
         "tailOutMs": 267,
         "trimVoSilence": true,
         "cameraMotif": "reverse-shot"
       },
-      "captions": [],
+      "captions": [
+        {
+          "text": " Cứ",
+          "startMs": 173,
+          "endMs": 253,
+          "timestampMs": 173,
+          "confidence": 0.3837750665843487
+        },
+        {
+          "text": " đúng",
+          "startMs": 253,
+          "endMs": 393,
+          "timestampMs": 253,
+          "confidence": 0.7096293419599533
+        },
+        {
+          "text": " ngày kỷ",
+          "startMs": 393,
+          "endMs": 673,
+          "timestampMs": 393,
+          "confidence": 0.01411674078553915
+        },
+        {
+          "text": " niệm",
+          "startMs": 673,
+          "endMs": 853,
+          "timestampMs": 673,
+          "confidence": 0.7162145723899206
+        },
+        {
+          "text": " mỗi",
+          "startMs": 853,
+          "endMs": 1013,
+          "timestampMs": 853,
+          "confidence": 0.42225899174809456
+        },
+        {
+          "text": " năm,",
+          "startMs": 1013,
+          "endMs": 1313,
+          "timestampMs": 1013,
+          "confidence": 0.9040606915950775
+        },
+        {
+          "text": " em",
+          "startMs": 1553,
+          "endMs": 1633,
+          "timestampMs": 1553,
+          "confidence": 0.8285074234008789
+        },
+        {
+          "text": " lại",
+          "startMs": 1633,
+          "endMs": 1773,
+          "timestampMs": 1633,
+          "confidence": 0.17441026866436005
+        },
+        {
+          "text": " lén",
+          "startMs": 1773,
+          "endMs": 1913,
+          "timestampMs": 1773,
+          "confidence": 0.26142366603016853
+        },
+        {
+          "text": " qua",
+          "startMs": 1913,
+          "endMs": 2093,
+          "timestampMs": 1913,
+          "confidence": 0.623360812664032
+        },
+        {
+          "text": " cửa",
+          "startMs": 2093,
+          "endMs": 2333,
+          "timestampMs": 2093,
+          "confidence": 0.4439508132636547
+        },
+        {
+          "text": " sổ",
+          "startMs": 2333,
+          "endMs": 2453,
+          "timestampMs": 2333,
+          "confidence": 0.7689912915229797
+        },
+        {
+          "text": " sau",
+          "startMs": 2453,
+          "endMs": 2653,
+          "timestampMs": 2453,
+          "confidence": 0.8272597789764404
+        },
+        {
+          "text": " viết",
+          "startMs": 2653,
+          "endMs": 2833,
+          "timestampMs": 2653,
+          "confidence": 0.7858647108078003
+        },
+        {
+          "text": " nốt",
+          "startMs": 2833,
+          "endMs": 2993,
+          "timestampMs": 2833,
+          "confidence": 0.5460884645581245
+        },
+        {
+          "text": " ngày",
+          "startMs": 2993,
+          "endMs": 3153,
+          "timestampMs": 2993,
+          "confidence": 0.30126258730888367
+        },
+        {
+          "text": " lên",
+          "startMs": 3153,
+          "endMs": 3273,
+          "timestampMs": 3153,
+          "confidence": 0.268684983253479
+        },
+        {
+          "text": " sổ",
+          "startMs": 3273,
+          "endMs": 3473,
+          "timestampMs": 3273,
+          "confidence": 0.5281157046556473
+        },
+        {
+          "text": " trọ cho",
+          "startMs": 3473,
+          "endMs": 3933,
+          "timestampMs": 3473,
+          "confidence": 0.025347008548152417
+        },
+        {
+          "text": " anh.",
+          "startMs": 3933,
+          "endMs": 4133,
+          "timestampMs": 3933,
+          "confidence": 0.7590871751308441
+        },
+        {
+          "text": " Lúc",
+          "startMs": 4553,
+          "endMs": 4693,
+          "timestampMs": 4553,
+          "confidence": 0.660367026925087
+        },
+        {
+          "text": " nãy",
+          "startMs": 4693,
+          "endMs": 4893,
+          "timestampMs": 4693,
+          "confidence": 0.6456906497478485
+        },
+        {
+          "text": " nghe",
+          "startMs": 4893,
+          "endMs": 5093,
+          "timestampMs": 4893,
+          "confidence": 0.35378991067409515
+        },
+        {
+          "text": " cậu",
+          "startMs": 5093,
+          "endMs": 5293,
+          "timestampMs": 5093,
+          "confidence": 0.6158390063792467
+        },
+        {
+          "text": " gõ cửa",
+          "startMs": 5293,
+          "endMs": 5733,
+          "timestampMs": 5293,
+          "confidence": 0.14376725256443024
+        },
+        {
+          "text": " trước,",
+          "startMs": 5733,
+          "endMs": 5973,
+          "timestampMs": 5733,
+          "confidence": 0.5881491052332422
+        },
+        {
+          "text": " em",
+          "startMs": 6233,
+          "endMs": 6293,
+          "timestampMs": 6233,
+          "confidence": 0.9862328767776489
+        },
+        {
+          "text": " vội",
+          "startMs": 6293,
+          "endMs": 6453,
+          "timestampMs": 6293,
+          "confidence": 0.44644098076969385
+        },
+        {
+          "text": " khép",
+          "startMs": 6453,
+          "endMs": 6593,
+          "timestampMs": 6453,
+          "confidence": 0.6827279925346375
+        },
+        {
+          "text": " chốt",
+          "startMs": 6593,
+          "endMs": 6793,
+          "timestampMs": 6593,
+          "confidence": 0.5177436172962189
+        },
+        {
+          "text": " cửa",
+          "startMs": 6873,
+          "endMs": 6973,
+          "timestampMs": 6873,
+          "confidence": 0.97084641456604
+        },
+        {
+          "text": " sổ",
+          "startMs": 6973,
+          "endMs": 7113,
+          "timestampMs": 6973,
+          "confidence": 0.9941124618053436
+        },
+        {
+          "text": " đánh",
+          "startMs": 7113,
+          "endMs": 7253,
+          "timestampMs": 7113,
+          "confidence": 0.19416973739862442
+        },
+        {
+          "text": " tiếng",
+          "startMs": 7253,
+          "endMs": 7473,
+          "timestampMs": 7253,
+          "confidence": 0.2514504709015455
+        },
+        {
+          "text": " lạch",
+          "startMs": 7473,
+          "endMs": 7673,
+          "timestampMs": 7473,
+          "confidence": 0.20737066927055517
+        },
+        {
+          "text": " cạch",
+          "startMs": 7673,
+          "endMs": 7773,
+          "timestampMs": 7673,
+          "confidence": 0.3178663154443105
+        },
+        {
+          "text": " ba",
+          "startMs": 7893,
+          "endMs": 7993,
+          "timestampMs": 7893,
+          "confidence": 0.25787651538848877
+        },
+        {
+          "text": " nhịp",
+          "startMs": 7993,
+          "endMs": 8273,
+          "timestampMs": 7993,
+          "confidence": 0.33679137254754704
+        },
+        {
+          "text": " rồi nép",
+          "startMs": 8373,
+          "endMs": 8733,
+          "timestampMs": 8373,
+          "confidence": 0.0030533347744494677
+        },
+        {
+          "text": " dưới",
+          "startMs": 8733,
+          "endMs": 8813,
+          "timestampMs": 8733,
+          "confidence": 0.553941677014033
+        },
+        {
+          "text": " mái",
+          "startMs": 8813,
+          "endMs": 9013,
+          "timestampMs": 8813,
+          "confidence": 0.4892682731151581
+        },
+        {
+          "text": " hiên",
+          "startMs": 9013,
+          "endMs": 9173,
+          "timestampMs": 9013,
+          "confidence": 0.23056861013174057
+        },
+        {
+          "text": " chờ",
+          "startMs": 9193,
+          "endMs": 9333,
+          "timestampMs": 9193,
+          "confidence": 0.26421986799687147
+        },
+        {
+          "text": " cậu",
+          "startMs": 9333,
+          "endMs": 9573,
+          "timestampMs": 9333,
+          "confidence": 0.45158618688583374
+        },
+        {
+          "text": " vào",
+          "startMs": 9573,
+          "endMs": 9673,
+          "timestampMs": 9573,
+          "confidence": 0.4001542627811432
+        },
+        {
+          "text": " nhà…",
+          "startMs": 9673,
+          "endMs": 10313,
+          "timestampMs": 9673,
+          "confidence": 0.48450379981659353
+        },
+        {
+          "text": " ai ngờ",
+          "startMs": 10313,
+          "endMs": 10633,
+          "timestampMs": 10313,
+          "confidence": 0.14684586226940155
+        },
+        {
+          "text": " vẫn bị",
+          "startMs": 10633,
+          "endMs": 10973,
+          "timestampMs": 10633,
+          "confidence": 0.05139246955513954
+        },
+        {
+          "text": " cậu",
+          "startMs": 10973,
+          "endMs": 11133,
+          "timestampMs": 10973,
+          "confidence": 0.7657036383946737
+        },
+        {
+          "text": " nhìn thấy.",
+          "startMs": 11133,
+          "endMs": 11633,
+          "timestampMs": 11133,
+          "confidence": 0.11095419312368904
+        }
+      ],
       "manualEvents": []
     },
     {
@@ -2281,8 +5366,8 @@
       "chapterTitle": "Chương 4: Ngọn Đèn Bình Yên & Tháp Chuông Sương",
       "sceneId": "sc4a-inn-reconcile",
       "narrativePurpose": "Narrator nối mạch chuyển cảnh: mưa tạnh, TomHưng đưa Anh Thư cùng tấm bản đồ về lại quán trọ gặp Ông Tám.",
-      "durationFrames": 75,
-      "durationSource": "brief-manual",
+      "durationFrames": 260,
+      "durationSource": "audio-vo",
       "durationConstraints": {
         "minFrames": 75,
         "maxFrames": 260
@@ -2362,13 +5447,241 @@
       "voiceId": "narrator-vi-cinematic",
       "speakerId": "narrator",
       "role": "narrator",
+      "voPath": "audio/vo/516093af0664f1ad1a018b1651689a68cb6b5c4631545b519d84f8ce77482dd7.wav",
+      "voSourceStartMs": 40,
+      "voSourceEndMs": 8380,
       "editing": {
         "leadInMs": 133,
         "tailOutMs": 200,
         "trimVoSilence": true,
         "cameraMotif": "establish"
       },
-      "captions": [],
+      "captions": [
+        {
+          "text": " Cơn",
+          "startMs": 173,
+          "endMs": 233,
+          "timestampMs": 173,
+          "confidence": 0.16658908873796463
+        },
+        {
+          "text": " bão",
+          "startMs": 233,
+          "endMs": 413,
+          "timestampMs": 233,
+          "confidence": 0.46999798342585564
+        },
+        {
+          "text": " tan dần.",
+          "startMs": 413,
+          "endMs": 893,
+          "timestampMs": 413,
+          "confidence": 0.00006613141340494622
+        },
+        {
+          "text": " Hiểu",
+          "startMs": 1293,
+          "endMs": 1413,
+          "timestampMs": 1293,
+          "confidence": 0.6854432821273804
+        },
+        {
+          "text": " rõ",
+          "startMs": 1413,
+          "endMs": 1613,
+          "timestampMs": 1413,
+          "confidence": 0.5370693616569042
+        },
+        {
+          "text": " mọi",
+          "startMs": 1613,
+          "endMs": 1813,
+          "timestampMs": 1613,
+          "confidence": 0.8831045925617218
+        },
+        {
+          "text": " chuyện,",
+          "startMs": 1813,
+          "endMs": 2393,
+          "timestampMs": 1813,
+          "confidence": 0.9150852262973785
+        },
+        {
+          "text": " TomHưng đưa",
+          "startMs": 2393,
+          "endMs": 2913,
+          "timestampMs": 2393,
+          "confidence": 0.03504823511078333
+        },
+        {
+          "text": " Anh",
+          "startMs": 2913,
+          "endMs": 3053,
+          "timestampMs": 2913,
+          "confidence": 0.15479250252246857
+        },
+        {
+          "text": " Thư",
+          "startMs": 3053,
+          "endMs": 3273,
+          "timestampMs": 3053,
+          "confidence": 0.827909916639328
+        },
+        {
+          "text": " cùng",
+          "startMs": 3273,
+          "endMs": 3453,
+          "timestampMs": 3273,
+          "confidence": 0.9069562554359436
+        },
+        {
+          "text": " tấm",
+          "startMs": 3453,
+          "endMs": 3753,
+          "timestampMs": 3453,
+          "confidence": 0.38370300597489404
+        },
+        {
+          "text": " bản",
+          "startMs": 3753,
+          "endMs": 3913,
+          "timestampMs": 3753,
+          "confidence": 0.8788333833217621
+        },
+        {
+          "text": " đồ",
+          "startMs": 3913,
+          "endMs": 4033,
+          "timestampMs": 3913,
+          "confidence": 0.7891409695148468
+        },
+        {
+          "text": " lấy",
+          "startMs": 4033,
+          "endMs": 4353,
+          "timestampMs": 4033,
+          "confidence": 0.8453132808208466
+        },
+        {
+          "text": " từ rương",
+          "startMs": 4353,
+          "endMs": 4773,
+          "timestampMs": 4353,
+          "confidence": 0.005210899158555549
+        },
+        {
+          "text": " quay",
+          "startMs": 4773,
+          "endMs": 4993,
+          "timestampMs": 4773,
+          "confidence": 0.8948520123958588
+        },
+        {
+          "text": " lại",
+          "startMs": 4993,
+          "endMs": 5093,
+          "timestampMs": 4993,
+          "confidence": 0.5816258192062378
+        },
+        {
+          "text": " quán",
+          "startMs": 5093,
+          "endMs": 5373,
+          "timestampMs": 5093,
+          "confidence": 0.815702497959137
+        },
+        {
+          "text": " trọ",
+          "startMs": 5373,
+          "endMs": 5633,
+          "timestampMs": 5373,
+          "confidence": 0.3216639868138979
+        },
+        {
+          "text": " để",
+          "startMs": 5633,
+          "endMs": 5953,
+          "timestampMs": 5633,
+          "confidence": 0.44632193446159363
+        },
+        {
+          "text": " cởi",
+          "startMs": 5953,
+          "endMs": 6233,
+          "timestampMs": 5953,
+          "confidence": 0.27599975156287354
+        },
+        {
+          "text": " bỏ",
+          "startMs": 6233,
+          "endMs": 6373,
+          "timestampMs": 6233,
+          "confidence": 0.862112820148468
+        },
+        {
+          "text": " nỗi",
+          "startMs": 6373,
+          "endMs": 6613,
+          "timestampMs": 6373,
+          "confidence": 0.3173893690109253
+        },
+        {
+          "text": " ám",
+          "startMs": 6613,
+          "endMs": 6793,
+          "timestampMs": 6613,
+          "confidence": 0.8310213983058929
+        },
+        {
+          "text": " ảnh",
+          "startMs": 6793,
+          "endMs": 6873,
+          "timestampMs": 6793,
+          "confidence": 0.8450638850529989
+        },
+        {
+          "text": " suốt",
+          "startMs": 6873,
+          "endMs": 7193,
+          "timestampMs": 6873,
+          "confidence": 0.4156903475522995
+        },
+        {
+          "text": " mười hai",
+          "startMs": 7213,
+          "endMs": 7493,
+          "timestampMs": 7213,
+          "confidence": 0.040561482310295105
+        },
+        {
+          "text": " năm",
+          "startMs": 7493,
+          "endMs": 7653,
+          "timestampMs": 7493,
+          "confidence": 0.9566903114318848
+        },
+        {
+          "text": " của",
+          "startMs": 7653,
+          "endMs": 7913,
+          "timestampMs": 7653,
+          "confidence": 0.9604052901268005
+        },
+        {
+          "text": " Ông",
+          "startMs": 7913,
+          "endMs": 8093,
+          "timestampMs": 7913,
+          "confidence": 0.49937039194628596
+        },
+        {
+          "text": " Tám.",
+          "startMs": 8093,
+          "endMs": 8413,
+          "timestampMs": 8093,
+          "confidence": 0.7455260902643204
+        }
+      ],
       "manualEvents": []
     },
     {
@@ -2378,8 +5691,8 @@
       "chapterTitle": "Chương 4: Ngọn Đèn Bình Yên & Tháp Chuông Sương",
       "sceneId": "sc4a-inn-reconcile",
       "narrativePurpose": "Anh Thư khẳng định anh trai thoát nạn an toàn và trân trọng 12 năm giữ đèn của Ông Tám.",
-      "durationFrames": 75,
-      "durationSource": "brief-manual",
+      "durationFrames": 211,
+      "durationSource": "audio-vo",
       "durationConstraints": {
         "minFrames": 75,
         "maxFrames": 260
@@ -2469,6 +5782,9 @@
       "voiceId": "voice-villager",
       "speakerId": "villager",
       "role": "dialogue",
+      "voPath": "audio/vo/03f34b29697219925bca673daaa10226987409f1befc053a8875cbfb6236936b.wav",
+      "voSourceStartMs": 100,
+      "voSourceEndMs": 6720,
       "editing": {
         "leadInMs": 133,
         "tailOutMs": 267,
@@ -2476,7 +5792,190 @@
         "audioPrelapFrames": 6,
         "cameraMotif": "reverse-shot"
       },
-      "captions": [],
+      "captions": [
+        {
+          "text": " Bác Tám",
+          "startMs": 173,
+          "endMs": 393,
+          "timestampMs": 173,
+          "confidence": 0.02158454235905083
+        },
+        {
+          "text": " ơi,",
+          "startMs": 393,
+          "endMs": 833,
+          "timestampMs": 393,
+          "confidence": 0.716369092464447
+        },
+        {
+          "text": " anh",
+          "startMs": 853,
+          "endMs": 913,
+          "timestampMs": 853,
+          "confidence": 0.152248352766037
+        },
+        {
+          "text": " cháu",
+          "startMs": 913,
+          "endMs": 1213,
+          "timestampMs": 913,
+          "confidence": 0.6396863261858622
+        },
+        {
+          "text": " đã",
+          "startMs": 1213,
+          "endMs": 1313,
+          "timestampMs": 1213,
+          "confidence": 0.9275217652320862
+        },
+        {
+          "text": " thoát nạn",
+          "startMs": 1313,
+          "endMs": 1653,
+          "timestampMs": 1313,
+          "confidence": 0.09855601224808197
+        },
+        {
+          "text": " năm ấy",
+          "startMs": 1653,
+          "endMs": 1953,
+          "timestampMs": 1653,
+          "confidence": 0.03197523579001427
+        },
+        {
+          "text": " và",
+          "startMs": 1953,
+          "endMs": 2193,
+          "timestampMs": 1953,
+          "confidence": 0.865313708782196
+        },
+        {
+          "text": " chưa từng",
+          "startMs": 2193,
+          "endMs": 2513,
+          "timestampMs": 2193,
+          "confidence": 0.012201620353152975
+        },
+        {
+          "text": " oán",
+          "startMs": 2513,
+          "endMs": 2673,
+          "timestampMs": 2513,
+          "confidence": 0.31562226987443864
+        },
+        {
+          "text": " trách gì",
+          "startMs": 2673,
+          "endMs": 2953,
+          "timestampMs": 2673,
+          "confidence": 0.04818181292315179
+        },
+        {
+          "text": " quán",
+          "startMs": 2953,
+          "endMs": 3113,
+          "timestampMs": 2953,
+          "confidence": 0.841671884059906
+        },
+        {
+          "text": " mình…",
+          "startMs": 3113,
+          "endMs": 3713,
+          "timestampMs": 3113,
+          "confidence": 0.43244254018645734
+        },
+        {
+          "text": " Mười hai",
+          "startMs": 3753,
+          "endMs": 4033,
+          "timestampMs": 3753,
+          "confidence": 0.011901816353201866
+        },
+        {
+          "text": " năm",
+          "startMs": 4033,
+          "endMs": 4153,
+          "timestampMs": 4033,
+          "confidence": 0.9755650758743286
+        },
+        {
+          "text": " qua",
+          "startMs": 4153,
+          "endMs": 4373,
+          "timestampMs": 4153,
+          "confidence": 0.9708725810050964
+        },
+        {
+          "text": " bác",
+          "startMs": 4373,
+          "endMs": 4593,
+          "timestampMs": 4373,
+          "confidence": 0.361495777964592
+        },
+        {
+          "text": " giữ",
+          "startMs": 4633,
+          "endMs": 4733,
+          "timestampMs": 4633,
+          "confidence": 0.2626146227121353
+        },
+        {
+          "text": " ngọn",
+          "startMs": 4733,
+          "endMs": 4893,
+          "timestampMs": 4733,
+          "confidence": 0.46039941906929016
+        },
+        {
+          "text": " đèn",
+          "startMs": 4893,
+          "endMs": 5113,
+          "timestampMs": 4893,
+          "confidence": 0.5360549688339233
+        },
+        {
+          "text": " là",
+          "startMs": 5113,
+          "endMs": 5493,
+          "timestampMs": 5113,
+          "confidence": 0.581828773021698
+        },
+        {
+          "text": " đã",
+          "startMs": 5493,
+          "endMs": 5593,
+          "timestampMs": 5493,
+          "confidence": 0.5185158848762512
+        },
+        {
+          "text": " giữ",
+          "startMs": 5593,
+          "endMs": 5833,
+          "timestampMs": 5593,
+          "confidence": 0.5295169204473495
+        },
+        {
+          "text": " tròn ân",
+          "startMs": 5833,
+          "endMs": 6193,
+          "timestampMs": 5833,
+          "confidence": 0.10302991939291435
+        },
+        {
+          "text": " tình",
+          "startMs": 6193,
+          "endMs": 6353,
+          "timestampMs": 6193,
+          "confidence": 0.27248991060090094
+        },
+        {
+          "text": " rồi.",
+          "startMs": 6353,
+          "endMs": 6693,
+          "timestampMs": 6353,
+          "confidence": 0.5021724998950958
+        }
+      ],
       "manualEvents": []
     },
     {
@@ -2486,14 +5985,14 @@
       "chapterTitle": "Chương 4: Ngọn Đèn Bình Yên & Tháp Chuông Sương",
       "sceneId": "sc4a-inn-reconcile",
       "narrativePurpose": "Ông Tám trút bỏ hoàn toàn nỗi sợ lời nguyền và đặt đèn dầu sáng ấm đón khách đường xa.",
-      "durationFrames": 75,
-      "durationSource": "brief-manual",
+      "durationFrames": 228,
+      "durationSource": "audio-vo",
       "durationConstraints": {
         "minFrames": 75,
         "maxFrames": 260
       },
       "padStartFrames": 4,
-      "padEndFrames": 16,
+      "padEndFrames": 17,
       "silent": false,
       "background": "inn",
       "character": "gatekeeper",
@@ -2585,13 +6084,185 @@
       "voiceId": "voice-gatekeeper",
       "speakerId": "gatekeeper",
       "role": "dialogue",
+      "voPath": "audio/vo/eb997b9275e595b51e56e997e31ada62b4398f75d724301cb03805ec31a64ff1.wav",
+      "voSourceStartMs": 280,
+      "voSourceEndMs": 7180,
       "editing": {
         "leadInMs": 133,
         "tailOutMs": 550,
         "trimVoSilence": true,
         "cameraMotif": "reaction"
       },
-      "captions": [],
+      "captions": [
+        {
+          "text": " May quá…",
+          "startMs": 173,
+          "endMs": 773,
+          "timestampMs": 173,
+          "confidence": 0.0004072206502314657
+        },
+        {
+          "text": " Vậy",
+          "startMs": 893,
+          "endMs": 1053,
+          "timestampMs": 893,
+          "confidence": 0.20441733300685883
+        },
+        {
+          "text": " là",
+          "startMs": 1053,
+          "endMs": 1173,
+          "timestampMs": 1053,
+          "confidence": 0.994666337966919
+        },
+        {
+          "text": " suốt",
+          "startMs": 1353,
+          "endMs": 1453,
+          "timestampMs": 1353,
+          "confidence": 0.2398867141455412
+        },
+        {
+          "text": " mười hai",
+          "startMs": 1453,
+          "endMs": 1833,
+          "timestampMs": 1453,
+          "confidence": 0.11172828264534473
+        },
+        {
+          "text": " năm",
+          "startMs": 1833,
+          "endMs": 2013,
+          "timestampMs": 1833,
+          "confidence": 0.48692575097084045
+        },
+        {
+          "text": " chẳng",
+          "startMs": 2013,
+          "endMs": 2353,
+          "timestampMs": 2013,
+          "confidence": 0.8268982023000717
+        },
+        {
+          "text": " có",
+          "startMs": 2373,
+          "endMs": 2473,
+          "timestampMs": 2373,
+          "confidence": 0.8812022805213928
+        },
+        {
+          "text": " lời",
+          "startMs": 2473,
+          "endMs": 2673,
+          "timestampMs": 2473,
+          "confidence": 0.7058557420969009
+        },
+        {
+          "text": " nguyền",
+          "startMs": 2673,
+          "endMs": 2853,
+          "timestampMs": 2673,
+          "confidence": 0.44049656823820743
+        },
+        {
+          "text": " nào",
+          "startMs": 2853,
+          "endMs": 3033,
+          "timestampMs": 2853,
+          "confidence": 0.9452645182609558
+        },
+        {
+          "text": " cả.",
+          "startMs": 3033,
+          "endMs": 3253,
+          "timestampMs": 3033,
+          "confidence": 0.6599722504615784
+        },
+        {
+          "text": " Từ",
+          "startMs": 4313,
+          "endMs": 4413,
+          "timestampMs": 4313,
+          "confidence": 0.7758453488349915
+        },
+        {
+          "text": " nay",
+          "startMs": 4413,
+          "endMs": 4593,
+          "timestampMs": 4413,
+          "confidence": 0.828525185585022
+        },
+        {
+          "text": " ngọn",
+          "startMs": 4593,
+          "endMs": 4773,
+          "timestampMs": 4593,
+          "confidence": 0.45598034001886845
+        },
+        {
+          "text": " đèn",
+          "startMs": 4773,
+          "endMs": 4973,
+          "timestampMs": 4773,
+          "confidence": 0.36569899614551105
+        },
+        {
+          "text": " này",
+          "startMs": 4973,
+          "endMs": 5153,
+          "timestampMs": 4973,
+          "confidence": 0.6416333317756653
+        },
+        {
+          "text": " chỉ",
+          "startMs": 5153,
+          "endMs": 5613,
+          "timestampMs": 5153,
+          "confidence": 0.39571109414100647
+        },
+        {
+          "text": " để",
+          "startMs": 5613,
+          "endMs": 5713,
+          "timestampMs": 5613,
+          "confidence": 0.7417610287666321
+        },
+        {
+          "text": " sưởi ấm",
+          "startMs": 5713,
+          "endMs": 6173,
+          "timestampMs": 5713,
+          "confidence": 0.10387080047227452
+        },
+        {
+          "text": " đón",
+          "startMs": 6173,
+          "endMs": 6293,
+          "timestampMs": 6173,
+          "confidence": 0.5092452391982079
+        },
+        {
+          "text": " khách",
+          "startMs": 6293,
+          "endMs": 6493,
+          "timestampMs": 6293,
+          "confidence": 0.6003171801567078
+        },
+        {
+          "text": " đường",
+          "startMs": 6493,
+          "endMs": 6653,
+          "timestampMs": 6493,
+          "confidence": 0.5159842781722546
+        },
+        {
+          "text": " xa!",
+          "startMs": 6653,
+          "endMs": 6973,
+          "timestampMs": 6653,
+          "confidence": 0.3539549927227199
+        }
+      ],
       "manualEvents": []
     },
     {
@@ -2601,8 +6272,8 @@
       "chapterTitle": "Chương 4: Ngọn Đèn Bình Yên & Tháp Chuông Sương",
       "sceneId": "sc4a-inn-reconcile",
       "narrativePurpose": "TomHưng khép lại trọn vẹn bí ẩn quán trọ trước khi chuyển hướng sang tấm bản đồ.",
-      "durationFrames": 75,
-      "durationSource": "brief-manual",
+      "durationFrames": 166,
+      "durationSource": "audio-vo",
       "durationConstraints": {
         "minFrames": 75,
         "maxFrames": 260
@@ -2670,13 +6341,150 @@
       "voiceId": "voice-tomhung",
       "speakerId": "tomhung-v1",
       "role": "dialogue",
+      "voPath": "audio/vo/0932779d50917d679f7bd94e0c50993b81acdc08408b16a31941e587cec0fbae.wav",
+      "voSourceStartMs": 140,
+      "voSourceEndMs": 5260,
       "editing": {
         "leadInMs": 133,
         "tailOutMs": 267,
         "trimVoSilence": true,
         "cameraMotif": "reverse-shot"
       },
-      "captions": [],
+      "captions": [
+        {
+          "text": " Bí ẩn",
+          "startMs": 173,
+          "endMs": 393,
+          "timestampMs": 173,
+          "confidence": 0.04281696698308224
+        },
+        {
+          "text": " quán",
+          "startMs": 393,
+          "endMs": 553,
+          "timestampMs": 393,
+          "confidence": 0.4186412990093231
+        },
+        {
+          "text": " trọ",
+          "startMs": 553,
+          "endMs": 713,
+          "timestampMs": 553,
+          "confidence": 0.20010007163606738
+        },
+        {
+          "text": " cuối",
+          "startMs": 713,
+          "endMs": 973,
+          "timestampMs": 713,
+          "confidence": 0.4997028822544962
+        },
+        {
+          "text": " cùng",
+          "startMs": 973,
+          "endMs": 1113,
+          "timestampMs": 973,
+          "confidence": 0.9492585062980652
+        },
+        {
+          "text": " cũng khép",
+          "startMs": 1113,
+          "endMs": 1533,
+          "timestampMs": 1113,
+          "confidence": 0.03859323635697365
+        },
+        {
+          "text": " lại…",
+          "startMs": 1533,
+          "endMs": 2473,
+          "timestampMs": 1533,
+          "confidence": 0.35072183539159596
+        },
+        {
+          "text": " giờ đến",
+          "startMs": 2513,
+          "endMs": 2813,
+          "timestampMs": 2513,
+          "confidence": 0.035967446863651276
+        },
+        {
+          "text": " lúc",
+          "startMs": 2813,
+          "endMs": 3013,
+          "timestampMs": 2813,
+          "confidence": 0.9643971025943756
+        },
+        {
+          "text": " cháu",
+          "startMs": 3013,
+          "endMs": 3213,
+          "timestampMs": 3013,
+          "confidence": 0.5435738116502762
+        },
+        {
+          "text": " giải",
+          "startMs": 3213,
+          "endMs": 3393,
+          "timestampMs": 3213,
+          "confidence": 0.8556363880634308
+        },
+        {
+          "text": " mã nốt",
+          "startMs": 3393,
+          "endMs": 3753,
+          "timestampMs": 3393,
+          "confidence": 0.03115752898156643
+        },
+        {
+          "text": " tấm",
+          "startMs": 3753,
+          "endMs": 3993,
+          "timestampMs": 3753,
+          "confidence": 0.34235662421986035
+        },
+        {
+          "text": " bản",
+          "startMs": 3993,
+          "endMs": 4093,
+          "timestampMs": 3993,
+          "confidence": 0.2714343722909689
+        },
+        {
+          "text": " đồ",
+          "startMs": 4093,
+          "endMs": 4253,
+          "timestampMs": 4093,
+          "confidence": 0.672220766544342
+        },
+        {
+          "text": " vừa",
+          "startMs": 4253,
+          "endMs": 4453,
+          "timestampMs": 4253,
+          "confidence": 0.7981667816638947
+        },
+        {
+          "text": " lấy",
+          "startMs": 4453,
+          "endMs": 4573,
+          "timestampMs": 4453,
+          "confidence": 0.9642073214054108
+        },
+        {
+          "text": " trong",
+          "startMs": 4573,
+          "endMs": 4793,
+          "timestampMs": 4573,
+          "confidence": 0.22583264940719042
+        },
+        {
+          "text": " rương.",
+          "startMs": 4793,
+          "endMs": 5193,
+          "timestampMs": 4793,
+          "confidence": 0.39930107444524765
+        }
+      ],
       "manualEvents": []
     },
     {
@@ -2687,7 +6495,7 @@
       "sceneId": "sc4b-dawn-belltower",
       "narrativePurpose": "Insert tấm bản đồ da mở rộng khắc 3 dấu chữ T cùng la bàn chỉ hướng Bắc về Tháp Chuông Sương (L-cut sang s29).",
       "durationFrames": 156,
-      "durationSource": "brief-manual",
+      "durationSource": "audio-vo",
       "durationConstraints": {
         "minFrames": 90,
         "maxFrames": 320,
@@ -2781,6 +6589,9 @@
       "voiceId": "narrator-vi-cinematic",
       "speakerId": "narrator",
       "role": "narrator",
+      "voPath": "audio/vo/2487692e6b11964e9d7a9d6c16297d2c100aeaf7b192e495fe532954d5beface.wav",
+      "voSourceStartMs": 60,
+      "voSourceEndMs": 8880,
       "editing": {
         "leadInMs": 133,
         "tailOutMs": 267,
@@ -2790,7 +6601,253 @@
         ],
         "cameraMotif": "clue-insert"
       },
-      "captions": [],
+      "captions": [
+        {
+          "text": " Bình",
+          "startMs": 173,
+          "endMs": 313,
+          "timestampMs": 173,
+          "confidence": 0.33718887716531754
+        },
+        {
+          "text": " minh",
+          "startMs": 313,
+          "endMs": 573,
+          "timestampMs": 313,
+          "confidence": 0.5328192859888077
+        },
+        {
+          "text": " lên,",
+          "startMs": 573,
+          "endMs": 773,
+          "timestampMs": 573,
+          "confidence": 0.8606828153133392
+        },
+        {
+          "text": " tấm",
+          "startMs": 1133,
+          "endMs": 1293,
+          "timestampMs": 1133,
+          "confidence": 0.3782790008572192
+        },
+        {
+          "text": " bản",
+          "startMs": 1293,
+          "endMs": 1433,
+          "timestampMs": 1293,
+          "confidence": 0.787015825510025
+        },
+        {
+          "text": " đồ",
+          "startMs": 1433,
+          "endMs": 1593,
+          "timestampMs": 1433,
+          "confidence": 0.6232149004936218
+        },
+        {
+          "text": " ba",
+          "startMs": 1593,
+          "endMs": 1793,
+          "timestampMs": 1593,
+          "confidence": 0.18581336736679077
+        },
+        {
+          "text": " dấu",
+          "startMs": 1793,
+          "endMs": 2013,
+          "timestampMs": 1793,
+          "confidence": 0.6589900255203247
+        },
+        {
+          "text": " chữ",
+          "startMs": 2013,
+          "endMs": 2193,
+          "timestampMs": 2013,
+          "confidence": 0.4784998968243599
+        },
+        {
+          "text": " T",
+          "startMs": 2193,
+          "endMs": 2313,
+          "timestampMs": 2193,
+          "confidence": 0.43493062257766724
+        },
+        {
+          "text": " từ chiếc",
+          "startMs": 2313,
+          "endMs": 2873,
+          "timestampMs": 2313,
+          "confidence": 0.005439326291404238
+        },
+        {
+          "text": " rương",
+          "startMs": 2913,
+          "endMs": 3033,
+          "timestampMs": 2913,
+          "confidence": 0.2697416841983795
+        },
+        {
+          "text": " lập",
+          "startMs": 3033,
+          "endMs": 3193,
+          "timestampMs": 3033,
+          "confidence": 0.9516228437423706
+        },
+        {
+          "text": " tức",
+          "startMs": 3193,
+          "endMs": 3393,
+          "timestampMs": 3193,
+          "confidence": 0.19343057540875938
+        },
+        {
+          "text": " bắt",
+          "startMs": 3573,
+          "endMs": 3673,
+          "timestampMs": 3573,
+          "confidence": 0.7931508123874664
+        },
+        {
+          "text": " nhịp",
+          "startMs": 3673,
+          "endMs": 3893,
+          "timestampMs": 3673,
+          "confidence": 0.633016437292099
+        },
+        {
+          "text": " với",
+          "startMs": 3933,
+          "endMs": 4033,
+          "timestampMs": 3933,
+          "confidence": 0.9258161187171936
+        },
+        {
+          "text": " la",
+          "startMs": 4033,
+          "endMs": 4213,
+          "timestampMs": 4033,
+          "confidence": 0.34621500968933105
+        },
+        {
+          "text": " bàn",
+          "startMs": 4213,
+          "endMs": 4433,
+          "timestampMs": 4213,
+          "confidence": 0.7073265314102173
+        },
+        {
+          "text": " của",
+          "startMs": 4433,
+          "endMs": 4653,
+          "timestampMs": 4433,
+          "confidence": 0.9927101135253906
+        },
+        {
+          "text": " TomHưng —",
+          "startMs": 4773,
+          "endMs": 5173,
+          "timestampMs": 4773,
+          "confidence": 0.19302641681861132
+        },
+        {
+          "text": " chỉ",
+          "startMs": 5573,
+          "endMs": 5693,
+          "timestampMs": 5573,
+          "confidence": 0.8243984580039978
+        },
+        {
+          "text": " thẳng",
+          "startMs": 5693,
+          "endMs": 5953,
+          "timestampMs": 5693,
+          "confidence": 0.4972886738309171
+        },
+        {
+          "text": " về",
+          "startMs": 5953,
+          "endMs": 6073,
+          "timestampMs": 5953,
+          "confidence": 0.8897762894630432
+        },
+        {
+          "text": " phía",
+          "startMs": 6073,
+          "endMs": 6233,
+          "timestampMs": 6073,
+          "confidence": 0.776451587677002
+        },
+        {
+          "text": " Bắc,",
+          "startMs": 6233,
+          "endMs": 6433,
+          "timestampMs": 6233,
+          "confidence": 0.504761153832078
+        },
+        {
+          "text": " nơi",
+          "startMs": 6853,
+          "endMs": 6953,
+          "timestampMs": 6853,
+          "confidence": 0.291163532063365
+        },
+        {
+          "text": " Tháp",
+          "startMs": 6953,
+          "endMs": 7113,
+          "timestampMs": 6953,
+          "confidence": 0.4190561082214117
+        },
+        {
+          "text": " Chuông Sương",
+          "startMs": 7213,
+          "endMs": 7593,
+          "timestampMs": 7213,
+          "confidence": 0.01330021176545415
+        },
+        {
+          "text": " đang",
+          "startMs": 7593,
+          "endMs": 7813,
+          "timestampMs": 7593,
+          "confidence": 0.9496691226959229
+        },
+        {
+          "text": " chờ",
+          "startMs": 7813,
+          "endMs": 8033,
+          "timestampMs": 7813,
+          "confidence": 0.5026620477437973
+        },
+        {
+          "text": " một",
+          "startMs": 8033,
+          "endMs": 8193,
+          "timestampMs": 8033,
+          "confidence": 0.9426814317703247
+        },
+        {
+          "text": " lời",
+          "startMs": 8193,
+          "endMs": 8393,
+          "timestampMs": 8193,
+          "confidence": 0.9749664068222046
+        },
+        {
+          "text": " giải",
+          "startMs": 8393,
+          "endMs": 8593,
+          "timestampMs": 8393,
+          "confidence": 0.7994674146175385
+        },
+        {
+          "text": " mới.",
+          "startMs": 8593,
+          "endMs": 8893,
+          "timestampMs": 8593,
+          "confidence": 0.6663700938224792
+        }
+      ],
       "manualEvents": []
     },
     {
@@ -2800,11 +6857,11 @@
       "chapterTitle": "Chương 4: Ngọn Đèn Bình Yên & Tháp Chuông Sương",
       "sceneId": "sc4b-dawn-belltower",
       "narrativePurpose": "Cảnh kết bình minh: TomHưng bước vào rừng thông hướng về Tháp Chuông Sương.",
-      "durationFrames": 75,
+      "durationFrames": 121,
       "durationSource": "brief-manual",
       "durationConstraints": {
         "minFrames": 75,
-        "targetFrames": 75
+        "targetFrames": 121
       },
       "padStartFrames": 0,
       "padEndFrames": 0,

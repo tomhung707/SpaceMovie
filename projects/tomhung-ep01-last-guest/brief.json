@@ -652,11 +652,11 @@
       "chapterTitle": "Chương 1: Tiếng Gõ Canh Ba",
       "sceneId": "sc1b-inn-threshold",
       "narrativePurpose": "L-cut insert bàn góc sát cửa sổ: đèn dầu sáng đều cạnh cuốn sổ mở trong lúc dứt câu thoại Ông Tám.",
-      "durationFrames": 66,
+      "durationFrames": 99,
       "minDurationFrames": 60,
       "durationConstraints": {
         "minFrames": 60,
-        "targetFrames": 66
+        "targetFrames": 99
       },
       "padStartFrames": 0,
       "padEndFrames": 0,
@@ -999,11 +999,11 @@
       "chapterTitle": "Chương 2: Ký Ức Mười Hai Năm & Bóng Ngoài Hiên",
       "sceneId": "sc2a-flashback-past",
       "narrativePurpose": "Flashback 1 tiếp nối L-cut: vị khách mang đèn khuất dần vào rừng bão giữa tiếng sấm.",
-      "durationFrames": 75,
+      "durationFrames": 130,
       "minDurationFrames": 60,
       "durationConstraints": {
         "minFrames": 60,
-        "targetFrames": 75
+        "targetFrames": 130
       },
       "padStartFrames": 0,
       "padEndFrames": 0,
@@ -1082,7 +1082,7 @@
       "narrativePurpose": "Trở về hiện tại, giải thích nỗi sợ lời nguyền và lời hứa giữ đèn suốt 12 năm của Ông Tám.",
       "durationConstraints": {
         "minFrames": 75,
-        "maxFrames": 260
+        "maxFrames": 290
       },
       "padStartFrames": 4,
       "padEndFrames": 8,
@@ -1240,7 +1240,7 @@
         "type": "cut",
         "overlapFrames": 0
       },
-      "dialogueText": "Khoan đã bác Tám… Dưới tên người khách năm xưa, dòng ghi ngày kỷ niệm hôm nay vẫn còn ướt mực!",
+      "dialogueText": "Khoan đã bác Tám… Trong cuốn sổ trọ mở trên bàn góc, dòng ghi ngày kỷ niệm hôm nay vẫn còn ướt mực!",
       "voiceId": "voice-tomhung",
       "speakerId": "tomhung-v1",
       "role": "dialogue",
@@ -1261,7 +1261,7 @@
       "narrativePurpose": "La bàn chữ T chỉ ra cửa sổ, TomHưng bắt gặp bóng áo choàng đang nép ngoài mái hiên rồi vụt chạy.",
       "durationConstraints": {
         "minFrames": 75,
-        "maxFrames": 240
+        "maxFrames": 290
       },
       "padStartFrames": 4,
       "padEndFrames": 6,
@@ -1355,7 +1355,7 @@
         "type": "cut",
         "overlapFrames": 0
       },
-      "dialogueText": "Ngoài hiên cửa sổ vừa có người lén ghi sổ! Bác ở yên đóng cửa, cháu đuổi theo hỏi cho ra lẽ!",
+      "dialogueText": "Khoan! Ngoài hiên cửa sổ có bóng người trùm áo choàng vừa lén ghi sổ rồi vụt chạy vào mưa! Bác ở yên đóng cửa, cháu đuổi theo ngay!",
       "voiceId": "voice-tomhung",
       "speakerId": "tomhung-v1",
       "role": "dialogue",
@@ -1439,6 +1439,20 @@
             "volume": 0.65,
             "pan": 0.1,
             "distance": 1.4
+          },
+          {
+            "id": "rain",
+            "frame": 16,
+            "volume": 0.55,
+            "pan": 0,
+            "distance": 1.8
+          },
+          {
+            "id": "footstep-dirt",
+            "frame": 24,
+            "volume": 0.68,
+            "pan": 0.12,
+            "distance": 1.2
           }
         ]
       },
@@ -1529,7 +1543,7 @@
         "type": "cut",
         "overlapFrames": 0
       },
-      "dialogueText": "Dừng lại đã! Sao cô lại lén viết vào sổ trọ rồi bỏ chạy giữa bão thế này?",
+      "dialogueText": "Dừng lại đã! Ai vừa lén viết vào sổ trọ rồi bỏ chạy giữa bão thế này?",
       "voiceId": "voice-tomhung",
       "speakerId": "tomhung-v1",
       "role": "dialogue",
@@ -1952,7 +1966,7 @@
       "narrativePurpose": "Tiết lộ danh tính Anh Thư — em gái người khách mang dấu chữ T 12 năm trước.",
       "durationConstraints": {
         "minFrames": 60,
-        "maxFrames": 240
+        "maxFrames": 320
       },
       "padStartFrames": 4,
       "padEndFrames": 10,
@@ -2025,7 +2039,7 @@
         "type": "cut",
         "overlapFrames": 0
       },
-      "dialogueText": "Em là Anh Thư… em gái của người khách mang dấu chữ T đã cứu quán trọ mười hai năm trước.",
+      "dialogueText": "Em là Anh Thư… Thấy chiếc la bàn chữ T của anh mở được ổ khóa rương đá, em mới dám hạ mũ trùm áo choàng… Em là em gái của người khách năm xưa.",
       "voiceId": "voice-villager",
       "speakerId": "villager",
       "role": "dialogue",
@@ -2046,7 +2060,7 @@
       "narrativePurpose": "Flashback 2 (cool tone): người anh thoát cướp, giấu bản đồ trong rương di tích và dặn em đợi đúng người giữ la bàn.",
       "durationConstraints": {
         "minFrames": 90,
-        "maxFrames": 320
+        "maxFrames": 365
       },
       "padStartFrames": 4,
       "padEndFrames": 8,
@@ -2140,7 +2154,7 @@
       "narrativePurpose": "Anh Thư giải thích trọn vẹn chuyện viết sổ đúng ngày kỷ niệm qua cửa sổ sau và lý do tiếng gõ chạm.",
       "durationConstraints": {
         "minFrames": 75,
-        "maxFrames": 320
+        "maxFrames": 365
       },
       "padStartFrames": 4,
       "padEndFrames": 8,
@@ -2204,7 +2218,7 @@
         "type": "fade",
         "overlapFrames": 12
       },
-      "dialogueText": "Cứ đúng ngày kỷ niệm mỗi năm, em lại lén qua cửa sổ sau viết nốt ngày lên sổ trọ cho anh. Lúc nãy nghe cậu gõ cửa trước, em giật mình gõ chạm khung cửa sổ rồi nép dưới mái hiên chờ cậu vào nhà… ai ngờ vẫn bị cậu nhìn thấy.",
+      "dialogueText": "Cứ đúng ngày kỷ niệm mỗi năm, em lại lén qua cửa sổ sau viết nốt ngày lên sổ trọ cho anh. Lúc nãy nghe cậu gõ cửa trước, em vội khép chốt cửa sổ đánh tiếng lạch cạch ba nhịp rồi nép dưới mái hiên chờ cậu vào nhà… ai ngờ vẫn bị cậu nhìn thấy.",
       "voiceId": "voice-villager",
       "speakerId": "villager",
       "role": "dialogue",
@@ -2727,11 +2741,11 @@
       "chapterTitle": "Chương 4: Ngọn Đèn Bình Yên & Tháp Chuông Sương",
       "sceneId": "sc4b-dawn-belltower",
       "narrativePurpose": "Cảnh kết bình minh: TomHưng bước vào rừng thông hướng về Tháp Chuông Sương.",
-      "durationFrames": 75,
+      "durationFrames": 121,
       "minDurationFrames": 75,
       "durationConstraints": {
         "minFrames": 75,
-        "targetFrames": 75
+        "targetFrames": 121
       },
       "padStartFrames": 0,
       "padEndFrames": 0,

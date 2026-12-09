@@ -85,6 +85,7 @@ async function main() {
   const crf = Number(getFlag(argv, '--crf=') ?? (quality === 'preview' ? '23' : '18'));
   const concurrency = Number(getFlag(argv, '--concurrency=') ?? '2');
   const chapterFilter = getFlag(argv, '--chapter=');
+  const endShotFilter = getFlag(argv, '--end-shot=');
 
   const visualRegistry = VisualRegistrySchema.parse(
     JSON.parse(fs.readFileSync(path.join(root, 'assets/visual.registry.json'), 'utf8')),
@@ -108,9 +109,19 @@ async function main() {
     engineVersion: RENDER_ENGINE_VERSION,
   });
 
+  const endShotSpec = endShotFilter
+    ? timeline.shots.find((s) => s.id === endShotFilter)
+    : undefined;
+  if (endShotFilter && !endShotSpec) {
+    throw new Error(`No shot matched --end-shot=${endShotFilter}`);
+  }
+  const sliceEndFrame = endShotSpec ? endShotSpec.globalEndFrame : undefined;
+
   const targetSegments = chapterFilter
     ? planned.filter((seg) => seg.chapterId === chapterFilter)
-    : planned;
+    : sliceEndFrame !== undefined
+      ? planned.filter((seg) => seg.startFrame < sliceEndFrame)
+      : planned;
   if (chapterFilter && targetSegments.length === 0) {
     throw new Error(`No segments matched --chapter=${chapterFilter}`);
   }
@@ -333,22 +344,29 @@ async function main() {
 
   if (audioArg) {
     const audioPath = path.resolve(root, audioArg);
+    const sliceSeconds = sliceEndFrame !== undefined ? sliceEndFrame / timeline.fps : undefined;
+    const videoSliceArgs =
+      sliceSeconds !== undefined && records.at(-1) && records.at(-1)!.endFrame > sliceEndFrame!
+        ? ['-t', String(sliceSeconds)]
+        : [];
+    const audioSliceArgs = sliceSeconds !== undefined ? ['-t', String(sliceSeconds)] : [];
     runFfmpeg([
       '-y',
+      ...videoSliceArgs,
       '-i',
       tmpVideoOnly,
+      ...audioSliceArgs,
       '-i',
       audioPath,
       '-map',
       '0:v:0',
       '-map',
       '1:a:0',
-      '-c:v',
-      'copy',
+      ...(videoSliceArgs.length ? ['-c:v', 'libx264', '-crf', String(crf), '-pix_fmt', 'yuv420p'] : ['-c:v', 'copy']),
       '-c:a',
       'aac',
       '-b:a',
-      '192k',
+      '256k',
       '-shortest',
       '-movflags',
       '+faststart',

@@ -86,8 +86,36 @@
       ]
     }
   ],
+  "fourAxisQa": {
+    "technicalQa": {
+      "status": "pass",
+      "details": [
+        "Schema valid, integer 30fps verified (5068 frames = 168933 ms)."
+      ]
+    },
+    "narrativeQa": {
+      "status": "pass",
+      "details": [
+        "Structural score 9.11/10 across 9 criteria (note: structural score never overrides Editing or Audience QA)."
+      ]
+    },
+    "editingQa": {
+      "status": "pass",
+      "details": [
+        "Dead air 3.34s (1.98%), max post-speech wait 0.63s, unexplained >1.5s holds = 0."
+      ]
+    },
+    "audienceQa": {
+      "status": "pass",
+      "details": [
+        "Blind isolation=true, accurateAnswers=8/8, gaps=0."
+      ]
+    },
+    "overallAutomatedPass": true,
+    "humanApprovalRequired": true
+  },
   "humanApproval": {
     "status": "pending",
-    "notes": "Deterministic Story Critic verified structural rules; editorial/emotional approval remains human-gated."
+    "notes": "Four-axis QA is an automated screen only; final artistic & storytelling approval requires human review."
   }
 }

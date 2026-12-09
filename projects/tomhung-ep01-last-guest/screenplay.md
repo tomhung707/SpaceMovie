@@ -47,10 +47,10 @@
   - **Ông Tám:** *"Bác thề giữ đèn chờ ngày ông ấy trở về… Nhưng mười hai năm không tin tức, bác chỉ sợ nếu tắt lửa, lời nguyền hay tai họa năm xưa sẽ quay lại quán này."*
 
 - **s13 (`insert`, `candlelight`, `inn`, `clue-insert`):** Quay sang bàn góc cạnh cửa sổ khép hờ, TomHưng lật nhẹ **cuốn sổ trọ** mở trang (`book-open`) — đầu ngón tay chạm dòng chữ mới tinh.
-  - **TomHưng (`surprised`):** *"Khoan đã bác Tám… Dưới tên người khách năm xưa, dòng ghi ngày kỷ niệm hôm nay vẫn còn ướt mực!"*
+  - **TomHưng (`surprised`):** *"Khoan đã bác Tám… Trong cuốn sổ trọ mở trên bàn góc, dòng ghi ngày kỷ niệm hôm nay vẫn còn ướt mực!"*
 
 - **s14 (`ots`, `night`, `inn`, `ots`):** TomHưng đặt **la bàn chữ T** cạnh cuốn sổ — kim đồng giật mạnh chỉ thẳng ra ô cửa sổ bên cạnh, đúng lúc ánh chớp lóe rọi rõ một **bóng người trùm áo choàng** đang nép dưới mái hiên ngoài cửa sổ rồi vụt chạy vào màn mưa!
-  - **TomHưng (`determined`):** *"Ngoài hiên cửa sổ vừa có người lén ghi sổ! Bác ở yên đóng cửa, cháu đuổi theo hỏi cho ra lẽ!"*
+  - **TomHưng (`determined`):** *"Khoan! Ngoài hiên cửa sổ có bóng người trùm áo choàng vừa lén ghi sổ rồi vụt chạy vào mưa! Bác ở yên đóng cửa, cháu đuổi theo ngay!"*
   - *SFX:* `tomhung-compass-anomaly`, `wind`.
 
 - **s15 (`wide`, `storm`, `ancient-village`, `match-cut`, `hood: "up"`, ~1.8s):** Match-cut qua cánh cửa bật mở (`wooden-door`, `cinematic-threshold-whoosh`) — TomHưng kéo mũ trùm phóng nhanh vào màn mưa hướng lên di tích sau đồi.
@@ -73,7 +73,7 @@
 - **s20 (`close-up`, `moonlight`, `ancient-ruins`, `reaction`, `mysterious` -> `villager`, silent hold ~2.0s):** Nhạc lắng xuống (`intentionalHoldReason`: khoảnh khắc bóng áo choàng nhận ra chiếc la bàn thật sự khớp ổ khóa và hạ mũ trùm). Đôi vai thả lỏng, tay từ từ kéo mũ khỏi mái tóc tết (`cloth`).
 
 - **s21 (`close-up`, `lantern`, `ancient-ruins`, `reveal-closeup`):** Trong ánh đèn dầu ấm, gương mặt **Anh Thư (`villager`)** rưng rưng hiện rõ (`reveal-sting`).
-  - **Anh Thư:** *"Em là Anh Thư… em gái của người khách mang dấu chữ T đã cứu quán trọ mười hai năm trước."*
+  - **Anh Thư:** *"Em là Anh Thư… Thấy chiếc la bàn chữ T của anh mở được ổ khóa rương đá, em mới dám hạ mũ trùm áo choàng… Em là em gái của người khách năm xưa."*
 
 - **s22 (`wide`, `moonlight`, `ancient-ruins`, `flashback`, `visualGrade: "flashback-cool"`):** **[FLASHBACK 2 — Gam màu hồi ức xanh lạnh]** Minh họa người anh trai năm xưa thoát khỏi vòng vây bọn cướp nhưng bị thương nặng, kịp cất tấm bản đồ vẽ ba dấu chữ `T` vào chiếc rương đá tại di tích rồi dặn dò em gái.
   - **Narrator:** *"Đêm ấy, anh trai Anh Thư thoát được bọn cướp nhưng bị thương nặng. Trước khi biệt tích để tránh liên lụy gia đình, anh giấu tấm bản đồ trong chiếc rương đá này và dặn em gái đợi đúng người giữ la bàn chữ T thật sự tìm tới."*

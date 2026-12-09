@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "1.0",
+  "episodeId": "ep01-last-guest",
+  "phase": "phase-7-checkpoint-c",
+  "generatedAt": "2026-12-09T18:59:00+07:00",
+  "baselineV1": {
+    "commit": "3d3866a",
+    "shotCount": 44,
+    "totalFrames": 9013,
+    "totalDurationSec": 300.43,
+    "avgShotDurationSec": 6.83,
+    "totalSpeechSec": 146.22,
+    "speechRatioPct": 48.67,
+    "purposefulActionOrSilenceSec": 57.98,
+    "deadAirSec": 96.23,
+    "deadAirRatioPct": 32.03,
+    "deadAirShotCount": 38,
+    "unexplainedPostSpeechHoldsOver1_5s": 29,
+    "maxPostSpeechWaitSec": 5.02,
+    "meanPostSpeechWaitSec": 2.79,
+    "continuityWarningCount": 1,
+    "referenceClip": "out/tomhung-ep01-last-guest/ab-phase7/v1-opening-40s.mp4"
+  },
+  "candidateV2": {
+    "shotCount": 29,
+    "totalFrames": 5068,
+    "totalDurationSec": 168.93,
+    "avgShotDurationSec": 5.83,
+    "totalSpeechSec": 155.14,
+    "speechRatioPct": 91.84,
+    "purposefulActionOrSilenceSec": 10.45,
+    "deadAirSec": 3.34,
+    "deadAirRatioPct": 1.98,
+    "deadAirShotCount": 2,
+    "unexplainedPostSpeechHoldsOver1_5s": 0,
+    "maxPostSpeechWaitSec": 0.63,
+    "meanPostSpeechWaitSec": 0.21,
+    "continuityWarningCount": 0,
+    "jCutCount": 4,
+    "lCutCount": 3,
+    "flashbackCount": 2,
+    "blindScriptQaVerdict": "PASS",
+    "blindRadioPlayQaVerdict": "PASS",
+    "radioPlay": {
+      "m4aPath": "out/tomhung-ep01-last-guest/radio-play-v2.m4a",
+      "transcriptPath": "out/tomhung-ep01-last-guest/radio-play-transcript.md",
+      "pcmLufs": -16.01,
+      "pcmTruePeakDbtp": -1.65,
+      "aacLufs": -16.01,
+      "aacTruePeakDbtp": -1.64,
+      "clippedSamples": 0,
+      "durationMismatchMs": 0
+    },
+    "openingPreviewCanary": {
+      "path": "out/tomhung-ep01-last-guest/ab-phase7/v2-opening-preview.mp4",
+      "endShotId": "s07",
+      "frames": 1096,
+      "durationSec": 36.533333,
+      "resolution": "960x540",
+      "sizeBytes": 6475881,
+      "webglIssues": 0,
+      "pcmLufs": -16.17,
+      "aacLufs": -16.18,
+      "startDeltaSeconds": 0,
+      "endDeltaSeconds": 0,
+      "syncPass": true
+    }
+  },
+  "improvements": {
+    "deadAirSecondsReduced": 92.89,
+    "deadAirReductionPct": 96.53,
+    "totalDurationReductionSec": 131.5,
+    "unexplainedHoldsEliminated": 29
+  },
+  "workerTelemetry": {
+    "taskId": "task-1722",
+    "visual": {
+      "commit": "6292281",
+      "inputTokens": 7117019,
+      "cachedInputTokens": 6971776,
+      "outputTokens": 31961,
+      "reasoningTokens": 10503,
+      "unauthorizedFiles": 0
+    },
+    "audio": {
+      "commit": "b5e82e3",
+      "inputTokens": 6825144,
+      "cachedInputTokens": 6691200,
+      "outputTokens": 39081,
+      "reasoningTokens": 12431,
+      "unauthorizedFiles": 0
+    }
+  },
+  "unverifiedAndGated": [
+    "Human listening of out/tomhung-ep01-last-guest/radio-play-v2.m4a",
+    "Human viewing of 36.53s preview out/tomhung-ep01-last-guest/ab-phase7/v2-opening-preview.mp4",
+    "Full Episode 01 V2 960x540 animatic render (held until Checkpoint C approval)",
+    "1920x1080 Master render and approved-canon promotion in projects/tomhung-series/series-memory.json"
+  ]
+}

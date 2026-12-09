@@ -305,7 +305,7 @@
               "silent": true,
               "padStartFrames": 0,
               "padEndFrames": 0,
-              "durationConstraints": { "targetFrames": 66, "minFrames": 60 },
+              "durationConstraints": { "targetFrames": 99, "minFrames": 60 },
               "editing": {
                 "voiceCarryFromShotId": "s06",
                 "intentionalHoldReason": "Visual L-cut showcasing the lit corner table, window, and ledger as Gatekeeper finishes explaining",
@@ -471,7 +471,7 @@
               "silent": true,
               "padStartFrames": 0,
               "padEndFrames": 0,
-              "durationConstraints": { "targetFrames": 75, "minFrames": 60 },
+              "durationConstraints": { "targetFrames": 130, "minFrames": 60 },
               "editing": {
                 "voiceCarryFromShotId": "s10",
                 "visualGrade": "flashback-sepia",
@@ -515,7 +515,7 @@
               "role": "dialogue",
               "padStartFrames": 4,
               "padEndFrames": 8,
-              "durationConstraints": { "minFrames": 75, "maxFrames": 260 },
+              "durationConstraints": { "minFrames": 75, "maxFrames": 290 },
               "editing": { "trimVoSilence": true, "leadInMs": 133, "tailOutMs": 267, "cameraMotif": "reverse-shot" },
               "audioCues": {
                 "ambience": "inn-hearth-ambience",
@@ -553,7 +553,7 @@
               "vfx": ["fire"],
               "transitionIn": { "type": "cut", "overlapFrames": 0 },
               "silent": false,
-              "dialogueText": "Khoan đã bác Tám… Dưới tên người khách năm xưa, dòng ghi ngày kỷ niệm hôm nay vẫn còn ướt mực!",
+              "dialogueText": "Khoan đã bác Tám… Trong cuốn sổ trọ mở trên bàn góc, dòng ghi ngày kỷ niệm hôm nay vẫn còn ướt mực!",
               "voiceId": "voice-tomhung",
               "speakerId": "tomhung-v1",
               "role": "dialogue",
@@ -594,13 +594,13 @@
               "vfx": ["rain"],
               "transitionIn": { "type": "cut", "overlapFrames": 0 },
               "silent": false,
-              "dialogueText": "Ngoài hiên cửa sổ vừa có người lén ghi sổ! Bác ở yên đóng cửa, cháu đuổi theo hỏi cho ra lẽ!",
+              "dialogueText": "Khoan! Ngoài hiên cửa sổ có bóng người trùm áo choàng vừa lén ghi sổ rồi vụt chạy vào mưa! Bác ở yên đóng cửa, cháu đuổi theo ngay!",
               "voiceId": "voice-tomhung",
               "speakerId": "tomhung-v1",
               "role": "dialogue",
               "padStartFrames": 4,
               "padEndFrames": 6,
-              "durationConstraints": { "minFrames": 75, "maxFrames": 240 },
+              "durationConstraints": { "minFrames": 75, "maxFrames": 290 },
               "editing": { "trimVoSilence": true, "leadInMs": 133, "tailOutMs": 200, "cameraMotif": "ots", "visualGrade": "tension-vignette" },
               "audioCues": {
                 "ambience": "rain-eaves-ambience",
@@ -643,7 +643,9 @@
                 "surface": "dirt",
                 "cinematicSfx": [
                   { "id": "wooden-door", "frame": 2, "volume": 0.78, "pan": -0.2, "distance": 1.2 },
-                  { "id": "cinematic-threshold-whoosh", "frame": 10, "volume": 0.65, "pan": 0.1, "distance": 1.4 }
+                  { "id": "cinematic-threshold-whoosh", "frame": 10, "volume": 0.65, "pan": 0.1, "distance": 1.4 },
+                  { "id": "rain", "frame": 16, "volume": 0.55, "pan": 0, "distance": 1.8 },
+                  { "id": "footstep-dirt", "frame": 24, "volume": 0.68, "pan": 0.12, "distance": 1.2 }
                 ]
               },
               "entryState": "cloaked_figure_spotted",
@@ -879,13 +881,13 @@
               "vfx": ["dust"],
               "transitionIn": { "type": "cut", "overlapFrames": 0 },
               "silent": false,
-              "dialogueText": "Em là Anh Thư… em gái của người khách mang dấu chữ T đã cứu quán trọ mười hai năm trước.",
+              "dialogueText": "Em là Anh Thư… Thấy chiếc la bàn chữ T của anh mở được ổ khóa rương đá, em mới dám hạ mũ trùm áo choàng… Em là em gái của người khách năm xưa.",
               "voiceId": "voice-villager",
               "speakerId": "villager",
               "role": "dialogue",
               "padStartFrames": 4,
               "padEndFrames": 10,
-              "durationConstraints": { "minFrames": 60, "maxFrames": 240 },
+              "durationConstraints": { "minFrames": 60, "maxFrames": 320 },
               "editing": { "trimVoSilence": true, "leadInMs": 133, "tailOutMs": 333, "cameraMotif": "reveal-closeup" },
               "audioCues": {
                 "ambience": "forest-wind-ambience",
@@ -925,7 +927,7 @@
               "role": "narrator",
               "padStartFrames": 4,
               "padEndFrames": 8,
-              "durationConstraints": { "minFrames": 90, "maxFrames": 320 },
+              "durationConstraints": { "minFrames": 90, "maxFrames": 365 },
               "editing": { "trimVoSilence": true, "leadInMs": 133, "tailOutMs": 267, "visualGrade": "flashback-cool", "cameraMotif": "flashback" },
               "audioCues": {
                 "ambience": "forest-wind-ambience",
@@ -961,7 +963,7 @@
               "role": "dialogue",
               "padStartFrames": 4,
               "padEndFrames": 8,
-              "durationConstraints": { "minFrames": 75, "maxFrames": 320 },
+              "durationConstraints": { "minFrames": 75, "maxFrames": 365 },
               "editing": { "trimVoSilence": true, "leadInMs": 133, "tailOutMs": 267, "cameraMotif": "reverse-shot" },
               "audioCues": {
                 "ambience": "forest-wind-ambience",
@@ -1207,7 +1209,7 @@
               "silent": true,
               "padStartFrames": 0,
               "padEndFrames": 0,
-              "durationConstraints": { "targetFrames": 75, "minFrames": 75 },
+              "durationConstraints": { "targetFrames": 121, "minFrames": 75 },
               "editing": {
                 "voiceCarryFromShotId": "s28",
                 "cameraMotif": "establish",
