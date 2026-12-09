@@ -21,6 +21,7 @@
     "scripts/reference",
     "scripts/qa",
     "scripts/runner",
+    "scripts/audio",
     "remotion.config.ts",
     "vite.explorer.config.ts"
   ]
