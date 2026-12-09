@@ -6,9 +6,9 @@ dist/
 tmp/
 
 # Caches (reference, audio TTS/alignment, shot render, Vite)
-.cache/
-cache/
-.vite/
+/.cache/
+/cache/
+/.vite/
 projects/*/out/
 projects/*/.cache/
 

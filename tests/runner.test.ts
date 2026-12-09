@@ -36,6 +36,7 @@ test('runner enforces isolated CODEX_HOME, Reasoning High default, and safe sand
   });
   assert.ok(execArgs.includes('-s'));
   assert.ok(execArgs.includes('read-only'));
+  assert.ok(execArgs.includes('approval_policy="never"'));
   assert.ok(execArgs.includes('model_reasoning_effort="high"'));
   assert.equal(execArgs.includes('--dangerously-bypass-approvals-and-sandbox'), false);
 
@@ -44,6 +45,7 @@ test('runner enforces isolated CODEX_HOME, Reasoning High default, and safe sand
     lastMessagePath: 'out.md',
   });
   assert.deepEqual(resumeArgs.slice(0, 3), ['exec', 'resume', 'abc-123']);
+  assert.ok(resumeArgs.includes('approval_policy="never"'));
   assert.ok(resumeArgs.includes('model_reasoning_effort="high"'));
 });
 

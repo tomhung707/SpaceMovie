@@ -69,6 +69,8 @@ export function buildExecArgs(options: {
     '-s',
     sandbox,
     '-c',
+    'approval_policy="never"',
+    '-c',
     `model_reasoning_effort="${reasoning}"`,
     '-C',
     options.worktree,
@@ -97,6 +99,8 @@ export function buildResumeArgs(options: {
     args.push('--last');
   }
   args.push(
+    '-c',
+    'approval_policy="never"',
     '-c',
     `model_reasoning_effort="${reasoning}"`,
     '--json',
