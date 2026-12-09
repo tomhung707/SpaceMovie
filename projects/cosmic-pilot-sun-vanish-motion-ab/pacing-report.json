@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1.0",
+  "briefId": "cosmic-pilot-sun-vanish-motion-ab",
+  "totalDurationSec": 12.03,
+  "shotCount": 2,
+  "avgBeatSec": 6.12,
+  "maxBeatSec": 7.17,
+  "minBeatSec": 5.07,
+  "deadAirShotIds": [],
+  "beats": [
+    {
+      "shotId": "s01_hook",
+      "template": "fallback",
+      "layout": "boxed-legacy",
+      "durationSec": 5.07,
+      "spokenStartMs": 107,
+      "spokenEndMs": 4867,
+      "leadingSilenceMs": 107,
+      "trailingSilenceMs": 200,
+      "hasDeadAir": false,
+      "captionTokens": 20,
+      "captionPageCount": 4,
+      "maxPageChars": 28
+    },
+    {
+      "shotId": "s02_light_delay",
+      "template": "fallback",
+      "layout": "boxed-legacy",
+      "durationSec": 7.17,
+      "spokenStartMs": 87,
+      "spokenEndMs": 6967,
+      "leadingSilenceMs": 87,
+      "trailingSilenceMs": 200,
+      "hasDeadAir": false,
+      "captionTokens": 23,
+      "captionPageCount": 5,
+      "maxPageChars": 38
+    }
+  ]
+}

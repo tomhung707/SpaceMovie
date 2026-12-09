@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-motion-earth-marble",
+  "status": "ready-for-production",
+  "stylePack": "cosmic-motion-v1",
+  "reusedTemplates": [],
+  "newTemplatesRequired": [],
+  "reusedVisualAssets": [
+    "cosmic-motion-v1",
+    "guide-probe-v1",
+    "deep-space"
+  ],
+  "newVisualAssetsRequired": [],
+  "reusedAudioAssets": [
+    "narrator-vi-explainer",
+    "deep-space-bed",
+    "cosmic-curiosity-bed"
+  ],
+  "newAudioAssetsRequired": []
+}

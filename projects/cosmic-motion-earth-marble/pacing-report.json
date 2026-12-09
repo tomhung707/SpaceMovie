@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "1.0",
+  "briefId": "cosmic-motion-earth-marble",
+  "totalDurationSec": 17.23,
+  "shotCount": 4,
+  "avgBeatSec": 4.58,
+  "maxBeatSec": 4.9,
+  "minBeatSec": 3.83,
+  "deadAirShotIds": [],
+  "beats": [
+    {
+      "shotId": "s01_marble_hook",
+      "template": "fallback",
+      "layout": "boxed-legacy",
+      "durationSec": 4.87,
+      "spokenStartMs": 107,
+      "spokenEndMs": 4647,
+      "leadingSilenceMs": 107,
+      "trailingSilenceMs": 220,
+      "hasDeadAir": false,
+      "captionTokens": 16,
+      "captionPageCount": 3,
+      "maxPageChars": 28
+    },
+    {
+      "shotId": "s02_ratio_reveal",
+      "template": "fallback",
+      "layout": "boxed-legacy",
+      "durationSec": 4.7,
+      "spokenStartMs": 67,
+      "spokenEndMs": 4507,
+      "leadingSilenceMs": 67,
+      "trailingSilenceMs": 193,
+      "hasDeadAir": false,
+      "captionTokens": 13,
+      "captionPageCount": 4,
+      "maxPageChars": 34
+    },
+    {
+      "shotId": "s03_sun_scale_handoff",
+      "template": "fallback",
+      "layout": "boxed-legacy",
+      "durationSec": 3.83,
+      "spokenStartMs": 107,
+      "spokenEndMs": 3627,
+      "leadingSilenceMs": 107,
+      "trailingSilenceMs": 206,
+      "hasDeadAir": false,
+      "captionTokens": 12,
+      "captionPageCount": 3,
+      "maxPageChars": 30
+    },
+    {
+      "shotId": "s04_closing_remember",
+      "template": "fallback",
+      "layout": "boxed-legacy",
+      "durationSec": 4.9,
+      "spokenStartMs": 107,
+      "spokenEndMs": 4687,
+      "leadingSilenceMs": 107,
+      "trailingSilenceMs": 213,
+      "hasDeadAir": false,
+      "captionTokens": 17,
+      "captionPageCount": 4,
+      "maxPageChars": 27
+    }
+  ]
+}

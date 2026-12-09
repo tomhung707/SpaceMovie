@@ -1,0 +1,251 @@
+{
+  "schemaVersion": "1.0",
+  "rubric": "space-explainer-v3",
+  "briefId": "cosmic-motion-earth-marble",
+  "automatedChecks": {
+    "schemaVersion": "1.0",
+    "briefId": "cosmic-motion-earth-marble",
+    "timingSource": "aligned-vo",
+    "overallStatus": "PASS",
+    "checks": [
+      {
+        "id": "assets-and-licenses",
+        "label": "Asset Registry & License Gate",
+        "status": "pass",
+        "details": [
+          "All referenced styles, characters, rigs, backgrounds, motions, expressions, and SFX exist with valid licenses."
+        ]
+      },
+      {
+        "id": "timeline-integrity",
+        "label": "Timeline Schema & Timing Authority",
+        "status": "pass",
+        "details": [
+          "Timeline schema, single 30fps timebase, and aligned-vo authority verified."
+        ]
+      },
+      {
+        "id": "frames-and-transitions",
+        "label": "Frame & Transition Boundaries",
+        "status": "pass",
+        "details": [
+          "Verified 4 shots and transition overlaps cleanly."
+        ]
+      },
+      {
+        "id": "caption-safe-zone",
+        "label": "Mobile-Safe Caption Zone & Contrast",
+        "status": "pass",
+        "details": [
+          "Font 52px, outline 8px, contrast 17.00/10.36 inside mobile-safe box (left:90, right:90, bottom:285)."
+        ]
+      },
+      {
+        "id": "sfx-timing",
+        "label": "SFX Timing & Contact Coverage",
+        "status": "pass",
+        "details": [
+          "Verified 7 SFX cues within timeline bounds and matching motion contacts."
+        ]
+      }
+    ],
+    "benchmarks": {
+      "compileTimeMs": 0,
+      "shotCount": 4,
+      "totalFrames": 517,
+      "totalDurationSec": 17.23,
+      "avgShotSec": 4.31,
+      "transitionCount": 3,
+      "captionTokenCount": 58,
+      "sfxCueCount": 7
+    }
+  },
+  "explainerChecks": [
+    {
+      "id": "hook-and-causal-chain",
+      "label": "3-Second Hook & Cause-Effect Narrative Flow",
+      "status": "pass",
+      "details": [
+        "Hook opens cleanly at 67ms; all 4 shots declare narrativePurpose."
+      ]
+    },
+    {
+      "id": "science-claim-coverage",
+      "label": "Bidirectional Science Claim Coverage & Source Grounding",
+      "status": "pass",
+      "details": [
+        "100% bidirectional claim coverage across 3 verified claims and 3 HTTP-200 canonical sources."
+      ]
+    },
+    {
+      "id": "on-screen-numbers-and-sources",
+      "label": "On-Screen Quantitative Grounding & Multiplier Guard",
+      "status": "pass",
+      "details": [
+        "Every on-screen numeric figure and comparison factor traces to verified claims/sources or explicit arbitrary-illustration notes."
+      ]
+    },
+    {
+      "id": "semantic-template-fitness",
+      "label": "Semantic Template Fitness & Visual-to-Narration Match",
+      "status": "pass",
+      "details": [
+        "All templates match physical/scientific semantics cleanly (no cutaway black holes, no orbital event-horizon misuse, no unexplained symbols)."
+      ]
+    },
+    {
+      "id": "no-placeholder-or-debug-labels",
+      "label": "Zero Placeholder or Debug Labels",
+      "status": "pass",
+      "details": [
+        "No TODO/TBD/FIXME/DEBUG/placeholder/NaN/undefined strings found in brief or scene specs."
+      ]
+    },
+    {
+      "id": "vertical-composition-and-safe-zone",
+      "label": "Native Vertical Layouts, Diversity & YouTube Shorts Safe Zone",
+      "status": "pass",
+      "details": [
+        "Uses 1 distinct native vertical layouts (marble-sun-scale) with zero boxed-legacy fallback."
+      ]
+    },
+    {
+      "id": "caption-pages-safe-zone",
+      "label": "Page-Level Caption Safe Zone & Sync Continuity",
+      "status": "pass",
+      "details": [
+        "Verified 14 rendered karaoke pages cleanly (max 34 chars/page <= 46)."
+      ]
+    },
+    {
+      "id": "pronunciation-and-sync",
+      "label": "Vietnamese Pronunciation Map & Forced Alignment Integrity",
+      "status": "pass",
+      "details": [
+        "All foreign/scientific tokens have registered Vietnamese pronunciations and aligned captions."
+      ]
+    },
+    {
+      "id": "pacing-and-dead-air",
+      "label": "Semantic Beat Pacing & Dead Air Audit",
+      "status": "pass",
+      "details": [
+        "Zero dead air across 4 shots; beat range 3.83s-4.9s (avg 4.58s)."
+      ]
+    },
+    {
+      "id": "persistent-object-continuity",
+      "label": "Persistent Scene Graph & Object Identity Continuity",
+      "status": "pass",
+      "details": [
+        "Verified 3 persistent shared objects and acyclic hierarchy across 4 shots."
+      ]
+    },
+    {
+      "id": "camera-and-transitions",
+      "label": "CameraTrack Continuity & Continuous Transitions",
+      "status": "pass",
+      "details": [
+        "Camera tracks validated across 3 continuous transitions (zoom range 0.82x..1.28x)."
+      ]
+    },
+    {
+      "id": "motion-typography-and-vietnamese-dwell",
+      "label": "Kinetic Typography Safe Zone & Vietnamese Dwell Planning",
+      "status": "pass",
+      "details": [
+        "All 7 kinetic text cues fit target safe zone and Vietnamese dwell thresholds."
+      ]
+    },
+    {
+      "id": "motion-beats-and-narrative",
+      "label": "Multi-Beat Scene Choreography & Visual Pacing",
+      "status": "pass",
+      "details": [
+        "Verified 7 declarative motion beats driving continuous visual storytelling."
+      ]
+    }
+  ],
+  "overallStatus": "PASS",
+  "claimCoveragePct": 100,
+  "unsourcedClaims": [],
+  "pacingReport": {
+    "schemaVersion": "1.0",
+    "briefId": "cosmic-motion-earth-marble",
+    "totalDurationSec": 17.23,
+    "shotCount": 4,
+    "avgBeatSec": 4.58,
+    "maxBeatSec": 4.9,
+    "minBeatSec": 3.83,
+    "deadAirShotIds": [],
+    "beats": [
+      {
+        "shotId": "s01_marble_hook",
+        "template": "fallback",
+        "layout": "boxed-legacy",
+        "durationSec": 4.87,
+        "spokenStartMs": 107,
+        "spokenEndMs": 4647,
+        "leadingSilenceMs": 107,
+        "trailingSilenceMs": 220,
+        "hasDeadAir": false,
+        "captionTokens": 16,
+        "captionPageCount": 3,
+        "maxPageChars": 28
+      },
+      {
+        "shotId": "s02_ratio_reveal",
+        "template": "fallback",
+        "layout": "boxed-legacy",
+        "durationSec": 4.7,
+        "spokenStartMs": 67,
+        "spokenEndMs": 4507,
+        "leadingSilenceMs": 67,
+        "trailingSilenceMs": 193,
+        "hasDeadAir": false,
+        "captionTokens": 13,
+        "captionPageCount": 4,
+        "maxPageChars": 34
+      },
+      {
+        "shotId": "s03_sun_scale_handoff",
+        "template": "fallback",
+        "layout": "boxed-legacy",
+        "durationSec": 3.83,
+        "spokenStartMs": 107,
+        "spokenEndMs": 3627,
+        "leadingSilenceMs": 107,
+        "trailingSilenceMs": 206,
+        "hasDeadAir": false,
+        "captionTokens": 12,
+        "captionPageCount": 3,
+        "maxPageChars": 30
+      },
+      {
+        "shotId": "s04_closing_remember",
+        "template": "fallback",
+        "layout": "boxed-legacy",
+        "durationSec": 4.9,
+        "spokenStartMs": 107,
+        "spokenEndMs": 4687,
+        "leadingSilenceMs": 107,
+        "trailingSilenceMs": 213,
+        "hasDeadAir": false,
+        "captionTokens": 17,
+        "captionPageCount": 4,
+        "maxPageChars": 27
+      }
+    ]
+  },
+  "aiReview": {
+    "status": "pending",
+    "disclaimer": "Automated safe-zone, schema, and semantic ledger checks pass deterministically, but do not substitute for AI visual inspection or human approval.",
+    "notes": []
+  },
+  "humanApproval": {
+    "status": "pending",
+    "approvedBy": null,
+    "approvedAt": null,
+    "notes": "Awaiting human review of preview video and Review Bundle ZIP."
+  }
+}

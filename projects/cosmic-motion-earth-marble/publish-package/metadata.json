@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-motion-earth-marble",
+  "title": "Nếu Trái Đất nhỏ bằng viên bi",
+  "language": "vi",
+  "format": "youtube-shorts-9x16",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationSec": 17.23,
+  "hashtags": [
+    "#kienthucvutru",
+    "#khoahoc",
+    "#thienvan",
+    "#shorts",
+    "#mattroi"
+  ],
+  "description": "Nếu Trái Đất nhỏ bằng viên bi\n\nNếu thu nhỏ Trái Đất thành một viên bi đường kính `1,6 cm`, Mặt Trời theo cùng tỉ lệ đường kính sẽ lớn tới mức nào?\n\nNguồn tham khảo khoa học:\n- NASA NSSDC — Earth Fact Sheet: https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html\n- NASA NSSDC — Sun Fact Sheet: https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html\n- NASA Science — Sun: Facts: https://science.nasa.gov/sun/facts/\n\n#kienthucvutru #khoahoc #thienvan #shorts #mattroi",
+  "sources": [
+    {
+      "id": "SRC-NASA-EARTHFACT",
+      "publisher": "NASA NSSDC",
+      "title": "Earth Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+    },
+    {
+      "id": "SRC-NASA-SUNFACT",
+      "publisher": "NASA NSSDC",
+      "title": "Sun Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html"
+    },
+    {
+      "id": "SRC-NASA-SUN-PORTAL",
+      "publisher": "NASA Science",
+      "title": "Sun: Facts",
+      "url": "https://science.nasa.gov/sun/facts/"
+    }
+  ],
+  "creditsAndLicenses": {
+    "stylePack": {
+      "id": "cosmic-motion-v1",
+      "license": "ORIGINAL-INTERNAL",
+      "source": "animation-studio-original:phase10b"
+    },
+    "voice": [
+      "narrator-vi-explainer"
+    ],
+    "audioAssets": [
+      {
+        "id": "deep-space-bed",
+        "license": "ORIGINAL-INTERNAL",
+        "origin": "scripts/audio/make_cosmic_assets.py"
+      },
+      {
+        "id": "cosmic-curiosity-bed",
+        "license": "ORIGINAL-INTERNAL",
+        "origin": "scripts/audio/make_cosmic_assets.py"
+      }
+    ]
+  },
+  "files": {
+    "subtitlesSrt": "projects/cosmic-motion-earth-marble/publish-package/subtitles.srt",
+    "descriptionTxt": "projects/cosmic-motion-earth-marble/publish-package/description.txt",
+    "creditsMd": "projects/cosmic-motion-earth-marble/publish-package/credits-and-licenses.md",
+    "masterVideo": null
+  },
+  "autoUpload": false,
+  "humanApprovalStatus": "pending",
+  "masterRenderApproved": false
+}

@@ -4,7 +4,8 @@ import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { bundle } from '@remotion/bundler';
 import { openBrowser, renderStill, selectComposition } from '@remotion/renderer';
-import { createServer } from 'vite';
+import react from '@vitejs/plugin-react';
+import { build, preview } from 'vite';
 
 const args = process.argv.slice(2);
 const positional = args.filter((a) => !a.startsWith('--'));
@@ -45,12 +46,29 @@ function requiredVietnameseDwellSec(text) {
   return Number(Math.max(1.2, vietnameseWordCount(text) / 3.5 + 0.55).toFixed(2));
 }
 
-const server = await createServer({
+const harnessOutDir = path.resolve('.cache/qa-harness-dist');
+await build({
   root: process.cwd(),
-  server: { host: '127.0.0.1', port: 0 },
+  plugins: [react()],
+  publicDir: 'public',
   logLevel: 'silent',
+  build: {
+    outDir: harnessOutDir,
+    emptyOutDir: true,
+    rollupOptions: {
+      input: {
+        harness: path.resolve(process.cwd(), 'scripts/qa/motion-qa-harness.html'),
+      },
+    },
+  },
 });
-await server.listen();
+
+const server = await preview({
+  root: process.cwd(),
+  plugins: [react()],
+  build: { outDir: harnessOutDir },
+  preview: { host: '127.0.0.1', port: 0 },
+});
 const addr = server.httpServer.address();
 const url = `http://127.0.0.1:${addr.port}/scripts/qa/motion-qa-harness.html`;
 
@@ -182,7 +200,7 @@ try {
   domResult = { sampledFrames, stepFrames, boundsErrors, dwellErrors, dwellResults };
 } finally {
   await browser.close({ silent: false });
-  await server.close();
+  await new Promise((resolve, reject) => server.httpServer.close((err) => (err ? reject(err) : resolve())));
 }
 
 let seekCheck = { executed: false, passed: true, frames: [], mismatches: [] };
@@ -261,7 +279,9 @@ if (!skipSeek) {
 }
 
 const unexpectedBrowserLogs = [...browserMessages].filter(
-  (m) => !m.includes('Note: Some companies are required to obtain a license to use Remotion'),
+  (m) =>
+    !m.includes('Note: Some companies are required to obtain a license to use Remotion') &&
+    !m.includes('favicon.ico'),
 );
 
 const report = {

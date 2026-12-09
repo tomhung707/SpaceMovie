@@ -1,0 +1,120 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-motion-earth-marble",
+  "status": "awaiting-approval",
+  "updatedAt": "2026-12-09T19:18:49.030Z",
+  "heartbeatAt": "2026-12-09T19:18:49.030Z",
+  "lastError": "Space Explainer QA failed",
+  "stages": {
+    "validate": {
+      "status": "completed",
+      "inputHash": "3d1cf60c4fd7ec7f2e5f0c471ffcc9c1d26ee90de34493cd8528d0cacc8041cb",
+      "completedAt": "2026-12-09T19:17:57.416Z",
+      "wallMs": 51,
+      "cacheStatus": "miss",
+      "outputs": [
+        "projects/cosmic-motion-earth-marble/brief.json",
+        "projects/cosmic-motion-earth-marble/source-ledger.json",
+        "projects/cosmic-motion-earth-marble/claim-ledger.json"
+      ]
+    },
+    "asset-plan": {
+      "status": "completed",
+      "inputHash": "2d82a217094c39f77d80af4aa8181f3d26e1562d9965fb2c2121feb13c361e5a",
+      "completedAt": "2026-12-09T19:14:05.061Z",
+      "wallMs": 3,
+      "cacheStatus": "miss",
+      "outputs": [
+        "projects/cosmic-motion-earth-marble/asset-resolution.json",
+        "projects/cosmic-motion-earth-marble/asset-plan.json"
+      ]
+    },
+    "speech": {
+      "status": "completed",
+      "inputHash": "83ab44b4d5c943d0ab353a43a35b09ce0f07799edf14bce7544da5c633ad2691",
+      "completedAt": "2026-12-09T19:14:45.027Z",
+      "wallMs": 39960,
+      "cacheStatus": "miss",
+      "outputs": [
+        "projects/cosmic-motion-earth-marble/vo.manifest.json"
+      ]
+    },
+    "compile": {
+      "status": "completed",
+      "inputHash": "14f32edf674f0799f3913d713e7e33a1973bf97f08e83273229b945a2e4899a1",
+      "completedAt": "2026-12-09T19:17:57.464Z",
+      "wallMs": 22,
+      "cacheStatus": "miss",
+      "outputs": [
+        "projects/cosmic-motion-earth-marble/storyboard.json",
+        "projects/cosmic-motion-earth-marble/timeline.json"
+      ]
+    },
+    "mix": {
+      "status": "completed",
+      "inputHash": "14f32edf674f0799f3913d713e7e33a1973bf97f08e83273229b945a2e4899a1",
+      "completedAt": "2026-12-09T19:18:01.364Z",
+      "wallMs": 3898,
+      "cacheStatus": "miss",
+      "outputs": [
+        "public/audio/cosmic-motion-earth-marble/master.wav",
+        "out/cosmic-motion-earth-marble/master-audio.m4a",
+        "out/cosmic-motion-earth-marble/mix-report.json",
+        "out/cosmic-motion-earth-marble/render-props.json",
+        "out/cosmic-motion-earth-marble/subtitles.srt"
+      ]
+    },
+    "qa": {
+      "status": "completed",
+      "inputHash": "60792edf61914244eb1befce8d86ddda689cf749669def74a57c1a1e53dcee9a",
+      "completedAt": "2026-12-09T19:18:01.388Z",
+      "wallMs": 9,
+      "cacheStatus": "miss",
+      "outputs": [
+        "projects/cosmic-motion-earth-marble/qa-report.json",
+        "projects/cosmic-motion-earth-marble/pacing-report.json"
+      ]
+    },
+    "preview": {
+      "status": "completed",
+      "inputHash": "5e6e0e3b49d6f2712f84b298401478ec1e26dd56d5933b3ed9f00af572a87389",
+      "completedAt": "2026-12-09T19:18:47.850Z",
+      "wallMs": 46451,
+      "cacheStatus": "miss",
+      "outputs": [
+        "out/cosmic-motion-earth-marble/preview.mp4"
+      ]
+    },
+    "contact-sheet": {
+      "status": "completed",
+      "inputHash": "6678b71c1d6530c31a7566d0c6d5ff917f3ad5e9dabfd4da88550a419e65406d",
+      "completedAt": "2026-12-09T19:18:49.015Z",
+      "wallMs": 1154,
+      "cacheStatus": "miss",
+      "outputs": [
+        "out/cosmic-motion-earth-marble/contact-sheet.webp"
+      ]
+    },
+    "publish-package": {
+      "status": "completed",
+      "inputHash": "e1b32fb29936c42659249cd404325c85f395c46a4f3fbf37f2c856985b8fa30a",
+      "completedAt": "2026-12-09T19:18:49.030Z",
+      "wallMs": 5,
+      "cacheStatus": "miss",
+      "outputs": [
+        "projects/cosmic-motion-earth-marble/publish-package/metadata.json",
+        "projects/cosmic-motion-earth-marble/publish-package/description.txt",
+        "projects/cosmic-motion-earth-marble/publish-package/credits-and-licenses.md"
+      ]
+    }
+  },
+  "approval": {
+    "status": "pending",
+    "approvedBy": null,
+    "approvedAt": null,
+    "previewHash": null,
+    "briefHash": null,
+    "runtimeVersion": null,
+    "notes": "Awaiting human review of preview video."
+  }
+}

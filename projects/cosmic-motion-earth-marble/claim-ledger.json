@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-motion-earth-marble",
+  "claims": [
+    {
+      "id": "CL-EM-01",
+      "statement": "Trái Đất có đường kính trung bình theo thể tích khoảng 12.742 km (12,742 km), được chọn làm mốc ánh xạ trong mô hình giả định thành một viên bi thủy tinh đường kính 1,6 cm (16 mm).",
+      "category": "thought-experiment-premise",
+      "sourceIds": ["SRC-NASA-EARTHFACT"],
+      "sourceUrls": ["https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"],
+      "applicabilityConditions": "1,6 cm là kích thước viên bi giả định dùng để trực quan hóa; 12.742 km là đường kính trung bình Trái Đất theo NASA NSSDC Earth Fact Sheet.",
+      "confidence": "high",
+      "shotIds": ["s01_marble_hook"]
+    },
+    {
+      "id": "CL-EM-02",
+      "statement": "Mặt Trời có đường kính trung bình khoảng 1.391.400 km (bán kính trung bình 695.700 km), gấp khoảng 109 lần đường kính Trái Đất (~109,2 lần).",
+      "category": "scientific-fact",
+      "sourceIds": ["SRC-NASA-SUNFACT", "SRC-NASA-EARTHFACT", "SRC-NASA-SUN-PORTAL"],
+      "sourceUrls": [
+        "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html",
+        "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+        "https://science.nasa.gov/sun/facts/"
+      ],
+      "applicabilityConditions": "So sánh theo đường kính tuyến tính trung bình; tỉ lệ thể tích (~1,3 triệu lần) khác với tỉ lệ đường kính (~109 lần).",
+      "confidence": "high",
+      "shotIds": ["s02_ratio_reveal"]
+    },
+    {
+      "id": "CL-EM-03",
+      "statement": "Trong mô hình tỉ lệ đường kính xấp xỉ 109 lần, nếu Trái Đất bằng viên bi 1,6 cm thì Mặt Trời tương ứng có đường kính 1,6 cm × 109 ≈ 1,74 m (1,744 m), xấp xỉ chiều cao một người trưởng thành.",
+      "category": "simplified-model",
+      "sourceIds": ["SRC-NASA-SUNFACT", "SRC-NASA-EARTHFACT"],
+      "sourceUrls": [
+        "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html",
+        "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+      ],
+      "applicabilityConditions": "Áp dụng phép nhân tỉ lệ đường kính tuyến tính từ viên bi 1,6 cm với hệ số làm tròn 109; khoảng cách trong khung hình thu hẹp để dễ quan sát, không theo tỉ lệ 1 AU.",
+      "confidence": "high",
+      "shotIds": ["s03_sun_scale_handoff", "s04_closing_remember"]
+    }
+  ]
+}
