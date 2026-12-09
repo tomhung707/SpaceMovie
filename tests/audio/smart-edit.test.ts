@@ -11,7 +11,7 @@ import type { Storyboard } from '../../contracts/storyboard.schema.ts';
 import { frameToMs } from '../../contracts/timebase.ts';
 import { fitSpokenShotWindows, measureVoSilence, validateEditingWindows, validateSmartEditTimeline } from '../../src/audio/editing/smart-edit.ts';
 import { root } from '../../src/audio/local-runtime.ts';
-import { buildCinematicPlan, buildTrackGraph } from '../../src/audio/mix/cinematic.ts';
+import { buildCinematicPlan, buildDuckedMasterGraph, buildTrackGraph, cinematicTracks } from '../../src/audio/mix/cinematic.ts';
 import { formatSubtitles, subtitleCues } from '../../src/audio/subtitles/export.ts';
 import { buildStoryboard } from '../../src/compiler/storyboard-builder.ts';
 import { compileTimeline } from '../../src/compiler/timeline-compiler.ts';
@@ -123,6 +123,12 @@ test('a spoken shot capped below its VO grows before caption compilation', () =>
   assert.equal(speaker.durationFrames, 21);
   assert.equal(timeline.shots[0].localDurationFrames, 54);
   assert.equal(timeline.shots[0].captions.find(({ text }) => text === 'Carried tail.')!.globalEndFrame, 40);
+});
+
+test('the master mix trims bed and foley gains for voice prominence', () => {
+  const { graph } = buildDuckedMasterGraph(cinematicTracks.map((track) => `${track}.wav`), 'duck.f32');
+  assert.match(graph, /\[bedGain\]aeval=0\.70\*val\(0\),pan=stereo\|c0=c0\|c1=c0\[envelope\]/u);
+  assert.match(graph, /\[foleyGain\]aeval=0\.58\*sqrt\(val\(0\)\),pan=stereo\|c0=c0\|c1=c0\[contactEnvelope\]/u);
 });
 
 test('FFmpeg trims the selected sample windows and keeps simultaneous VO and the outgoing tail', (t) => {
