@@ -371,6 +371,7 @@ export function compileTimeline(
       ...(shot.exitState ? { exitState: shot.exitState } : {}),
       camera: shot.camera,
       ...(shot.editing ? { editing: shot.editing } : {}),
+      ...(shot.cosmicScene ? { cosmicScene: shot.cosmicScene } : {}),
       seed: shotSeed,
       captions,
       contactEvents,

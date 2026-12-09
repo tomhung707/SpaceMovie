@@ -41,11 +41,12 @@ export const Film: React.FC<FilmProps> = ({
     stylePack.dimension === 'hd-2d' ||
     stylePack.renderer === 'hd2d-three' ||
     stylePack.renderer === 'hd2d-25d';
+  const isCosmic = stylePack.renderer === 'svg-cosmic';
   const resolvedQuality: QualityProfile = qualityProfile ?? timeline.qualityProfile ?? 'final';
   const resolvedCaptionMode =
     timeline.captionMode ?? (timeline.width === 1920 ? 'cinematic' : 'karaoke');
-  const showProgressBar = timeline.showProgressBar ?? !isHd2d;
-  const showTitleBanner = timeline.showTitleBanner ?? !isHd2d;
+  const showProgressBar = timeline.showProgressBar ?? (!isHd2d && (!isCosmic || timeline.width === 1080));
+  const showTitleBanner = timeline.showTitleBanner ?? (!isHd2d && !isCosmic);
 
   const progressPct = ((frame + 1) / Math.max(1, timeline.totalFrames)) * 100;
 
@@ -71,6 +72,8 @@ export const Film: React.FC<FilmProps> = ({
         shot={shot}
         localFrame={localFrame}
         fps={timeline.fps}
+        width={timeline.width}
+        height={timeline.height}
         stylePack={stylePack}
         visualRegistry={visualRegistry}
       />
@@ -164,6 +167,8 @@ export const Film: React.FC<FilmProps> = ({
               shot={prevShot}
               localFrame={prevLocalFrame}
               fps={timeline.fps}
+              width={timeline.width}
+              height={timeline.height}
               stylePack={stylePack}
               visualRegistry={visualRegistry}
             />

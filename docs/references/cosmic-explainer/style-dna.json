@@ -1,0 +1,520 @@
+{
+  "schemaVersion": "1.0",
+  "dataOrigin": "external-reference",
+  "coreDna": {
+    "schemaVersion": "1.0",
+    "dnaId": "cosmic-explainer-dna-v1",
+    "targetDimension": "2d",
+    "sourceVideoHashes": [
+      "9025a2a0e42844c7adea5eab1d1b173397f9bb8fb0420d9c286a17eaa60e036a"
+    ],
+    "pacing": {
+      "avgShotSec": 17.33,
+      "cutCadence": "calm",
+      "transitionBias": "cut"
+    },
+    "colorPalette": [
+      "#1B2053",
+      "#EEE3DB",
+      "#5DD3AF",
+      "#4571ED",
+      "#4E90DD",
+      "#282D61"
+    ],
+    "lineTreatment": "Clean flat vector fills with crisp geometric outlines",
+    "motionPrinciples": [
+      "Deterministic frame-pure kinematics",
+      "Anticipation -> Action -> Hold -> Settle acting beats",
+      "Locked background plane with articulated character motion"
+    ],
+    "captionLayout": {
+      "position": "mobile-safe-bottom",
+      "wordsPerPage": 5
+    },
+    "auditStatus": "verified-cleared",
+    "ipCleared": true,
+    "licenseAuditPassed": true,
+    "evidenceTiers": {
+      "measured": [
+        "avgShotSec=17.33",
+        "flatRatio=0.713",
+        "edgeDensity=0.0915",
+        "dominantCamera=static",
+        "sfxPerMinute=15"
+      ],
+      "visualSemanticReview": [
+        "[visualLanguage] Frames at 0-27s pair a deep indigo backdrop with clean, borderless flat geometric shapes, soft concentric planet halos, dashed orbit rings, and zero sketchy ink outlines; at 27.3-34.5s warm beige-pink macro contrast breaks monotony before returning to cosmic dark blue.",
+        "[motionGrammar] Motion comes from continuous scale zooms, orbital progression along arcs, dotted light-pulse streams from Sun to Earth, and pointer callout wipes rather than constant screen shake.",
+        "[cameraGrammar] Camera stays stable for scientific diagrams while zooming smoothly across powers of ten; localized radial magnifiers isolate small orbital details (e.g. LEO altitude vs Earth radius) inside a wide orbital shot.",
+        "[typography] Oversized sans-serif numerals (\"5:17 min:s\", \"184,000 light-years\", \"56,000 km\") anchor eye focus, paired with thin leader lines naming planets/orbits and compact bottom subtitles backed by dark pills over bright frames.",
+        "[scaleVisualization] Abstract distances become intuitive via concrete household analogies (shrinking Earth to a basketball, a probe shrinking to a 2 cm grape on a fingertip) alongside a continuous field-of-view scale ruler.",
+        "[soundDesign] Measured mix sits cleanly around -17.2 RMS / -1.2 peak dBFS with 13 crisp non-intrusive SFX hits (~15/min) and 94 BPM upbeat pulse underneath clear voiceover.",
+        "[narration] Voiceover delivers short, vivid clauses synced tightly to visual state changes (e.g., photon timer, analogy shift, summary timeline).",
+        "[pacing] Offline Rea-video detected only 3 hard luminance cuts (0-27.29s, 27.29-34.54s, 34.54-52s), whereas keyframe review shows ~10 distinct conceptual visual beats spaced roughly every 3-5 seconds.",
+        "[hookAndPayoff] Opens directly with the premise scale span and closes with a single horizontal powers-of-ten summary diagram tying the entire journey together.",
+        "[scientificVisualizationAccuracy] Explicitly labels when an indicator is oversized for legibility (26s: \"not to scale\") rather than pretending orbital distances and radii are 1:1 on screen."
+      ],
+      "inferred": [
+        "cutCadence=calm",
+        "palette=[#1B2053,#EEE3DB,#4571ED]",
+        "regimes=articulated_action"
+      ],
+      "humanApproved": [
+        "Demo video film flat-space-explainer.mp4 audited as CC BY 4.0 (code MIT, credits OFL-1.1 / Apache-2.0 / CC0-1.0); zero CC BY-NC Markdown docs ingested.",
+        "Synthesized cosmic-explainer-v1 uses 100% original palette, vector primitives, probe emblem, and Vietnamese audio."
+      ]
+    }
+  },
+  "characterDna": {
+    "confidence": 0.68,
+    "evidence": [
+      {
+        "signal": "flat_ratio",
+        "source": "rea-video:flat-space-explainer",
+        "value": 0.713,
+        "note": "Indicates vector/flat character fills"
+      },
+      {
+        "signal": "edge_density",
+        "source": "rea-video:flat-space-explainer",
+        "value": 0.0915,
+        "note": "Indicates clean bold contour lines"
+      }
+    ],
+    "silhouetteType": "geometric-2d-rig",
+    "strokeComplexity": "clean-vector",
+    "facePresenceRatio": 0
+  },
+  "backgroundDna": {
+    "confidence": 0.78,
+    "evidence": [
+      {
+        "signal": "flat_ratio",
+        "source": "rea-video:flat-space-explainer",
+        "value": 0.713
+      },
+      {
+        "signal": "background_hex",
+        "source": "rea-video:flat-space-explainer",
+        "value": "#EEE3DB"
+      }
+    ],
+    "flatnessRatio": 0.713,
+    "lightingSetup": "high_key_flat_2d",
+    "recommendedDimension": "2d"
+  },
+  "colorPaletteDna": {
+    "confidence": 0.88,
+    "evidence": [
+      {
+        "signal": "dominant_paper",
+        "source": "rea-video:flat-space-explainer",
+        "value": "#EEE3DB"
+      },
+      {
+        "signal": "dominant_ink",
+        "source": "rea-video:flat-space-explainer",
+        "value": "#1B2053"
+      },
+      {
+        "signal": "dominant_accent",
+        "source": "rea-video:flat-space-explainer",
+        "value": "#4571ED"
+      }
+    ],
+    "tokens": {
+      "ink": "#1B2053",
+      "paper": "#EEE3DB",
+      "ground": "#5DD3AF",
+      "accent": "#4571ED",
+      "secondary": "#4E90DD",
+      "muted": "#282D61"
+    }
+  },
+  "motionDna": {
+    "confidence": 0.78,
+    "evidence": [
+      {
+        "signal": "dominant_regime",
+        "source": "rea-video:flat-space-explainer",
+        "value": "articulated_action"
+      },
+      {
+        "signal": "avg_pose_change",
+        "source": "rea-video:flat-space-explainer",
+        "value": 0.516
+      }
+    ],
+    "dominantRegimes": [
+      "articulated_action"
+    ],
+    "avgPoseChange": 0.516,
+    "recommendedActingPhases": [
+      "anticipation",
+      "action",
+      "hold",
+      "settle"
+    ]
+  },
+  "cameraGrammarDna": {
+    "confidence": 0.78,
+    "evidence": [
+      {
+        "signal": "dominant_camera",
+        "source": "rea-video:flat-space-explainer",
+        "value": "static"
+      },
+      {
+        "signal": "avg_net_zoom_pct",
+        "source": "rea-video:flat-space-explainer",
+        "value": 0.18
+      },
+      {
+        "signal": "avg_shot_sec",
+        "source": "rea-video:flat-space-explainer",
+        "value": 17.33
+      }
+    ],
+    "dominantCamera": "static",
+    "avgNetZoomPct": 0.18,
+    "cutCadence": "calm"
+  },
+  "captionRulesDna": {
+    "confidence": 0.78,
+    "evidence": [
+      {
+        "signal": "bottom_overlay_ratio",
+        "source": "rea-video:flat-space-explainer",
+        "value": 0.67,
+        "note": "Measured bottom safe-zone overlay density"
+      }
+    ],
+    "safeZone": "mobile-safe-bottom",
+    "bottomActivityRatio": 0.67,
+    "wordsPerPage": 5
+  },
+  "soundDesignDna": {
+    "confidence": 0.78,
+    "evidence": [
+      {
+        "signal": "has_audio",
+        "source": "rea-video:flat-space-explainer",
+        "value": true
+      },
+      {
+        "signal": "sfx_per_minute",
+        "source": "rea-video:flat-space-explainer",
+        "value": 15
+      },
+      {
+        "signal": "peak_dbfs",
+        "source": "rea-video:flat-space-explainer",
+        "value": -1.2
+      }
+    ],
+    "hasVoiceover": true,
+    "hasMusic": true,
+    "sfxPerMinute": 15,
+    "rmsDbfs": -17.2,
+    "peakDbfs": -1.2,
+    "beatSynced": false
+  },
+  "scienceExplainerDna": {
+    "visualLanguage": {
+      "confidence": 0.82,
+      "evidenceTier": "visual-semantic-review",
+      "summary": "Frames at 0-27s pair a deep indigo backdrop with clean, borderless flat geometric shapes, soft concentric planet halos, dashed orbit rings, and zero sketchy ink outlines; at 27.3-34.5s warm beige-pink macro contrast breaks monotony before returning to cosmic dark blue.",
+      "principles": [
+        "Use crisp flat-vector geometry with atmospheric concentric halos on a deep space navy background (#0E1438) for maximum mobile readability."
+      ],
+      "evidence": [
+        {
+          "signal": "flat_ratio",
+          "source": "rea-video:flat-space-explainer",
+          "value": 0.713
+        },
+        {
+          "signal": "edge_density",
+          "source": "rea-video:flat-space-explainer",
+          "value": 0.0915
+        },
+        {
+          "signal": "semantic_frame_review",
+          "source": "visual-semantic-review:contact-sheet-keyframes",
+          "value": "Frames at 0-27s pair a deep indigo backdrop with clean, borderless flat geometric shapes, soft concentric planet halos, dashed orbit rings, and zero sketchy ink outlines; at 27.3-34.5s warm beige-pink macro contrast breaks monotony before returning to cosmic dark blue.",
+          "note": "timestamps=[4.75, 14.5, 21, 29.25]s"
+        }
+      ]
+    },
+    "motionGrammar": {
+      "confidence": 0.82,
+      "evidenceTier": "visual-semantic-review",
+      "summary": "Motion comes from continuous scale zooms, orbital progression along arcs, dotted light-pulse streams from Sun to Earth, and pointer callout wipes rather than constant screen shake.",
+      "principles": [
+        "Drive movement with purposeful deterministic astrophysics animations: photon streams, orbital angular progression, progressive scale bars, and tangent escape lines."
+      ],
+      "evidence": [
+        {
+          "signal": "avg_pose_change",
+          "source": "rea-video:flat-space-explainer",
+          "value": 0.516
+        },
+        {
+          "signal": "dominant_regime",
+          "source": "rea-video:flat-space-explainer",
+          "value": "articulated_action"
+        },
+        {
+          "signal": "semantic_frame_review",
+          "source": "visual-semantic-review:contact-sheet-keyframes",
+          "value": "Motion comes from continuous scale zooms, orbital progression along arcs, dotted light-pulse streams from Sun to Earth, and pointer callout wipes rather than constant screen shake.",
+          "note": "timestamps=[4.75, 14.5, 21]s"
+        }
+      ]
+    },
+    "cameraGrammar": {
+      "confidence": 0.82,
+      "evidenceTier": "visual-semantic-review",
+      "summary": "Camera stays stable for scientific diagrams while zooming smoothly across powers of ten; localized radial magnifiers isolate small orbital details (e.g. LEO altitude vs Earth radius) inside a wide orbital shot.",
+      "principles": [
+        "Keep framing locked during data comparisons; use zoom solely to traverse physical scales and circular inset magnifiers for tiny phenomena."
+      ],
+      "evidence": [
+        {
+          "signal": "dominant_camera",
+          "source": "rea-video:flat-space-explainer",
+          "value": "static"
+        },
+        {
+          "signal": "offline_shots",
+          "source": "rea-video:flat-space-explainer",
+          "value": 3
+        },
+        {
+          "signal": "semantic_frame_review",
+          "source": "visual-semantic-review:contact-sheet-keyframes",
+          "value": "Camera stays stable for scientific diagrams while zooming smoothly across powers of ten; localized radial magnifiers isolate small orbital details (e.g. LEO altitude vs Earth radius) inside a wide orbital shot.",
+          "note": "timestamps=[9.75, 21, 22.75]s"
+        }
+      ]
+    },
+    "typography": {
+      "confidence": 0.82,
+      "evidenceTier": "visual-semantic-review",
+      "summary": "Oversized sans-serif numerals (\"5:17 min:s\", \"184,000 light-years\", \"56,000 km\") anchor eye focus, paired with thin leader lines naming planets/orbits and compact bottom subtitles backed by dark pills over bright frames.",
+      "principles": [
+        "Lead each visual beat with one bold numeric anchor, micro unit subtitle, and crisp pointer labels while confining captions to a high-contrast safe zone."
+      ],
+      "evidence": [
+        {
+          "signal": "bottom_band_active_shots",
+          "source": "rea-video:flat-space-explainer",
+          "value": 2
+        },
+        {
+          "signal": "semantic_frame_review",
+          "source": "visual-semantic-review:contact-sheet-keyframes",
+          "value": "Oversized sans-serif numerals (\"5:17 min:s\", \"184,000 light-years\", \"56,000 km\") anchor eye focus, paired with thin leader lines naming planets/orbits and compact bottom subtitles backed by dark pills over bright frames.",
+          "note": "timestamps=[4.75, 14.5, 22.75, 32.5]s"
+        }
+      ]
+    },
+    "scaleVisualization": {
+      "confidence": 0.82,
+      "evidenceTier": "visual-semantic-review",
+      "summary": "Abstract distances become intuitive via concrete household analogies (shrinking Earth to a basketball, a probe shrinking to a 2 cm grape on a fingertip) alongside a continuous field-of-view scale ruler.",
+      "principles": [
+        "Pair every large astronomical metric with an everyday physical analogy or normalized scale ruler."
+      ],
+      "evidence": [
+        {
+          "signal": "palette_contrast_tokens",
+          "source": "rea-video:flat-space-explainer",
+          "value": "#EEE3DB/#4571ED/#4E90DD"
+        },
+        {
+          "signal": "semantic_frame_review",
+          "source": "visual-semantic-review:contact-sheet-keyframes",
+          "value": "Abstract distances become intuitive via concrete household analogies (shrinking Earth to a basketball, a probe shrinking to a 2 cm grape on a fingertip) alongside a continuous field-of-view scale ruler.",
+          "note": "timestamps=[16.25, 21, 29.25, 48.75]s"
+        }
+      ]
+    },
+    "soundDesign": {
+      "confidence": 0.86,
+      "evidenceTier": "visual-semantic-review",
+      "summary": "Measured mix sits cleanly around -17.2 RMS / -1.2 peak dBFS with 13 crisp non-intrusive SFX hits (~15/min) and 94 BPM upbeat pulse underneath clear voiceover.",
+      "principles": [
+        "Use gentle airy whooshes, soft glass/marimba scale pings, and luminous warm synth pulses; never overpower narration."
+      ],
+      "evidence": [
+        {
+          "signal": "sfx_per_minute",
+          "source": "rea-video:flat-space-explainer",
+          "value": 15
+        },
+        {
+          "signal": "peak_dbfs",
+          "source": "rea-video:flat-space-explainer",
+          "value": -1.2
+        },
+        {
+          "signal": "rms_dbfs",
+          "source": "rea-video:flat-space-explainer",
+          "value": -17.2
+        },
+        {
+          "signal": "semantic_frame_review",
+          "source": "visual-semantic-review:contact-sheet-keyframes",
+          "value": "Measured mix sits cleanly around -17.2 RMS / -1.2 peak dBFS with 13 crisp non-intrusive SFX hits (~15/min) and 94 BPM upbeat pulse underneath clear voiceover.",
+          "note": "timestamps=[1.5, 21, 48.75]s"
+        }
+      ]
+    },
+    "narration": {
+      "confidence": 0.82,
+      "evidenceTier": "visual-semantic-review",
+      "summary": "Voiceover delivers short, vivid clauses synced tightly to visual state changes (e.g., photon timer, analogy shift, summary timeline).",
+      "principles": [
+        "Author short active-voice Vietnamese narration clauses so each spoken phrase triggers a single clear diagram state change via forced alignment."
+      ],
+      "evidence": [
+        {
+          "signal": "voice_present",
+          "source": "rea-video:flat-space-explainer",
+          "value": true
+        },
+        {
+          "signal": "silence_ratio",
+          "source": "rea-video:flat-space-explainer",
+          "value": 0.002
+        },
+        {
+          "signal": "semantic_frame_review",
+          "source": "visual-semantic-review:contact-sheet-keyframes",
+          "value": "Voiceover delivers short, vivid clauses synced tightly to visual state changes (e.g., photon timer, analogy shift, summary timeline).",
+          "note": "timestamps=[14.5, 29.25, 48.75]s"
+        }
+      ]
+    },
+    "pacing": {
+      "confidence": 0.82,
+      "evidenceTier": "visual-semantic-review",
+      "summary": "Offline Rea-video detected only 3 hard luminance cuts (0-27.29s, 27.29-34.54s, 34.54-52s), whereas keyframe review shows ~10 distinct conceptual visual beats spaced roughly every 3-5 seconds.",
+      "principles": [
+        "Do not rely solely on pixel-cut counters for motion graphics; structure Shorts into 3-5s semantic visual beats with tight alignment and zero dead air."
+      ],
+      "evidence": [
+        {
+          "signal": "offline_avg_shot_sec",
+          "source": "rea-video:flat-space-explainer",
+          "value": 17.33
+        },
+        {
+          "signal": "tempo_bpm",
+          "source": "rea-video:flat-space-explainer",
+          "value": 94
+        },
+        {
+          "signal": "semantic_frame_review",
+          "source": "visual-semantic-review:contact-sheet-keyframes",
+          "value": "Offline Rea-video detected only 3 hard luminance cuts (0-27.29s, 27.29-34.54s, 34.54-52s), whereas keyframe review shows ~10 distinct conceptual visual beats spaced roughly every 3-5 seconds.",
+          "note": "timestamps=[3.25, 9.75, 14.5, 21, 27.5, 35.75, 42.25, 48.75]s"
+        }
+      ]
+    },
+    "hookAndPayoff": {
+      "confidence": 0.82,
+      "evidenceTier": "visual-semantic-review",
+      "summary": "Opens directly with the premise scale span and closes with a single horizontal powers-of-ten summary diagram tying the entire journey together.",
+      "principles": [
+        "Open within 3 seconds on a striking paradox or visual question; close with a clean visual synthesis diagram delivering the scientific takeaway."
+      ],
+      "evidence": [
+        {
+          "signal": "duration_sec",
+          "source": "rea-video:flat-space-explainer",
+          "value": 52
+        },
+        {
+          "signal": "semantic_frame_review",
+          "source": "visual-semantic-review:contact-sheet-keyframes",
+          "value": "Opens directly with the premise scale span and closes with a single horizontal powers-of-ten summary diagram tying the entire journey together.",
+          "note": "timestamps=[3.25, 48.75]s"
+        }
+      ]
+    },
+    "scientificVisualizationAccuracy": {
+      "confidence": 0.82,
+      "evidenceTier": "visual-semantic-review",
+      "summary": "Explicitly labels when an indicator is oversized for legibility (26s: \"not to scale\") rather than pretending orbital distances and radii are 1:1 on screen.",
+      "principles": [
+        "Verify every physical constant (speed of light, orbital velocity, distance, temperature) and explicitly qualify non-to-scale diagrammatic exaggerations."
+      ],
+      "evidence": [
+        {
+          "signal": "source_hashes_count",
+          "source": "rea-video:flat-space-explainer",
+          "value": 1
+        },
+        {
+          "signal": "semantic_frame_review",
+          "source": "visual-semantic-review:contact-sheet-keyframes",
+          "value": "Explicitly labels when an indicator is oversized for legibility (26s: \"not to scale\") rather than pretending orbital distances and radii are 1:1 on screen.",
+          "note": "timestamps=[14.5, 26, 43.75]s"
+        }
+      ]
+    }
+  },
+  "multiReferenceSynthesis": {
+    "sourceCount": 1,
+    "sourceVideoHashes": [
+      "9025a2a0e42844c7adea5eab1d1b173397f9bb8fb0420d9c286a17eaa60e036a"
+    ],
+    "synthesisStatus": "provisional-single-reference",
+    "sharedTraits": [
+      {
+        "trait": "surfaceRendering",
+        "consensusValue": "flat-vector-dominant",
+        "agreementCount": 1,
+        "totalSources": 1
+      },
+      {
+        "trait": "dominantCamera",
+        "consensusValue": "static",
+        "agreementCount": 1,
+        "totalSources": 1
+      },
+      {
+        "trait": "voiceAndMusicLayering",
+        "consensusValue": "narration-plus-music",
+        "agreementCount": 1,
+        "totalSources": 1
+      },
+      {
+        "trait": "offlineCutCadence",
+        "consensusValue": "calm",
+        "agreementCount": 1,
+        "totalSources": 1
+      }
+    ],
+    "videoSpecificTraits": [
+      {
+        "videoId": "flat-space-explainer",
+        "sha256": "9025a2a0e42844c7adea5eab1d1b173397f9bb8fb0420d9c286a17eaa60e036a",
+        "traits": [
+          "aspect=landscape-16:9 (1280x720)",
+          "primaryPaletteAnchor=#1B2053/#4571ED",
+          "tempoBpm=94",
+          "offlineShots=3 (avg=17.33s)"
+        ],
+        "doNotCopyNotes": [
+          "Do NOT copy the Orbi one-eyed yellow satellite mascot or its proportions/character identity.",
+          "Do NOT copy any CC BY-NC 4.0 Markdown prose, prompt templates, or STYLE.md text from Lemo-Opuscar.",
+          "Do NOT copy the \"28 powers of ten from a galaxy to a virus\" script or exact visual compositions."
+        ]
+      }
+    ],
+    "methodologyNote": "Single reference analyzed so far; sharedTraits are marked provisional-single-reference until >=2 references are compared."
+  }
+}

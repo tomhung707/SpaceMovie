@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0",
+  "dnaId": "cosmic-explainer-dna-v1",
+  "dataOrigin": "external-reference",
+  "totalDurationSec": 52,
+  "offlineDetectedShotCount": 3,
+  "offlineAvgShotSec": 17.33,
+  "offlineMedianShotSec": 17.46,
+  "semanticBeatNote": "Continuous vector motion-graphics explainers keep shared deep-space backgrounds, so offline hard-cut detectors under-count semantic beats; Shorts should cut or morph cleanly every 3.0-5.5s on spoken clause boundaries.",
+  "targetShortsPacing": {
+    "hookWindowSec": [
+      2.5,
+      3.8
+    ],
+    "beatDurationSec": [
+      3,
+      5.5
+    ],
+    "transitionOverlapFrames": 6,
+    "wordsPerMinuteTarget": [
+      135,
+      165
+    ]
+  }
+}

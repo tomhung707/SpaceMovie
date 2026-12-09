@@ -16,7 +16,7 @@ export type AssetMetadata = z.infer<typeof AssetMetadataSchema>;
 
 export const StyleRegistryEntrySchema = AssetMetadataSchema.extend({
   dimension: z.enum(['2d', '2.5d', 'hd-2d']),
-  renderer: z.enum(['svg', 'hd2d-three', 'hd2d-25d']).optional(),
+  renderer: z.enum(['svg', 'svg-cosmic', 'hd2d-three', 'hd2d-25d']).optional(),
   modulePath: z.string().min(1),
 });
 

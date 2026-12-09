@@ -26,6 +26,7 @@ function pickOptionalFields(shot: Brief['shots'][number]) {
     ...(shot.speakerId ? { speakerId: shot.speakerId } : {}),
     ...(shot.role ? { role: shot.role } : {}),
     ...(shot.editing ? { editing: shot.editing } : {}),
+    ...(shot.cosmicScene ? { cosmicScene: shot.cosmicScene } : {}),
   };
 }
 

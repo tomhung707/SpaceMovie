@@ -145,6 +145,59 @@ export const ShotAudioCuesSchema = z.object({
 });
 export type ShotAudioCues = z.infer<typeof ShotAudioCuesSchema>;
 
+export const CosmicBodySpecSchema = z.object({
+  id: z.string().min(1),
+  label: z.string().min(1),
+  kind: z.enum([
+    'star',
+    'planet',
+    'ringed-planet',
+    'moon',
+    'comet',
+    'probe',
+    'black-hole',
+    'orbit-ring',
+  ]),
+  color: HexColorSchema,
+  secondaryColor: HexColorSchema.optional(),
+  radiusPct: z.number().min(2).max(45),
+  orbitPct: z.number().min(0).max(48).optional(),
+  phaseDeg: z.number().optional(),
+});
+export type CosmicBodySpec = z.infer<typeof CosmicBodySpecSchema>;
+
+export const CosmicSceneSpecSchema = z.object({
+  template: z.enum([
+    'starfield-hook',
+    'scale-compare',
+    'orbit-diagram',
+    'light-travel',
+    'gravity-well',
+    'cutaway-layers',
+    'timeline-sweep',
+    'fact-callout',
+  ]),
+  headline: z.string().min(1).max(80).optional(),
+  sublabel: z.string().min(1).max(120).optional(),
+  metricValue: z.string().min(1).max(32).optional(),
+  metricUnit: z.string().min(1).max(40).optional(),
+  highlightColor: HexColorSchema.optional(),
+  accentColor: HexColorSchema.optional(),
+  bodies: z.array(CosmicBodySpecSchema).max(8).optional(),
+  compareRatio: z
+    .object({
+      leftLabel: z.string().min(1),
+      rightLabel: z.string().min(1),
+      leftValue: z.string().min(1),
+      rightValue: z.string().min(1),
+      scaleFactor: z.number().positive(),
+    })
+    .optional(),
+  calloutBadge: z.string().min(1).max(48).optional(),
+  showGuideProbe: z.boolean().default(true),
+});
+export type CosmicSceneSpec = z.infer<typeof CosmicSceneSpecSchema>;
+
 export const DurationConstraintsSchema = z.object({
   minFrames: posInt.optional(),
   maxFrames: posInt.optional(),
@@ -217,6 +270,7 @@ export const BriefShotSchema = z.object({
   exitState: z.string().min(1).optional(),
   camera: CameraPresetSchema,
   transitionIn: TransitionSpecSchema.default({ type: 'cut', overlapFrames: 0 }),
+  cosmicScene: CosmicSceneSpecSchema.optional(),
   dialogueText: z.string().optional(),
   voiceId: z.string().min(1).optional(),
   speakerId: z.string().min(1).optional(),

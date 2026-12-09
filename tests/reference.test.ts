@@ -96,3 +96,61 @@ test('Style DNA Extractor populates all 7 pillars and generates Codex/Antigravit
 
   fs.rmSync(tmpRoot, { recursive: true, force: true });
 });
+
+test('Science Explainer Style DNA builds 10 pillars, multi-reference consensus, and motion/pacing reports', () => {
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'ref-sci-'));
+  const cacheDir = path.join(tmpRoot, 'cache');
+  const outDir = path.join(tmpRoot, 'cosmic-out');
+
+  const demoAnalysis = analyzeReferenceVideo({
+    videoPath: 'out/demo-preview.mp4',
+    dataOrigin: 'self-rendered-demo-test',
+    cacheDir,
+    engine: 'ffmpeg',
+  }).analysis;
+
+  // Synthetic second reference variant with distinct sha256/dimensions to test multi-reference synthesis
+  const secondRef = structuredClone(demoAnalysis);
+  secondRef.summary.video.id = 'second-science-study';
+  secondRef.summary.video.sha256 = 'b'.repeat(64);
+  secondRef.videoWidth = 1920;
+  secondRef.videoHeight = 1080;
+  secondRef.audioMetrics.tempoBpm = 104;
+  secondRef.paletteSamples = ['#0E1438', '#182254', '#F5A623', '#4CC9F0', '#FFF6E8'];
+
+  const dna = extractStyleDna([demoAnalysis, secondRef], {
+    dnaId: 'cosmic-multi-test',
+    targetDimension: '2d',
+    genre: 'science-explainer',
+    visualSemanticReview: [
+      {
+        pillar: 'scaleVisualization',
+        observation: 'Inspected frames show numeric callouts anchored to geometric ratio bars.',
+        principle: 'Pair astronomical numbers with geometric scale rulers.',
+        frameTimestampsSec: [4.5, 16.0],
+      },
+    ],
+  });
+
+  assert.ok(dna.scienceExplainerDna, 'scienceExplainerDna must be populated');
+  const pillars = Object.values(dna.scienceExplainerDna);
+  assert.equal(pillars.length, 10);
+  assert.equal(dna.scienceExplainerDna.scaleVisualization.evidenceTier, 'visual-semantic-review');
+  assert.equal(dna.multiReferenceSynthesis?.synthesisStatus, 'multi-reference-consensus');
+  assert.equal(dna.multiReferenceSynthesis?.sourceCount, 2);
+  assert.ok((dna.multiReferenceSynthesis?.sharedTraits.length ?? 0) >= 1);
+  assert.equal(dna.multiReferenceSynthesis?.videoSpecificTraits.length, 2);
+
+  const artifacts = generateStyleSkillArtifacts(dna, {
+    styleId: 'cosmic-test-v1',
+    styleName: 'Cosmic Test V1',
+    outDir,
+    analyses: [demoAnalysis, secondRef],
+    renderer: 'svg-cosmic',
+  });
+  assert.equal(artifacts.stylePack.renderer, 'svg-cosmic');
+  assert.ok(artifacts.motionPatternsPath && fs.existsSync(artifacts.motionPatternsPath));
+  assert.ok(artifacts.pacingProfilePath && fs.existsSync(artifacts.pacingProfilePath));
+
+  fs.rmSync(tmpRoot, { recursive: true, force: true });
+});

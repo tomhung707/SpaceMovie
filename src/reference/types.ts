@@ -14,6 +14,14 @@ export const DataOriginSchema = z.enum([
 ]);
 export type DataOrigin = z.infer<typeof DataOriginSchema>;
 
+export const EvidenceTierSchema = z.enum([
+  'measured',
+  'visual-semantic-review',
+  'inferred',
+  'human-approved',
+]);
+export type EvidenceTier = z.infer<typeof EvidenceTierSchema>;
+
 export const EvidenceItemSchema = z.object({
   signal: z.string().min(1),
   source: z.string().min(1),
@@ -21,6 +29,61 @@ export const EvidenceItemSchema = z.object({
   note: z.string().optional(),
 });
 export type EvidenceItem = z.infer<typeof EvidenceItemSchema>;
+
+export const VisualSemanticObservationSchema = z.object({
+  pillar: z.string().min(1),
+  observation: z.string().min(1),
+  principle: z.string().min(1),
+  frameTimestampsSec: z.array(z.number().nonnegative()).optional(),
+});
+export type VisualSemanticObservation = z.infer<typeof VisualSemanticObservationSchema>;
+
+export const ScienceExplainerPillarSchema = z.object({
+  confidence: z.number().min(0).max(1),
+  evidenceTier: EvidenceTierSchema,
+  summary: z.string().min(1),
+  principles: z.array(z.string().min(1)).min(1),
+  evidence: z.array(EvidenceItemSchema).min(1),
+});
+export type ScienceExplainerPillar = z.infer<typeof ScienceExplainerPillarSchema>;
+
+export const ScienceExplainerDnaSchema = z.object({
+  visualLanguage: ScienceExplainerPillarSchema,
+  motionGrammar: ScienceExplainerPillarSchema,
+  cameraGrammar: ScienceExplainerPillarSchema,
+  typography: ScienceExplainerPillarSchema,
+  scaleVisualization: ScienceExplainerPillarSchema,
+  soundDesign: ScienceExplainerPillarSchema,
+  narration: ScienceExplainerPillarSchema,
+  pacing: ScienceExplainerPillarSchema,
+  hookAndPayoff: ScienceExplainerPillarSchema,
+  scientificVisualizationAccuracy: ScienceExplainerPillarSchema,
+});
+export type ScienceExplainerDna = z.infer<typeof ScienceExplainerDnaSchema>;
+
+export const MultiReferenceSynthesisSchema = z.object({
+  sourceCount: z.number().int().positive(),
+  sourceVideoHashes: z.array(z.string().regex(/^[0-9a-f]{64}$/)).min(1),
+  synthesisStatus: z.enum(['provisional-single-reference', 'multi-reference-consensus']),
+  sharedTraits: z.array(
+    z.object({
+      trait: z.string().min(1),
+      consensusValue: z.string().min(1),
+      agreementCount: z.number().int().positive(),
+      totalSources: z.number().int().positive(),
+    }),
+  ),
+  videoSpecificTraits: z.array(
+    z.object({
+      videoId: z.string().min(1),
+      sha256: z.string().regex(/^[0-9a-f]{64}$/),
+      traits: z.array(z.string().min(1)).min(1),
+      doNotCopyNotes: z.array(z.string().min(1)).default([]),
+    }),
+  ),
+  methodologyNote: z.string().min(1),
+});
+export type MultiReferenceSynthesis = z.infer<typeof MultiReferenceSynthesisSchema>;
 
 export const DnaDimensionScoreSchema = z.object({
   confidence: z.number().min(0).max(1),
@@ -125,5 +188,51 @@ export const ExtendedStyleDnaSchema = z.object({
     peakDbfs: z.number().nullable(),
     beatSynced: z.boolean(),
   }),
+  scienceExplainerDna: ScienceExplainerDnaSchema.optional(),
+  multiReferenceSynthesis: MultiReferenceSynthesisSchema.optional(),
 });
 export type ExtendedStyleDna = z.infer<typeof ExtendedStyleDnaSchema>;
+
+export const MotionPatternsReportSchema = z.object({
+  schemaVersion: z.literal('1.0'),
+  dnaId: z.string().min(1),
+  dataOrigin: DataOriginSchema,
+  offlineMetricsNote: z.string().min(1),
+  regimesObserved: z.record(z.string(), z.number().int().nonnegative()),
+  avgPoseChange: z.number().nonnegative(),
+  cameraMotion: z.record(
+    z.string(),
+    z.object({
+      count: z.number().int().nonnegative(),
+      avgZoomPct: z.number(),
+      avgPanPxPerSec: z.number(),
+    }),
+  ),
+  recommendedPrimitives: z.array(
+    z.object({
+      id: z.string().min(1),
+      purpose: z.string().min(1),
+      easing: z.string().min(1),
+      durationRangeSec: z.tuple([z.number().positive(), z.number().positive()]),
+    }),
+  ),
+});
+export type MotionPatternsReport = z.infer<typeof MotionPatternsReportSchema>;
+
+export const PacingProfileReportSchema = z.object({
+  schemaVersion: z.literal('1.0'),
+  dnaId: z.string().min(1),
+  dataOrigin: DataOriginSchema,
+  totalDurationSec: z.number().positive(),
+  offlineDetectedShotCount: z.number().int().positive(),
+  offlineAvgShotSec: z.number().positive(),
+  offlineMedianShotSec: z.number().positive(),
+  semanticBeatNote: z.string().min(1),
+  targetShortsPacing: z.object({
+    hookWindowSec: z.tuple([z.number().positive(), z.number().positive()]),
+    beatDurationSec: z.tuple([z.number().positive(), z.number().positive()]),
+    transitionOverlapFrames: z.number().int().nonnegative(),
+    wordsPerMinuteTarget: z.tuple([z.number().int().positive(), z.number().int().positive()]),
+  }),
+});
+export type PacingProfileReport = z.infer<typeof PacingProfileReportSchema>;

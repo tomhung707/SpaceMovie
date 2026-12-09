@@ -36,6 +36,8 @@ export type VisualStageProps = {
   shot: CompiledShot;
   localFrame: number;
   fps: number;
+  width?: number;
+  height?: number;
   stylePack: StylePack;
   visualRegistry: VisualRegistry;
 };

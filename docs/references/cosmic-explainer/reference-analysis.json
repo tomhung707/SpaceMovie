@@ -1,0 +1,174 @@
+{
+  "schemaVersion": "1.0",
+  "analyzerVersion": "1.0.0",
+  "engine": "rea-video",
+  "reaVideoCommit": "c02a5b71758c57a59cab84f9803d0121a201591e",
+  "dataOrigin": "external-reference",
+  "summary": {
+    "schemaVersion": "1.0",
+    "video": {
+      "id": "flat-space-explainer",
+      "sourcePathOrUrl": "flat-space-explainer.mp4",
+      "sha256": "9025a2a0e42844c7adea5eab1d1b173397f9bb8fb0420d9c286a17eaa60e036a",
+      "durationSec": 52,
+      "fps": 24
+    },
+    "shots": [
+      {
+        "shotId": "shot_001",
+        "startSec": 0,
+        "endSec": 27.292,
+        "productionType": "code-motion",
+        "cameraNote": "static (zoom=1%, pan=0.1965px/s)"
+      },
+      {
+        "shotId": "shot_002",
+        "startSec": 27.292,
+        "endSec": 34.542,
+        "productionType": "code-motion",
+        "cameraNote": "static (zoom=-0.51%, pan=0.1959px/s)"
+      },
+      {
+        "shotId": "shot_003",
+        "startSec": 34.542,
+        "endSec": 52,
+        "productionType": "code-motion",
+        "cameraNote": "static (zoom=0.06%, pan=0.0369px/s)"
+      }
+    ],
+    "medianShotDurationSec": 17.458,
+    "reportPath": "D:\\animation-studio\\.cache\\reference\\flat-space-explainer-9025a2a0e428-rea-out\\report.html"
+  },
+  "videoWidth": 1280,
+  "videoHeight": 720,
+  "audioMetrics": {
+    "hasAudio": true,
+    "rmsDbfs": -17.2,
+    "peakDbfs": -1.2,
+    "silenceRatio": 0.002,
+    "voicePresent": true,
+    "musicPresent": true,
+    "sfxCount": 13,
+    "tempoBpm": 94,
+    "beatSyncedEdit": false
+  },
+  "paletteSamples": [
+    "#1B2053",
+    "#282D61",
+    "#3D3D84",
+    "#4571ED",
+    "#5DD3AF",
+    "#615667",
+    "#98B1C5",
+    "#5791DA",
+    "#4E90DD",
+    "#EEE3DB"
+  ],
+  "cameraDistribution": {
+    "static": 3
+  },
+  "captionRegionAnalysis": {
+    "bottomBandActiveShots": 2,
+    "totalShots": 3,
+    "estimatedWordsPerSec": 0
+  },
+  "shotForensics": [
+    {
+      "shotId": "shot_001",
+      "startSec": 0,
+      "endSec": 27.292,
+      "durationSec": 27.292,
+      "transitionIn": "start",
+      "cameraMode": "static",
+      "netZoomPct": 1,
+      "panPxPerSec": 0.1965,
+      "motionRegime": "articulated_action",
+      "poseChange": 0.687,
+      "flatRatio": 0.6482,
+      "edgeDensity": 0.106,
+      "paletteHexes": [
+        "#1B2053",
+        "#282D61",
+        "#3D3D84",
+        "#4571ED",
+        "#5DD3AF",
+        "#615667",
+        "#98B1C5",
+        "#5791DA"
+      ],
+      "drawnHexes": [
+        "#4E90DD",
+        "#EEE3DB",
+        "#F2B34C",
+        "#66637F"
+      ],
+      "bottomOverlayDetected": false
+    },
+    {
+      "shotId": "shot_002",
+      "startSec": 27.292,
+      "endSec": 34.542,
+      "durationSec": 7.25,
+      "transitionIn": "flash",
+      "cameraMode": "static",
+      "netZoomPct": -0.51,
+      "panPxPerSec": 0.1959,
+      "motionRegime": "articulated_action",
+      "poseChange": 0.398,
+      "flatRatio": 0.7725,
+      "edgeDensity": 0.0841,
+      "paletteHexes": [
+        "#FCF1E1",
+        "#EEDBC3",
+        "#1B2154",
+        "#343665",
+        "#F96C61",
+        "#5A5263",
+        "#9A9ABB",
+        "#5772C7"
+      ],
+      "drawnHexes": [
+        "#FAEDDC",
+        "#212457",
+        "#7CA6E9",
+        "#F69257"
+      ],
+      "bottomOverlayDetected": true
+    },
+    {
+      "shotId": "shot_003",
+      "startSec": 34.542,
+      "endSec": 52,
+      "durationSec": 17.458,
+      "transitionIn": "flash",
+      "cameraMode": "static",
+      "netZoomPct": 0.06,
+      "panPxPerSec": 0.0369,
+      "motionRegime": "articulated_action",
+      "poseChange": 0.462,
+      "flatRatio": 0.7179,
+      "edgeDensity": 0.0844,
+      "paletteHexes": [
+        "#1B2053",
+        "#303365",
+        "#6A6A89",
+        "#4D4B6C",
+        "#A78653",
+        "#D1C5C0",
+        "#9193A3"
+      ],
+      "drawnHexes": [
+        "#3CD0AB",
+        "#EEE0D0",
+        "#6D6A87",
+        "#EE7D5A"
+      ],
+      "bottomOverlayDetected": true
+    }
+  ],
+  "rawReportPaths": [
+    "D:\\animation-studio\\.cache\\reference\\flat-space-explainer-9025a2a0e428-rea-out\\report.html",
+    "D:\\animation-studio\\.cache\\reference\\flat-space-explainer-9025a2a0e428-rea-out\\VIDEO.md",
+    "D:\\animation-studio\\.cache\\reference\\flat-space-explainer-9025a2a0e428-rea-out\\breakdown.json"
+  ]
+}

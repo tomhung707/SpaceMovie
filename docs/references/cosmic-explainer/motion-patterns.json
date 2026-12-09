@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "1.0",
+  "dnaId": "cosmic-explainer-dna-v1",
+  "dataOrigin": "external-reference",
+  "offlineMetricsNote": "Optical camera/regime stats measured offline via Rea-video / FFmpeg; conceptual diagram animations refined from visual-semantic review.",
+  "regimesObserved": {
+    "articulated_action": 3
+  },
+  "avgPoseChange": 0.516,
+  "cameraMotion": {
+    "static": {
+      "count": 3,
+      "avgZoomPct": 0.18,
+      "avgPanPxPerSec": 0.143
+    }
+  },
+  "recommendedPrimitives": [
+    {
+      "id": "orbit-revolution",
+      "purpose": "Smooth deterministic angular revolution along elliptical or circular orbital paths",
+      "easing": "linear-continuous",
+      "durationRangeSec": [
+        3,
+        12
+      ]
+    },
+    {
+      "id": "scale-bar-sweep",
+      "purpose": "Progressive bar/ruler expansion with synchronized numeric counter interpolation",
+      "easing": "cubic-out",
+      "durationRangeSec": [
+        0.8,
+        2.5
+      ]
+    },
+    {
+      "id": "photon-stream",
+      "purpose": "Travel-time pulse dots flowing along distance vector between source and target",
+      "easing": "linear-pulse",
+      "durationRangeSec": [
+        2,
+        6
+      ]
+    },
+    {
+      "id": "callout-reveal",
+      "purpose": "Crisp leader-line draw + fade-slide badge pop entering key physics labels",
+      "easing": "ease-out-back-subtle",
+      "durationRangeSec": [
+        0.35,
+        0.9
+      ]
+    },
+    {
+      "id": "tangent-escape",
+      "purpose": "Straight-line inertial departure once centripetal orbital constraint is removed",
+      "easing": "linear-inertial",
+      "durationRangeSec": [
+        1.5,
+        4.5
+      ]
+    }
+  ]
+}

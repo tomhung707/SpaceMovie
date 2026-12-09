@@ -57,6 +57,7 @@ export const StyleDnaSchema = z.object({
   evidenceTiers: z
     .object({
       measured: z.array(z.string()),
+      visualSemanticReview: z.array(z.string()).optional(),
       inferred: z.array(z.string()),
       humanApproved: z.array(z.string()),
     })

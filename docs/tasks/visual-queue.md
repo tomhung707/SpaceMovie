@@ -1,22 +1,49 @@
-# Task Queue — Codex A (`worker/visual`, `D:\studio-visual`) — Phase 7 Polish: Scenery Backdrop & Embedded Window Wall
+# Task Queue — Codex A (`worker/visual`, `D:\studio-visual`) — Phase 8: `cosmic-explainer-v1` Visual Engine & Style Explorer
 
 ## Owned Directories (ONLY Edit These)
 `src/visual/`, `src/explorer/`, `explorer.html`, `vite.explorer.config.ts`, `assets/visual.registry.json`, `tests/visual/`
 
-## Scope & Strict Ownership
-- Read `src/visual/hd2d/frame.ts`, `src/visual/hd2d/scenery.ts`, `src/visual/hd2d/blocks.ts`, `projects/tomhung-ep01-last-guest/film.json` (`29` V2 shots), and `tests/visual/ep01-visual.test.ts`.
-- Do NOT edit `contracts/`, `src/compiler/`, `src/composition/`, `src/render/`, `src/story/`, `src/audio/`, `projects/`, or `assets/audio.registry.json`.
-- **ZERO legacy regression:** Keep Phase 5 / Phase 6A / V1 (`shot.editing` undefined) frames 100% identical! Only apply the V2 scenery fixes when `shot.editing` is defined (or for `window` framing in V2 `inn` shots).
+## Strict Boundaries & Reference Context
+- Read `docs/SPACE_EXPLAINER_BIBLE.md`, `skills/space-explainer-style/SKILL.md`, `docs/references/cosmic-explainer/cosmic-explainer-v1.stylepack.json`, `contracts/brief.schema.ts` (`CosmicSceneSpecSchema`), `contracts/style.schema.ts` (`renderer: 'svg-cosmic'`), `contracts/registry.schema.ts`, `src/visual/VisualStage.tsx`, and `src/explorer/StyleExplorerApp.tsx`.
+- Do NOT edit `contracts/`, `src/compiler/`, `src/composition/`, `src/render/`, `src/reference/`, `src/audio/`, `docs/`, `skills/`, or `assets/audio.registry.json`.
+- **100% Originality Rule:** ZERO copying of external mascots (no circular single-eye yellow mascot), zero copying of Lemo-Opuscar assets/scripts/CC BY-NC docs. Use the original deep-space palette (`#0E1438` sky, `#070B1E` ink, `#182254` ground, `#F5A623` solar amber, `#4CC9F0` orbital cyan, `#8FA3CC` muted) and an original geometric diamond/hex telemetry probe (`guide-probe-v1`) if `showGuideProbe` is true.
+- **ZERO Regression:** Keep `stickman-original-v1`, `flat-cartoon-v1`, `paper-cutout-v1`, and `cinematic-pixel-v1` (plus TomHưng EP01) 100% intact.
 
-## Task — Fix V2 Porch Horizon Void (`s04`) & Embedded Inn Window (`s14`)
-1. **Extend `porchDoor` backdrop in `src/visual/hd2d/frame.ts` (for `shot.editing`):**
-   - In `s04` (`ots` at the porch doorway), the camera angles right and exposes an empty flat void past `x > +2.8`. Extend the rain-darkened inn timber facade + stone foundation farther right (`x: +3.85..+6.8`), add a dark angled side fence/hedge or dark fir silhouettes (`z: -1.8..+0.4`) so `s04` shows cohesive dark village architecture and rain foliage instead of empty sky/ground void.
-2. **Frame placed `window` inside a real interior timber wall (`kind === 'inn'` when a `window` prop exists, e.g., `s14`):**
-   - When `kind === 'inn'` and `props.find(({ asset }) => asset.kind === 'window')` matches (e.g., `s14`), build surrounding dark interior inn wall panels to the left, right, below (wainscot), and above the window frame relative to the `window` prop position — leaving the window pane opening clear so `mysterious` outside in rain remains clearly visible through the glass!
-   - Never leave dark window glass floating over wooden floorboards.
-3. **Update Visual Checks & Render Scenery Verification Sheet (`tests/visual/`):**
-   - Update `tests/visual/ep01-visual.test.ts` only if any assertion depended on removed floating props in `s05`/`s07`/`s10`/`s15`/`s24`, keeping all 29-shot dark window / contact / foot-plant checks green.
-   - Add assertion in `tests/visual/cinematic-editing.test.ts` confirming `s04` porch extension blocks and `s14` window wall surround geometry are generated without shifting character/window anchors.
-   - Render `out/tomhung-ep01-last-guest/ab-phase7/visual-v2-scenery-check.png` showing `s04, s05, s07, s09, s10, s14, s15, s24, s27` (`3x3` at `960x540` cells) via Playwright/Chrome ANGLE WebGL.
+## Tasks
+1. **Create Original `cosmic-explainer-v1` StylePack (`src/visual/styles/cosmic-explainer-v1/style.ts`):**
+   - Match `docs/references/cosmic-explainer/cosmic-explainer-v1.stylepack.json` (`id: 'cosmic-explainer-v1'`, `dimension: '2d'`, `renderer: 'svg-cosmic'`, `license: 'ORIGINAL-INTERNAL'`, `compatibleRigs: ['cosmic-vector-v1', 'stickman-v1']`).
+   - Register in `src/visual/styles/index.ts` (included in `listStylePacks()` and `listStylePacks('2d')` and `listStylePacks('all')`).
+2. **Build `src/visual/cosmic/CosmicExplainerStage.tsx` (with modular helpers under `src/visual/cosmic/`):**
+   - Pure deterministic function of `(shot.seed, localFrame, shot.localDurationFrames, fps, width, height)` — ZERO `Math.random()`, ZERO wall-clock timers.
+   - Support BOTH `1080x1920` (9:16 Shorts) and `1920x1080` (16:9 Landscape) cleanly:
+     - Layered seeded starfield + subtle twinkling 4-point diamond stars + subtle concentric atmosphere glow.
+     - Implement all 8 declarative `shot.cosmicScene?.template` layouts:
+       1. `starfield-hook` — Dramatic glowing star/planet state flip + pulsing warning halo + hero headline + metric badge.
+       2. `scale-compare` — Dual proportion spheres/ratio bars + `compareRatio` factor badge + ticked comparison ruler.
+       3. `orbit-diagram` — Sun/planet orbital rings, moving bodies along elliptical/circular phase arcs, tangent velocity escape arrow / vector callout.
+       4. `light-travel` — Emitter star -> planet distance beam with traveling dotted photon pulses + interpolated elapsed timer (`metricValue` / `metricUnit`).
+       5. `gravity-well` — Warped concentric spacetime grid mesh + gravity dip / wave release ring.
+       6. `cutaway-layers` — Planet crust/mantle/subsurface thermal pockets cutaway with clean radial callout leader lines.
+       7. `timeline-sweep` — Horizontal progressive milestone bar animating cleanly across stages/bodies with highlighted active marker.
+       8. `fact-callout` — Bold oversized numeric readout centerpiece + crisp sublabel badge + optional original `guide-probe-v1` telemetry sweep.
+     - Also provide a clean fallback rendering when `shot.cosmicScene` is omitted (mapping `shot.background`, `shot.motion`, `shot.camera`) so benchmark/legacy shots render cleanly in `cosmic-explainer-v1`.
+     - Keep all headlines/metrics inside `9:16` (`y <= 1420`) and `16:9` subtitle-safe bounds.
+3. **Wire `VisualStage.tsx` & Motion Contacts:**
+   - In `src/visual/VisualStage.tsx`: if `stylePack.renderer === 'svg-cosmic'`, delegate cleanly to `<CosmicExplainerStage shot={shot} localFrame={localFrame} fps={fps} width={width ?? 1080} height={height ?? 1920} stylePack={stylePack} />`.
+   - In `src/visual/motions/contacts.ts`: preserve existing behavior AND handle cosmic motions (`orbit`, `scale-reveal`, `pulse-callout`, `trajectory`) safely (returning deterministic contact events like `cosmic-pop` or `cosmic-scale-ping` or empty when desired without throwing on `spriteContacts`).
+4. **Register Assets in `assets/visual.registry.json`:**
+   - Add `styles`: `cosmic-explainer-v1` (`renderer: 'svg-cosmic'`, `dimension: '2d'`, `license: 'ORIGINAL-INTERNAL'`).
+   - Add `rigs`: `cosmic-vector-v1` (`rigType: 'flat-vector-diagram'`, `license: 'ORIGINAL-INTERNAL'`).
+   - Add `characters`: `cosmic-probe` (`rigId: 'cosmic-vector-v1'`, `license: 'ORIGINAL-INTERNAL'`).
+   - Add `backgrounds`: `deep-space`, `solar-orbit`, `planetary-scale`, `gravity-grid` (`supportedDimensions: ['2d']`, `compatibleRigs: ['cosmic-vector-v1', 'stickman-v1']`).
+   - Add `motions`: `orbit`, `scale-reveal`, `pulse-callout`, `trajectory` (`compatibleRigs: ['cosmic-vector-v1', 'stickman-v1']`, `emitsContacts` matching registered SFX or empty).
+   - Add/extend expressions compatibility cleanly if needed (`neutral`, `focused`, `surprised` already exist — add `'cosmic-vector-v1'` to their `compatibleRigs`!).
+5. **Integrate into Style Explorer (`src/explorer/`):**
+   - Add curated sample shots for `cosmic-explainer-v1` (e.g., `starfield-hook`, `scale-compare`, `light-travel`, `orbit-diagram`, `timeline-sweep`) that load automatically when switching to `cosmic-explainer-v1` in `StyleExplorerApp.tsx`.
+   - Support switching aspect ratio (`9:16` ↔ `16:9`), switching cosmic diagram templates/motions, previewing palette/captions, and exporting `StylePack` JSON using the shared `Film` + `VisualStage` runtime.
+6. **Tests & Verification (`tests/visual/cosmic-explainer.test.ts`):**
+   - Test `VisualRegistrySchema` & `StylePackSchema` parse cleanly.
+   - Test `<CosmicExplainerStage>` renders cleanly in SSR/React (`renderToStaticMarkup`) for all 8 templates in BOTH `1080x1920` and `1920x1080` and produces deterministic SVG markup across non-sequential frame seeks.
+   - Test `listStylePacks` includes `cosmic-explainer-v1` while legacy styles + EP01 remain green.
    - Run `npm.cmd run typecheck`, `node --test tests/visual/*.test.ts`, and `npm.cmd run explorer:build`.
-   - Keep `out/` and `.cache/` untracked; commit cleanly on `worker/visual`.
+   - Keep `.cache/`, `out/`, and rendered media untracked; commit cleanly on `worker/visual`.
