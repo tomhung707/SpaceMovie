@@ -185,13 +185,13 @@ export const CaptionLayer: React.FC<CaptionLayerProps> = ({
     <div
       style={{
         position: 'absolute',
-        left: isLandscape ? 160 : 90,
-        right: isLandscape ? 160 : 90,
-        bottom: isLandscape ? 64 : 285,
+        left: isLandscape ? 160 : 72,
+        right: isLandscape ? 160 : 156,
+        bottom: isLandscape ? 64 : 295,
         display: 'flex',
         flexWrap: 'wrap',
         justifyContent: 'center',
-        gap: isLandscape ? 12 : 16,
+        gap: isLandscape ? 12 : 14,
         textAlign: 'center',
         fontFamily: style.fontFamily,
         fontSize: style.fontSize,

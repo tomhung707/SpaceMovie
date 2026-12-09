@@ -173,14 +173,45 @@ export const CosmicSceneSpecSchema = z.object({
     'orbit-diagram',
     'light-travel',
     'gravity-well',
+    'reflected-sunlight',
     'cutaway-layers',
+    'hydrothermal-ecosystem',
     'timeline-sweep',
     'fact-callout',
   ]),
+  layout: z
+    .enum([
+      'boxed-legacy',
+      'full-bleed-hero',
+      'vertical-flow',
+      'split-comparison',
+      'immersive-diagram',
+      'cinematic-data',
+    ])
+    .optional(),
   headline: z.string().min(1).max(80).optional(),
   sublabel: z.string().min(1).max(120).optional(),
   metricValue: z.string().min(1).max(32).optional(),
   metricUnit: z.string().min(1).max(40).optional(),
+  notToScaleLabel: z.string().min(1).max(64).optional(),
+  continuity: z
+    .object({
+      persistBodyId: z.string().min(1).optional(),
+      transitionMotion: z.enum(['cut', 'zoom-in', 'zoom-out', 'pan-down', 'morph']).optional(),
+      focusTarget: z.string().min(1).optional(),
+    })
+    .optional(),
+  annotations: z
+    .array(
+      z.object({
+        label: z.string().min(1).max(64),
+        value: z.string().min(1).max(32).optional(),
+        position: z.enum(['top', 'mid-left', 'mid-right', 'bottom']).optional(),
+      }),
+    )
+    .max(4)
+    .optional(),
+  claimIds: z.array(z.string().min(1)).optional(),
   highlightColor: HexColorSchema.optional(),
   accentColor: HexColorSchema.optional(),
   bodies: z.array(CosmicBodySpecSchema).max(8).optional(),

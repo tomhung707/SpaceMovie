@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-pilot-sun-vanish",
+  "verifiedAt": "2026-12-09",
+  "sources": [
+    {
+      "id": "SRC-NASA-SUN",
+      "publisher": "NASA Science",
+      "title": "Sun Facts",
+      "url": "https://science.nasa.gov/sun/facts/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Sun average distance from Earth ~149.6 million km (1 AU)",
+        "Sun diameter ~1.39 million km (~109 times Earth diameter)",
+        "Sun as primary radiative light and heat source for Solar System"
+      ]
+    },
+    {
+      "id": "SRC-NASA-EARTH",
+      "publisher": "NASA Science",
+      "title": "Earth Facts",
+      "url": "https://science.nasa.gov/earth/facts/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Sunlight travel time from Sun to Earth ~8 minutes 20 seconds on average",
+        "Earth diameter ~12,742 km and average orbital distance 149.6 million km"
+      ]
+    },
+    {
+      "id": "SRC-NASA-EARTHFACT",
+      "publisher": "NASA NSSDC",
+      "title": "Earth Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Mean orbital velocity of Earth around Sun: 29.78 km/s",
+        "Equatorial radius / volumetric dimensions"
+      ]
+    },
+    {
+      "id": "SRC-NASA-MOON",
+      "publisher": "NASA Science",
+      "title": "Lunar Phases and Eclipses",
+      "url": "https://science.nasa.gov/moon/lunar-phases-and-eclipses/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "The Moon does not generate its own visible light; moonlight is reflected sunlight"
+      ]
+    },
+    {
+      "id": "SRC-LIGO-GW",
+      "publisher": "LIGO Caltech",
+      "title": "What are Gravitational Waves?",
+      "url": "https://www.ligo.caltech.edu/page/what-are-gw",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Changes in spacetime curvature / gravitational waves propagate at the speed of light c (~299,792 km/s), not instantaneously"
+      ]
+    },
+    {
+      "id": "SRC-NOAA-VENTS",
+      "publisher": "NOAA National Ocean Service",
+      "title": "What is a hydrothermal vent?",
+      "url": "https://oceanservice.noaa.gov/facts/vents.html",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Deep ocean hydrothermal vents release superheated mineral-rich fluids heated by subsurface geothermal activity"
+      ]
+    },
+    {
+      "id": "SRC-NOAA-CHEMO",
+      "publisher": "NOAA National Ocean Service",
+      "title": "What is the difference between photosynthesis and chemosynthesis?",
+      "url": "https://oceanservice.noaa.gov/facts/chemosynthesis.html",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Chemosynthetic bacteria use chemical energy from vent minerals (such as hydrogen sulfide) instead of sunlight to support deep-sea ecosystems"
+      ]
+    }
+  ]
+}

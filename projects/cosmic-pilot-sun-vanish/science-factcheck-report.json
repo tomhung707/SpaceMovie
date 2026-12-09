@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-pilot-sun-vanish",
+  "auditedAt": "2026-12-09",
+  "overallFactCheckStatus": "VERIFIED",
+  "totalClaims": 9,
+  "verifiedClaims": 9,
+  "unsourcedQuantitativeClaims": 0,
+  "claimCoveragePct": 100,
+  "thoughtExperimentsExplicitlyLabeled": true,
+  "v1ToV2Corrections": [
+    {
+      "issueInV1": "V1 shot s01_hook did not state clearly enough that the instantaneous vanishing of the Sun is a hypothetical simulation.",
+      "fixInV2": "CL-01 and s01_hook explicitly frame the premise as a simulation ('Giả định mô phỏng') paired with clear HUD tag."
+    },
+    {
+      "issueInV1": "V1 s05_tangent_escape stated Earth flies off without explicitly stating the simplified two-body assumption.",
+      "fixInV2": "CL-05 and s04_tangent_escape clarify the simplified model neglecting minor planetary perturbations and show Earth's ~29,78 km/s tangent vector."
+    },
+    {
+      "issueInV1": "V1 s06_moon_scale claimed the Moon vanishes without showing the Moon geometrically, using a Sun-vs-Earth scale card instead.",
+      "fixInV2": "Created dedicated template 'reflected-sunlight' (s05_moon_reflected) rendering Sun, Earth, and Moon visibly remaining in shadow once reflected rays stop."
+    },
+    {
+      "issueInV1": "V1 s07_freeze_timeline and s09_deep_life used unsourced numbers (-73°C in 1 year, <0°C in 1 week, +350°C universal plume temperature, 'millions of years' survival claim).",
+      "fixInV2": "Removed unsourced numeric projections; reframed thermal cooling qualitatively in s06_surface_freeze and anchored chemosynthesis strictly to verified NOAA hydrothermal facts in s08_hydrothermal_life."
+    },
+    {
+      "issueInV1": "Diagrams in V1 did not visibly display a non-to-scale disclaimer when distances and planet sizes were schematic.",
+      "fixInV2": "Added cosmicScene.notToScaleLabel ('Minh họa không theo tỉ lệ') to schematic shots (s02, s03, s04, s05, s06, s08)."
+    }
+  ]
+}

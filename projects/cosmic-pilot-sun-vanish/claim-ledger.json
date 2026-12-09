@@ -1,0 +1,114 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-pilot-sun-vanish",
+  "claims": [
+    {
+      "id": "CL-01",
+      "statement": "Sự kiện Mặt Trời đột ngột biến mất ngay lập tức là một giả định mô phỏng (thought experiment) nhằm minh họa cơ chế ánh sáng và lực hấp dẫn, không phải hiện tượng vật lý có thể xảy ra.",
+      "category": "thought-experiment-premise",
+      "sourceIds": ["SRC-LIGO-GW"],
+      "sourceUrls": ["https://www.ligo.caltech.edu/page/what-are-gw"],
+      "applicabilityConditions": "Kịch bản giả tưởng vật lý; bảo toàn năng lượng/khối lượng trong thực tế không cho phép Mặt Trời tự triệt tiêu tức thời.",
+      "confidence": "certain-framing",
+      "shotIds": ["s01_hook", "s09_payoff"]
+    },
+    {
+      "id": "CL-02",
+      "statement": "Ánh sáng từ Mặt Trời đi qua khoảng cách trung bình ~149,6 triệu km đến Trái Đất trong thời gian trung bình khoảng 8 phút 20 giây (~499 giây).",
+      "category": "scientific-fact",
+      "sourceIds": ["SRC-NASA-SUN", "SRC-NASA-EARTH"],
+      "sourceUrls": [
+        "https://science.nasa.gov/sun/facts/",
+        "https://science.nasa.gov/earth/facts/"
+      ],
+      "applicabilityConditions": "Giá trị trung bình tại 1 đơn vị thiên văn (AU); dao động nhẹ theo vị trí cận nhật/viễn nhật trên quỹ đạo elip.",
+      "confidence": "high",
+      "shotIds": ["s01_hook", "s02_light_delay", "s09_payoff"]
+    },
+    {
+      "id": "CL-03",
+      "statement": "Đường kính Mặt Trời (~1,39 triệu km) lớn gấp khoảng 109 lần đường kính Trái Đất (~12.742 km).",
+      "category": "scientific-fact",
+      "sourceIds": ["SRC-NASA-SUN", "SRC-NASA-EARTH"],
+      "sourceUrls": [
+        "https://science.nasa.gov/sun/facts/",
+        "https://science.nasa.gov/earth/facts/"
+      ],
+      "applicabilityConditions": "So sánh kích thước hình học theo đường kính trung bình; sơ đồ hành trình sáng không thể vẽ đồng thời theo đúng tỉ lệ 1:1 khoảng cách/bán kính.",
+      "confidence": "high",
+      "shotIds": ["s02_light_delay", "s07_scale_context"]
+    },
+    {
+      "id": "CL-04",
+      "statement": "Theo Thuyết Tương đối rộng và quan sát LIGO, sự thay đổi của trường hấp dẫn không truyền đi tức thời mà lan truyền với tốc độ ánh sáng trong chân không (c).",
+      "category": "scientific-fact",
+      "sourceIds": ["SRC-LIGO-GW"],
+      "sourceUrls": ["https://www.ligo.caltech.edu/page/what-are-gw"],
+      "applicabilityConditions": "Áp dụng trong phạm vi giả định mô phỏng khi nguồn khối lượng trung tâm bị loại bỏ; tín hiệu hấp dẫn và ánh sáng tới Trái Đất cùng thời điểm.",
+      "confidence": "high",
+      "shotIds": ["s03_gravity_wave"]
+    },
+    {
+      "id": "CL-05",
+      "statement": "Trong mô hình hai vật thể đơn giản (bỏ qua lực hấp dẫn yếu hơn từ các hành tinh khác), khi lực hướng tâm từ Mặt Trời chấm dứt, Trái Đất tiếp tục chuyển động theo phương tiếp tuyến với tốc độ quỹ đạo trung bình ~29,78 km/s.",
+      "category": "simplified-model",
+      "sourceIds": ["SRC-NASA-EARTHFACT", "SRC-LIGO-GW"],
+      "sourceUrls": [
+        "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+        "https://www.ligo.caltech.edu/page/what-are-gw"
+      ],
+      "applicabilityConditions": "Mô hình quán tính hai vật thể lý tưởng hóa, bỏ qua nhiễu loạn hấp dẫn từ Sao Mộc và các hành tinh khác trong Hệ Mặt Trời.",
+      "confidence": "high",
+      "shotIds": ["s04_tangent_escape"]
+    },
+    {
+      "id": "CL-06",
+      "statement": "Mặt Trăng không biến mất về mặt vật lý; nó chỉ tối đi đối với người quan sát vì Mặt Trăng không tự phát sáng mà phản xạ ánh sáng Mặt Trời.",
+      "category": "scientific-fact",
+      "sourceIds": ["SRC-NASA-MOON"],
+      "sourceUrls": ["https://science.nasa.gov/moon/lunar-phases-and-eclipses/"],
+      "applicabilityConditions": "Ánh sáng nhìn thấy phản chiếu từ bề mặt Mặt Trăng giảm dần sau khi ánh sáng Mặt Trời ngừng chiếu tới.",
+      "confidence": "high",
+      "shotIds": ["s05_moon_reflected"]
+    },
+    {
+      "id": "CL-07",
+      "statement": "Khi mất nguồn bức xạ từ Mặt Trời, bề mặt Trái Đất nguội dần theo thời gian do mất cân bằng bức xạ và lớp băng hình thành trên bề mặt đại dương có tác dụng cách nhiệt cho tầng nước sâu bên dưới.",
+      "category": "scientific-fact",
+      "sourceIds": ["SRC-NASA-SUN", "SRC-NASA-EARTH"],
+      "sourceUrls": [
+        "https://science.nasa.gov/sun/facts/",
+        "https://science.nasa.gov/earth/facts/"
+      ],
+      "applicabilityConditions": "Phiên bản V2 loại bỏ các con số nhiệt độ cụ thể (-73°C, <0°C sau 1 tuần/1 năm) chưa được trích dẫn từ nghiên cứu khí hậu học trực tiếp.",
+      "confidence": "high",
+      "shotIds": ["s06_surface_freeze", "s07_scale_context"]
+    },
+    {
+      "id": "CL-08",
+      "statement": "Hệ sinh thái quanh miệng phun thủy nhiệt dưới đáy đại dương tồn tại hoàn toàn không cần ánh nắng nhờ vi khuẩn hóa tổng hợp sử dụng năng lượng hóa học từ chất khoáng và nhiệt địa chất trong vỏ Trái Đất.",
+      "category": "scientific-fact",
+      "sourceIds": ["SRC-NOAA-VENTS", "SRC-NOAA-CHEMO"],
+      "sourceUrls": [
+        "https://oceanservice.noaa.gov/facts/vents.html",
+        "https://oceanservice.noaa.gov/facts/chemosynthesis.html"
+      ],
+      "applicabilityConditions": "Phiên bản V2 bỏ dự đoán cụ thể \"hàng triệu năm\" sinh tồn giả định sau sự kiện để chỉ trình bày cơ chế hóa tổng hợp đã xác thực từ NOAA.",
+      "confidence": "high",
+      "shotIds": ["s08_hydrothermal_life"]
+    },
+    {
+      "id": "CL-09",
+      "statement": "Mọi ánh sáng trực tiếp và ánh trăng phản chiếu đến mắt người đều phụ thuộc vào sự tồn tại liên tục và khoảng cách hữu hạn của Mặt Trời.",
+      "category": "scientific-fact",
+      "sourceIds": ["SRC-NASA-SUN", "SRC-NASA-MOON"],
+      "sourceUrls": [
+        "https://science.nasa.gov/sun/facts/",
+        "https://science.nasa.gov/moon/lunar-phases-and-eclipses/"
+      ],
+      "applicabilityConditions": "Kết luận tổng hợp của thí nghiệm tư duy theo chuỗi nguyên nhân - kết quả.",
+      "confidence": "high",
+      "shotIds": ["s09_payoff"]
+    }
+  ]
+}

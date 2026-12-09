@@ -214,9 +214,9 @@ export const Film: React.FC<FilmProps> = ({
         <div
           style={{
             position: 'absolute',
-            bottom: 135,
-            left: 95,
-            right: 95,
+            bottom: timeline.width < timeline.height ? 145 : 44,
+            left: timeline.width < timeline.height ? 72 : 95,
+            right: timeline.width < timeline.height ? 156 : 95,
             height: 9,
             borderRadius: 8,
             background: muted,
