@@ -140,3 +140,9 @@ button.primary:hover { background: #ddffab; }
 @media (max-width: 365px) {
   .explorer-header { grid-template-columns: 1fr; grid-template-areas: "heading" "actions" "status"; row-gap: .4rem; }
 }
+
+.motion-specimens { margin: 1rem 0; border: 1px solid var(--stroke); border-radius: .5rem; padding: .65rem; }
+.motion-specimens summary { cursor: pointer; margin: .15rem .15rem .55rem; }
+.motion-specimens svg { display: block; }
+.motion-specimens [role="button"]:focus-visible { outline: none; }
+.motion-specimens [role="button"]:focus-visible > rect { stroke: #ffc36e; stroke-width: 3px; }

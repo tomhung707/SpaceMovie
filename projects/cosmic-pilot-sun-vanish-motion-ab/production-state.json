@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-pilot-sun-vanish-motion-ab",
+  "status": "awaiting-approval",
+  "updatedAt": "2026-12-09T19:23:38.920Z",
+  "heartbeatAt": "2026-12-09T19:23:38.920Z",
+  "lastError": null,
+  "stages": {
+    "compile": {
+      "status": "completed",
+      "inputHash": "75119ad66bdfa809d583b01755aa1cf631ffb0aa7c0d7aaba36871bcd6418ed6",
+      "completedAt": "2026-12-09T19:22:58.160Z",
+      "wallMs": 28,
+      "cacheStatus": "miss",
+      "outputs": [
+        "projects/cosmic-pilot-sun-vanish-motion-ab/storyboard.json",
+        "projects/cosmic-pilot-sun-vanish-motion-ab/timeline.json"
+      ]
+    },
+    "mix": {
+      "status": "completed",
+      "inputHash": "75119ad66bdfa809d583b01755aa1cf631ffb0aa7c0d7aaba36871bcd6418ed6",
+      "completedAt": "2026-12-09T19:23:01.117Z",
+      "wallMs": 2954,
+      "cacheStatus": "miss",
+      "outputs": [
+        "public/audio/cosmic-pilot-sun-vanish-motion-ab/master.wav",
+        "out/cosmic-pilot-motion-ab/master-audio.m4a",
+        "out/cosmic-pilot-motion-ab/mix-report.json",
+        "out/cosmic-pilot-motion-ab/render-props.json",
+        "out/cosmic-pilot-motion-ab/subtitles.srt"
+      ]
+    },
+    "qa": {
+      "status": "completed",
+      "inputHash": "39717471577db838ea1dba1bac7affa274aedd855ee803190df7fe6a485a1dc9",
+      "completedAt": "2026-12-09T19:23:01.896Z",
+      "wallMs": 16,
+      "cacheStatus": "miss",
+      "outputs": [
+        "projects/cosmic-pilot-sun-vanish-motion-ab/qa-report.json",
+        "projects/cosmic-pilot-sun-vanish-motion-ab/pacing-report.json"
+      ]
+    },
+    "preview": {
+      "status": "completed",
+      "inputHash": "e569422c57d5290200deb76b106530263a653235815ba1a283ad3d8371d75d08",
+      "completedAt": "2026-12-09T19:23:38.315Z",
+      "wallMs": 35688,
+      "cacheStatus": "miss",
+      "outputs": [
+        "out/cosmic-pilot-motion-ab/preview.mp4"
+      ]
+    },
+    "contact-sheet": {
+      "status": "completed",
+      "inputHash": "a52c257da2bc595d5bc74fb9902a3a71bb3d6958c0ff257eb90b3e78be1f8dc8",
+      "completedAt": "2026-12-09T19:23:38.920Z",
+      "wallMs": 599,
+      "cacheStatus": "miss",
+      "outputs": [
+        "out/cosmic-pilot-motion-ab/contact-sheet.webp"
+      ]
+    }
+  },
+  "approval": {
+    "status": "pending",
+    "approvedBy": null,
+    "approvedAt": null,
+    "previewHash": null,
+    "briefHash": null,
+    "runtimeVersion": null,
+    "notes": "Awaiting human review of preview video."
+  }
+}

@@ -1,0 +1,549 @@
+{
+  "schemaVersion": "2.0",
+  "briefId": "cosmic-motion-canary",
+  "title": "Phase 10B Motion Canary",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "seed": 108,
+  "style": "cosmic-motion-v1",
+  "timingSource": "synthetic",
+  "captionStyle": {
+    "fontFamily": "Segoe UI, Arial, sans-serif",
+    "fontSize": 52,
+    "color": "#FFF6E8",
+    "highlight": "#FFB703",
+    "outline": "#061821",
+    "outlineWidth": 7
+  },
+  "captionMode": "off",
+  "showProgressBar": false,
+  "showTitleBanner": false,
+  "motionTimeline": {
+    "runtimeVersion": "cosmic-motion-1.0.0",
+    "layers": [
+      {
+        "id": "stars",
+        "depth": 0.15,
+        "opacity": 1
+      },
+      {
+        "id": "nebula",
+        "depth": 0.42,
+        "opacity": 0.9
+      },
+      {
+        "id": "world",
+        "depth": 1,
+        "opacity": 1
+      },
+      {
+        "id": "foreground",
+        "depth": 1.35,
+        "opacity": 0.9
+      }
+    ],
+    "sharedObjects": [
+      {
+        "id": "earth-hero",
+        "kind": "earth",
+        "label": "Trái Đất",
+        "layerId": "world",
+        "position": {
+          "x": 540,
+          "y": 900
+        },
+        "pivot": {
+          "x": 0,
+          "y": 0
+        },
+        "anchor": {
+          "x": 0,
+          "y": 0
+        },
+        "baseRadius": 175,
+        "rotationDeg": 0,
+        "scale": 1,
+        "opacity": 1,
+        "breathing": {
+          "amplitude": 0.02,
+          "periodSec": 5
+        }
+      },
+      {
+        "id": "sun-target",
+        "kind": "sun",
+        "label": "Mặt Trời",
+        "layerId": "world",
+        "position": {
+          "x": 1440,
+          "y": 620
+        },
+        "pivot": {
+          "x": 0,
+          "y": 0
+        },
+        "anchor": {
+          "x": 0,
+          "y": 0
+        },
+        "baseRadius": 225,
+        "rotationDeg": 0,
+        "scale": 1,
+        "opacity": 1,
+        "breathing": {
+          "amplitude": 0.025,
+          "periodSec": 4
+        }
+      },
+      {
+        "id": "guide-probe",
+        "kind": "guide-probe-v1",
+        "layerId": "foreground",
+        "position": {
+          "x": 310,
+          "y": 1140
+        },
+        "pivot": {
+          "x": 0,
+          "y": 0
+        },
+        "anchor": {
+          "x": 0,
+          "y": 0
+        },
+        "baseRadius": 54,
+        "rotationDeg": 0,
+        "scale": 1,
+        "opacity": 1,
+        "secondaryLag": {
+          "amplitudePx": 10,
+          "frequencyHz": 1.4,
+          "damping": 4.5
+        },
+        "probeStates": [
+          {
+            "frame": 0,
+            "pose": "fly",
+            "lookAtObjectId": "earth-hero",
+            "thrust": 0.85
+          },
+          {
+            "frame": 42,
+            "pose": "inspect",
+            "lookAtObjectId": "earth-hero",
+            "thrust": 0.35
+          },
+          {
+            "frame": 88,
+            "pose": "look",
+            "lookAtObjectId": "sun-target",
+            "thrust": 0.6
+          },
+          {
+            "frame": 124,
+            "pose": "react",
+            "lookAtObjectId": "sun-target",
+            "thrust": 0.75,
+            "squash": 0.12
+          }
+        ]
+      }
+    ],
+    "cameraTrack": [],
+    "globalEvents": []
+  },
+  "shots": [
+    {
+      "id": "c01_track_and_metric",
+      "index": 0,
+      "narrativePurpose": "Demonstrate multi-layer parallax, smooth camera target retargeting, kinetic title, animated counter, and leader callout",
+      "durationFrames": 105,
+      "durationSource": "brief-manual",
+      "padStartFrames": 0,
+      "padEndFrames": 0,
+      "background": "deep-space",
+      "character": "guide-probe-v1",
+      "motion": "orbit",
+      "expression": "focused",
+      "camera": "wide",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "motionScene": {
+        "sceneGroupId": "canary-main",
+        "objects": [
+          {
+            "id": "fg-dust",
+            "kind": "particle-field",
+            "layerId": "foreground",
+            "position": {
+              "x": 540,
+              "y": 920
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 460,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "metadata": {
+              "particleCount": 42,
+              "particleMode": "ambient-drift"
+            }
+          },
+          {
+            "id": "guide-probe",
+            "kind": "guide-probe-v1",
+            "layerId": "foreground",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 90,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 280,
+                  "y": 1160
+                },
+                {
+                  "frame": 50,
+                  "x": 420,
+                  "y": 1050,
+                  "easing": "ease-in-out"
+                },
+                {
+                  "frame": 104,
+                  "x": 760,
+                  "y": 890,
+                  "easing": "monotone"
+                }
+              ]
+            }
+          }
+        ],
+        "cameraTrack": [
+          {
+            "frame": 0,
+            "zoom": 1.48,
+            "zoomSpace": "log",
+            "rotationDeg": 0,
+            "targetObjectId": "earth-hero",
+            "easing": "ease-in-out"
+          },
+          {
+            "frame": 45,
+            "zoom": 1.18,
+            "zoomSpace": "log",
+            "rotationDeg": 0,
+            "targetObjectId": "guide-probe",
+            "targetOffset": {
+              "x": 40,
+              "y": -110
+            },
+            "easing": "ease-in-out"
+          },
+          {
+            "frame": 104,
+            "zoom": 0.96,
+            "zoomSpace": "log",
+            "rotationDeg": 0,
+            "targetObjectId": "sun-target",
+            "easing": "ease-in-out"
+          }
+        ],
+        "textCues": [
+          {
+            "id": "canary-title",
+            "text": "CHUYỂN ĐỘNG VŨ TRỤ",
+            "subtext": "Camera retarget · Parallax đa lớp",
+            "role": "title",
+            "startFrame": 0,
+            "endFrame": 96,
+            "space": "screen",
+            "x": 540,
+            "y": 240,
+            "align": "middle",
+            "fontSize": 58,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "canary-earth-label",
+            "text": "Trái Đất",
+            "role": "callout",
+            "startFrame": 12,
+            "endFrame": 76,
+            "space": "world-anchored",
+            "anchorObjectId": "earth-hero",
+            "x": 110,
+            "y": -230,
+            "align": "start",
+            "fontSize": 36,
+            "animation": "clip-wipe",
+            "leaderLine": {
+              "enabled": true,
+              "style": "solid-elbow",
+              "targetOffset": {
+                "x": 65,
+                "y": -65
+              }
+            }
+          },
+          {
+            "id": "canary-metric",
+            "text": "149,6 triệu km",
+            "role": "metric",
+            "startFrame": 10,
+            "endFrame": 99,
+            "space": "screen",
+            "x": 540,
+            "y": 1310,
+            "align": "middle",
+            "fontSize": 56,
+            "animation": "metric-counter",
+            "metric": {
+              "from": 0,
+              "to": 149.6,
+              "unit": "triệu km",
+              "format": "vi-decimal",
+              "decimals": 1
+            },
+            "noReadCheck": true
+          }
+        ],
+        "beats": [
+          {
+            "id": "b1",
+            "startFrame": 0,
+            "endFrame": 50,
+            "label": "Lock Earth & Probe inspect",
+            "focusObjectId": "earth-hero"
+          },
+          {
+            "id": "b2",
+            "startFrame": 50,
+            "endFrame": 105,
+            "label": "Pan & pan to Sun",
+            "focusObjectId": "sun-target"
+          }
+        ],
+        "motionEvents": [
+          {
+            "id": "e1",
+            "type": "object-reveal",
+            "frame": 6,
+            "intensity": 0.6
+          },
+          {
+            "id": "e2",
+            "type": "measurement-reveal",
+            "frame": 42,
+            "intensity": 0.7
+          }
+        ]
+      },
+      "captions": [],
+      "manualEvents": []
+    },
+    {
+      "id": "c02_iris_portal",
+      "index": 1,
+      "narrativePurpose": "Continuous iris-portal transition magnifying into Sun corona",
+      "durationFrames": 93,
+      "durationSource": "brief-manual",
+      "padStartFrames": 0,
+      "padEndFrames": 0,
+      "background": "deep-space",
+      "character": "guide-probe-v1",
+      "motion": "orbit",
+      "expression": "surprised",
+      "camera": "push",
+      "transitionIn": {
+        "type": "iris-portal",
+        "overlapFrames": 18
+      },
+      "motionScene": {
+        "sceneGroupId": "canary-main",
+        "objects": [
+          {
+            "id": "sun-target",
+            "kind": "sun",
+            "layerId": "world",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 90,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "tracks": {
+              "scale": [
+                {
+                  "frame": 0,
+                  "value": 1
+                },
+                {
+                  "frame": 60,
+                  "value": 1.24,
+                  "easing": "spring"
+                },
+                {
+                  "frame": 92,
+                  "value": 1.28,
+                  "easing": "ease-out"
+                }
+              ]
+            }
+          },
+          {
+            "id": "guide-probe",
+            "kind": "guide-probe-v1",
+            "layerId": "foreground",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 90,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 760,
+                  "y": 890
+                },
+                {
+                  "frame": 36,
+                  "x": 1210,
+                  "y": 760,
+                  "easing": "ease-in-out"
+                },
+                {
+                  "frame": 92,
+                  "x": 1235,
+                  "y": 730,
+                  "easing": "ease-out"
+                }
+              ]
+            }
+          }
+        ],
+        "cameraTrack": [
+          {
+            "frame": 0,
+            "zoom": 1,
+            "zoomSpace": "log",
+            "rotationDeg": 0,
+            "targetObjectId": "sun-target",
+            "easing": "ease-in-out"
+          },
+          {
+            "frame": 65,
+            "zoom": 1.38,
+            "zoomSpace": "log",
+            "rotationDeg": 0,
+            "targetObjectId": "sun-target",
+            "easing": "ease-out"
+          }
+        ],
+        "textCues": [
+          {
+            "id": "canary-portal-callout",
+            "text": "Nhật hoa Mặt Trời",
+            "subtext": "Chuyển cảnh iris portal liên tục",
+            "role": "callout",
+            "startFrame": 12,
+            "endFrame": 92,
+            "space": "screen",
+            "x": 540,
+            "y": 300,
+            "align": "middle",
+            "fontSize": 50,
+            "animation": "word-stagger"
+          }
+        ],
+        "beats": [
+          {
+            "id": "b3",
+            "startFrame": 0,
+            "endFrame": 35,
+            "label": "Iris portal zoom into Sun",
+            "focusObjectId": "sun-target"
+          },
+          {
+            "id": "b4",
+            "startFrame": 35,
+            "endFrame": 93,
+            "label": "Hold Sun corona & reaction",
+            "focusObjectId": "sun-target"
+          }
+        ],
+        "motionEvents": [
+          {
+            "id": "e3",
+            "type": "portal-transition",
+            "frame": 2,
+            "intensity": 0.75
+          },
+          {
+            "id": "e4",
+            "type": "camera-arrival",
+            "frame": 36,
+            "intensity": 0.65
+          }
+        ],
+        "transition": {
+          "type": "iris-portal",
+          "overlapFrames": 18,
+          "persistObjectIds": [
+            "earth-hero",
+            "guide-probe",
+            "sun-target"
+          ],
+          "portalObjectId": "sun-target"
+        }
+      },
+      "captions": [],
+      "manualEvents": []
+    }
+  ]
+}

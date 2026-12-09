@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-pilot-sun-vanish-old-ab",
+  "status": "awaiting-approval",
+  "updatedAt": "2026-12-09T19:21:04.942Z",
+  "heartbeatAt": "2026-12-09T19:21:04.942Z",
+  "lastError": null,
+  "stages": {
+    "compile": {
+      "status": "completed",
+      "inputHash": "ff927b59a80a4276270f2c20452d5b5e9bb4b4ae42c78c623210e7137083452d",
+      "completedAt": "2026-12-09T19:20:21.485Z",
+      "wallMs": 19,
+      "cacheStatus": "miss",
+      "outputs": [
+        "projects/cosmic-pilot-sun-vanish-old-ab/storyboard.json",
+        "projects/cosmic-pilot-sun-vanish-old-ab/timeline.json"
+      ]
+    },
+    "mix": {
+      "status": "completed",
+      "inputHash": "ff927b59a80a4276270f2c20452d5b5e9bb4b4ae42c78c623210e7137083452d",
+      "completedAt": "2026-12-09T19:20:24.450Z",
+      "wallMs": 2963,
+      "cacheStatus": "miss",
+      "outputs": [
+        "public/audio/cosmic-pilot-sun-vanish-old-ab/master.wav",
+        "out/cosmic-pilot-old-ab/master-audio.m4a",
+        "out/cosmic-pilot-old-ab/mix-report.json",
+        "out/cosmic-pilot-old-ab/render-props.json",
+        "out/cosmic-pilot-old-ab/subtitles.srt"
+      ]
+    },
+    "preview": {
+      "status": "completed",
+      "inputHash": "b4b4ee5088b17fa9c4fefc4ff5acebb60610932ab6873a18820ad1b636b66e82",
+      "completedAt": "2026-12-09T19:21:04.417Z",
+      "wallMs": 34666,
+      "cacheStatus": "miss",
+      "outputs": [
+        "out/cosmic-pilot-old-ab/preview.mp4"
+      ]
+    },
+    "contact-sheet": {
+      "status": "completed",
+      "inputHash": "8f85936eb86451520760d1f1585aaa37556008f5288577714a61e175fa5fb327",
+      "completedAt": "2026-12-09T19:21:04.942Z",
+      "wallMs": 521,
+      "cacheStatus": "miss",
+      "outputs": [
+        "out/cosmic-pilot-old-ab/contact-sheet.webp"
+      ]
+    }
+  },
+  "approval": {
+    "status": "pending",
+    "approvedBy": null,
+    "approvedAt": null,
+    "previewHash": null,
+    "briefHash": null,
+    "runtimeVersion": null,
+    "notes": "Awaiting human review of preview video."
+  }
+}

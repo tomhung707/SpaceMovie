@@ -87,7 +87,7 @@ test('reaction success marks landing and short shots only emit valid events', ()
 
 test('all packs and libraries are registered and compile the three benchmark shots', () => {
   assert.deepEqual(listStylePacks('2d').map(({ id }) => id), ['stickman-original-v1', 'flat-cartoon-v1', 'cosmic-explainer-v1']);
-  assert.deepEqual(listStylePacks('2.5d').map(({ id }) => id), ['paper-cutout-v1']);
+  assert.deepEqual(listStylePacks('2.5d').map(({ id }) => id), ['paper-cutout-v1', 'cosmic-motion-v1']);
   assert.equal(getStylePack('unknown').id, 'stickman-original-v1');
   assert.deepEqual(visualRegistry.expressions.filter(({compatibleRigs}) => compatibleRigs?.includes('stickman-v1')).map(({id}) => id).sort(), Object.keys(expressions).sort());
   const legacyPacks = listStylePacks().filter(({ renderer }) => renderer !== 'svg-cosmic');

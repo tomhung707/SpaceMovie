@@ -1,6 +1,7 @@
 import type { DuckingConfig, SfxCue } from '../../contracts/audio.schema.ts';
 import type { MotionEventMarker } from '../../contracts/motion.schema.ts';
 import type { AudioRegistry, VisualRegistry } from '../../contracts/registry.schema.ts';
+import { mapMotionEventMarkersToSfx } from '../audio/motion-sfx-mapper.ts';
 import { StoryboardSchema, type Storyboard } from '../../contracts/storyboard.schema.ts';
 import {
   durationMsToFrames,
@@ -284,21 +285,13 @@ export function compileTimeline(
       shotGlobalStartFrame: globalStartFrame,
     });
 
+    const sfxMapper = options.motionSfxMapper ?? mapMotionEventMarkersToSfx;
     const motionSfxEvents =
       shot.motionScene?.motionEvents?.length
-        ? options.motionSfxMapper
-          ? options.motionSfxMapper(shot.motionScene.motionEvents, {
-              fps: sb.fps,
-              audioRegistry,
-            })
-          : shot.motionScene.motionEvents
-              .filter((m) => m.sfxAssetId && sfxMap.has(m.sfxAssetId))
-              .map((m) => ({
-                type: m.sfxAssetId!,
-                frame: m.frame,
-                volume: m.intensity,
-                ...(m.pan !== undefined ? { pan: m.pan } : {}),
-              }))
+        ? sfxMapper(shot.motionScene.motionEvents, {
+            fps: sb.fps,
+            audioRegistry,
+          })
         : [];
 
     const motionCinematicSfx = motionSfxEvents.map((m) => ({

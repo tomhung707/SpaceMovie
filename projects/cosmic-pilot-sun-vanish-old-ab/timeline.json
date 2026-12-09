@@ -1,0 +1,777 @@
+{
+  "schemaVersion": "2.0",
+  "briefId": "cosmic-pilot-sun-vanish-old-ab",
+  "title": "Nếu Mặt Trời biến mất? (A · Phase 10 Baseline)",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "totalFrames": 361,
+  "totalDurationMs": 12033,
+  "style": "cosmic-explainer-v1",
+  "timingSource": "aligned-vo",
+  "captionStyle": {
+    "fontFamily": "Segoe UI, Arial, sans-serif",
+    "fontSize": 54,
+    "color": "#FFF6E8",
+    "highlight": "#F5A623",
+    "outline": "#070B1E",
+    "outlineWidth": 8,
+    "lineSpacing": 1.24,
+    "maxLines": 2,
+    "safeZone": "mobile-9x16"
+  },
+  "captionMode": "karaoke",
+  "showProgressBar": true,
+  "showTitleBanner": false,
+  "shots": [
+    {
+      "id": "s01_hook",
+      "index": 0,
+      "chapterId": "ch01_hook",
+      "chapterTitle": "Nếu Mặt Trời biến mất?",
+      "narrativePurpose": "Immediate 3-second curiosity hook framing Sun disappearance explicitly as a simulation",
+      "localDurationFrames": 152,
+      "globalStartFrame": 0,
+      "globalEndFrame": 152,
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "background": "deep-space",
+      "character": "cosmic-probe",
+      "motion": "pulse-callout",
+      "expression": "surprised",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [
+          {
+            "id": "cosmic-whoosh",
+            "frame": 2,
+            "volume": 0.52
+          },
+          {
+            "id": "cosmic-impact-soft",
+            "frame": 32,
+            "volume": 0.62
+          }
+        ]
+      },
+      "camera": "push",
+      "editing": {
+        "leadInMs": 80,
+        "tailOutMs": 140,
+        "trimVoSilence": true,
+        "cameraMotif": "establish"
+      },
+      "cosmicScene": {
+        "template": "starfield-hook",
+        "layout": "full-bleed-hero",
+        "headline": "MẶT TRỜI BIẾN MẤT?",
+        "sublabel": "Thí nghiệm tưởng tượng · Bầu trời chưa tối ngay",
+        "metricValue": "00:00",
+        "notToScaleLabel": "Minh họa không theo tỉ lệ",
+        "continuity": {
+          "persistBodyId": "sun",
+          "transitionMotion": "zoom-in",
+          "focusTarget": "sun"
+        },
+        "claimIds": [
+          "CL-01",
+          "CL-02"
+        ],
+        "bodies": [
+          {
+            "id": "sun",
+            "label": "Mặt Trời",
+            "kind": "star",
+            "color": "#F5A623",
+            "radiusPct": 34
+          },
+          {
+            "id": "earth",
+            "label": "Trái Đất",
+            "kind": "planet",
+            "color": "#4CC9F0",
+            "radiusPct": 11
+          }
+        ],
+        "calloutBadge": "Giả định mô phỏng",
+        "showGuideProbe": false
+      },
+      "seed": 809,
+      "captions": [
+        {
+          "text": " Giả",
+          "startMs": 107,
+          "endMs": 247,
+          "timestampMs": 107,
+          "confidence": 0.24701379076577723,
+          "startFrame": 3,
+          "endFrame": 7,
+          "globalStartFrame": 3,
+          "globalEndFrame": 7
+        },
+        {
+          "text": " sử",
+          "startMs": 247,
+          "endMs": 467,
+          "timestampMs": 247,
+          "confidence": 0.6896333396434784,
+          "startFrame": 7,
+          "endFrame": 14,
+          "globalStartFrame": 7,
+          "globalEndFrame": 14
+        },
+        {
+          "text": " ngay",
+          "startMs": 467,
+          "endMs": 687,
+          "timestampMs": 467,
+          "confidence": 0.9096966683864594,
+          "startFrame": 14,
+          "endFrame": 21,
+          "globalStartFrame": 14,
+          "globalEndFrame": 21
+        },
+        {
+          "text": " lúc",
+          "startMs": 747,
+          "endMs": 847,
+          "timestampMs": 747,
+          "confidence": 0.9005929529666901,
+          "startFrame": 22,
+          "endFrame": 25,
+          "globalStartFrame": 22,
+          "globalEndFrame": 25
+        },
+        {
+          "text": " này",
+          "startMs": 847,
+          "endMs": 1007,
+          "timestampMs": 847,
+          "confidence": 0.9797122478485107,
+          "startFrame": 25,
+          "endFrame": 30,
+          "globalStartFrame": 25,
+          "globalEndFrame": 30
+        },
+        {
+          "text": " Mặt",
+          "startMs": 1007,
+          "endMs": 1267,
+          "timestampMs": 1007,
+          "confidence": 0.15231190470512956,
+          "startFrame": 30,
+          "endFrame": 38,
+          "globalStartFrame": 30,
+          "globalEndFrame": 38
+        },
+        {
+          "text": " Trời",
+          "startMs": 1347,
+          "endMs": 1467,
+          "timestampMs": 1347,
+          "confidence": 0.499990688636899,
+          "startFrame": 40,
+          "endFrame": 44,
+          "globalStartFrame": 40,
+          "globalEndFrame": 44
+        },
+        {
+          "text": " đột",
+          "startMs": 1467,
+          "endMs": 1687,
+          "timestampMs": 1467,
+          "confidence": 0.851893424987793,
+          "startFrame": 44,
+          "endFrame": 51,
+          "globalStartFrame": 44,
+          "globalEndFrame": 51
+        },
+        {
+          "text": " ngột",
+          "startMs": 1707,
+          "endMs": 1887,
+          "timestampMs": 1707,
+          "confidence": 0.6343247890472412,
+          "startFrame": 51,
+          "endFrame": 57,
+          "globalStartFrame": 51,
+          "globalEndFrame": 57
+        },
+        {
+          "text": " biến",
+          "startMs": 1947,
+          "endMs": 2087,
+          "timestampMs": 1947,
+          "confidence": 0.9254360496997833,
+          "startFrame": 58,
+          "endFrame": 63,
+          "globalStartFrame": 58,
+          "globalEndFrame": 63
+        },
+        {
+          "text": " mất.",
+          "startMs": 2087,
+          "endMs": 2287,
+          "timestampMs": 2087,
+          "confidence": 0.5340154245495796,
+          "startFrame": 63,
+          "endFrame": 69,
+          "globalStartFrame": 63,
+          "globalEndFrame": 69
+        },
+        {
+          "text": " Bầu",
+          "startMs": 2807,
+          "endMs": 2907,
+          "timestampMs": 2807,
+          "confidence": 0.7258950769901276,
+          "startFrame": 84,
+          "endFrame": 87,
+          "globalStartFrame": 84,
+          "globalEndFrame": 87
+        },
+        {
+          "text": " trời",
+          "startMs": 2907,
+          "endMs": 3147,
+          "timestampMs": 2907,
+          "confidence": 0.32123556414368676,
+          "startFrame": 87,
+          "endFrame": 94,
+          "globalStartFrame": 87,
+          "globalEndFrame": 94
+        },
+        {
+          "text": " trên",
+          "startMs": 3147,
+          "endMs": 3347,
+          "timestampMs": 3147,
+          "confidence": 0.2931484084062201,
+          "startFrame": 94,
+          "endFrame": 100,
+          "globalStartFrame": 94,
+          "globalEndFrame": 100
+        },
+        {
+          "text": " Trái",
+          "startMs": 3347,
+          "endMs": 3527,
+          "timestampMs": 3347,
+          "confidence": 0.32861828431487083,
+          "startFrame": 100,
+          "endFrame": 106,
+          "globalStartFrame": 100,
+          "globalEndFrame": 106
+        },
+        {
+          "text": " Đất",
+          "startMs": 3527,
+          "endMs": 3667,
+          "timestampMs": 3527,
+          "confidence": 0.6825858652591705,
+          "startFrame": 106,
+          "endFrame": 110,
+          "globalStartFrame": 106,
+          "globalEndFrame": 110
+        },
+        {
+          "text": " vẫn",
+          "startMs": 3787,
+          "endMs": 3887,
+          "timestampMs": 3787,
+          "confidence": 0.9843632578849792,
+          "startFrame": 114,
+          "endFrame": 117,
+          "globalStartFrame": 114,
+          "globalEndFrame": 117
+        },
+        {
+          "text": " chưa",
+          "startMs": 3887,
+          "endMs": 4127,
+          "timestampMs": 3887,
+          "confidence": 0.9757521748542786,
+          "startFrame": 117,
+          "endFrame": 124,
+          "globalStartFrame": 117,
+          "globalEndFrame": 124
+        },
+        {
+          "text": " tối ngay",
+          "startMs": 4127,
+          "endMs": 4667,
+          "timestampMs": 4127,
+          "confidence": 0.09548134349946243,
+          "startFrame": 124,
+          "endFrame": 140,
+          "globalStartFrame": 124,
+          "globalEndFrame": 140
+        },
+        {
+          "text": " đâu.",
+          "startMs": 4667,
+          "endMs": 4867,
+          "timestampMs": 4667,
+          "confidence": 0.49977413564920425,
+          "startFrame": 140,
+          "endFrame": 146,
+          "globalStartFrame": 140,
+          "globalEndFrame": 146
+        }
+      ],
+      "contactEvents": [
+        {
+          "type": "cosmic-whoosh",
+          "localFrame": 2,
+          "intensity": 0.52
+        },
+        {
+          "type": "cosmic-impact-soft",
+          "localFrame": 32,
+          "intensity": 0.62
+        }
+      ]
+    },
+    {
+      "id": "s02_light_delay",
+      "index": 1,
+      "chapterId": "ch01_hook",
+      "narrativePurpose": "Show elapsed simulation time advancing to total 8:20 average sunlight travel time across 149.6M km",
+      "localDurationFrames": 215,
+      "globalStartFrame": 146,
+      "globalEndFrame": 361,
+      "transitionIn": {
+        "type": "fade",
+        "overlapFrames": 6
+      },
+      "background": "solar-orbit",
+      "character": "cosmic-probe",
+      "motion": "trajectory",
+      "expression": "focused",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [
+          {
+            "id": "cosmic-orbit-chime",
+            "frame": 8,
+            "volume": 0.55
+          }
+        ]
+      },
+      "camera": "static",
+      "editing": {
+        "leadInMs": 80,
+        "tailOutMs": 140,
+        "trimVoSilence": true
+      },
+      "cosmicScene": {
+        "template": "light-travel",
+        "layout": "vertical-flow",
+        "headline": "TỔNG THỜI GIAN TRUNG BÌNH 8:20",
+        "sublabel": "Đồng hồ mô phỏng thời gian trôi qua · 149,6 triệu km",
+        "metricValue": "8:20",
+        "metricUnit": "MÔ PHỎNG TRÔI QUA / 8:20 TB",
+        "notToScaleLabel": "Minh họa không theo tỉ lệ",
+        "continuity": {
+          "persistBodyId": "sun",
+          "transitionMotion": "pan-down",
+          "focusTarget": "photon-stream"
+        },
+        "claimIds": [
+          "CL-02"
+        ],
+        "bodies": [
+          {
+            "id": "sun",
+            "label": "Mặt Trời",
+            "kind": "star",
+            "color": "#F5A623",
+            "radiusPct": 22
+          },
+          {
+            "id": "earth",
+            "label": "Trái Đất",
+            "kind": "planet",
+            "color": "#4CC9F0",
+            "radiusPct": 12
+          }
+        ],
+        "showGuideProbe": false
+      },
+      "seed": 910,
+      "captions": [
+        {
+          "text": " Vì",
+          "startMs": 87,
+          "endMs": 227,
+          "timestampMs": 87,
+          "confidence": 0.31877053435891867,
+          "startFrame": 3,
+          "endFrame": 7,
+          "globalStartFrame": 149,
+          "globalEndFrame": 153
+        },
+        {
+          "text": " từ khoảng",
+          "startMs": 227,
+          "endMs": 607,
+          "timestampMs": 227,
+          "confidence": 0.05689021558856666,
+          "startFrame": 7,
+          "endFrame": 18,
+          "globalStartFrame": 153,
+          "globalEndFrame": 164
+        },
+        {
+          "text": " cách",
+          "startMs": 687,
+          "endMs": 807,
+          "timestampMs": 687,
+          "confidence": 0.911359965801239,
+          "startFrame": 21,
+          "endFrame": 24,
+          "globalStartFrame": 167,
+          "globalEndFrame": 170
+        },
+        {
+          "text": " trung",
+          "startMs": 807,
+          "endMs": 1047,
+          "timestampMs": 807,
+          "confidence": 0.290200630966865,
+          "startFrame": 24,
+          "endFrame": 31,
+          "globalStartFrame": 170,
+          "globalEndFrame": 177
+        },
+        {
+          "text": " bình",
+          "startMs": 1047,
+          "endMs": 1207,
+          "timestampMs": 1047,
+          "confidence": 0.6952413022518158,
+          "startFrame": 31,
+          "endFrame": 36,
+          "globalStartFrame": 177,
+          "globalEndFrame": 182
+        },
+        {
+          "text": " một trăm",
+          "startMs": 1207,
+          "endMs": 1647,
+          "timestampMs": 1207,
+          "confidence": 0.001410945551469922,
+          "startFrame": 36,
+          "endFrame": 49,
+          "globalStartFrame": 182,
+          "globalEndFrame": 195
+        },
+        {
+          "text": " bốn",
+          "startMs": 1647,
+          "endMs": 1787,
+          "timestampMs": 1647,
+          "confidence": 0.2881697565317154,
+          "startFrame": 49,
+          "endFrame": 54,
+          "globalStartFrame": 195,
+          "globalEndFrame": 200
+        },
+        {
+          "text": " mươi chín",
+          "startMs": 1787,
+          "endMs": 2147,
+          "timestampMs": 1787,
+          "confidence": 0.038600205133358635,
+          "startFrame": 54,
+          "endFrame": 64,
+          "globalStartFrame": 200,
+          "globalEndFrame": 210
+        },
+        {
+          "text": " phẩy",
+          "startMs": 2147,
+          "endMs": 2447,
+          "timestampMs": 2147,
+          "confidence": 0.4728541125853856,
+          "startFrame": 64,
+          "endFrame": 73,
+          "globalStartFrame": 210,
+          "globalEndFrame": 219
+        },
+        {
+          "text": " sáu",
+          "startMs": 2447,
+          "endMs": 2687,
+          "timestampMs": 2447,
+          "confidence": 0.4769701510667801,
+          "startFrame": 73,
+          "endFrame": 81,
+          "globalStartFrame": 219,
+          "globalEndFrame": 227
+        },
+        {
+          "text": " triệu cây",
+          "startMs": 2687,
+          "endMs": 3127,
+          "timestampMs": 2687,
+          "confidence": 0.07593827853634139,
+          "startFrame": 81,
+          "endFrame": 94,
+          "globalStartFrame": 227,
+          "globalEndFrame": 240
+        },
+        {
+          "text": " số,",
+          "startMs": 3127,
+          "endMs": 3427,
+          "timestampMs": 3127,
+          "confidence": 0.7368773818016052,
+          "startFrame": 94,
+          "endFrame": 103,
+          "globalStartFrame": 240,
+          "globalEndFrame": 249
+        },
+        {
+          "text": " ánh",
+          "startMs": 3827,
+          "endMs": 3927,
+          "timestampMs": 3827,
+          "confidence": 0.41626969538629055,
+          "startFrame": 115,
+          "endFrame": 118,
+          "globalStartFrame": 261,
+          "globalEndFrame": 264
+        },
+        {
+          "text": " nắng",
+          "startMs": 3927,
+          "endMs": 4087,
+          "timestampMs": 3927,
+          "confidence": 0.7072348594665527,
+          "startFrame": 118,
+          "endFrame": 123,
+          "globalStartFrame": 264,
+          "globalEndFrame": 269
+        },
+        {
+          "text": " cần",
+          "startMs": 4087,
+          "endMs": 4287,
+          "timestampMs": 4087,
+          "confidence": 0.6860842704772949,
+          "startFrame": 123,
+          "endFrame": 129,
+          "globalStartFrame": 269,
+          "globalEndFrame": 275
+        },
+        {
+          "text": " tổng",
+          "startMs": 4287,
+          "endMs": 4587,
+          "timestampMs": 4287,
+          "confidence": 0.2128273748967331,
+          "startFrame": 129,
+          "endFrame": 138,
+          "globalStartFrame": 275,
+          "globalEndFrame": 284
+        },
+        {
+          "text": " thời gian",
+          "startMs": 4587,
+          "endMs": 4847,
+          "timestampMs": 4587,
+          "confidence": 0.02023319903916369,
+          "startFrame": 138,
+          "endFrame": 145,
+          "globalStartFrame": 284,
+          "globalEndFrame": 291
+        },
+        {
+          "text": " trung",
+          "startMs": 4847,
+          "endMs": 5087,
+          "timestampMs": 4847,
+          "confidence": 0.3846035022288561,
+          "startFrame": 145,
+          "endFrame": 153,
+          "globalStartFrame": 291,
+          "globalEndFrame": 299
+        },
+        {
+          "text": " bình",
+          "startMs": 5087,
+          "endMs": 5247,
+          "timestampMs": 5087,
+          "confidence": 0.995733916759491,
+          "startFrame": 153,
+          "endFrame": 157,
+          "globalStartFrame": 299,
+          "globalEndFrame": 303
+        },
+        {
+          "text": " tám phút",
+          "startMs": 5247,
+          "endMs": 5787,
+          "timestampMs": 5247,
+          "confidence": 0.10505502619586575,
+          "startFrame": 157,
+          "endFrame": 174,
+          "globalStartFrame": 303,
+          "globalEndFrame": 320
+        },
+        {
+          "text": " hai mươi",
+          "startMs": 5867,
+          "endMs": 6147,
+          "timestampMs": 5867,
+          "confidence": 0.020475395023822784,
+          "startFrame": 176,
+          "endFrame": 184,
+          "globalStartFrame": 322,
+          "globalEndFrame": 330
+        },
+        {
+          "text": " giây mới tới",
+          "startMs": 6147,
+          "endMs": 6687,
+          "timestampMs": 6147,
+          "confidence": 0.01016464869947716,
+          "startFrame": 184,
+          "endFrame": 201,
+          "globalStartFrame": 330,
+          "globalEndFrame": 347
+        },
+        {
+          "text": " nơi.",
+          "startMs": 6687,
+          "endMs": 6967,
+          "timestampMs": 6687,
+          "confidence": 0.8599281013011932,
+          "startFrame": 201,
+          "endFrame": 209,
+          "globalStartFrame": 347,
+          "globalEndFrame": 355
+        }
+      ],
+      "contactEvents": [
+        {
+          "type": "cosmic-orbit-chime",
+          "localFrame": 8,
+          "intensity": 0.55
+        }
+      ]
+    }
+  ],
+  "voSpans": [
+    {
+      "shotId": "s01_hook",
+      "audioPath": "audio/vo/2f93ad231903c879f6d40bee1b440191cd923af3bbed259e33779e32be14668e.wav",
+      "globalStartFrame": 2,
+      "globalEndFrame": 148,
+      "durationFrames": 146,
+      "sourceStartMs": 40,
+      "sourceEndMs": 4900,
+      "track": "narration"
+    },
+    {
+      "shotId": "s02_light_delay",
+      "audioPath": "audio/vo/0635d96f8e29fdbc7c3a8482f214a9bc110b18baf3c8add3f06d6200b4bf1381.wav",
+      "globalStartFrame": 148,
+      "globalEndFrame": 357,
+      "durationFrames": 209,
+      "sourceStartMs": 0,
+      "sourceEndMs": 6960,
+      "track": "narration"
+    }
+  ],
+  "sfxCues": [
+    {
+      "id": "s01_hook-cosmic-whoosh-2-0",
+      "type": "cosmic-whoosh",
+      "sfxAssetId": "cosmic-whoosh",
+      "shotId": "s01_hook",
+      "localFrame": 2,
+      "globalFrame": 2,
+      "durationFrames": 14,
+      "volume": 0.52,
+      "source": "manual-brief",
+      "track": "cinematicSfx",
+      "spatial": {
+        "pan": 0,
+        "distance": 1,
+        "environment": "deep-space"
+      }
+    },
+    {
+      "id": "s01_hook-cosmic-impact-soft-32-1",
+      "type": "cosmic-impact-soft",
+      "sfxAssetId": "cosmic-impact-soft",
+      "shotId": "s01_hook",
+      "localFrame": 32,
+      "globalFrame": 32,
+      "durationFrames": 18,
+      "volume": 0.62,
+      "source": "manual-brief",
+      "track": "cinematicSfx",
+      "spatial": {
+        "pan": 0,
+        "distance": 1,
+        "environment": "deep-space"
+      }
+    },
+    {
+      "id": "s02_light_delay-cosmic-orbit-chime-8-0",
+      "type": "cosmic-orbit-chime",
+      "sfxAssetId": "cosmic-orbit-chime",
+      "shotId": "s02_light_delay",
+      "localFrame": 8,
+      "globalFrame": 154,
+      "durationFrames": 21,
+      "volume": 0.55,
+      "source": "manual-brief",
+      "track": "cinematicSfx",
+      "spatial": {
+        "pan": 0,
+        "distance": 1,
+        "environment": "solar-orbit"
+      }
+    }
+  ],
+  "ambienceSpans": [
+    {
+      "id": "ambience-1-deep-space-bed",
+      "assetId": "deep-space-bed",
+      "track": "ambience",
+      "chapterId": "ch01_hook",
+      "globalStartFrame": 0,
+      "globalEndFrame": 361,
+      "volume": 0.35,
+      "fadeInFrames": 15,
+      "fadeOutFrames": 15
+    }
+  ],
+  "scoreSpans": [
+    {
+      "id": "score-1-cosmic-curiosity-bed",
+      "assetId": "cosmic-curiosity-bed",
+      "track": "score",
+      "chapterId": "ch01_hook",
+      "globalStartFrame": 0,
+      "globalEndFrame": 361,
+      "volume": 0.42,
+      "fadeInFrames": 15,
+      "fadeOutFrames": 15
+    }
+  ],
+  "ducking": {
+    "baseGain": 0.65,
+    "duckedGain": 0.25,
+    "attackFrames": 3,
+    "releaseFrames": 6
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-motion-earth-marble",
+  "verifiedAt": "2026-12-10",
+  "sources": [
+    {
+      "id": "SRC-NASA-EARTHFACT",
+      "publisher": "NASA NSSDC",
+      "title": "Earth Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Earth volumetric mean radius is 6,371.000 km (volumetric mean diameter 12,742 km / 12.742 km; equatorial diameter 12,756 km / 12.756 km)."
+      ]
+    },
+    {
+      "id": "SRC-NASA-SUNFACT",
+      "publisher": "NASA NSSDC",
+      "title": "Sun Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Sun volumetric mean radius is 695,700 km (mean diameter ~1,391,400 km / 1.391.400 km), roughly 109 times Earth's diameter (109.2x)."
+      ]
+    },
+    {
+      "id": "SRC-NASA-SUN-PORTAL",
+      "publisher": "NASA Science",
+      "title": "Sun: Facts",
+      "url": "https://science.nasa.gov/sun/facts/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "The Sun diameter is about 109 times the diameter of Earth (diameter ~1.39 million km), and illustrates giant photosphere and corona scale."
+      ]
+    }
+  ]
+}

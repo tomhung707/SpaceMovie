@@ -1,0 +1,169 @@
+{
+  "schemaVersion": "2.0",
+  "id": "cosmic-pilot-sun-vanish-old-ab",
+  "title": "Nếu Mặt Trời biến mất? (A · Phase 10 Baseline)",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "seed": 809,
+  "style": "cosmic-explainer-v1",
+  "timingSource": "aligned-vo",
+  "captionMode": "karaoke",
+  "showProgressBar": true,
+  "showTitleBanner": false,
+  "caption": {
+    "fontFamily": "Segoe UI, Arial, sans-serif",
+    "fontSize": 54,
+    "color": "#FFF6E8",
+    "highlight": "#F5A623",
+    "outline": "#070B1E",
+    "outlineWidth": 8,
+    "lineSpacing": 1.24,
+    "maxLines": 2,
+    "safeZone": "mobile-9x16"
+  },
+  "shots": [
+    {
+      "id": "s01_hook",
+      "chapterId": "ch01_hook",
+      "chapterTitle": "Nếu Mặt Trời biến mất?",
+      "narrativePurpose": "Immediate 3-second curiosity hook framing Sun disappearance explicitly as a simulation",
+      "background": "deep-space",
+      "character": "cosmic-probe",
+      "motion": "pulse-callout",
+      "expression": "surprised",
+      "camera": "push",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "role": "narrator",
+      "voiceId": "narrator-vi-explainer",
+      "dialogueText": "Giả sử ngay lúc này Mặt Trời đột ngột biến mất. Bầu trời trên Trái Đất vẫn chưa tối ngay đâu.",
+      "editing": {
+        "trimVoSilence": true,
+        "leadInMs": 80,
+        "tailOutMs": 140,
+        "cameraMotif": "establish"
+      },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [
+          {
+            "id": "cosmic-whoosh",
+            "frame": 2,
+            "volume": 0.52
+          },
+          {
+            "id": "cosmic-impact-soft",
+            "frame": 32,
+            "volume": 0.62
+          }
+        ]
+      },
+      "cosmicScene": {
+        "template": "starfield-hook",
+        "layout": "full-bleed-hero",
+        "headline": "MẶT TRỜI BIẾN MẤT?",
+        "sublabel": "Thí nghiệm tưởng tượng · Bầu trời chưa tối ngay",
+        "metricValue": "00:00",
+        "calloutBadge": "Giả định mô phỏng",
+        "notToScaleLabel": "Minh họa không theo tỉ lệ",
+        "claimIds": [
+          "CL-01",
+          "CL-02"
+        ],
+        "continuity": {
+          "persistBodyId": "sun",
+          "transitionMotion": "zoom-in",
+          "focusTarget": "sun"
+        },
+        "showGuideProbe": false,
+        "bodies": [
+          {
+            "id": "sun",
+            "label": "Mặt Trời",
+            "kind": "star",
+            "color": "#F5A623",
+            "radiusPct": 34
+          },
+          {
+            "id": "earth",
+            "label": "Trái Đất",
+            "kind": "planet",
+            "color": "#4CC9F0",
+            "radiusPct": 11
+          }
+        ]
+      }
+    },
+    {
+      "id": "s02_light_delay",
+      "chapterId": "ch01_hook",
+      "narrativePurpose": "Show elapsed simulation time advancing to total 8:20 average sunlight travel time across 149.6M km",
+      "background": "solar-orbit",
+      "character": "cosmic-probe",
+      "motion": "trajectory",
+      "expression": "focused",
+      "camera": "static",
+      "transitionIn": {
+        "type": "fade",
+        "overlapFrames": 6
+      },
+      "role": "narrator",
+      "voiceId": "narrator-vi-explainer",
+      "dialogueText": "Vì từ khoảng cách trung bình một trăm bốn mươi chín phẩy sáu triệu cây số, ánh nắng cần tổng thời gian trung bình tám phút hai mươi giây mới tới nơi.",
+      "editing": {
+        "trimVoSilence": true,
+        "leadInMs": 80,
+        "tailOutMs": 140
+      },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [
+          {
+            "id": "cosmic-orbit-chime",
+            "frame": 8,
+            "volume": 0.55
+          }
+        ]
+      },
+      "cosmicScene": {
+        "template": "light-travel",
+        "layout": "vertical-flow",
+        "headline": "TỔNG THỜI GIAN TRUNG BÌNH 8:20",
+        "sublabel": "Đồng hồ mô phỏng thời gian trôi qua · 149,6 triệu km",
+        "metricValue": "8:20",
+        "metricUnit": "MÔ PHỎNG TRÔI QUA / 8:20 TB",
+        "notToScaleLabel": "Minh họa không theo tỉ lệ",
+        "claimIds": [
+          "CL-02"
+        ],
+        "continuity": {
+          "persistBodyId": "sun",
+          "transitionMotion": "pan-down",
+          "focusTarget": "photon-stream"
+        },
+        "showGuideProbe": false,
+        "bodies": [
+          {
+            "id": "sun",
+            "label": "Mặt Trời",
+            "kind": "star",
+            "color": "#F5A623",
+            "radiusPct": 22
+          },
+          {
+            "id": "earth",
+            "label": "Trái Đất",
+            "kind": "planet",
+            "color": "#4CC9F0",
+            "radiusPct": 12
+          }
+        ]
+      }
+    }
+  ]
+}

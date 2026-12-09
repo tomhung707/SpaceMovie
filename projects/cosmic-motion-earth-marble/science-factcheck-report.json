@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-motion-earth-marble",
+  "verifiedAt": "2026-12-10",
+  "overallStatus": "PASS",
+  "claimsVerified": 3,
+  "sourcesHttp200": 3,
+  "notes": [
+    "Earth mean diameter 12,742 km (6,371.000 km volumetric mean radius) verified against NASA NSSDC Earth Fact Sheet (HTTP 200).",
+    "Sun mean diameter 1,391,400 km (695,700 km volumetric mean radius) and ~109x Earth diameter ratio verified against NASA NSSDC Sun Fact Sheet and NASA Science Sun Facts (HTTP 200).",
+    "1.6 cm * 109 = 1.744 m (~1.74 m) explicitly labeled as a simplified linear diameter scale model with distance not to scale."
+  ]
+}
