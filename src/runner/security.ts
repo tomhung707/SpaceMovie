@@ -64,12 +64,11 @@ export function buildExecArgs(options: {
   const sandbox = SafeSandboxModeSchema.parse(options.sandbox);
   const reasoning = ReasoningEffortSchema.parse(options.reasoning ?? 'high');
 
-  return [
-    'exec',
-    '-s',
-    sandbox,
-    '-c',
-    'approval_policy="never"',
+  const args = ['exec', '-s', sandbox];
+  if (sandbox === 'workspace-write') {
+    args.push('--approve-for-me');
+  }
+  args.push(
     '-c',
     `model_reasoning_effort="${reasoning}"`,
     '-C',
@@ -80,7 +79,8 @@ export function buildExecArgs(options: {
     '-o',
     options.lastMessagePath,
     '-',
-  ];
+  );
+  return args;
 }
 
 /**
@@ -100,7 +100,7 @@ export function buildResumeArgs(options: {
   }
   args.push(
     '-c',
-    'approval_policy="never"',
+    'approvals_reviewer="auto_review"',
     '-c',
     `model_reasoning_effort="${reasoning}"`,
     '--json',

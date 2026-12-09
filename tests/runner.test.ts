@@ -29,23 +29,32 @@ test('runner enforces isolated CODEX_HOME, Reasoning High default, and safe sand
 
   assert.equal(SafeSandboxModeSchema.safeParse('danger-full-access').success, false);
 
-  const execArgs = buildExecArgs({
+  const readOnlyArgs = buildExecArgs({
     sandbox: 'read-only',
     worktree: cfgs.visual.worktree,
     lastMessagePath: 'out.md',
   });
-  assert.ok(execArgs.includes('-s'));
-  assert.ok(execArgs.includes('read-only'));
-  assert.ok(execArgs.includes('approval_policy="never"'));
-  assert.ok(execArgs.includes('model_reasoning_effort="high"'));
-  assert.equal(execArgs.includes('--dangerously-bypass-approvals-and-sandbox'), false);
+  assert.ok(readOnlyArgs.includes('-s'));
+  assert.ok(readOnlyArgs.includes('read-only'));
+  assert.equal(readOnlyArgs.includes('--approve-for-me'), false);
+  assert.ok(readOnlyArgs.includes('model_reasoning_effort="high"'));
+  assert.equal(readOnlyArgs.includes('--dangerously-bypass-approvals-and-sandbox'), false);
+
+  const writeArgs = buildExecArgs({
+    sandbox: 'workspace-write',
+    worktree: cfgs.audio.worktree,
+    lastMessagePath: 'out.md',
+  });
+  assert.ok(writeArgs.includes('workspace-write'));
+  assert.ok(writeArgs.includes('--approve-for-me'));
+  assert.equal(writeArgs.includes('--dangerously-bypass-approvals-and-sandbox'), false);
 
   const resumeArgs = buildResumeArgs({
     sessionId: 'abc-123',
     lastMessagePath: 'out.md',
   });
   assert.deepEqual(resumeArgs.slice(0, 3), ['exec', 'resume', 'abc-123']);
-  assert.ok(resumeArgs.includes('approval_policy="never"'));
+  assert.ok(resumeArgs.includes('approvals_reviewer="auto_review"'));
   assert.ok(resumeArgs.includes('model_reasoning_effort="high"'));
 });
 
