@@ -7,10 +7,12 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import ts from 'typescript';
 import visualJson from '../../assets/visual.registry.json' with { type: 'json' };
 import film from '../../projects/tomhung-ep01-last-guest/film.json' with { type: 'json' };
+import timeline from '../../projects/tomhung-ep01-last-guest/timeline.json' with { type: 'json' };
 import type { CameraMotif, VisualGrade } from '../../contracts/brief.schema.ts';
 import { VisualRegistrySchema } from '../../contracts/registry.schema.ts';
 import { CompiledShotSchema } from '../../contracts/timeline.schema.ts';
-import { sampleStageFrame } from '../../src/visual/hd2d/frame.ts';
+import { prepareScene, sampleStageFrame } from '../../src/visual/hd2d/frame.ts';
+import type { Block } from '../../src/visual/hd2d/blocks.ts';
 import { project } from '../../src/visual/hd2d/projection.ts';
 import type { Camera, Vec3 } from '../../src/visual/hd2d/scene-types.ts';
 import { cinematicPixelV1 as stylePack } from '../../src/visual/styles/cinematic-pixel-v1/style.ts';
@@ -36,6 +38,64 @@ const at = (localFrame: number, editing?: typeof shot.editing) =>
 const cameraFor = (cameraMotif: CameraMotif, frame = 40) => at(frame,{cameraMotif}).camera;
 const separation = (a: Vec3,b: Vec3) => Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
 const cameraDistance = ({eye,target}: Camera) => separation(eye,target);
+
+function episodeShot(id: string) {
+  return CompiledShotSchema.parse(timeline.shots.find((item) => item.id === id));
+}
+
+const boxMin = (item: Block, axis: number) => item.at[axis]-item.size[axis]/2;
+const boxMax = (item: Block, axis: number) => item.at[axis]+item.size[axis]/2;
+
+test('s04 extends the V2 porch facade and foundation past the original doorway set', () => {
+  const threshold = episodeShot('s04');
+  const scene = prepareScene({ shot:threshold, visualRegistry });
+  const legacy = prepareScene({ shot:{...threshold, sceneId:'sc1b-locked-porch', editing:undefined}, visualRegistry });
+  assert.deepEqual(scene.scenery.slice(0,legacy.scenery.length),legacy.scenery);
+  const extension = scene.scenery.slice(legacy.scenery.length);
+  for (const material of ['timber','stone-brick']) {
+    assert.ok(extension.some((item) => item.grain === material && boxMin(item,0) <= 3.91 && boxMax(item,0) >= 6.79));
+  }
+  assert.ok(extension.some(({at,grain}) => grain === 'fir' && at[2] >= -1.8 && at[2] <= .4));
+  assert.deepEqual(scene.characters,legacy.characters);
+  assert.deepEqual(scene.props,legacy.props);
+  assert.deepEqual(scene.target?.at,[1.15,0,.1]);
+});
+
+test('s14 embeds the window in four wall panels and preserves the sightline to the guest', () => {
+  const glimpse = episodeShot('s14');
+  const scene = prepareScene({ shot:glimpse, visualRegistry });
+  const legacy = prepareScene({ shot:{...glimpse,editing:undefined}, visualRegistry });
+  assert.deepEqual(scene.characters,legacy.characters);
+  assert.deepEqual(scene.props,legacy.props);
+  assert.deepEqual(scene.anchor,legacy.anchor);
+  assert.deepEqual(scene.innWindow?.at,[1.25,1.2,-.6]);
+  assert.deepEqual(scene.scenery.slice(0,legacy.scenery.length),legacy.scenery);
+  const wall = scene.scenery.slice(legacy.scenery.length).filter(({shape,at}) => !shape && Math.abs(at[2]+.6) < .2);
+  assert.ok(wall.some((item) => boxMax(item,0) <= .54 && boxMax(item,1) >= 2.65),'left jamb');
+  assert.ok(wall.some((item) => boxMin(item,0) >= 1.96 && boxMax(item,1) >= 2.65),'right jamb');
+  assert.ok(wall.some((item) => boxMin(item,0) < 1.25 && boxMax(item,0) > 1.25 &&
+    Math.abs(boxMin(item,1)) < 1e-9 && Math.abs(boxMax(item,1)-1.36) < 1e-9),'wainscot reaches sill and floor');
+  assert.ok(wall.some((item) => boxMin(item,0) < 1.25 && boxMax(item,0) > 1.25 && boxMin(item,1) >= 2.65),'header');
+
+  const input = { localFrame:17, stylePack, visualRegistry, width, height, fps:30, qualityProfile:'preview' as const };
+  const frame = sampleStageFrame({ ...input, shot:glimpse },scene);
+  assert.ok(frame.blocks.some(({at,grain}) => grain === 'wood' && separation(at,[1.25,2.65,-.507]) < 1e-9),
+    'upper window rail stays at the authored anchor');
+  const guest = frame.actors.find(({id}) => id === 'mysterious');
+  assert.ok(guest);
+  const hood: Vec3 = [guest.at[0],guest.at[1]+1.7,guest.at[2]];
+  const {eye} = frame.camera;
+  const pointAtDepth = (z: number) => {
+    const t = (z-eye[2])/(hood[2]-eye[2]);
+    return [eye[0]+(hood[0]-eye[0])*t,eye[1]+(hood[1]-eye[1])*t];
+  };
+  for (const item of [...wall,...frame.blocks.filter(({at,shape}) => !shape && Math.abs(at[2]+.6) < .2)]) {
+    const [x,y] = pointAtDepth(item.at[2]);
+    assert.ok(x < boxMin(item,0) || x > boxMax(item,0) || y < boxMin(item,1) || y > boxMax(item,1));
+  }
+  assert.ok(!frame.blocks.some(({grain}) => grain === 'glass'));
+  assert.ok(sampleStageFrame({ ...input, shot:{...glimpse,editing:undefined} },legacy).blocks.some(({grain}) => grain === 'glass'));
+});
 
 test('reverse, shoulder, reaction and insert motifs give four distinct projections on the same stage', () => {
   const reverse = cameraFor('reverse-shot');

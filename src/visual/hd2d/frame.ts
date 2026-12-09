@@ -5,7 +5,7 @@ import { cinematicContactOffset, clueStaging, flatCompassPitch, idleSpeaker, ope
   type PropAsset, type StageProp } from './episode-clues.ts';
 import { actionAnticipation, actionTiming, approachFeet, gaitTiming, mix, range, resolveAction, sampleGait, turnDirection } from './motion.ts';
 import { cameraAt, lightingPresets, particlesAt } from './presets.ts';
-import { makeScenery, propBlocks } from './scenery.ts';
+import { innWindowWall, makeScenery, propBlocks, windowBlocks } from './scenery.ts';
 import type { Actor, Direction, Light, StageFrame, Vec3 } from './scene-types.ts';
 import { tomhungExpressions, tomhungId } from './tomhung.ts';
 import { cinematicPixelV1 } from '../styles/cinematic-pixel-v1/style.ts';
@@ -78,6 +78,18 @@ export function prepareScene({ shot, visualRegistry }: Pick<Hd2dStageProps,'shot
       block(0,3.22,-.42,5.8,.21,1.1,'#3D475A','roof-slate'),
       block(0,.036,.28,1.75,.066,.85,'#63566E','wood'),
     ],porchDoor.at));
+    if (shot.editing) {
+      scenery.push(...move([
+        block(4.2,1.54,-.25,2.9,3.08,.27,'#594550','timber'),
+        block(4.2,.22,-.055,2.9,.44,.34,'#616379','stone-brick'),
+        block(4.2,2.92,-.19,2.9,.42,.54,'#533848','timber'),
+        block(4.25,3.22,-.44,3.1,.21,1.1,'#3D475A','roof-slate'),
+        ...[2.79,4.21,5.57].map((x) => block(x,1.54,-.085,.15,3.08,.19,'#493544','wood')),
+        {...block(4.91,1.91,-.10,1.45,.14,.15,'#493544','wood'),roll:-.76},
+        ...[[5.9,-1.85,3.9],[6.8,-1.24,4.65],[6.75,-.58,4.95],[7.10,-.22,4.35],[7.7,.26,3.6]].map(([x,z,h]) =>
+          shaped('plane',x,h/2,z,h*.72,h,1,'#3D5264','fir')),
+      ],porchDoor.at));
+    }
   }
   const entry = kind === 'inn' && props.find(({asset}) => asset.kind === 'wooden-door');
   if (entry) {
@@ -90,7 +102,9 @@ export function prepareScene({ shot, visualRegistry }: Pick<Hd2dStageProps,'shot
     ];
     scenery.push(...move(partition,entry.at));
   }
-  return { scenery, setLights, windowState, characters, props, target, anchor, cues, kind,
+  const innWindow = shot.editing && kind === 'inn' ? props.find(({asset}) => asset.kind === 'window') : undefined;
+  if (innWindow) scenery.push(...innWindowWall(innWindow.at));
+  return { scenery, setLights, windowState, innWindow, characters, props, target, anchor, cues, kind,
     route: Math.max(1, Math.abs(sceneAt('exit',[4,0,.65])[0]-sceneAt('entry',[-4,0,.65])[0])) };
 }
 
@@ -159,7 +173,8 @@ export function sampleStageFrame(props: Hd2dStageProps, scene = prepareScene(pro
   function placeProp(asset: PropAsset, at: Vec3, angle = 0, salt = 0, state?: string, pitch = 0) {
     const effective = asset.kind === 'window'
       ? scene.windowState === 'dark' ? 'dark' : state ?? scene.windowState : state;
-    const parts = propBlocks(asset.kind,angle,effective);
+    const parts = effective === 'misty' && at === scene.innWindow?.at
+      ? windowBlocks(effective,true) : propBlocks(asset.kind,angle,effective);
     if (asset.kind === 'compass' && cues.anomaly) {
       const swing = Math.sin(elapsed*17)*.075;
       const roll = Math.sin(elapsed*17)*.45;
