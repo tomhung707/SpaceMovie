@@ -49,6 +49,9 @@ function continuity(spans: ContinuousAudioSpan[]) {
 
 export function buildCinematicPlan(timeline: CompiledTimeline, registry: CinematicAudioRegistry, publicDir: string) {
   const samplesPerFrame = masterSampleRate / timeline.fps;
+  if (!Number.isInteger(samplesPerFrame) || samplesPerFrame <= 0) {
+    throw new Error(`Timeline fps must divide the ${masterSampleRate} Hz sample rate: ${timeline.fps}`);
+  }
   const totalSamples = timeline.totalFrames * samplesPerFrame;
   const samples = (frames: number) => frames * samplesPerFrame;
   const tracks: Record<AudioTrackName, MixClip[]> = {
@@ -68,8 +71,13 @@ export function buildCinematicPlan(timeline: CompiledTimeline, registry: Cinemat
     if (vo.track && !voiceTracks.has(vo.track)) throw new Error(`Invalid VO track on shot ${vo.shotId}: ${vo.track}`);
     const track = vo.track === 'dialogue' ? 'dialogue' : 'narration';
     const start = samples(vo.globalStartFrame);
-    const end = Math.min(samples(vo.globalEndFrame), start + samples(vo.durationFrames));
-    tracks[track].push({ filename: publicAudioPath(publicDir, vo.audioPath), start, end, gain: 1 });
+    const sourceStart = (vo.sourceStartMs ?? 0) * (masterSampleRate / 1_000);
+    const sourceLength = vo.sourceEndMs === undefined ? Infinity : vo.sourceEndMs * (masterSampleRate / 1_000) - sourceStart;
+    if (sourceLength <= 0) throw new Error(`Invalid VO trim bounds on shot ${vo.shotId}`);
+    const end = Math.min(totalSamples, samples(vo.globalEndFrame), start + samples(vo.durationFrames), start + sourceLength);
+    tracks[track].push({ filename: publicAudioPath(publicDir, vo.audioPath), start, end, gain: 1,
+      ...(vo.sourceStartMs !== undefined ? { sourceStart } : {}),
+    });
   }
   for (const cue of timeline.sfxCues) {
     if (cue.track && cue.track !== 'foley' && cue.track !== 'cinematicSfx') throw new Error(`Invalid SFX track on ${cue.id}: ${cue.track}`);

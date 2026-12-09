@@ -19,7 +19,7 @@ test('Episode 01 manifest resolves each TomHưng shot using its authored emotion
   const brief = BriefSchema.parse(JSON.parse(briefJson));
   const settings = JSON.parse(settingsJson);
   const shots = resolveManifestShots(brief, registry, settings);
-  assert.equal(shots.length, 31);
+  assert.equal(shots.length, 22);
   assert.ok(shots.every(({ shot }) => !shot.silent));
   const emotions = new Set();
   for (const { shot, voiceId, voice, emotion } of shots) {
@@ -37,16 +37,17 @@ test('Episode 01 manifest resolves each TomHưng shot using its authored emotion
     assert.deepEqual(voice.options.pronunciationMap, { TomHưng: 'Tôm Hưng' }, shot.id);
     emotions.add(emotion);
   }
-  assert.equal(emotions.size, 5);
+  assert.deepEqual(emotions, new Set(['surprised', 'normal', 'worried', 'determined', 'relieved']));
 
-  const { voice } = shots.find(({ shot }) => shot.id === 's09')!;
+  const { voice, voiceId } = shots.find(({ shot }) => shot.id === 's05')!;
+  assert.equal(voiceId, 'voice-tomhung');
   assert.match(voice.pronunciation.spoken, /Tôm Hưng/u);
   const name = [
     token('Cháu', 0, 120, 0.6), token(' là', 120, 200, 0.6),
-    token(' Tôm', 200, 220, 0.1), token(' Hưng…', 220, 360, 0.3),
+    token(' Tôm', 200, 220, 0.1), token(' Hưng.', 220, 360, 0.3),
   ];
   const restored = stabilizeCaptions(restorePronunciation(name, voice.pronunciation.replacements.slice(0, 1)));
-  assert.equal(restored.captions.map((entry) => entry.text).join(''), 'Cháu là TomHưng…');
+  assert.equal(restored.captions.map((entry) => entry.text).join(''), 'Cháu là TomHưng.');
   assert.equal(restored.captions.at(-1)!.endMs, 360);
 });
 
