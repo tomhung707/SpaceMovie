@@ -2,6 +2,8 @@ import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { bundle } from '@remotion/bundler';
+import { openBrowser, renderMedia, selectComposition } from '@remotion/renderer';
 import type { QualityProfile } from '../../contracts/brief.schema.ts';
 import { VisualRegistrySchema } from '../../contracts/registry.schema.ts';
 import {
@@ -68,7 +70,7 @@ async function main() {
   const outArg = argv[1];
   if (!timelineArg || !outArg) {
     console.error(
-      'Usage: node scripts/render/render-longform.ts <timeline.json> <out.mp4> [--quality=preview|final] [--audio=master.wav] [--composition=Cinematic16x9] [--gl=angle|swiftshader] [--crf=18]',
+      'Usage: node scripts/render/render-longform.ts <timeline.json> <out.mp4> [--quality=preview|final] [--audio=master.wav] [--composition=Cinematic16x9] [--gl=angle|swiftshader] [--crf=18] [--concurrency=2]',
     );
     process.exit(1);
   }
@@ -79,8 +81,9 @@ async function main() {
   const quality = (getFlag(argv, '--quality=') ?? 'final') as QualityProfile;
   const compositionId = getFlag(argv, '--composition=') ?? 'Cinematic16x9';
   const audioArg = getFlag(argv, '--audio=');
-  const glMode = getFlag(argv, '--gl=') ?? 'angle';
-  const crf = getFlag(argv, '--crf=') ?? (quality === 'preview' ? '23' : '18');
+  const glMode = (getFlag(argv, '--gl=') ?? 'angle') as 'angle' | 'swiftshader';
+  const crf = Number(getFlag(argv, '--crf=') ?? (quality === 'preview' ? '23' : '18'));
+  const concurrency = Number(getFlag(argv, '--concurrency=') ?? '2');
 
   const visualRegistry = VisualRegistrySchema.parse(
     JSON.parse(fs.readFileSync(path.join(root, 'assets/visual.registry.json'), 'utf8')),
@@ -104,94 +107,147 @@ async function main() {
     engineVersion: RENDER_ENGINE_VERSION,
   });
 
-  const remotionCli = path.join(root, 'node_modules/@remotion/cli/remotion-cli.js');
   const chromePath = resolveChrome();
-  const propsFile = path.join(cacheDir, 'render-props.json');
-  fs.writeFileSync(
-    propsFile,
-    `${JSON.stringify({ timeline, qualityProfile: quality }, null, 2)}\n`,
-    'utf8',
-  );
+  const inputProps = { timeline, qualityProfile: quality };
 
   const records: RenderSegmentRecord[] = [];
   let cacheHits = 0;
   let cacheMisses = 0;
+  let needsRenderCount = 0;
 
   for (const seg of planned) {
     const segPath = path.join(cacheDir, `${seg.segmentId}.mp4`);
-    const cached = isSegmentCacheValid(seg, previousManifest, segPath);
-
-    if (cached) {
+    if (isSegmentCacheValid(seg, previousManifest, segPath)) {
       cacheHits += 1;
-      records.push({
-        ...cached,
-        status: 'cached',
-      });
-      console.log(`[cache HIT ] ${seg.segmentId} (frames ${seg.startFrame}-${seg.endFrame - 1})`);
-      continue;
+    } else {
+      needsRenderCount += 1;
     }
-
-    cacheMisses += 1;
-    const tmpSeg = `${segPath}.${crypto.randomBytes(4).toString('hex')}.tmp.mp4`;
-    const started = Date.now();
-    const args = [
-      remotionCli,
-      'render',
-      'src/index.ts',
-      compositionId,
-      tmpSeg,
-      `--frames=${seg.startFrame}-${seg.endFrame - 1}`,
-      `--props=${propsFile}`,
-      `--scale=${scale}`,
-      `--crf=${crf}`,
-      '--pixel-format=yuv420p',
-      '--color-space=bt709',
-      '--muted',
-      `--gl=${glMode}`,
-    ];
-    if (chromePath) {
-      args.push(`--browser-executable=${chromePath}`);
-    }
-
-    console.log(`[cache MISS] rendering ${seg.segmentId} (frames ${seg.startFrame}-${seg.endFrame - 1})...`);
-    execFileSync(process.execPath, args, { stdio: 'inherit' });
-    atomicRename(tmpSeg, segPath);
-    const wallMs = Date.now() - started;
-
-    records.push({
-      segmentId: seg.segmentId,
-      ...(seg.chapterId ? { chapterId: seg.chapterId } : {}),
-      shotIds: seg.shotIds,
-      startFrame: seg.startFrame,
-      endFrame: seg.endFrame,
-      frameCount: seg.frameCount,
-      dependencyHash: seg.dependencyHash,
-      outputPath: path.relative(root, segPath),
-      status: 'rendered',
-      renderWallMs: wallMs,
-      renderedAt: new Date().toISOString(),
-    });
-
-    // Save incremental manifest after every segment so interrupted runs resume cleanly
-    saveRenderManifestAtomic(
-      manifestPath,
-      RenderManifestSchema.parse({
-        schemaVersion: '1.0',
-        briefId: timeline.briefId,
-        engineVersion: RENDER_ENGINE_VERSION,
-        qualityProfile: quality,
-        width: effectiveWidth,
-        height: effectiveHeight,
-        fps: timeline.fps,
-        segments: records,
-        cacheHits,
-        cacheMisses,
-        updatedAt: new Date().toISOString(),
-      }),
-    );
   }
 
-  // Concat visual segments cleanly
+  let serveUrl: string | undefined;
+  let browser: Awaited<ReturnType<typeof openBrowser>> | undefined;
+  const webglIssues: string[] = [];
+
+  try {
+    if (needsRenderCount > 0) {
+      const bundleStarted = performance.now();
+      serveUrl = await bundle({
+        entryPoint: path.join(root, 'src/index.ts'),
+        outDir: path.join(cacheDir, 'bundle'),
+        publicDir: path.join(root, 'public'),
+        webpackOverride: (config) => ({
+          ...config,
+          resolve: {
+            ...config.resolve,
+            extensionAlias: {
+              '.ts': ['.ts', '.tsx', '.js'],
+              '.tsx': ['.tsx', '.ts', '.js'],
+              '.js': ['.ts', '.tsx', '.js'],
+            },
+          },
+        }),
+      });
+      console.log(`Bundled in ${((performance.now() - bundleStarted) / 1000).toFixed(2)}s`);
+
+      browser = await openBrowser('chrome', {
+        browserExecutable: chromePath,
+        chromiumOptions: { gl: glMode },
+        logLevel: 'warn',
+      });
+    }
+
+    const onBrowserLog = ({ type, text }: { type: string; text: string }) => {
+      if (/webgl|context lost/i.test(text) || type === 'error') {
+        webglIssues.push(`${type}: ${text}`);
+      }
+    };
+
+    const composition =
+      serveUrl && browser
+        ? await selectComposition({
+            serveUrl,
+            id: compositionId,
+            inputProps,
+            puppeteerInstance: browser,
+            logLevel: 'warn',
+            onBrowserLog,
+          })
+        : undefined;
+
+    for (const seg of planned) {
+      const segPath = path.join(cacheDir, `${seg.segmentId}.mp4`);
+      const cached = isSegmentCacheValid(seg, previousManifest, segPath);
+
+      if (cached) {
+        records.push({
+          ...cached,
+          status: 'cached',
+        });
+        console.log(`[cache HIT ] ${seg.segmentId} (frames ${seg.startFrame}-${seg.endFrame - 1})`);
+        continue;
+      }
+
+      cacheMisses += 1;
+      const tmpSeg = `${segPath}.${crypto.randomBytes(4).toString('hex')}.tmp.mp4`;
+      const started = performance.now();
+      console.log(`[cache MISS] rendering ${seg.segmentId} (frames ${seg.startFrame}-${seg.endFrame - 1})...`);
+
+      await renderMedia({
+        serveUrl: serveUrl!,
+        composition: composition!,
+        inputProps,
+        puppeteerInstance: browser!,
+        codec: 'h264',
+        scale,
+        crf,
+        concurrency,
+        pixelFormat: 'yuv420p',
+        colorSpace: 'bt709',
+        muted: true,
+        frameRange: [seg.startFrame, seg.endFrame - 1],
+        outputLocation: tmpSeg,
+        logLevel: 'warn',
+        onBrowserLog,
+      });
+
+      atomicRename(tmpSeg, segPath);
+      const wallMs = Math.round(performance.now() - started);
+
+      records.push({
+        segmentId: seg.segmentId,
+        ...(seg.chapterId ? { chapterId: seg.chapterId } : {}),
+        shotIds: seg.shotIds,
+        startFrame: seg.startFrame,
+        endFrame: seg.endFrame,
+        frameCount: seg.frameCount,
+        dependencyHash: seg.dependencyHash,
+        outputPath: path.relative(root, segPath),
+        status: 'rendered',
+        renderWallMs: wallMs,
+        renderedAt: new Date().toISOString(),
+      });
+
+      saveRenderManifestAtomic(
+        manifestPath,
+        RenderManifestSchema.parse({
+          schemaVersion: '1.0',
+          briefId: timeline.briefId,
+          engineVersion: RENDER_ENGINE_VERSION,
+          qualityProfile: quality,
+          width: effectiveWidth,
+          height: effectiveHeight,
+          fps: timeline.fps,
+          segments: records,
+          cacheHits,
+          cacheMisses,
+          updatedAt: new Date().toISOString(),
+        }),
+      );
+    }
+  } finally {
+    await browser?.close({ silent: true });
+  }
+
   const concatListPath = path.join(cacheDir, 'concat.txt');
   fs.writeFileSync(
     concatListPath,
@@ -276,6 +332,7 @@ async function main() {
         cacheHits,
         cacheMisses,
         hitRate: Number((cacheHits / Math.max(1, cacheHits + cacheMisses)).toFixed(3)),
+        webglIssues,
         videoStream: vStream,
         audioStream: aStream ? { codec: aStream.codec_name } : null,
         durationSec: probe.format?.duration,

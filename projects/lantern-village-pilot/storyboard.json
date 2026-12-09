@@ -1,0 +1,2319 @@
+{
+  "schemaVersion": "2.0",
+  "briefId": "lantern-village-pilot",
+  "title": "Ngôi làng không được thắp đèn sau nửa đêm",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "seed": 404,
+  "style": "cinematic-pixel-v1",
+  "timingSource": "aligned-vo",
+  "captionStyle": {
+    "fontFamily": "'Segoe UI', 'Noto Sans', Arial, sans-serif",
+    "fontSize": 38,
+    "color": "#FFF5DB",
+    "highlight": "#FFD166",
+    "outline": "#0E1420",
+    "outlineWidth": 2,
+    "position": "bottom",
+    "lineSpacing": 1.35,
+    "maxLines": 2,
+    "safeZone": "landscape-16x9"
+  },
+  "captionMode": "cinematic",
+  "qualityProfile": "final",
+  "showProgressBar": false,
+  "showTitleBanner": false,
+  "shots": [
+    {
+      "id": "s01",
+      "index": 0,
+      "chapterId": "ch1",
+      "chapterTitle": "Chương 1: Cổng Làng Đêm Sương",
+      "sceneId": "sc1-forest",
+      "narrativePurpose": "Mở đầu không lời tạo bầu không khí sương mù bí ẩn",
+      "durationFrames": 120,
+      "durationSource": "brief-manual",
+      "durationConstraints": {
+        "minFrames": 120,
+        "targetFrames": 120
+      },
+      "padStartFrames": 0,
+      "padEndFrames": 0,
+      "silent": true,
+      "background": "forest",
+      "character": "traveler",
+      "motion": "idle",
+      "expression": "neutral",
+      "characters": [
+        {
+          "id": "traveler",
+          "motion": "idle",
+          "expression": "neutral",
+          "position": {
+            "x": -0.6,
+            "y": 0,
+            "z": 0.7
+          },
+          "facing": "right",
+          "variant": {
+            "hair": "cropped",
+            "outfit": "cloak",
+            "accessory": "hood"
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "foliage-rock",
+          "position": {
+            "x": -2.1,
+            "y": 0,
+            "z": 0.2
+          }
+        }
+      ],
+      "lighting": "night",
+      "vfx": [
+        "fog",
+        "wind",
+        "fireflies"
+      ],
+      "audioCues": {
+        "ambience": "forest-wind-ambience",
+        "scoreMood": "mystery-intro-score",
+        "surface": "grass",
+        "cinematicSfx": [
+          {
+            "id": "wind",
+            "frame": 8,
+            "volume": 0.42,
+            "pan": -0.15,
+            "distance": 2.4
+          }
+        ]
+      },
+      "entryState": "arrive_forest_edge",
+      "exitState": "standing_mist",
+      "camera": "wide",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "voiceId": "voice-traveler",
+      "captions": [],
+      "manualEvents": []
+    },
+    {
+      "id": "s02",
+      "index": 1,
+      "chapterId": "ch1",
+      "chapterTitle": "Chương 1: Cổng Làng Đêm Sương",
+      "sceneId": "sc1-forest",
+      "narrativePurpose": "Giới thiệu luật cấm của ngôi làng khi nhân vật tiến bước",
+      "durationFrames": 162,
+      "durationSource": "audio-vo",
+      "durationConstraints": {
+        "minFrames": 120
+      },
+      "padStartFrames": 6,
+      "padEndFrames": 12,
+      "silent": false,
+      "background": "forest",
+      "character": "traveler",
+      "motion": "walk",
+      "expression": "focused",
+      "characters": [
+        {
+          "id": "traveler",
+          "motion": "walk",
+          "expression": "focused",
+          "position": {
+            "x": -2.4,
+            "y": 0,
+            "z": 0.65
+          },
+          "facing": "right",
+          "variant": {
+            "hair": "cropped",
+            "outfit": "cloak",
+            "accessory": "hood"
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "signpost",
+          "position": {
+            "x": 1.6,
+            "y": 0,
+            "z": 0.25
+          }
+        }
+      ],
+      "lighting": "moonlight",
+      "vfx": [
+        "fog",
+        "wind"
+      ],
+      "audioCues": {
+        "ambience": "forest-wind-ambience",
+        "scoreMood": "mystery-intro-score",
+        "surface": "grass"
+      },
+      "entryState": "walking_path",
+      "exitState": "near_signpost",
+      "camera": "tracking",
+      "transitionIn": {
+        "type": "fade",
+        "overlapFrames": 12
+      },
+      "dialogueText": "Mỗi khi tiếng trống canh ba ngân vang, cả ngôi làng này đồng loạt tắt hết ánh đèn.",
+      "voiceId": "narrator-vi-cinematic",
+      "role": "narrator",
+      "voPath": "audio/vo/f8ac5e24406d5ed8821a9f410e7cc558816020cd033d69f97654ce21a46d0350.wav",
+      "captions": [
+        {
+          "text": " Mỗi",
+          "startMs": 200,
+          "endMs": 360,
+          "timestampMs": 200,
+          "confidence": 0.29673045221716166
+        },
+        {
+          "text": " khi",
+          "startMs": 360,
+          "endMs": 560,
+          "timestampMs": 360,
+          "confidence": 0.9551743865013123
+        },
+        {
+          "text": " tiếng",
+          "startMs": 560,
+          "endMs": 900,
+          "timestampMs": 560,
+          "confidence": 0.28488794930672157
+        },
+        {
+          "text": " trống",
+          "startMs": 900,
+          "endMs": 1100,
+          "timestampMs": 900,
+          "confidence": 0.02238200902471969
+        },
+        {
+          "text": " canh",
+          "startMs": 1100,
+          "endMs": 1360,
+          "timestampMs": 1100,
+          "confidence": 0.5572224631905556
+        },
+        {
+          "text": " ba",
+          "startMs": 1360,
+          "endMs": 1500,
+          "timestampMs": 1360,
+          "confidence": 0.35872992873191833
+        },
+        {
+          "text": " ngân",
+          "startMs": 1500,
+          "endMs": 1700,
+          "timestampMs": 1500,
+          "confidence": 0.352978453040123
+        },
+        {
+          "text": " vang,",
+          "startMs": 1700,
+          "endMs": 2420,
+          "timestampMs": 1700,
+          "confidence": 0.5312430635094643
+        },
+        {
+          "text": " cả",
+          "startMs": 2420,
+          "endMs": 2480,
+          "timestampMs": 2420,
+          "confidence": 0.8392467498779297
+        },
+        {
+          "text": " ngôi",
+          "startMs": 2480,
+          "endMs": 2740,
+          "timestampMs": 2480,
+          "confidence": 0.7232449948787689
+        },
+        {
+          "text": " làng",
+          "startMs": 2740,
+          "endMs": 3000,
+          "timestampMs": 2740,
+          "confidence": 0.279065266251564
+        },
+        {
+          "text": " này",
+          "startMs": 3000,
+          "endMs": 3120,
+          "timestampMs": 3000,
+          "confidence": 0.973270058631897
+        },
+        {
+          "text": " đồng",
+          "startMs": 3120,
+          "endMs": 3460,
+          "timestampMs": 3120,
+          "confidence": 0.7509064078330994
+        },
+        {
+          "text": " loạt",
+          "startMs": 3460,
+          "endMs": 3740,
+          "timestampMs": 3460,
+          "confidence": 0.6067244410514832
+        },
+        {
+          "text": " tắt",
+          "startMs": 3760,
+          "endMs": 3940,
+          "timestampMs": 3760,
+          "confidence": 0.01603353574682842
+        },
+        {
+          "text": " hết",
+          "startMs": 3980,
+          "endMs": 4080,
+          "timestampMs": 3980,
+          "confidence": 0.45593714714050293
+        },
+        {
+          "text": " ánh",
+          "startMs": 4080,
+          "endMs": 4380,
+          "timestampMs": 4080,
+          "confidence": 0.49908773601055145
+        },
+        {
+          "text": " đèn.",
+          "startMs": 4380,
+          "endMs": 4660,
+          "timestampMs": 4380,
+          "confidence": 0.5574948685243726
+        }
+      ],
+      "manualEvents": []
+    },
+    {
+      "id": "s03",
+      "index": 2,
+      "chapterId": "ch1",
+      "chapterTitle": "Chương 1: Cổng Làng Đêm Sương",
+      "sceneId": "sc2-gate",
+      "narrativePurpose": "Đặc tả tấm biển gỗ cảnh báo nơi đầu làng",
+      "durationFrames": 155,
+      "durationSource": "audio-vo",
+      "durationConstraints": {
+        "minFrames": 105
+      },
+      "padStartFrames": 6,
+      "padEndFrames": 10,
+      "silent": false,
+      "background": "ancient-village",
+      "character": "traveler",
+      "motion": "reach",
+      "expression": "focused",
+      "characters": [
+        {
+          "id": "traveler",
+          "motion": "reach",
+          "expression": "focused",
+          "position": {
+            "x": -0.65,
+            "y": 0,
+            "z": 0.45
+          },
+          "facing": "right",
+          "variant": {
+            "hair": "cropped",
+            "outfit": "cloak",
+            "accessory": "hood"
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "signpost",
+          "instanceId": "gate-sign",
+          "position": {
+            "x": 0.45,
+            "y": 0,
+            "z": 0.3
+          }
+        }
+      ],
+      "interaction": {
+        "actorId": "traveler",
+        "targetPropId": "gate-sign",
+        "anchor": "grip",
+        "action": "reach"
+      },
+      "lighting": "moonlight",
+      "vfx": [
+        "fog",
+        "dust"
+      ],
+      "audioCues": {
+        "ambience": "night-village-ambience",
+        "scoreMood": "mystery-intro-score",
+        "surface": "dirt"
+      },
+      "entryState": "inspecting_sign",
+      "exitState": "reading_warning",
+      "camera": "insert",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "dialogueText": "Trên tấm biển gỗ trước cổng, dòng chữ cảnh báo vẫn còn nguyên vết khắc vội.",
+      "voiceId": "narrator-vi-cinematic",
+      "role": "narrator",
+      "voPath": "audio/vo/241055b7f7ca8a0d1a4a8c33902d489f0ce5292736a4df3535ffffaabbe5551a.wav",
+      "captions": [
+        {
+          "text": " Trên",
+          "startMs": 300,
+          "endMs": 380,
+          "timestampMs": 300,
+          "confidence": 0.4655966187710874
+        },
+        {
+          "text": " tấm",
+          "startMs": 380,
+          "endMs": 640,
+          "timestampMs": 380,
+          "confidence": 0.29655016657170563
+        },
+        {
+          "text": " biển",
+          "startMs": 640,
+          "endMs": 820,
+          "timestampMs": 640,
+          "confidence": 0.8929441571235657
+        },
+        {
+          "text": " gỗ",
+          "startMs": 820,
+          "endMs": 1100,
+          "timestampMs": 820,
+          "confidence": 0.3993381429463625
+        },
+        {
+          "text": " trước",
+          "startMs": 1100,
+          "endMs": 1420,
+          "timestampMs": 1100,
+          "confidence": 0.27697831795687006
+        },
+        {
+          "text": " cổng,",
+          "startMs": 1420,
+          "endMs": 1620,
+          "timestampMs": 1420,
+          "confidence": 0.4896682550509771
+        },
+        {
+          "text": " dòng",
+          "startMs": 2300,
+          "endMs": 2420,
+          "timestampMs": 2300,
+          "confidence": 0.5088043212890625
+        },
+        {
+          "text": " chữ",
+          "startMs": 2420,
+          "endMs": 2680,
+          "timestampMs": 2420,
+          "confidence": 0.5824998468160629
+        },
+        {
+          "text": " cảnh",
+          "startMs": 2680,
+          "endMs": 2960,
+          "timestampMs": 2680,
+          "confidence": 0.5604383274912834
+        },
+        {
+          "text": " báo",
+          "startMs": 2960,
+          "endMs": 3160,
+          "timestampMs": 2960,
+          "confidence": 0.5470645949244499
+        },
+        {
+          "text": " vẫn",
+          "startMs": 3160,
+          "endMs": 3320,
+          "timestampMs": 3160,
+          "confidence": 0.9541405439376831
+        },
+        {
+          "text": " còn",
+          "startMs": 3320,
+          "endMs": 3540,
+          "timestampMs": 3320,
+          "confidence": 0.9453902244567871
+        },
+        {
+          "text": " nguyên",
+          "startMs": 3680,
+          "endMs": 3840,
+          "timestampMs": 3680,
+          "confidence": 0.6500829110542933
+        },
+        {
+          "text": " vết",
+          "startMs": 3840,
+          "endMs": 4000,
+          "timestampMs": 3840,
+          "confidence": 0.5371628850698471
+        },
+        {
+          "text": " khắc",
+          "startMs": 4000,
+          "endMs": 4240,
+          "timestampMs": 4000,
+          "confidence": 0.44405287504196167
+        },
+        {
+          "text": " vội.",
+          "startMs": 4240,
+          "endMs": 4780,
+          "timestampMs": 4240,
+          "confidence": 0.6369230821728706
+        }
+      ],
+      "manualEvents": []
+    },
+    {
+      "id": "s04",
+      "index": 3,
+      "chapterId": "ch1",
+      "chapterTitle": "Chương 1: Cổng Làng Đêm Sương",
+      "sceneId": "sc2-gate",
+      "narrativePurpose": "Người gác cổng cảnh báo trực tiếp về quy tắc nửa đêm",
+      "durationFrames": 157,
+      "durationSource": "audio-vo",
+      "durationConstraints": {
+        "minFrames": 110
+      },
+      "padStartFrames": 6,
+      "padEndFrames": 12,
+      "silent": false,
+      "background": "ancient-village",
+      "character": "gatekeeper",
+      "motion": "idle",
+      "expression": "worried",
+      "characters": [
+        {
+          "id": "gatekeeper",
+          "motion": "idle",
+          "expression": "worried",
+          "position": {
+            "x": 0.75,
+            "y": 0,
+            "z": 0.35
+          },
+          "facing": "left",
+          "variant": {
+            "hair": "silver",
+            "outfit": "vest",
+            "accessory": "hat"
+          }
+        },
+        {
+          "id": "traveler",
+          "motion": "idle",
+          "expression": "neutral",
+          "position": {
+            "x": -1.1,
+            "y": 0,
+            "z": 0.65
+          },
+          "facing": "right",
+          "variant": {
+            "hair": "cropped",
+            "outfit": "cloak",
+            "accessory": "hood"
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "barrel",
+          "position": {
+            "x": 1.8,
+            "y": 0,
+            "z": 0.25
+          }
+        },
+        {
+          "id": "lantern",
+          "instanceId": "gate-lantern",
+          "position": {
+            "x": 0.1,
+            "y": 0,
+            "z": 0.5
+          }
+        }
+      ],
+      "lighting": "night",
+      "vfx": [
+        "fog"
+      ],
+      "audioCues": {
+        "ambience": "night-village-ambience",
+        "scoreMood": "mystery-intro-score",
+        "surface": "dirt",
+        "cinematicSfx": [
+          {
+            "id": "night-insects",
+            "frame": 12,
+            "volume": 0.35,
+            "pan": -0.25,
+            "distance": 2.6
+          }
+        ]
+      },
+      "entryState": "facing_gatekeeper",
+      "exitState": "warned_at_gate",
+      "camera": "medium",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "dialogueText": "Khách đường xa, đừng thắp đèn sau nửa đêm nếu còn muốn rời khỏi đây.",
+      "voiceId": "voice-gatekeeper",
+      "speakerId": "gatekeeper",
+      "role": "dialogue",
+      "voPath": "audio/vo/4a3a915c63537ac91594f797476f630665a09ba63d843d2dbbacb02a9f112e19.wav",
+      "captions": [
+        {
+          "text": " Khách",
+          "startMs": 340,
+          "endMs": 460,
+          "timestampMs": 340,
+          "confidence": 0.11411434272304177
+        },
+        {
+          "text": " đường",
+          "startMs": 560,
+          "endMs": 720,
+          "timestampMs": 560,
+          "confidence": 0.9368253946304321
+        },
+        {
+          "text": " xa,",
+          "startMs": 720,
+          "endMs": 1040,
+          "timestampMs": 720,
+          "confidence": 0.7175650298595428
+        },
+        {
+          "text": " đừng",
+          "startMs": 1740,
+          "endMs": 1840,
+          "timestampMs": 1740,
+          "confidence": 0.49365081638097763
+        },
+        {
+          "text": " thắp",
+          "startMs": 1840,
+          "endMs": 2080,
+          "timestampMs": 1840,
+          "confidence": 0.2930331470888632
+        },
+        {
+          "text": " đèn",
+          "startMs": 2080,
+          "endMs": 2220,
+          "timestampMs": 2080,
+          "confidence": 0.32128560583805665
+        },
+        {
+          "text": " sau",
+          "startMs": 2220,
+          "endMs": 2420,
+          "timestampMs": 2220,
+          "confidence": 0.0005129931378178298
+        },
+        {
+          "text": " nửa",
+          "startMs": 2420,
+          "endMs": 2720,
+          "timestampMs": 2420,
+          "confidence": 0.7472009460131327
+        },
+        {
+          "text": " đêm",
+          "startMs": 2720,
+          "endMs": 2880,
+          "timestampMs": 2720,
+          "confidence": 0.6223503053188324
+        },
+        {
+          "text": " nếu",
+          "startMs": 2880,
+          "endMs": 3440,
+          "timestampMs": 2880,
+          "confidence": 0.2518461998552084
+        },
+        {
+          "text": " còn",
+          "startMs": 3440,
+          "endMs": 3600,
+          "timestampMs": 3440,
+          "confidence": 0.8307940363883972
+        },
+        {
+          "text": " muốn",
+          "startMs": 3600,
+          "endMs": 3760,
+          "timestampMs": 3600,
+          "confidence": 0.008898051455616951
+        },
+        {
+          "text": " rời",
+          "startMs": 3760,
+          "endMs": 4080,
+          "timestampMs": 3760,
+          "confidence": 0.4756028363481164
+        },
+        {
+          "text": " khỏi",
+          "startMs": 4080,
+          "endMs": 4280,
+          "timestampMs": 4080,
+          "confidence": 0.954505205154419
+        },
+        {
+          "text": " đây.",
+          "startMs": 4280,
+          "endMs": 4500,
+          "timestampMs": 4280,
+          "confidence": 0.47597578167915344
+        }
+      ],
+      "manualEvents": []
+    },
+    {
+      "id": "s05",
+      "index": 4,
+      "chapterId": "ch2",
+      "chapterTitle": "Chương 2: Ngọn Đèn Bị Cấm",
+      "sceneId": "sc3-lantern-walk",
+      "narrativePurpose": "Tương tác nhặt và thắp sáng ngọn đèn dầu",
+      "durationFrames": 142,
+      "durationSource": "audio-vo",
+      "durationConstraints": {
+        "minFrames": 120
+      },
+      "padStartFrames": 6,
+      "padEndFrames": 12,
+      "silent": false,
+      "background": "ancient-village",
+      "character": "traveler",
+      "motion": "pick-up",
+      "expression": "focused",
+      "characters": [
+        {
+          "id": "traveler",
+          "motion": "pick-up",
+          "expression": "focused",
+          "position": {
+            "x": -0.5,
+            "y": 0,
+            "z": 0.55
+          },
+          "facing": "right",
+          "variant": {
+            "hair": "cropped",
+            "outfit": "cloak",
+            "accessory": "hood"
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "lantern",
+          "instanceId": "main-lantern",
+          "position": {
+            "x": 0.35,
+            "y": 0,
+            "z": 0.45
+          }
+        }
+      ],
+      "interaction": {
+        "actorId": "traveler",
+        "targetPropId": "main-lantern",
+        "anchor": "grip",
+        "action": "pick-up"
+      },
+      "lighting": "lantern",
+      "vfx": [
+        "fog",
+        "fire"
+      ],
+      "audioCues": {
+        "ambience": "night-village-ambience",
+        "scoreMood": "lantern-tension-score",
+        "surface": "dirt",
+        "cinematicSfx": [
+          {
+            "id": "fire",
+            "frame": 28,
+            "volume": 0.42,
+            "pan": 0.1,
+            "distance": 1.3
+          }
+        ]
+      },
+      "entryState": "bending_for_lantern",
+      "exitState": "holding_lit_lantern",
+      "camera": "close-up",
+      "transitionIn": {
+        "type": "fade",
+        "overlapFrames": 10
+      },
+      "dialogueText": "Nhưng cơn gió buốt từ triền núi khiến lữ khách buộc phải châm lại ngọn bấc dầu.",
+      "voiceId": "narrator-vi-cinematic",
+      "role": "narrator",
+      "voPath": "audio/vo/1b978715308a7c5fc6f4acfbbe320260a3f6bc027e5ee629b4cd286dc480e499.wav",
+      "captions": [
+        {
+          "text": " Nhưng",
+          "startMs": 280,
+          "endMs": 400,
+          "timestampMs": 280,
+          "confidence": 0.43010615929961205
+        },
+        {
+          "text": " cơn",
+          "startMs": 400,
+          "endMs": 560,
+          "timestampMs": 400,
+          "confidence": 0.13031273521482944
+        },
+        {
+          "text": " gió",
+          "startMs": 560,
+          "endMs": 780,
+          "timestampMs": 560,
+          "confidence": 0.8015389442443848
+        },
+        {
+          "text": " buốt",
+          "startMs": 780,
+          "endMs": 1020,
+          "timestampMs": 780,
+          "confidence": 0.6717914342880249
+        },
+        {
+          "text": " từ",
+          "startMs": 1060,
+          "endMs": 1160,
+          "timestampMs": 1060,
+          "confidence": 0.028066224538936996
+        },
+        {
+          "text": " triền",
+          "startMs": 1160,
+          "endMs": 1420,
+          "timestampMs": 1160,
+          "confidence": 0.07452266906511795
+        },
+        {
+          "text": " núi",
+          "startMs": 1420,
+          "endMs": 1680,
+          "timestampMs": 1420,
+          "confidence": 0.380983367562294
+        },
+        {
+          "text": " khiến",
+          "startMs": 1680,
+          "endMs": 1980,
+          "timestampMs": 1680,
+          "confidence": 0.7229823768138885
+        },
+        {
+          "text": " lữ",
+          "startMs": 1980,
+          "endMs": 2140,
+          "timestampMs": 1980,
+          "confidence": 0.4811083823442459
+        },
+        {
+          "text": " khách",
+          "startMs": 2140,
+          "endMs": 2340,
+          "timestampMs": 2140,
+          "confidence": 0.5963627025485039
+        },
+        {
+          "text": " buộc",
+          "startMs": 2340,
+          "endMs": 2620,
+          "timestampMs": 2340,
+          "confidence": 0.5299998857080936
+        },
+        {
+          "text": " phải",
+          "startMs": 2680,
+          "endMs": 2780,
+          "timestampMs": 2680,
+          "confidence": 0.9423832893371582
+        },
+        {
+          "text": " châm",
+          "startMs": 2780,
+          "endMs": 3040,
+          "timestampMs": 2780,
+          "confidence": 0.3494790196418762
+        },
+        {
+          "text": " lại",
+          "startMs": 3040,
+          "endMs": 3160,
+          "timestampMs": 3040,
+          "confidence": 0.08419506996870041
+        },
+        {
+          "text": " ngọn",
+          "startMs": 3160,
+          "endMs": 3380,
+          "timestampMs": 3160,
+          "confidence": 0.43903370946645737
+        },
+        {
+          "text": " bấc",
+          "startMs": 3380,
+          "endMs": 3600,
+          "timestampMs": 3380,
+          "confidence": 0.6234745544691881
+        },
+        {
+          "text": " dầu.",
+          "startMs": 3600,
+          "endMs": 3960,
+          "timestampMs": 3600,
+          "confidence": 0.7086246013641357
+        }
+      ],
+      "manualEvents": []
+    },
+    {
+      "id": "s06",
+      "index": 5,
+      "chapterId": "ch2",
+      "chapterTitle": "Chương 2: Ngọn Đèn Bị Cấm",
+      "sceneId": "sc3-lantern-walk",
+      "narrativePurpose": "Nhân vật mang đèn đi qua dãy nhà đóng kín trong căng thẳng",
+      "durationFrames": 120,
+      "durationSource": "audio-vo",
+      "durationConstraints": {
+        "minFrames": 120
+      },
+      "padStartFrames": 6,
+      "padEndFrames": 12,
+      "silent": false,
+      "background": "ancient-village",
+      "character": "traveler",
+      "motion": "carry",
+      "expression": "worried",
+      "characters": [
+        {
+          "id": "traveler",
+          "motion": "carry",
+          "expression": "worried",
+          "position": {
+            "x": -1.8,
+            "y": 0,
+            "z": 0.65
+          },
+          "facing": "right",
+          "variant": {
+            "hair": "cropped",
+            "outfit": "cloak",
+            "accessory": "hood",
+            "prop": "lantern"
+          }
+        },
+        {
+          "id": "villager",
+          "motion": "idle",
+          "expression": "worried",
+          "position": {
+            "x": 2,
+            "y": 0,
+            "z": -0.25
+          },
+          "facing": "left",
+          "variant": {
+            "hair": "braid",
+            "outfit": "vest",
+            "accessory": "scarf"
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "barrel",
+          "position": {
+            "x": -0.35,
+            "y": 0,
+            "z": -0.4
+          }
+        }
+      ],
+      "lighting": "lantern",
+      "vfx": [
+        "fog",
+        "fireflies"
+      ],
+      "audioCues": {
+        "ambience": "night-village-ambience",
+        "scoreMood": "lantern-tension-score",
+        "surface": "dirt"
+      },
+      "entryState": "carrying_lantern_lane",
+      "exitState": "middle_village",
+      "camera": "tracking",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "dialogueText": "Tại sao cả một ngôi làng lại sợ một đốm lửa nhỏ đến thế?",
+      "voiceId": "voice-traveler",
+      "speakerId": "traveler",
+      "role": "dialogue",
+      "voPath": "audio/vo/793383e0dcee148611bbe2bb84975744d3300d6fcc565b2be17814667393fef4.wav",
+      "captions": [
+        {
+          "text": " Tại",
+          "startMs": 280,
+          "endMs": 400,
+          "timestampMs": 280,
+          "confidence": 0.3145451107993722
+        },
+        {
+          "text": " sao",
+          "startMs": 400,
+          "endMs": 580,
+          "timestampMs": 400,
+          "confidence": 0.8337727785110474
+        },
+        {
+          "text": " cả",
+          "startMs": 580,
+          "endMs": 720,
+          "timestampMs": 580,
+          "confidence": 0.9736714363098145
+        },
+        {
+          "text": " một",
+          "startMs": 720,
+          "endMs": 860,
+          "timestampMs": 720,
+          "confidence": 0.8873336315155029
+        },
+        {
+          "text": " ngôi",
+          "startMs": 860,
+          "endMs": 1080,
+          "timestampMs": 860,
+          "confidence": 0.40400806814432144
+        },
+        {
+          "text": " làng",
+          "startMs": 1080,
+          "endMs": 1300,
+          "timestampMs": 1080,
+          "confidence": 0.3529194490984082
+        },
+        {
+          "text": " lại",
+          "startMs": 1300,
+          "endMs": 1500,
+          "timestampMs": 1300,
+          "confidence": 0.38870924711227417
+        },
+        {
+          "text": " sợ",
+          "startMs": 1500,
+          "endMs": 1660,
+          "timestampMs": 1500,
+          "confidence": 0.6052463203668594
+        },
+        {
+          "text": " một",
+          "startMs": 1660,
+          "endMs": 1880,
+          "timestampMs": 1660,
+          "confidence": 0.7993456125259399
+        },
+        {
+          "text": " đốm",
+          "startMs": 1880,
+          "endMs": 2060,
+          "timestampMs": 1880,
+          "confidence": 0.5480916244753947
+        },
+        {
+          "text": " lửa",
+          "startMs": 2060,
+          "endMs": 2240,
+          "timestampMs": 2060,
+          "confidence": 0.8494850993156433
+        },
+        {
+          "text": " nhỏ",
+          "startMs": 2240,
+          "endMs": 2420,
+          "timestampMs": 2240,
+          "confidence": 0.9868166148662567
+        },
+        {
+          "text": " đến",
+          "startMs": 2420,
+          "endMs": 2560,
+          "timestampMs": 2420,
+          "confidence": 0.5783684253692627
+        },
+        {
+          "text": " thế?",
+          "startMs": 2560,
+          "endMs": 2940,
+          "timestampMs": 2560,
+          "confidence": 0.517578633764136
+        }
+      ],
+      "manualEvents": []
+    },
+    {
+      "id": "s07",
+      "index": 6,
+      "chapterId": "ch2",
+      "chapterTitle": "Chương 2: Ngọn Đèn Bị Cấm",
+      "sceneId": "sc3-lantern-walk",
+      "narrativePurpose": "Khoảng lặng căng thẳng khi bóng sương chuyển động xung quanh",
+      "durationFrames": 135,
+      "durationSource": "brief-manual",
+      "durationConstraints": {
+        "minFrames": 135,
+        "targetFrames": 135
+      },
+      "padStartFrames": 0,
+      "padEndFrames": 0,
+      "silent": true,
+      "background": "ancient-village",
+      "character": "traveler",
+      "motion": "look-around",
+      "expression": "surprised",
+      "characters": [
+        {
+          "id": "traveler",
+          "motion": "look-around",
+          "expression": "surprised",
+          "position": {
+            "x": 0.1,
+            "y": 0,
+            "z": 0.65
+          },
+          "facing": "front",
+          "variant": {
+            "hair": "cropped",
+            "outfit": "cloak",
+            "accessory": "hood",
+            "prop": "lantern"
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "window",
+          "position": {
+            "x": -1.5,
+            "y": 0.9,
+            "z": -1.2
+          }
+        }
+      ],
+      "lighting": "night",
+      "vfx": [
+        "fog",
+        "wind"
+      ],
+      "audioCues": {
+        "ambience": "night-village-ambience",
+        "scoreMood": "lantern-tension-score",
+        "surface": "dirt",
+        "cinematicSfx": [
+          {
+            "id": "tension-drone",
+            "frame": 6,
+            "volume": 0.58,
+            "pan": 0,
+            "distance": 1
+          }
+        ]
+      },
+      "entryState": "halted_suspense",
+      "exitState": "heading_to_inn",
+      "camera": "push",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "voiceId": "voice-traveler",
+      "captions": [],
+      "manualEvents": []
+    },
+    {
+      "id": "s08",
+      "index": 7,
+      "chapterId": "ch2",
+      "chapterTitle": "Chương 2: Ngọn Đèn Bị Cấm",
+      "sceneId": "sc3-lantern-walk",
+      "narrativePurpose": "Mở cánh cửa gỗ quán trọ cổ",
+      "durationFrames": 165,
+      "durationSource": "audio-vo",
+      "durationConstraints": {
+        "minFrames": 120
+      },
+      "padStartFrames": 6,
+      "padEndFrames": 12,
+      "silent": false,
+      "background": "inn",
+      "character": "traveler",
+      "motion": "open-door",
+      "expression": "focused",
+      "characters": [
+        {
+          "id": "traveler",
+          "motion": "open-door",
+          "expression": "focused",
+          "position": {
+            "x": -0.9,
+            "y": 0,
+            "z": 0.85
+          },
+          "facing": "right",
+          "variant": {
+            "hair": "cropped",
+            "outfit": "cloak",
+            "accessory": "hood",
+            "prop": "lantern"
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "wooden-door",
+          "instanceId": "inn-door",
+          "position": {
+            "x": 0.95,
+            "y": 0,
+            "z": 0.2
+          }
+        },
+        {
+          "id": "table-chair",
+          "position": {
+            "x": 2.45,
+            "y": 0,
+            "z": -1.2
+          }
+        }
+      ],
+      "interaction": {
+        "actorId": "traveler",
+        "targetPropId": "inn-door",
+        "anchor": "grip",
+        "action": "open-door"
+      },
+      "lighting": "lantern",
+      "vfx": [
+        "fog"
+      ],
+      "audioCues": {
+        "ambience": "inn-hearth-ambience",
+        "scoreMood": "lantern-tension-score",
+        "surface": "wood"
+      },
+      "entryState": "outside_inn_door",
+      "exitState": "crossing_threshold",
+      "camera": "medium",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "dialogueText": "Cánh cửa quán trọ khép hờ bật mở, để lộ hơi ấm hiếm hoi ẩn sau lớp gỗ dày.",
+      "voiceId": "narrator-vi-cinematic",
+      "role": "narrator",
+      "voPath": "audio/vo/270af532608257e8221d400c363e2d80e8b2247daf5ced40e6153562c8b1a1ca.wav",
+      "captions": [
+        {
+          "text": " Cánh",
+          "startMs": 200,
+          "endMs": 280,
+          "timestampMs": 200,
+          "confidence": 0.18415813613682985
+        },
+        {
+          "text": " cửa",
+          "startMs": 280,
+          "endMs": 620,
+          "timestampMs": 280,
+          "confidence": 0.9200485944747925
+        },
+        {
+          "text": " quán",
+          "startMs": 660,
+          "endMs": 760,
+          "timestampMs": 660,
+          "confidence": 0.7558129727840424
+        },
+        {
+          "text": " trọ",
+          "startMs": 760,
+          "endMs": 980,
+          "timestampMs": 760,
+          "confidence": 0.26274058274187456
+        },
+        {
+          "text": " khép",
+          "startMs": 980,
+          "endMs": 1240,
+          "timestampMs": 980,
+          "confidence": 0.7631439864635468
+        },
+        {
+          "text": " hờ",
+          "startMs": 1240,
+          "endMs": 1460,
+          "timestampMs": 1240,
+          "confidence": 0.6823034286499023
+        },
+        {
+          "text": " bật",
+          "startMs": 1540,
+          "endMs": 1640,
+          "timestampMs": 1540,
+          "confidence": 0.8454669713973999
+        },
+        {
+          "text": " mở,",
+          "startMs": 1640,
+          "endMs": 1900,
+          "timestampMs": 1640,
+          "confidence": 0.3961963504552841
+        },
+        {
+          "text": " để",
+          "startMs": 2540,
+          "endMs": 2560,
+          "timestampMs": 2540,
+          "confidence": 0.9818467497825623
+        },
+        {
+          "text": " lộ",
+          "startMs": 2560,
+          "endMs": 2800,
+          "timestampMs": 2560,
+          "confidence": 0.5541180893778801
+        },
+        {
+          "text": " hơi",
+          "startMs": 2800,
+          "endMs": 3020,
+          "timestampMs": 2800,
+          "confidence": 0.8733834028244019
+        },
+        {
+          "text": " ấm",
+          "startMs": 3020,
+          "endMs": 3260,
+          "timestampMs": 3020,
+          "confidence": 0.8449322978655497
+        },
+        {
+          "text": " hiếm",
+          "startMs": 3260,
+          "endMs": 3460,
+          "timestampMs": 3260,
+          "confidence": 0.8709918856620789
+        },
+        {
+          "text": " hoi",
+          "startMs": 3460,
+          "endMs": 3660,
+          "timestampMs": 3460,
+          "confidence": 0.29525284469127655
+        },
+        {
+          "text": " ẩn",
+          "startMs": 3660,
+          "endMs": 3900,
+          "timestampMs": 3660,
+          "confidence": 0.8534919222195944
+        },
+        {
+          "text": " sau",
+          "startMs": 3900,
+          "endMs": 4140,
+          "timestampMs": 3900,
+          "confidence": 0.9027567505836487
+        },
+        {
+          "text": " lớp",
+          "startMs": 4140,
+          "endMs": 4400,
+          "timestampMs": 4140,
+          "confidence": 0.6682635247707367
+        },
+        {
+          "text": " gỗ",
+          "startMs": 4460,
+          "endMs": 4600,
+          "timestampMs": 4460,
+          "confidence": 0.19663777574896812
+        },
+        {
+          "text": " dày.",
+          "startMs": 4600,
+          "endMs": 4840,
+          "timestampMs": 4600,
+          "confidence": 0.5186155699193478
+        }
+      ],
+      "manualEvents": []
+    },
+    {
+      "id": "s09",
+      "index": 8,
+      "chapterId": "ch3",
+      "chapterTitle": "Chương 3: Sự Thật Sau Ô Cửa",
+      "sceneId": "sc4-inn-discovery",
+      "narrativePurpose": "Đặt cuốn sổ lên bàn gỗ và đọc trang ký sự bị giấu",
+      "durationFrames": 158,
+      "durationSource": "audio-vo",
+      "durationConstraints": {
+        "minFrames": 110
+      },
+      "padStartFrames": 6,
+      "padEndFrames": 10,
+      "silent": false,
+      "background": "inn",
+      "character": "traveler",
+      "motion": "place-object",
+      "expression": "focused",
+      "characters": [
+        {
+          "id": "traveler",
+          "motion": "place-object",
+          "expression": "focused",
+          "position": {
+            "x": 0.55,
+            "y": 0,
+            "z": 1.05
+          },
+          "facing": "right",
+          "variant": {
+            "hair": "cropped",
+            "outfit": "cloak",
+            "accessory": "hood",
+            "prop": "book"
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "table-chair",
+          "instanceId": "inn-table",
+          "position": {
+            "x": 1,
+            "y": 0,
+            "z": 0.35
+          }
+        },
+        {
+          "id": "lantern",
+          "position": {
+            "x": 1.65,
+            "y": 1.13,
+            "z": 0.4
+          }
+        }
+      ],
+      "interaction": {
+        "actorId": "traveler",
+        "targetPropId": "inn-table",
+        "anchor": "surface",
+        "action": "place-object"
+      },
+      "lighting": "candlelight",
+      "vfx": [
+        "fire",
+        "dust"
+      ],
+      "audioCues": {
+        "ambience": "inn-hearth-ambience",
+        "scoreMood": "revelation-outro-score",
+        "surface": "wood"
+      },
+      "entryState": "inside_inn",
+      "exitState": "book_on_table",
+      "camera": "medium",
+      "transitionIn": {
+        "type": "fade",
+        "overlapFrames": 12
+      },
+      "dialogueText": "Trên bàn gỗ là cuốn sổ chép chuyện cũ của làng, trang cuối vẫn còn mở sẵn.",
+      "voiceId": "narrator-vi-cinematic",
+      "role": "narrator",
+      "voPath": "audio/vo/b1affa753037de9b267d3b3d09f91c1e74a6018a6d549b4f31a815b964ae0900.wav",
+      "captions": [
+        {
+          "text": " Trên",
+          "startMs": 340,
+          "endMs": 400,
+          "timestampMs": 340,
+          "confidence": 0.46867105015553534
+        },
+        {
+          "text": " bàn",
+          "startMs": 400,
+          "endMs": 600,
+          "timestampMs": 400,
+          "confidence": 0.44838314317166805
+        },
+        {
+          "text": " gỗ",
+          "startMs": 600,
+          "endMs": 900,
+          "timestampMs": 600,
+          "confidence": 0.3281847219914198
+        },
+        {
+          "text": " là",
+          "startMs": 900,
+          "endMs": 1260,
+          "timestampMs": 900,
+          "confidence": 0.6441929340362549
+        },
+        {
+          "text": " cuốn",
+          "startMs": 1260,
+          "endMs": 1520,
+          "timestampMs": 1260,
+          "confidence": 0.3416114856954664
+        },
+        {
+          "text": " sổ",
+          "startMs": 1520,
+          "endMs": 1740,
+          "timestampMs": 1520,
+          "confidence": 0.6544851660728455
+        },
+        {
+          "text": " chép",
+          "startMs": 1740,
+          "endMs": 1960,
+          "timestampMs": 1740,
+          "confidence": 0.5897529199719429
+        },
+        {
+          "text": " chuyện",
+          "startMs": 2020,
+          "endMs": 2180,
+          "timestampMs": 2020,
+          "confidence": 0.6602137088775635
+        },
+        {
+          "text": " cũ",
+          "startMs": 2300,
+          "endMs": 2480,
+          "timestampMs": 2300,
+          "confidence": 0.5321095734834671
+        },
+        {
+          "text": " của",
+          "startMs": 2500,
+          "endMs": 2600,
+          "timestampMs": 2500,
+          "confidence": 0.5703626871109009
+        },
+        {
+          "text": " làng,",
+          "startMs": 2600,
+          "endMs": 2920,
+          "timestampMs": 2600,
+          "confidence": 0.49600637308321893
+        },
+        {
+          "text": " trang",
+          "startMs": 3400,
+          "endMs": 3440,
+          "timestampMs": 3400,
+          "confidence": 0.14134742571332026
+        },
+        {
+          "text": " cuối",
+          "startMs": 3440,
+          "endMs": 3720,
+          "timestampMs": 3440,
+          "confidence": 0.782363772392273
+        },
+        {
+          "text": " vẫn",
+          "startMs": 3720,
+          "endMs": 3840,
+          "timestampMs": 3720,
+          "confidence": 0.03540696203708649
+        },
+        {
+          "text": " còn",
+          "startMs": 3840,
+          "endMs": 4100,
+          "timestampMs": 3840,
+          "confidence": 0.9863353967666626
+        },
+        {
+          "text": " mở",
+          "startMs": 4100,
+          "endMs": 4360,
+          "timestampMs": 4100,
+          "confidence": 0.8825854063034058
+        },
+        {
+          "text": " sẵn.",
+          "startMs": 4360,
+          "endMs": 4720,
+          "timestampMs": 4360,
+          "confidence": 0.4718267675489187
+        }
+      ],
+      "manualEvents": []
+    },
+    {
+      "id": "s10",
+      "index": 9,
+      "chapterId": "ch3",
+      "chapterTitle": "Chương 3: Sự Thật Sau Ô Cửa",
+      "sceneId": "sc4-inn-discovery",
+      "narrativePurpose": "Hé lộ bí mật thật sự qua chiếc rương và chìa khóa cổ",
+      "durationFrames": 164,
+      "durationSource": "audio-vo",
+      "durationConstraints": {
+        "minFrames": 125
+      },
+      "padStartFrames": 6,
+      "padEndFrames": 12,
+      "silent": false,
+      "background": "ancient-ruins",
+      "character": "traveler",
+      "motion": "pick-up",
+      "expression": "surprised",
+      "characters": [
+        {
+          "id": "traveler",
+          "motion": "pick-up",
+          "expression": "surprised",
+          "position": {
+            "x": -0.35,
+            "y": 0,
+            "z": 0.55
+          },
+          "facing": "right",
+          "variant": {
+            "hair": "cropped",
+            "outfit": "cloak",
+            "accessory": "hood"
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "chest",
+          "position": {
+            "x": 0.9,
+            "y": 0,
+            "z": 0.35
+          }
+        },
+        {
+          "id": "key",
+          "instanceId": "relic-key",
+          "position": {
+            "x": 0.9,
+            "y": 0.78,
+            "z": 0.35
+          }
+        }
+      ],
+      "interaction": {
+        "actorId": "traveler",
+        "targetPropId": "relic-key",
+        "anchor": "grip",
+        "action": "pick-up"
+      },
+      "lighting": "candlelight",
+      "vfx": [
+        "dust"
+      ],
+      "audioCues": {
+        "ambience": "inn-hearth-ambience",
+        "scoreMood": "revelation-outro-score",
+        "surface": "stone",
+        "cinematicSfx": [
+          {
+            "id": "cinematic-impact",
+            "frame": 16,
+            "volume": 0.45,
+            "pan": 0,
+            "distance": 1.2
+          }
+        ]
+      },
+      "entryState": "opening_relic",
+      "exitState": "truth_revealed",
+      "camera": "insert",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "dialogueText": "Thì ra ánh đèn không gọi tai họa, mà dẫn lối những người lạc giữa rừng sương trở về nhà.",
+      "voiceId": "narrator-vi-cinematic",
+      "role": "narrator",
+      "voPath": "audio/vo/21bfc190250e3b4ff791e764a0a760bd97af10316b3c93ac6911e372875c2fe1.wav",
+      "captions": [
+        {
+          "text": " Thì",
+          "startMs": 220,
+          "endMs": 320,
+          "timestampMs": 220,
+          "confidence": 0.48446279228664935
+        },
+        {
+          "text": " ra",
+          "startMs": 320,
+          "endMs": 460,
+          "timestampMs": 320,
+          "confidence": 0.2409234344959259
+        },
+        {
+          "text": " ánh",
+          "startMs": 520,
+          "endMs": 720,
+          "timestampMs": 520,
+          "confidence": 0.5194306448101997
+        },
+        {
+          "text": " đèn",
+          "startMs": 720,
+          "endMs": 840,
+          "timestampMs": 720,
+          "confidence": 0.2952481135725975
+        },
+        {
+          "text": " không",
+          "startMs": 840,
+          "endMs": 1080,
+          "timestampMs": 840,
+          "confidence": 0.9048747420310974
+        },
+        {
+          "text": " gọi",
+          "startMs": 1080,
+          "endMs": 1300,
+          "timestampMs": 1080,
+          "confidence": 0.565292552113533
+        },
+        {
+          "text": " tai",
+          "startMs": 1300,
+          "endMs": 1560,
+          "timestampMs": 1300,
+          "confidence": 0.1188675425061471
+        },
+        {
+          "text": " họa,",
+          "startMs": 1560,
+          "endMs": 2260,
+          "timestampMs": 1560,
+          "confidence": 0.42530944861937314
+        },
+        {
+          "text": " mà",
+          "startMs": 2340,
+          "endMs": 2360,
+          "timestampMs": 2340,
+          "confidence": 0.9142863154411316
+        },
+        {
+          "text": " dẫn",
+          "startMs": 2360,
+          "endMs": 2620,
+          "timestampMs": 2360,
+          "confidence": 0.5959168374538422
+        },
+        {
+          "text": " lối",
+          "startMs": 2620,
+          "endMs": 2840,
+          "timestampMs": 2620,
+          "confidence": 0.9138531684875488
+        },
+        {
+          "text": " những",
+          "startMs": 2840,
+          "endMs": 2980,
+          "timestampMs": 2840,
+          "confidence": 0.9231062531471252
+        },
+        {
+          "text": " người",
+          "startMs": 2980,
+          "endMs": 3180,
+          "timestampMs": 2980,
+          "confidence": 0.9702913165092468
+        },
+        {
+          "text": " lạc",
+          "startMs": 3180,
+          "endMs": 3500,
+          "timestampMs": 3180,
+          "confidence": 0.8858061035474142
+        },
+        {
+          "text": " giữa",
+          "startMs": 3560,
+          "endMs": 3680,
+          "timestampMs": 3560,
+          "confidence": 0.4230118989944458
+        },
+        {
+          "text": " rừng",
+          "startMs": 3680,
+          "endMs": 3900,
+          "timestampMs": 3680,
+          "confidence": 0.5398773103952408
+        },
+        {
+          "text": " sương",
+          "startMs": 3900,
+          "endMs": 4180,
+          "timestampMs": 3900,
+          "confidence": 0.4393359012901783
+        },
+        {
+          "text": " trở",
+          "startMs": 4180,
+          "endMs": 4440,
+          "timestampMs": 4180,
+          "confidence": 0.008538328222736405
+        },
+        {
+          "text": " về",
+          "startMs": 4440,
+          "endMs": 4540,
+          "timestampMs": 4440,
+          "confidence": 0.933243453502655
+        },
+        {
+          "text": " nhà.",
+          "startMs": 4540,
+          "endMs": 4840,
+          "timestampMs": 4540,
+          "confidence": 0.8614166080951691
+        }
+      ],
+      "manualEvents": []
+    },
+    {
+      "id": "s11",
+      "index": 10,
+      "chapterId": "ch3",
+      "chapterTitle": "Chương 3: Sự Thật Sau Ô Cửa",
+      "sceneId": "sc4-inn-discovery",
+      "narrativePurpose": "Góc nhìn qua vai thấy người lạc ngoài sương và sự thức tỉnh",
+      "durationFrames": 140,
+      "durationSource": "audio-vo",
+      "durationConstraints": {
+        "minFrames": 110
+      },
+      "padStartFrames": 6,
+      "padEndFrames": 10,
+      "silent": false,
+      "background": "ancient-village",
+      "character": "traveler",
+      "motion": "idle",
+      "expression": "focused",
+      "characters": [
+        {
+          "id": "traveler",
+          "motion": "idle",
+          "expression": "focused",
+          "position": {
+            "x": -0.7,
+            "y": 0,
+            "z": 1.25
+          },
+          "facing": "back",
+          "variant": {
+            "hair": "cropped",
+            "outfit": "cloak",
+            "accessory": "hood",
+            "prop": "lantern"
+          }
+        },
+        {
+          "id": "mysterious",
+          "motion": "idle",
+          "expression": "neutral",
+          "position": {
+            "x": 0.95,
+            "y": 0,
+            "z": -1.1
+          },
+          "facing": "front",
+          "variant": {
+            "outfit": "robe",
+            "accessory": "hood"
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "barrel",
+          "position": {
+            "x": -1.6,
+            "y": 0,
+            "z": 0.95
+          }
+        }
+      ],
+      "lighting": "lantern",
+      "vfx": [
+        "fog",
+        "fireflies"
+      ],
+      "audioCues": {
+        "ambience": "night-village-ambience",
+        "scoreMood": "revelation-outro-score",
+        "surface": "dirt"
+      },
+      "entryState": "threshold_glimpse",
+      "exitState": "truth_accepted",
+      "camera": "ots",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "dialogueText": "Kẻ giữ luật cũ đã giấu sự thật ấy suốt hàng chục mùa trăng.",
+      "voiceId": "voice-gatekeeper",
+      "speakerId": "gatekeeper",
+      "role": "dialogue",
+      "voPath": "audio/vo/2acbbb67db71087c343920d936bda33461a6412dd7f78934e55663211f227cd0.wav",
+      "captions": [
+        {
+          "text": " Kẻ",
+          "startMs": 360,
+          "endMs": 540,
+          "timestampMs": 360,
+          "confidence": 0.3200010918080807
+        },
+        {
+          "text": " giữ",
+          "startMs": 540,
+          "endMs": 840,
+          "timestampMs": 540,
+          "confidence": 0.5011142864823341
+        },
+        {
+          "text": " luật",
+          "startMs": 840,
+          "endMs": 1060,
+          "timestampMs": 840,
+          "confidence": 0.46287831477820873
+        },
+        {
+          "text": " cũ",
+          "startMs": 1080,
+          "endMs": 1280,
+          "timestampMs": 1080,
+          "confidence": 0.5031533867586404
+        },
+        {
+          "text": " đã",
+          "startMs": 1280,
+          "endMs": 1480,
+          "timestampMs": 1280,
+          "confidence": 0.4419868588447571
+        },
+        {
+          "text": " giấu",
+          "startMs": 1480,
+          "endMs": 1720,
+          "timestampMs": 1480,
+          "confidence": 0.6027202010154724
+        },
+        {
+          "text": " sự",
+          "startMs": 1720,
+          "endMs": 1940,
+          "timestampMs": 1720,
+          "confidence": 0.12179671227931976
+        },
+        {
+          "text": " thật",
+          "startMs": 1940,
+          "endMs": 2200,
+          "timestampMs": 1940,
+          "confidence": 0.15331710445025237
+        },
+        {
+          "text": " ấy",
+          "startMs": 2240,
+          "endMs": 2340,
+          "timestampMs": 2240,
+          "confidence": 0.01463699247688055
+        },
+        {
+          "text": " suốt",
+          "startMs": 2340,
+          "endMs": 3000,
+          "timestampMs": 2340,
+          "confidence": 0.0903191352263093
+        },
+        {
+          "text": " hàng",
+          "startMs": 3020,
+          "endMs": 3160,
+          "timestampMs": 3020,
+          "confidence": 0.4987886846065521
+        },
+        {
+          "text": " chục",
+          "startMs": 3160,
+          "endMs": 3500,
+          "timestampMs": 3160,
+          "confidence": 0.4717951789498329
+        },
+        {
+          "text": " mùa",
+          "startMs": 3520,
+          "endMs": 3760,
+          "timestampMs": 3520,
+          "confidence": 0.5021890625357628
+        },
+        {
+          "text": " trăng.",
+          "startMs": 3760,
+          "endMs": 4040,
+          "timestampMs": 3760,
+          "confidence": 0.10417006973511889
+        }
+      ],
+      "manualEvents": []
+    },
+    {
+      "id": "s12",
+      "index": 11,
+      "chapterId": "ch3",
+      "chapterTitle": "Chương 3: Sự Thật Sau Ô Cửa",
+      "sceneId": "sc5-village-dawn",
+      "narrativePurpose": "Cao trào hé mở khi làng thoát khỏi lời cấm và thắp sáng hiên nhà",
+      "durationFrames": 154,
+      "durationSource": "audio-vo",
+      "durationConstraints": {
+        "minFrames": 125
+      },
+      "padStartFrames": 6,
+      "padEndFrames": 12,
+      "silent": false,
+      "background": "ancient-village",
+      "character": "traveler",
+      "motion": "carry",
+      "expression": "happy",
+      "characters": [
+        {
+          "id": "traveler",
+          "motion": "carry",
+          "expression": "happy",
+          "position": {
+            "x": -0.85,
+            "y": 0,
+            "z": 0.85
+          },
+          "facing": "right",
+          "variant": {
+            "hair": "cropped",
+            "outfit": "cloak",
+            "accessory": "hood",
+            "prop": "lantern"
+          }
+        },
+        {
+          "id": "villager",
+          "motion": "idle",
+          "expression": "happy",
+          "position": {
+            "x": 2.45,
+            "y": 0,
+            "z": -0.35
+          },
+          "facing": "left",
+          "variant": {
+            "hair": "braid",
+            "outfit": "vest",
+            "accessory": "scarf",
+            "prop": "lantern"
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "signpost",
+          "position": {
+            "x": -2,
+            "y": 0,
+            "z": 0.25
+          }
+        }
+      ],
+      "lighting": "moonlight",
+      "vfx": [
+        "fireflies",
+        "fog"
+      ],
+      "audioCues": {
+        "ambience": "night-village-ambience",
+        "scoreMood": "revelation-outro-score",
+        "surface": "dirt",
+        "cinematicSfx": [
+          {
+            "id": "reveal-sting",
+            "frame": 10,
+            "volume": 0.56,
+            "pan": 0,
+            "distance": 1
+          }
+        ]
+      },
+      "entryState": "village_reawakening",
+      "exitState": "warm_lantern_village",
+      "camera": "reveal",
+      "transitionIn": {
+        "type": "fade",
+        "overlapFrames": 15
+      },
+      "dialogueText": "Từ đêm hôm đó, ánh đèn đầu tiên nơi hiên nhà không bao giờ còn tắt nữa.",
+      "voiceId": "narrator-vi-cinematic",
+      "role": "narrator",
+      "voPath": "audio/vo/565be6dd3f55460982e839624bf576389448a7fe28d9c2d7f7c72073f24ade44.wav",
+      "captions": [
+        {
+          "text": " Từ",
+          "startMs": 280,
+          "endMs": 400,
+          "timestampMs": 280,
+          "confidence": 0.3685862044803798
+        },
+        {
+          "text": " đêm",
+          "startMs": 400,
+          "endMs": 600,
+          "timestampMs": 400,
+          "confidence": 0.8463632762432098
+        },
+        {
+          "text": " hôm",
+          "startMs": 600,
+          "endMs": 760,
+          "timestampMs": 600,
+          "confidence": 0.9439993500709534
+        },
+        {
+          "text": " đó,",
+          "startMs": 760,
+          "endMs": 1020,
+          "timestampMs": 760,
+          "confidence": 0.8757577836513519
+        },
+        {
+          "text": " ánh",
+          "startMs": 1480,
+          "endMs": 1600,
+          "timestampMs": 1480,
+          "confidence": 0.5785432755947113
+        },
+        {
+          "text": " đèn",
+          "startMs": 1600,
+          "endMs": 1700,
+          "timestampMs": 1600,
+          "confidence": 0.5801317095756531
+        },
+        {
+          "text": " đầu",
+          "startMs": 1700,
+          "endMs": 1920,
+          "timestampMs": 1700,
+          "confidence": 0.8280187845230103
+        },
+        {
+          "text": " tiên",
+          "startMs": 1920,
+          "endMs": 2240,
+          "timestampMs": 1920,
+          "confidence": 0.2829793147135054
+        },
+        {
+          "text": " nơi",
+          "startMs": 2240,
+          "endMs": 2580,
+          "timestampMs": 2240,
+          "confidence": 0.6321231871843338
+        },
+        {
+          "text": " hiên",
+          "startMs": 2580,
+          "endMs": 2760,
+          "timestampMs": 2580,
+          "confidence": 0.4642051160335541
+        },
+        {
+          "text": " nhà",
+          "startMs": 2760,
+          "endMs": 2960,
+          "timestampMs": 2760,
+          "confidence": 0.646418571472168
+        },
+        {
+          "text": " không",
+          "startMs": 3140,
+          "endMs": 3240,
+          "timestampMs": 3140,
+          "confidence": 0.9499552249908447
+        },
+        {
+          "text": " bao",
+          "startMs": 3240,
+          "endMs": 3420,
+          "timestampMs": 3240,
+          "confidence": 0.8486214876174927
+        },
+        {
+          "text": " giờ",
+          "startMs": 3420,
+          "endMs": 3580,
+          "timestampMs": 3420,
+          "confidence": 0.9985660910606384
+        },
+        {
+          "text": " còn",
+          "startMs": 3580,
+          "endMs": 3820,
+          "timestampMs": 3580,
+          "confidence": 0.8699542880058289
+        },
+        {
+          "text": " tắt",
+          "startMs": 3960,
+          "endMs": 4060,
+          "timestampMs": 3960,
+          "confidence": 0.05828557613100808
+        },
+        {
+          "text": " nữa.",
+          "startMs": 4060,
+          "endMs": 4380,
+          "timestampMs": 4060,
+          "confidence": 0.8046226501464844
+        }
+      ],
+      "manualEvents": []
+    },
+    {
+      "id": "s13",
+      "index": 12,
+      "chapterId": "ch3",
+      "chapterTitle": "Chương 3: Sự Thật Sau Ô Cửa",
+      "sceneId": "sc5-village-dawn",
+      "narrativePurpose": "Kết thúc dư âm bằng nhịp lặng kéo máy ra toàn cảnh",
+      "durationFrames": 165,
+      "durationSource": "brief-manual",
+      "durationConstraints": {
+        "minFrames": 165,
+        "targetFrames": 165
+      },
+      "padStartFrames": 0,
+      "padEndFrames": 0,
+      "silent": true,
+      "background": "ancient-village",
+      "character": "traveler",
+      "motion": "idle",
+      "expression": "happy",
+      "characters": [
+        {
+          "id": "traveler",
+          "motion": "idle",
+          "expression": "happy",
+          "position": {
+            "x": 0.2,
+            "y": 0,
+            "z": 0.6
+          },
+          "facing": "front",
+          "variant": {
+            "hair": "cropped",
+            "outfit": "cloak",
+            "accessory": "hood",
+            "prop": "lantern"
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "barrel",
+          "position": {
+            "x": -1.4,
+            "y": 0,
+            "z": 0.1
+          }
+        }
+      ],
+      "lighting": "lantern",
+      "vfx": [
+        "fireflies",
+        "fog"
+      ],
+      "audioCues": {
+        "ambience": "night-village-ambience",
+        "scoreMood": "revelation-outro-score",
+        "surface": "dirt"
+      },
+      "entryState": "warm_lantern_village",
+      "exitState": "closing_fade",
+      "camera": "pull",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "voiceId": "voice-traveler",
+      "captions": [],
+      "manualEvents": []
+    }
+  ]
+}

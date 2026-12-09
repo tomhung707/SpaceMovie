@@ -1,0 +1,709 @@
+{
+  "schemaVersion": "1.0",
+  "id": "lantern-village-pilot",
+  "title": "Ngôi làng không được thắp đèn sau nửa đêm",
+  "storyBibleRef": "story-bible.json",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "seed": 404,
+  "style": "cinematic-pixel-v1",
+  "timingSource": "aligned-vo",
+  "captionMode": "cinematic",
+  "qualityProfile": "final",
+  "caption": {
+    "fontFamily": "'Segoe UI', 'Noto Sans', Arial, sans-serif",
+    "fontSize": 38,
+    "color": "#FFF5DB",
+    "highlight": "#FFD166",
+    "outline": "#0E1420",
+    "outlineWidth": 2,
+    "position": "bottom",
+    "lineSpacing": 1.35,
+    "maxLines": 2,
+    "safeZone": "landscape-16x9"
+  },
+  "chapters": [
+    {
+      "id": "ch1",
+      "title": "Chương 1: Cổng Làng Đêm Sương",
+      "summary": "Lữ khách tiến vào thung lũng và nghe lời cảnh báo về lệnh cấm thắp đèn.",
+      "scenes": [
+        {
+          "id": "sc1-forest",
+          "title": "Bìa rừng đêm",
+          "locationId": "misty-forest",
+          "shots": [
+            {
+              "id": "s01",
+              "narrativePurpose": "Mở đầu không lời tạo bầu không khí sương mù bí ẩn",
+              "beats": [
+                { "id": "b01", "description": "Rừng thông chìm trong sương lạnh và đom đóm thưa thớt", "emotion": "mysterious" }
+              ],
+              "background": "forest",
+              "character": "traveler",
+              "motion": "idle",
+              "expression": "neutral",
+              "characters": [
+                {
+                  "id": "traveler",
+                  "motion": "idle",
+                  "expression": "neutral",
+                  "position": { "x": -0.6, "y": 0, "z": 0.7 },
+                  "facing": "right",
+                  "variant": { "hair": "cropped", "outfit": "cloak", "accessory": "hood" }
+                }
+              ],
+              "props": [
+                { "id": "foliage-rock", "position": { "x": -2.1, "y": 0, "z": 0.2 } }
+              ],
+              "camera": "wide",
+              "lighting": "night",
+              "vfx": ["fog", "wind", "fireflies"],
+              "transitionIn": { "type": "cut", "overlapFrames": 0 },
+              "silent": true,
+              "padStartFrames": 0,
+              "padEndFrames": 0,
+              "durationConstraints": { "minFrames": 120, "targetFrames": 120 },
+              "audioCues": {
+                "ambience": "forest-wind-ambience",
+                "scoreMood": "mystery-intro-score",
+                "surface": "grass",
+                "cinematicSfx": [{ "id": "wind", "frame": 8, "volume": 0.42, "pan": -0.15, "distance": 2.4 }]
+              },
+              "entryState": "arrive_forest_edge",
+              "exitState": "standing_mist",
+              "continuityRequirements": ["Chưa cầm đèn"]
+            },
+            {
+              "id": "s02",
+              "narrativePurpose": "Giới thiệu luật cấm của ngôi làng khi nhân vật tiến bước",
+              "beats": [
+                { "id": "b02", "description": "Lữ khách sải bước trên lối cỏ tiến về tấm biển chỉ đường", "emotion": "curious" }
+              ],
+              "background": "forest",
+              "character": "traveler",
+              "motion": "walk",
+              "expression": "focused",
+              "characters": [
+                {
+                  "id": "traveler",
+                  "motion": "walk",
+                  "expression": "focused",
+                  "position": { "x": -2.4, "y": 0, "z": 0.65 },
+                  "facing": "right",
+                  "variant": { "hair": "cropped", "outfit": "cloak", "accessory": "hood" }
+                }
+              ],
+              "props": [
+                { "id": "signpost", "position": { "x": 1.6, "y": 0, "z": 0.25 } }
+              ],
+              "camera": "tracking",
+              "lighting": "moonlight",
+              "vfx": ["fog", "wind"],
+              "transitionIn": { "type": "fade", "overlapFrames": 12 },
+              "silent": false,
+              "dialogueText": "Mỗi khi tiếng trống canh ba ngân vang, cả ngôi làng này đồng loạt tắt hết ánh đèn.",
+              "voiceId": "narrator-vi-cinematic",
+              "role": "narrator",
+              "padStartFrames": 6,
+              "padEndFrames": 12,
+              "durationConstraints": { "minFrames": 120 },
+              "audioCues": {
+                "ambience": "forest-wind-ambience",
+                "scoreMood": "mystery-intro-score",
+                "surface": "grass"
+              },
+              "entryState": "walking_path",
+              "exitState": "near_signpost",
+              "continuityRequirements": ["Chưa cầm đèn"]
+            }
+          ]
+        },
+        {
+          "id": "sc2-gate",
+          "title": "Trước cổng làng cổ",
+          "locationId": "ancient-village-lane",
+          "shots": [
+            {
+              "id": "s03",
+              "narrativePurpose": "Đặc tả tấm biển gỗ cảnh báo nơi đầu làng",
+              "beats": [
+                { "id": "b03", "description": "Lữ khách chạm vào biển gỗ để đọc dòng chữ cũ", "emotion": "focused" }
+              ],
+              "background": "ancient-village",
+              "character": "traveler",
+              "motion": "reach",
+              "expression": "focused",
+              "characters": [
+                {
+                  "id": "traveler",
+                  "motion": "reach",
+                  "expression": "focused",
+                  "position": { "x": -0.65, "y": 0, "z": 0.45 },
+                  "facing": "right",
+                  "variant": { "hair": "cropped", "outfit": "cloak", "accessory": "hood" }
+                }
+              ],
+              "props": [
+                { "id": "signpost", "instanceId": "gate-sign", "position": { "x": 0.45, "y": 0, "z": 0.3 } }
+              ],
+              "interaction": {
+                "actorId": "traveler",
+                "targetPropId": "gate-sign",
+                "anchor": "grip",
+                "action": "reach"
+              },
+              "camera": "insert",
+              "lighting": "moonlight",
+              "vfx": ["fog", "dust"],
+              "transitionIn": { "type": "cut", "overlapFrames": 0 },
+              "silent": false,
+              "dialogueText": "Trên tấm biển gỗ trước cổng, dòng chữ cảnh báo vẫn còn nguyên vết khắc vội.",
+              "voiceId": "narrator-vi-cinematic",
+              "role": "narrator",
+              "padStartFrames": 6,
+              "padEndFrames": 10,
+              "durationConstraints": { "minFrames": 105 },
+              "audioCues": {
+                "ambience": "night-village-ambience",
+                "scoreMood": "mystery-intro-score",
+                "surface": "dirt"
+              },
+              "entryState": "inspecting_sign",
+              "exitState": "reading_warning",
+              "continuityRequirements": ["Tay chạm bề mặt biển gỗ"]
+            },
+            {
+              "id": "s04",
+              "narrativePurpose": "Người gác cổng cảnh báo trực tiếp về quy tắc nửa đêm",
+              "beats": [
+                { "id": "b04", "description": "Người gác cổng chặn lối bên cạnh thùng gỗ và chiếc đèn dầu tắt", "emotion": "worried" }
+              ],
+              "background": "ancient-village",
+              "character": "gatekeeper",
+              "motion": "idle",
+              "expression": "worried",
+              "characters": [
+                {
+                  "id": "gatekeeper",
+                  "motion": "idle",
+                  "expression": "worried",
+                  "position": { "x": 0.75, "y": 0, "z": 0.35 },
+                  "facing": "left",
+                  "variant": { "hair": "silver", "outfit": "vest", "accessory": "hat" }
+                },
+                {
+                  "id": "traveler",
+                  "motion": "idle",
+                  "expression": "neutral",
+                  "position": { "x": -1.1, "y": 0, "z": 0.65 },
+                  "facing": "right",
+                  "variant": { "hair": "cropped", "outfit": "cloak", "accessory": "hood" }
+                }
+              ],
+              "props": [
+                { "id": "barrel", "position": { "x": 1.8, "y": 0, "z": 0.25 } },
+                { "id": "lantern", "instanceId": "gate-lantern", "position": { "x": 0.1, "y": 0, "z": 0.5 } }
+              ],
+              "camera": "medium",
+              "lighting": "night",
+              "vfx": ["fog"],
+              "transitionIn": { "type": "cut", "overlapFrames": 0 },
+              "silent": false,
+              "dialogueText": "Khách đường xa, đừng thắp đèn sau nửa đêm nếu còn muốn rời khỏi đây.",
+              "voiceId": "voice-gatekeeper",
+              "speakerId": "gatekeeper",
+              "role": "dialogue",
+              "padStartFrames": 6,
+              "padEndFrames": 12,
+              "durationConstraints": { "minFrames": 110 },
+              "audioCues": {
+                "ambience": "night-village-ambience",
+                "scoreMood": "mystery-intro-score",
+                "surface": "dirt",
+                "cinematicSfx": [{ "id": "night-insects", "frame": 12, "volume": 0.35, "pan": -0.25, "distance": 2.6 }]
+              },
+              "entryState": "facing_gatekeeper",
+              "exitState": "warned_at_gate",
+              "continuityRequirements": ["Đèn dầu vẫn đặt dưới đất"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch2",
+      "title": "Chương 2: Ngọn Đèn Bị Cấm",
+      "summary": "Lữ khách nhặt ngọn đèn dầu và bước sâu vào con đường làng tối om.",
+      "scenes": [
+        {
+          "id": "sc3-lantern-walk",
+          "title": "Phố làng trong đêm sương",
+          "locationId": "ancient-village-lane",
+          "shots": [
+            {
+              "id": "s05",
+              "narrativePurpose": "Tương tác nhặt và thắp sáng ngọn đèn dầu",
+              "beats": [
+                { "id": "b05", "description": "Bàn tay nhấc chiếc đèn dầu lên, ánh lửa vàng bừng sáng", "emotion": "focused" }
+              ],
+              "background": "ancient-village",
+              "character": "traveler",
+              "motion": "pick-up",
+              "expression": "focused",
+              "characters": [
+                {
+                  "id": "traveler",
+                  "motion": "pick-up",
+                  "expression": "focused",
+                  "position": { "x": -0.5, "y": 0, "z": 0.55 },
+                  "facing": "right",
+                  "variant": { "hair": "cropped", "outfit": "cloak", "accessory": "hood" }
+                }
+              ],
+              "props": [
+                { "id": "lantern", "instanceId": "main-lantern", "position": { "x": 0.35, "y": 0, "z": 0.45 } }
+              ],
+              "interaction": {
+                "actorId": "traveler",
+                "targetPropId": "main-lantern",
+                "anchor": "grip",
+                "action": "pick-up"
+              },
+              "camera": "close-up",
+              "lighting": "lantern",
+              "vfx": ["fog", "fire"],
+              "transitionIn": { "type": "fade", "overlapFrames": 10 },
+              "silent": false,
+              "dialogueText": "Nhưng cơn gió buốt từ triền núi khiến lữ khách buộc phải châm lại ngọn bấc dầu.",
+              "voiceId": "narrator-vi-cinematic",
+              "role": "narrator",
+              "padStartFrames": 6,
+              "padEndFrames": 12,
+              "durationConstraints": { "minFrames": 120 },
+              "audioCues": {
+                "ambience": "night-village-ambience",
+                "scoreMood": "lantern-tension-score",
+                "surface": "dirt",
+                "cinematicSfx": [{ "id": "fire", "frame": 28, "volume": 0.42, "pan": 0.1, "distance": 1.3 }]
+              },
+              "entryState": "bending_for_lantern",
+              "exitState": "holding_lit_lantern",
+              "continuityRequirements": ["Đèn dầu được nhặt đúng khớp tay cầm"]
+            },
+            {
+              "id": "s06",
+              "narrativePurpose": "Nhân vật mang đèn đi qua dãy nhà đóng kín trong căng thẳng",
+              "beats": [
+                { "id": "b06", "description": "Ánh đèn hắt lên mặt đường trong khi dân làng e dè nhìn theo", "emotion": "curious" }
+              ],
+              "background": "ancient-village",
+              "character": "traveler",
+              "motion": "carry",
+              "expression": "worried",
+              "characters": [
+                {
+                  "id": "traveler",
+                  "motion": "carry",
+                  "expression": "worried",
+                  "position": { "x": -1.8, "y": 0, "z": 0.65 },
+                  "facing": "right",
+                  "variant": { "hair": "cropped", "outfit": "cloak", "accessory": "hood", "prop": "lantern" }
+                },
+                {
+                  "id": "villager",
+                  "motion": "idle",
+                  "expression": "worried",
+                  "position": { "x": 2.0, "y": 0, "z": -0.25 },
+                  "facing": "left",
+                  "variant": { "hair": "braid", "outfit": "vest", "accessory": "scarf" }
+                }
+              ],
+              "props": [
+                { "id": "barrel", "position": { "x": -0.35, "y": 0, "z": -0.4 } }
+              ],
+              "camera": "tracking",
+              "lighting": "lantern",
+              "vfx": ["fog", "fireflies"],
+              "transitionIn": { "type": "cut", "overlapFrames": 0 },
+              "silent": false,
+              "dialogueText": "Tại sao cả một ngôi làng lại sợ một đốm lửa nhỏ đến thế?",
+              "voiceId": "voice-traveler",
+              "speakerId": "traveler",
+              "role": "dialogue",
+              "padStartFrames": 6,
+              "padEndFrames": 12,
+              "durationConstraints": { "minFrames": 120 },
+              "audioCues": {
+                "ambience": "night-village-ambience",
+                "scoreMood": "lantern-tension-score",
+                "surface": "dirt"
+              },
+              "entryState": "carrying_lantern_lane",
+              "exitState": "middle_village",
+              "continuityRequirements": ["Đèn sáng trong tay lữ khách"]
+            },
+            {
+              "id": "s07",
+              "narrativePurpose": "Khoảng lặng căng thẳng khi bóng sương chuyển động xung quanh",
+              "beats": [
+                { "id": "b07", "description": "Lữ khách dừng bước nhìn quanh trước tiếng động lạ trong sương", "emotion": "shock" }
+              ],
+              "background": "ancient-village",
+              "character": "traveler",
+              "motion": "look-around",
+              "expression": "surprised",
+              "characters": [
+                {
+                  "id": "traveler",
+                  "motion": "look-around",
+                  "expression": "surprised",
+                  "position": { "x": 0.1, "y": 0, "z": 0.65 },
+                  "facing": "front",
+                  "variant": { "hair": "cropped", "outfit": "cloak", "accessory": "hood", "prop": "lantern" }
+                }
+              ],
+              "props": [
+                { "id": "window", "position": { "x": -1.5, "y": 0.9, "z": -1.2 } }
+              ],
+              "camera": "push",
+              "lighting": "night",
+              "vfx": ["fog", "wind"],
+              "transitionIn": { "type": "cut", "overlapFrames": 0 },
+              "silent": true,
+              "padStartFrames": 0,
+              "padEndFrames": 0,
+              "durationConstraints": { "minFrames": 135, "targetFrames": 135 },
+              "audioCues": {
+                "ambience": "night-village-ambience",
+                "scoreMood": "lantern-tension-score",
+                "surface": "dirt",
+                "cinematicSfx": [{ "id": "tension-drone", "frame": 6, "volume": 0.58, "pan": 0, "distance": 1 }]
+              },
+              "entryState": "halted_suspense",
+              "exitState": "heading_to_inn",
+              "continuityRequirements": ["Đèn vẫn trên tay, góc máy đẩy chậm vào biểu cảm cảnh giác"]
+            },
+            {
+              "id": "s08",
+              "narrativePurpose": "Mở cánh cửa gỗ quán trọ cổ",
+              "beats": [
+                { "id": "b08", "description": "Lữ khách vươn tay mở cánh cửa gỗ nặng nề của quán trọ", "emotion": "focused" }
+              ],
+              "background": "inn",
+              "character": "traveler",
+              "motion": "open-door",
+              "expression": "focused",
+              "characters": [
+                {
+                  "id": "traveler",
+                  "motion": "open-door",
+                  "expression": "focused",
+                  "position": { "x": -0.9, "y": 0, "z": 0.85 },
+                  "facing": "right",
+                  "variant": { "hair": "cropped", "outfit": "cloak", "accessory": "hood", "prop": "lantern" }
+                }
+              ],
+              "props": [
+                { "id": "wooden-door", "instanceId": "inn-door", "position": { "x": 0.95, "y": 0, "z": 0.2 } },
+                { "id": "table-chair", "position": { "x": 2.45, "y": 0, "z": -1.2 } }
+              ],
+              "interaction": {
+                "actorId": "traveler",
+                "targetPropId": "inn-door",
+                "anchor": "grip",
+                "action": "open-door"
+              },
+              "camera": "medium",
+              "lighting": "lantern",
+              "vfx": ["fog"],
+              "transitionIn": { "type": "cut", "overlapFrames": 0 },
+              "silent": false,
+              "dialogueText": "Cánh cửa quán trọ khép hờ bật mở, để lộ hơi ấm hiếm hoi ẩn sau lớp gỗ dày.",
+              "voiceId": "narrator-vi-cinematic",
+              "role": "narrator",
+              "padStartFrames": 6,
+              "padEndFrames": 12,
+              "durationConstraints": { "minFrames": 120 },
+              "audioCues": {
+                "ambience": "inn-hearth-ambience",
+                "scoreMood": "lantern-tension-score",
+                "surface": "wood"
+              },
+              "entryState": "outside_inn_door",
+              "exitState": "crossing_threshold",
+              "continuityRequirements": ["Cánh cửa xoay quanh bản lề theo tay chạm"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch3",
+      "title": "Chương 3: Sự Thật Sau Ô Cửa",
+      "summary": "Khám phá cuốn ký sự, chiếc chìa khóa đá cổ và ý nghĩa thật sự của ngọn đèn đêm.",
+      "scenes": [
+        {
+          "id": "sc4-inn-discovery",
+          "title": "Bên trong quán trọ ánh nến",
+          "locationId": "village-inn",
+          "shots": [
+            {
+              "id": "s09",
+              "narrativePurpose": "Đặt cuốn sổ lên bàn gỗ và đọc trang ký sự bị giấu",
+              "beats": [
+                { "id": "b09", "description": "Lữ khách đặt cuốn sách dày lên mặt bàn trong ánh nến", "emotion": "focused" }
+              ],
+              "background": "inn",
+              "character": "traveler",
+              "motion": "place-object",
+              "expression": "focused",
+              "characters": [
+                {
+                  "id": "traveler",
+                  "motion": "place-object",
+                  "expression": "focused",
+                  "position": { "x": 0.55, "y": 0, "z": 1.05 },
+                  "facing": "right",
+                  "variant": { "hair": "cropped", "outfit": "cloak", "accessory": "hood", "prop": "book" }
+                }
+              ],
+              "props": [
+                { "id": "table-chair", "instanceId": "inn-table", "position": { "x": 1.0, "y": 0, "z": 0.35 } },
+                { "id": "lantern", "position": { "x": 1.65, "y": 1.13, "z": 0.4 } }
+              ],
+              "interaction": {
+                "actorId": "traveler",
+                "targetPropId": "inn-table",
+                "anchor": "surface",
+                "action": "place-object"
+              },
+              "camera": "medium",
+              "lighting": "candlelight",
+              "vfx": ["fire", "dust"],
+              "transitionIn": { "type": "fade", "overlapFrames": 12 },
+              "silent": false,
+              "dialogueText": "Trên bàn gỗ là cuốn sổ chép chuyện cũ của làng, trang cuối vẫn còn mở sẵn.",
+              "voiceId": "narrator-vi-cinematic",
+              "role": "narrator",
+              "padStartFrames": 6,
+              "padEndFrames": 10,
+              "durationConstraints": { "minFrames": 110 },
+              "audioCues": {
+                "ambience": "inn-hearth-ambience",
+                "scoreMood": "revelation-outro-score",
+                "surface": "wood"
+              },
+              "entryState": "inside_inn",
+              "exitState": "book_on_table",
+              "continuityRequirements": ["Ánh nến ấm chi phối bố cục"]
+            },
+            {
+              "id": "s10",
+              "narrativePurpose": "Hé lộ bí mật thật sự qua chiếc rương và chìa khóa cổ",
+              "beats": [
+                { "id": "b10", "description": "Cận cảnh bàn tay nâng chiếc chìa khóa đồng từ nắp rương cổ", "emotion": "surprised" }
+              ],
+              "background": "ancient-ruins",
+              "character": "traveler",
+              "motion": "pick-up",
+              "expression": "surprised",
+              "characters": [
+                {
+                  "id": "traveler",
+                  "motion": "pick-up",
+                  "expression": "surprised",
+                  "position": { "x": -0.35, "y": 0, "z": 0.55 },
+                  "facing": "right",
+                  "variant": { "hair": "cropped", "outfit": "cloak", "accessory": "hood" }
+                }
+              ],
+              "props": [
+                { "id": "chest", "position": { "x": 0.9, "y": 0, "z": 0.35 } },
+                { "id": "key", "instanceId": "relic-key", "position": { "x": 0.9, "y": 0.78, "z": 0.35 } }
+              ],
+              "interaction": {
+                "actorId": "traveler",
+                "targetPropId": "relic-key",
+                "anchor": "grip",
+                "action": "pick-up"
+              },
+              "camera": "insert",
+              "lighting": "candlelight",
+              "vfx": ["dust"],
+              "transitionIn": { "type": "cut", "overlapFrames": 0 },
+              "silent": false,
+              "dialogueText": "Thì ra ánh đèn không gọi tai họa, mà dẫn lối những người lạc giữa rừng sương trở về nhà.",
+              "voiceId": "narrator-vi-cinematic",
+              "role": "narrator",
+              "padStartFrames": 6,
+              "padEndFrames": 12,
+              "durationConstraints": { "minFrames": 125 },
+              "audioCues": {
+                "ambience": "inn-hearth-ambience",
+                "scoreMood": "revelation-outro-score",
+                "surface": "stone",
+                "cinematicSfx": [{ "id": "cinematic-impact", "frame": 16, "volume": 0.45, "pan": 0, "distance": 1.2 }]
+              },
+              "entryState": "opening_relic",
+              "exitState": "truth_revealed",
+              "continuityRequirements": ["Chìa khóa nằm ngay trên nắp rương trước khi chạm tới"]
+            },
+            {
+              "id": "s11",
+              "narrativePurpose": "Góc nhìn qua vai thấy người lạc ngoài sương và sự thức tỉnh",
+              "beats": [
+                { "id": "b11", "description": "Từ hiên quán sáng đèn nhìn ra làn sương, bóng người bí ẩn dừng bước", "emotion": "worried" }
+              ],
+              "background": "ancient-village",
+              "character": "traveler",
+              "motion": "idle",
+              "expression": "focused",
+              "characters": [
+                {
+                  "id": "traveler",
+                  "motion": "idle",
+                  "expression": "focused",
+                  "position": { "x": -0.7, "y": 0, "z": 1.25 },
+                  "facing": "back",
+                  "variant": { "hair": "cropped", "outfit": "cloak", "accessory": "hood", "prop": "lantern" }
+                },
+                {
+                  "id": "mysterious",
+                  "motion": "idle",
+                  "expression": "neutral",
+                  "position": { "x": 0.95, "y": 0, "z": -1.1 },
+                  "facing": "front",
+                  "variant": { "outfit": "robe", "accessory": "hood" }
+                }
+              ],
+              "props": [
+                { "id": "barrel", "position": { "x": -1.6, "y": 0, "z": 0.95 } }
+              ],
+              "camera": "ots",
+              "lighting": "lantern",
+              "vfx": ["fog", "fireflies"],
+              "transitionIn": { "type": "cut", "overlapFrames": 0 },
+              "silent": false,
+              "dialogueText": "Kẻ giữ luật cũ đã giấu sự thật ấy suốt hàng chục mùa trăng.",
+              "voiceId": "voice-gatekeeper",
+              "speakerId": "gatekeeper",
+              "role": "dialogue",
+              "padStartFrames": 6,
+              "padEndFrames": 10,
+              "durationConstraints": { "minFrames": 110 },
+              "audioCues": {
+                "ambience": "night-village-ambience",
+                "scoreMood": "revelation-outro-score",
+                "surface": "dirt"
+              },
+              "entryState": "threshold_glimpse",
+              "exitState": "truth_accepted",
+              "continuityRequirements": ["Đứng trên ngưỡng hiên quán nhìn ra làn sương"]
+            }
+          ]
+        },
+        {
+          "id": "sc5-village-dawn",
+          "title": "Ngôi làng thắp sáng trở lại",
+          "locationId": "ancient-village-lane",
+          "shots": [
+            {
+              "id": "s12",
+              "narrativePurpose": "Cao trào hé mở khi làng thoát khỏi lời cấm và thắp sáng hiên nhà",
+              "beats": [
+                { "id": "b12", "description": "Góc máy mở rộng hé lộ ánh đèn vàng ấm lan khắp đường làng", "emotion": "happy" }
+              ],
+              "background": "ancient-village",
+              "character": "traveler",
+              "motion": "carry",
+              "expression": "happy",
+              "characters": [
+                {
+                  "id": "traveler",
+                  "motion": "carry",
+                  "expression": "happy",
+                  "position": { "x": -0.85, "y": 0, "z": 0.85 },
+                  "facing": "right",
+                  "variant": { "hair": "cropped", "outfit": "cloak", "accessory": "hood", "prop": "lantern" }
+                },
+                {
+                  "id": "villager",
+                  "motion": "idle",
+                  "expression": "happy",
+                  "position": { "x": 2.45, "y": 0, "z": -0.35 },
+                  "facing": "left",
+                  "variant": { "hair": "braid", "outfit": "vest", "accessory": "scarf", "prop": "lantern" }
+                }
+              ],
+              "props": [
+                { "id": "signpost", "position": { "x": -2.0, "y": 0, "z": 0.25 } }
+              ],
+              "camera": "reveal",
+              "lighting": "moonlight",
+              "vfx": ["fireflies", "fog"],
+              "transitionIn": { "type": "fade", "overlapFrames": 15 },
+              "silent": false,
+              "dialogueText": "Từ đêm hôm đó, ánh đèn đầu tiên nơi hiên nhà không bao giờ còn tắt nữa.",
+              "voiceId": "narrator-vi-cinematic",
+              "role": "narrator",
+              "padStartFrames": 6,
+              "padEndFrames": 12,
+              "durationConstraints": { "minFrames": 125 },
+              "audioCues": {
+                "ambience": "night-village-ambience",
+                "scoreMood": "revelation-outro-score",
+                "surface": "dirt",
+                "cinematicSfx": [{ "id": "reveal-sting", "frame": 10, "volume": 0.56, "pan": 0, "distance": 1 }]
+              },
+              "entryState": "village_reawakening",
+              "exitState": "warm_lantern_village",
+              "continuityRequirements": ["Cả lữ khách và dân làng cùng thắp đèn"]
+            },
+            {
+              "id": "s13",
+              "narrativePurpose": "Kết thúc dư âm bằng nhịp lặng kéo máy ra toàn cảnh",
+              "beats": [
+                { "id": "b13", "description": "Máy quay lùi dần trên con đường làng sáng đèn và đom đóm đêm", "emotion": "warm" }
+              ],
+              "background": "ancient-village",
+              "character": "traveler",
+              "motion": "idle",
+              "expression": "happy",
+              "characters": [
+                {
+                  "id": "traveler",
+                  "motion": "idle",
+                  "expression": "happy",
+                  "position": { "x": 0.2, "y": 0, "z": 0.6 },
+                  "facing": "front",
+                  "variant": { "hair": "cropped", "outfit": "cloak", "accessory": "hood", "prop": "lantern" }
+                }
+              ],
+              "props": [
+                { "id": "barrel", "position": { "x": -1.4, "y": 0, "z": 0.1 } }
+              ],
+              "camera": "pull",
+              "lighting": "lantern",
+              "vfx": ["fireflies", "fog"],
+              "transitionIn": { "type": "cut", "overlapFrames": 0 },
+              "silent": true,
+              "padStartFrames": 0,
+              "padEndFrames": 0,
+              "durationConstraints": { "minFrames": 165, "targetFrames": 165 },
+              "audioCues": {
+                "ambience": "night-village-ambience",
+                "scoreMood": "revelation-outro-score",
+                "surface": "dirt"
+              },
+              "entryState": "warm_lantern_village",
+              "exitState": "closing_fade",
+              "continuityRequirements": ["Đèn dầu rực sáng giữa màn sương nhẹ"]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

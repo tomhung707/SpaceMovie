@@ -46,7 +46,7 @@ function buildSemanticChunks(captions: CompiledCaptionToken[], maxCharsPerChunk 
     }
     buf.push(tok);
     charLen += (buf.length > 1 ? 1 : 0) + word.length;
-    if (/[.!?;:]$/.test(word) && charLen >= 28) {
+    if (/[.!?;:,]$/.test(word) && charLen >= 22) {
       flush();
     }
   }
@@ -107,7 +107,7 @@ export const CaptionLayer: React.FC<CaptionLayerProps> = ({
   const currentMs = frameToMs(localFrame, fps);
 
   if (mode === 'cinematic') {
-    const chunks = buildSemanticChunks(captions, isLandscape ? 82 : 44);
+    const chunks = buildSemanticChunks(captions, isLandscape ? 58 : 34);
     const active =
       chunks.find((ch) => currentMs >= ch.startMs && currentMs <= ch.endMs) ??
       chunks[chunks.length - 1];

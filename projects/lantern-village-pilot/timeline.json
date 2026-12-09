@@ -1,0 +1,3688 @@
+{
+  "schemaVersion": "2.0",
+  "briefId": "lantern-village-pilot",
+  "title": "Ngôi làng không được thắp đèn sau nửa đêm",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "totalFrames": 1888,
+  "totalDurationMs": 62933,
+  "style": "cinematic-pixel-v1",
+  "timingSource": "aligned-vo",
+  "captionStyle": {
+    "fontFamily": "'Segoe UI', 'Noto Sans', Arial, sans-serif",
+    "fontSize": 38,
+    "color": "#FFF5DB",
+    "highlight": "#FFD166",
+    "outline": "#0E1420",
+    "outlineWidth": 2,
+    "position": "bottom",
+    "lineSpacing": 1.35,
+    "maxLines": 2,
+    "safeZone": "landscape-16x9"
+  },
+  "captionMode": "cinematic",
+  "qualityProfile": "final",
+  "showProgressBar": false,
+  "showTitleBanner": false,
+  "shots": [
+    {
+      "id": "s01",
+      "index": 0,
+      "chapterId": "ch1",
+      "chapterTitle": "Chương 1: Cổng Làng Đêm Sương",
+      "sceneId": "sc1-forest",
+      "narrativePurpose": "Mở đầu không lời tạo bầu không khí sương mù bí ẩn",
+      "localDurationFrames": 120,
+      "globalStartFrame": 0,
+      "globalEndFrame": 120,
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "background": "forest",
+      "character": "traveler",
+      "motion": "idle",
+      "expression": "neutral",
+      "characters": [
+        {
+          "id": "traveler",
+          "motion": "idle",
+          "expression": "neutral",
+          "position": {
+            "x": -0.6,
+            "y": 0,
+            "z": 0.7
+          },
+          "facing": "right",
+          "variant": {
+            "hair": "cropped",
+            "outfit": "cloak",
+            "accessory": "hood"
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "foliage-rock",
+          "position": {
+            "x": -2.1,
+            "y": 0,
+            "z": 0.2
+          }
+        }
+      ],
+      "lighting": "night",
+      "vfx": [
+        "fog",
+        "wind",
+        "fireflies"
+      ],
+      "audioCues": {
+        "ambience": "forest-wind-ambience",
+        "scoreMood": "mystery-intro-score",
+        "surface": "grass",
+        "cinematicSfx": [
+          {
+            "id": "wind",
+            "frame": 8,
+            "volume": 0.42,
+            "pan": -0.15,
+            "distance": 2.4
+          }
+        ]
+      },
+      "entryState": "arrive_forest_edge",
+      "exitState": "standing_mist",
+      "camera": "wide",
+      "seed": 404,
+      "captions": [],
+      "contactEvents": [
+        {
+          "type": "wind",
+          "localFrame": 8,
+          "intensity": 0.42
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "index": 1,
+      "chapterId": "ch1",
+      "chapterTitle": "Chương 1: Cổng Làng Đêm Sương",
+      "sceneId": "sc1-forest",
+      "narrativePurpose": "Giới thiệu luật cấm của ngôi làng khi nhân vật tiến bước",
+      "localDurationFrames": 162,
+      "globalStartFrame": 108,
+      "globalEndFrame": 270,
+      "transitionIn": {
+        "type": "fade",
+        "overlapFrames": 12
+      },
+      "background": "forest",
+      "character": "traveler",
+      "motion": "walk",
+      "expression": "focused",
+      "characters": [
+        {
+          "id": "traveler",
+          "motion": "walk",
+          "expression": "focused",
+          "position": {
+            "x": -2.4,
+            "y": 0,
+            "z": 0.65
+          },
+          "facing": "right",
+          "variant": {
+            "hair": "cropped",
+            "outfit": "cloak",
+            "accessory": "hood"
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "signpost",
+          "position": {
+            "x": 1.6,
+            "y": 0,
+            "z": 0.25
+          }
+        }
+      ],
+      "lighting": "moonlight",
+      "vfx": [
+        "fog",
+        "wind"
+      ],
+      "audioCues": {
+        "ambience": "forest-wind-ambience",
+        "scoreMood": "mystery-intro-score",
+        "surface": "grass"
+      },
+      "entryState": "walking_path",
+      "exitState": "near_signpost",
+      "camera": "tracking",
+      "seed": 505,
+      "captions": [
+        {
+          "text": " Mỗi",
+          "startMs": 200,
+          "endMs": 360,
+          "timestampMs": 200,
+          "confidence": 0.29673045221716166,
+          "startFrame": 6,
+          "endFrame": 11,
+          "globalStartFrame": 114,
+          "globalEndFrame": 119
+        },
+        {
+          "text": " khi",
+          "startMs": 360,
+          "endMs": 560,
+          "timestampMs": 360,
+          "confidence": 0.9551743865013123,
+          "startFrame": 11,
+          "endFrame": 17,
+          "globalStartFrame": 119,
+          "globalEndFrame": 125
+        },
+        {
+          "text": " tiếng",
+          "startMs": 560,
+          "endMs": 900,
+          "timestampMs": 560,
+          "confidence": 0.28488794930672157,
+          "startFrame": 17,
+          "endFrame": 27,
+          "globalStartFrame": 125,
+          "globalEndFrame": 135
+        },
+        {
+          "text": " trống",
+          "startMs": 900,
+          "endMs": 1100,
+          "timestampMs": 900,
+          "confidence": 0.02238200902471969,
+          "startFrame": 27,
+          "endFrame": 33,
+          "globalStartFrame": 135,
+          "globalEndFrame": 141
+        },
+        {
+          "text": " canh",
+          "startMs": 1100,
+          "endMs": 1360,
+          "timestampMs": 1100,
+          "confidence": 0.5572224631905556,
+          "startFrame": 33,
+          "endFrame": 41,
+          "globalStartFrame": 141,
+          "globalEndFrame": 149
+        },
+        {
+          "text": " ba",
+          "startMs": 1360,
+          "endMs": 1500,
+          "timestampMs": 1360,
+          "confidence": 0.35872992873191833,
+          "startFrame": 41,
+          "endFrame": 45,
+          "globalStartFrame": 149,
+          "globalEndFrame": 153
+        },
+        {
+          "text": " ngân",
+          "startMs": 1500,
+          "endMs": 1700,
+          "timestampMs": 1500,
+          "confidence": 0.352978453040123,
+          "startFrame": 45,
+          "endFrame": 51,
+          "globalStartFrame": 153,
+          "globalEndFrame": 159
+        },
+        {
+          "text": " vang,",
+          "startMs": 1700,
+          "endMs": 2420,
+          "timestampMs": 1700,
+          "confidence": 0.5312430635094643,
+          "startFrame": 51,
+          "endFrame": 73,
+          "globalStartFrame": 159,
+          "globalEndFrame": 181
+        },
+        {
+          "text": " cả",
+          "startMs": 2420,
+          "endMs": 2480,
+          "timestampMs": 2420,
+          "confidence": 0.8392467498779297,
+          "startFrame": 73,
+          "endFrame": 74,
+          "globalStartFrame": 181,
+          "globalEndFrame": 182
+        },
+        {
+          "text": " ngôi",
+          "startMs": 2480,
+          "endMs": 2740,
+          "timestampMs": 2480,
+          "confidence": 0.7232449948787689,
+          "startFrame": 74,
+          "endFrame": 82,
+          "globalStartFrame": 182,
+          "globalEndFrame": 190
+        },
+        {
+          "text": " làng",
+          "startMs": 2740,
+          "endMs": 3000,
+          "timestampMs": 2740,
+          "confidence": 0.279065266251564,
+          "startFrame": 82,
+          "endFrame": 90,
+          "globalStartFrame": 190,
+          "globalEndFrame": 198
+        },
+        {
+          "text": " này",
+          "startMs": 3000,
+          "endMs": 3120,
+          "timestampMs": 3000,
+          "confidence": 0.973270058631897,
+          "startFrame": 90,
+          "endFrame": 94,
+          "globalStartFrame": 198,
+          "globalEndFrame": 202
+        },
+        {
+          "text": " đồng",
+          "startMs": 3120,
+          "endMs": 3460,
+          "timestampMs": 3120,
+          "confidence": 0.7509064078330994,
+          "startFrame": 94,
+          "endFrame": 104,
+          "globalStartFrame": 202,
+          "globalEndFrame": 212
+        },
+        {
+          "text": " loạt",
+          "startMs": 3460,
+          "endMs": 3740,
+          "timestampMs": 3460,
+          "confidence": 0.6067244410514832,
+          "startFrame": 104,
+          "endFrame": 112,
+          "globalStartFrame": 212,
+          "globalEndFrame": 220
+        },
+        {
+          "text": " tắt",
+          "startMs": 3760,
+          "endMs": 3940,
+          "timestampMs": 3760,
+          "confidence": 0.01603353574682842,
+          "startFrame": 113,
+          "endFrame": 118,
+          "globalStartFrame": 221,
+          "globalEndFrame": 226
+        },
+        {
+          "text": " hết",
+          "startMs": 3980,
+          "endMs": 4080,
+          "timestampMs": 3980,
+          "confidence": 0.45593714714050293,
+          "startFrame": 119,
+          "endFrame": 122,
+          "globalStartFrame": 227,
+          "globalEndFrame": 230
+        },
+        {
+          "text": " ánh",
+          "startMs": 4080,
+          "endMs": 4380,
+          "timestampMs": 4080,
+          "confidence": 0.49908773601055145,
+          "startFrame": 122,
+          "endFrame": 131,
+          "globalStartFrame": 230,
+          "globalEndFrame": 239
+        },
+        {
+          "text": " đèn.",
+          "startMs": 4380,
+          "endMs": 4660,
+          "timestampMs": 4380,
+          "confidence": 0.5574948685243726,
+          "startFrame": 131,
+          "endFrame": 140,
+          "globalStartFrame": 239,
+          "globalEndFrame": 248
+        }
+      ],
+      "contactEvents": [
+        {
+          "type": "footstep-grass",
+          "localFrame": 15,
+          "intensity": 0.65
+        },
+        {
+          "type": "footstep-grass",
+          "localFrame": 45,
+          "intensity": 0.65
+        },
+        {
+          "type": "footstep-grass",
+          "localFrame": 75,
+          "intensity": 0.65
+        },
+        {
+          "type": "footstep-grass",
+          "localFrame": 105,
+          "intensity": 0.65
+        },
+        {
+          "type": "footstep-grass",
+          "localFrame": 135,
+          "intensity": 0.65
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "index": 2,
+      "chapterId": "ch1",
+      "chapterTitle": "Chương 1: Cổng Làng Đêm Sương",
+      "sceneId": "sc2-gate",
+      "narrativePurpose": "Đặc tả tấm biển gỗ cảnh báo nơi đầu làng",
+      "localDurationFrames": 155,
+      "globalStartFrame": 270,
+      "globalEndFrame": 425,
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "background": "ancient-village",
+      "character": "traveler",
+      "motion": "reach",
+      "expression": "focused",
+      "characters": [
+        {
+          "id": "traveler",
+          "motion": "reach",
+          "expression": "focused",
+          "position": {
+            "x": -0.65,
+            "y": 0,
+            "z": 0.45
+          },
+          "facing": "right",
+          "variant": {
+            "hair": "cropped",
+            "outfit": "cloak",
+            "accessory": "hood"
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "signpost",
+          "instanceId": "gate-sign",
+          "position": {
+            "x": 0.45,
+            "y": 0,
+            "z": 0.3
+          }
+        }
+      ],
+      "interaction": {
+        "actorId": "traveler",
+        "targetPropId": "gate-sign",
+        "anchor": "grip",
+        "action": "reach"
+      },
+      "lighting": "moonlight",
+      "vfx": [
+        "fog",
+        "dust"
+      ],
+      "audioCues": {
+        "ambience": "night-village-ambience",
+        "scoreMood": "mystery-intro-score",
+        "surface": "dirt"
+      },
+      "entryState": "inspecting_sign",
+      "exitState": "reading_warning",
+      "camera": "insert",
+      "seed": 606,
+      "captions": [
+        {
+          "text": " Trên",
+          "startMs": 300,
+          "endMs": 380,
+          "timestampMs": 300,
+          "confidence": 0.4655966187710874,
+          "startFrame": 9,
+          "endFrame": 11,
+          "globalStartFrame": 279,
+          "globalEndFrame": 281
+        },
+        {
+          "text": " tấm",
+          "startMs": 380,
+          "endMs": 640,
+          "timestampMs": 380,
+          "confidence": 0.29655016657170563,
+          "startFrame": 11,
+          "endFrame": 19,
+          "globalStartFrame": 281,
+          "globalEndFrame": 289
+        },
+        {
+          "text": " biển",
+          "startMs": 640,
+          "endMs": 820,
+          "timestampMs": 640,
+          "confidence": 0.8929441571235657,
+          "startFrame": 19,
+          "endFrame": 25,
+          "globalStartFrame": 289,
+          "globalEndFrame": 295
+        },
+        {
+          "text": " gỗ",
+          "startMs": 820,
+          "endMs": 1100,
+          "timestampMs": 820,
+          "confidence": 0.3993381429463625,
+          "startFrame": 25,
+          "endFrame": 33,
+          "globalStartFrame": 295,
+          "globalEndFrame": 303
+        },
+        {
+          "text": " trước",
+          "startMs": 1100,
+          "endMs": 1420,
+          "timestampMs": 1100,
+          "confidence": 0.27697831795687006,
+          "startFrame": 33,
+          "endFrame": 43,
+          "globalStartFrame": 303,
+          "globalEndFrame": 313
+        },
+        {
+          "text": " cổng,",
+          "startMs": 1420,
+          "endMs": 1620,
+          "timestampMs": 1420,
+          "confidence": 0.4896682550509771,
+          "startFrame": 43,
+          "endFrame": 49,
+          "globalStartFrame": 313,
+          "globalEndFrame": 319
+        },
+        {
+          "text": " dòng",
+          "startMs": 2300,
+          "endMs": 2420,
+          "timestampMs": 2300,
+          "confidence": 0.5088043212890625,
+          "startFrame": 69,
+          "endFrame": 73,
+          "globalStartFrame": 339,
+          "globalEndFrame": 343
+        },
+        {
+          "text": " chữ",
+          "startMs": 2420,
+          "endMs": 2680,
+          "timestampMs": 2420,
+          "confidence": 0.5824998468160629,
+          "startFrame": 73,
+          "endFrame": 80,
+          "globalStartFrame": 343,
+          "globalEndFrame": 350
+        },
+        {
+          "text": " cảnh",
+          "startMs": 2680,
+          "endMs": 2960,
+          "timestampMs": 2680,
+          "confidence": 0.5604383274912834,
+          "startFrame": 80,
+          "endFrame": 89,
+          "globalStartFrame": 350,
+          "globalEndFrame": 359
+        },
+        {
+          "text": " báo",
+          "startMs": 2960,
+          "endMs": 3160,
+          "timestampMs": 2960,
+          "confidence": 0.5470645949244499,
+          "startFrame": 89,
+          "endFrame": 95,
+          "globalStartFrame": 359,
+          "globalEndFrame": 365
+        },
+        {
+          "text": " vẫn",
+          "startMs": 3160,
+          "endMs": 3320,
+          "timestampMs": 3160,
+          "confidence": 0.9541405439376831,
+          "startFrame": 95,
+          "endFrame": 100,
+          "globalStartFrame": 365,
+          "globalEndFrame": 370
+        },
+        {
+          "text": " còn",
+          "startMs": 3320,
+          "endMs": 3540,
+          "timestampMs": 3320,
+          "confidence": 0.9453902244567871,
+          "startFrame": 100,
+          "endFrame": 106,
+          "globalStartFrame": 370,
+          "globalEndFrame": 376
+        },
+        {
+          "text": " nguyên",
+          "startMs": 3680,
+          "endMs": 3840,
+          "timestampMs": 3680,
+          "confidence": 0.6500829110542933,
+          "startFrame": 110,
+          "endFrame": 115,
+          "globalStartFrame": 380,
+          "globalEndFrame": 385
+        },
+        {
+          "text": " vết",
+          "startMs": 3840,
+          "endMs": 4000,
+          "timestampMs": 3840,
+          "confidence": 0.5371628850698471,
+          "startFrame": 115,
+          "endFrame": 120,
+          "globalStartFrame": 385,
+          "globalEndFrame": 390
+        },
+        {
+          "text": " khắc",
+          "startMs": 4000,
+          "endMs": 4240,
+          "timestampMs": 4000,
+          "confidence": 0.44405287504196167,
+          "startFrame": 120,
+          "endFrame": 127,
+          "globalStartFrame": 390,
+          "globalEndFrame": 397
+        },
+        {
+          "text": " vội.",
+          "startMs": 4240,
+          "endMs": 4780,
+          "timestampMs": 4240,
+          "confidence": 0.6369230821728706,
+          "startFrame": 127,
+          "endFrame": 143,
+          "globalStartFrame": 397,
+          "globalEndFrame": 413
+        }
+      ],
+      "contactEvents": [
+        {
+          "type": "cloth",
+          "localFrame": 84,
+          "intensity": 0.34
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "index": 3,
+      "chapterId": "ch1",
+      "chapterTitle": "Chương 1: Cổng Làng Đêm Sương",
+      "sceneId": "sc2-gate",
+      "narrativePurpose": "Người gác cổng cảnh báo trực tiếp về quy tắc nửa đêm",
+      "localDurationFrames": 157,
+      "globalStartFrame": 425,
+      "globalEndFrame": 582,
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "background": "ancient-village",
+      "character": "gatekeeper",
+      "motion": "idle",
+      "expression": "worried",
+      "characters": [
+        {
+          "id": "gatekeeper",
+          "motion": "idle",
+          "expression": "worried",
+          "position": {
+            "x": 0.75,
+            "y": 0,
+            "z": 0.35
+          },
+          "facing": "left",
+          "variant": {
+            "hair": "silver",
+            "outfit": "vest",
+            "accessory": "hat"
+          }
+        },
+        {
+          "id": "traveler",
+          "motion": "idle",
+          "expression": "neutral",
+          "position": {
+            "x": -1.1,
+            "y": 0,
+            "z": 0.65
+          },
+          "facing": "right",
+          "variant": {
+            "hair": "cropped",
+            "outfit": "cloak",
+            "accessory": "hood"
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "barrel",
+          "position": {
+            "x": 1.8,
+            "y": 0,
+            "z": 0.25
+          }
+        },
+        {
+          "id": "lantern",
+          "instanceId": "gate-lantern",
+          "position": {
+            "x": 0.1,
+            "y": 0,
+            "z": 0.5
+          }
+        }
+      ],
+      "lighting": "night",
+      "vfx": [
+        "fog"
+      ],
+      "audioCues": {
+        "ambience": "night-village-ambience",
+        "scoreMood": "mystery-intro-score",
+        "surface": "dirt",
+        "cinematicSfx": [
+          {
+            "id": "night-insects",
+            "frame": 12,
+            "volume": 0.35,
+            "pan": -0.25,
+            "distance": 2.6
+          }
+        ]
+      },
+      "entryState": "facing_gatekeeper",
+      "exitState": "warned_at_gate",
+      "camera": "medium",
+      "seed": 707,
+      "captions": [
+        {
+          "text": " Khách",
+          "startMs": 340,
+          "endMs": 460,
+          "timestampMs": 340,
+          "confidence": 0.11411434272304177,
+          "startFrame": 10,
+          "endFrame": 14,
+          "globalStartFrame": 435,
+          "globalEndFrame": 439
+        },
+        {
+          "text": " đường",
+          "startMs": 560,
+          "endMs": 720,
+          "timestampMs": 560,
+          "confidence": 0.9368253946304321,
+          "startFrame": 17,
+          "endFrame": 22,
+          "globalStartFrame": 442,
+          "globalEndFrame": 447
+        },
+        {
+          "text": " xa,",
+          "startMs": 720,
+          "endMs": 1040,
+          "timestampMs": 720,
+          "confidence": 0.7175650298595428,
+          "startFrame": 22,
+          "endFrame": 31,
+          "globalStartFrame": 447,
+          "globalEndFrame": 456
+        },
+        {
+          "text": " đừng",
+          "startMs": 1740,
+          "endMs": 1840,
+          "timestampMs": 1740,
+          "confidence": 0.49365081638097763,
+          "startFrame": 52,
+          "endFrame": 55,
+          "globalStartFrame": 477,
+          "globalEndFrame": 480
+        },
+        {
+          "text": " thắp",
+          "startMs": 1840,
+          "endMs": 2080,
+          "timestampMs": 1840,
+          "confidence": 0.2930331470888632,
+          "startFrame": 55,
+          "endFrame": 62,
+          "globalStartFrame": 480,
+          "globalEndFrame": 487
+        },
+        {
+          "text": " đèn",
+          "startMs": 2080,
+          "endMs": 2220,
+          "timestampMs": 2080,
+          "confidence": 0.32128560583805665,
+          "startFrame": 62,
+          "endFrame": 67,
+          "globalStartFrame": 487,
+          "globalEndFrame": 492
+        },
+        {
+          "text": " sau",
+          "startMs": 2220,
+          "endMs": 2420,
+          "timestampMs": 2220,
+          "confidence": 0.0005129931378178298,
+          "startFrame": 67,
+          "endFrame": 73,
+          "globalStartFrame": 492,
+          "globalEndFrame": 498
+        },
+        {
+          "text": " nửa",
+          "startMs": 2420,
+          "endMs": 2720,
+          "timestampMs": 2420,
+          "confidence": 0.7472009460131327,
+          "startFrame": 73,
+          "endFrame": 82,
+          "globalStartFrame": 498,
+          "globalEndFrame": 507
+        },
+        {
+          "text": " đêm",
+          "startMs": 2720,
+          "endMs": 2880,
+          "timestampMs": 2720,
+          "confidence": 0.6223503053188324,
+          "startFrame": 82,
+          "endFrame": 86,
+          "globalStartFrame": 507,
+          "globalEndFrame": 511
+        },
+        {
+          "text": " nếu",
+          "startMs": 2880,
+          "endMs": 3440,
+          "timestampMs": 2880,
+          "confidence": 0.2518461998552084,
+          "startFrame": 86,
+          "endFrame": 103,
+          "globalStartFrame": 511,
+          "globalEndFrame": 528
+        },
+        {
+          "text": " còn",
+          "startMs": 3440,
+          "endMs": 3600,
+          "timestampMs": 3440,
+          "confidence": 0.8307940363883972,
+          "startFrame": 103,
+          "endFrame": 108,
+          "globalStartFrame": 528,
+          "globalEndFrame": 533
+        },
+        {
+          "text": " muốn",
+          "startMs": 3600,
+          "endMs": 3760,
+          "timestampMs": 3600,
+          "confidence": 0.008898051455616951,
+          "startFrame": 108,
+          "endFrame": 113,
+          "globalStartFrame": 533,
+          "globalEndFrame": 538
+        },
+        {
+          "text": " rời",
+          "startMs": 3760,
+          "endMs": 4080,
+          "timestampMs": 3760,
+          "confidence": 0.4756028363481164,
+          "startFrame": 113,
+          "endFrame": 122,
+          "globalStartFrame": 538,
+          "globalEndFrame": 547
+        },
+        {
+          "text": " khỏi",
+          "startMs": 4080,
+          "endMs": 4280,
+          "timestampMs": 4080,
+          "confidence": 0.954505205154419,
+          "startFrame": 122,
+          "endFrame": 128,
+          "globalStartFrame": 547,
+          "globalEndFrame": 553
+        },
+        {
+          "text": " đây.",
+          "startMs": 4280,
+          "endMs": 4500,
+          "timestampMs": 4280,
+          "confidence": 0.47597578167915344,
+          "startFrame": 128,
+          "endFrame": 135,
+          "globalStartFrame": 553,
+          "globalEndFrame": 560
+        }
+      ],
+      "contactEvents": [
+        {
+          "type": "night-insects",
+          "localFrame": 12,
+          "intensity": 0.35
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "index": 4,
+      "chapterId": "ch2",
+      "chapterTitle": "Chương 2: Ngọn Đèn Bị Cấm",
+      "sceneId": "sc3-lantern-walk",
+      "narrativePurpose": "Tương tác nhặt và thắp sáng ngọn đèn dầu",
+      "localDurationFrames": 142,
+      "globalStartFrame": 572,
+      "globalEndFrame": 714,
+      "transitionIn": {
+        "type": "fade",
+        "overlapFrames": 10
+      },
+      "background": "ancient-village",
+      "character": "traveler",
+      "motion": "pick-up",
+      "expression": "focused",
+      "characters": [
+        {
+          "id": "traveler",
+          "motion": "pick-up",
+          "expression": "focused",
+          "position": {
+            "x": -0.5,
+            "y": 0,
+            "z": 0.55
+          },
+          "facing": "right",
+          "variant": {
+            "hair": "cropped",
+            "outfit": "cloak",
+            "accessory": "hood"
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "lantern",
+          "instanceId": "main-lantern",
+          "position": {
+            "x": 0.35,
+            "y": 0,
+            "z": 0.45
+          }
+        }
+      ],
+      "interaction": {
+        "actorId": "traveler",
+        "targetPropId": "main-lantern",
+        "anchor": "grip",
+        "action": "pick-up"
+      },
+      "lighting": "lantern",
+      "vfx": [
+        "fog",
+        "fire"
+      ],
+      "audioCues": {
+        "ambience": "night-village-ambience",
+        "scoreMood": "lantern-tension-score",
+        "surface": "dirt",
+        "cinematicSfx": [
+          {
+            "id": "fire",
+            "frame": 28,
+            "volume": 0.42,
+            "pan": 0.1,
+            "distance": 1.3
+          }
+        ]
+      },
+      "entryState": "bending_for_lantern",
+      "exitState": "holding_lit_lantern",
+      "camera": "close-up",
+      "seed": 808,
+      "captions": [
+        {
+          "text": " Nhưng",
+          "startMs": 280,
+          "endMs": 400,
+          "timestampMs": 280,
+          "confidence": 0.43010615929961205,
+          "startFrame": 8,
+          "endFrame": 12,
+          "globalStartFrame": 580,
+          "globalEndFrame": 584
+        },
+        {
+          "text": " cơn",
+          "startMs": 400,
+          "endMs": 560,
+          "timestampMs": 400,
+          "confidence": 0.13031273521482944,
+          "startFrame": 12,
+          "endFrame": 17,
+          "globalStartFrame": 584,
+          "globalEndFrame": 589
+        },
+        {
+          "text": " gió",
+          "startMs": 560,
+          "endMs": 780,
+          "timestampMs": 560,
+          "confidence": 0.8015389442443848,
+          "startFrame": 17,
+          "endFrame": 23,
+          "globalStartFrame": 589,
+          "globalEndFrame": 595
+        },
+        {
+          "text": " buốt",
+          "startMs": 780,
+          "endMs": 1020,
+          "timestampMs": 780,
+          "confidence": 0.6717914342880249,
+          "startFrame": 23,
+          "endFrame": 31,
+          "globalStartFrame": 595,
+          "globalEndFrame": 603
+        },
+        {
+          "text": " từ",
+          "startMs": 1060,
+          "endMs": 1160,
+          "timestampMs": 1060,
+          "confidence": 0.028066224538936996,
+          "startFrame": 32,
+          "endFrame": 35,
+          "globalStartFrame": 604,
+          "globalEndFrame": 607
+        },
+        {
+          "text": " triền",
+          "startMs": 1160,
+          "endMs": 1420,
+          "timestampMs": 1160,
+          "confidence": 0.07452266906511795,
+          "startFrame": 35,
+          "endFrame": 43,
+          "globalStartFrame": 607,
+          "globalEndFrame": 615
+        },
+        {
+          "text": " núi",
+          "startMs": 1420,
+          "endMs": 1680,
+          "timestampMs": 1420,
+          "confidence": 0.380983367562294,
+          "startFrame": 43,
+          "endFrame": 50,
+          "globalStartFrame": 615,
+          "globalEndFrame": 622
+        },
+        {
+          "text": " khiến",
+          "startMs": 1680,
+          "endMs": 1980,
+          "timestampMs": 1680,
+          "confidence": 0.7229823768138885,
+          "startFrame": 50,
+          "endFrame": 59,
+          "globalStartFrame": 622,
+          "globalEndFrame": 631
+        },
+        {
+          "text": " lữ",
+          "startMs": 1980,
+          "endMs": 2140,
+          "timestampMs": 1980,
+          "confidence": 0.4811083823442459,
+          "startFrame": 59,
+          "endFrame": 64,
+          "globalStartFrame": 631,
+          "globalEndFrame": 636
+        },
+        {
+          "text": " khách",
+          "startMs": 2140,
+          "endMs": 2340,
+          "timestampMs": 2140,
+          "confidence": 0.5963627025485039,
+          "startFrame": 64,
+          "endFrame": 70,
+          "globalStartFrame": 636,
+          "globalEndFrame": 642
+        },
+        {
+          "text": " buộc",
+          "startMs": 2340,
+          "endMs": 2620,
+          "timestampMs": 2340,
+          "confidence": 0.5299998857080936,
+          "startFrame": 70,
+          "endFrame": 79,
+          "globalStartFrame": 642,
+          "globalEndFrame": 651
+        },
+        {
+          "text": " phải",
+          "startMs": 2680,
+          "endMs": 2780,
+          "timestampMs": 2680,
+          "confidence": 0.9423832893371582,
+          "startFrame": 80,
+          "endFrame": 83,
+          "globalStartFrame": 652,
+          "globalEndFrame": 655
+        },
+        {
+          "text": " châm",
+          "startMs": 2780,
+          "endMs": 3040,
+          "timestampMs": 2780,
+          "confidence": 0.3494790196418762,
+          "startFrame": 83,
+          "endFrame": 91,
+          "globalStartFrame": 655,
+          "globalEndFrame": 663
+        },
+        {
+          "text": " lại",
+          "startMs": 3040,
+          "endMs": 3160,
+          "timestampMs": 3040,
+          "confidence": 0.08419506996870041,
+          "startFrame": 91,
+          "endFrame": 95,
+          "globalStartFrame": 663,
+          "globalEndFrame": 667
+        },
+        {
+          "text": " ngọn",
+          "startMs": 3160,
+          "endMs": 3380,
+          "timestampMs": 3160,
+          "confidence": 0.43903370946645737,
+          "startFrame": 95,
+          "endFrame": 101,
+          "globalStartFrame": 667,
+          "globalEndFrame": 673
+        },
+        {
+          "text": " bấc",
+          "startMs": 3380,
+          "endMs": 3600,
+          "timestampMs": 3380,
+          "confidence": 0.6234745544691881,
+          "startFrame": 101,
+          "endFrame": 108,
+          "globalStartFrame": 673,
+          "globalEndFrame": 680
+        },
+        {
+          "text": " dầu.",
+          "startMs": 3600,
+          "endMs": 3960,
+          "timestampMs": 3600,
+          "confidence": 0.7086246013641357,
+          "startFrame": 108,
+          "endFrame": 119,
+          "globalStartFrame": 680,
+          "globalEndFrame": 691
+        }
+      ],
+      "contactEvents": [
+        {
+          "type": "fire",
+          "localFrame": 28,
+          "intensity": 0.42
+        },
+        {
+          "type": "object-pick",
+          "localFrame": 77,
+          "intensity": 0.58
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "index": 5,
+      "chapterId": "ch2",
+      "chapterTitle": "Chương 2: Ngọn Đèn Bị Cấm",
+      "sceneId": "sc3-lantern-walk",
+      "narrativePurpose": "Nhân vật mang đèn đi qua dãy nhà đóng kín trong căng thẳng",
+      "localDurationFrames": 120,
+      "globalStartFrame": 714,
+      "globalEndFrame": 834,
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "background": "ancient-village",
+      "character": "traveler",
+      "motion": "carry",
+      "expression": "worried",
+      "characters": [
+        {
+          "id": "traveler",
+          "motion": "carry",
+          "expression": "worried",
+          "position": {
+            "x": -1.8,
+            "y": 0,
+            "z": 0.65
+          },
+          "facing": "right",
+          "variant": {
+            "hair": "cropped",
+            "outfit": "cloak",
+            "accessory": "hood",
+            "prop": "lantern"
+          }
+        },
+        {
+          "id": "villager",
+          "motion": "idle",
+          "expression": "worried",
+          "position": {
+            "x": 2,
+            "y": 0,
+            "z": -0.25
+          },
+          "facing": "left",
+          "variant": {
+            "hair": "braid",
+            "outfit": "vest",
+            "accessory": "scarf"
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "barrel",
+          "position": {
+            "x": -0.35,
+            "y": 0,
+            "z": -0.4
+          }
+        }
+      ],
+      "lighting": "lantern",
+      "vfx": [
+        "fog",
+        "fireflies"
+      ],
+      "audioCues": {
+        "ambience": "night-village-ambience",
+        "scoreMood": "lantern-tension-score",
+        "surface": "dirt"
+      },
+      "entryState": "carrying_lantern_lane",
+      "exitState": "middle_village",
+      "camera": "tracking",
+      "seed": 909,
+      "captions": [
+        {
+          "text": " Tại",
+          "startMs": 280,
+          "endMs": 400,
+          "timestampMs": 280,
+          "confidence": 0.3145451107993722,
+          "startFrame": 8,
+          "endFrame": 12,
+          "globalStartFrame": 722,
+          "globalEndFrame": 726
+        },
+        {
+          "text": " sao",
+          "startMs": 400,
+          "endMs": 580,
+          "timestampMs": 400,
+          "confidence": 0.8337727785110474,
+          "startFrame": 12,
+          "endFrame": 17,
+          "globalStartFrame": 726,
+          "globalEndFrame": 731
+        },
+        {
+          "text": " cả",
+          "startMs": 580,
+          "endMs": 720,
+          "timestampMs": 580,
+          "confidence": 0.9736714363098145,
+          "startFrame": 17,
+          "endFrame": 22,
+          "globalStartFrame": 731,
+          "globalEndFrame": 736
+        },
+        {
+          "text": " một",
+          "startMs": 720,
+          "endMs": 860,
+          "timestampMs": 720,
+          "confidence": 0.8873336315155029,
+          "startFrame": 22,
+          "endFrame": 26,
+          "globalStartFrame": 736,
+          "globalEndFrame": 740
+        },
+        {
+          "text": " ngôi",
+          "startMs": 860,
+          "endMs": 1080,
+          "timestampMs": 860,
+          "confidence": 0.40400806814432144,
+          "startFrame": 26,
+          "endFrame": 32,
+          "globalStartFrame": 740,
+          "globalEndFrame": 746
+        },
+        {
+          "text": " làng",
+          "startMs": 1080,
+          "endMs": 1300,
+          "timestampMs": 1080,
+          "confidence": 0.3529194490984082,
+          "startFrame": 32,
+          "endFrame": 39,
+          "globalStartFrame": 746,
+          "globalEndFrame": 753
+        },
+        {
+          "text": " lại",
+          "startMs": 1300,
+          "endMs": 1500,
+          "timestampMs": 1300,
+          "confidence": 0.38870924711227417,
+          "startFrame": 39,
+          "endFrame": 45,
+          "globalStartFrame": 753,
+          "globalEndFrame": 759
+        },
+        {
+          "text": " sợ",
+          "startMs": 1500,
+          "endMs": 1660,
+          "timestampMs": 1500,
+          "confidence": 0.6052463203668594,
+          "startFrame": 45,
+          "endFrame": 50,
+          "globalStartFrame": 759,
+          "globalEndFrame": 764
+        },
+        {
+          "text": " một",
+          "startMs": 1660,
+          "endMs": 1880,
+          "timestampMs": 1660,
+          "confidence": 0.7993456125259399,
+          "startFrame": 50,
+          "endFrame": 56,
+          "globalStartFrame": 764,
+          "globalEndFrame": 770
+        },
+        {
+          "text": " đốm",
+          "startMs": 1880,
+          "endMs": 2060,
+          "timestampMs": 1880,
+          "confidence": 0.5480916244753947,
+          "startFrame": 56,
+          "endFrame": 62,
+          "globalStartFrame": 770,
+          "globalEndFrame": 776
+        },
+        {
+          "text": " lửa",
+          "startMs": 2060,
+          "endMs": 2240,
+          "timestampMs": 2060,
+          "confidence": 0.8494850993156433,
+          "startFrame": 62,
+          "endFrame": 67,
+          "globalStartFrame": 776,
+          "globalEndFrame": 781
+        },
+        {
+          "text": " nhỏ",
+          "startMs": 2240,
+          "endMs": 2420,
+          "timestampMs": 2240,
+          "confidence": 0.9868166148662567,
+          "startFrame": 67,
+          "endFrame": 73,
+          "globalStartFrame": 781,
+          "globalEndFrame": 787
+        },
+        {
+          "text": " đến",
+          "startMs": 2420,
+          "endMs": 2560,
+          "timestampMs": 2420,
+          "confidence": 0.5783684253692627,
+          "startFrame": 73,
+          "endFrame": 77,
+          "globalStartFrame": 787,
+          "globalEndFrame": 791
+        },
+        {
+          "text": " thế?",
+          "startMs": 2560,
+          "endMs": 2940,
+          "timestampMs": 2560,
+          "confidence": 0.517578633764136,
+          "startFrame": 77,
+          "endFrame": 88,
+          "globalStartFrame": 791,
+          "globalEndFrame": 802
+        }
+      ],
+      "contactEvents": [
+        {
+          "type": "footstep-dirt",
+          "localFrame": 12,
+          "intensity": 0.65
+        },
+        {
+          "type": "footstep-dirt",
+          "localFrame": 36,
+          "intensity": 0.65
+        },
+        {
+          "type": "footstep-dirt",
+          "localFrame": 60,
+          "intensity": 0.65
+        },
+        {
+          "type": "footstep-dirt",
+          "localFrame": 84,
+          "intensity": 0.65
+        },
+        {
+          "type": "footstep-dirt",
+          "localFrame": 108,
+          "intensity": 0.65
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "index": 6,
+      "chapterId": "ch2",
+      "chapterTitle": "Chương 2: Ngọn Đèn Bị Cấm",
+      "sceneId": "sc3-lantern-walk",
+      "narrativePurpose": "Khoảng lặng căng thẳng khi bóng sương chuyển động xung quanh",
+      "localDurationFrames": 135,
+      "globalStartFrame": 834,
+      "globalEndFrame": 969,
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "background": "ancient-village",
+      "character": "traveler",
+      "motion": "look-around",
+      "expression": "surprised",
+      "characters": [
+        {
+          "id": "traveler",
+          "motion": "look-around",
+          "expression": "surprised",
+          "position": {
+            "x": 0.1,
+            "y": 0,
+            "z": 0.65
+          },
+          "facing": "front",
+          "variant": {
+            "hair": "cropped",
+            "outfit": "cloak",
+            "accessory": "hood",
+            "prop": "lantern"
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "window",
+          "position": {
+            "x": -1.5,
+            "y": 0.9,
+            "z": -1.2
+          }
+        }
+      ],
+      "lighting": "night",
+      "vfx": [
+        "fog",
+        "wind"
+      ],
+      "audioCues": {
+        "ambience": "night-village-ambience",
+        "scoreMood": "lantern-tension-score",
+        "surface": "dirt",
+        "cinematicSfx": [
+          {
+            "id": "tension-drone",
+            "frame": 6,
+            "volume": 0.58,
+            "pan": 0,
+            "distance": 1
+          }
+        ]
+      },
+      "entryState": "halted_suspense",
+      "exitState": "heading_to_inn",
+      "camera": "push",
+      "seed": 1010,
+      "captions": [],
+      "contactEvents": [
+        {
+          "type": "tension-drone",
+          "localFrame": 6,
+          "intensity": 0.58
+        },
+        {
+          "type": "cloth",
+          "localFrame": 73,
+          "intensity": 0.34
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "index": 7,
+      "chapterId": "ch2",
+      "chapterTitle": "Chương 2: Ngọn Đèn Bị Cấm",
+      "sceneId": "sc3-lantern-walk",
+      "narrativePurpose": "Mở cánh cửa gỗ quán trọ cổ",
+      "localDurationFrames": 165,
+      "globalStartFrame": 969,
+      "globalEndFrame": 1134,
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "background": "inn",
+      "character": "traveler",
+      "motion": "open-door",
+      "expression": "focused",
+      "characters": [
+        {
+          "id": "traveler",
+          "motion": "open-door",
+          "expression": "focused",
+          "position": {
+            "x": -0.9,
+            "y": 0,
+            "z": 0.85
+          },
+          "facing": "right",
+          "variant": {
+            "hair": "cropped",
+            "outfit": "cloak",
+            "accessory": "hood",
+            "prop": "lantern"
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "wooden-door",
+          "instanceId": "inn-door",
+          "position": {
+            "x": 0.95,
+            "y": 0,
+            "z": 0.2
+          }
+        },
+        {
+          "id": "table-chair",
+          "position": {
+            "x": 2.45,
+            "y": 0,
+            "z": -1.2
+          }
+        }
+      ],
+      "interaction": {
+        "actorId": "traveler",
+        "targetPropId": "inn-door",
+        "anchor": "grip",
+        "action": "open-door"
+      },
+      "lighting": "lantern",
+      "vfx": [
+        "fog"
+      ],
+      "audioCues": {
+        "ambience": "inn-hearth-ambience",
+        "scoreMood": "lantern-tension-score",
+        "surface": "wood"
+      },
+      "entryState": "outside_inn_door",
+      "exitState": "crossing_threshold",
+      "camera": "medium",
+      "seed": 1111,
+      "captions": [
+        {
+          "text": " Cánh",
+          "startMs": 200,
+          "endMs": 280,
+          "timestampMs": 200,
+          "confidence": 0.18415813613682985,
+          "startFrame": 6,
+          "endFrame": 8,
+          "globalStartFrame": 975,
+          "globalEndFrame": 977
+        },
+        {
+          "text": " cửa",
+          "startMs": 280,
+          "endMs": 620,
+          "timestampMs": 280,
+          "confidence": 0.9200485944747925,
+          "startFrame": 8,
+          "endFrame": 19,
+          "globalStartFrame": 977,
+          "globalEndFrame": 988
+        },
+        {
+          "text": " quán",
+          "startMs": 660,
+          "endMs": 760,
+          "timestampMs": 660,
+          "confidence": 0.7558129727840424,
+          "startFrame": 20,
+          "endFrame": 23,
+          "globalStartFrame": 989,
+          "globalEndFrame": 992
+        },
+        {
+          "text": " trọ",
+          "startMs": 760,
+          "endMs": 980,
+          "timestampMs": 760,
+          "confidence": 0.26274058274187456,
+          "startFrame": 23,
+          "endFrame": 29,
+          "globalStartFrame": 992,
+          "globalEndFrame": 998
+        },
+        {
+          "text": " khép",
+          "startMs": 980,
+          "endMs": 1240,
+          "timestampMs": 980,
+          "confidence": 0.7631439864635468,
+          "startFrame": 29,
+          "endFrame": 37,
+          "globalStartFrame": 998,
+          "globalEndFrame": 1006
+        },
+        {
+          "text": " hờ",
+          "startMs": 1240,
+          "endMs": 1460,
+          "timestampMs": 1240,
+          "confidence": 0.6823034286499023,
+          "startFrame": 37,
+          "endFrame": 44,
+          "globalStartFrame": 1006,
+          "globalEndFrame": 1013
+        },
+        {
+          "text": " bật",
+          "startMs": 1540,
+          "endMs": 1640,
+          "timestampMs": 1540,
+          "confidence": 0.8454669713973999,
+          "startFrame": 46,
+          "endFrame": 49,
+          "globalStartFrame": 1015,
+          "globalEndFrame": 1018
+        },
+        {
+          "text": " mở,",
+          "startMs": 1640,
+          "endMs": 1900,
+          "timestampMs": 1640,
+          "confidence": 0.3961963504552841,
+          "startFrame": 49,
+          "endFrame": 57,
+          "globalStartFrame": 1018,
+          "globalEndFrame": 1026
+        },
+        {
+          "text": " để",
+          "startMs": 2540,
+          "endMs": 2560,
+          "timestampMs": 2540,
+          "confidence": 0.9818467497825623,
+          "startFrame": 76,
+          "endFrame": 77,
+          "globalStartFrame": 1045,
+          "globalEndFrame": 1046
+        },
+        {
+          "text": " lộ",
+          "startMs": 2560,
+          "endMs": 2800,
+          "timestampMs": 2560,
+          "confidence": 0.5541180893778801,
+          "startFrame": 77,
+          "endFrame": 84,
+          "globalStartFrame": 1046,
+          "globalEndFrame": 1053
+        },
+        {
+          "text": " hơi",
+          "startMs": 2800,
+          "endMs": 3020,
+          "timestampMs": 2800,
+          "confidence": 0.8733834028244019,
+          "startFrame": 84,
+          "endFrame": 91,
+          "globalStartFrame": 1053,
+          "globalEndFrame": 1060
+        },
+        {
+          "text": " ấm",
+          "startMs": 3020,
+          "endMs": 3260,
+          "timestampMs": 3020,
+          "confidence": 0.8449322978655497,
+          "startFrame": 91,
+          "endFrame": 98,
+          "globalStartFrame": 1060,
+          "globalEndFrame": 1067
+        },
+        {
+          "text": " hiếm",
+          "startMs": 3260,
+          "endMs": 3460,
+          "timestampMs": 3260,
+          "confidence": 0.8709918856620789,
+          "startFrame": 98,
+          "endFrame": 104,
+          "globalStartFrame": 1067,
+          "globalEndFrame": 1073
+        },
+        {
+          "text": " hoi",
+          "startMs": 3460,
+          "endMs": 3660,
+          "timestampMs": 3460,
+          "confidence": 0.29525284469127655,
+          "startFrame": 104,
+          "endFrame": 110,
+          "globalStartFrame": 1073,
+          "globalEndFrame": 1079
+        },
+        {
+          "text": " ẩn",
+          "startMs": 3660,
+          "endMs": 3900,
+          "timestampMs": 3660,
+          "confidence": 0.8534919222195944,
+          "startFrame": 110,
+          "endFrame": 117,
+          "globalStartFrame": 1079,
+          "globalEndFrame": 1086
+        },
+        {
+          "text": " sau",
+          "startMs": 3900,
+          "endMs": 4140,
+          "timestampMs": 3900,
+          "confidence": 0.9027567505836487,
+          "startFrame": 117,
+          "endFrame": 124,
+          "globalStartFrame": 1086,
+          "globalEndFrame": 1093
+        },
+        {
+          "text": " lớp",
+          "startMs": 4140,
+          "endMs": 4400,
+          "timestampMs": 4140,
+          "confidence": 0.6682635247707367,
+          "startFrame": 124,
+          "endFrame": 132,
+          "globalStartFrame": 1093,
+          "globalEndFrame": 1101
+        },
+        {
+          "text": " gỗ",
+          "startMs": 4460,
+          "endMs": 4600,
+          "timestampMs": 4460,
+          "confidence": 0.19663777574896812,
+          "startFrame": 134,
+          "endFrame": 138,
+          "globalStartFrame": 1103,
+          "globalEndFrame": 1107
+        },
+        {
+          "text": " dày.",
+          "startMs": 4600,
+          "endMs": 4840,
+          "timestampMs": 4600,
+          "confidence": 0.5186155699193478,
+          "startFrame": 138,
+          "endFrame": 145,
+          "globalStartFrame": 1107,
+          "globalEndFrame": 1114
+        }
+      ],
+      "contactEvents": [
+        {
+          "type": "wooden-door",
+          "localFrame": 90,
+          "intensity": 0.62
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "index": 8,
+      "chapterId": "ch3",
+      "chapterTitle": "Chương 3: Sự Thật Sau Ô Cửa",
+      "sceneId": "sc4-inn-discovery",
+      "narrativePurpose": "Đặt cuốn sổ lên bàn gỗ và đọc trang ký sự bị giấu",
+      "localDurationFrames": 158,
+      "globalStartFrame": 1122,
+      "globalEndFrame": 1280,
+      "transitionIn": {
+        "type": "fade",
+        "overlapFrames": 12
+      },
+      "background": "inn",
+      "character": "traveler",
+      "motion": "place-object",
+      "expression": "focused",
+      "characters": [
+        {
+          "id": "traveler",
+          "motion": "place-object",
+          "expression": "focused",
+          "position": {
+            "x": 0.55,
+            "y": 0,
+            "z": 1.05
+          },
+          "facing": "right",
+          "variant": {
+            "hair": "cropped",
+            "outfit": "cloak",
+            "accessory": "hood",
+            "prop": "book"
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "table-chair",
+          "instanceId": "inn-table",
+          "position": {
+            "x": 1,
+            "y": 0,
+            "z": 0.35
+          }
+        },
+        {
+          "id": "lantern",
+          "position": {
+            "x": 1.65,
+            "y": 1.13,
+            "z": 0.4
+          }
+        }
+      ],
+      "interaction": {
+        "actorId": "traveler",
+        "targetPropId": "inn-table",
+        "anchor": "surface",
+        "action": "place-object"
+      },
+      "lighting": "candlelight",
+      "vfx": [
+        "fire",
+        "dust"
+      ],
+      "audioCues": {
+        "ambience": "inn-hearth-ambience",
+        "scoreMood": "revelation-outro-score",
+        "surface": "wood"
+      },
+      "entryState": "inside_inn",
+      "exitState": "book_on_table",
+      "camera": "medium",
+      "seed": 1212,
+      "captions": [
+        {
+          "text": " Trên",
+          "startMs": 340,
+          "endMs": 400,
+          "timestampMs": 340,
+          "confidence": 0.46867105015553534,
+          "startFrame": 10,
+          "endFrame": 12,
+          "globalStartFrame": 1132,
+          "globalEndFrame": 1134
+        },
+        {
+          "text": " bàn",
+          "startMs": 400,
+          "endMs": 600,
+          "timestampMs": 400,
+          "confidence": 0.44838314317166805,
+          "startFrame": 12,
+          "endFrame": 18,
+          "globalStartFrame": 1134,
+          "globalEndFrame": 1140
+        },
+        {
+          "text": " gỗ",
+          "startMs": 600,
+          "endMs": 900,
+          "timestampMs": 600,
+          "confidence": 0.3281847219914198,
+          "startFrame": 18,
+          "endFrame": 27,
+          "globalStartFrame": 1140,
+          "globalEndFrame": 1149
+        },
+        {
+          "text": " là",
+          "startMs": 900,
+          "endMs": 1260,
+          "timestampMs": 900,
+          "confidence": 0.6441929340362549,
+          "startFrame": 27,
+          "endFrame": 38,
+          "globalStartFrame": 1149,
+          "globalEndFrame": 1160
+        },
+        {
+          "text": " cuốn",
+          "startMs": 1260,
+          "endMs": 1520,
+          "timestampMs": 1260,
+          "confidence": 0.3416114856954664,
+          "startFrame": 38,
+          "endFrame": 46,
+          "globalStartFrame": 1160,
+          "globalEndFrame": 1168
+        },
+        {
+          "text": " sổ",
+          "startMs": 1520,
+          "endMs": 1740,
+          "timestampMs": 1520,
+          "confidence": 0.6544851660728455,
+          "startFrame": 46,
+          "endFrame": 52,
+          "globalStartFrame": 1168,
+          "globalEndFrame": 1174
+        },
+        {
+          "text": " chép",
+          "startMs": 1740,
+          "endMs": 1960,
+          "timestampMs": 1740,
+          "confidence": 0.5897529199719429,
+          "startFrame": 52,
+          "endFrame": 59,
+          "globalStartFrame": 1174,
+          "globalEndFrame": 1181
+        },
+        {
+          "text": " chuyện",
+          "startMs": 2020,
+          "endMs": 2180,
+          "timestampMs": 2020,
+          "confidence": 0.6602137088775635,
+          "startFrame": 61,
+          "endFrame": 65,
+          "globalStartFrame": 1183,
+          "globalEndFrame": 1187
+        },
+        {
+          "text": " cũ",
+          "startMs": 2300,
+          "endMs": 2480,
+          "timestampMs": 2300,
+          "confidence": 0.5321095734834671,
+          "startFrame": 69,
+          "endFrame": 74,
+          "globalStartFrame": 1191,
+          "globalEndFrame": 1196
+        },
+        {
+          "text": " của",
+          "startMs": 2500,
+          "endMs": 2600,
+          "timestampMs": 2500,
+          "confidence": 0.5703626871109009,
+          "startFrame": 75,
+          "endFrame": 78,
+          "globalStartFrame": 1197,
+          "globalEndFrame": 1200
+        },
+        {
+          "text": " làng,",
+          "startMs": 2600,
+          "endMs": 2920,
+          "timestampMs": 2600,
+          "confidence": 0.49600637308321893,
+          "startFrame": 78,
+          "endFrame": 88,
+          "globalStartFrame": 1200,
+          "globalEndFrame": 1210
+        },
+        {
+          "text": " trang",
+          "startMs": 3400,
+          "endMs": 3440,
+          "timestampMs": 3400,
+          "confidence": 0.14134742571332026,
+          "startFrame": 102,
+          "endFrame": 103,
+          "globalStartFrame": 1224,
+          "globalEndFrame": 1225
+        },
+        {
+          "text": " cuối",
+          "startMs": 3440,
+          "endMs": 3720,
+          "timestampMs": 3440,
+          "confidence": 0.782363772392273,
+          "startFrame": 103,
+          "endFrame": 112,
+          "globalStartFrame": 1225,
+          "globalEndFrame": 1234
+        },
+        {
+          "text": " vẫn",
+          "startMs": 3720,
+          "endMs": 3840,
+          "timestampMs": 3720,
+          "confidence": 0.03540696203708649,
+          "startFrame": 112,
+          "endFrame": 115,
+          "globalStartFrame": 1234,
+          "globalEndFrame": 1237
+        },
+        {
+          "text": " còn",
+          "startMs": 3840,
+          "endMs": 4100,
+          "timestampMs": 3840,
+          "confidence": 0.9863353967666626,
+          "startFrame": 115,
+          "endFrame": 123,
+          "globalStartFrame": 1237,
+          "globalEndFrame": 1245
+        },
+        {
+          "text": " mở",
+          "startMs": 4100,
+          "endMs": 4360,
+          "timestampMs": 4100,
+          "confidence": 0.8825854063034058,
+          "startFrame": 123,
+          "endFrame": 131,
+          "globalStartFrame": 1245,
+          "globalEndFrame": 1253
+        },
+        {
+          "text": " sẵn.",
+          "startMs": 4360,
+          "endMs": 4720,
+          "timestampMs": 4360,
+          "confidence": 0.4718267675489187,
+          "startFrame": 131,
+          "endFrame": 142,
+          "globalStartFrame": 1253,
+          "globalEndFrame": 1264
+        }
+      ],
+      "contactEvents": [
+        {
+          "type": "object-place",
+          "localFrame": 113,
+          "intensity": 0.55
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "index": 9,
+      "chapterId": "ch3",
+      "chapterTitle": "Chương 3: Sự Thật Sau Ô Cửa",
+      "sceneId": "sc4-inn-discovery",
+      "narrativePurpose": "Hé lộ bí mật thật sự qua chiếc rương và chìa khóa cổ",
+      "localDurationFrames": 164,
+      "globalStartFrame": 1280,
+      "globalEndFrame": 1444,
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "background": "ancient-ruins",
+      "character": "traveler",
+      "motion": "pick-up",
+      "expression": "surprised",
+      "characters": [
+        {
+          "id": "traveler",
+          "motion": "pick-up",
+          "expression": "surprised",
+          "position": {
+            "x": -0.35,
+            "y": 0,
+            "z": 0.55
+          },
+          "facing": "right",
+          "variant": {
+            "hair": "cropped",
+            "outfit": "cloak",
+            "accessory": "hood"
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "chest",
+          "position": {
+            "x": 0.9,
+            "y": 0,
+            "z": 0.35
+          }
+        },
+        {
+          "id": "key",
+          "instanceId": "relic-key",
+          "position": {
+            "x": 0.9,
+            "y": 0.78,
+            "z": 0.35
+          }
+        }
+      ],
+      "interaction": {
+        "actorId": "traveler",
+        "targetPropId": "relic-key",
+        "anchor": "grip",
+        "action": "pick-up"
+      },
+      "lighting": "candlelight",
+      "vfx": [
+        "dust"
+      ],
+      "audioCues": {
+        "ambience": "inn-hearth-ambience",
+        "scoreMood": "revelation-outro-score",
+        "surface": "stone",
+        "cinematicSfx": [
+          {
+            "id": "cinematic-impact",
+            "frame": 16,
+            "volume": 0.45,
+            "pan": 0,
+            "distance": 1.2
+          }
+        ]
+      },
+      "entryState": "opening_relic",
+      "exitState": "truth_revealed",
+      "camera": "insert",
+      "seed": 1313,
+      "captions": [
+        {
+          "text": " Thì",
+          "startMs": 220,
+          "endMs": 320,
+          "timestampMs": 220,
+          "confidence": 0.48446279228664935,
+          "startFrame": 7,
+          "endFrame": 10,
+          "globalStartFrame": 1287,
+          "globalEndFrame": 1290
+        },
+        {
+          "text": " ra",
+          "startMs": 320,
+          "endMs": 460,
+          "timestampMs": 320,
+          "confidence": 0.2409234344959259,
+          "startFrame": 10,
+          "endFrame": 14,
+          "globalStartFrame": 1290,
+          "globalEndFrame": 1294
+        },
+        {
+          "text": " ánh",
+          "startMs": 520,
+          "endMs": 720,
+          "timestampMs": 520,
+          "confidence": 0.5194306448101997,
+          "startFrame": 16,
+          "endFrame": 22,
+          "globalStartFrame": 1296,
+          "globalEndFrame": 1302
+        },
+        {
+          "text": " đèn",
+          "startMs": 720,
+          "endMs": 840,
+          "timestampMs": 720,
+          "confidence": 0.2952481135725975,
+          "startFrame": 22,
+          "endFrame": 25,
+          "globalStartFrame": 1302,
+          "globalEndFrame": 1305
+        },
+        {
+          "text": " không",
+          "startMs": 840,
+          "endMs": 1080,
+          "timestampMs": 840,
+          "confidence": 0.9048747420310974,
+          "startFrame": 25,
+          "endFrame": 32,
+          "globalStartFrame": 1305,
+          "globalEndFrame": 1312
+        },
+        {
+          "text": " gọi",
+          "startMs": 1080,
+          "endMs": 1300,
+          "timestampMs": 1080,
+          "confidence": 0.565292552113533,
+          "startFrame": 32,
+          "endFrame": 39,
+          "globalStartFrame": 1312,
+          "globalEndFrame": 1319
+        },
+        {
+          "text": " tai",
+          "startMs": 1300,
+          "endMs": 1560,
+          "timestampMs": 1300,
+          "confidence": 0.1188675425061471,
+          "startFrame": 39,
+          "endFrame": 47,
+          "globalStartFrame": 1319,
+          "globalEndFrame": 1327
+        },
+        {
+          "text": " họa,",
+          "startMs": 1560,
+          "endMs": 2260,
+          "timestampMs": 1560,
+          "confidence": 0.42530944861937314,
+          "startFrame": 47,
+          "endFrame": 68,
+          "globalStartFrame": 1327,
+          "globalEndFrame": 1348
+        },
+        {
+          "text": " mà",
+          "startMs": 2340,
+          "endMs": 2360,
+          "timestampMs": 2340,
+          "confidence": 0.9142863154411316,
+          "startFrame": 70,
+          "endFrame": 71,
+          "globalStartFrame": 1350,
+          "globalEndFrame": 1351
+        },
+        {
+          "text": " dẫn",
+          "startMs": 2360,
+          "endMs": 2620,
+          "timestampMs": 2360,
+          "confidence": 0.5959168374538422,
+          "startFrame": 71,
+          "endFrame": 79,
+          "globalStartFrame": 1351,
+          "globalEndFrame": 1359
+        },
+        {
+          "text": " lối",
+          "startMs": 2620,
+          "endMs": 2840,
+          "timestampMs": 2620,
+          "confidence": 0.9138531684875488,
+          "startFrame": 79,
+          "endFrame": 85,
+          "globalStartFrame": 1359,
+          "globalEndFrame": 1365
+        },
+        {
+          "text": " những",
+          "startMs": 2840,
+          "endMs": 2980,
+          "timestampMs": 2840,
+          "confidence": 0.9231062531471252,
+          "startFrame": 85,
+          "endFrame": 89,
+          "globalStartFrame": 1365,
+          "globalEndFrame": 1369
+        },
+        {
+          "text": " người",
+          "startMs": 2980,
+          "endMs": 3180,
+          "timestampMs": 2980,
+          "confidence": 0.9702913165092468,
+          "startFrame": 89,
+          "endFrame": 95,
+          "globalStartFrame": 1369,
+          "globalEndFrame": 1375
+        },
+        {
+          "text": " lạc",
+          "startMs": 3180,
+          "endMs": 3500,
+          "timestampMs": 3180,
+          "confidence": 0.8858061035474142,
+          "startFrame": 95,
+          "endFrame": 105,
+          "globalStartFrame": 1375,
+          "globalEndFrame": 1385
+        },
+        {
+          "text": " giữa",
+          "startMs": 3560,
+          "endMs": 3680,
+          "timestampMs": 3560,
+          "confidence": 0.4230118989944458,
+          "startFrame": 107,
+          "endFrame": 110,
+          "globalStartFrame": 1387,
+          "globalEndFrame": 1390
+        },
+        {
+          "text": " rừng",
+          "startMs": 3680,
+          "endMs": 3900,
+          "timestampMs": 3680,
+          "confidence": 0.5398773103952408,
+          "startFrame": 110,
+          "endFrame": 117,
+          "globalStartFrame": 1390,
+          "globalEndFrame": 1397
+        },
+        {
+          "text": " sương",
+          "startMs": 3900,
+          "endMs": 4180,
+          "timestampMs": 3900,
+          "confidence": 0.4393359012901783,
+          "startFrame": 117,
+          "endFrame": 125,
+          "globalStartFrame": 1397,
+          "globalEndFrame": 1405
+        },
+        {
+          "text": " trở",
+          "startMs": 4180,
+          "endMs": 4440,
+          "timestampMs": 4180,
+          "confidence": 0.008538328222736405,
+          "startFrame": 125,
+          "endFrame": 133,
+          "globalStartFrame": 1405,
+          "globalEndFrame": 1413
+        },
+        {
+          "text": " về",
+          "startMs": 4440,
+          "endMs": 4540,
+          "timestampMs": 4440,
+          "confidence": 0.933243453502655,
+          "startFrame": 133,
+          "endFrame": 136,
+          "globalStartFrame": 1413,
+          "globalEndFrame": 1416
+        },
+        {
+          "text": " nhà.",
+          "startMs": 4540,
+          "endMs": 4840,
+          "timestampMs": 4540,
+          "confidence": 0.8614166080951691,
+          "startFrame": 136,
+          "endFrame": 145,
+          "globalStartFrame": 1416,
+          "globalEndFrame": 1425
+        }
+      ],
+      "contactEvents": [
+        {
+          "type": "cinematic-impact",
+          "localFrame": 16,
+          "intensity": 0.45
+        },
+        {
+          "type": "object-pick",
+          "localFrame": 89,
+          "intensity": 0.58
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "index": 10,
+      "chapterId": "ch3",
+      "chapterTitle": "Chương 3: Sự Thật Sau Ô Cửa",
+      "sceneId": "sc4-inn-discovery",
+      "narrativePurpose": "Góc nhìn qua vai thấy người lạc ngoài sương và sự thức tỉnh",
+      "localDurationFrames": 140,
+      "globalStartFrame": 1444,
+      "globalEndFrame": 1584,
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "background": "ancient-village",
+      "character": "traveler",
+      "motion": "idle",
+      "expression": "focused",
+      "characters": [
+        {
+          "id": "traveler",
+          "motion": "idle",
+          "expression": "focused",
+          "position": {
+            "x": -0.7,
+            "y": 0,
+            "z": 1.25
+          },
+          "facing": "back",
+          "variant": {
+            "hair": "cropped",
+            "outfit": "cloak",
+            "accessory": "hood",
+            "prop": "lantern"
+          }
+        },
+        {
+          "id": "mysterious",
+          "motion": "idle",
+          "expression": "neutral",
+          "position": {
+            "x": 0.95,
+            "y": 0,
+            "z": -1.1
+          },
+          "facing": "front",
+          "variant": {
+            "outfit": "robe",
+            "accessory": "hood"
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "barrel",
+          "position": {
+            "x": -1.6,
+            "y": 0,
+            "z": 0.95
+          }
+        }
+      ],
+      "lighting": "lantern",
+      "vfx": [
+        "fog",
+        "fireflies"
+      ],
+      "audioCues": {
+        "ambience": "night-village-ambience",
+        "scoreMood": "revelation-outro-score",
+        "surface": "dirt"
+      },
+      "entryState": "threshold_glimpse",
+      "exitState": "truth_accepted",
+      "camera": "ots",
+      "seed": 1414,
+      "captions": [
+        {
+          "text": " Kẻ",
+          "startMs": 360,
+          "endMs": 540,
+          "timestampMs": 360,
+          "confidence": 0.3200010918080807,
+          "startFrame": 11,
+          "endFrame": 16,
+          "globalStartFrame": 1455,
+          "globalEndFrame": 1460
+        },
+        {
+          "text": " giữ",
+          "startMs": 540,
+          "endMs": 840,
+          "timestampMs": 540,
+          "confidence": 0.5011142864823341,
+          "startFrame": 16,
+          "endFrame": 25,
+          "globalStartFrame": 1460,
+          "globalEndFrame": 1469
+        },
+        {
+          "text": " luật",
+          "startMs": 840,
+          "endMs": 1060,
+          "timestampMs": 840,
+          "confidence": 0.46287831477820873,
+          "startFrame": 25,
+          "endFrame": 32,
+          "globalStartFrame": 1469,
+          "globalEndFrame": 1476
+        },
+        {
+          "text": " cũ",
+          "startMs": 1080,
+          "endMs": 1280,
+          "timestampMs": 1080,
+          "confidence": 0.5031533867586404,
+          "startFrame": 32,
+          "endFrame": 38,
+          "globalStartFrame": 1476,
+          "globalEndFrame": 1482
+        },
+        {
+          "text": " đã",
+          "startMs": 1280,
+          "endMs": 1480,
+          "timestampMs": 1280,
+          "confidence": 0.4419868588447571,
+          "startFrame": 38,
+          "endFrame": 44,
+          "globalStartFrame": 1482,
+          "globalEndFrame": 1488
+        },
+        {
+          "text": " giấu",
+          "startMs": 1480,
+          "endMs": 1720,
+          "timestampMs": 1480,
+          "confidence": 0.6027202010154724,
+          "startFrame": 44,
+          "endFrame": 52,
+          "globalStartFrame": 1488,
+          "globalEndFrame": 1496
+        },
+        {
+          "text": " sự",
+          "startMs": 1720,
+          "endMs": 1940,
+          "timestampMs": 1720,
+          "confidence": 0.12179671227931976,
+          "startFrame": 52,
+          "endFrame": 58,
+          "globalStartFrame": 1496,
+          "globalEndFrame": 1502
+        },
+        {
+          "text": " thật",
+          "startMs": 1940,
+          "endMs": 2200,
+          "timestampMs": 1940,
+          "confidence": 0.15331710445025237,
+          "startFrame": 58,
+          "endFrame": 66,
+          "globalStartFrame": 1502,
+          "globalEndFrame": 1510
+        },
+        {
+          "text": " ấy",
+          "startMs": 2240,
+          "endMs": 2340,
+          "timestampMs": 2240,
+          "confidence": 0.01463699247688055,
+          "startFrame": 67,
+          "endFrame": 70,
+          "globalStartFrame": 1511,
+          "globalEndFrame": 1514
+        },
+        {
+          "text": " suốt",
+          "startMs": 2340,
+          "endMs": 3000,
+          "timestampMs": 2340,
+          "confidence": 0.0903191352263093,
+          "startFrame": 70,
+          "endFrame": 90,
+          "globalStartFrame": 1514,
+          "globalEndFrame": 1534
+        },
+        {
+          "text": " hàng",
+          "startMs": 3020,
+          "endMs": 3160,
+          "timestampMs": 3020,
+          "confidence": 0.4987886846065521,
+          "startFrame": 91,
+          "endFrame": 95,
+          "globalStartFrame": 1535,
+          "globalEndFrame": 1539
+        },
+        {
+          "text": " chục",
+          "startMs": 3160,
+          "endMs": 3500,
+          "timestampMs": 3160,
+          "confidence": 0.4717951789498329,
+          "startFrame": 95,
+          "endFrame": 105,
+          "globalStartFrame": 1539,
+          "globalEndFrame": 1549
+        },
+        {
+          "text": " mùa",
+          "startMs": 3520,
+          "endMs": 3760,
+          "timestampMs": 3520,
+          "confidence": 0.5021890625357628,
+          "startFrame": 106,
+          "endFrame": 113,
+          "globalStartFrame": 1550,
+          "globalEndFrame": 1557
+        },
+        {
+          "text": " trăng.",
+          "startMs": 3760,
+          "endMs": 4040,
+          "timestampMs": 3760,
+          "confidence": 0.10417006973511889,
+          "startFrame": 113,
+          "endFrame": 121,
+          "globalStartFrame": 1557,
+          "globalEndFrame": 1565
+        }
+      ],
+      "contactEvents": []
+    },
+    {
+      "id": "s12",
+      "index": 11,
+      "chapterId": "ch3",
+      "chapterTitle": "Chương 3: Sự Thật Sau Ô Cửa",
+      "sceneId": "sc5-village-dawn",
+      "narrativePurpose": "Cao trào hé mở khi làng thoát khỏi lời cấm và thắp sáng hiên nhà",
+      "localDurationFrames": 154,
+      "globalStartFrame": 1569,
+      "globalEndFrame": 1723,
+      "transitionIn": {
+        "type": "fade",
+        "overlapFrames": 15
+      },
+      "background": "ancient-village",
+      "character": "traveler",
+      "motion": "carry",
+      "expression": "happy",
+      "characters": [
+        {
+          "id": "traveler",
+          "motion": "carry",
+          "expression": "happy",
+          "position": {
+            "x": -0.85,
+            "y": 0,
+            "z": 0.85
+          },
+          "facing": "right",
+          "variant": {
+            "hair": "cropped",
+            "outfit": "cloak",
+            "accessory": "hood",
+            "prop": "lantern"
+          }
+        },
+        {
+          "id": "villager",
+          "motion": "idle",
+          "expression": "happy",
+          "position": {
+            "x": 2.45,
+            "y": 0,
+            "z": -0.35
+          },
+          "facing": "left",
+          "variant": {
+            "hair": "braid",
+            "outfit": "vest",
+            "accessory": "scarf",
+            "prop": "lantern"
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "signpost",
+          "position": {
+            "x": -2,
+            "y": 0,
+            "z": 0.25
+          }
+        }
+      ],
+      "lighting": "moonlight",
+      "vfx": [
+        "fireflies",
+        "fog"
+      ],
+      "audioCues": {
+        "ambience": "night-village-ambience",
+        "scoreMood": "revelation-outro-score",
+        "surface": "dirt",
+        "cinematicSfx": [
+          {
+            "id": "reveal-sting",
+            "frame": 10,
+            "volume": 0.56,
+            "pan": 0,
+            "distance": 1
+          }
+        ]
+      },
+      "entryState": "village_reawakening",
+      "exitState": "warm_lantern_village",
+      "camera": "reveal",
+      "seed": 1515,
+      "captions": [
+        {
+          "text": " Từ",
+          "startMs": 280,
+          "endMs": 400,
+          "timestampMs": 280,
+          "confidence": 0.3685862044803798,
+          "startFrame": 8,
+          "endFrame": 12,
+          "globalStartFrame": 1577,
+          "globalEndFrame": 1581
+        },
+        {
+          "text": " đêm",
+          "startMs": 400,
+          "endMs": 600,
+          "timestampMs": 400,
+          "confidence": 0.8463632762432098,
+          "startFrame": 12,
+          "endFrame": 18,
+          "globalStartFrame": 1581,
+          "globalEndFrame": 1587
+        },
+        {
+          "text": " hôm",
+          "startMs": 600,
+          "endMs": 760,
+          "timestampMs": 600,
+          "confidence": 0.9439993500709534,
+          "startFrame": 18,
+          "endFrame": 23,
+          "globalStartFrame": 1587,
+          "globalEndFrame": 1592
+        },
+        {
+          "text": " đó,",
+          "startMs": 760,
+          "endMs": 1020,
+          "timestampMs": 760,
+          "confidence": 0.8757577836513519,
+          "startFrame": 23,
+          "endFrame": 31,
+          "globalStartFrame": 1592,
+          "globalEndFrame": 1600
+        },
+        {
+          "text": " ánh",
+          "startMs": 1480,
+          "endMs": 1600,
+          "timestampMs": 1480,
+          "confidence": 0.5785432755947113,
+          "startFrame": 44,
+          "endFrame": 48,
+          "globalStartFrame": 1613,
+          "globalEndFrame": 1617
+        },
+        {
+          "text": " đèn",
+          "startMs": 1600,
+          "endMs": 1700,
+          "timestampMs": 1600,
+          "confidence": 0.5801317095756531,
+          "startFrame": 48,
+          "endFrame": 51,
+          "globalStartFrame": 1617,
+          "globalEndFrame": 1620
+        },
+        {
+          "text": " đầu",
+          "startMs": 1700,
+          "endMs": 1920,
+          "timestampMs": 1700,
+          "confidence": 0.8280187845230103,
+          "startFrame": 51,
+          "endFrame": 58,
+          "globalStartFrame": 1620,
+          "globalEndFrame": 1627
+        },
+        {
+          "text": " tiên",
+          "startMs": 1920,
+          "endMs": 2240,
+          "timestampMs": 1920,
+          "confidence": 0.2829793147135054,
+          "startFrame": 58,
+          "endFrame": 67,
+          "globalStartFrame": 1627,
+          "globalEndFrame": 1636
+        },
+        {
+          "text": " nơi",
+          "startMs": 2240,
+          "endMs": 2580,
+          "timestampMs": 2240,
+          "confidence": 0.6321231871843338,
+          "startFrame": 67,
+          "endFrame": 77,
+          "globalStartFrame": 1636,
+          "globalEndFrame": 1646
+        },
+        {
+          "text": " hiên",
+          "startMs": 2580,
+          "endMs": 2760,
+          "timestampMs": 2580,
+          "confidence": 0.4642051160335541,
+          "startFrame": 77,
+          "endFrame": 83,
+          "globalStartFrame": 1646,
+          "globalEndFrame": 1652
+        },
+        {
+          "text": " nhà",
+          "startMs": 2760,
+          "endMs": 2960,
+          "timestampMs": 2760,
+          "confidence": 0.646418571472168,
+          "startFrame": 83,
+          "endFrame": 89,
+          "globalStartFrame": 1652,
+          "globalEndFrame": 1658
+        },
+        {
+          "text": " không",
+          "startMs": 3140,
+          "endMs": 3240,
+          "timestampMs": 3140,
+          "confidence": 0.9499552249908447,
+          "startFrame": 94,
+          "endFrame": 97,
+          "globalStartFrame": 1663,
+          "globalEndFrame": 1666
+        },
+        {
+          "text": " bao",
+          "startMs": 3240,
+          "endMs": 3420,
+          "timestampMs": 3240,
+          "confidence": 0.8486214876174927,
+          "startFrame": 97,
+          "endFrame": 103,
+          "globalStartFrame": 1666,
+          "globalEndFrame": 1672
+        },
+        {
+          "text": " giờ",
+          "startMs": 3420,
+          "endMs": 3580,
+          "timestampMs": 3420,
+          "confidence": 0.9985660910606384,
+          "startFrame": 103,
+          "endFrame": 107,
+          "globalStartFrame": 1672,
+          "globalEndFrame": 1676
+        },
+        {
+          "text": " còn",
+          "startMs": 3580,
+          "endMs": 3820,
+          "timestampMs": 3580,
+          "confidence": 0.8699542880058289,
+          "startFrame": 107,
+          "endFrame": 115,
+          "globalStartFrame": 1676,
+          "globalEndFrame": 1684
+        },
+        {
+          "text": " tắt",
+          "startMs": 3960,
+          "endMs": 4060,
+          "timestampMs": 3960,
+          "confidence": 0.05828557613100808,
+          "startFrame": 119,
+          "endFrame": 122,
+          "globalStartFrame": 1688,
+          "globalEndFrame": 1691
+        },
+        {
+          "text": " nữa.",
+          "startMs": 4060,
+          "endMs": 4380,
+          "timestampMs": 4060,
+          "confidence": 0.8046226501464844,
+          "startFrame": 122,
+          "endFrame": 131,
+          "globalStartFrame": 1691,
+          "globalEndFrame": 1700
+        }
+      ],
+      "contactEvents": [
+        {
+          "type": "reveal-sting",
+          "localFrame": 10,
+          "intensity": 0.56
+        },
+        {
+          "type": "footstep-dirt",
+          "localFrame": 12,
+          "intensity": 0.65
+        },
+        {
+          "type": "footstep-dirt",
+          "localFrame": 36,
+          "intensity": 0.65
+        },
+        {
+          "type": "footstep-dirt",
+          "localFrame": 60,
+          "intensity": 0.65
+        },
+        {
+          "type": "footstep-dirt",
+          "localFrame": 84,
+          "intensity": 0.65
+        },
+        {
+          "type": "footstep-dirt",
+          "localFrame": 108,
+          "intensity": 0.65
+        },
+        {
+          "type": "footstep-dirt",
+          "localFrame": 132,
+          "intensity": 0.65
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "index": 12,
+      "chapterId": "ch3",
+      "chapterTitle": "Chương 3: Sự Thật Sau Ô Cửa",
+      "sceneId": "sc5-village-dawn",
+      "narrativePurpose": "Kết thúc dư âm bằng nhịp lặng kéo máy ra toàn cảnh",
+      "localDurationFrames": 165,
+      "globalStartFrame": 1723,
+      "globalEndFrame": 1888,
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "background": "ancient-village",
+      "character": "traveler",
+      "motion": "idle",
+      "expression": "happy",
+      "characters": [
+        {
+          "id": "traveler",
+          "motion": "idle",
+          "expression": "happy",
+          "position": {
+            "x": 0.2,
+            "y": 0,
+            "z": 0.6
+          },
+          "facing": "front",
+          "variant": {
+            "hair": "cropped",
+            "outfit": "cloak",
+            "accessory": "hood",
+            "prop": "lantern"
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "barrel",
+          "position": {
+            "x": -1.4,
+            "y": 0,
+            "z": 0.1
+          }
+        }
+      ],
+      "lighting": "lantern",
+      "vfx": [
+        "fireflies",
+        "fog"
+      ],
+      "audioCues": {
+        "ambience": "night-village-ambience",
+        "scoreMood": "revelation-outro-score",
+        "surface": "dirt"
+      },
+      "entryState": "warm_lantern_village",
+      "exitState": "closing_fade",
+      "camera": "pull",
+      "seed": 1616,
+      "captions": [],
+      "contactEvents": []
+    }
+  ],
+  "voSpans": [
+    {
+      "shotId": "s02",
+      "audioPath": "audio/vo/f8ac5e24406d5ed8821a9f410e7cc558816020cd033d69f97654ce21a46d0350.wav",
+      "globalStartFrame": 114,
+      "globalEndFrame": 258,
+      "durationFrames": 144,
+      "track": "narration"
+    },
+    {
+      "shotId": "s03",
+      "audioPath": "audio/vo/241055b7f7ca8a0d1a4a8c33902d489f0ce5292736a4df3535ffffaabbe5551a.wav",
+      "globalStartFrame": 276,
+      "globalEndFrame": 415,
+      "durationFrames": 139,
+      "track": "narration"
+    },
+    {
+      "shotId": "s04",
+      "audioPath": "audio/vo/4a3a915c63537ac91594f797476f630665a09ba63d843d2dbbacb02a9f112e19.wav",
+      "globalStartFrame": 431,
+      "globalEndFrame": 570,
+      "durationFrames": 139,
+      "speakerId": "gatekeeper",
+      "track": "dialogue"
+    },
+    {
+      "shotId": "s05",
+      "audioPath": "audio/vo/1b978715308a7c5fc6f4acfbbe320260a3f6bc027e5ee629b4cd286dc480e499.wav",
+      "globalStartFrame": 578,
+      "globalEndFrame": 702,
+      "durationFrames": 124,
+      "track": "narration"
+    },
+    {
+      "shotId": "s06",
+      "audioPath": "audio/vo/793383e0dcee148611bbe2bb84975744d3300d6fcc565b2be17814667393fef4.wav",
+      "globalStartFrame": 720,
+      "globalEndFrame": 822,
+      "durationFrames": 102,
+      "speakerId": "traveler",
+      "track": "dialogue"
+    },
+    {
+      "shotId": "s08",
+      "audioPath": "audio/vo/270af532608257e8221d400c363e2d80e8b2247daf5ced40e6153562c8b1a1ca.wav",
+      "globalStartFrame": 975,
+      "globalEndFrame": 1122,
+      "durationFrames": 147,
+      "track": "narration"
+    },
+    {
+      "shotId": "s09",
+      "audioPath": "audio/vo/b1affa753037de9b267d3b3d09f91c1e74a6018a6d549b4f31a815b964ae0900.wav",
+      "globalStartFrame": 1128,
+      "globalEndFrame": 1270,
+      "durationFrames": 142,
+      "track": "narration"
+    },
+    {
+      "shotId": "s10",
+      "audioPath": "audio/vo/21bfc190250e3b4ff791e764a0a760bd97af10316b3c93ac6911e372875c2fe1.wav",
+      "globalStartFrame": 1286,
+      "globalEndFrame": 1432,
+      "durationFrames": 146,
+      "track": "narration"
+    },
+    {
+      "shotId": "s11",
+      "audioPath": "audio/vo/2acbbb67db71087c343920d936bda33461a6412dd7f78934e55663211f227cd0.wav",
+      "globalStartFrame": 1450,
+      "globalEndFrame": 1574,
+      "durationFrames": 124,
+      "speakerId": "gatekeeper",
+      "track": "dialogue"
+    },
+    {
+      "shotId": "s12",
+      "audioPath": "audio/vo/565be6dd3f55460982e839624bf576389448a7fe28d9c2d7f7c72073f24ade44.wav",
+      "globalStartFrame": 1575,
+      "globalEndFrame": 1711,
+      "durationFrames": 136,
+      "track": "narration"
+    }
+  ],
+  "sfxCues": [
+    {
+      "id": "s01-wind-8-0",
+      "type": "wind",
+      "sfxAssetId": "wind",
+      "shotId": "s01",
+      "localFrame": 8,
+      "globalFrame": 8,
+      "durationFrames": 114,
+      "volume": 0.42,
+      "source": "manual-brief",
+      "track": "cinematicSfx",
+      "spatial": {
+        "pan": -0.15,
+        "distance": 2.4,
+        "environment": "forest"
+      }
+    },
+    {
+      "id": "s02-footstep-grass-15-0",
+      "type": "footstep-grass",
+      "sfxAssetId": "footstep-grass",
+      "shotId": "s02",
+      "localFrame": 15,
+      "globalFrame": 123,
+      "durationFrames": 11,
+      "volume": 0.65,
+      "source": "motion-contact",
+      "track": "foley",
+      "spatial": {
+        "pan": 0,
+        "distance": 1,
+        "environment": "forest"
+      }
+    },
+    {
+      "id": "s02-footstep-grass-45-1",
+      "type": "footstep-grass",
+      "sfxAssetId": "footstep-grass",
+      "shotId": "s02",
+      "localFrame": 45,
+      "globalFrame": 153,
+      "durationFrames": 11,
+      "volume": 0.65,
+      "source": "motion-contact",
+      "track": "foley",
+      "spatial": {
+        "pan": 0,
+        "distance": 1,
+        "environment": "forest"
+      }
+    },
+    {
+      "id": "s02-footstep-grass-75-2",
+      "type": "footstep-grass",
+      "sfxAssetId": "footstep-grass",
+      "shotId": "s02",
+      "localFrame": 75,
+      "globalFrame": 183,
+      "durationFrames": 11,
+      "volume": 0.65,
+      "source": "motion-contact",
+      "track": "foley",
+      "spatial": {
+        "pan": 0,
+        "distance": 1,
+        "environment": "forest"
+      }
+    },
+    {
+      "id": "s02-footstep-grass-105-3",
+      "type": "footstep-grass",
+      "sfxAssetId": "footstep-grass",
+      "shotId": "s02",
+      "localFrame": 105,
+      "globalFrame": 213,
+      "durationFrames": 11,
+      "volume": 0.65,
+      "source": "motion-contact",
+      "track": "foley",
+      "spatial": {
+        "pan": 0,
+        "distance": 1,
+        "environment": "forest"
+      }
+    },
+    {
+      "id": "s02-footstep-grass-135-4",
+      "type": "footstep-grass",
+      "sfxAssetId": "footstep-grass",
+      "shotId": "s02",
+      "localFrame": 135,
+      "globalFrame": 243,
+      "durationFrames": 11,
+      "volume": 0.65,
+      "source": "motion-contact",
+      "track": "foley",
+      "spatial": {
+        "pan": 0,
+        "distance": 1,
+        "environment": "forest"
+      }
+    },
+    {
+      "id": "s03-cloth-84-0",
+      "type": "cloth",
+      "sfxAssetId": "cloth",
+      "shotId": "s03",
+      "localFrame": 84,
+      "globalFrame": 354,
+      "durationFrames": 19,
+      "volume": 0.34,
+      "source": "motion-contact",
+      "track": "foley",
+      "spatial": {
+        "pan": -0.1,
+        "distance": 1.2,
+        "environment": "ancient-village"
+      }
+    },
+    {
+      "id": "s04-night-insects-12-0",
+      "type": "night-insects",
+      "sfxAssetId": "night-insects",
+      "shotId": "s04",
+      "localFrame": 12,
+      "globalFrame": 437,
+      "durationFrames": 120,
+      "volume": 0.35,
+      "source": "manual-brief",
+      "track": "cinematicSfx",
+      "spatial": {
+        "pan": -0.25,
+        "distance": 2.6,
+        "environment": "ancient-village"
+      }
+    },
+    {
+      "id": "s05-fire-28-0",
+      "type": "fire",
+      "sfxAssetId": "fire",
+      "shotId": "s05",
+      "localFrame": 28,
+      "globalFrame": 600,
+      "durationFrames": 96,
+      "volume": 0.42,
+      "source": "manual-brief",
+      "track": "cinematicSfx",
+      "spatial": {
+        "pan": 0.1,
+        "distance": 1.3,
+        "environment": "ancient-village"
+      }
+    },
+    {
+      "id": "s05-object-pick-77-1",
+      "type": "object-pick",
+      "sfxAssetId": "object-pick",
+      "shotId": "s05",
+      "localFrame": 77,
+      "globalFrame": 649,
+      "durationFrames": 12,
+      "volume": 0.58,
+      "source": "motion-contact",
+      "track": "foley",
+      "spatial": {
+        "pan": -0.08,
+        "distance": 1,
+        "environment": "ancient-village"
+      }
+    },
+    {
+      "id": "s06-footstep-dirt-12-0",
+      "type": "footstep-dirt",
+      "sfxAssetId": "footstep-dirt",
+      "shotId": "s06",
+      "localFrame": 12,
+      "globalFrame": 726,
+      "durationFrames": 9,
+      "volume": 0.65,
+      "source": "motion-contact",
+      "track": "foley",
+      "spatial": {
+        "pan": 0,
+        "distance": 1,
+        "environment": "ancient-village"
+      }
+    },
+    {
+      "id": "s06-footstep-dirt-36-1",
+      "type": "footstep-dirt",
+      "sfxAssetId": "footstep-dirt",
+      "shotId": "s06",
+      "localFrame": 36,
+      "globalFrame": 750,
+      "durationFrames": 9,
+      "volume": 0.65,
+      "source": "motion-contact",
+      "track": "foley",
+      "spatial": {
+        "pan": 0,
+        "distance": 1,
+        "environment": "ancient-village"
+      }
+    },
+    {
+      "id": "s06-footstep-dirt-60-2",
+      "type": "footstep-dirt",
+      "sfxAssetId": "footstep-dirt",
+      "shotId": "s06",
+      "localFrame": 60,
+      "globalFrame": 774,
+      "durationFrames": 9,
+      "volume": 0.65,
+      "source": "motion-contact",
+      "track": "foley",
+      "spatial": {
+        "pan": 0,
+        "distance": 1,
+        "environment": "ancient-village"
+      }
+    },
+    {
+      "id": "s06-footstep-dirt-84-3",
+      "type": "footstep-dirt",
+      "sfxAssetId": "footstep-dirt",
+      "shotId": "s06",
+      "localFrame": 84,
+      "globalFrame": 798,
+      "durationFrames": 9,
+      "volume": 0.65,
+      "source": "motion-contact",
+      "track": "foley",
+      "spatial": {
+        "pan": 0,
+        "distance": 1,
+        "environment": "ancient-village"
+      }
+    },
+    {
+      "id": "s06-footstep-dirt-108-4",
+      "type": "footstep-dirt",
+      "sfxAssetId": "footstep-dirt",
+      "shotId": "s06",
+      "localFrame": 108,
+      "globalFrame": 822,
+      "durationFrames": 9,
+      "volume": 0.65,
+      "source": "motion-contact",
+      "track": "foley",
+      "spatial": {
+        "pan": 0,
+        "distance": 1,
+        "environment": "ancient-village"
+      }
+    },
+    {
+      "id": "s07-tension-drone-6-0",
+      "type": "tension-drone",
+      "sfxAssetId": "tension-drone",
+      "shotId": "s07",
+      "localFrame": 6,
+      "globalFrame": 840,
+      "durationFrames": 162,
+      "volume": 0.58,
+      "source": "manual-brief",
+      "track": "cinematicSfx",
+      "spatial": {
+        "pan": 0,
+        "distance": 1,
+        "environment": "ancient-village"
+      }
+    },
+    {
+      "id": "s07-cloth-73-1",
+      "type": "cloth",
+      "sfxAssetId": "cloth",
+      "shotId": "s07",
+      "localFrame": 73,
+      "globalFrame": 907,
+      "durationFrames": 19,
+      "volume": 0.34,
+      "source": "motion-contact",
+      "track": "foley",
+      "spatial": {
+        "pan": -0.1,
+        "distance": 1.2,
+        "environment": "ancient-village"
+      }
+    },
+    {
+      "id": "s08-wooden-door-90-0",
+      "type": "wooden-door",
+      "sfxAssetId": "wooden-door",
+      "shotId": "s08",
+      "localFrame": 90,
+      "globalFrame": 1059,
+      "durationFrames": 44,
+      "volume": 0.62,
+      "source": "motion-contact",
+      "track": "foley",
+      "spatial": {
+        "pan": 0.1,
+        "distance": 1.6,
+        "environment": "inn"
+      }
+    },
+    {
+      "id": "s09-object-place-113-0",
+      "type": "object-place",
+      "sfxAssetId": "object-place",
+      "shotId": "s09",
+      "localFrame": 113,
+      "globalFrame": 1235,
+      "durationFrames": 15,
+      "volume": 0.55,
+      "source": "motion-contact",
+      "track": "foley",
+      "spatial": {
+        "pan": 0.08,
+        "distance": 1,
+        "environment": "inn"
+      }
+    },
+    {
+      "id": "s10-cinematic-impact-16-0",
+      "type": "cinematic-impact",
+      "sfxAssetId": "cinematic-impact",
+      "shotId": "s10",
+      "localFrame": 16,
+      "globalFrame": 1296,
+      "durationFrames": 87,
+      "volume": 0.45,
+      "source": "manual-brief",
+      "track": "cinematicSfx",
+      "spatial": {
+        "pan": 0,
+        "distance": 1.2,
+        "environment": "ancient-ruins"
+      }
+    },
+    {
+      "id": "s10-object-pick-89-1",
+      "type": "object-pick",
+      "sfxAssetId": "object-pick",
+      "shotId": "s10",
+      "localFrame": 89,
+      "globalFrame": 1369,
+      "durationFrames": 12,
+      "volume": 0.58,
+      "source": "motion-contact",
+      "track": "foley",
+      "spatial": {
+        "pan": -0.08,
+        "distance": 1,
+        "environment": "ancient-ruins"
+      }
+    },
+    {
+      "id": "s12-reveal-sting-10-0",
+      "type": "reveal-sting",
+      "sfxAssetId": "reveal-sting",
+      "shotId": "s12",
+      "localFrame": 10,
+      "globalFrame": 1579,
+      "durationFrames": 74,
+      "volume": 0.56,
+      "source": "manual-brief",
+      "track": "cinematicSfx",
+      "spatial": {
+        "pan": 0,
+        "distance": 1,
+        "environment": "ancient-village"
+      }
+    },
+    {
+      "id": "s12-footstep-dirt-12-1",
+      "type": "footstep-dirt",
+      "sfxAssetId": "footstep-dirt",
+      "shotId": "s12",
+      "localFrame": 12,
+      "globalFrame": 1581,
+      "durationFrames": 9,
+      "volume": 0.65,
+      "source": "motion-contact",
+      "track": "foley",
+      "spatial": {
+        "pan": 0,
+        "distance": 1,
+        "environment": "ancient-village"
+      }
+    },
+    {
+      "id": "s12-footstep-dirt-36-2",
+      "type": "footstep-dirt",
+      "sfxAssetId": "footstep-dirt",
+      "shotId": "s12",
+      "localFrame": 36,
+      "globalFrame": 1605,
+      "durationFrames": 9,
+      "volume": 0.65,
+      "source": "motion-contact",
+      "track": "foley",
+      "spatial": {
+        "pan": 0,
+        "distance": 1,
+        "environment": "ancient-village"
+      }
+    },
+    {
+      "id": "s12-footstep-dirt-60-3",
+      "type": "footstep-dirt",
+      "sfxAssetId": "footstep-dirt",
+      "shotId": "s12",
+      "localFrame": 60,
+      "globalFrame": 1629,
+      "durationFrames": 9,
+      "volume": 0.65,
+      "source": "motion-contact",
+      "track": "foley",
+      "spatial": {
+        "pan": 0,
+        "distance": 1,
+        "environment": "ancient-village"
+      }
+    },
+    {
+      "id": "s12-footstep-dirt-84-4",
+      "type": "footstep-dirt",
+      "sfxAssetId": "footstep-dirt",
+      "shotId": "s12",
+      "localFrame": 84,
+      "globalFrame": 1653,
+      "durationFrames": 9,
+      "volume": 0.65,
+      "source": "motion-contact",
+      "track": "foley",
+      "spatial": {
+        "pan": 0,
+        "distance": 1,
+        "environment": "ancient-village"
+      }
+    },
+    {
+      "id": "s12-footstep-dirt-108-5",
+      "type": "footstep-dirt",
+      "sfxAssetId": "footstep-dirt",
+      "shotId": "s12",
+      "localFrame": 108,
+      "globalFrame": 1677,
+      "durationFrames": 9,
+      "volume": 0.65,
+      "source": "motion-contact",
+      "track": "foley",
+      "spatial": {
+        "pan": 0,
+        "distance": 1,
+        "environment": "ancient-village"
+      }
+    },
+    {
+      "id": "s12-footstep-dirt-132-6",
+      "type": "footstep-dirt",
+      "sfxAssetId": "footstep-dirt",
+      "shotId": "s12",
+      "localFrame": 132,
+      "globalFrame": 1701,
+      "durationFrames": 9,
+      "volume": 0.65,
+      "source": "motion-contact",
+      "track": "foley",
+      "spatial": {
+        "pan": 0,
+        "distance": 1,
+        "environment": "ancient-village"
+      }
+    }
+  ],
+  "ambienceSpans": [
+    {
+      "id": "ambience-1-forest-wind-ambience",
+      "assetId": "forest-wind-ambience",
+      "track": "ambience",
+      "chapterId": "ch1",
+      "globalStartFrame": 0,
+      "globalEndFrame": 270,
+      "volume": 0.35,
+      "fadeInFrames": 15,
+      "fadeOutFrames": 15
+    },
+    {
+      "id": "ambience-2-night-village-ambience",
+      "assetId": "night-village-ambience",
+      "track": "ambience",
+      "chapterId": "ch1",
+      "globalStartFrame": 270,
+      "globalEndFrame": 969,
+      "volume": 0.35,
+      "fadeInFrames": 15,
+      "fadeOutFrames": 15
+    },
+    {
+      "id": "ambience-3-inn-hearth-ambience",
+      "assetId": "inn-hearth-ambience",
+      "track": "ambience",
+      "chapterId": "ch2",
+      "globalStartFrame": 969,
+      "globalEndFrame": 1444,
+      "volume": 0.35,
+      "fadeInFrames": 15,
+      "fadeOutFrames": 15
+    },
+    {
+      "id": "ambience-4-night-village-ambience",
+      "assetId": "night-village-ambience",
+      "track": "ambience",
+      "chapterId": "ch3",
+      "globalStartFrame": 1444,
+      "globalEndFrame": 1888,
+      "volume": 0.35,
+      "fadeInFrames": 15,
+      "fadeOutFrames": 15
+    }
+  ],
+  "scoreSpans": [
+    {
+      "id": "score-1-mystery-intro-score",
+      "assetId": "mystery-intro-score",
+      "track": "score",
+      "chapterId": "ch1",
+      "globalStartFrame": 0,
+      "globalEndFrame": 582,
+      "volume": 0.42,
+      "fadeInFrames": 15,
+      "fadeOutFrames": 15
+    },
+    {
+      "id": "score-2-lantern-tension-score",
+      "assetId": "lantern-tension-score",
+      "track": "score",
+      "chapterId": "ch2",
+      "globalStartFrame": 572,
+      "globalEndFrame": 1134,
+      "volume": 0.42,
+      "fadeInFrames": 15,
+      "fadeOutFrames": 15
+    },
+    {
+      "id": "score-3-revelation-outro-score",
+      "assetId": "revelation-outro-score",
+      "track": "score",
+      "chapterId": "ch3",
+      "globalStartFrame": 1122,
+      "globalEndFrame": 1888,
+      "volume": 0.42,
+      "fadeInFrames": 15,
+      "fadeOutFrames": 15
+    }
+  ],
+  "ducking": {
+    "baseGain": 0.65,
+    "duckedGain": 0.25,
+    "attackFrames": 3,
+    "releaseFrames": 6
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "schemaVersion": "1.0",
+  "filmId": "lantern-village-pilot",
+  "title": "Ngôi làng không được thắp đèn sau nửa đêm",
+  "genre": "Bí ẩn dân gian / HD-2D Pixel Art",
+  "synopsis": "Một lữ khách bước vào ngôi làng cổ chìm trong sương mù lúc nửa đêm, bất chấp lời răn cấm thắp đèn để khám phá bí mật bị che giấu nhiều năm.",
+  "worldRules": [
+    "Sau tiếng trống canh ba, dân làng tắt mọi ngọn đèn ngoài hiên.",
+    "Ánh sáng ấm của đèn dầu và nến là tương phản chính giữa nền đêm xanh xám."
+  ],
+  "characterIdentities": [
+    {
+      "id": "traveler",
+      "displayName": "Lữ khách",
+      "archetype": "traveler",
+      "role": "Nhân vật chính khám phá bí ẩn",
+      "personality": "Điềm tĩnh, tò mò, kiên định",
+      "visualNotes": "Áo choàng xanh trầm, khăn vàng nhạt, có biến thể mũ trùm và đèn dầu cầm tay",
+      "voiceId": "voice-traveler",
+      "defaultVariant": {
+        "hair": "cropped",
+        "outfit": "cloak",
+        "accessory": "hood"
+      }
+    },
+    {
+      "id": "gatekeeper",
+      "displayName": "Người gác cổng",
+      "archetype": "gatekeeper",
+      "role": "Người giữ luật cũ nơi cổng làng",
+      "personality": "Lo âu, cảnh giác nhưng ẩn chứa day dứt",
+      "visualNotes": "Áo xám thép, mũ rộng vành, đứng bên cổng gỗ",
+      "voiceId": "voice-gatekeeper",
+      "defaultVariant": {
+        "hair": "silver",
+        "outfit": "vest",
+        "accessory": "hat"
+      }
+    },
+    {
+      "id": "villager",
+      "displayName": "Dân làng",
+      "archetype": "villager",
+      "role": "Nhân chứng âm thầm sau ô cửa",
+      "personality": "Rụt rè, e dè bóng tối",
+      "visualNotes": "Áo nâu đỏ mộc, khăn cổ",
+      "voiceId": "voice-villager",
+      "defaultVariant": {
+        "hair": "braid",
+        "outfit": "vest",
+        "accessory": "scarf"
+      }
+    },
+    {
+      "id": "mysterious",
+      "displayName": "Bóng người ngoài sương",
+      "archetype": "mysterious",
+      "role": "Người lạc đường trong màn sương cổ",
+      "personality": "Tĩnh lặng, chờ ánh sáng dẫn đường",
+      "visualNotes": "Áo choàng tím sẫm, mặt nạ sáng mờ trong đêm",
+      "voiceId": "narrator-vi-cinematic",
+      "defaultVariant": {
+        "outfit": "robe",
+        "accessory": "hood"
+      }
+    }
+  ],
+  "locations": [
+    {
+      "id": "misty-forest",
+      "backgroundId": "forest",
+      "name": "Rừng thông ngoài làng",
+      "description": "Con đường đất phủ cỏ ẩm và sương đêm dẫn vào thung lũng",
+      "defaultLighting": "night",
+      "ambienceId": "forest-wind-ambience",
+      "recurringProps": ["signpost", "foliage-rock"]
+    },
+    {
+      "id": "ancient-village-lane",
+      "backgroundId": "ancient-village",
+      "name": "Đường làng cổ",
+      "description": "Những mái nhà gỗ im lìm hai bên lối đá sỏi",
+      "defaultLighting": "lantern",
+      "ambienceId": "night-village-ambience",
+      "recurringProps": ["lantern", "signpost", "barrel", "wooden-door"]
+    },
+    {
+      "id": "village-inn",
+      "backgroundId": "inn",
+      "name": "Quán trọ cổ",
+      "description": "Không gian gỗ ấm ánh nến với bàn ghi chép và ô cửa sổ nhìn ra đêm",
+      "defaultLighting": "candlelight",
+      "ambienceId": "inn-hearth-ambience",
+      "recurringProps": ["wooden-door", "table-chair", "book", "window", "lantern"]
+    },
+    {
+      "id": "shrine-ruins",
+      "backgroundId": "ancient-ruins",
+      "name": "Di tích đá cổ",
+      "description": "Bệ đá rêu phong nơi cất giữ chiếc rương kỷ vật",
+      "defaultLighting": "candlelight",
+      "ambienceId": "night-village-ambience",
+      "recurringProps": ["chest", "key"]
+    }
+  ],
+  "artDirection": {
+    "stylePackId": "cinematic-pixel-v1",
+    "cameraPhilosophy": "Góc máy 3/4 tiểu cảnh có chiều sâu, ưu tiên tracking, insert và reveal phục vụ mạch kể chuyện",
+    "pixelGrammar": "Sprite pixel NearestFilter trong diorama 3D có sương mù và nguồn sáng điểm thực tế"
+  },
+  "colorScript": [
+    {
+      "chapterId": "ch1",
+      "dominantHex": "#101927",
+      "accentHex": "#90ACF6",
+      "lightingMood": "night",
+      "emotionalTone": "Lạnh lẽo, bí ẩn, dè chừng"
+    },
+    {
+      "chapterId": "ch2",
+      "dominantHex": "#1C2840",
+      "accentHex": "#FFBA6A",
+      "lightingMood": "lantern",
+      "emotionalTone": "Căng thẳng tăng dần, ánh sáng ấm đối lập bóng tối"
+    },
+    {
+      "chapterId": "ch3",
+      "dominantHex": "#302332",
+      "accentHex": "#FFD166",
+      "lightingMood": "candlelight",
+      "emotionalTone": "Hé mở sự thật, ấm áp và giải tỏa"
+    }
+  ],
+  "narrativeArcs": [
+    "Khởi đầu bí ẩn nơi rừng sương và lời cảnh báo trước cổng làng",
+    "Lữ khách châm đèn phá luật, đối mặt nỗi sợ ẩn giấu trong đêm",
+    "Mở cánh cửa quán trọ, đọc ký sự cũ và thắp lại ánh đèn dẫn lối"
+  ],
+  "emotionalBeats": ["Tò mò", "Cảnh giác", "Xung đột nội tâm", "Khám phá", "Ấm áp"],
+  "continuityRules": [
+    "Lữ khách chỉ cầm đèn sau phân cảnh nhặt và thắp đèn s05.",
+    "Cánh cửa gỗ ở s08 mở ra khi lữ khách chạm đúng tay nắm.",
+    "Nhạc nền chuyển mượt qua 3 chương bằng stem riêng thay vì lặp một đoạn ngắn."
+  ],
+  "audioMotifs": {
+    "narratorVoiceId": "narrator-vi-cinematic",
+    "leitmotifs": ["mystery-intro-score", "lantern-tension-score", "revelation-outro-score"],
+    "silenceUsageRule": "Dành các nhịp lặng không lời dẫn ở s01, s07 và s13 để tiếng gió, bước chân và ánh đèn dẫn cảm xúc."
+  }
+}
