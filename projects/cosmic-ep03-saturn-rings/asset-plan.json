@@ -11,8 +11,23 @@
     "timeline-sweep"
   ],
   "newTemplatesRequired": [],
-  "reusedVisualAssets": ["cosmic-explainer-v1", "cosmic-vector-v1", "cosmic-probe", "deep-space", "solar-orbit", "gravity-grid"],
+  "reusedVisualAssets": [
+    "cosmic-explainer-v1",
+    "cosmic-probe",
+    "deep-space",
+    "gravity-grid",
+    "solar-orbit"
+  ],
   "newVisualAssetsRequired": [],
-  "reusedAudioAssets": ["narrator-vi-explainer", "deep-space-bed", "cosmic-curiosity-bed", "cosmic-whoosh", "cosmic-pop", "cosmic-impact-soft", "cosmic-orbit-chime", "cosmic-scale-ping"],
+  "reusedAudioAssets": [
+    "narrator-vi-explainer",
+    "deep-space-bed",
+    "cosmic-curiosity-bed",
+    "cosmic-whoosh",
+    "cosmic-pop",
+    "cosmic-impact-soft",
+    "cosmic-orbit-chime",
+    "cosmic-scale-ping"
+  ],
   "newAudioAssetsRequired": []
 }

@@ -1,0 +1,95 @@
+1
+00:00:00,107 --> 00:00:02,927
+Giả sử bạn rơi tự do
+vào một hố đen cô lập,
+
+2
+00:00:02,967 --> 00:00:05,907
+bỏ qua đĩa bồi tụ nóng rực,
+đồng hồ của bạn và người đứng
+
+3
+00:00:05,907 --> 00:00:07,247
+xa sẽ chạy khác hẳn nhau.
+
+4
+00:00:07,374 --> 00:00:09,494
+Hố đen nén khối lượng
+khổng lồ vào vùng cực nhỏ,
+
+5
+00:00:09,814 --> 00:00:11,854
+làm không-thời gian quanh
+nó bị bẻ cong dữ dội.
+
+6
+00:00:12,174 --> 00:00:14,374
+Chân trời sự kiện
+không phải bề mặt rắn,
+
+7
+00:00:14,454 --> 00:00:17,134
+nhưng vượt qua ranh giới một
+chiều này thì ngay cả ánh sáng
+
+8
+00:00:17,134 --> 00:00:18,134
+cũng không thoát ra được.
+
+9
+00:00:18,240 --> 00:00:21,080
+Người nhìn từ xa sẽ thấy đồng
+hồ của bạn chậm dần rồi mờ đi
+
+10
+00:00:21,080 --> 00:00:23,980
+sát ranh giới ấy, trong khi
+bạn vẫn thấy thời gian trôi
+
+11
+00:00:23,980 --> 00:00:24,460
+bình thường.
+
+12
+00:00:24,774 --> 00:00:27,974
+Cùng lúc đó, phía gần hố đen
+chịu lực hút mạnh hơn phần xa
+
+13
+00:00:27,974 --> 00:00:31,014
+hơn, kéo giãn cơ thể hay
+tàu thăm dò theo chiều rơi.
+
+14
+00:00:31,140 --> 00:00:34,160
+Ở hố đen khối lượng sao, lực
+thủy triều xé rách bạn trước
+
+15
+00:00:34,160 --> 00:00:37,040
+chân trời; còn hố đen siêu
+khối lượng cho phép lọt qua
+
+16
+00:00:37,040 --> 00:00:39,060
+trước khi bị kéo
+giãn sâu bên trong.
+
+17
+00:00:39,167 --> 00:00:41,327
+Vậy trong mô hình
+rơi tự do lý tưởng,
+
+18
+00:00:41,367 --> 00:00:43,007
+rơi vào hố đen là
+hành trình một chiều,
+
+19
+00:00:43,507 --> 00:00:45,767
+và khối lượng hố đen quyết
+định nơi lực thủy triều phá
+
+20
+00:00:45,767 --> 00:00:46,387
+hủy vật thể.

@@ -11,8 +11,23 @@
     "scale-compare"
   ],
   "newTemplatesRequired": [],
-  "reusedVisualAssets": ["cosmic-explainer-v1", "cosmic-vector-v1", "cosmic-probe", "deep-space", "solar-orbit", "planetary-scale"],
+  "reusedVisualAssets": [
+    "cosmic-explainer-v1",
+    "cosmic-probe",
+    "deep-space",
+    "solar-orbit",
+    "planetary-scale"
+  ],
   "newVisualAssetsRequired": [],
-  "reusedAudioAssets": ["narrator-vi-explainer", "deep-space-bed", "cosmic-curiosity-bed", "cosmic-whoosh", "cosmic-orbit-chime", "cosmic-pop", "cosmic-impact-soft", "cosmic-scale-ping"],
+  "reusedAudioAssets": [
+    "narrator-vi-explainer",
+    "deep-space-bed",
+    "cosmic-curiosity-bed",
+    "cosmic-whoosh",
+    "cosmic-orbit-chime",
+    "cosmic-pop",
+    "cosmic-impact-soft",
+    "cosmic-scale-ping"
+  ],
   "newAudioAssetsRequired": []
 }

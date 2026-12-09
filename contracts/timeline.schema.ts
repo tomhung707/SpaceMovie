@@ -6,6 +6,7 @@ import {
   SfxCueSchema,
   TimingSourceSchema,
 } from './audio.schema.ts';
+import { MotionSceneSpecSchema, MotionTimelineSpecSchema } from './motion.schema.ts';
 import {
   CameraPresetSchema,
   CaptionModeSchema,
@@ -98,6 +99,7 @@ export const CompiledShotSchema = z.object({
   camera: CameraPresetSchema,
   editing: ShotEditingSpecSchema.optional(),
   cosmicScene: CosmicSceneSpecSchema.optional(),
+  motionScene: MotionSceneSpecSchema.optional(),
   seed: z.number().int(),
   captions: z.array(CompiledCaptionTokenSchema),
   contactEvents: z.array(ContactEventSchema),
@@ -122,6 +124,7 @@ export const CompiledTimelineSchema = z
     qualityProfile: QualityProfileSchema.optional(),
     showProgressBar: z.boolean().optional(),
     showTitleBanner: z.boolean().optional(),
+    motionTimeline: MotionTimelineSpecSchema.optional(),
     shots: z.array(CompiledShotSchema).min(1),
     voSpans: z.array(VoSpanSchema),
     sfxCues: z.array(SfxCueSchema),

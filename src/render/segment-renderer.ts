@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { QualityProfile } from '../../contracts/brief.schema.ts';
+import { MOTION_RUNTIME_VERSION } from '../../contracts/motion.schema.ts';
 import type { VisualRegistry } from '../../contracts/registry.schema.ts';
 import {
   RenderManifestSchema,
@@ -38,13 +39,27 @@ export function planRenderSegments(
     maxHardCutShotsPerGroup?: number;
   },
 ): PlannedSegment[] {
-  const engineVersion = options.engineVersion ?? RENDER_ENGINE_VERSION;
+  const usesMotionEngine =
+    Boolean(timeline.motionTimeline) ||
+    timeline.shots.some((s) => Boolean(s.motionScene)) ||
+    timeline.style === 'cosmic-motion-v1';
+  const defaultEngine = usesMotionEngine
+    ? `${RENDER_ENGINE_VERSION}+${timeline.motionTimeline?.runtimeVersion ?? MOTION_RUNTIME_VERSION}`
+    : RENDER_ENGINE_VERSION;
+  const engineVersion = options.engineVersion ?? defaultEngine;
   const maxShots = options.maxHardCutShotsPerGroup ?? 3;
 
-  // Step 1: group any shots bonded by overlap > 0 into atomic overlap chains.
+  // Step 1: group any shots bonded by overlap > 0 OR shared motion sceneGroupId into atomic chains
+  // so camera choreography never resets across segment boundaries.
   const atomicGroups: CompiledShot[][] = [];
   for (const shot of timeline.shots) {
-    if (atomicGroups.length === 0 || shot.transitionIn.overlapFrames === 0) {
+    const prevGroup = atomicGroups[atomicGroups.length - 1];
+    const prevLast = prevGroup?.[prevGroup.length - 1];
+    const sameSceneGroup = Boolean(
+      prevLast?.motionScene?.sceneGroupId &&
+        prevLast.motionScene.sceneGroupId === shot.motionScene?.sceneGroupId,
+    );
+    if (atomicGroups.length === 0 || (shot.transitionIn.overlapFrames === 0 && !sameSceneGroup)) {
       atomicGroups.push([shot]);
     } else {
       atomicGroups[atomicGroups.length - 1].push(shot);
@@ -108,6 +123,7 @@ export function planRenderSegments(
       vfx: sh.vfx ?? [],
       camera: sh.camera,
       cosmicScene: sh.cosmicScene ?? null,
+      motionScene: sh.motionScene ?? null,
       seed: sh.seed,
       captions: sh.captions,
     }));
@@ -121,6 +137,7 @@ export function planRenderSegments(
       style: timeline.style,
       captionMode: timeline.captionMode ?? 'cinematic',
       captionStyle: timeline.captionStyle,
+      motionTimeline: timeline.motionTimeline ?? null,
       assetVersions,
       shots: normalizedShots,
     });

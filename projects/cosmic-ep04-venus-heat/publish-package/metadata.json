@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-ep04-venus-heat",
+  "title": "Tại sao Sao Kim nóng hơn Sao Thủy?",
+  "language": "vi",
+  "format": "youtube-shorts-9x16",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationSec": 40.83,
+  "hashtags": [
+    "#kienthucvutru",
+    "#khoahoc",
+    "#thienvan",
+    "#shorts",
+    "#saokim",
+    "#saothuy",
+    "#mattroi"
+  ],
+  "description": "Tại sao Sao Kim nóng hơn Sao Thủy?\n\nSao Thủy ở gần Mặt Trời hơn, nhưng tại sao Sao Kim mới là hành tinh nóng nhất Hệ Mặt Trời?\n\nNguồn tham khảo khoa học:\n- NASA Science — Venus Facts: https://science.nasa.gov/venus/facts/\n- NASA Science — Mercury Facts: https://science.nasa.gov/mercury/facts/\n\n#kienthucvutru #khoahoc #thienvan #shorts #saokim #saothuy #mattroi",
+  "sources": [
+    {
+      "id": "SRC-NASA-VENUS",
+      "publisher": "NASA Science",
+      "title": "Venus Facts",
+      "url": "https://science.nasa.gov/venus/facts/"
+    },
+    {
+      "id": "SRC-NASA-MERCURY",
+      "publisher": "NASA Science",
+      "title": "Mercury Facts",
+      "url": "https://science.nasa.gov/mercury/facts/"
+    }
+  ],
+  "creditsAndLicenses": {
+    "stylePack": {
+      "id": "cosmic-explainer-v1",
+      "license": "ORIGINAL-INTERNAL",
+      "source": "animation-studio-original:phase8a-reference-study"
+    },
+    "voice": [
+      "narrator-vi-explainer"
+    ],
+    "audioAssets": [
+      {
+        "id": "deep-space-bed",
+        "license": "ORIGINAL-INTERNAL",
+        "origin": "scripts/audio/make_cosmic_assets.py"
+      },
+      {
+        "id": "cosmic-curiosity-bed",
+        "license": "ORIGINAL-INTERNAL",
+        "origin": "scripts/audio/make_cosmic_assets.py"
+      },
+      {
+        "id": "cosmic-whoosh",
+        "license": "ORIGINAL-INTERNAL",
+        "origin": "scripts/audio/make_cosmic_assets.py"
+      },
+      {
+        "id": "cosmic-orbit-chime",
+        "license": "ORIGINAL-INTERNAL",
+        "origin": "scripts/audio/make_cosmic_assets.py"
+      },
+      {
+        "id": "cosmic-pop",
+        "license": "ORIGINAL-INTERNAL",
+        "origin": "scripts/audio/make_cosmic_assets.py"
+      },
+      {
+        "id": "cosmic-impact-soft",
+        "license": "ORIGINAL-INTERNAL",
+        "origin": "scripts/audio/make_cosmic_assets.py"
+      },
+      {
+        "id": "cosmic-scale-ping",
+        "license": "ORIGINAL-INTERNAL",
+        "origin": "scripts/audio/make_cosmic_assets.py"
+      }
+    ]
+  },
+  "files": {
+    "subtitlesSrt": "projects/cosmic-ep04-venus-heat/publish-package/subtitles.srt",
+    "descriptionTxt": "projects/cosmic-ep04-venus-heat/publish-package/description.txt",
+    "creditsMd": "projects/cosmic-ep04-venus-heat/publish-package/credits-and-licenses.md",
+    "masterVideo": null
+  },
+  "autoUpload": false,
+  "humanApprovalStatus": "pending",
+  "masterRenderApproved": false
+}

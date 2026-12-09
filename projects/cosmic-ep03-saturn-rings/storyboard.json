@@ -1,0 +1,1533 @@
+{
+  "schemaVersion": "2.0",
+  "briefId": "cosmic-ep03-saturn-rings",
+  "title": "Tại sao Sao Thổ lại có vành đai?",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "seed": 903,
+  "style": "cosmic-explainer-v1",
+  "timingSource": "aligned-vo",
+  "captionStyle": {
+    "fontFamily": "Segoe UI, Arial, sans-serif",
+    "fontSize": 54,
+    "color": "#FFF6E8",
+    "highlight": "#F5A623",
+    "outline": "#070B1E",
+    "outlineWidth": 8,
+    "lineSpacing": 1.24,
+    "maxLines": 2,
+    "safeZone": "mobile-9x16"
+  },
+  "captionMode": "karaoke",
+  "showProgressBar": true,
+  "showTitleBanner": false,
+  "shots": [
+    {
+      "id": "s01_hook",
+      "index": 0,
+      "chapterId": "ch01_hook",
+      "chapterTitle": "Bí mật vành đai Sao Thổ",
+      "narrativePurpose": "Hook challenging the solid-disk illusion of Saturn's rings",
+      "durationFrames": 180,
+      "durationSource": "audio-vo",
+      "padStartFrames": 2,
+      "padEndFrames": 4,
+      "background": "deep-space",
+      "character": "cosmic-probe",
+      "motion": "pulse-callout",
+      "expression": "surprised",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [
+          {
+            "id": "cosmic-whoosh",
+            "frame": 2,
+            "volume": 0.54
+          }
+        ]
+      },
+      "camera": "push",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "cosmicScene": {
+        "template": "starfield-hook",
+        "layout": "full-bleed-hero",
+        "headline": "VÀNH ĐAI SAO THỔ LÀ GÌ?",
+        "sublabel": "Không phải đĩa đặc liền khối",
+        "notToScaleLabel": "Minh họa không theo tỉ lệ",
+        "continuity": {
+          "persistBodyId": "saturn",
+          "transitionMotion": "zoom-in",
+          "focusTarget": "saturn"
+        },
+        "claimIds": [
+          "SR-01"
+        ],
+        "bodies": [
+          {
+            "id": "saturn",
+            "label": "Sao Thổ",
+            "kind": "ringed-planet",
+            "color": "#F5A623",
+            "radiusPct": 30
+          }
+        ],
+        "calloutBadge": "Hàng tỷ mảnh băng đá",
+        "showGuideProbe": false
+      },
+      "dialogueText": "Nhìn từ xa vành đai Sao Thổ trông như một chiếc đĩa đặc, nhưng nếu bay sát lại, nó hoàn toàn rỗng giữa các mảnh.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "voPath": "audio/vo/a8d499baef33dfb342c7d00c7f4d0eb5d53055da4b558104744485d3f87218ca.wav",
+      "voSourceStartMs": 20,
+      "voSourceEndMs": 5820,
+      "editing": {
+        "leadInMs": 80,
+        "tailOutMs": 140,
+        "trimVoSilence": true,
+        "cameraMotif": "establish"
+      },
+      "captions": [
+        {
+          "text": " Nhìn",
+          "startMs": 107,
+          "endMs": 167,
+          "timestampMs": 107,
+          "confidence": 0.3591888052178547
+        },
+        {
+          "text": " từ xa",
+          "startMs": 167,
+          "endMs": 567,
+          "timestampMs": 167,
+          "confidence": 0.05572975019246466
+        },
+        {
+          "text": " vành đai",
+          "startMs": 567,
+          "endMs": 927,
+          "timestampMs": 567,
+          "confidence": 0.1215635146945715
+        },
+        {
+          "text": " Sao",
+          "startMs": 927,
+          "endMs": 1147,
+          "timestampMs": 927,
+          "confidence": 0.24587771750520915
+        },
+        {
+          "text": " Thổ",
+          "startMs": 1147,
+          "endMs": 1347,
+          "timestampMs": 1147,
+          "confidence": 0.6567840576171875
+        },
+        {
+          "text": " trông",
+          "startMs": 1347,
+          "endMs": 1667,
+          "timestampMs": 1347,
+          "confidence": 0.15171597348626165
+        },
+        {
+          "text": " như",
+          "startMs": 1667,
+          "endMs": 1767,
+          "timestampMs": 1667,
+          "confidence": 0.9400144219398499
+        },
+        {
+          "text": " một",
+          "startMs": 1767,
+          "endMs": 1947,
+          "timestampMs": 1767,
+          "confidence": 0.8926314115524292
+        },
+        {
+          "text": " chiếc",
+          "startMs": 2027,
+          "endMs": 2207,
+          "timestampMs": 2027,
+          "confidence": 0.7187636693318685
+        },
+        {
+          "text": " đĩa",
+          "startMs": 2227,
+          "endMs": 2387,
+          "timestampMs": 2227,
+          "confidence": 0.5108075526853403
+        },
+        {
+          "text": " đặc,",
+          "startMs": 2387,
+          "endMs": 2887,
+          "timestampMs": 2387,
+          "confidence": 0.5311330556869507
+        },
+        {
+          "text": " nhưng",
+          "startMs": 2947,
+          "endMs": 3007,
+          "timestampMs": 2947,
+          "confidence": 0.7263469099998474
+        },
+        {
+          "text": " nếu",
+          "startMs": 3007,
+          "endMs": 3247,
+          "timestampMs": 3007,
+          "confidence": 0.7917352914810181
+        },
+        {
+          "text": " bay sát",
+          "startMs": 3247,
+          "endMs": 3667,
+          "timestampMs": 3247,
+          "confidence": 0.07617200165987015
+        },
+        {
+          "text": " lại,",
+          "startMs": 3667,
+          "endMs": 3807,
+          "timestampMs": 3667,
+          "confidence": 0.8006117939949036
+        },
+        {
+          "text": " nó hoàn",
+          "startMs": 4387,
+          "endMs": 4667,
+          "timestampMs": 4387,
+          "confidence": 0.5098199248313904
+        },
+        {
+          "text": " toàn",
+          "startMs": 4667,
+          "endMs": 4927,
+          "timestampMs": 4667,
+          "confidence": 0.27913566437443177
+        },
+        {
+          "text": " rỗng",
+          "startMs": 4927,
+          "endMs": 5267,
+          "timestampMs": 4927,
+          "confidence": 0.29233151984711486
+        },
+        {
+          "text": " giữa",
+          "startMs": 5267,
+          "endMs": 5427,
+          "timestampMs": 5267,
+          "confidence": 0.8921130299568176
+        },
+        {
+          "text": " các",
+          "startMs": 5427,
+          "endMs": 5527,
+          "timestampMs": 5427,
+          "confidence": 0.8934818506240845
+        },
+        {
+          "text": " mảnh.",
+          "startMs": 5527,
+          "endMs": 5807,
+          "timestampMs": 5527,
+          "confidence": 0.46605508495122194
+        }
+      ],
+      "manualEvents": []
+    },
+    {
+      "id": "s02_composition",
+      "index": 1,
+      "chapterId": "ch01_hook",
+      "narrativePurpose": "Depict billions of separate orbiting ice and rock grains rather than a solid ring",
+      "durationFrames": 200,
+      "durationSource": "audio-vo",
+      "padStartFrames": 2,
+      "padEndFrames": 4,
+      "background": "deep-space",
+      "character": "cosmic-probe",
+      "motion": "orbit",
+      "expression": "focused",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [
+          {
+            "id": "cosmic-pop",
+            "frame": 6,
+            "volume": 0.55
+          }
+        ]
+      },
+      "camera": "static",
+      "transitionIn": {
+        "type": "fade",
+        "overlapFrames": 6
+      },
+      "cosmicScene": {
+        "template": "particle-field",
+        "layout": "immersive-diagram",
+        "headline": "HÀNG TỶ HẠT BĂNG RỜI RẠC",
+        "sublabel": "Từ hạt bụi siêu mịn đến khối băng lớn cỡ ngôi nhà",
+        "notToScaleLabel": "Minh họa không theo tỉ lệ",
+        "continuity": {
+          "persistBodyId": "saturn",
+          "transitionMotion": "morph",
+          "focusTarget": "saturn"
+        },
+        "claimIds": [
+          "SR-01"
+        ],
+        "bodies": [
+          {
+            "id": "saturn",
+            "label": "Sao Thổ",
+            "kind": "ringed-planet",
+            "color": "#F5A623",
+            "radiusPct": 20
+          },
+          {
+            "id": "boulder",
+            "label": "Khối băng lớn",
+            "kind": "moon",
+            "color": "#CBD5E1",
+            "radiusPct": 8
+          },
+          {
+            "id": "grain",
+            "label": "Hạt băng mịn",
+            "kind": "comet",
+            "color": "#4CC9F0",
+            "radiusPct": 6
+          }
+        ],
+        "visualParams": {
+          "particleCount": 110,
+          "bandInnerPct": 38,
+          "bandOuterPct": 78
+        },
+        "calloutBadge": "Quay độc lập quanh xích đạo",
+        "showGuideProbe": false
+      },
+      "dialogueText": "Vành đai này thực chất gồm hàng tỷ hạt băng và mảnh đá quay độc lập quanh hành tinh, từ hạt bụi mịn tới khối lớn cỡ ngôi nhà.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "voPath": "audio/vo/01ca66c4dfc0c604994c2ce37a4a2db255f9ec3410001ce74865bf2eac9acffa.wav",
+      "voSourceStartMs": 0,
+      "voSourceEndMs": 6440,
+      "editing": {
+        "leadInMs": 80,
+        "tailOutMs": 140,
+        "trimVoSilence": true
+      },
+      "captions": [
+        {
+          "text": " Vành đai",
+          "startMs": 107,
+          "endMs": 407,
+          "timestampMs": 107,
+          "confidence": 0.056133268401026726
+        },
+        {
+          "text": " này",
+          "startMs": 407,
+          "endMs": 527,
+          "timestampMs": 407,
+          "confidence": 0.9712340831756592
+        },
+        {
+          "text": " thực chất",
+          "startMs": 527,
+          "endMs": 967,
+          "timestampMs": 527,
+          "confidence": 0.07506342158497621
+        },
+        {
+          "text": " gồm",
+          "startMs": 1167,
+          "endMs": 1387,
+          "timestampMs": 1167,
+          "confidence": 0.6959963863094648
+        },
+        {
+          "text": " hàng",
+          "startMs": 1387,
+          "endMs": 1547,
+          "timestampMs": 1387,
+          "confidence": 0.9515505433082581
+        },
+        {
+          "text": " tỷ hạt",
+          "startMs": 1547,
+          "endMs": 1987,
+          "timestampMs": 1547,
+          "confidence": 0.12955312071699154
+        },
+        {
+          "text": " băng",
+          "startMs": 2027,
+          "endMs": 2207,
+          "timestampMs": 2027,
+          "confidence": 0.4935822766274214
+        },
+        {
+          "text": " và",
+          "startMs": 2387,
+          "endMs": 2487,
+          "timestampMs": 2387,
+          "confidence": 0.9539748430252075
+        },
+        {
+          "text": " mảnh",
+          "startMs": 2487,
+          "endMs": 2707,
+          "timestampMs": 2487,
+          "confidence": 0.6489503532648087
+        },
+        {
+          "text": " đá",
+          "startMs": 2707,
+          "endMs": 2887,
+          "timestampMs": 2707,
+          "confidence": 0.5623479336500168
+        },
+        {
+          "text": " quay",
+          "startMs": 3007,
+          "endMs": 3107,
+          "timestampMs": 3007,
+          "confidence": 0.8041723668575287
+        },
+        {
+          "text": " độc",
+          "startMs": 3247,
+          "endMs": 3347,
+          "timestampMs": 3247,
+          "confidence": 0.9101599156856537
+        },
+        {
+          "text": " lập",
+          "startMs": 3347,
+          "endMs": 3447,
+          "timestampMs": 3347,
+          "confidence": 0.9632645547389984
+        },
+        {
+          "text": " quanh",
+          "startMs": 3447,
+          "endMs": 3827,
+          "timestampMs": 3447,
+          "confidence": 0.41307148337364197
+        },
+        {
+          "text": " hành",
+          "startMs": 3827,
+          "endMs": 3867,
+          "timestampMs": 3827,
+          "confidence": 0.8878960013389587
+        },
+        {
+          "text": " tinh,",
+          "startMs": 3867,
+          "endMs": 4547,
+          "timestampMs": 3867,
+          "confidence": 0.28641599473454943
+        },
+        {
+          "text": " từ hạt",
+          "startMs": 4547,
+          "endMs": 4787,
+          "timestampMs": 4547,
+          "confidence": 0.14631725308693908
+        },
+        {
+          "text": " bụi",
+          "startMs": 4827,
+          "endMs": 4967,
+          "timestampMs": 4827,
+          "confidence": 0.796928326288859
+        },
+        {
+          "text": " mịn",
+          "startMs": 4967,
+          "endMs": 5227,
+          "timestampMs": 4967,
+          "confidence": 0.6062982479731241
+        },
+        {
+          "text": " tới khối",
+          "startMs": 5267,
+          "endMs": 5587,
+          "timestampMs": 5267,
+          "confidence": 0.010499443542206185
+        },
+        {
+          "text": " lớn",
+          "startMs": 5587,
+          "endMs": 5827,
+          "timestampMs": 5587,
+          "confidence": 0.8019988536834717
+        },
+        {
+          "text": " cỡ",
+          "startMs": 5827,
+          "endMs": 5987,
+          "timestampMs": 5827,
+          "confidence": 0.15226907096803188
+        },
+        {
+          "text": " ngôi",
+          "startMs": 5987,
+          "endMs": 6227,
+          "timestampMs": 5987,
+          "confidence": 0.7927137613296509
+        },
+        {
+          "text": " nhà.",
+          "startMs": 6227,
+          "endMs": 6447,
+          "timestampMs": 6227,
+          "confidence": 0.8952673971652985
+        }
+      ],
+      "manualEvents": []
+    },
+    {
+      "id": "s03_tidal_breakup",
+      "index": 2,
+      "chapterId": "ch02_origin",
+      "narrativePurpose": "Frame ring origin cautiously as a hypothesis of tidal breakup when icy bodies approach Saturn",
+      "durationFrames": 227,
+      "durationSource": "audio-vo",
+      "padStartFrames": 2,
+      "padEndFrames": 4,
+      "background": "gravity-grid",
+      "character": "cosmic-probe",
+      "motion": "trajectory",
+      "expression": "surprised",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [
+          {
+            "id": "cosmic-impact-soft",
+            "frame": 18,
+            "volume": 0.58
+          }
+        ]
+      },
+      "camera": "static",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "cosmicScene": {
+        "template": "tidal-deformation",
+        "layout": "vertical-flow",
+        "headline": "GIẢ THUYẾT XÉ THỦY TRIỀU",
+        "sublabel": "Sao chổi hay mặt trăng băng vỡ vụn gần giới hạn hấp dẫn",
+        "notToScaleLabel": "Minh họa không theo tỉ lệ",
+        "continuity": {
+          "persistBodyId": "saturn",
+          "transitionMotion": "zoom-out",
+          "focusTarget": "icy-moon"
+        },
+        "claimIds": [
+          "SR-02"
+        ],
+        "bodies": [
+          {
+            "id": "saturn",
+            "label": "Sao Thổ",
+            "kind": "ringed-planet",
+            "color": "#F5A623",
+            "radiusPct": 22
+          },
+          {
+            "id": "icy-moon",
+            "label": "Thiên thể băng vỡ vụn",
+            "kind": "moon",
+            "color": "#4CC9F0",
+            "radiusPct": 13
+          }
+        ],
+        "visualParams": {
+          "stretchFactor": 2,
+          "nearForceLabel": "Lực thủy triều kéo mạnh hơn",
+          "farForceLabel": "Phần ngoài bị giữ lại",
+          "shatterIntoFragments": true
+        },
+        "calloutBadge": "Giả thuyết nguồn gốc",
+        "showGuideProbe": false
+      },
+      "dialogueText": "Một giả thuyết phổ biến cho rằng khi sao chổi, tiểu hành tinh hoặc mặt trăng băng tiến quá gần, lực thủy triều của Sao Thổ đã xé vụn chúng.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "voPath": "audio/vo/f6d9814b90c29109dff97e2e94fc794585f420978da3914217831bc72cb8a428.wav",
+      "voSourceStartMs": 20,
+      "voSourceEndMs": 7380,
+      "editing": {
+        "leadInMs": 80,
+        "tailOutMs": 140,
+        "trimVoSilence": true
+      },
+      "captions": [
+        {
+          "text": " Một",
+          "startMs": 107,
+          "endMs": 227,
+          "timestampMs": 107,
+          "confidence": 0.5058622686192393
+        },
+        {
+          "text": " giả",
+          "startMs": 227,
+          "endMs": 387,
+          "timestampMs": 227,
+          "confidence": 0.7850380539894104
+        },
+        {
+          "text": " thuyết",
+          "startMs": 447,
+          "endMs": 627,
+          "timestampMs": 447,
+          "confidence": 0.3021137552605069
+        },
+        {
+          "text": " phổ",
+          "startMs": 707,
+          "endMs": 847,
+          "timestampMs": 707,
+          "confidence": 0.7401609420776367
+        },
+        {
+          "text": " biến",
+          "startMs": 847,
+          "endMs": 1027,
+          "timestampMs": 847,
+          "confidence": 0.9370690286159515
+        },
+        {
+          "text": " cho",
+          "startMs": 1027,
+          "endMs": 1167,
+          "timestampMs": 1027,
+          "confidence": 0.822992205619812
+        },
+        {
+          "text": " rằng",
+          "startMs": 1167,
+          "endMs": 1387,
+          "timestampMs": 1167,
+          "confidence": 0.5613753795623779
+        },
+        {
+          "text": " khi",
+          "startMs": 1387,
+          "endMs": 1747,
+          "timestampMs": 1387,
+          "confidence": 0.8716591596603394
+        },
+        {
+          "text": " sao chổi,",
+          "startMs": 1747,
+          "endMs": 2647,
+          "timestampMs": 1747,
+          "confidence": 0.06580571085214615
+        },
+        {
+          "text": " tiểu hành",
+          "startMs": 2687,
+          "endMs": 2927,
+          "timestampMs": 2687,
+          "confidence": 0.1041264211720166
+        },
+        {
+          "text": " tinh",
+          "startMs": 2927,
+          "endMs": 3187,
+          "timestampMs": 2927,
+          "confidence": 0.26247858783608535
+        },
+        {
+          "text": " hoặc",
+          "startMs": 3187,
+          "endMs": 3487,
+          "timestampMs": 3187,
+          "confidence": 0.8985428214073181
+        },
+        {
+          "text": " mặt",
+          "startMs": 3527,
+          "endMs": 3647,
+          "timestampMs": 3527,
+          "confidence": 0.9132546782493591
+        },
+        {
+          "text": " trăng băng",
+          "startMs": 3747,
+          "endMs": 4087,
+          "timestampMs": 3747,
+          "confidence": 0.031881473080526725
+        },
+        {
+          "text": " tiến",
+          "startMs": 4087,
+          "endMs": 4287,
+          "timestampMs": 4087,
+          "confidence": 0.21039618511470812
+        },
+        {
+          "text": " quá",
+          "startMs": 4387,
+          "endMs": 4507,
+          "timestampMs": 4387,
+          "confidence": 0.8577526211738586
+        },
+        {
+          "text": " gần,",
+          "startMs": 4507,
+          "endMs": 5287,
+          "timestampMs": 4507,
+          "confidence": 0.8655754923820496
+        },
+        {
+          "text": " lực",
+          "startMs": 5287,
+          "endMs": 5447,
+          "timestampMs": 5287,
+          "confidence": 0.8024671673774719
+        },
+        {
+          "text": " thủy",
+          "startMs": 5507,
+          "endMs": 5627,
+          "timestampMs": 5507,
+          "confidence": 0.38232608072576113
+        },
+        {
+          "text": " triều của",
+          "startMs": 5627,
+          "endMs": 5987,
+          "timestampMs": 5627,
+          "confidence": 0.014480577665381134
+        },
+        {
+          "text": " Sao",
+          "startMs": 6087,
+          "endMs": 6207,
+          "timestampMs": 6087,
+          "confidence": 0.46345455944538116
+        },
+        {
+          "text": " Thổ",
+          "startMs": 6207,
+          "endMs": 6407,
+          "timestampMs": 6207,
+          "confidence": 0.8457817733287811
+        },
+        {
+          "text": " đã",
+          "startMs": 6407,
+          "endMs": 6607,
+          "timestampMs": 6407,
+          "confidence": 0.9940600991249084
+        },
+        {
+          "text": " xé",
+          "startMs": 6607,
+          "endMs": 6807,
+          "timestampMs": 6607,
+          "confidence": 0.17062351014465094
+        },
+        {
+          "text": " vụn",
+          "startMs": 6807,
+          "endMs": 7067,
+          "timestampMs": 6807,
+          "confidence": 0.825298031171163
+        },
+        {
+          "text": " chúng.",
+          "startMs": 7067,
+          "endMs": 7367,
+          "timestampMs": 7067,
+          "confidence": 0.24460510909557343
+        }
+      ],
+      "manualEvents": []
+    },
+    {
+      "id": "s04_orbit_disk",
+      "index": 3,
+      "chapterId": "ch02_origin",
+      "narrativePurpose": "Show orbital velocity balancing gravity to sustain equatorial debris rings",
+      "durationFrames": 177,
+      "durationSource": "audio-vo",
+      "padStartFrames": 2,
+      "padEndFrames": 4,
+      "background": "solar-orbit",
+      "character": "cosmic-probe",
+      "motion": "orbit",
+      "expression": "focused",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [
+          {
+            "id": "cosmic-orbit-chime",
+            "frame": 8,
+            "volume": 0.54
+          }
+        ]
+      },
+      "camera": "static",
+      "transitionIn": {
+        "type": "fade",
+        "overlapFrames": 6
+      },
+      "cosmicScene": {
+        "template": "orbit-diagram",
+        "layout": "immersive-diagram",
+        "headline": "QUỸ ĐẠO GIỮ VÀNH ĐAI",
+        "sublabel": "Cân bằng giữa lực hấp dẫn và vận tốc quay",
+        "notToScaleLabel": "Minh họa không theo tỉ lệ",
+        "claimIds": [
+          "SR-03"
+        ],
+        "bodies": [
+          {
+            "id": "saturn",
+            "label": "Sao Thổ",
+            "kind": "ringed-planet",
+            "color": "#F5A623",
+            "radiusPct": 19
+          },
+          {
+            "id": "debris1",
+            "label": "Mảnh băng quay",
+            "kind": "moon",
+            "color": "#4CC9F0",
+            "radiusPct": 8,
+            "orbitPct": 34,
+            "phaseDeg": -40
+          }
+        ],
+        "showGuideProbe": false
+      },
+      "dialogueText": "Nhờ tốc độ quỹ đạo cân bằng với lực hút, các mảnh băng đá không rơi thẳng xuống mà dàn trải thành vành phẳng quanh xích đạo.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "voPath": "audio/vo/fa910975c71804cffe8313695bc64ab376c74a1f246e82682dba3d8d494ea47c.wav",
+      "voSourceStartMs": 100,
+      "voSourceEndMs": 5800,
+      "editing": {
+        "leadInMs": 80,
+        "tailOutMs": 140,
+        "trimVoSilence": true
+      },
+      "captions": [
+        {
+          "text": " Nhờ",
+          "startMs": 107,
+          "endMs": 247,
+          "timestampMs": 107,
+          "confidence": 0.528476782143116
+        },
+        {
+          "text": " tốc",
+          "startMs": 247,
+          "endMs": 467,
+          "timestampMs": 247,
+          "confidence": 0.24255067571842423
+        },
+        {
+          "text": " độ",
+          "startMs": 467,
+          "endMs": 587,
+          "timestampMs": 467,
+          "confidence": 0.9879504442214966
+        },
+        {
+          "text": " quỹ",
+          "startMs": 587,
+          "endMs": 827,
+          "timestampMs": 587,
+          "confidence": 0.18496488058008254
+        },
+        {
+          "text": " đạo",
+          "startMs": 827,
+          "endMs": 987,
+          "timestampMs": 827,
+          "confidence": 0.8741629421710968
+        },
+        {
+          "text": " cân",
+          "startMs": 987,
+          "endMs": 1167,
+          "timestampMs": 987,
+          "confidence": 0.5301087349653244
+        },
+        {
+          "text": " bằng",
+          "startMs": 1167,
+          "endMs": 1387,
+          "timestampMs": 1167,
+          "confidence": 0.8912191689014435
+        },
+        {
+          "text": " với",
+          "startMs": 1387,
+          "endMs": 1607,
+          "timestampMs": 1387,
+          "confidence": 0.8225393891334534
+        },
+        {
+          "text": " lực",
+          "startMs": 1607,
+          "endMs": 1787,
+          "timestampMs": 1607,
+          "confidence": 0.7853018343448639
+        },
+        {
+          "text": " hút,",
+          "startMs": 1787,
+          "endMs": 2247,
+          "timestampMs": 1787,
+          "confidence": 0.7840182781219482
+        },
+        {
+          "text": " các",
+          "startMs": 2327,
+          "endMs": 2387,
+          "timestampMs": 2327,
+          "confidence": 0.6312062740325928
+        },
+        {
+          "text": " mảnh",
+          "startMs": 2387,
+          "endMs": 2527,
+          "timestampMs": 2387,
+          "confidence": 0.6053138601904114
+        },
+        {
+          "text": " băng",
+          "startMs": 2527,
+          "endMs": 2707,
+          "timestampMs": 2527,
+          "confidence": 0.7420139312744141
+        },
+        {
+          "text": " đá",
+          "startMs": 2707,
+          "endMs": 2867,
+          "timestampMs": 2707,
+          "confidence": 0.5570096373558044
+        },
+        {
+          "text": " không",
+          "startMs": 2867,
+          "endMs": 3047,
+          "timestampMs": 2867,
+          "confidence": 0.8085643649101257
+        },
+        {
+          "text": " rơi",
+          "startMs": 3047,
+          "endMs": 3247,
+          "timestampMs": 3047,
+          "confidence": 0.5241450071334839
+        },
+        {
+          "text": " thẳng",
+          "startMs": 3247,
+          "endMs": 3407,
+          "timestampMs": 3247,
+          "confidence": 0.4491468806634657
+        },
+        {
+          "text": " xuống",
+          "startMs": 3407,
+          "endMs": 3747,
+          "timestampMs": 3407,
+          "confidence": 0.9144454896450043
+        },
+        {
+          "text": " mà",
+          "startMs": 3747,
+          "endMs": 4047,
+          "timestampMs": 3747,
+          "confidence": 0.18611536920070648
+        },
+        {
+          "text": " dàn",
+          "startMs": 4047,
+          "endMs": 4227,
+          "timestampMs": 4047,
+          "confidence": 0.6087239682674408
+        },
+        {
+          "text": " trải thành",
+          "startMs": 4227,
+          "endMs": 4607,
+          "timestampMs": 4227,
+          "confidence": 0.018573058796998037
+        },
+        {
+          "text": " vành phẳng",
+          "startMs": 4627,
+          "endMs": 5107,
+          "timestampMs": 4627,
+          "confidence": 0.05348256789147854
+        },
+        {
+          "text": " quanh",
+          "startMs": 5187,
+          "endMs": 5427,
+          "timestampMs": 5187,
+          "confidence": 0.5481762737035751
+        },
+        {
+          "text": " xích",
+          "startMs": 5427,
+          "endMs": 5547,
+          "timestampMs": 5427,
+          "confidence": 0.4949153959751129
+        },
+        {
+          "text": " đạo.",
+          "startMs": 5547,
+          "endMs": 5707,
+          "timestampMs": 5547,
+          "confidence": 0.7227900624275208
+        }
+      ],
+      "manualEvents": []
+    },
+    {
+      "id": "s05_shepherd_moons",
+      "index": 4,
+      "chapterId": "ch03_moons",
+      "narrativePurpose": "Distinguish shepherd moons sculpting ring gaps from Enceladus cryovolcanic plumes feeding the outer E ring",
+      "durationFrames": 209,
+      "durationSource": "audio-vo",
+      "padStartFrames": 2,
+      "padEndFrames": 4,
+      "background": "deep-space",
+      "character": "cosmic-probe",
+      "motion": "orbit",
+      "expression": "happy",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [
+          {
+            "id": "cosmic-pop",
+            "frame": 8,
+            "volume": 0.54
+          }
+        ]
+      },
+      "camera": "static",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "cosmicScene": {
+        "template": "particle-field",
+        "layout": "split-comparison",
+        "headline": "CHĂN CỪU & ENCELADUS",
+        "sublabel": "Giữ ranh giới vành chính vs Phun băng nuôi vành E",
+        "notToScaleLabel": "Minh họa không theo tỉ lệ",
+        "claimIds": [
+          "SR-04",
+          "SR-05"
+        ],
+        "bodies": [
+          {
+            "id": "saturn",
+            "label": "Sao Thổ",
+            "kind": "ringed-planet",
+            "color": "#F5A623",
+            "radiusPct": 17
+          },
+          {
+            "id": "enceladus",
+            "label": "Enceladus",
+            "kind": "moon",
+            "color": "#4CC9F0",
+            "radiusPct": 8
+          }
+        ],
+        "visualParams": {
+          "particleCount": 95,
+          "bandInnerPct": 34,
+          "bandOuterPct": 70,
+          "gapLabel": "Mặt trăng chăn cừu giữ mép vành",
+          "plumeMoonLabel": "Enceladus",
+          "plumeTargetLabel": "Phun băng nuôi vành E"
+        },
+        "calloutBadge": "Hai vai trò mặt trăng khác nhau",
+        "showGuideProbe": false
+      },
+      "dialogueText": "Các mặt trăng chăn cừu dùng hấp dẫn giữ sắc nét mép vành đai, còn mặt trăng Enceladus phun luồng băng nuôi riêng vành E ở phía ngoài.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "voPath": "audio/vo/97db823901aae346ff386e16433b565ff37762b307666b467624b0f4bdd01bad.wav",
+      "voSourceStartMs": 0,
+      "voSourceEndMs": 6760,
+      "editing": {
+        "leadInMs": 80,
+        "tailOutMs": 140,
+        "trimVoSilence": true
+      },
+      "captions": [
+        {
+          "text": " Các",
+          "startMs": 67,
+          "endMs": 167,
+          "timestampMs": 67,
+          "confidence": 0.33502938877791166
+        },
+        {
+          "text": " mặt",
+          "startMs": 247,
+          "endMs": 347,
+          "timestampMs": 247,
+          "confidence": 0.7243598401546478
+        },
+        {
+          "text": " trăng chăn cừu",
+          "startMs": 347,
+          "endMs": 987,
+          "timestampMs": 347,
+          "confidence": 0.03644436755833643
+        },
+        {
+          "text": " dùng",
+          "startMs": 987,
+          "endMs": 1147,
+          "timestampMs": 987,
+          "confidence": 0.8545799255371094
+        },
+        {
+          "text": " hấp",
+          "startMs": 1267,
+          "endMs": 1407,
+          "timestampMs": 1267,
+          "confidence": 0.5925858914852142
+        },
+        {
+          "text": " dẫn",
+          "startMs": 1467,
+          "endMs": 1627,
+          "timestampMs": 1467,
+          "confidence": 0.9881375730037689
+        },
+        {
+          "text": " giữ",
+          "startMs": 1627,
+          "endMs": 1887,
+          "timestampMs": 1627,
+          "confidence": 0.6009349972009659
+        },
+        {
+          "text": " sắc",
+          "startMs": 2007,
+          "endMs": 2107,
+          "timestampMs": 2007,
+          "confidence": 0.7097187340259552
+        },
+        {
+          "text": " nét",
+          "startMs": 2107,
+          "endMs": 2267,
+          "timestampMs": 2107,
+          "confidence": 0.5351778417825699
+        },
+        {
+          "text": " mép",
+          "startMs": 2267,
+          "endMs": 2647,
+          "timestampMs": 2267,
+          "confidence": 0.44983051996678114
+        },
+        {
+          "text": " vành",
+          "startMs": 2667,
+          "endMs": 2867,
+          "timestampMs": 2667,
+          "confidence": 0.2460315302014351
+        },
+        {
+          "text": " đai,",
+          "startMs": 2867,
+          "endMs": 3127,
+          "timestampMs": 2867,
+          "confidence": 0.24316044291481376
+        },
+        {
+          "text": " còn mặt",
+          "startMs": 3427,
+          "endMs": 3687,
+          "timestampMs": 3427,
+          "confidence": 0.0000662909951643087
+        },
+        {
+          "text": " trăng",
+          "startMs": 3727,
+          "endMs": 3927,
+          "timestampMs": 3727,
+          "confidence": 0.4253081150042514
+        },
+        {
+          "text": " Enceladus phun",
+          "startMs": 3947,
+          "endMs": 4827,
+          "timestampMs": 3947,
+          "confidence": 0.024183576926589012
+        },
+        {
+          "text": " luồng",
+          "startMs": 4827,
+          "endMs": 5027,
+          "timestampMs": 4827,
+          "confidence": 0.329307465814054
+        },
+        {
+          "text": " băng",
+          "startMs": 5027,
+          "endMs": 5247,
+          "timestampMs": 5027,
+          "confidence": 0.8050751686096191
+        },
+        {
+          "text": " nuôi",
+          "startMs": 5247,
+          "endMs": 5427,
+          "timestampMs": 5247,
+          "confidence": 0.4897633418440819
+        },
+        {
+          "text": " riêng",
+          "startMs": 5427,
+          "endMs": 5647,
+          "timestampMs": 5427,
+          "confidence": 0.7104671001434326
+        },
+        {
+          "text": " vành",
+          "startMs": 5647,
+          "endMs": 5907,
+          "timestampMs": 5647,
+          "confidence": 0.5879812389612198
+        },
+        {
+          "text": " E ở",
+          "startMs": 5947,
+          "endMs": 6267,
+          "timestampMs": 5947,
+          "confidence": 0.0496726855635643
+        },
+        {
+          "text": " phía",
+          "startMs": 6267,
+          "endMs": 6427,
+          "timestampMs": 6267,
+          "confidence": 0.7580459713935852
+        },
+        {
+          "text": " ngoài.",
+          "startMs": 6427,
+          "endMs": 6767,
+          "timestampMs": 6427,
+          "confidence": 0.9029116630554199
+        }
+      ],
+      "manualEvents": []
+    },
+    {
+      "id": "s06_payoff",
+      "index": 5,
+      "chapterId": "ch03_moons",
+      "narrativePurpose": "Summarize ring formation hypothesis and ongoing gravitational sculpting",
+      "durationFrames": 206,
+      "durationSource": "audio-vo",
+      "padStartFrames": 3,
+      "padEndFrames": 7,
+      "background": "deep-space",
+      "character": "cosmic-probe",
+      "motion": "orbit",
+      "expression": "happy",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [
+          {
+            "id": "cosmic-scale-ping",
+            "frame": 6,
+            "volume": 0.56
+          }
+        ]
+      },
+      "camera": "pull",
+      "transitionIn": {
+        "type": "fade",
+        "overlapFrames": 6
+      },
+      "cosmicScene": {
+        "template": "timeline-sweep",
+        "layout": "cinematic-data",
+        "headline": "VÒNG BĂNG TÀN TÍCH",
+        "sublabel": "Giả thuyết hấp dẫn · Các mặt trăng định hình",
+        "claimIds": [
+          "SR-02",
+          "SR-04"
+        ],
+        "bodies": [
+          {
+            "id": "m1",
+            "label": "Thiên thể tiến gần",
+            "kind": "comet",
+            "color": "#8FA3CC",
+            "radiusPct": 10
+          },
+          {
+            "id": "m2",
+            "label": "Thủy triều xé vụn",
+            "kind": "planet",
+            "color": "#F5A623",
+            "radiusPct": 11
+          },
+          {
+            "id": "m3",
+            "label": "Quỹ đạo phẳng hóa",
+            "kind": "moon",
+            "color": "#CBD5E1",
+            "radiusPct": 10
+          },
+          {
+            "id": "m4",
+            "label": "Chăn cừu & Enceladus",
+            "kind": "ringed-planet",
+            "color": "#4CC9F0",
+            "radiusPct": 13
+          }
+        ],
+        "calloutBadge": "Cosmic Explainer · Sao Thổ",
+        "showGuideProbe": false
+      },
+      "dialogueText": "Nhiều khả năng vành đai Sao Thổ là tàn tích băng đá trên quỹ đạo, được lực hấp dẫn và các mặt trăng nhỏ định hình theo thời gian.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "voPath": "audio/vo/0c08a9ba7a796ba33cce819f176ce22c8b78cd21af0013c4b2e6603ba85dd489.wav",
+      "voSourceStartMs": 0,
+      "voSourceEndMs": 6520,
+      "editing": {
+        "leadInMs": 100,
+        "tailOutMs": 220,
+        "trimVoSilence": true
+      },
+      "captions": [
+        {
+          "text": " Nhiều",
+          "startMs": 120,
+          "endMs": 300,
+          "timestampMs": 120,
+          "confidence": 0.3344763218628941
+        },
+        {
+          "text": " khả",
+          "startMs": 300,
+          "endMs": 460,
+          "timestampMs": 300,
+          "confidence": 0.9412000477313995
+        },
+        {
+          "text": " năng",
+          "startMs": 460,
+          "endMs": 680,
+          "timestampMs": 460,
+          "confidence": 0.9649685621261597
+        },
+        {
+          "text": " vành",
+          "startMs": 680,
+          "endMs": 900,
+          "timestampMs": 680,
+          "confidence": 0.15242817252874374
+        },
+        {
+          "text": " đai",
+          "startMs": 900,
+          "endMs": 1060,
+          "timestampMs": 900,
+          "confidence": 0.4011068791151047
+        },
+        {
+          "text": " Sao",
+          "startMs": 1060,
+          "endMs": 1260,
+          "timestampMs": 1060,
+          "confidence": 0.21950573101639748
+        },
+        {
+          "text": " Thổ",
+          "startMs": 1260,
+          "endMs": 1500,
+          "timestampMs": 1260,
+          "confidence": 0.5234711766242981
+        },
+        {
+          "text": " là",
+          "startMs": 1800,
+          "endMs": 1920,
+          "timestampMs": 1800,
+          "confidence": 0.8575540781021118
+        },
+        {
+          "text": " tàn",
+          "startMs": 1920,
+          "endMs": 2140,
+          "timestampMs": 1920,
+          "confidence": 0.19509520831263671
+        },
+        {
+          "text": " tích",
+          "startMs": 2140,
+          "endMs": 2380,
+          "timestampMs": 2140,
+          "confidence": 0.27373605361935915
+        },
+        {
+          "text": " băng",
+          "startMs": 2400,
+          "endMs": 2540,
+          "timestampMs": 2400,
+          "confidence": 0.7125386893749237
+        },
+        {
+          "text": " đá",
+          "startMs": 2540,
+          "endMs": 2740,
+          "timestampMs": 2540,
+          "confidence": 0.7053563594818115
+        },
+        {
+          "text": " trên",
+          "startMs": 2740,
+          "endMs": 2960,
+          "timestampMs": 2740,
+          "confidence": 0.17556027300088317
+        },
+        {
+          "text": " quỹ",
+          "startMs": 2960,
+          "endMs": 3200,
+          "timestampMs": 2960,
+          "confidence": 0.15322697116062045
+        },
+        {
+          "text": " đạo,",
+          "startMs": 3200,
+          "endMs": 3780,
+          "timestampMs": 3200,
+          "confidence": 0.4850761964917183
+        },
+        {
+          "text": " được",
+          "startMs": 3800,
+          "endMs": 3900,
+          "timestampMs": 3800,
+          "confidence": 0.9533085227012634
+        },
+        {
+          "text": " lực",
+          "startMs": 3940,
+          "endMs": 4120,
+          "timestampMs": 3940,
+          "confidence": 0.8379419445991516
+        },
+        {
+          "text": " hấp",
+          "startMs": 4120,
+          "endMs": 4220,
+          "timestampMs": 4120,
+          "confidence": 0.7474062144756317
+        },
+        {
+          "text": " dẫn",
+          "startMs": 4320,
+          "endMs": 4460,
+          "timestampMs": 4320,
+          "confidence": 0.9283520877361298
+        },
+        {
+          "text": " và",
+          "startMs": 4460,
+          "endMs": 4660,
+          "timestampMs": 4460,
+          "confidence": 0.8405625820159912
+        },
+        {
+          "text": " các",
+          "startMs": 4660,
+          "endMs": 4860,
+          "timestampMs": 4660,
+          "confidence": 0.9012298583984375
+        },
+        {
+          "text": " mặt",
+          "startMs": 4860,
+          "endMs": 4980,
+          "timestampMs": 4860,
+          "confidence": 0.9071891903877258
+        },
+        {
+          "text": " trăng nhỏ",
+          "startMs": 4980,
+          "endMs": 5400,
+          "timestampMs": 4980,
+          "confidence": 0.11360503535252064
+        },
+        {
+          "text": " định",
+          "startMs": 5400,
+          "endMs": 5680,
+          "timestampMs": 5400,
+          "confidence": 0.8332818150520325
+        },
+        {
+          "text": " hình",
+          "startMs": 5680,
+          "endMs": 5860,
+          "timestampMs": 5680,
+          "confidence": 0.9117328822612762
+        },
+        {
+          "text": " theo",
+          "startMs": 5860,
+          "endMs": 6140,
+          "timestampMs": 5860,
+          "confidence": 0.18864696018999894
+        },
+        {
+          "text": " thời gian.",
+          "startMs": 6140,
+          "endMs": 6560,
+          "timestampMs": 6140,
+          "confidence": 0.03161063662264496
+        }
+      ],
+      "manualEvents": []
+    }
+  ]
+}

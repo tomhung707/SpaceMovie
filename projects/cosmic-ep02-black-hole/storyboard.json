@@ -28,8 +28,8 @@
       "index": 0,
       "chapterId": "ch01_hook",
       "chapterTitle": "Nếu rơi vào hố đen?",
-      "narrativePurpose": "Immediate 3-second hook framing falling into a black hole as a relativistic thought experiment",
-      "durationFrames": 141,
+      "narrativePurpose": "Immediate 3-second hook framing idealized free-fall into an isolated black hole ignoring accretion disk hazards",
+      "durationFrames": 224,
       "durationSource": "audio-vo",
       "padStartFrames": 2,
       "padEndFrames": 4,
@@ -62,13 +62,12 @@
         "template": "starfield-hook",
         "layout": "full-bleed-hero",
         "headline": "RƠI VÀO HỐ ĐEN?",
-        "sublabel": "Thí nghiệm mô phỏng theo Thuyết Tương đối rộng",
-        "metricValue": "c < v_esc",
+        "sublabel": "Giả định rơi tự do · Bỏ qua đĩa bồi tụ thực tế",
         "notToScaleLabel": "Minh họa không theo tỉ lệ",
         "continuity": {
-          "persistBodyId": "black-hole",
+          "persistBodyId": "bh-core",
           "transitionMotion": "zoom-in",
-          "focusTarget": "black-hole"
+          "focusTarget": "bh-core"
         },
         "claimIds": [
           "BH-01",
@@ -76,8 +75,8 @@
         ],
         "bodies": [
           {
-            "id": "black-hole",
-            "label": "Hố đen",
+            "id": "bh-core",
+            "label": "Hố đen cô lập",
             "kind": "black-hole",
             "color": "#F5A623",
             "secondaryColor": "#070B1E",
@@ -94,12 +93,12 @@
         "calloutBadge": "Giả định mô phỏng",
         "showGuideProbe": false
       },
-      "dialogueText": "Nếu bạn rơi vào một hố đen, đồng hồ của bạn và người đứng xa sẽ chạy khác hẳn nhau.",
+      "dialogueText": "Giả sử bạn rơi tự do vào một hố đen cô lập, bỏ qua đĩa bồi tụ nóng rực, đồng hồ của bạn và người đứng xa sẽ chạy khác hẳn nhau.",
       "voiceId": "narrator-vi-explainer",
       "role": "narrator",
-      "voPath": "audio/vo/2421e5ee15cb253a864c9196a3cb3b1c16d38928253c7e70b90e16f69aefa5bf.wav",
-      "voSourceStartMs": 80,
-      "voSourceEndMs": 4560,
+      "voPath": "audio/vo/64b218a8d458886770103398ef0ce0988fc161e5481ca6fd567ec3f82330f146.wav",
+      "voSourceStartMs": 60,
+      "voSourceEndMs": 7300,
       "editing": {
         "leadInMs": 80,
         "tailOutMs": 140,
@@ -108,144 +107,221 @@
       },
       "captions": [
         {
-          "text": " Nếu",
+          "text": " Giả sử",
           "startMs": 107,
-          "endMs": 267,
+          "endMs": 487,
           "timestampMs": 107,
-          "confidence": 0.5571194365620613
+          "confidence": 0.08520637475885451
         },
         {
           "text": " bạn",
-          "startMs": 267,
-          "endMs": 407,
-          "timestampMs": 267,
-          "confidence": 0.904009997844696
+          "startMs": 487,
+          "endMs": 687,
+          "timestampMs": 487,
+          "confidence": 0.4274735748767853
         },
         {
           "text": " rơi",
-          "startMs": 407,
-          "endMs": 647,
-          "timestampMs": 407,
-          "confidence": 0.43917196802794933
+          "startMs": 687,
+          "endMs": 927,
+          "timestampMs": 687,
+          "confidence": 0.1610459815710783
+        },
+        {
+          "text": " tự",
+          "startMs": 927,
+          "endMs": 1147,
+          "timestampMs": 927,
+          "confidence": 0.30600230509207904
+        },
+        {
+          "text": " do",
+          "startMs": 1147,
+          "endMs": 1327,
+          "timestampMs": 1147,
+          "confidence": 0.7471295595169067
         },
         {
           "text": " vào",
-          "startMs": 647,
-          "endMs": 747,
-          "timestampMs": 647,
-          "confidence": 0.9762412905693054
+          "startMs": 1327,
+          "endMs": 1507,
+          "timestampMs": 1327,
+          "confidence": 0.44421708583831787
         },
         {
           "text": " một",
-          "startMs": 747,
-          "endMs": 907,
-          "timestampMs": 747,
-          "confidence": 0.8897458910942078
+          "startMs": 1507,
+          "endMs": 1667,
+          "timestampMs": 1507,
+          "confidence": 0.9147228598594666
         },
         {
           "text": " hố",
-          "startMs": 907,
-          "endMs": 1147,
-          "timestampMs": 907,
-          "confidence": 0.30012843012809753
+          "startMs": 1667,
+          "endMs": 1867,
+          "timestampMs": 1667,
+          "confidence": 0.4378257431089878
         },
         {
-          "text": " đen,",
-          "startMs": 1147,
-          "endMs": 1827,
-          "timestampMs": 1147,
-          "confidence": 0.6809117794036865
+          "text": " đen",
+          "startMs": 1867,
+          "endMs": 2047,
+          "timestampMs": 1867,
+          "confidence": 0.5403945595026016
+        },
+        {
+          "text": " cô",
+          "startMs": 2047,
+          "endMs": 2227,
+          "timestampMs": 2047,
+          "confidence": 0.42169809341430664
+        },
+        {
+          "text": " lập,",
+          "startMs": 2227,
+          "endMs": 2927,
+          "timestampMs": 2227,
+          "confidence": 0.5408766344189644
+        },
+        {
+          "text": " bỏ",
+          "startMs": 2967,
+          "endMs": 3047,
+          "timestampMs": 2967,
+          "confidence": 0.9246315062046051
+        },
+        {
+          "text": " qua",
+          "startMs": 3047,
+          "endMs": 3247,
+          "timestampMs": 3047,
+          "confidence": 0.944526195526123
+        },
+        {
+          "text": " đĩa",
+          "startMs": 3247,
+          "endMs": 3427,
+          "timestampMs": 3247,
+          "confidence": 0.432963573684295
+        },
+        {
+          "text": " bồi",
+          "startMs": 3427,
+          "endMs": 3567,
+          "timestampMs": 3427,
+          "confidence": 0.7064154148101807
+        },
+        {
+          "text": " tụ",
+          "startMs": 3567,
+          "endMs": 3767,
+          "timestampMs": 3567,
+          "confidence": 0.2833579212456243
+        },
+        {
+          "text": " nóng",
+          "startMs": 3767,
+          "endMs": 4107,
+          "timestampMs": 3767,
+          "confidence": 0.4988500792533159
+        },
+        {
+          "text": " rực,",
+          "startMs": 4107,
+          "endMs": 4587,
+          "timestampMs": 4107,
+          "confidence": 0.4509525280445814
         },
         {
           "text": " đồng",
-          "startMs": 1887,
-          "endMs": 1947,
-          "timestampMs": 1887,
-          "confidence": 0.7195433080196381
+          "startMs": 4587,
+          "endMs": 4667,
+          "timestampMs": 4587,
+          "confidence": 0.5602686852216721
         },
         {
           "text": " hồ",
-          "startMs": 1947,
-          "endMs": 2147,
-          "timestampMs": 1947,
-          "confidence": 0.7300739139318466
+          "startMs": 4667,
+          "endMs": 4847,
+          "timestampMs": 4667,
+          "confidence": 0.8596164286136627
         },
         {
           "text": " của",
-          "startMs": 2147,
-          "endMs": 2267,
-          "timestampMs": 2147,
-          "confidence": 0.9770719408988953
+          "startMs": 4847,
+          "endMs": 5007,
+          "timestampMs": 4847,
+          "confidence": 0.966821014881134
         },
         {
           "text": " bạn",
-          "startMs": 2327,
-          "endMs": 2507,
-          "timestampMs": 2327,
-          "confidence": 0.9668274521827698
+          "startMs": 5007,
+          "endMs": 5187,
+          "timestampMs": 5007,
+          "confidence": 0.969099760055542
         },
         {
           "text": " và",
-          "startMs": 2507,
-          "endMs": 2767,
-          "timestampMs": 2507,
-          "confidence": 0.8721804618835449
+          "startMs": 5387,
+          "endMs": 5487,
+          "timestampMs": 5387,
+          "confidence": 0.8345546722412109
         },
         {
           "text": " người",
-          "startMs": 2767,
-          "endMs": 2907,
-          "timestampMs": 2767,
-          "confidence": 0.9856960773468018
+          "startMs": 5487,
+          "endMs": 5667,
+          "timestampMs": 5487,
+          "confidence": 0.9805179834365845
         },
         {
           "text": " đứng",
-          "startMs": 2907,
-          "endMs": 3147,
-          "timestampMs": 2907,
-          "confidence": 0.9447485506534576
+          "startMs": 5667,
+          "endMs": 5907,
+          "timestampMs": 5667,
+          "confidence": 0.8794082403182983
         },
         {
           "text": " xa",
-          "startMs": 3147,
-          "endMs": 3387,
-          "timestampMs": 3147,
-          "confidence": 0.7745950818061829
+          "startMs": 5907,
+          "endMs": 6147,
+          "timestampMs": 5907,
+          "confidence": 0.8103392124176025
         },
         {
           "text": " sẽ",
-          "startMs": 3387,
-          "endMs": 3567,
-          "timestampMs": 3387,
-          "confidence": 0.9496734738349915
+          "startMs": 6147,
+          "endMs": 6307,
+          "timestampMs": 6147,
+          "confidence": 0.9400275945663452
         },
         {
           "text": " chạy",
-          "startMs": 3567,
-          "endMs": 3727,
-          "timestampMs": 3567,
-          "confidence": 0.6902756889661154
+          "startMs": 6307,
+          "endMs": 6507,
+          "timestampMs": 6307,
+          "confidence": 0.6386021574338278
         },
         {
           "text": " khác",
-          "startMs": 3727,
-          "endMs": 3927,
-          "timestampMs": 3727,
-          "confidence": 0.3299460709095001
+          "startMs": 6507,
+          "endMs": 6667,
+          "timestampMs": 6507,
+          "confidence": 0.4901708960533142
         },
         {
           "text": " hẳn",
-          "startMs": 4067,
-          "endMs": 4167,
-          "timestampMs": 4067,
-          "confidence": 0.5830947030335665
+          "startMs": 6667,
+          "endMs": 6947,
+          "timestampMs": 6667,
+          "confidence": 0.6723730750381947
         },
         {
           "text": " nhau.",
-          "startMs": 4167,
-          "endMs": 4487,
-          "timestampMs": 4167,
-          "confidence": 0.8962767571210861
+          "startMs": 6947,
+          "endMs": 7247,
+          "timestampMs": 6947,
+          "confidence": 0.8749430477619171
         }
       ],
       "manualEvents": []
@@ -286,7 +362,7 @@
         "sublabel": "Khối lượng lớn nén gọn tạo giếng hấp dẫn cực sâu",
         "notToScaleLabel": "Minh họa không theo tỉ lệ",
         "continuity": {
-          "persistBodyId": "black-hole",
+          "persistBodyId": "bh-core",
           "transitionMotion": "morph",
           "focusTarget": "spacetime-well"
         },
@@ -296,7 +372,7 @@
         ],
         "bodies": [
           {
-            "id": "black-hole",
+            "id": "bh-core",
             "label": "Vùng hấp dẫn cực sâu",
             "kind": "black-hole",
             "color": "#F5A623",
@@ -458,14 +534,14 @@
       "id": "s03_event_horizon",
       "index": 2,
       "chapterId": "ch02_horizon",
-      "narrativePurpose": "Explain event horizon as boundary of no return rather than solid surface",
-      "durationFrames": 161,
+      "narrativePurpose": "Show the event horizon as a one-way causal boundary rather than a solid surface or orbit",
+      "durationFrames": 188,
       "durationSource": "audio-vo",
       "padStartFrames": 2,
       "padEndFrames": 4,
-      "background": "solar-orbit",
+      "background": "deep-space",
       "character": "cosmic-probe",
-      "motion": "orbit",
+      "motion": "trajectory",
       "expression": "focused",
       "audioCues": {
         "ambience": "deep-space-bed",
@@ -484,8 +560,8 @@
         "overlapFrames": 0
       },
       "cosmicScene": {
-        "template": "orbit-diagram",
-        "layout": "immersive-diagram",
+        "template": "boundary-crossing",
+        "layout": "vertical-flow",
         "headline": "CHÂN TRỜI SỰ KIỆN",
         "sublabel": "Ranh giới một chiều · Ánh sáng không thể thoát ra",
         "notToScaleLabel": "Minh họa không theo tỉ lệ",
@@ -500,31 +576,35 @@
         "bodies": [
           {
             "id": "bh-core",
-            "label": "Chân trời sự kiện",
-            "kind": "star",
-            "color": "#182254",
-            "secondaryColor": "#F5A623",
-            "radiusPct": 20
+            "label": "Vùng bên trong chân trời",
+            "kind": "black-hole",
+            "color": "#F5A623",
+            "secondaryColor": "#070B1E",
+            "radiusPct": 24
           },
           {
-            "id": "photon",
-            "label": "Tia sáng bị giữ lại",
-            "kind": "comet",
-            "color": "#F5A623",
-            "radiusPct": 8,
-            "orbitPct": 30,
-            "phaseDeg": -60
+            "id": "probe",
+            "label": "Tàu thăm dò vượt ranh giới",
+            "kind": "probe",
+            "color": "#4CC9F0",
+            "radiusPct": 10
           }
         ],
+        "visualParams": {
+          "boundaryMode": "one-way-horizon",
+          "boundaryLabel": "Chân trời sự kiện · Ranh giới một chiều",
+          "inboundLabel": "Vật thể & ánh sáng đi vào",
+          "outboundLabel": "Tia sáng không thể quay ra"
+        },
         "calloutBadge": "Không phải bề mặt rắn",
         "showGuideProbe": false
       },
-      "dialogueText": "Chân trời sự kiện không phải bề mặt rắn, nhưng vượt qua nó thì ngay cả ánh sáng cũng không thoát ra được.",
+      "dialogueText": "Chân trời sự kiện không phải bề mặt rắn, nhưng vượt qua ranh giới một chiều này thì ngay cả ánh sáng cũng không thoát ra được.",
       "voiceId": "narrator-vi-explainer",
       "role": "narrator",
-      "voPath": "audio/vo/ac2c7d1f7fb22e5248a9ebeaa393dc57ce3bd34a061ef262df338e0b1f73797e.wav",
-      "voSourceStartMs": 0,
-      "voSourceEndMs": 5140,
+      "voPath": "audio/vo/2217dd5625df5bde7a7313dd8bc95a221ba5c66bf527d41c84beee43ccfe2fde.wav",
+      "voSourceStartMs": 60,
+      "voSourceEndMs": 6120,
       "editing": {
         "leadInMs": 80,
         "tailOutMs": 140,
@@ -534,156 +614,184 @@
         {
           "text": " Chân",
           "startMs": 107,
-          "endMs": 147,
+          "endMs": 207,
           "timestampMs": 107,
-          "confidence": 0.23361504287458956
+          "confidence": 0.48412766493856907
         },
         {
           "text": " trời",
-          "startMs": 147,
-          "endMs": 407,
-          "timestampMs": 147,
-          "confidence": 0.24428444672594196
+          "startMs": 207,
+          "endMs": 447,
+          "timestampMs": 207,
+          "confidence": 0.30284194763377553
         },
         {
           "text": " sự",
-          "startMs": 407,
+          "startMs": 447,
           "endMs": 587,
-          "timestampMs": 407,
-          "confidence": 0.9748873114585876
+          "timestampMs": 447,
+          "confidence": 0.9274585843086243
         },
         {
           "text": " kiện",
           "startMs": 587,
-          "endMs": 847,
+          "endMs": 827,
           "timestampMs": 587,
-          "confidence": 0.8878365457057953
+          "confidence": 0.950087696313858
         },
         {
           "text": " không",
-          "startMs": 847,
-          "endMs": 1087,
-          "timestampMs": 847,
-          "confidence": 0.9286127090454102
+          "startMs": 827,
+          "endMs": 1047,
+          "timestampMs": 827,
+          "confidence": 0.9769200086593628
         },
         {
           "text": " phải",
-          "startMs": 1087,
-          "endMs": 1287,
-          "timestampMs": 1087,
-          "confidence": 0.9984956979751587
+          "startMs": 1047,
+          "endMs": 1227,
+          "timestampMs": 1047,
+          "confidence": 0.9985067248344421
         },
         {
           "text": " bề",
-          "startMs": 1287,
-          "endMs": 1487,
-          "timestampMs": 1287,
-          "confidence": 0.7088560461997986
+          "startMs": 1227,
+          "endMs": 1447,
+          "timestampMs": 1227,
+          "confidence": 0.5785858035087585
         },
         {
           "text": " mặt",
-          "startMs": 1487,
-          "endMs": 1687,
-          "timestampMs": 1487,
-          "confidence": 0.9483363628387451
+          "startMs": 1447,
+          "endMs": 1627,
+          "timestampMs": 1447,
+          "confidence": 0.7128405570983887
         },
         {
           "text": " rắn,",
-          "startMs": 1687,
-          "endMs": 2287,
-          "timestampMs": 1687,
-          "confidence": 0.4767396431416273
+          "startMs": 1627,
+          "endMs": 2307,
+          "timestampMs": 1627,
+          "confidence": 0.4136070697568357
         },
         {
           "text": " nhưng vượt",
-          "startMs": 2327,
+          "startMs": 2387,
           "endMs": 2747,
-          "timestampMs": 2327,
-          "confidence": 0.0026737763546407223
+          "timestampMs": 2387,
+          "confidence": 0.7670607964197794
         },
         {
           "text": " qua",
           "startMs": 2787,
-          "endMs": 2887,
+          "endMs": 2907,
           "timestampMs": 2787,
-          "confidence": 0.8005732297897339
+          "confidence": 0.9234473705291748
         },
         {
-          "text": " nó",
-          "startMs": 2887,
-          "endMs": 3107,
-          "timestampMs": 2887,
-          "confidence": 0.9471851587295532
+          "text": " ranh",
+          "startMs": 2907,
+          "endMs": 3147,
+          "timestampMs": 2907,
+          "confidence": 0.492885992382071
+        },
+        {
+          "text": " giới",
+          "startMs": 3147,
+          "endMs": 3287,
+          "timestampMs": 3147,
+          "confidence": 0.7317628562450409
+        },
+        {
+          "text": " một",
+          "startMs": 3287,
+          "endMs": 3427,
+          "timestampMs": 3287,
+          "confidence": 0.7786045074462891
+        },
+        {
+          "text": " chiều",
+          "startMs": 3427,
+          "endMs": 3627,
+          "timestampMs": 3427,
+          "confidence": 0.7418563961982727
+        },
+        {
+          "text": " này",
+          "startMs": 3627,
+          "endMs": 3847,
+          "timestampMs": 3627,
+          "confidence": 0.9795374870300293
         },
         {
           "text": " thì",
-          "startMs": 3107,
-          "endMs": 3347,
-          "timestampMs": 3107,
-          "confidence": 0.1655269143808861
+          "startMs": 4187,
+          "endMs": 4287,
+          "timestampMs": 4187,
+          "confidence": 0.18095005296443864
         },
         {
           "text": " ngay",
-          "startMs": 3387,
-          "endMs": 3547,
-          "timestampMs": 3387,
-          "confidence": 0.9122265577316284
+          "startMs": 4287,
+          "endMs": 4547,
+          "timestampMs": 4287,
+          "confidence": 0.9112314283847809
         },
         {
           "text": " cả",
-          "startMs": 3547,
-          "endMs": 3667,
-          "timestampMs": 3547,
-          "confidence": 0.728826642036438
+          "startMs": 4547,
+          "endMs": 4667,
+          "timestampMs": 4547,
+          "confidence": 0.8885310888290405
         },
         {
           "text": " ánh",
-          "startMs": 3747,
-          "endMs": 3907,
-          "timestampMs": 3747,
-          "confidence": 0.41914239432662725
+          "startMs": 4767,
+          "endMs": 4887,
+          "timestampMs": 4767,
+          "confidence": 0.451095886528492
         },
         {
           "text": " sáng",
-          "startMs": 3907,
-          "endMs": 4087,
-          "timestampMs": 3907,
-          "confidence": 0.8418571650981903
+          "startMs": 4887,
+          "endMs": 5067,
+          "timestampMs": 4887,
+          "confidence": 0.9385500252246857
         },
         {
           "text": " cũng",
-          "startMs": 4087,
-          "endMs": 4307,
-          "timestampMs": 4087,
-          "confidence": 0.8794366717338562
+          "startMs": 5067,
+          "endMs": 5267,
+          "timestampMs": 5067,
+          "confidence": 0.975174605846405
         },
         {
           "text": " không",
-          "startMs": 4307,
-          "endMs": 4507,
-          "timestampMs": 4307,
-          "confidence": 0.9887498617172241
+          "startMs": 5267,
+          "endMs": 5467,
+          "timestampMs": 5267,
+          "confidence": 0.969131588935852
         },
         {
           "text": " thoát",
-          "startMs": 4507,
-          "endMs": 4787,
-          "timestampMs": 4507,
-          "confidence": 0.23914239615260158
+          "startMs": 5467,
+          "endMs": 5787,
+          "timestampMs": 5467,
+          "confidence": 0.2080904687391012
         },
         {
           "text": " ra",
-          "startMs": 4787,
-          "endMs": 4887,
-          "timestampMs": 4787,
-          "confidence": 0.6541681885719299
+          "startMs": 5787,
+          "endMs": 5847,
+          "timestampMs": 5787,
+          "confidence": 0.6198267936706543
         },
         {
           "text": " được.",
-          "startMs": 4887,
-          "endMs": 5147,
-          "timestampMs": 4887,
-          "confidence": 0.7548326849937439
+          "startMs": 5847,
+          "endMs": 6067,
+          "timestampMs": 5847,
+          "confidence": 0.6988456100225449
         }
       ],
       "manualEvents": []
@@ -692,14 +800,14 @@
       "id": "s04_time_dilation",
       "index": 3,
       "chapterId": "ch02_horizon",
-      "narrativePurpose": "Show outside observer seeing light from infalling probe slow and fade near horizon",
-      "durationFrames": 104,
+      "narrativePurpose": "Contrast proper time on the infalling clock against the slowed, fading clock seen by a distant observer",
+      "durationFrames": 196,
       "durationSource": "audio-vo",
       "padStartFrames": 2,
       "padEndFrames": 4,
       "background": "deep-space",
       "character": "cosmic-probe",
-      "motion": "trajectory",
+      "motion": "pulse-callout",
       "expression": "surprised",
       "audioCues": {
         "ambience": "deep-space-bed",
@@ -718,12 +826,10 @@
         "overlapFrames": 6
       },
       "cosmicScene": {
-        "template": "light-travel",
-        "layout": "vertical-flow",
-        "headline": "GIÃN NỞ THỜI GIAN",
-        "sublabel": "Tín hiệu ánh sáng truyền ra xa yếu dần và chậm dần",
-        "metricValue": "Δt",
-        "metricUnit": "GÓC NHÌN NGƯỜI ĐỨNG XA",
+        "template": "dual-clock",
+        "layout": "split-comparison",
+        "headline": "HAI NHỊP ĐỒNG HỒ",
+        "sublabel": "Giãn nở thời gian và dịch chuyển đỏ gần chân trời",
         "notToScaleLabel": "Minh họa không theo tỉ lệ",
         "continuity": {
           "persistBodyId": "far-observer",
@@ -735,28 +841,37 @@
         ],
         "bodies": [
           {
-            "id": "horizon-emitter",
-            "label": "Gần chân trời",
-            "kind": "black-hole",
-            "color": "#F5A623",
-            "radiusPct": 18
+            "id": "probe",
+            "label": "Người rơi tự do",
+            "kind": "probe",
+            "color": "#4CC9F0",
+            "radiusPct": 12
           },
           {
             "id": "far-observer",
             "label": "Người quan sát xa",
-            "kind": "probe",
-            "color": "#4CC9F0",
+            "kind": "moon",
+            "color": "#F5A623",
             "radiusPct": 12
           }
         ],
+        "visualParams": {
+          "leftClockLabel": "Đồng hồ của bạn",
+          "rightClockLabel": "Người đứng xa thấy",
+          "leftClockRate": 1,
+          "rightClockRate": 0.22,
+          "leftClockNote": "Vẫn trôi bình thường",
+          "rightClockNote": "Chậm dần rồi mờ đi"
+        },
+        "calloutBadge": "Khác biệt hệ quy chiếu",
         "showGuideProbe": false
       },
-      "dialogueText": "Người nhìn từ xa sẽ thấy bạn chậm dần rồi mờ đi sát ranh giới ấy.",
+      "dialogueText": "Người nhìn từ xa sẽ thấy đồng hồ của bạn chậm dần rồi mờ đi sát ranh giới ấy, trong khi bạn vẫn thấy thời gian trôi bình thường.",
       "voiceId": "narrator-vi-explainer",
       "role": "narrator",
-      "voPath": "audio/vo/5bebcc7ceb8ec64f275b05f59e2993a3d807bbb0ac996f17e65aa1be8ed69226.wav",
-      "voSourceStartMs": 60,
-      "voSourceEndMs": 3300,
+      "voPath": "audio/vo/82aced6021cd411187cee911792e30614ff9767db8c16c6bede62590cfbb2b34.wav",
+      "voSourceStartMs": 80,
+      "voSourceEndMs": 6400,
       "editing": {
         "leadInMs": 80,
         "tailOutMs": 140,
@@ -768,98 +883,182 @@
           "startMs": 107,
           "endMs": 187,
           "timestampMs": 107,
-          "confidence": 0.5427983179688454
+          "confidence": 0.4937783684581518
         },
         {
           "text": " nhìn",
           "startMs": 187,
-          "endMs": 387,
+          "endMs": 347,
           "timestampMs": 187,
-          "confidence": 0.8557099103927612
+          "confidence": 0.8922414481639862
         },
         {
           "text": " từ xa",
-          "startMs": 387,
+          "startMs": 347,
           "endMs": 787,
-          "timestampMs": 387,
-          "confidence": 0.00889499961135698
+          "timestampMs": 347,
+          "confidence": 0.03730379568438972
         },
         {
           "text": " sẽ",
           "startMs": 787,
           "endMs": 927,
           "timestampMs": 787,
-          "confidence": 0.941254198551178
+          "confidence": 0.9167969822883606
         },
         {
-          "text": " thấy bạn",
+          "text": " thấy đồng",
           "startMs": 927,
           "endMs": 1267,
           "timestampMs": 927,
-          "confidence": 0.08925466401706217
+          "confidence": 0.014004346303408965
+        },
+        {
+          "text": " hồ",
+          "startMs": 1287,
+          "endMs": 1447,
+          "timestampMs": 1287,
+          "confidence": 0.693296030163765
+        },
+        {
+          "text": " của",
+          "startMs": 1447,
+          "endMs": 1567,
+          "timestampMs": 1447,
+          "confidence": 0.9597893357276917
+        },
+        {
+          "text": " bạn",
+          "startMs": 1567,
+          "endMs": 1747,
+          "timestampMs": 1567,
+          "confidence": 0.9005759954452515
         },
         {
           "text": " chậm",
-          "startMs": 1267,
-          "endMs": 1487,
-          "timestampMs": 1267,
-          "confidence": 0.6986940503120422
+          "startMs": 1747,
+          "endMs": 2047,
+          "timestampMs": 1747,
+          "confidence": 0.5123426417509714
         },
         {
           "text": " dần",
-          "startMs": 1487,
-          "endMs": 1727,
-          "timestampMs": 1487,
-          "confidence": 0.49582813680171967
+          "startMs": 2047,
+          "endMs": 2267,
+          "timestampMs": 2047,
+          "confidence": 0.5996324419975281
         },
         {
           "text": " rồi",
-          "startMs": 1727,
-          "endMs": 1987,
-          "timestampMs": 1727,
-          "confidence": 0.371543288230896
+          "startMs": 2267,
+          "endMs": 2547,
+          "timestampMs": 2267,
+          "confidence": 0.6688970923423767
         },
         {
           "text": " mờ",
-          "startMs": 1987,
-          "endMs": 2207,
-          "timestampMs": 1987,
-          "confidence": 0.4243268594145775
+          "startMs": 2547,
+          "endMs": 2807,
+          "timestampMs": 2547,
+          "confidence": 0.4670627973973751
         },
         {
           "text": " đi",
-          "startMs": 2207,
-          "endMs": 2367,
-          "timestampMs": 2207,
-          "confidence": 0.8122841715812683
+          "startMs": 2807,
+          "endMs": 2947,
+          "timestampMs": 2807,
+          "confidence": 0.8891257643699646
         },
         {
           "text": " sát",
-          "startMs": 2367,
-          "endMs": 2567,
-          "timestampMs": 2367,
-          "confidence": 0.23027745448052883
+          "startMs": 2947,
+          "endMs": 3167,
+          "timestampMs": 2947,
+          "confidence": 0.6373370885848999
         },
         {
           "text": " ranh",
-          "startMs": 2667,
-          "endMs": 2847,
-          "timestampMs": 2667,
-          "confidence": 0.48682739424657484
+          "startMs": 3167,
+          "endMs": 3487,
+          "timestampMs": 3167,
+          "confidence": 0.48959697665895874
         },
         {
           "text": " giới",
-          "startMs": 2847,
-          "endMs": 2967,
-          "timestampMs": 2847,
-          "confidence": 0.39508773386478424
+          "startMs": 3487,
+          "endMs": 3627,
+          "timestampMs": 3487,
+          "confidence": 0.2968555949628353
         },
         {
-          "text": " ấy.",
-          "startMs": 2967,
-          "endMs": 3247,
-          "timestampMs": 2967,
-          "confidence": 0.5848215520381927
+          "text": " ấy,",
+          "startMs": 3627,
+          "endMs": 3887,
+          "timestampMs": 3627,
+          "confidence": 0.6133269518613815
+        },
+        {
+          "text": " trong",
+          "startMs": 4307,
+          "endMs": 4347,
+          "timestampMs": 4307,
+          "confidence": 0.2803556413030795
+        },
+        {
+          "text": " khi",
+          "startMs": 4347,
+          "endMs": 4547,
+          "timestampMs": 4347,
+          "confidence": 0.9279475808143616
+        },
+        {
+          "text": " bạn",
+          "startMs": 4547,
+          "endMs": 4787,
+          "timestampMs": 4547,
+          "confidence": 0.95919269323349
+        },
+        {
+          "text": " vẫn",
+          "startMs": 4787,
+          "endMs": 4947,
+          "timestampMs": 4787,
+          "confidence": 0.8582156300544739
+        },
+        {
+          "text": " thấy",
+          "startMs": 4947,
+          "endMs": 5187,
+          "timestampMs": 4947,
+          "confidence": 0.15452638070564717
+        },
+        {
+          "text": " thời gian",
+          "startMs": 5187,
+          "endMs": 5607,
+          "timestampMs": 5187,
+          "confidence": 0.015899245062125072
+        },
+        {
+          "text": " trôi",
+          "startMs": 5607,
+          "endMs": 5847,
+          "timestampMs": 5607,
+          "confidence": 0.22399082505732318
+        },
+        {
+          "text": " bình",
+          "startMs": 5847,
+          "endMs": 5967,
+          "timestampMs": 5847,
+          "confidence": 0.6404039412736893
+        },
+        {
+          "text": " thường.",
+          "startMs": 5967,
+          "endMs": 6327,
+          "timestampMs": 5967,
+          "confidence": 0.4446113142633597
         }
       ],
       "manualEvents": []
@@ -868,14 +1067,14 @@
       "id": "s05_tidal_stretch",
       "index": 4,
       "chapterId": "ch03_tidal",
-      "narrativePurpose": "Contrast head vs feet gravitational pull creating tidal stretching",
-      "durationFrames": 167,
+      "narrativePurpose": "Deform a falling probe radially under near-vs-far tidal gravity gradient vectors without fabricated multipliers",
+      "durationFrames": 197,
       "durationSource": "audio-vo",
       "padStartFrames": 2,
       "padEndFrames": 4,
-      "background": "planetary-scale",
+      "background": "gravity-grid",
       "character": "cosmic-probe",
-      "motion": "scale-reveal",
+      "motion": "trajectory",
       "expression": "worried",
       "audioCues": {
         "ambience": "deep-space-bed",
@@ -894,46 +1093,45 @@
         "overlapFrames": 0
       },
       "cosmicScene": {
-        "template": "scale-compare",
-        "layout": "split-comparison",
+        "template": "tidal-deformation",
+        "layout": "immersive-diagram",
         "headline": "LỰC THỦY TRIỀU KÉO GIÃN",
-        "sublabel": "Đầu gần tâm chịu lực hút mạnh hơn phần xa tâm",
+        "sublabel": "Phía gần tâm chịu lực hút mạnh hơn phần xa tâm",
         "notToScaleLabel": "Minh họa không theo tỉ lệ",
         "claimIds": [
           "BH-05"
         ],
         "bodies": [
           {
-            "id": "near-pull",
-            "label": "Lực hút phía gần",
-            "kind": "star",
+            "id": "bh-core",
+            "label": "Tâm hố đen",
+            "kind": "black-hole",
             "color": "#F5A623",
-            "radiusPct": 28
+            "radiusPct": 22
           },
           {
-            "id": "far-pull",
-            "label": "Lực hút phía xa",
-            "kind": "planet",
+            "id": "probe",
+            "label": "Tàu thăm dò bị kéo giãn",
+            "kind": "probe",
             "color": "#4CC9F0",
-            "radiusPct": 12
+            "radiusPct": 14
           }
         ],
-        "compareRatio": {
-          "leftLabel": "Phía gần hố đen",
-          "rightLabel": "Phía xa hơn",
-          "leftValue": "Hút mạnh hơn",
-          "rightValue": "Hút yếu hơn",
-          "scaleFactor": 4
+        "visualParams": {
+          "stretchFactor": 2.3,
+          "nearForceLabel": "Phía gần: lực hút mạnh hơn",
+          "farForceLabel": "Phía xa: lực hút yếu hơn",
+          "shatterIntoFragments": false
         },
         "calloutBadge": "Spaghettification",
         "showGuideProbe": false
       },
-      "dialogueText": "Nhưng với chính bạn, thời gian vẫn trôi bình thường, còn lực thủy triều sẽ kéo giãn bạn theo chiều rơi.",
+      "dialogueText": "Cùng lúc đó, phía gần hố đen chịu lực hút mạnh hơn phần xa hơn, kéo giãn cơ thể hay tàu thăm dò theo chiều rơi.",
       "voiceId": "narrator-vi-explainer",
       "role": "narrator",
-      "voPath": "audio/vo/531e2c05b28bbca0efe7efa3df776b9564f3840dc49a19a0b35eef6399def5ab.wav",
-      "voSourceStartMs": 60,
-      "voSourceEndMs": 5400,
+      "voPath": "audio/vo/0477cb525779df53b228b2ab0f667c0a0603eb2d52b2fdb5b78de2fa54534649.wav",
+      "voSourceStartMs": 0,
+      "voSourceEndMs": 6340,
       "editing": {
         "leadInMs": 80,
         "tailOutMs": 140,
@@ -941,116 +1139,165 @@
       },
       "captions": [
         {
-          "text": " Nhưng",
+          "text": " Cùng",
           "startMs": 107,
-          "endMs": 287,
+          "endMs": 227,
           "timestampMs": 107,
-          "confidence": 0.43114712089300156
+          "confidence": 0.4672240037471056
         },
         {
-          "text": " với",
-          "startMs": 287,
-          "endMs": 447,
-          "timestampMs": 287,
-          "confidence": 0.9568895101547241
+          "text": " lúc",
+          "startMs": 367,
+          "endMs": 467,
+          "timestampMs": 367,
+          "confidence": 0.9523743987083435
         },
         {
-          "text": " chính",
-          "startMs": 447,
-          "endMs": 627,
-          "timestampMs": 447,
-          "confidence": 0.7517352104187012
+          "text": " đó,",
+          "startMs": 467,
+          "endMs": 667,
+          "timestampMs": 467,
+          "confidence": 0.9472987353801727
         },
         {
-          "text": " bạn,",
-          "startMs": 627,
-          "endMs": 847,
-          "timestampMs": 627,
-          "confidence": 0.489275723695755
+          "text": " phía",
+          "startMs": 1107,
+          "endMs": 1187,
+          "timestampMs": 1107,
+          "confidence": 0.453031268902123
         },
         {
-          "text": " thời gian",
-          "startMs": 1347,
-          "endMs": 1607,
-          "timestampMs": 1347,
-          "confidence": 0.04197309098284071
+          "text": " gần",
+          "startMs": 1187,
+          "endMs": 1387,
+          "timestampMs": 1187,
+          "confidence": 0.7543703615665436
         },
         {
-          "text": " vẫn",
-          "startMs": 1607,
-          "endMs": 1787,
-          "timestampMs": 1607,
-          "confidence": 0.8849440217018127
+          "text": " hố",
+          "startMs": 1447,
+          "endMs": 1567,
+          "timestampMs": 1447,
+          "confidence": 0.541909746825695
         },
         {
-          "text": " trôi",
-          "startMs": 1787,
-          "endMs": 2067,
-          "timestampMs": 1787,
-          "confidence": 0.3146030757149371
+          "text": " đen",
+          "startMs": 1567,
+          "endMs": 1747,
+          "timestampMs": 1567,
+          "confidence": 0.535688079893589
         },
         {
-          "text": " bình thường,",
-          "startMs": 2067,
-          "endMs": 2487,
-          "timestampMs": 2067,
-          "confidence": 0.1010001307586208
+          "text": " chịu",
+          "startMs": 1747,
+          "endMs": 2047,
+          "timestampMs": 1747,
+          "confidence": 0.5404122956097126
         },
         {
-          "text": " còn lực",
-          "startMs": 2947,
-          "endMs": 3167,
-          "timestampMs": 2947,
-          "confidence": 0.04550744220614433
+          "text": " lực",
+          "startMs": 2047,
+          "endMs": 2187,
+          "timestampMs": 2047,
+          "confidence": 0.5972720682621002
         },
         {
-          "text": " thủy",
-          "startMs": 3207,
-          "endMs": 3347,
-          "timestampMs": 3207,
-          "confidence": 0.17326158686319104
+          "text": " hút",
+          "startMs": 2247,
+          "endMs": 2347,
+          "timestampMs": 2247,
+          "confidence": 0.6500227153301239
         },
         {
-          "text": " triều sẽ",
-          "startMs": 3347,
-          "endMs": 3927,
-          "timestampMs": 3347,
-          "confidence": 0.053813279657333624
+          "text": " mạnh",
+          "startMs": 2347,
+          "endMs": 2547,
+          "timestampMs": 2347,
+          "confidence": 0.9381983280181885
+        },
+        {
+          "text": " hơn",
+          "startMs": 2547,
+          "endMs": 2767,
+          "timestampMs": 2547,
+          "confidence": 0.9222726225852966
+        },
+        {
+          "text": " phần",
+          "startMs": 2767,
+          "endMs": 3067,
+          "timestampMs": 2767,
+          "confidence": 0.9031824767589569
+        },
+        {
+          "text": " xa",
+          "startMs": 3067,
+          "endMs": 3307,
+          "timestampMs": 3067,
+          "confidence": 0.7748075127601624
+        },
+        {
+          "text": " hơn,",
+          "startMs": 3307,
+          "endMs": 3887,
+          "timestampMs": 3307,
+          "confidence": 0.7905340492725372
         },
         {
           "text": " kéo",
-          "startMs": 3927,
-          "endMs": 4187,
-          "timestampMs": 3927,
-          "confidence": 0.7694101631641388
+          "startMs": 3907,
+          "endMs": 3987,
+          "timestampMs": 3907,
+          "confidence": 0.5122872795909643
         },
         {
           "text": " giãn",
-          "startMs": 4187,
-          "endMs": 4447,
-          "timestampMs": 4187,
-          "confidence": 0.4294297508895397
+          "startMs": 3987,
+          "endMs": 4287,
+          "timestampMs": 3987,
+          "confidence": 0.3547202777117491
         },
         {
-          "text": " bạn",
-          "startMs": 4447,
-          "endMs": 4587,
-          "timestampMs": 4447,
-          "confidence": 0.8394310474395752
+          "text": " cơ",
+          "startMs": 4307,
+          "endMs": 4427,
+          "timestampMs": 4307,
+          "confidence": 0.8210748136043549
+        },
+        {
+          "text": " thể hay",
+          "startMs": 4427,
+          "endMs": 4927,
+          "timestampMs": 4427,
+          "confidence": 0.08588997004214131
+        },
+        {
+          "text": " tàu",
+          "startMs": 4927,
+          "endMs": 5227,
+          "timestampMs": 4927,
+          "confidence": 0.2524138322487488
+        },
+        {
+          "text": " thăm dò",
+          "startMs": 5267,
+          "endMs": 5587,
+          "timestampMs": 5267,
+          "confidence": 0.01830774053814821
         },
         {
           "text": " theo chiều",
-          "startMs": 4687,
-          "endMs": 5007,
-          "timestampMs": 4687,
-          "confidence": 0.075163641537074
+          "startMs": 5587,
+          "endMs": 6047,
+          "timestampMs": 5587,
+          "confidence": 0.144745649866915
         },
         {
           "text": " rơi.",
-          "startMs": 5007,
-          "endMs": 5347,
-          "timestampMs": 5007,
-          "confidence": 0.5851105600595474
+          "startMs": 6047,
+          "endMs": 6347,
+          "timestampMs": 6047,
+          "confidence": 0.6385130807757378
         }
       ],
       "manualEvents": []
@@ -1059,14 +1306,14 @@
       "id": "s06_mass_difference",
       "index": 5,
       "chapterId": "ch03_tidal",
-      "narrativePurpose": "Compare stellar-mass vs supermassive black hole horizon survival depth",
-      "durationFrames": 221,
+      "narrativePurpose": "Compare stellar-mass vs supermassive black holes directly using black-hole silhouettes and tidal disruption zones",
+      "durationFrames": 247,
       "durationSource": "audio-vo",
       "padStartFrames": 2,
       "padEndFrames": 4,
       "background": "planetary-scale",
       "character": "cosmic-probe",
-      "motion": "pulse-callout",
+      "motion": "scale-reveal",
       "expression": "focused",
       "audioCues": {
         "ambience": "deep-space-bed",
@@ -1085,46 +1332,48 @@
         "overlapFrames": 6
       },
       "cosmicScene": {
-        "template": "cutaway-layers",
-        "layout": "vertical-flow",
+        "template": "scale-compare",
+        "layout": "split-comparison",
         "headline": "TÙY KHỐI LƯỢNG HỐ ĐEN",
-        "sublabel": "Chân trời rộng hơn giúp lực thủy triều tại rìa êm hơn",
+        "sublabel": "Chân trời càng rộng, lực thủy triều tại rìa càng êm hơn",
         "notToScaleLabel": "Minh họa không theo tỉ lệ",
         "claimIds": [
           "BH-06"
         ],
         "bodies": [
           {
-            "id": "outer",
-            "label": "Ngoài chân trời",
-            "kind": "planet",
+            "id": "stellar-bh",
+            "label": "Hố đen khối lượng sao",
+            "kind": "black-hole",
+            "color": "#E76E50",
+            "radiusPct": 15,
+            "zoneNote": "Vùng xé nằm ngoài chân trời"
+          },
+          {
+            "id": "supermassive-bh",
+            "label": "Hố đen siêu khối lượng",
+            "kind": "black-hole",
             "color": "#4CC9F0",
-            "radiusPct": 30
-          },
-          {
-            "id": "horizon",
-            "label": "Chân trời sự kiện",
-            "kind": "planet",
-            "color": "#3B82F6",
-            "radiusPct": 22
-          },
-          {
-            "id": "deep",
-            "label": "Vùng xé thủy triều",
-            "kind": "star",
-            "color": "#F5A623",
-            "radiusPct": 14
+            "radiusPct": 30,
+            "zoneNote": "Lọt qua rìa mới bị kéo giãn"
           }
         ],
+        "compareRatio": {
+          "leftLabel": "Hố đen khối lượng sao",
+          "rightLabel": "Hố đen siêu khối lượng",
+          "leftValue": "Xé ngoài chân trời",
+          "rightValue": "Qua chân trời rồi xé",
+          "showMultiplierBadge": false
+        },
         "calloutBadge": "Khối lượng sao vs Siêu khối lượng",
         "showGuideProbe": false
       },
-      "dialogueText": "Ở hố đen nhỏ, bạn bị xé trước chân trời; còn hố đen siêu khối lượng cho phép bạn lọt qua trước khi bị kéo giãn sâu bên trong.",
+      "dialogueText": "Ở hố đen khối lượng sao, lực thủy triều xé rách bạn trước chân trời; còn hố đen siêu khối lượng cho phép lọt qua trước khi bị kéo giãn sâu bên trong.",
       "voiceId": "narrator-vi-explainer",
       "role": "narrator",
-      "voPath": "audio/vo/0bf21480fbe3a3cd0815172dfe18fc199d01249542b52bc5e6d046a8e851aa26.wav",
+      "voPath": "audio/vo/e2a1ba536a5bcaa9a0ce5e75248c61ac5d1328a0dfa09c8758f24a6c7426d677.wav",
       "voSourceStartMs": 20,
-      "voSourceEndMs": 7160,
+      "voSourceEndMs": 8040,
       "editing": {
         "leadInMs": 80,
         "tailOutMs": 140,
@@ -1134,184 +1383,205 @@
         {
           "text": " Ở",
           "startMs": 107,
-          "endMs": 207,
+          "endMs": 187,
           "timestampMs": 107,
-          "confidence": 0.4902138262987137
+          "confidence": 0.49454834312200546
         },
         {
           "text": " hố",
-          "startMs": 207,
-          "endMs": 427,
-          "timestampMs": 207,
-          "confidence": 0.4533435106277466
+          "startMs": 187,
+          "endMs": 407,
+          "timestampMs": 187,
+          "confidence": 0.3779291734099388
         },
         {
           "text": " đen",
-          "startMs": 427,
-          "endMs": 547,
-          "timestampMs": 427,
-          "confidence": 0.5654320865869522
-        },
-        {
-          "text": " nhỏ,",
-          "startMs": 547,
-          "endMs": 787,
-          "timestampMs": 547,
-          "confidence": 0.8132802695035934
-        },
-        {
-          "text": " bạn",
-          "startMs": 1327,
-          "endMs": 1387,
-          "timestampMs": 1327,
-          "confidence": 0.37387263774871826
-        },
-        {
-          "text": " bị",
-          "startMs": 1387,
-          "endMs": 1547,
-          "timestampMs": 1387,
-          "confidence": 0.9811408519744873
-        },
-        {
-          "text": " xé trước",
-          "startMs": 1547,
-          "endMs": 2027,
-          "timestampMs": 1547,
-          "confidence": 0.14388484507799149
-        },
-        {
-          "text": " chân trời;",
-          "startMs": 2067,
-          "endMs": 2887,
-          "timestampMs": 2067,
-          "confidence": 0.07325077229203696
-        },
-        {
-          "text": " còn hố",
-          "startMs": 2887,
-          "endMs": 3207,
-          "timestampMs": 2887,
-          "confidence": 0.014787539839744568
-        },
-        {
-          "text": " đen",
-          "startMs": 3207,
-          "endMs": 3387,
-          "timestampMs": 3207,
-          "confidence": 0.9683127105236053
-        },
-        {
-          "text": " siêu",
-          "startMs": 3387,
-          "endMs": 3647,
-          "timestampMs": 3387,
-          "confidence": 0.5275938883423805
+          "startMs": 407,
+          "endMs": 587,
+          "timestampMs": 407,
+          "confidence": 0.6227372586727142
         },
         {
           "text": " khối",
-          "startMs": 3647,
-          "endMs": 3867,
-          "timestampMs": 3647,
-          "confidence": 0.8859433531761169
+          "startMs": 587,
+          "endMs": 847,
+          "timestampMs": 587,
+          "confidence": 0.8414833843708038
         },
         {
           "text": " lượng",
-          "startMs": 3867,
-          "endMs": 4087,
-          "timestampMs": 3867,
-          "confidence": 0.874251514673233
+          "startMs": 847,
+          "endMs": 1007,
+          "timestampMs": 847,
+          "confidence": 0.9342290461063385
+        },
+        {
+          "text": " sao,",
+          "startMs": 1007,
+          "endMs": 1687,
+          "timestampMs": 1007,
+          "confidence": 0.46861666440963745
+        },
+        {
+          "text": " lực",
+          "startMs": 1687,
+          "endMs": 1807,
+          "timestampMs": 1687,
+          "confidence": 0.6814070045948029
+        },
+        {
+          "text": " thủy",
+          "startMs": 1847,
+          "endMs": 2047,
+          "timestampMs": 1847,
+          "confidence": 0.38121686289377976
+        },
+        {
+          "text": " triều",
+          "startMs": 2067,
+          "endMs": 2227,
+          "timestampMs": 2067,
+          "confidence": 0.20307489264178002
+        },
+        {
+          "text": " xé rách",
+          "startMs": 2227,
+          "endMs": 2627,
+          "timestampMs": 2227,
+          "confidence": 0.11715831980109215
+        },
+        {
+          "text": " bạn trước",
+          "startMs": 2627,
+          "endMs": 3127,
+          "timestampMs": 2627,
+          "confidence": 0.11691578477621078
+        },
+        {
+          "text": " chân trời;",
+          "startMs": 3127,
+          "endMs": 3927,
+          "timestampMs": 3127,
+          "confidence": 0.14866237655466344
+        },
+        {
+          "text": " còn hố",
+          "startMs": 3927,
+          "endMs": 4207,
+          "timestampMs": 3927,
+          "confidence": 0.00009459962893743068
+        },
+        {
+          "text": " đen",
+          "startMs": 4207,
+          "endMs": 4447,
+          "timestampMs": 4207,
+          "confidence": 0.9674409329891205
+        },
+        {
+          "text": " siêu",
+          "startMs": 4447,
+          "endMs": 4667,
+          "timestampMs": 4447,
+          "confidence": 0.5885699763894081
+        },
+        {
+          "text": " khối",
+          "startMs": 4667,
+          "endMs": 4887,
+          "timestampMs": 4667,
+          "confidence": 0.9541241824626923
+        },
+        {
+          "text": " lượng",
+          "startMs": 4887,
+          "endMs": 5107,
+          "timestampMs": 4887,
+          "confidence": 0.973686009645462
         },
         {
           "text": " cho",
-          "startMs": 4267,
-          "endMs": 4367,
-          "timestampMs": 4267,
-          "confidence": 0.9126779437065125
+          "startMs": 5107,
+          "endMs": 5287,
+          "timestampMs": 5107,
+          "confidence": 0.871720016002655
         },
         {
           "text": " phép",
-          "startMs": 4367,
-          "endMs": 4567,
-          "timestampMs": 4367,
-          "confidence": 0.8179854452610016
-        },
-        {
-          "text": " bạn",
-          "startMs": 4587,
-          "endMs": 4767,
-          "timestampMs": 4587,
-          "confidence": 0.17164792120456696
+          "startMs": 5287,
+          "endMs": 5507,
+          "timestampMs": 5287,
+          "confidence": 0.7743882834911346
         },
         {
           "text": " lọt",
-          "startMs": 4967,
-          "endMs": 5067,
-          "timestampMs": 4967,
-          "confidence": 0.5356119175752004
+          "startMs": 5507,
+          "endMs": 5827,
+          "timestampMs": 5507,
+          "confidence": 0.8158660928408304
         },
         {
           "text": " qua",
-          "startMs": 5067,
-          "endMs": 5227,
-          "timestampMs": 5067,
-          "confidence": 0.9098860621452332
+          "startMs": 5887,
+          "endMs": 6007,
+          "timestampMs": 5887,
+          "confidence": 0.919032096862793
         },
         {
           "text": " trước",
-          "startMs": 5227,
-          "endMs": 5567,
-          "timestampMs": 5227,
-          "confidence": 0.3236642651427246
+          "startMs": 6007,
+          "endMs": 6447,
+          "timestampMs": 6007,
+          "confidence": 0.318568622834088
         },
         {
           "text": " khi",
-          "startMs": 5567,
-          "endMs": 5707,
-          "timestampMs": 5567,
-          "confidence": 0.9737879037857056
+          "startMs": 6447,
+          "endMs": 6647,
+          "timestampMs": 6447,
+          "confidence": 0.623052716255188
         },
         {
           "text": " bị",
-          "startMs": 5707,
-          "endMs": 5927,
-          "timestampMs": 5707,
-          "confidence": 0.9974551796913147
+          "startMs": 6647,
+          "endMs": 6847,
+          "timestampMs": 6647,
+          "confidence": 0.997082531452179
         },
         {
           "text": " kéo",
-          "startMs": 5927,
-          "endMs": 6207,
-          "timestampMs": 5927,
-          "confidence": 0.5324433743953705
+          "startMs": 6847,
+          "endMs": 7107,
+          "timestampMs": 6847,
+          "confidence": 0.48680953308939934
         },
         {
           "text": " giãn",
-          "startMs": 6207,
-          "endMs": 6527,
-          "timestampMs": 6207,
-          "confidence": 0.353324015935262
+          "startMs": 7107,
+          "endMs": 7367,
+          "timestampMs": 7107,
+          "confidence": 0.4272485375404358
         },
         {
           "text": " sâu",
-          "startMs": 6547,
-          "endMs": 6687,
-          "timestampMs": 6547,
-          "confidence": 0.4960224777460098
+          "startMs": 7367,
+          "endMs": 7567,
+          "timestampMs": 7367,
+          "confidence": 0.7855021953582764
         },
         {
           "text": " bên",
-          "startMs": 6687,
-          "endMs": 6847,
-          "timestampMs": 6687,
-          "confidence": 0.5273534655570984
+          "startMs": 7567,
+          "endMs": 7707,
+          "timestampMs": 7567,
+          "confidence": 0.7274442911148071
         },
         {
           "text": " trong.",
-          "startMs": 6847,
-          "endMs": 7147,
-          "timestampMs": 6847,
-          "confidence": 0.4747850777372757
+          "startMs": 7707,
+          "endMs": 8027,
+          "timestampMs": 7707,
+          "confidence": 0.43479211085650604
         }
       ],
       "manualEvents": []
@@ -1320,8 +1590,8 @@
       "id": "s07_payoff",
       "index": 6,
       "chapterId": "ch04_payoff",
-      "narrativePurpose": "Close the central question tying time dilation, horizon, and mass-dependent tidal forces",
-      "durationFrames": 180,
+      "narrativePurpose": "Close the central question tying idealized model conditions, one-way horizon, and mass-dependent tidal disruption",
+      "durationFrames": 229,
       "durationSource": "audio-vo",
       "padStartFrames": 3,
       "padEndFrames": 7,
@@ -1349,7 +1619,7 @@
         "template": "timeline-sweep",
         "layout": "cinematic-data",
         "headline": "HÀNH TRÌNH MỘT CHIỀU",
-        "sublabel": "Khối lượng hố đen quyết định nơi lực thủy triều thắng thế",
+        "sublabel": "Kết quả phụ thuộc mô hình lý tưởng & khối lượng hố đen",
         "claimIds": [
           "BH-01",
           "BH-03",
@@ -1359,42 +1629,42 @@
         "bodies": [
           {
             "id": "m1",
-            "label": "Giả định rơi tự do",
+            "label": "Giả định rơi cô lập",
             "kind": "probe",
             "color": "#4CC9F0",
             "radiusPct": 11
           },
           {
             "id": "m2",
-            "label": "Giãn nở thời gian",
-            "kind": "planet",
+            "label": "Hai nhịp đồng hồ",
+            "kind": "moon",
             "color": "#8FA3CC",
             "radiusPct": 11
           },
           {
             "id": "m3",
-            "label": "Chân trời sự kiện",
+            "label": "Chân trời một chiều",
             "kind": "black-hole",
             "color": "#F5A623",
             "radiusPct": 12
           },
           {
             "id": "m4",
-            "label": "Kéo giãn thủy triều",
-            "kind": "star",
+            "label": "Thủy triều theo khối lượng",
+            "kind": "black-hole",
             "color": "#E76E50",
             "radiusPct": 12
           }
         ],
-        "calloutBadge": "COSMIC EXPLAINER · EP 02",
+        "calloutBadge": "Cosmic Explainer · Hố đen",
         "showGuideProbe": false
       },
-      "dialogueText": "Vậy rơi vào hố đen là hành trình một chiều, nơi khối lượng hố đen quyết định thời điểm bạn bị lực thủy triều phá hủy.",
+      "dialogueText": "Vậy trong mô hình rơi tự do lý tưởng, rơi vào hố đen là hành trình một chiều, và khối lượng hố đen quyết định nơi lực thủy triều phá hủy vật thể.",
       "voiceId": "narrator-vi-explainer",
       "role": "narrator",
-      "voPath": "audio/vo/579566b8568bc45c59b49befc94715645e1da79c2c083223f23ed709f5a23188.wav",
-      "voSourceStartMs": 60,
-      "voSourceEndMs": 5700,
+      "voPath": "audio/vo/849439b50cdf7837ef9750be6fda2a59c0534f049cdee538cb14a18c42e7fb0a.wav",
+      "voSourceStartMs": 0,
+      "voSourceEndMs": 7280,
       "editing": {
         "leadInMs": 100,
         "tailOutMs": 220,
@@ -1403,164 +1673,227 @@
       "captions": [
         {
           "text": " Vậy",
-          "startMs": 140,
-          "endMs": 300,
-          "timestampMs": 140,
-          "confidence": 0.43853037152439356
+          "startMs": 100,
+          "endMs": 240,
+          "timestampMs": 100,
+          "confidence": 0.26880928548052907
+        },
+        {
+          "text": " trong",
+          "startMs": 240,
+          "endMs": 440,
+          "timestampMs": 240,
+          "confidence": 0.32233500959591765
+        },
+        {
+          "text": " mô",
+          "startMs": 440,
+          "endMs": 580,
+          "timestampMs": 440,
+          "confidence": 0.7737881541252136
+        },
+        {
+          "text": " hình",
+          "startMs": 580,
+          "endMs": 740,
+          "timestampMs": 580,
+          "confidence": 0.8516366481781006
         },
         {
           "text": " rơi",
-          "startMs": 300,
-          "endMs": 520,
-          "timestampMs": 300,
-          "confidence": 0.4086157828569412
+          "startMs": 740,
+          "endMs": 980,
+          "timestampMs": 740,
+          "confidence": 0.5113852955400944
+        },
+        {
+          "text": " tự",
+          "startMs": 980,
+          "endMs": 1120,
+          "timestampMs": 980,
+          "confidence": 0.30145386832873555
+        },
+        {
+          "text": " do",
+          "startMs": 1120,
+          "endMs": 1300,
+          "timestampMs": 1120,
+          "confidence": 0.46134066581726074
+        },
+        {
+          "text": " lý",
+          "startMs": 1300,
+          "endMs": 1540,
+          "timestampMs": 1300,
+          "confidence": 0.8753770589828491
+        },
+        {
+          "text": " tưởng,",
+          "startMs": 1540,
+          "endMs": 2260,
+          "timestampMs": 1540,
+          "confidence": 0.49013482134614605
+        },
+        {
+          "text": " rơi",
+          "startMs": 2300,
+          "endMs": 2380,
+          "timestampMs": 2300,
+          "confidence": 0.5935555920004845
         },
         {
           "text": " vào",
-          "startMs": 520,
-          "endMs": 680,
-          "timestampMs": 520,
-          "confidence": 0.4628448784351349
-        },
-        {
-          "text": " hố đen",
-          "startMs": 680,
-          "endMs": 1040,
-          "timestampMs": 680,
-          "confidence": 0.09729745797812939
-        },
-        {
-          "text": " là",
-          "startMs": 1040,
-          "endMs": 1340,
-          "timestampMs": 1040,
-          "confidence": 0.9682676196098328
-        },
-        {
-          "text": " hành",
-          "startMs": 1340,
-          "endMs": 1500,
-          "timestampMs": 1340,
-          "confidence": 0.894750565290451
-        },
-        {
-          "text": " trình",
-          "startMs": 1520,
-          "endMs": 1720,
-          "timestampMs": 1520,
-          "confidence": 0.26896736517771086
-        },
-        {
-          "text": " một",
-          "startMs": 1720,
-          "endMs": 1860,
-          "timestampMs": 1720,
-          "confidence": 0.910932719707489
-        },
-        {
-          "text": " chiều,",
-          "startMs": 1860,
-          "endMs": 2600,
-          "timestampMs": 1860,
-          "confidence": 0.42097150534391403
-        },
-        {
-          "text": " nơi",
-          "startMs": 2600,
-          "endMs": 2700,
-          "timestampMs": 2600,
-          "confidence": 0.576202005147934
-        },
-        {
-          "text": " khối",
-          "startMs": 2700,
-          "endMs": 2860,
-          "timestampMs": 2700,
-          "confidence": 0.6567244678735733
-        },
-        {
-          "text": " lượng",
-          "startMs": 2860,
-          "endMs": 3040,
-          "timestampMs": 2860,
-          "confidence": 0.9541843831539154
+          "startMs": 2380,
+          "endMs": 2520,
+          "timestampMs": 2380,
+          "confidence": 0.24990274012088776
         },
         {
           "text": " hố",
-          "startMs": 3040,
-          "endMs": 3220,
-          "timestampMs": 3040,
-          "confidence": 0.9593161344528198
+          "startMs": 2520,
+          "endMs": 2680,
+          "timestampMs": 2520,
+          "confidence": 0.3403809852898121
         },
         {
           "text": " đen",
-          "startMs": 3220,
-          "endMs": 3440,
-          "timestampMs": 3220,
-          "confidence": 0.9741673767566681
+          "startMs": 2680,
+          "endMs": 2840,
+          "timestampMs": 2680,
+          "confidence": 0.3825892508029938
+        },
+        {
+          "text": " là",
+          "startMs": 2840,
+          "endMs": 3140,
+          "timestampMs": 2840,
+          "confidence": 0.9402791261672974
+        },
+        {
+          "text": " hành",
+          "startMs": 3140,
+          "endMs": 3300,
+          "timestampMs": 3140,
+          "confidence": 0.4931103214621544
+        },
+        {
+          "text": " trình",
+          "startMs": 3300,
+          "endMs": 3520,
+          "timestampMs": 3300,
+          "confidence": 0.27625299898378824
+        },
+        {
+          "text": " một",
+          "startMs": 3520,
+          "endMs": 3660,
+          "timestampMs": 3520,
+          "confidence": 0.8815720677375793
+        },
+        {
+          "text": " chiều,",
+          "startMs": 3660,
+          "endMs": 3940,
+          "timestampMs": 3660,
+          "confidence": 0.5166028067469597
+        },
+        {
+          "text": " và",
+          "startMs": 4440,
+          "endMs": 4480,
+          "timestampMs": 4440,
+          "confidence": 0.7004268169403076
+        },
+        {
+          "text": " khối",
+          "startMs": 4480,
+          "endMs": 4700,
+          "timestampMs": 4480,
+          "confidence": 0.9471601247787476
+        },
+        {
+          "text": " lượng",
+          "startMs": 4700,
+          "endMs": 4860,
+          "timestampMs": 4700,
+          "confidence": 0.9659023284912109
+        },
+        {
+          "text": " hố",
+          "startMs": 4860,
+          "endMs": 5040,
+          "timestampMs": 4860,
+          "confidence": 0.9707503318786621
+        },
+        {
+          "text": " đen",
+          "startMs": 5040,
+          "endMs": 5240,
+          "timestampMs": 5040,
+          "confidence": 0.9808347523212433
         },
         {
           "text": " quyết",
-          "startMs": 3440,
-          "endMs": 3700,
-          "timestampMs": 3440,
-          "confidence": 0.934689074754715
+          "startMs": 5380,
+          "endMs": 5480,
+          "timestampMs": 5380,
+          "confidence": 0.9625492095947266
         },
         {
           "text": " định",
-          "startMs": 3700,
-          "endMs": 3860,
-          "timestampMs": 3700,
-          "confidence": 0.9971272349357605
+          "startMs": 5480,
+          "endMs": 5640,
+          "timestampMs": 5480,
+          "confidence": 0.996487021446228
         },
         {
-          "text": " thời điểm",
-          "startMs": 3860,
-          "endMs": 4180,
-          "timestampMs": 3860,
-          "confidence": 0.00012057516141794622
-        },
-        {
-          "text": " bạn",
-          "startMs": 4180,
-          "endMs": 4380,
-          "timestampMs": 4180,
-          "confidence": 0.2952655851840973
-        },
-        {
-          "text": " bị",
-          "startMs": 4380,
-          "endMs": 4520,
-          "timestampMs": 4380,
-          "confidence": 0.9668458700180054
+          "text": " nơi",
+          "startMs": 5700,
+          "endMs": 5840,
+          "timestampMs": 5700,
+          "confidence": 0.9438479244709015
         },
         {
           "text": " lực",
-          "startMs": 4520,
-          "endMs": 4760,
-          "timestampMs": 4520,
-          "confidence": 0.8964093029499054
+          "startMs": 5840,
+          "endMs": 6000,
+          "timestampMs": 5840,
+          "confidence": 0.8349742889404297
         },
         {
           "text": " thủy",
-          "startMs": 4840,
-          "endMs": 4960,
-          "timestampMs": 4840,
-          "confidence": 0.36357034818502143
+          "startMs": 6060,
+          "endMs": 6160,
+          "timestampMs": 6060,
+          "confidence": 0.24715444957837462
         },
         {
           "text": " triều phá",
-          "startMs": 4960,
-          "endMs": 5420,
-          "timestampMs": 4960,
-          "confidence": 0.045058801166305784
+          "startMs": 6160,
+          "endMs": 6700,
+          "timestampMs": 6160,
+          "confidence": 0.13837932067690417
         },
         {
-          "text": " hủy.",
-          "startMs": 5420,
-          "endMs": 5680,
-          "timestampMs": 5420,
-          "confidence": 0.6068353404601414
+          "text": " hủy",
+          "startMs": 6700,
+          "endMs": 6920,
+          "timestampMs": 6700,
+          "confidence": 0.6508319973945618
+        },
+        {
+          "text": " vật",
+          "startMs": 6920,
+          "endMs": 7100,
+          "timestampMs": 6920,
+          "confidence": 0.8950255513191223
+        },
+        {
+          "text": " thể.",
+          "startMs": 7100,
+          "endMs": 7320,
+          "timestampMs": 7100,
+          "confidence": 0.44036726986329694
         }
       ],
       "manualEvents": []
