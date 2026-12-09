@@ -14,6 +14,7 @@ import {
   CutawayDiagram, FactDiagram, GravityDiagram, TimelineDiagram, HydrothermalDiagram,
   PortraitCutaway, PortraitFact, PortraitGravity, PortraitTimeline,
 } from './ExplanatoryDiagrams.tsx';
+import { BoundaryCrossing, DualClock, ParticleField, TidalDeformation } from './SemanticDiagrams.tsx';
 import {
   diagramTheme, fallbackScene, layoutFor, nativePortraitLayout, orbitDeparts, plotHeight, plotWidth, portraitDiagramSize, progressAt, shortsSafe,
 } from './scene.ts';
@@ -23,7 +24,15 @@ type CosmicStageProps = Omit<VisualStageProps, 'visualRegistry' | 'width' | 'hei
   height: number;
 };
 
+const semanticTemplates = {
+  'boundary-crossing': BoundaryCrossing,
+  'dual-clock': DualClock,
+  'tidal-deformation': TidalDeformation,
+  'particle-field': ParticleField,
+};
+
 const templates = {
+  ...semanticTemplates,
   'starfield-hook': HookDiagram,
   'scale-compare': ScaleDiagram,
   'orbit-diagram': OrbitDiagram,
@@ -37,6 +46,7 @@ const templates = {
 } satisfies Record<CosmicSceneSpec['template'], React.FC<DiagramProps>>;
 
 const portraitTemplates = {
+  ...semanticTemplates,
   'starfield-hook': PortraitHook,
   'scale-compare': PortraitScale,
   'orbit-diagram': PortraitOrbit,

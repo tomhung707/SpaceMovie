@@ -101,6 +101,10 @@ const portraitDefaults: Record<CosmicSceneSpec['template'], NativeLayout> = {
   'hydrothermal-ecosystem': 'immersive-diagram',
   'timeline-sweep': 'cinematic-data',
   'fact-callout': 'cinematic-data',
+  'boundary-crossing': 'vertical-flow',
+  'dual-clock': 'split-comparison',
+  'tidal-deformation': 'immersive-diagram',
+  'particle-field': 'immersive-diagram',
 };
 
 type PortraitLayout = {
