@@ -10,7 +10,8 @@
       "version": "1.0.0",
       "source": "scripts/make_sfx.py",
       "license": "ORIGINAL-SYNTH",
-      "preview": "public/sfx/footstep.wav"
+      "preview": "public/sfx/footstep.wav",
+      "compatibleRigs": ["stickman-v1"]
     },
     {
       "id": "success",
@@ -21,9 +22,22 @@
       "version": "1.0.0",
       "source": "scripts/make_sfx.py",
       "license": "ORIGINAL-SYNTH",
-      "preview": "public/sfx/success.wav"
+      "preview": "public/sfx/success.wav",
+      "compatibleRigs": ["stickman-v1"]
     }
   ],
-  "voices": [],
+  "voices": [
+    {
+      "id": "Hải Đăng",
+      "provider": "vieneu-v3-turbo",
+      "language": "vi",
+      "sampleRate": 48000,
+      "version": "3.8.7",
+      "source": "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo",
+      "license": "Apache-2.0",
+      "preview": "https://huggingface.co/spaces/pnnbao-ump/VieNeu-TTS-v3-Turbo",
+      "compatibleRigs": ["stickman-v1"]
+    }
+  ],
   "bgm": []
 }
