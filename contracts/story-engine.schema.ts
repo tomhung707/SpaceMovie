@@ -103,12 +103,47 @@ export const StoryCriticCriterionSchema = z.object({
   details: z.array(z.string().min(1)).min(1),
 });
 
+export const BlindAudienceQuestionSchema = z.object({
+  id: z.string().min(1),
+  question: z.string().min(1),
+  blindAnswer: z.string().min(1),
+  groundTruthRef: z.string().min(1),
+  accurate: z.boolean(),
+});
+
+export const BlindAudienceQaSchema = z.object({
+  schemaVersion: z.literal('1.0'),
+  episodeId: z.string().min(1),
+  sourceEvaluated: z.string().min(1),
+  blindReviewIsolationConfirmed: z.boolean(),
+  questions: z.array(BlindAudienceQuestionSchema).length(8),
+  confusionsOrGaps: z.array(z.string()),
+  pass: z.boolean(),
+  reviewedAt: z.string().min(1),
+});
+export type BlindAudienceQa = z.infer<typeof BlindAudienceQaSchema>;
+
+export const AxisGateResultSchema = z.object({
+  status: z.enum(['pass', 'fail', 'pending']),
+  details: z.array(z.string().min(1)).min(1),
+});
+
+export const FourAxisQaSchema = z.object({
+  technicalQa: AxisGateResultSchema,
+  narrativeQa: AxisGateResultSchema,
+  editingQa: AxisGateResultSchema,
+  audienceQa: AxisGateResultSchema,
+  overallAutomatedPass: z.boolean(),
+  humanApprovalRequired: z.literal(true),
+});
+
 export const StoryCriticReportSchema = z.object({
   schemaVersion: z.literal('1.0'),
   episodeId: z.string().min(1),
   deterministicStatus: z.enum(['PASS', 'FAIL']),
   overallScore: z.number().min(0).max(10),
   criteria: z.array(StoryCriticCriterionSchema).length(9),
+  fourAxisQa: FourAxisQaSchema.optional(),
   humanApproval: z.object({
     status: z.enum(['pending', 'approved', 'rejected']).default('pending'),
     notes: z.string().min(1),

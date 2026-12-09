@@ -1,83 +1,103 @@
-# Kịch bản Chi tiết (Polished) — Tập 01: Vị khách cuối cùng của quán trọ
+# Kịch bản Dựng Phim V2 — Tập 01: Vị khách cuối cùng của quán trọ
 
-- **Hook mở đầu:** `0–13 giây` (`s01`–`s03`: bão đêm -> la bàn chữ `T` rung loạn -> TomHưng gõ 3 tiếng và có **3 tiếng gõ đáp lại** sau cửa khóa).
-- **Thời lượng mục tiêu:** ~365 giây (~6 phút 05 giây · 4 Chương / 10 Cảnh / 44 Shots).
-- **Narrator:** Chỉ 3 câu ngắn (`s05`, `s14`, `s42`); ưu tiên đối thoại tiếng Việt đời thường, hành động hình ảnh và Sound Library Phase 6B.
-
----
-
-## CHƯƠNG 1: TIẾNG GÕ CANH BA (~90 giây · `s01`–`s11`)
-
-### Cảnh 1A — Vào Hiên Quán Trọ (`misty-forest` -> `lantern-village-lane`)
-- **s01 (`wide`, `storm`, silent, ~3.5s):** Mưa xối xả ở ngã rẽ bìa rừng. TomHưng (`hood: "up"`) giơ đèn dầu rảo bước tới hiên ngôi quán trọ khóa kín cửa. *SFX: `rain`, `thunder`.*
-- **s02 (`insert`, `night`, ~4.5s):** Áp sát thềm cửa có khe sáng vàng lọt ra, **la bàn đồng chữ `T`** rung bần bật chỉ thẳng qua khe gỗ. **TomHưng (`surprised`):** *"Ủa… kim la bàn sao lại giật mạnh ngay trước cửa quán trọ?"* *SFX: `tomhung-compass-anomaly`.*
-- **s03 (`close-up`, `night`, silent + SFX, ~5.0s):** TomHưng gõ ba tiếng vào cánh gỗ (`object-place`, `tomhung-compass-click`). Nhạc rút lặng 1.5s — bên trong vang ra đúng **ba tiếng gõ khẽ đáp lại** (`lantern-frame-tap`).
-
-### Cảnh 1B — Cánh Cửa Quán Trọ (`lantern-village-lane`)
-- **s04 (`wide`, `night`, silent + SFX, ~4.5s):** TomHưng lùi nửa bước cảnh giác nhìn lên khung cửa tối (`shock`), sấm chớp sáng lòa mái ngói ướt. *Ambience: `rain-eaves-ambience`.*
-- **s05 (`medium`, `night`, ~7.5s):** Toàn bộ cửa sổ quanh quán đều cài then tối im. **Narrator:** *"Quán trọ cổ bên sườn núi vốn tắt đèn từ canh ba, chỉ còn ngọn lửa nhỏ sau cánh cửa này."*
-- **s06 (`medium`, `night`, ~6.5s):** TomHưng bước lên sát bậu cửa gọi lớn (`reach`). **TomHưng (`surprised`):** *"Chủ quán ơi! Có ai trong nhà không? Cho tôi trú nhờ qua cơn bão với!"*
-- **s07 (`ots`, `night`, ~8.5s):** Cánh cửa gỗ hé ra một khe hẹp; Ông Tám (`gatekeeper`) rọi mắt dò xét. **Ông Tám:** *"Giờ này bão lớn lắm… Lúc nãy cậu có nghe tiếng gì sau cửa không?"*
-
-### Cảnh 1C — Lời Cảnh Báo Nơi Sảnh Quán Trọ (`wayfarer-inn`)
-- **s08 (`medium`, `lantern`, ~7.5s):** Ông Tám tránh sang một bên nhưng giơ tay chặn ngang sảnh (`reach`). **Ông Tám:** *"Vào sưởi tạm bên lò đi. Nhớ kỹ, cấm đụng vào cái bàn góc kia!"* *SFX: `cinematic-threshold-whoosh`.*
-- **s09 (`medium`, `lantern`, ~7.0s):** TomHưng đóng cửa lại (`wooden-door-close`), gỡ mũ trùm (`hood: "down"`), lộ mái tóc nâu rối. **TomHưng (`normal`):** *"Cháu là TomHưng… Cảm ơn bác. Chiếc bàn đó bác giữ cho ai vậy?"*
-- **s10 (`close-up`, `candlelight`, ~8.0s):** Ông Tám cúi gằm nhìn mũi giày (`worried`). **Ông Tám:** *"Cho người khách cuối cùng mất tích mười hai năm trước. Đừng hỏi nữa."*
-- **s11 (`wide`, `candlelight`, silent, ~5.0s):** Lò sưởi rực ấm bên trái; bên phải trên thảm đỏ là bàn góc đặt chiếc đèn dầu cháy đều trước ghế trống và cuốn sổ mở. *SFX: `fire`.*
+- **Chế độ:** Cinematic Narration + Dialogue + Visual Flashbacks + Audio-driven Smart Editing (J-cut, L-cut, Reverse-Shot, Reaction, Insert).
+- **Thời lượng tự nhiên mục tiêu:** ~3 phút 20 giây – 3 phút 50 giây (`29` shots · 4 Chương).
 
 ---
 
-## CHƯƠNG 2: TRANG SỔ MỰC ƯỚT (~100 giây · `s12`–`s23`)
+## CHƯƠNG 1: TIẾNG GÕ CANH BA (`s01`–`s07`)
 
-### Cảnh 2A — Bàn Góc & Dấu Sáp (`wayfarer-inn`)
-- **s12 (`medium`, `candlelight`, ~7.0s):** Đợi Ông Tám đi vào bếp, TomHưng (`hood: "down"`) rón rén tiến lại bàn góc (`walk`). **TomHưng (`normal`):** *"Bàn ghế lau sạch bóng… Vậy là tối nào cũng có người chạm vào đây."*
-- **s13 (`close-up`, `candlelight`, ~8.5s):** TomHưng lật nhẹ trang cuối cuốn sổ (`book-open`, `reach`). **TomHưng (`surprised`):** *"Tên là Lê Khắc Tín, từ mười hai năm trước… Nhưng dòng ngày tháng này vẫn còn ướt mực!"*
-- **s14 (`insert`, `candlelight`, ~8.0s):** Cận **trang sổ mở (`book`)** có chữ viết vội và **vết sáp nến hình nửa chữ `T`**. **Narrator:** *"Ai đó vừa ghé viết lên trang giấy này chỉ vài phút trước khi TomHưng tới."*
-- **s15 (`insert`, `candlelight`, ~8.5s):** TomHưng đặt **la bàn đồng chữ `T`** kề dấu sáp (`place-object`, `tomhung-compass-anomaly`); kim đồng lệch thẳng ra cửa sổ sau. **TomHưng (`determined`):** *"Vết sáp nửa chữ T… Nó khớp đúng với khắc rãnh sau lưng chiếc la bàn của mình!"*
-- **s16 (`medium`, `candlelight`, silent + SFX, ~4.5s):** Tiếng bước chân nhẹ lướt trên ván ướt ngoài hiên; TomHưng quay phắt về phía cửa sổ (`look-around`, `suspicious`). *SFX: `footstep-wood`.*
+- **s01 (`wide`, `storm`, `forest`, `establish`):** Mưa bão xối xả giữa đường rừng tối. **TomHưng** (`hood: "up"`, giơ đèn dầu) sải bước hướng về ánh lửa nhỏ nhoi của một ngôi quán trọ cổ ven đường.
+  - **Narrator:** *"Giữa cơn bão rừng lúc nửa đêm, TomHưng — chàng lữ khách trẻ chuyên lần theo những bí ẩn cổ xưa với chiếc la bàn đồng chữ T — vội ghé lại một quán trọ ven đường xin trú mưa."*
+  - *SFX:* `rain`, `thunder`.
 
-### Cảnh 2B — Bóng Ngoài Cửa Sổ & Cơn Hoảng Loạn (`wayfarer-inn`)
-- **s17 (`ots`, `night`, ~6.0s):** Ánh chớp lóe qua ô cửa sổ rọi rõ **bóng áo choàng trùm kín (`mysterious`)** đang cúi cạnh thùng gỗ. **TomHưng (`surprised`):** *"Khoan! Ngoài hiên có người thật kìa!"* *Ambience: `rain-eaves-ambience`.*
-- **s18 (`insert`, `night`, silent + SFX, ~5.0s):** Bóng áo choàng không cầm hung khí, chỉ đặt nhẹ một **cuộn bấc đèn khô** trên nắp thùng gỗ (`barrel`) rồi rút vào mưa. *SFX: `cloth`, `object-place`.*
-- **s19 (`medium`, `storm`, silent + SFX, ~5.0s):** Cơn gió bão giật bật chốt cửa sổ; trang sổ bay rào rạt, ngọn nến bàn góc phụt tắt. *SFX: `wind`, `wooden-door-close`.*
-- **s20 (`close-up`, `candlelight`, ~8.5s):** Ông Tám từ bếp lao ra tái mặt (`shock`, `scared`). **Ông Tám:** *"Lại nữa rồi! Cứ hễ tắt ngọn đèn góc là cái tên đó hiện về đốt quán mất thôi!"*
-- **s21 (`medium`, `lantern`, ~8.5s):** Ông Tám giật cuốn sổ định ném vào lò sưởi; TomHưng lao tới giữ chặt cổ tay ông (`pick-up`, `determined`). **TomHưng (`determined`):** *"Bác Tám, khoan đã! Đốt cuốn sổ là đốt luôn manh mối duy nhất giải oan cho cả nhà bác đấy!"*
-- **s22 (`medium`, `candlelight`, ~8.0s):** Ông Tám chùn tay thở dốc (`sad`). **Ông Tám:** *"Cậu không hiểu đâu… Mười hai năm nay tôi không dám tắt lửa cũng chỉ vì sợ đêm nay lặp lại!"*
-- **s23 (`medium`, `lantern`, ~8.0s):** TomHưng cất cuốn sổ vào túi da, kéo mũ trùm (`hood: "up"`) và giơ đèn dầu. **TomHưng (`determined`):** *"Người ngoài cửa sổ chỉ mang bấc khô tới thay dầu, họ không định hại ai đâu. Bác cứ đóng cửa chờ cháu!"*
+- **s02 (`insert`, `night`, `ancient-village`, `clue-insert`):** Tới hiên quán khóa chặt cửa, kim **la bàn đồng chữ T** trên tay TomHưng rung giật mạnh chỉ thẳng qua khe cửa gỗ.
+  - **TomHưng (`surprised`):** *"Ủa… chiếc la bàn chữ T của mình sao tự dưng rung mạnh ngay trước cánh cửa khóa kín này?"*
+  - *SFX:* `tomhung-compass-anomaly`.
 
----
+- **s03 (`close-up`, `night`, `ancient-village`, silent hold ~2.5s):** TomHưng gõ ba tiếng vào cánh cửa gỗ (`object-place`). Nhạc nền rút lặng (`intentionalHoldReason`: lắng nghe phản hồi từ bên trong) — từ phía mái hiên bên hông quán vọng ra **ba tiếng gõ gỗ lạch cạch liên tiếp** như tiếng cửa sổ khép vội rồi im bặt (`lantern-frame-tap`).
 
-## CHƯƠNG 3: DẤU SÁP & Ổ KHÓA HAI TẦNG (~100 giây · `s24`–`s35`)
+- **s04 (`ots`, `night`, `ancient-village`, `ots`, J-cut `audioPrelapFrames: 6`):** Cánh cửa hé mở, **Ông Tám** (`gatekeeper`) từ phía bếp bước ra rọi mắt cảnh giác qua khe cửa.
+  - **Ông Tám:** *"Cậu gõ gì mà lâu thế? Vào trú mưa đi… nhưng nhớ kỹ, cấm bén mảng tới cái bàn góc sát cửa sổ kia!"*
 
-### Cảnh 3A — Theo Dấu Ra Cửa Hậu (`lantern-village-lane`)
-- **s24 (`wide`, `storm`, silent + SFX, ~5.0s):** TomHưng (`hood: "up"`) mở cửa hậu (`open-door`) xông ra ngõ đá mưa rào. *SFX: `wooden-door`, `cinematic-threshold-whoosh`.*
-- **s25 (`medium`, `night`, ~7.5s):** TomHưng hạ thấp đèn soi dải bùn lẫn tro bếp dẫn về bệ đá cổ sau đồi (`pick-up`, `suspicious`). **TomHưng (`worried`):** *"Vết bùn còn trộn cả tro lò sưởi… Họ mới chạy lên khu di tích sau đồi thôi."*
+- **s05 (`medium`, `lantern`, `inn`, `reverse-shot`, `hood: "down"`):** Bên trong quán ấm ánh lửa lò sưởi, TomHưng đóng cửa (`wooden-door-close`), gỡ mũ trùm lộ mái tóc nâu rối.
+  - **TomHưng (`neutral`):** *"Cháu là TomHưng. Cảm ơn bác cho trú nhờ… Nhưng bàn góc kia thắp đèn sáng như đang giữ lời hứa đợi ai vậy?"*
 
-### Cảnh 3B — Thử Thách Mở Rương & Hạ Mũ Trùm (`shrine-ruins`)
-- **s26 (`wide`, `moonlight`, silent + SFX, ~5.0s):** Dưới cột đá rêu, bóng áo choàng (`mysterious`) đang quỳ khóa vội chiếc rương cổ viền đồng (`chest`). *Score: `lantern-tension-score`.*
-- **s27 (`medium`, `storm`, silent + SFX, ~4.5s):** Bước chân TomHưng đạp gãy cành khô; bóng áo choàng bật dậy chắn ngang trước rương (`shock`, `scared`). *SFX: `footstep-dirt`, `thunder`.*
-- **s28 (`medium`, `night`, ~8.0s):** TomHưng dừng bước giơ cao hai tay cầm đèn (`walk`, `determined`). **TomHưng (`determined`):** *"Chờ đã! Tôi chỉ muốn xem dấu ấn trong rương thôi, tôi không phải người của toán cướp năm xưa!"*
-- **s29 (`close-up`, `night`, ~8.5s):** Bóng người giữ giọng run cảnh giác sau lớp mũ trùm (`worried`). **Anh Thư:** *"Sao cậu biết bên trong có dấu ấn? Chiếc la bàn chữ T bên hông cậu lấy từ đâu?"*
-- **s30 (`medium`, `lantern`, ~10.0s):** TomHưng rút **chiếc chìa khóa đồng** bên túi da đưa ngang ánh đèn (`reach`, rõ ngữ cảnh cho khán giả mới). **TomHưng (`normal`):** *"Tôi là TomHưng. Tuần trước khi trú mưa trong một lò rèn bỏ hoang dọc hẻm núi, tôi nhặt được chiếc chìa đồng khắc nửa chữ T này… rồi kim la bàn kéo tôi thẳng tới quán bác Tám."* *SFX: `tomhung-compass-click`.*
-- **s31 (`medium`, `lantern`, ~7.5s):** Anh Thư vẫn ngập ngừng bảo vệ rương nhưng hơi lùi nửa bước (`idle`). **Anh Thư:** *"Ổ khóa đó rỉ kẹt suốt nhiều năm nay rồi. Nếu chìa không thật sự khớp… cậu đừng hòng mở nổi!"*
-- **s32 (`insert`, `lantern`, ~9.0s):** TomHưng cắm **chìa đồng (`key`)** vào rương — chốt rỉ kẹt cứng; anh lập tức ép sát **la bàn chữ `T` (`compass`)** lên mặt dấu sáp cạnh ổ khóa và xoay mạnh (`pick-up` + `chest` `open`). **TomHưng (`determined`):** *"Chìa khóa đồng kết hợp từ lực la bàn… Vào khớp rồi!"* *SFX: `tomhung-compass-activate`, `gate-latch-metal`, `reveal-sting`.*
-- **s33 (`insert`, `candlelight`, ~8.5s):** Nắp rương bật mở hé lộ bản đồ thung lũng chạm chữ `T` đặt cạnh cuộn bấc khô giống hệt bên quán trọ. **TomHưng (`surprised`):** *"Nửa dấu sáp, chìa khóa, bấc đèn và tấm bản đồ… Tất cả cùng thuộc về một người!"*
-- **s34 (`medium`, `moonlight`, silent + SFX, ~5.0s):** BGM lắng xuống còn tiếng gió nhẹ. Bóng áo choàng thở nhẹ, đưa tay tháo mũ trùm khỏi đầu. *SFX: `cloth`.*
-- **s35 (`close-up`, `lantern`, ~11.5s):** Khuôn mặt **Anh Thư (`villager`, tóc tết, khăn cổ, `sad`)** hiện rõ trong ánh đèn ấm. **Anh Thư:** *"Em là Anh Thư, em gái anh Lê Khắc Tín. Đêm đó anh em dụ bọn cướp rừng chạy khỏi quán để cứu nhà bác Tám. Em phải giấu mặt mười hai năm vì sợ chúng quay lại trả thù, chờ đúng người mang la bàn chữ T thật tới."*
+- **s06 (`close-up`, `candlelight`, `inn`, `reaction`, L-cut sang `s07`):** Ánh nến hắt lên gương mặt trầm ngâm lo âu của Ông Tám.
+  - **Ông Tám:** *"Bác giữ đèn suốt mười hai năm cho người khách cuối cùng… Đêm ấy ông ta cứu cả nhà bác rồi biến mất luôn ngoài rừng bão."*
+
+- **s07 (`insert`, `candlelight`, `inn`, `clue-insert`, L-cut nhận thoại cuối `s06`):** Hình ảnh lia sang bàn góc sát ô cửa sổ gỗ: ngọn đèn dầu cháy đều cạnh cuốn sổ lữ khách mở trang, trong lúc giọng Ông Tám vừa dứt.
 
 ---
 
-## CHƯƠNG 4: NGỌN ĐÈN GIỮ LỜI HỨA (~75 giây · `s36`–`s44`)
+## CHƯƠNG 2: KÝ ỨC MƯỜI HAI NĂM & BÓNG NGOÀI HIÊN (`s08`–`s15`)
 
-### Cảnh 4A — Lời Giải & Hòa Giải (`wayfarer-inn`)
-- **s36 (`medium`, `lantern`, ~10.0s):** Quay lại quán trọ ấm áp, TomHưng (`hood: "down"`) cùng Anh Thư trò chuyện bên bàn gỗ (`s36` giải rõ tiếng gõ đầu phim). **Anh Thư:** *"Lúc nãy em mới viết vội ngày tháng vào sổ và đặt bấc khô ngoài hiên. Nghe tiếng bác và cậu tới, em gõ ba tiếng vào ván cửa sau để đánh lạc hướng rồi lẩn ra ngoài."*
-- **s37 (`close-up`, `candlelight`, ~10.0s):** Ông Tám đặt tay lên bìa sổ trọ (`sad`), rơm rớm giải tỏa. **Ông Tám:** *"Đêm anh cháu cầm đèn chạy ra cứu cả nhà bác, bác thề không bao giờ để bàn đó tối đèn. Sợ lâu quá lại hóa hoang mang… Bác xin lỗi hai anh em."*
-- **s38 (`medium`, `candlelight`, ~8.0s):** Ông Tám đặt lại chiếc đèn dầu vàng ấm ngay ngắn trên bàn góc (`place-object`, `happy`). **Ông Tám:** *"Từ nay ngọn đèn này chỉ để đón khách lỡ đường thôi."* *SFX: `lantern-frame-tap`, `object-place`.*
-- **s39 (`medium`, `candlelight`, ~7.5s):** TomHưng mỉm cười nhẹ nhõm (`relieved`) ghi chép lại câu chuyện vào sổ tay. **TomHưng (`relieved`):** *"Thì ra thứ giữ quán trọ đứng vững suốt mười hai năm… chưa bao giờ là lời nguyền cả."*
+- **s08 (`medium`, `candlelight`, `inn`, `establish`, J-cut `audioPrelapFrames: 6`):** TomHưng bước tới lắng nghe nghiêm túc.
+  - **TomHưng (`worried`):** *"Mười hai năm rồi sao bác? Đêm đó rốt cuộc đã xảy ra chuyện gì vậy?"*
 
-### Cảnh 4B — Bình Minh & Hướng Tháp Chuông Sương (`wayfarer-inn` -> `misty-forest`)
-- **s40 (`wide`, `candlelight`, silent, ~4.5s):** Cả ba người đứng quanh gian quán ấm ánh đèn vàng trước lúc trời sáng hẳn. *Score: `revelation-outro-score`.*
-- **s41 (`medium`, `daylight`, ~8.0s):** Sáng sớm trước hiên rừng thông, Anh Thư tiễn TomHưng (`hood: "down"`), chỉ tay lên rặng núi phía Bắc. **Anh Thư:** *"Trên bản đồ anh em để lại còn hai dấu chữ T nữa… Một dấu nằm ngay trên Tháp Chuông Sương."*
-- **s42 (`insert`, `daylight`, ~7.5s):** Cận **sổ tay (`book`)** khoanh tròn một đỉnh tam giác, cạnh đó **la bàn đồng (`compass`)** chỉ thẳng hướng Bắc. **Narrator:** *"Một bí ẩn khép lại, nhưng bản đồ của người thợ rèn vẫn còn hai ngọn đèn chưa từng giải mã."* *SFX: `book-open`.*
-- **s43 (`close-up`, `daylight`, ~6.5s):** TomHưng nhìn kim la bàn chữ `T` kêu tách ổn định (`determined`). **TomHưng (`determined`):** *"Chặng tiếp theo… Tháp Chuông Sương."* *SFX: `tomhung-compass-activate`.*
-- **s44 (`wide`, `daylight`, silent, ~5.5s):** TomHưng (`hood: "down"`) sải bước trên lối mòn rừng ban mai mờ sương (`walk`, `happy`), ánh nắng sớm rọi qua tán thông. *Ambience: `forest-wind-ambience`.*
+- **s09 (`close-up`, `candlelight`, `inn`, `reaction`):** Ông Tám siết nhẹ tay, giọng run nhớ lại.
+  - **Ông Tám:** *"Lũ cướp rừng vây kín quán lúc nửa đêm… Nếu không có người khách mang dấu chữ T đó cầm đèn chạy ra dụ chúng đi, cả nhà bác đã mất mạng rồi."*
+
+- **s10 (`wide`, `lantern`, `ancient-village`, `flashback`, `visualGrade: "flashback-sepia"`, L-cut sang `s11`):** **[FLASHBACK 1 — Gam màu hồi ức ấm sepia]** Tái hiện cảnh 12 năm trước trước cửa quán: người khách đeo huy hiệu chữ T cầm ngọn đèn dầu chạy ngược vào mưa gió để kéo đám cướp rời xa quán trọ.
+  - **Narrator:** *"Mười hai năm trước, vị khách đeo huy hiệu chữ T đã liều mình cầm ngọn đèn sáng, chạy ngược ra rừng mưa để đánh lạc hướng bọn cướp cứu cả gia đình Ông Tám."*
+
+- **s11 (`medium`, `storm`, `forest`, `flashback`, `visualGrade: "flashback-sepia"`, L-cut cuối câu `s10`):** Người khách xuyên qua màn mưa và ánh chớp vào sâu trong rừng rồi khuất dạng. *SFX: `thunder`.*
+
+- **s12 (`medium`, `candlelight`, `inn`, `reverse-shot`):** Trở lại hiện tại bên bàn quán trọ, Ông Tám cúi mắt lo âu.
+  - **Ông Tám:** *"Bác thề giữ đèn chờ ngày ông ấy trở về… Nhưng mười hai năm không tin tức, bác chỉ sợ nếu tắt lửa, lời nguyền hay tai họa năm xưa sẽ quay lại quán này."*
+
+- **s13 (`insert`, `candlelight`, `inn`, `clue-insert`):** Quay sang bàn góc cạnh cửa sổ khép hờ, TomHưng lật nhẹ **cuốn sổ trọ** mở trang (`book-open`) — đầu ngón tay chạm dòng chữ mới tinh.
+  - **TomHưng (`surprised`):** *"Khoan đã bác Tám… Dưới tên người khách năm xưa, dòng ghi ngày kỷ niệm hôm nay vẫn còn ướt mực!"*
+
+- **s14 (`ots`, `night`, `inn`, `ots`):** TomHưng đặt **la bàn chữ T** cạnh cuốn sổ — kim đồng giật mạnh chỉ thẳng ra ô cửa sổ bên cạnh, đúng lúc ánh chớp lóe rọi rõ một **bóng người trùm áo choàng** đang nép dưới mái hiên ngoài cửa sổ rồi vụt chạy vào màn mưa!
+  - **TomHưng (`determined`):** *"Ngoài hiên cửa sổ vừa có người lén ghi sổ! Bác ở yên đóng cửa, cháu đuổi theo hỏi cho ra lẽ!"*
+  - *SFX:* `tomhung-compass-anomaly`, `wind`.
+
+- **s15 (`wide`, `storm`, `ancient-village`, `match-cut`, `hood: "up"`, ~1.8s):** Match-cut qua cánh cửa bật mở (`wooden-door`, `cinematic-threshold-whoosh`) — TomHưng kéo mũ trùm phóng nhanh vào màn mưa hướng lên di tích sau đồi.
+
+---
+
+## CHƯƠNG 3: ĐỐI MẶT TẠI DI TÍCH & SỰ THẬT (`s16`–`s23`)
+
+- **s16 (`wide`, `moonlight`, `ancient-ruins`, `establish`, J-cut `audioPrelapFrames: 6`):** Tại khu di tích đá rêu dưới ánh trăng mờ, TomHưng giơ đèn dầu đuổi kịp bóng áo choàng đang đứng chắn trước một chiếc rương đá cổ.
+  - **TomHưng (`determined`):** *"Dừng lại đã! Ai vừa lén viết vào sổ trọ rồi bỏ chạy giữa bão thế này?"*
+
+- **s17 (`medium`, `moonlight`, `ancient-ruins`, `reverse-shot`):** Bóng áo choàng (`mysterious`) quay phắt lại cảnh giác, tay che chắn chiếc rương đá.
+  - **Anh Thư (`mysterious` - giọng run cảnh giác):** *"Đứng yên! Cậu là người của toán cướp năm xưa quay lại phải không? Đừng hòng đụng vào chiếc rương này!"*
+
+- **s18 (`ots`, `lantern`, `ancient-ruins`, `ots`):** TomHưng hạ thấp thế thủ, giơ **chiếc la bàn đồng chữ T** dưới ánh đèn ấm cho đối phương thấy rõ (`tomhung-compass-click`).
+  - **TomHưng (`neutral`):** *"Tôi là TomHưng, chỉ là người qua đường ghé quán bác Tám trú mưa. Nhưng chiếc la bàn chữ T này rung mạnh trước cửa quán rồi dẫn tôi thẳng tới đây!"*
+
+- **s19 (`insert`, `lantern`, `ancient-ruins`, `clue-insert`, ~2.0s):** TomHưng bước tới áp **mặt sau chiếc la bàn đồng chữ T** khớp đúng vào rãnh khóa hình chữ `T` trên nắp rương đá — chốt đồng bật mở để lộ cuộn **bản đồ da** bên trong (`tomhung-compass-activate`, `gate-latch-metal`, `reveal-sting`).
+
+- **s20 (`close-up`, `moonlight`, `ancient-ruins`, `reaction`, `mysterious` -> `villager`, silent hold ~2.0s):** Nhạc lắng xuống (`intentionalHoldReason`: khoảnh khắc bóng áo choàng nhận ra chiếc la bàn thật sự khớp ổ khóa và hạ mũ trùm). Đôi vai thả lỏng, tay từ từ kéo mũ khỏi mái tóc tết (`cloth`).
+
+- **s21 (`close-up`, `lantern`, `ancient-ruins`, `reveal-closeup`):** Trong ánh đèn dầu ấm, gương mặt **Anh Thư (`villager`)** rưng rưng hiện rõ (`reveal-sting`).
+  - **Anh Thư:** *"Em là Anh Thư… em gái của người khách mang dấu chữ T đã cứu quán trọ mười hai năm trước."*
+
+- **s22 (`wide`, `moonlight`, `ancient-ruins`, `flashback`, `visualGrade: "flashback-cool"`):** **[FLASHBACK 2 — Gam màu hồi ức xanh lạnh]** Minh họa người anh trai năm xưa thoát khỏi vòng vây bọn cướp nhưng bị thương nặng, kịp cất tấm bản đồ vẽ ba dấu chữ `T` vào chiếc rương đá tại di tích rồi dặn dò em gái.
+  - **Narrator:** *"Đêm ấy, anh trai Anh Thư thoát được bọn cướp nhưng bị thương nặng. Trước khi biệt tích để tránh liên lụy gia đình, anh giấu tấm bản đồ trong chiếc rương đá này và dặn em gái đợi đúng người giữ la bàn chữ T thật sự tìm tới."*
+
+- **s23 (`medium`, `lantern`, `ancient-ruins`, `reverse-shot`):** Trở lại ánh đèn hiện tại nơi di tích, Anh Thư ngước nhìn TomHưng nói rõ mọi chuyện.
+  - **Anh Thư:** *"Cứ đúng ngày kỷ niệm mỗi năm, em lại lén qua cửa sổ sau viết nốt ngày lên sổ trọ cho anh. Lúc nãy nghe cậu gõ cửa trước, em vội khép chốt cửa sổ đánh tiếng lạch cạch ba nhịp rồi nép dưới mái hiên chờ cậu vào nhà… ai ngờ vẫn bị cậu nhìn thấy."*
+
+---
+
+## CHƯƠNG 4: NGỌN ĐÈN BÌNH YÊN & THÁP CHUÔNG SƯƠNG (`s24`–`s29`)
+
+- **s24 (`wide`, `lantern`, `ancient-village`, `establish`, `hood: "down"`, L-cut bridge):** Cơn mưa ngoài rừng đã tạnh hẳn; TomHưng (`hood: "down"`, cầm tấm bản đồ mới lấy từ rương) cùng Anh Thư bước dọc lối đá trở lại quán trọ sáng ấm.
+  - **Narrator:** *"Cơn bão tan dần. Hiểu rõ mọi chuyện, TomHưng đưa Anh Thư cùng tấm bản đồ lấy từ rương quay lại quán trọ để cởi bỏ nỗi ám ảnh suốt mười hai năm của Ông Tám."*
+
+- **s25 (`medium`, `candlelight`, `inn`, `reverse-shot`, J-cut `audioPrelapFrames: 6`):** Trong quán trọ ấm áp, Anh Thư nắm lấy tay Ông Tám đứng bên bàn gỗ.
+  - **Anh Thư:** *"Bác Tám ơi, anh cháu đã thoát nạn năm ấy và chưa từng oán trách gì quán mình… Mười hai năm qua bác giữ ngọn đèn là đã giữ tròn ân tình rồi."*
+
+- **s26 (`medium`, `candlelight`, `inn`, `reaction`, `tailOutMs: 550`):** Ông Tám xúc động thở phào, tự tay đặt cây đèn dầu ngay ngắn giữa bàn góc (`lantern-frame-tap`, `object-place`).
+  - **Ông Tám (`happy`):** *"May quá… Vậy là suốt mười hai năm chẳng có lời nguyền nào cả. Từ nay ngọn đèn này chỉ để sưởi ấm đón khách đường xa!"*
+
+- **s27 (`close-up`, `candlelight`, `inn`, `reverse-shot`):** TomHưng mỉm cười nhẹ nhõm nhìn ngọn đèn bình yên rồi liếc xuống tấm bản đồ đặt trên bàn.
+  - **TomHưng (`happy`):** *"Bí ẩn quán trọ cuối cùng cũng khép lại… giờ đến lúc cháu giải mã nốt tấm bản đồ vừa lấy trong rương."*
+
+- **s28 (`insert`, `daylight`, `forest`, `clue-insert`, L-cut sang `s29`):** Sáng sớm tinh mơ ngoài bìa rừng thông: cận **tấm bản đồ da mở rộng** khắc **ba dấu chữ T** cạnh chiếc **la bàn đồng** (`book-open`, `tomhung-compass-activate`) chỉ thẳng hướng Bắc.
+  - **Narrator:** *"Bình minh lên, tấm bản đồ ba dấu chữ T từ chiếc rương lập tức bắt nhịp với la bàn của TomHưng — chỉ thẳng về phía Bắc, nơi Tháp Chuông Sương đang chờ một lời giải mới."*
+
+- **s29 (`wide`, `daylight`, `forest`, `establish`, L-cut nhận phần kết câu `s28`, ~2.5s):** TomHưng (`hood: "down"`, mỉm cười) sải bước qua rừng thông ngập nắng sớm hướng về rặng núi phủ sương xa (`forest-wind-ambience`).

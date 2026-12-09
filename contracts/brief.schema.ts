@@ -52,6 +52,39 @@ export type CaptionMode = z.infer<typeof CaptionModeSchema>;
 export const QualityProfileSchema = z.enum(['preview', 'final']);
 export type QualityProfile = z.infer<typeof QualityProfileSchema>;
 
+export const VisualGradeSchema = z.enum([
+  'normal',
+  'flashback-sepia',
+  'flashback-cool',
+  'tension-vignette',
+]);
+export type VisualGrade = z.infer<typeof VisualGradeSchema>;
+
+export const CameraMotifSchema = z.enum([
+  'establish',
+  'reverse-shot',
+  'reaction',
+  'ots',
+  'clue-insert',
+  'reveal-closeup',
+  'match-cut',
+  'flashback',
+]);
+export type CameraMotif = z.infer<typeof CameraMotifSchema>;
+
+export const ShotEditingSpecSchema = z.object({
+  leadInMs: z.number().int().min(0).max(2000).optional(),
+  tailOutMs: z.number().int().min(0).max(3000).optional(),
+  trimVoSilence: z.boolean().optional(),
+  audioPrelapFrames: z.number().int().min(0).max(90).optional(),
+  voiceCarryToShotIds: z.array(z.string().min(1)).optional(),
+  voiceCarryFromShotId: z.string().min(1).optional(),
+  intentionalHoldReason: z.string().min(1).optional(),
+  visualGrade: VisualGradeSchema.optional(),
+  cameraMotif: CameraMotifSchema.optional(),
+});
+export type ShotEditingSpec = z.infer<typeof ShotEditingSpecSchema>;
+
 export const Vec3Schema = z.object({
   x: z.number(),
   y: z.number(),
@@ -188,6 +221,7 @@ export const BriefShotSchema = z.object({
   voiceId: z.string().min(1).optional(),
   speakerId: z.string().min(1).optional(),
   role: z.enum(['narrator', 'dialogue']).optional(),
+  editing: ShotEditingSpecSchema.optional(),
   caption: z.array(SyntheticWordSchema).default([]),
   events: z.array(BriefEventSchema).default([]),
 });

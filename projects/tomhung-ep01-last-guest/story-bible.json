@@ -3,18 +3,18 @@
   "filmId": "ep01-last-guest",
   "title": "TomHưng — Vị khách cuối cùng của quán trọ",
   "genre": "Phiêu lưu / Bí ẩn dân gian / HD-2D Pixel Art",
-  "synopsis": "Đêm bão sấm sét, chiếc la bàn đồng chữ T dẫn TomHưng tới hiên quán trọ khóa kín nơi ba tiếng gõ chậm vọng ra đáp lời, mở ra sự thật cảm động về người thợ rèn mất tích 12 năm trước.",
+  "synopsis": "Đêm bão sấm sét, TomHưng ghé quán trọ cổ trú mưa thì la bàn chữ T rung loạn và từ sau cửa khóa vang ra ba tiếng gõ đáp trả, dẫn tới sự thật về người khách cứu quán 12 năm trước và em gái Anh Thư.",
   "worldRules": [
-    "Ánh đèn dầu xua sương mê; nỗi sợ mất người thân và sợ cướp rừng khiến dân thung lũng dễ hiểu nhầm ân tình cũ thành lời nguyền.",
-    "La bàn đồng khắc chữ T phản ứng với từ tính ẩn của các ổ khóa và ấn triện do thợ rèn Lê Khắc Tín chế tác."
+    "Ánh đèn dầu tượng trưng cho ký ức và sự bình yên; nỗi sợ mất mát lâu ngày có thể biến ân tình cũ thành lời đồn ma ám.",
+    "La bàn đồng khắc chữ T phản ứng với các ổ khóa và bản đồ khắc chữ T do người anh trai năm xưa để lại."
   ],
   "characterIdentities": [
     {
       "id": "tomhung-v1",
       "displayName": "TomHưng",
       "archetype": "traveler",
-      "role": "Nhân vật chính — Lữ khách giải mã bí ẩn (locked v1.0.0)",
-      "personality": "Tò mò, thông minh, tốt bụng, đôi khi liều lĩnh nhưng bình tĩnh giải đố lúc hiểm nguy",
+      "role": "Nhân vật chính — Lữ khách trẻ điều tra những bí ẩn cổ xưa (locked v1.0.0)",
+      "personality": "Tò mò, thông minh, tốt bụng, bình tĩnh tìm sự thật trước nỗi sợ của người khác",
       "visualNotes": "Tóc nâu đen rối, áo choàng teal viền vàng, khăn vàng, túi da, la bàn chữ T, ủng da nâu; hood up khi ngoài bão/truy vết, hood down khi trong nhà/ban mai.",
       "voiceId": "voice-tomhung",
       "defaultVariant": { "hair": "messy", "outfit": "cloak", "accessory": "scarf", "hood": "down", "prop": "lantern" }
@@ -24,7 +24,7 @@
       "displayName": "Ông Tám (Chủ Trọ)",
       "archetype": "gatekeeper",
       "role": "Chủ quán trọ mang nỗi ám ảnh 12 năm",
-      "personality": "Cảnh giác, nóng nảy khi hoảng sợ nhưng sống nặng ơn nghĩa",
+      "personality": "Cảnh giác vì từng suýt mất mạng trong đêm cướp rừng tấn công, nhưng sống nặng ân nghĩa",
       "visualNotes": "Áo nâu xám cổ, đầu bạc hoặc mũ rộng vành.",
       "voiceId": "voice-gatekeeper",
       "defaultVariant": { "hair": "silver", "outfit": "vest", "accessory": "hat" }
@@ -33,18 +33,18 @@
       "id": "villager",
       "displayName": "Anh Thư",
       "archetype": "villager",
-      "role": "Em gái thợ rèn Lê Khắc Tín, người lặng lẽ giữ đèn 12 năm",
-      "personality": "Kiên nhẫn, trầm tĩnh, cảnh giác vì gia đình từng bị truy lùng",
+      "role": "Em gái người khách mất tích năm xưa, lặng lẽ ghi sổ trọ và giữ chiếc rương bản đồ",
+      "personality": "Kiên nhẫn, cảnh giác vì từng bị cướp săn đuổi, giàu tình nghĩa",
       "visualNotes": "Áo khoác nâu đỏ mộc, tóc tết dài, khăn cổ.",
       "voiceId": "voice-villager",
       "defaultVariant": { "hair": "braid", "outfit": "vest", "accessory": "scarf" }
     },
     {
       "id": "mysterious",
-      "displayName": "Bóng Áo Choàng Ngoài Mưa",
+      "displayName": "Bóng Áo Choàng Ngoài Hiên",
       "archetype": "mysterious",
-      "role": "Nhân dạng trùm kín của Anh Thư trước khi hạ mũ lộ mặt",
-      "personality": "Kín đáo, thoắt ẩn thoắt hiện dưới màn mưa đêm",
+      "role": "Nhân dạng trùm kín của Anh Thư trước khi hạ mũ lộ mặt tại di tích",
+      "personality": "Kín đáo, thoắt ẩn thoắt hiện dưới mưa đêm",
       "visualNotes": "Áo choàng trùm kín khớp liền mạch với vị trí đứng và giọng nói của Anh Thư.",
       "voiceId": "voice-villager",
       "defaultVariant": { "outfit": "robe", "accessory": "hood" }
@@ -55,7 +55,7 @@
       "id": "misty-forest",
       "backgroundId": "forest",
       "name": "Đường Rừng Đêm Bão & Lối Mòn Sáng",
-      "description": "Đoạn đường rừng thông nối hẻm núi có lò rèn bỏ hoang tới hiên quán trọ cổ.",
+      "description": "Đoạn đường rừng thông dẫn tới quán trọ cổ và hướng về Tháp Chuông Sương.",
       "defaultLighting": "storm",
       "ambienceId": "forest-wind-ambience",
       "recurringProps": ["signpost", "foliage-rock"]
@@ -63,8 +63,8 @@
     {
       "id": "lantern-village-lane",
       "backgroundId": "ancient-village",
-      "name": "Hiên Quán Trọ & Ngõ Đá Sau Quán",
-      "description": "Lối đá cuội hắt khe sáng hẹp từ cánh cửa quán trọ khóa chốt giữa bão.",
+      "name": "Hiên Quán Trọ & Ngõ Đá Ngoài Quán",
+      "description": "Hiên gỗ khóa kín hắt khe sáng hẹp giữa cơn bão rừng.",
       "defaultLighting": "night",
       "ambienceId": "rain-eaves-ambience",
       "recurringProps": ["wooden-door", "barrel", "lantern", "signpost"]
@@ -73,7 +73,7 @@
       "id": "wayfarer-inn",
       "backgroundId": "inn",
       "name": "Quán Trọ Cổ Bên Đường",
-      "description": "Gian phòng gỗ ấm lò sưởi, có bàn góc đặt đèn dầu luôn sáng và cuốn sổ trọ mở.",
+      "description": "Gian phòng gỗ ấm lò sưởi với bàn góc đặt đèn dầu luôn sáng và cuốn sổ lữ khách.",
       "defaultLighting": "candlelight",
       "ambienceId": "inn-hearth-ambience",
       "recurringProps": ["wooden-door", "table-chair", "book", "window", "lantern", "compass"]
@@ -82,7 +82,7 @@
       "id": "shrine-ruins",
       "backgroundId": "ancient-ruins",
       "name": "Di Tích Đá Rêu Sau Đồi",
-      "description": "Bệ cột đá cổ cất giữ chiếc rương hai tầng khóa từ tính của người thợ rèn.",
+      "description": "Bệ cột đá cổ cất giữ chiếc rương bản đồ khóa chữ T của người anh năm xưa.",
       "defaultLighting": "moonlight",
       "ambienceId": "forest-wind-ambience",
       "recurringProps": ["chest", "key", "foliage-rock", "compass", "lantern"]
@@ -90,61 +90,64 @@
   ],
   "artDirection": {
     "stylePackId": "cinematic-pixel-v1",
-    "cameraPhilosophy": "Góc mở rộng dẫn ngay vào hiên trọ trong 13 giây đầu; trung cảnh/OTS giàu tương tác thoại; insert sắc nét vào la bàn chữ T, sổ mực ướt và ổ khóa từ tính.",
-    "pixelGrammar": "64x96 nearest-neighbor sprites với tạo hình locked tomhung-v1 và tiếp nối liền mạch từ mysterious sang villager."
+    "cameraPhilosophy": "Shot/reverse-shot, OTS, reaction close-up, clue insert, motivated flashback framing — tránh lặp góc máy tĩnh.",
+    "pixelGrammar": "HD-2D pixel sprite 64x96 đặt trong diorama 3D độ sâu tầng lớp, ánh sáng ấm/lạnh tương phản rõ nét."
   },
   "colorScript": [
     {
       "chapterId": "ch1",
-      "dominantHex": "#162032",
-      "accentHex": "#F4A261",
-      "lightingMood": "Bão rừng lạnh xanh xám đối lập khe đèn vàng ấm nơi cửa trọ",
-      "emotionalTone": "Bí ẩn tức thì, hồi hộp"
+      "dominantHex": "#182437",
+      "accentHex": "#F4C272",
+      "lightingMood": "storm & warm door gap",
+      "emotionalTone": "Bí ẩn bão đêm & lời cảnh báo"
     },
     {
       "chapterId": "ch2",
-      "dominantHex": "#2C1D1A",
-      "accentHex": "#FFD166",
-      "lightingMood": "Ánh lửa lò sưởi ấm đối lập chớp bão lạnh qua khung cửa sổ",
-      "emotionalTone": "Hoài nghi, đối đầu"
+      "dominantHex": "#302332",
+      "accentHex": "#D79D3B",
+      "lightingMood": "flashback-sepia & candlelight",
+      "emotionalTone": "Hồi ức sepia & phát hiện mực ướt"
     },
     {
       "chapterId": "ch3",
-      "dominantHex": "#141D2E",
-      "accentHex": "#E76F51",
-      "lightingMood": "Sấm chớp di tích rêu xanh chuyển sang ánh vàng ấm khi ổ khóa từ bật mở",
-      "emotionalTone": "Quyết tâm phá khóa, vỡ òa"
+      "dominantHex": "#263A54",
+      "accentHex": "#B2D6F1",
+      "lightingMood": "moonlight & flashback-cool",
+      "emotionalTone": "Trăng lạnh di tích, hồi ức xanh & tiết lộ ấm"
     },
     {
       "chapterId": "ch4",
-      "dominantHex": "#25293A",
-      "accentHex": "#F7C873",
-      "lightingMood": "Gian quán rực ấm hòa giải sang bình minh se lạnh hướng Tháp Chuông Sương",
-      "emotionalTone": "Thanh thản, mở chặng mới"
+      "dominantHex": "#829DA6",
+      "accentHex": "#D79D3B",
+      "lightingMood": "candlelight to daylight",
+      "emotionalTone": "Bình yên ánh đèn & bình minh hướng Bắc"
     }
   ],
   "narrativeArcs": [
-    "Hook 13 giây đầu với la bàn chữ T quay loạn và 3 tiếng gõ đáp lại sau cửa khóa.",
-    "Giả thuyết sai về ma ám dẫn tới màn giằng sổ trọ và cuộc truy vết qua mưa.",
-    "TomHưng dùng chìa đồng lò rèn hoang + la bàn chữ T phá khóa hai lớp để minh oan cho Anh Thư và Ông Tám."
+    "Từ ba tiếng gõ cửa và trang sổ mực ướt -> flashback đêm cướp rừng -> truy đuổi bóng áo choàng -> minh oan cho Anh Thư và giải thoát nỗi sợ của Ông Tám.",
+    "La bàn chữ T chỉ hướng lên Tháp Chuông Sương phía Bắc ở phần kết."
   ],
   "emotionalBeats": [
-    "Ngạc nhiên tức thì trong 13s đầu -> Cảnh giác bên bàn góc",
-    "Hoảng loạn trước gió bão -> Kiên quyết lần dấu bùn tro",
-    "Căng thẳng cực độ tại di tích -> Vỡ òa khi chốt khóa bật mở",
-    "Hòa giải ấm đèn -> Hứng khởi hướng về Tháp Chuông Sương"
+    "Khởi đầu bất ngờ",
+    "Hồi ức đêm bão",
+    "Hạ mũ nhận thân",
+    "Thắp đèn đón sáng"
   ],
   "continuityRules": [
-    "TomHưng giữ locked tomhung-v1 (hood-up s01-s08 & s24-s35, hood-down s09-s23 & s36-s44).",
-    "Chìa đồng nửa chữ T được giới thiệu tự nhiên từ lò rèn bỏ hoang dọc hẻm núi (không phụ thuộc pilot).",
-    "Bóng áo choàng (mysterious) chuyển liền vị trí, trang phục tối và giọng voice-villager sang Anh Thư (villager) ở s34-s35."
+    "Narrator giới thiệu rõ TomHưng và lý do trú mưa ngay đầu phim.",
+    "Một bí ẩn trung tâm xuyên suốt: số phận người khách 12 năm trước và bóng người viết sổ đêm nay.",
+    "Hood continuity: s01-s04 up -> s05-s14 down -> s15-s19 up -> s24-s29 down.",
+    "mysterious chuyển liền mạch thành villager ở s20-s21."
   ],
   "audioMotifs": {
     "narratorVoiceId": "narrator-vi-cinematic",
     "leitmotifs": [
-      "tomhung-compass-anomaly / tomhung-compass-activate đồng bộ động tác la bàn",
-      "Ba tiếng gõ cửa gỗ và nhịp mưa mái hiên rain-eaves-ambience"
+      "tomhung-compass-anomaly",
+      "lantern-frame-tap",
+      "mystery-intro-score",
+      "lantern-tension-score",
+      "revelation-outro-score"
     ],
-    "silenceUsageRule": "Ngắt BGM 1.5s trước tiếng gõ đáp lại (s03) và lúc Anh Thư hạ mũ trùm (s34)."
+    "silenceUsageRule": "Khoảng lặng âm nhạc có chủ đích chỉ dùng tại s03 (3 tiếng gõ đáp) và s20 (khoảnh khắc hạ mũ nhận thân)."
   }
 }

@@ -47,6 +47,10 @@ export function lowerLongformToBrief(
           s.durationConstraints.minFrames ??
           90;
 
+        const smartEditing = Boolean(s.editing?.trimVoSilence);
+        const keepMinFrames =
+          s.durationConstraints.minFrames && (!smartEditing || s.editing?.intentionalHoldReason);
+
         shots.push({
           id: s.id,
           chapterId: chapter.id,
@@ -56,13 +60,14 @@ export function lowerLongformToBrief(
           ...(s.silent || !s.dialogueText?.trim() || film.timingSource === 'synthetic'
             ? { durationFrames: targetFrames }
             : {}),
-          ...(s.durationConstraints.minFrames
+          ...(keepMinFrames
             ? { minDurationFrames: s.durationConstraints.minFrames }
             : {}),
           durationConstraints: s.durationConstraints,
           padStartFrames: s.padStartFrames,
           padEndFrames: s.padEndFrames,
           silent: s.silent,
+          ...(s.editing ? { editing: s.editing } : {}),
           background: s.background || location.backgroundId,
           character: s.character,
           motion: s.motion,

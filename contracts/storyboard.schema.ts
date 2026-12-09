@@ -11,6 +11,7 @@ import {
   QualityProfileSchema,
   ShotAudioCuesSchema,
   ShotCharacterPlacementSchema,
+  ShotEditingSpecSchema,
   ShotInteractionSchema,
   ShotPropPlacementSchema,
   TransitionSpecSchema,
@@ -49,6 +50,9 @@ export const StoryboardShotSchema = z.object({
   speakerId: z.string().min(1).optional(),
   role: z.enum(['narrator', 'dialogue']).optional(),
   voPath: z.string().min(1).optional(),
+  voSourceStartMs: z.number().int().nonnegative().optional(),
+  voSourceEndMs: z.number().int().positive().optional(),
+  editing: ShotEditingSpecSchema.optional(),
   captions: z.array(RemotionCaptionSchema),
   manualEvents: z.array(BriefEventSchema),
 });

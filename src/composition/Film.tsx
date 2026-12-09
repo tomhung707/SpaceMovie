@@ -151,6 +151,7 @@ export const Film: React.FC<FilmProps> = ({
           sfxCues={timeline.sfxCues}
           ducking={timeline.ducking}
           audioRegistry={audioRegistry}
+          fps={timeline.fps}
         />
       )}
 

@@ -305,33 +305,42 @@ export function compileTimeline(
       });
     }
 
-    const captions: CompiledCaptionToken[] = shot.captions.map((cap) => {
-      const startFrame = Math.min(shot.durationFrames - 1, msToFrame(cap.startMs, sb.fps));
-      const endFrame = Math.min(
-        shot.durationFrames,
-        Math.max(startFrame + 1, msToFrame(cap.endMs, sb.fps)),
-      );
-      return {
-        ...cap,
-        startFrame,
-        endFrame,
-        globalStartFrame: globalStartFrame + startFrame,
-        globalEndFrame: globalStartFrame + endFrame,
-      };
-    });
+    const prelap = shot.editing?.audioPrelapFrames ?? 0;
+    const isJOrLCut = Boolean(prelap > 0 || shot.editing?.voiceCarryToShotIds?.length);
+    const captions: CompiledCaptionToken[] = [];
+
+    if (!isJOrLCut) {
+      for (const cap of shot.captions) {
+        const startFrame = Math.min(shot.durationFrames - 1, msToFrame(cap.startMs, sb.fps));
+        const endFrame = Math.min(
+          shot.durationFrames,
+          Math.max(startFrame + 1, msToFrame(cap.endMs, sb.fps)),
+        );
+        captions.push({
+          ...cap,
+          startFrame,
+          endFrame,
+          globalStartFrame: globalStartFrame + startFrame,
+          globalEndFrame: globalStartFrame + endFrame,
+        });
+      }
+    }
 
     if (shot.voPath) {
-      const voStart = globalStartFrame + shot.padStartFrames;
-      const voDuration = Math.max(
-        1,
-        shot.durationFrames - shot.padStartFrames - shot.padEndFrames,
-      );
+      const voStart = Math.max(0, globalStartFrame + shot.padStartFrames - prelap);
+      const hasTrimBounds =
+        shot.voSourceStartMs !== undefined && shot.voSourceEndMs !== undefined;
+      const trimmedFrames = hasTrimBounds
+        ? Math.max(1, durationMsToFrames(shot.voSourceEndMs! - shot.voSourceStartMs!, sb.fps))
+        : Math.max(1, shot.durationFrames - shot.padStartFrames - shot.padEndFrames);
       voSpans.push({
         shotId: shot.id,
         audioPath: shot.voPath,
         globalStartFrame: voStart,
-        globalEndFrame: voStart + voDuration,
-        durationFrames: voDuration,
+        globalEndFrame: voStart + trimmedFrames,
+        durationFrames: trimmedFrames,
+        ...(shot.voSourceStartMs !== undefined ? { sourceStartMs: shot.voSourceStartMs } : {}),
+        ...(shot.voSourceEndMs !== undefined ? { sourceEndMs: shot.voSourceEndMs } : {}),
         ...(shot.speakerId ? { speakerId: shot.speakerId } : {}),
         track: shot.role === 'dialogue' ? 'dialogue' : 'narration',
       });
@@ -361,6 +370,7 @@ export function compileTimeline(
       ...(shot.entryState ? { entryState: shot.entryState } : {}),
       ...(shot.exitState ? { exitState: shot.exitState } : {}),
       camera: shot.camera,
+      ...(shot.editing ? { editing: shot.editing } : {}),
       seed: shotSeed,
       captions,
       contactEvents,
@@ -370,6 +380,63 @@ export function compileTimeline(
   }
 
   const totalFrames = cursorFrame;
+
+  // Clamp VO spans to timeline totalFrames and route J-cut / L-cut captions to covering shots.
+  for (const span of voSpans) {
+    if (span.globalEndFrame > totalFrames) {
+      span.globalEndFrame = totalFrames;
+      span.durationFrames = Math.max(1, span.globalEndFrame - span.globalStartFrame);
+    }
+  }
+
+  for (let i = 0; i < sb.shots.length; i++) {
+    const shot = sb.shots[i];
+    const prelap = shot.editing?.audioPrelapFrames ?? 0;
+    const isJOrLCut = Boolean(prelap > 0 || shot.editing?.voiceCarryToShotIds?.length);
+    if (!isJOrLCut || shot.captions.length === 0) continue;
+
+    const ownerShot = compiledShots[i];
+    const voAnchorFrame = Math.max(0, ownerShot.globalStartFrame + shot.padStartFrames - prelap);
+    const padMs = frameToMs(shot.padStartFrames, sb.fps);
+    for (const cap of shot.captions) {
+      const relStartMs = Math.max(0, cap.startMs - padMs);
+      const relEndMs = Math.max(relStartMs + 1, cap.endMs - padMs);
+      const absStart = Math.min(totalFrames - 1, voAnchorFrame + msToFrame(relStartMs, sb.fps));
+      const absEnd = Math.min(totalFrames, Math.max(absStart + 1, voAnchorFrame + msToFrame(relEndMs, sb.fps)));
+      const midFrame = Math.floor((absStart + absEnd) / 2);
+      const targetShot =
+        compiledShots.find((cs) => midFrame >= cs.globalStartFrame && midFrame < cs.globalEndFrame) ??
+        ownerShot;
+      const clampedGlobalStart = Math.max(
+        targetShot.globalStartFrame,
+        Math.min(targetShot.globalEndFrame - 1, absStart),
+      );
+      const clampedGlobalEnd = Math.min(
+        targetShot.globalEndFrame,
+        Math.max(clampedGlobalStart + 1, absEnd),
+      );
+      const localStart = clampedGlobalStart - targetShot.globalStartFrame;
+      const localEnd = clampedGlobalEnd - targetShot.globalStartFrame;
+      const shotOffsetMs = frameToMs(targetShot.globalStartFrame, sb.fps);
+      const tokenStartMs = Math.max(0, frameToMs(clampedGlobalStart, sb.fps) - shotOffsetMs);
+      const tokenEndMs = Math.max(tokenStartMs + 1, frameToMs(clampedGlobalEnd, sb.fps) - shotOffsetMs);
+      targetShot.captions.push({
+        ...cap,
+        startMs: tokenStartMs,
+        endMs: tokenEndMs,
+        timestampMs: cap.timestampMs !== null ? tokenStartMs : null,
+        startFrame: localStart,
+        endFrame: localEnd,
+        globalStartFrame: clampedGlobalStart,
+        globalEndFrame: clampedGlobalEnd,
+      });
+    }
+  }
+  for (const cs of compiledShots) {
+    if (cs.captions.length > 1) {
+      cs.captions.sort((a, b) => a.globalStartFrame - b.globalStartFrame);
+    }
+  }
   const sfxCues: SfxCue[] = rawSfxEntries.map((entry) => ({
     id: entry.id,
     type: entry.type,

@@ -1,26 +1,34 @@
-# Task Queue — Codex A (`worker/visual`, `D:\studio-visual`) — Phase 6C: Episode 01 Visual Polish & Audit
+# Task Queue — Codex A (`worker/visual`, `D:\studio-visual`) — Phase 7: Cinematic Visual Storytelling
 
 ## Owned Directories (ONLY Edit These)
 `src/visual/`, `src/explorer/`, `explorer.html`, `vite.explorer.config.ts`, `assets/visual.registry.json`, `tests/visual/`
 
 ## Frozen Contracts & Architecture Rule (Read Only)
-- Read `projects/tomhung-ep01-last-guest/film.json`, `projects/tomhung-ep01-last-guest/storyboard.json`, `projects/tomhung-ep01-last-guest/clue-payoff-map.json`, `docs/CHARACTER_BIBLE_TOMHUNG.md`, and `docs/HD2D_STYLE_BIBLE.md`.
-- Do NOT edit `contracts/`, `src/compiler/`, `src/composition/`, `src/render/`, `src/story/`, `src/audio/`, `projects/`, or `assets/audio.registry.json`.
-- **Do NOT alter `tomhung-v1` locked visual design** (`64x96`, colors, cloak trim, satchel, scarf, boots, hair, T-compass) or rebuild the Phase 5 HD-2D renderer. Only fix real visual defects or improve clue legibility & acting life within `src/visual/`!
+- Read `contracts/brief.schema.ts` (`ShotEditingSpec`, `VisualGrade`, `CameraMotif`), `contracts/timeline.schema.ts` (`CompiledShot.editing`), `projects/tomhung-ep01-last-guest/film.json` (29 shots V2), `projects/tomhung-ep01-last-guest/storyboard.json`, `docs/CHARACTER_BIBLE_TOMHUNG.md`, `docs/HD2D_STYLE_BIBLE.md`, and `docs/CINEMATIC_EDITING_BIBLE.md`.
+- Do NOT edit `contracts/`, `src/compiler/`, `src/composition/`, `src/render/`, `src/story/`, `src/audio/`, `projects/`, `scripts/qa/`, or `assets/audio.registry.json`.
+- Keep HD-2D style (`cinematic-pixel-v1`), `tomhung-v1` character lock (`64x96`), palettes, anchors, and existing Phase 5/6A pixel determinism intact when `shot.editing` is absent! Do NOT rewrite the HD-2D renderer. Never use multiline `npx tsx -e` strings via PowerShell.
 
-## Phase 6C Visual Deliverables — `ep01-last-guest`
-1. **Audit All 4 Chapters of Episode 01 (`projects/tomhung-ep01-last-guest/film.json`):**
-   - Verify framing (`wide`, `medium`, `close-up`, `insert`, `ots`, `pull`), lighting continuity, hood transitions (`s08` up -> `s09` down, `s22` down -> `s23` up, `s35` up -> `s36` down), `mysterious` -> `villager` (Anh Thư) continuity at `s34`/`s35`, dark village windows under `night`/`storm`, foot contact, hand contact, and small-screen (`960x540` mobile/laptop) brightness & contrast across all 4 chapters.
-2. **Clue Readability & Subtle Acting Life (`src/visual/hd2d/`, props/textures ONLY if genuinely needed):**
-   - Verify visual legibility in small-screen `960x540` stills of key Episode 01 story clues:
-     - `s02`: `compass` insert with embossed brass **`T`** motif readable above hand/porch.
-     - `s13`–`s15`: `book` open ledger + `compass` beside it on inn table (enhance ink/wax `T` mark detail on open `book` tile ONLY if illegible on `s14`–`s15`).
-     - `s18`: `mysterious` placing/holding item on `barrel` in rain.
-     - `s32`–`s33`: `chest` open + `key` + `compass` two-part lock solve (`tomhung-v1` reaching/holding compass & key clearly).
-     - `s42`: `book` + `compass` insert pointing North for Episode 02 (`Tháp Chuông Sương`).
-   - Add subtle, deterministic acting life (natural idle head nod/weight shift/lantern arm breathing during spoken `idle`/`talk` shots, clear mouth/expression readability during dialogue) so characters never stand frozen like statues across 6–11s shots, while maintaining `0` foot sliding and existing Phase 5/6A baseline pixel determinism!
-3. **Chapter Preview Stills, Regression Tests & Report (`tests/visual/ep01-visual.test.ts`, `tests/visual/render-ep01-audit.mjs`):**
-   - Add automated tests in `tests/visual/ep01-visual.test.ts` testing Episode 01 chapter representative shots (hook `s02`/`s03`, ledger+compass insert `s14`/`s15`, `mysterious`->`villager` `s34`/`s35`, chest puzzle `s32`, ep02 bridge `s42`): deterministic seek, zero foot-slide drift, zero WebGL warnings/errors beyond known Three.js clock notice, and clean hand-to-prop anchor distance.
-   - Render representative low-res `960x540` keyframe stills for all 4 chapters (e.g., `ch1-s02.png`, `ch1-s03.png`, `ch1-s09.png`, `ch2-s14.png`, `ch2-s15.png`, `ch2-s18.png`, `ch2-s21.png`, `ch3-s28.png`, `ch3-s32.png`, `ch3-s35.png`, `ch4-s38.png`, `ch4-s42.png`) + combined `ep01-audit-sheet.png` into gitignored `out/tomhung-ep01-last-guest/visual-check/`.
-   - Write `tests/visual/PHASE6C_EP01_VISUAL_REPORT.md` documenting clue visibility, lighting brightness on 960x540, foot/hand contact checks, and any targeted prop/acting fixes made.
-   - Run `npm.cmd run typecheck`, `npm.cmd test`, and `npm.cmd run explorer:build`, ensure `git status` keeps `out/` & `.cache/` untracked, and commit cleanly on `worker/visual`.
+## Phase 7 Visual Deliverables — Cinematic Camera, Flashback Grading & Episode 01 V2
+1. **Camera Motifs & Motivated Motion (`src/visual/hd2d/presets.ts`, `src/visual/hd2d/frame.ts`, `src/visual/hd2d/scene-types.ts`):**
+   - Honor `shot.editing?.cameraMotif` deterministically inside `cameraAt` / `sampleStageFrame`:
+     - `reverse-shot`: distinct reverse angle offset (`-x` mirror framing targeting the responding character with clear speaker/listener separation).
+     - `reaction`: tighter medium-closeup framing on the reacting listener with subtle slow push focus.
+     - `ots`: over-the-shoulder foreground framing toward the addressee.
+     - `clue-insert`: crisp dedicated prop insert framing on `compass`, `book`, or `chest`.
+     - `reveal-closeup`: intimate motivated slow push-in toward the revealed face/expression.
+     - `match-cut` & `flashback`: coherent eye-line and motivated camera motion without gratuitous constant zoom/shake.
+   - Support simultaneous acting while speaking: ensure talking characters performing actions (`talk`, `reach`, `pick-up`, `place-object`, `walk`, `carry`, `turn`) retain clear `idleSpeaker` mouth/nod life + prop anchors with **0 foot sliding** (`< 1e-9`).
+2. **Flashback & Tension Visual Grading (`src/visual/hd2d/Atmosphere.tsx`, `src/visual/hd2d/frame.ts`):**
+   - Pass `visualGrade` on `StageFrame` (optional `shot.editing?.visualGrade`) into `Atmosphere.tsx`:
+     - `flashback-sepia`: warm nostalgic desaturated sepia/amber overlay filter + dreamy soft edge vignette (rendered purely via existing Canvas/CSS layers).
+     - `flashback-cool`: cool silver-blue memory tint + gentle vignette for somber past sequences (`s22`).
+     - `tension-vignette`: deeper moody contrast vignette for confrontation beats (`s14`, `s17`).
+   - Preserve bit-for-bit identical Phase 5/6A/legacy frames when `shot.editing` is undefined.
+3. **Update Visual Tests & Render V2 Opening + Flashback Sheet (`tests/visual/ep01-visual.test.ts`, `tests/visual/cinematic-editing.test.ts`):**
+   - Update `tests/visual/ep01-visual.test.ts` to match Episode 01 V2's **29 shots** (`filmShots.length === 29`), V2 hood transitions (`s04` up, `s05` down, `s14` down, `s15` up, `s19` up, `s24` down), dark village windows on night/storm (`s02, s03, s04, s15`), representative V2 clue shots (`s02, s03, s07, s10, s13, s19, s20, s21, s22, s28`), `mysterious` -> `villager` reveal continuity at `s20` -> `s21`, and zero foot sliding across all 29 shots.
+   - Add `tests/visual/cinematic-editing.test.ts` verifying:
+     - `reverse-shot` vs `ots` vs `reaction` vs `clue-insert` produce measurably distinct camera positions/projections.
+     - `flashback-sepia` and `flashback-cool` pass cleanly onto `StageFrame` and `Atmosphere`.
+     - Anti-repetition invariant across all 29 shots of Episode 01 V2 (`film.json`): no 3+ consecutive shots share identical `(camera, background, motion)`!
+   - Render representative low-res `960x540` V2 opening + flashback keyframes (`s01, s02, s03, s04, s05, s06, s07, s10, s19, s21, s22, s28`) and montage sheet into gitignored `out/tomhung-ep01-last-guest/ab-phase7/visual-v2-opening-sheet.png` + write `tests/visual/PHASE7_VISUAL_REPORT.md`.
+   - Run `npm.cmd run typecheck`, `node --test tests/visual/*.test.ts`, and `npm.cmd run explorer:build`; keep `out/` and `.cache/` outside Git; commit cleanly on `worker/visual`.

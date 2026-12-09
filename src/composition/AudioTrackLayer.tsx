@@ -4,12 +4,14 @@ import type { DuckingConfig, SfxCue } from '../../contracts/audio.schema.ts';
 import type { AudioRegistry } from '../../contracts/registry.schema.ts';
 import type { VoSpan } from '../../contracts/timeline.schema.ts';
 import { computeDuckingGain } from '../audio/mix/ducking.ts';
+import { msToFrame } from '../../contracts/timebase.ts';
 
 export type AudioTrackLayerProps = {
   voSpans: VoSpan[];
   sfxCues: SfxCue[];
   ducking: DuckingConfig;
   audioRegistry: AudioRegistry;
+  fps?: number;
 };
 
 export const AudioTrackLayer: React.FC<AudioTrackLayerProps> = ({
@@ -17,6 +19,7 @@ export const AudioTrackLayer: React.FC<AudioTrackLayerProps> = ({
   sfxCues,
   ducking,
   audioRegistry,
+  fps = 30,
 }) => {
   const sfxById = new Map(audioRegistry.sfx.map((s) => [s.id, s]));
 
@@ -28,7 +31,11 @@ export const AudioTrackLayer: React.FC<AudioTrackLayerProps> = ({
           from={span.globalStartFrame}
           durationInFrames={span.durationFrames}
         >
-          <Html5Audio src={staticFile(span.audioPath)} volume={1} />
+          <Html5Audio
+            src={staticFile(span.audioPath)}
+            startFrom={span.sourceStartMs ? msToFrame(span.sourceStartMs, fps) : 0}
+            volume={1}
+          />
         </Sequence>
       ))}
       {sfxCues.map((cue) => {

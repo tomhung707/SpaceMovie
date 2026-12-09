@@ -5,70 +5,61 @@
   "clues": [
     {
       "id": "clue-hook-compass-and-knock",
-      "label": "La bàn chữ T rung mạnh (0–13s) + 3 tiếng gõ đáp chậm sau cửa khóa",
+      "label": "La bàn chữ T rung mạnh trước cửa khóa + 3 tiếng gõ chạm đáp lại",
       "type": "opening-hook",
       "setupShotIds": ["s02", "s03"],
       "insertProp": "compass",
-      "payoffShotId": "s36",
-      "payoffExplanation": "Tiếng gõ là Anh Thư gõ ván cửa hậu cảnh báo trước khi lẩn ra sau lúc vừa viết nốt ngày trong sổ trọ."
+      "payoffShotId": "s23",
+      "payoffExplanation": "Chính Anh Thư khi lén ghé cửa sổ sau viết sổ kỷ niệm nghe tiếng gõ bất ngờ nên giật mình gõ chạm khung cửa rồi nép ngoài mái hiên."
     },
     {
-      "id": "clue-half-t-wax",
-      "label": "Vết sáp nửa chữ T & dòng mực ướt trên sổ trọ",
+      "id": "clue-wet-ink-ledger",
+      "label": "Sổ trọ bàn góc còn ướt mực dòng ghi ngày kỷ niệm hôm nay",
       "type": "foreshadowing-setup",
-      "setupShotIds": ["s13", "s14", "s15"],
+      "setupShotIds": ["s13", "s14"],
       "insertProp": "book",
-      "payoffShotId": "s32",
-      "payoffExplanation": "Hình nửa chữ T ghép với mặt la bàn đồng tạo đủ tín hiệu mở chốt từ tính ẩn trên rương di vật."
+      "payoffShotId": "s23",
+      "payoffExplanation": "Mỗi năm đúng ngày kỷ niệm Anh Thư mới lén qua cửa sổ sau ghi ngày tưởng nhớ anh trai, chứng minh anh cô còn sống và quán không hề bị ma ám."
     },
     {
-      "id": "clue-dry-wick-barrel",
-      "label": "Bóng áo choàng đặt cuộn bấc đèn khô bên thùng gỗ ngoài cửa sổ",
-      "type": "foreshadowing-setup",
-      "setupShotIds": ["s17", "s18"],
-      "insertProp": "barrel",
-      "payoffShotId": "s35",
-      "payoffExplanation": "Chứng minh người bí ẩn lặng lẽ chăm đèn giữ lời hứa tri ân chứ không có ý đốt quán."
-    },
-    {
-      "id": "clue-forge-half-key",
-      "label": "Chìa đồng nửa chữ T TomHưng nhặt tại lò rèn bỏ hoang dọc hẻm núi (tự chủ ngữ cảnh cho khán giả mới)",
+      "id": "clue-compass-chest-unlock",
+      "label": "La bàn đồng chữ T khớp rãnh khóa chiếc rương đá tại di tích",
       "type": "character-tool",
-      "setupShotIds": ["s30"],
-      "insertProp": "key",
-      "payoffShotId": "s32",
-      "payoffExplanation": "Chìa đồng khớp ổ khóa rương nhưng cần kết hợp lực từ của la bàn chữ T mới nhả được chốt rỉ ẩn."
+      "setupShotIds": ["s02", "s18"],
+      "insertProp": "compass",
+      "payoffShotId": "s19",
+      "payoffExplanation": "Mặt sau la bàn chữ T mở chốt chiếc rương đá, khẳng định TomHưng đúng là người mà anh trai Anh Thư dặn cô chờ đợi."
     }
   ],
   "falseHypothesis": {
-    "id": "red-herring-vengeful-spirit",
-    "holder": "Ông Tám (Chủ trọ)",
-    "claimedExplanation": "Oan hồn người khách biến mất 12 năm trước quay về đòi đốt quán mỗi khi gió thổi tắt đèn bàn góc.",
-    "peakMisdirectionShotIds": ["s19", "s20", "s21"],
-    "refutationShotIds": ["s32", "s35", "s37"],
-    "truth": "Ông Tám sợ mất sự che chở từ đêm được cứu mạng, lâu dần sợ hãi hóa hoang mang; người giữ đèn là em gái thợ rèn Anh Thư."
+    "id": "red-herring-cursed-inn",
+    "holder": "Ông Tám (Chủ Trọ)",
+    "claimedExplanation": "Sợ lời nguyền hoặc tai họa quay lại quán trọ nếu tắt ngọn đèn lời hứa trên bàn góc.",
+    "peakMisdirectionShotIds": ["s06", "s12"],
+    "refutationShotIds": ["s21", "s25", "s26"],
+    "truth": "Không có oan hồn hay lời nguyền nào cả; vị khách năm xưa đã thoát nạn và em gái Anh Thư lặng lẽ ghi ngày kỷ niệm hằng năm."
   },
   "openLoops": [
     {
-      "id": "loop-ep01-knock-and-ledger",
-      "question": "Ai gõ cửa đáp lại trong 15 giây đầu và viết nét mực mới trên sổ trọ?",
+      "id": "loop-ep01-missing-guest",
+      "question": "Điều gì xảy ra với vị khách biến mất 12 năm trước và ai đã viết sổ đêm nay?",
       "openedAtShotId": "s03",
-      "resolvedAtShotId": "s36",
+      "resolvedAtShotId": "s23",
       "status": "resolved-in-episode"
     },
     {
-      "id": "loop-ep01-why-lamp-stays-lit",
-      "question": "Vì sao Ông Tám vừa sợ vừa nhất quyết giữ ngọn đèn bàn góc cháy suốt 12 năm?",
-      "openedAtShotId": "s08",
-      "resolvedAtShotId": "s37",
+      "id": "loop-ep01-inn-fear",
+      "question": "Vì sao Ông Tám giữ ngọn đèn lời hứa suốt 12 năm trong nỗi sợ lời nguyền?",
+      "openedAtShotId": "s06",
+      "resolvedAtShotId": "s26",
       "status": "resolved-in-episode"
     },
     {
-      "id": "loop-series-three-t-beacons",
-      "question": "Hai điểm chữ T còn lại trên bản đồ thợ rèn (hướng Tháp Chuông Sương) dẫn tới bí mật gì?",
-      "openedAtShotId": "s42",
+      "id": "loop-series-belltower",
+      "question": "Ba dấu chữ T trên bản đồ hướng tới Tháp Chuông Sương dẫn tới bí ẩn gì?",
+      "openedAtShotId": "s28",
       "carriedToSeriesMysteryId": "myst-t-engraving-origin",
-      "nextEpisodeHookShotId": "s44",
+      "nextEpisodeHookShotId": "s29",
       "status": "open-series-arc"
     }
   ]

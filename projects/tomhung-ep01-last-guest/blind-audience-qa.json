@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "1.0",
+  "episodeId": "ep01-last-guest",
+  "sourceEvaluated": "projects/tomhung-ep01-last-guest/screenplay.md (Round 2 Blind Review + 2 minor dialogue tightens)",
+  "blindReviewIsolationConfirmed": true,
+  "questions": [
+    {
+      "id": "q1-who-is-tomhung",
+      "question": "TomHưng là ai và cậu đang làm gì?",
+      "blindAnswer": "Chàng lữ khách trẻ chuyên lần theo những bí ẩn cổ xưa với chiếc la bàn đồng chữ T; đang đi qua rừng bão tìm nơi trú mưa và bị cuốn vào giải mã bí ẩn quán trọ cùng tấm bản đồ rương đá.",
+      "groundTruthRef": "s01, s05, s28-s29",
+      "accurate": true
+    },
+    {
+      "id": "q2-why-inn",
+      "question": "Tại sao cậu tới quán trọ?",
+      "blindAnswer": "Thuần túy ghé vào xin trú mưa giữa cơn bão rừng lúc nửa đêm, rồi chiếc la bàn mới bất ngờ rung mạnh trước cửa khóa.",
+      "groundTruthRef": "s01, s02, s05, s18",
+      "accurate": true
+    },
+    {
+      "id": "q3-central-mystery",
+      "question": "Bí ẩn trung tâm là gì?",
+      "blindAnswer": "Số phận vị khách biến mất 12 năm trước sau khi cứu quán, nguồn gốc tiếng động sau cửa/dòng mực mới hôm nay trên sổ trọ và chiếc rương khóa chữ T tại di tích.",
+      "groundTruthRef": "s03-s07, s13-s14, s19",
+      "accurate": true
+    },
+    {
+      "id": "q4-gatekeeper-fear",
+      "question": "Tại sao Ông Tám sợ hãi?",
+      "blindAnswer": "Ông giữ lời hứa thắp đèn 12 năm cho ân nhân mất tích nhưng sống trong nỗi ám ảnh nếu tắt lửa thì lời nguyền hay tai họa năm xưa sẽ quay lại quán.",
+      "groundTruthRef": "s06, s09, s12",
+      "accurate": true
+    },
+    {
+      "id": "q5-why-chase",
+      "question": "Tại sao TomHưng truy đuổi người áo choàng?",
+      "blindAnswer": "Vì vừa phát hiện dòng ghi ngày kỷ niệm hôm nay còn ướt mực trên sổ trọ và la bàn giật chỉ thẳng ra cửa sổ đúng lúc bóng áo choàng nép ngoài hiên vụt chạy.",
+      "groundTruthRef": "s13-s16",
+      "accurate": true
+    },
+    {
+      "id": "q6-who-is-anh-thu",
+      "question": "Anh Thư là ai?",
+      "blindAnswer": "Em gái người khách mang dấu chữ T năm xưa; hằng năm đúng ngày kỷ niệm cô lén qua cửa sổ sau viết sổ tưởng nhớ anh và trông giữ rương đá chờ người có la bàn chữ T thật sự.",
+      "groundTruthRef": "s21-s23",
+      "accurate": true
+    },
+    {
+      "id": "q7-12-years-ago",
+      "question": "Chuyện gì xảy ra 12 năm trước?",
+      "blindAnswer": "Bọn cướp rừng vây quán trọ; người khách chữ T cầm đèn dụ chúng đi cứu gia đình Ông Tám, thoát được nhưng bị thương nặng nên giấu bản đồ trong rương đá và dặn em gái chờ người giữ la bàn.",
+      "groundTruthRef": "s09-s11, s22",
+      "accurate": true
+    },
+    {
+      "id": "q8-resolution",
+      "question": "Cuối tập, vấn đề nào đã được giải quyết?",
+      "blindAnswer": "Làm rõ danh tính Anh Thư, minh oan cho người anh còn sống thoát nạn, hóa giải hoàn toàn nỗi sợ lời nguyền suốt 12 năm của Ông Tám để thắp đèn đón khách bình yên, và mở đường tới Tháp Chuông Sương.",
+      "groundTruthRef": "s24-s29",
+      "accurate": true
+    }
+  ],
+  "confusionsOrGaps": [],
+  "pass": true,
+  "reviewedAt": "2026-12-09T18:22:00+07:00"
+}

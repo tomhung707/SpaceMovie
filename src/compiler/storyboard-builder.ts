@@ -5,7 +5,7 @@ import {
   type Storyboard,
   type StoryboardShot,
 } from '../../contracts/storyboard.schema.ts';
-import { durationMsToFrames, frameToMs } from '../../contracts/timebase.ts';
+import { durationMsToFrames, frameToMs, msToFrame } from '../../contracts/timebase.ts';
 
 function pickOptionalFields(shot: Brief['shots'][number]) {
   return {
@@ -25,6 +25,7 @@ function pickOptionalFields(shot: Brief['shots'][number]) {
     ...(shot.exitState ? { exitState: shot.exitState } : {}),
     ...(shot.speakerId ? { speakerId: shot.speakerId } : {}),
     ...(shot.role ? { role: shot.role } : {}),
+    ...(shot.editing ? { editing: shot.editing } : {}),
   };
 }
 
@@ -103,20 +104,93 @@ export function buildStoryboard(rawBrief: Brief, voManifest?: VoManifest): Story
         };
       }
 
-      const voFrames = durationMsToFrames(utterance.durationMs, fps);
-      const rawTotal = voFrames + padStartFrames + padEndFrames;
-      const minConstraint = shot.durationConstraints?.minFrames ?? shot.minDurationFrames ?? 1;
-      const maxConstraint = shot.durationConstraints?.maxFrames;
-      const bounded = maxConstraint ? Math.min(maxConstraint, Math.max(minConstraint, rawTotal)) : Math.max(minConstraint, rawTotal);
-      const durationFrames = bounded;
+      const useSmartTrim = Boolean(
+        shot.editing?.trimVoSilence ||
+          shot.editing?.leadInMs !== undefined ||
+          shot.editing?.tailOutMs !== undefined ||
+          shot.editing?.voiceCarryToShotIds?.length,
+      );
 
-      const padStartMs = frameToMs(padStartFrames, fps);
-      const captions: RemotionCaption[] = utterance.captions.map((c) => ({
-        ...c,
-        startMs: c.startMs + padStartMs,
-        endMs: c.endMs + padStartMs,
-        timestampMs: c.timestampMs !== null ? c.timestampMs + padStartMs : null,
-      }));
+      let resolvedPadStartFrames = padStartFrames;
+      let resolvedPadEndFrames = padEndFrames;
+      let voSourceStartMs: number | undefined;
+      let voSourceEndMs: number | undefined;
+      let durationFrames: number;
+      let captions: RemotionCaption[];
+
+      if (!useSmartTrim) {
+        const voFrames = durationMsToFrames(utterance.durationMs, fps);
+        const rawTotal = voFrames + padStartFrames + padEndFrames;
+        const minConstraint = shot.durationConstraints?.minFrames ?? shot.minDurationFrames ?? 1;
+        const maxConstraint = shot.durationConstraints?.maxFrames;
+        durationFrames = maxConstraint
+          ? Math.min(maxConstraint, Math.max(minConstraint, rawTotal))
+          : Math.max(minConstraint, rawTotal);
+
+        const padStartMs = frameToMs(padStartFrames, fps);
+        captions = utterance.captions.map((c) => ({
+          ...c,
+          startMs: c.startMs + padStartMs,
+          endMs: c.endMs + padStartMs,
+          timestampMs: c.timestampMs !== null ? c.timestampMs + padStartMs : null,
+        }));
+      } else {
+        const firstTokMs = utterance.captions[0]?.startMs ?? 0;
+        const lastTokMs =
+          utterance.captions.length > 0
+            ? Math.max(...utterance.captions.map((c) => c.endMs))
+            : utterance.durationMs;
+
+        voSourceStartMs = shot.editing?.trimVoSilence
+          ? Math.max(0, Math.round(firstTokMs - 40))
+          : 0;
+        voSourceEndMs = shot.editing?.trimVoSilence
+          ? Math.min(
+              utterance.durationMs,
+              Math.max(voSourceStartMs + 100, Math.round(lastTokMs + 60)),
+            )
+          : utterance.durationMs;
+
+        const trimmedMs = Math.max(100, voSourceEndMs - voSourceStartMs);
+        const trimmedVoFrames = durationMsToFrames(trimmedMs, fps);
+        resolvedPadStartFrames =
+          shot.editing?.leadInMs !== undefined
+            ? msToFrame(shot.editing.leadInMs, fps)
+            : padStartFrames || 5;
+        resolvedPadEndFrames =
+          shot.editing?.tailOutMs !== undefined
+            ? msToFrame(shot.editing.tailOutMs, fps)
+            : padEndFrames || 10;
+
+        const maxConstraint = shot.durationConstraints?.maxFrames;
+        if (shot.editing?.voiceCarryToShotIds?.length) {
+          durationFrames =
+            shot.durationConstraints?.targetFrames ??
+            Math.max(24, Math.round((resolvedPadStartFrames + trimmedVoFrames) * 0.52));
+        } else {
+          const rawTotal = resolvedPadStartFrames + trimmedVoFrames + resolvedPadEndFrames;
+          if (shot.editing?.intentionalHoldReason) {
+            const minConstraint = shot.durationConstraints?.minFrames ?? shot.minDurationFrames ?? 1;
+            durationFrames = maxConstraint
+              ? Math.min(maxConstraint, Math.max(minConstraint, rawTotal))
+              : Math.max(minConstraint, rawTotal);
+          } else {
+            durationFrames = maxConstraint ? Math.min(maxConstraint, rawTotal) : rawTotal;
+          }
+        }
+
+        const leadStartMs = frameToMs(resolvedPadStartFrames, fps);
+        captions = utterance.captions.map((c) => {
+          const sMs = Math.max(0, Math.round(c.startMs - voSourceStartMs!) + leadStartMs);
+          const eMs = Math.max(sMs + 1, Math.round(c.endMs - voSourceStartMs!) + leadStartMs);
+          return {
+            ...c,
+            startMs: sMs,
+            endMs: eMs,
+            timestampMs: c.timestampMs !== null ? Math.max(0, Math.round(c.timestampMs - voSourceStartMs!) + leadStartMs) : null,
+          };
+        });
+      }
 
       return {
         id: shot.id,
@@ -124,8 +198,8 @@ export function buildStoryboard(rawBrief: Brief, voManifest?: VoManifest): Story
         ...extra,
         durationFrames,
         durationSource: 'audio-vo',
-        padStartFrames,
-        padEndFrames,
+        padStartFrames: resolvedPadStartFrames,
+        padEndFrames: resolvedPadEndFrames,
         background: shot.background,
         character: shot.character,
         motion: shot.motion,
@@ -137,6 +211,8 @@ export function buildStoryboard(rawBrief: Brief, voManifest?: VoManifest): Story
         speakerId: shot.speakerId ?? utterance.speakerId,
         role: shot.role ?? utterance.role,
         voPath: utterance.audioPath,
+        ...(voSourceStartMs !== undefined ? { voSourceStartMs } : {}),
+        ...(voSourceEndMs !== undefined ? { voSourceEndMs } : {}),
         captions,
         manualEvents: shot.events,
       };

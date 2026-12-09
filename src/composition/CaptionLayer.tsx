@@ -108,9 +108,9 @@ export const CaptionLayer: React.FC<CaptionLayerProps> = ({
 
   if (mode === 'cinematic') {
     const chunks = buildSemanticChunks(captions, isLandscape ? 58 : 34);
-    const active =
-      chunks.find((ch) => currentMs >= ch.startMs && currentMs <= ch.endMs) ??
-      chunks[chunks.length - 1];
+    const active = chunks.find(
+      (ch) => currentMs >= Math.max(0, ch.startMs - 40) && currentMs <= ch.endMs + 180,
+    );
     if (!active) return null;
 
     const maxLines = style.maxLines ?? 2;
