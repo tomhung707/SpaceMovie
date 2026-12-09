@@ -3,6 +3,14 @@ import type { KineticTextCue, MotionSceneSpec, MotionTimelineSpec } from '../../
 import { frameToMs } from '../../contracts/timebase.ts';
 import type { CompiledTimeline } from '../../contracts/timeline.schema.ts';
 import type { QaCheckResult } from './qa-runner.ts';
+import {
+  computePlannedCueDwell,
+  QA_ERROR_CODES,
+  requiredVietnameseDwellSec,
+  vietnameseWordCount,
+} from './unified-qa.ts';
+
+export { requiredVietnameseDwellSec, vietnameseWordCount };
 
 export type MotionGraphicsQaReport = {
   schemaVersion: '1.0';
@@ -10,6 +18,7 @@ export type MotionGraphicsQaReport = {
   briefId: string;
   overallStatus: 'PASS' | 'PASS_WITH_WARNINGS' | 'FAIL';
   checks: QaCheckResult[];
+  errorCodes: string[];
   summary: {
     persistentObjects: number;
     totalTextCues: number;
@@ -22,20 +31,6 @@ export type MotionGraphicsQaReport = {
 
 const PLACEHOLDER_REGEX =
   /\b(?:TODO|TBD|FIXME|LOREM|DEBUG|PLACEHOLDER|XXX|NaN|undefined)\b|\[INSERT/i;
-
-export function vietnameseWordCount(text: string): number {
-  const tokens = text
-    .replace(/\s+/g, ' ')
-    .trim()
-    .split(' ')
-    .filter((w) => w.length > 0 && !/^[·•\-–—|:]+$/.test(w));
-  return tokens.length;
-}
-
-export function requiredVietnameseDwellSec(text: string): number {
-  const words = vietnameseWordCount(text);
-  return Number(Math.max(1.2, words / 3.5 + 0.55).toFixed(2));
-}
 
 export function collectMotionCueStrings(scene: MotionSceneSpec): string[] {
   const out: string[] = [];
@@ -84,6 +79,7 @@ export function runMotionGraphicsQa(input: {
   const typoWarns: string[] = [];
   const beatErrors: string[] = [];
   const beatWarns: string[] = [];
+  const errorCodes = new Set<string>();
 
   let totalTextCues = 0;
   let continuousTransitions = 0;
@@ -195,9 +191,23 @@ export function runMotionGraphicsQa(input: {
     }
 
     // Typography bounds & Vietnamese dwell check
+    const overlapFrames = shot.transitionIn?.overlapFrames ?? ms.transition?.overlapFrames ?? 0;
     for (const cue of ms.textCues) {
       totalTextCues++;
-      validateCue(shot.id, shot.localDurationFrames, input.timeline.fps, isPortrait, input.timeline.width, input.timeline.height, cue, sceneObjIds, typoErrors, typoWarns);
+      validateCue(
+        shot.id,
+        shot.localDurationFrames,
+        input.timeline.fps,
+        isPortrait,
+        input.timeline.width,
+        input.timeline.height,
+        overlapFrames,
+        cue,
+        sceneObjIds,
+        typoErrors,
+        typoWarns,
+        errorCodes,
+      );
     }
 
     // Narrative beats inside longer shots
@@ -283,6 +293,7 @@ export function runMotionGraphicsQa(input: {
     briefId: input.brief.id,
     overallStatus,
     checks,
+    errorCodes: [...errorCodes],
     summary: {
       persistentObjects: sharedIds.size,
       totalTextCues,
@@ -301,15 +312,19 @@ function validateCue(
   isPortrait: boolean,
   width: number,
   height: number,
+  transitionOverlapFrames: number,
   cue: KineticTextCue,
   sceneObjIds: Set<string>,
   errors: string[],
   warns: string[],
+  errorCodes: Set<string>,
 ) {
   if (cue.endFrame <= cue.startFrame) {
+    errorCodes.add(QA_ERROR_CODES.TEXT_DWELL_TOO_SHORT);
     errors.push(`Shot ${shotId}: cue "${cue.id}" has endFrame (${cue.endFrame}) <= startFrame (${cue.startFrame}).`);
   }
   if (cue.anchorObjectId && !sceneObjIds.has(cue.anchorObjectId)) {
+    errorCodes.add(QA_ERROR_CODES.MISSING_OBJECT_REF);
     errors.push(`Shot ${shotId}: cue "${cue.id}" references missing anchorObjectId "${cue.anchorObjectId}".`);
   }
   if (PLACEHOLDER_REGEX.test(cue.text) || (cue.subtext && PLACEHOLDER_REGEX.test(cue.subtext))) {
@@ -326,13 +341,23 @@ function validateCue(
       warns.push(`Shot ${shotId}: landscape cue "${cue.id}" (${cue.x}, ${cue.y}) sits near viewport edge.`);
     }
   }
-  if (!cue.noReadCheck && cue.animation !== 'metric-counter' && cue.role !== 'scale-note') {
-    const visibleFrames = Math.min(shotFrames, cue.endFrame) - Math.max(0, cue.startFrame);
-    const actualSec = visibleFrames / fps;
-    const neededSec = requiredVietnameseDwellSec(`${cue.text} ${cue.subtext ?? ''}`);
-    if (actualSec + 0.05 < neededSec) {
+  const dwell = computePlannedCueDwell({
+    startFrame: cue.startFrame,
+    endFrame: cue.endFrame,
+    shotFrames,
+    fps,
+    transitionOverlapFrames,
+    mainText: cue.text,
+    subtext: cue.subtext,
+    role: cue.role,
+    animation: cue.animation,
+    noReadCheck: cue.noReadCheck,
+  });
+  if (!dwell.exemptReason) {
+    if (dwell.rawSpanSec + 0.05 < dwell.requiredSec || dwell.effectiveReadableSec + 0.05 < dwell.requiredSec) {
+      errorCodes.add(QA_ERROR_CODES.TEXT_DWELL_TOO_SHORT);
       errors.push(
-        `Shot ${shotId}: cue "${cue.id}" ("${cue.text}") stays on screen ${actualSec.toFixed(2)}s (< ${neededSec.toFixed(2)}s required Vietnamese reading time).`,
+        `[${QA_ERROR_CODES.TEXT_DWELL_TOO_SHORT}] Shot ${shotId}: cue "${cue.id}" ("${cue.text}"${cue.subtext ? ` + "${cue.subtext}"` : ''}) raw=${dwell.rawSpanSec.toFixed(2)}s, effective=${dwell.effectiveReadableSec.toFixed(2)}s (< ${dwell.requiredSec.toFixed(2)}s required Vietnamese reading time).`,
       );
     }
   }

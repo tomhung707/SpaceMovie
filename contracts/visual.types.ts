@@ -1,4 +1,4 @@
-import type { MotionSceneSpec, MotionTimelineSpec } from './motion.schema.ts';
+import type { ExplorerDebugOverlay, MotionSceneSpec, MotionTimelineSpec } from './motion.schema.ts';
 import type { VisualRegistry } from './registry.schema.ts';
 import type { StylePack } from './style.schema.ts';
 import type { CompiledShot, CompiledTimeline, ContactEvent } from './timeline.schema.ts';
@@ -49,6 +49,7 @@ export type VisualStageProps = {
   prevShot?: CompiledShot | null;
   prevLocalFrame?: number;
   transitionProgress?: number;
+  debugOverlay?: ExplorerDebugOverlay;
 };
 
 export type Hd2dStageProps = VisualStageProps & {
