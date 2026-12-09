@@ -2,6 +2,21 @@ import React, { useLayoutEffect, useRef } from 'react';
 import { atmosphereCss, project } from './projection.ts';
 import type { StageFrame } from './scene-types.ts';
 
+const gradeStyles: Record<Exclude<NonNullable<StageFrame['visualGrade']>, 'normal'>, React.CSSProperties> = {
+  'flashback-sepia': {
+    backdropFilter:'sepia(.64) saturate(.75) contrast(.95)',
+    background:'radial-gradient(ellipse at 50% 43%, rgba(214,151,76,.10) 30%, rgba(95,51,29,.35) 100%)',
+  },
+  'flashback-cool': {
+    backdropFilter:'grayscale(.54) saturate(.8) contrast(.96)',
+    background:'radial-gradient(ellipse at 50% 43%, rgba(158,192,226,.14) 35%, rgba(44,69,110,.36) 100%)',
+  },
+  'tension-vignette': {
+    backdropFilter:'contrast(1.1) saturate(.85)',
+    background:'radial-gradient(ellipse at 50% 45%, transparent 36%, rgba(12,10,24,.6) 100%)',
+  },
+};
+
 function paintParticles(ctx: CanvasRenderingContext2D, frame: StageFrame, width: number, height: number) {
   const projectPoint = project(frame.camera,width,height);
   ctx.clearRect(0,0,width,height);
@@ -47,6 +62,7 @@ export function Atmosphere({ frame,width,height,pixelScale,bloom,tilt,vignette }
   const canvas = useRef<HTMLCanvasElement>(null);
   const layerWidth = Math.max(1,Math.round(width*pixelScale));
   const layerHeight = Math.max(1,Math.round(height*pixelScale));
+  const grade = frame.visualGrade && frame.visualGrade !== 'normal' ? gradeStyles[frame.visualGrade] : undefined;
   useLayoutEffect(() => {
     const context = canvas.current?.getContext('2d');
     if (context) paintParticles(context,frame,layerWidth,layerHeight);
@@ -72,6 +88,9 @@ export function Atmosphere({ frame,width,height,pixelScale,bloom,tilt,vignette }
       {vignette > 0 && <div style={{
         position:'absolute',inset:0,background:`radial-gradient(ellipse at 50% 45%, transparent 38%, rgba(14,12,26,${vignette}) 100%)`,
         pointerEvents:'none',
+      }} />}
+      {grade && <div data-visual-grade={frame.visualGrade} style={{
+        position:'absolute',inset:0,pointerEvents:'none',...grade,
       }} />}
     </>
   );

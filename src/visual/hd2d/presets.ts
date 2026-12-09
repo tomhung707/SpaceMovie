@@ -1,4 +1,4 @@
-import type { CameraPreset, LightingPreset, VfxPreset } from '../../../contracts/brief.schema.ts';
+import type { CameraMotif, CameraPreset, LightingPreset, VfxPreset } from '../../../contracts/brief.schema.ts';
 import { noise } from './blocks.ts';
 import { mix, smooth } from './motion.ts';
 import type { Camera, Lighting, Particle, Vec3 } from './scene-types.ts';
@@ -29,12 +29,75 @@ const framings: Record<CameraPreset, readonly [Framing, Framing?]> = {
   static:     [[11.5, 1.8, 1.55, 0, 19]],
 };
 
+type CameraStaging = {
+  motif: CameraMotif;
+  subject: Vec3;
+  partner?: Vec3;
+  facingX: number;
+  detail?: Vec3;
+};
+
+function motifCamera(staging: CameraStaging, preset: CameraPreset, t: number, aspect: number, fov: number, pitch: number): Camera {
+  const { motif, subject, partner, facingX, detail } = staging;
+  const side = Math.sign(partner ? partner[0]-subject[0] : 0) || Math.sign(facingX) || -1;
+  let target: Vec3 = [subject[0],subject[1]+1.16,subject[2]];
+  let distance = 5;
+  let lateral = side*.9;
+  let angle = 8;
+
+  switch (motif) {
+    case 'reverse-shot':
+      distance = preset === 'close-up' ? 4.1 : 5.8;
+      lateral = side*2.35;
+      if (partner) target[0] = mix(subject[0],partner[0],.14);
+      break;
+    case 'reaction':
+      distance = mix(3.55,3.28,t);
+      target[1] += .27;
+      break;
+    case 'ots':
+      distance = 2.9;
+      lateral = side*2.7;
+      angle = 7;
+      target[1] += .14;
+      break;
+    case 'clue-insert':
+      if (detail) target = [...detail];
+      distance = 2.15;
+      lateral = .29;
+      angle = 24;
+      break;
+    case 'reveal-closeup':
+      distance = mix(3.3,2.83,t);
+      target[1] += .29;
+      lateral = side*.84;
+      angle = 6;
+      break;
+    case 'match-cut':
+    case 'flashback':
+      distance = preset === 'medium' || motif === 'flashback' && partner ? 7.9 : 10.75;
+      lateral = .85;
+      angle = 16;
+      target[0] += (Math.sign(facingX) || 1)*.52;
+      target[1] += .08;
+      break;
+  }
+
+  distance /= Math.min(1,aspect*1.34);
+  const rise = Math.hypot(distance,lateral)*Math.tan((angle+pitch-24)*Math.PI/180);
+  return {
+    target, eye:[target[0]+lateral,target[1]+rise,target[2]+distance], fov, aspect,
+    orthographic:false, size:distance*Math.tan(fov*Math.PI/360),
+  };
+}
+
 export function cameraAt(
   preset: CameraPreset, progress: number, actor: Vec3, focus: Vec3 | undefined,
-  aspect: number, fov: number, pitch: number,
+  aspect: number, fov: number, pitch: number, staging?: CameraStaging,
 ): Camera {
   const [start, end = start] = framings[preset];
   const t = smooth(progress);
+  if (staging && staging.motif !== 'establish') return motifCamera(staging,preset,t,aspect,fov,pitch);
   const [distance, x, height, follow, pitchDeg] = start.map((value, i) => mix(value, end[i], t));
   const subject = focus && (preset === 'insert' || preset === 'ots') ? focus
     : focus && preset === 'close-up' ? [mix(actor[0],focus[0],.43),actor[1],mix(actor[2],focus[2],.26)] as Vec3 : actor;
