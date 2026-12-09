@@ -8,6 +8,8 @@ import profile from './tomhung-voice-profile.json' with { type: 'json' };
 
 const pause = z.number().int().min(0).max(5_000);
 const phrase = z.string().trim().min(1).regex(/^[\p{L}\p{M}]+(?:[ '-][\p{L}\p{M}]+)*$/u);
+// A written unit may contain a slash, while its spoken reading is still a phrase.
+const pronunciationKey = phrase.or(z.string().trim().regex(/^[\p{L}\p{M}]+\/[\p{L}\p{M}]+$/u));
 const pausesSchema = z.strictObject({
   commaMs: pause.optional(),
   sentenceMs: pause.optional(),
@@ -18,18 +20,21 @@ export const speechOptionsSchema = z.strictObject({
   speed: z.number().min(0.5).max(1.5).optional(),
   punctuationPauses: pausesSchema.optional(),
   pauseAfterMs: pause.optional(),
-  pronunciationMap: z.record(phrase, phrase).refine((dictionary) => {
+  pronunciationMap: z.record(pronunciationKey, phrase).refine((dictionary) => {
     const names = Object.keys(dictionary);
     return new Set(names.map((name) => normalizeText(name).toLowerCase())).size === names.length;
   }, 'Pronunciation map contains duplicate names').optional(),
 });
 export type SpeechOptions = z.infer<typeof speechOptionsSchema>;
 
-// Pass these readings as speech options when a brief uses written abbreviations.
 export const COSMIC_PRONUNCIATION_MAP = {
   AU: 'đơn vị thiên văn',
   NASA: 'Na-sa',
+  NOAA: 'Nô-a',
+  LIGO: 'Lai-gô',
   ISS: 'Trạm Vũ trụ Quốc tế',
+  km: 'ki lô mét',
+  'km/s': 'ki lô mét trên giây',
 } as const;
 
 export const TOMHUNG_VOICE_ID = 'voice-tomhung';
@@ -148,11 +153,17 @@ export function resolveVoice(registry: SpeechRegistry, voiceId: string, text: st
     const emotion = tomhungEmotionSchema.parse(overrides.emotion ?? 'normal');
     defaults = { ...tomhungVoiceProfile.emotions[emotion], pronunciationMap: tomhungVoiceProfile.pronunciationMap };
   }
+  let pronunciationMap = { ...defaults?.pronunciationMap, ...overrides.pronunciationMap };
+  if (voiceId === EXPLAINER_VOICE_ID) {
+    const authoredKeys = new Set(Object.keys(pronunciationMap).map((name) => normalizeText(name).toLowerCase()));
+    const cosmicDefaults = Object.entries(COSMIC_PRONUNCIATION_MAP).filter(([name]) => !authoredKeys.has(name.toLowerCase()));
+    pronunciationMap = { ...Object.fromEntries(cosmicDefaults), ...pronunciationMap };
+  }
   const options = speechOptionsSchema.parse({
     speed: overrides.speed ?? defaults?.speed,
     pauseAfterMs: overrides.pauseAfterMs ?? defaults?.pauseAfterMs,
     punctuationPauses: { ...defaults?.punctuationPauses, ...overrides.punctuationPauses },
-    pronunciationMap: { ...defaults?.pronunciationMap, ...overrides.pronunciationMap },
+    pronunciationMap,
   });
   const pronunciation = preparePronunciation(text, options.pronunciationMap);
   return {

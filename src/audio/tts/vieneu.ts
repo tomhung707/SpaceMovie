@@ -51,9 +51,11 @@ export function vieneuProvider(
         ...speechTimingOptions(delivery),
       };
       const changed = preset !== voiceId || pronunciation.length > 0 || Object.keys(speech).length > 2;
+      // Older speech workers split decimal commas into separate synthesis calls.
+      const decimalComma = speech.punctuationPauses?.commaMs !== undefined && /\p{Nd}[,，]\p{Nd}/u.test(spoken);
       const inputs = {
         normalizedText, voiceId, model, speed: delivery.speed ?? 1, backend, sdk: '3.8.7',
-        revision: VIENEU_MODEL_FINGERPRINT, adapter: changed ? 3 : 2,
+        revision: VIENEU_MODEL_FINGERPRINT, adapter: decimalComma ? 4 : changed ? 3 : 2,
         ...(changed ? { speech, pronunciation } : {}),
       };
       const paramsHash = hash(JSON.stringify(inputs));
