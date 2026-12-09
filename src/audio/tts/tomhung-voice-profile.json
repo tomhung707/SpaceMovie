@@ -1,0 +1,38 @@
+{
+  "voiceId": "voice-tomhung",
+  "characterId": "tomhung-v1",
+  "lockVersion": "1.0.0",
+  "preset": "Xuân Vĩnh",
+  "region": "Bắc",
+  "modelFingerprint": "b5daee790bf7f94da74232259b4d8388dd2b80a7",
+  "pronunciationMap": {
+    "TomHưng": "Tôm Hưng"
+  },
+  "emotions": {
+    "normal": {
+      "speed": 1.02,
+      "punctuationPauses": { "commaMs": 125, "sentenceMs": 245, "clauseMs": 175, "ellipsisMs": 335 },
+      "pauseAfterMs": 80
+    },
+    "worried": {
+      "speed": 0.90,
+      "punctuationPauses": { "commaMs": 250, "sentenceMs": 360, "clauseMs": 275, "ellipsisMs": 580 },
+      "pauseAfterMs": 200
+    },
+    "surprised": {
+      "speed": 1.12,
+      "punctuationPauses": { "commaMs": 95, "sentenceMs": 185, "clauseMs": 135, "ellipsisMs": 245 },
+      "pauseAfterMs": 70
+    },
+    "determined": {
+      "speed": 0.98,
+      "punctuationPauses": { "commaMs": 130, "sentenceMs": 260, "clauseMs": 165, "ellipsisMs": 320 },
+      "pauseAfterMs": 100
+    },
+    "relieved": {
+      "speed": 0.95,
+      "punctuationPauses": { "commaMs": 180, "sentenceMs": 330, "clauseMs": 235, "ellipsisMs": 435 },
+      "pauseAfterMs": 240
+    }
+  }
+}

@@ -3,7 +3,10 @@ import path from 'node:path';
 import { VoUtteranceSchema } from '../../../contracts/audio.schema.ts';
 import { cachePath, hash, localWorker, normalizeText, readCache, root, temporaryAudioDir, writeAtomic, writeCache } from '../local-runtime.ts';
 import type { TtsProvider } from './provider.ts';
-import { loadAudioRegistry, preparePronunciation, resolveVoice, speechOptionsSchema, speechTimingOptions } from './voices.ts';
+import {
+  loadAudioRegistry, preparePronunciation, resolveVoice, speechOptionsSchema, speechTimingOptions,
+  TOMHUNG_VOICE_ID, VIENEU_MODEL_FINGERPRINT, voiceOptionsSchema,
+} from './voices.ts';
 
 export const VIENEU_MODEL = 'vieneu-v3-turbo';
 export const DEFAULT_VOICE = 'Hải Đăng';
@@ -22,13 +25,19 @@ export function vieneuProvider(
     async synthesize({ text, voiceId, model, speed, emotion, preset, options, outPath }) {
       const normalizedText = normalizeText(text);
       if (!normalizedText || !voiceId.trim() || model !== VIENEU_MODEL) throw new Error('Invalid VieNeu synthesis request');
-      if (emotion !== undefined) throw new Error('VieNeu V3 Turbo style is set by the preset voice');
+      const isTomhung = voiceId === TOMHUNG_VOICE_ID;
+      if (emotion !== undefined && !isTomhung) {
+        throw new Error('VieNeu V3 Turbo style is set by the preset voice');
+      }
       const overrides = { ...options, speed: speed ?? options?.speed };
       let delivery = speechOptionsSchema.parse(overrides);
-      if (preset === undefined) {
+      if (isTomhung || preset === undefined) {
         const voices = await (registry ??= loadAudioRegistry(root));
-        if (voices.voices.some((voice) => voice.id === voiceId && voice.provider === VIENEU_MODEL && voice.language === 'vi')) {
-          const registered = resolveVoice(voices, voiceId, normalizedText, overrides);
+        if (isTomhung || voices.voices.some((voice) => voice.id === voiceId && voice.provider === VIENEU_MODEL && voice.language === 'vi')) {
+          const registered = resolveVoice(voices, voiceId, normalizedText, voiceOptionsSchema.parse({ ...overrides, emotion }));
+          if (preset !== undefined && preset !== registered.input.voiceId) {
+            throw new Error('TomHưng synthesis requires the locked voice preset');
+          }
           preset = registered.input.voiceId;
           delivery = registered.options;
         }
@@ -43,7 +52,7 @@ export function vieneuProvider(
       const changed = preset !== voiceId || pronunciation.length > 0 || Object.keys(speech).length > 2;
       const inputs = {
         normalizedText, voiceId, model, speed: delivery.speed ?? 1, backend, sdk: '3.8.7',
-        revision: 'b5daee790bf7f94da74232259b4d8388dd2b80a7', adapter: changed ? 3 : 2,
+        revision: VIENEU_MODEL_FINGERPRINT, adapter: changed ? 3 : 2,
         ...(changed ? { speech, pronunciation } : {}),
       };
       const paramsHash = hash(JSON.stringify(inputs));
@@ -57,7 +66,7 @@ export function vieneuProvider(
         const metadata = metadataSchema.safeParse(payload.metadata);
         if (wav && hash(wav) === payload.wavHash && metadata.success) {
           await writeAtomic(outPath, wav);
-          return { audioPath: outPath, paramsHash, ...metadata.data };
+          return { audioPath: outPath, paramsHash, ...metadata.data, cacheStatus: 'hit' };
         }
       }
 
@@ -71,7 +80,7 @@ export function vieneuProvider(
         await writeAtomic(artifact, wav);
         await writeCache(namespace, paramsHash, inputs, { wavHash, metadata }, [artifact]);
         await writeAtomic(outPath, wav);
-        return { audioPath: outPath, paramsHash, ...metadata };
+        return { audioPath: outPath, paramsHash, ...metadata, cacheStatus: 'miss' };
       } finally {
         await fs.rm(temp, { recursive: true, force: true });
       }
