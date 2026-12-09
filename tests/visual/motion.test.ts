@@ -89,7 +89,7 @@ test('all packs and libraries are registered and compile the three benchmark sho
   assert.deepEqual(listStylePacks('2d').map(({ id }) => id), ['stickman-original-v1', 'flat-cartoon-v1']);
   assert.deepEqual(listStylePacks('2.5d').map(({ id }) => id), ['paper-cutout-v1']);
   assert.equal(getStylePack('unknown').id, 'stickman-original-v1');
-  assert.deepEqual(visualRegistry.expressions.map(({ id }) => id).sort(), Object.keys(expressions).sort());
+  assert.deepEqual(visualRegistry.expressions.filter(({compatibleRigs}) => compatibleRigs?.includes('stickman-v1')).map(({id}) => id).sort(), Object.keys(expressions).sort());
   const legacyPacks = listStylePacks();
   assert.deepEqual(new Set(visualRegistry.motions.filter(({compatibleRigs}) => compatibleRigs?.includes('stickman-v1')).map(({ category }) => category)),
     new Set(['neutral', 'attention', 'emotion', 'action']));

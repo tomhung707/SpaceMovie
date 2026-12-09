@@ -1,17 +1,27 @@
 import type { Vec3 } from './scene-types.ts';
 
+export type Surface = 'wood' | 'stone' | 'ground' | 'roof-slate' | 'roof-clay' | 'timber'
+  | 'cobble' | 'stone-brick' | 'foliage' | 'bark' | 'rug' | 'warning' | 'parchment' | 'glass'
+  | 'tree-crown' | 'tree-trunk' | 'fir' | 'fern' | 'log-end' | 'key-face' | 'trail' | 'ridge';
 export type Block = {
   at: Vec3;
   size: Vec3;
   color: string;
   yaw?: number;
-  grain?: 'wood' | 'stone' | 'ground';
+  roll?: number;
+  shape?: 'box' | 'plane' | 'tile' | 'gable' | 'rock' | 'round';
+  grain?: Surface;
   glow?: boolean;
+  unlit?: boolean;
 };
 export const block = (
   x: number, y: number, z: number, w: number, h: number, d: number,
   color: string, grain?: Block['grain'],
 ): Block => ({ at: [x, y, z], size: [w, h, d], color, grain });
+export const shaped = (
+  shape: NonNullable<Block['shape']>, x: number, y: number, z: number,
+  w: number, h: number, d: number, color: string, grain?: Surface, roll = 0,
+): Block => ({ ...block(x,y,z,w,h,d,color,grain), shape, roll });
 
 export const add = (a: Vec3, b: Vec3): Vec3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 export function rotate([x, y, z]: Vec3, yaw: number): Vec3 {

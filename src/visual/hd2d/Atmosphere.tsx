@@ -12,7 +12,7 @@ function paintParticles(ctx: CanvasRenderingContext2D, frame: StageFrame, width:
     const d = Math.max(1.25,Math.abs(y-up[1]));
     ctx.globalAlpha = opacity;
     if (kind === 'fog' || kind === 'smoke') {
-      const radius = d*(kind === 'fog' ? 2.4 : 1.17);
+      const radius = d*(kind === 'fog' ? 1.38 : 1.11);
       const gradient = ctx.createRadialGradient(x,y,0,x,y,radius);
       gradient.addColorStop(0,color);
       gradient.addColorStop(1,color+'00');
@@ -20,7 +20,7 @@ function paintParticles(ctx: CanvasRenderingContext2D, frame: StageFrame, width:
       ctx.save();
       if (kind === 'fog') {
         ctx.translate(x,y);
-        ctx.scale(1,.26);
+        ctx.scale(1,.48);
         ctx.translate(-x,-y);
       }
       ctx.fillRect(x-radius,y-radius,2*radius,2*radius);
@@ -57,16 +57,16 @@ export function Atmosphere({ frame,width,height,pixelScale,bloom,tilt,vignette }
         style={{position:'absolute',inset:0,width,height,pointerEvents:'none'}} />}
       {bloom > 0 && atmosphereCss(frame,width,height).map(({x,y,color,power},i) => (
         <div key={i} style={{
-          position:'absolute',left:x-width*.12,top:y-height*.18,width:width*.24,height:height*.36,
-          background:`radial-gradient(ellipse,${color}86, ${color}18 34%, transparent 70%)`,
-          mixBlendMode:'screen',opacity:Math.min(1,bloom*power*.22),pointerEvents:'none',
+          position:'absolute',left:x-height*.086,top:y-height*.086,width:height*.172,height:height*.172,
+          background:`radial-gradient(ellipse,${color}5C, ${color}21 28%, transparent 68%)`,
+          mixBlendMode:'screen',opacity:Math.min(.75,bloom*power*.17),pointerEvents:'none',
         }} />
       ))}
       {tilt > 0 && ['top','bottom'].map((edge) => (
         <div key={edge} style={{
-          position:'absolute',left:0,right:0,[edge]:0,height:`${13+tilt*7}%`,
+          position:'absolute',left:0,right:0,[edge]:0,height:`${9+tilt*5}%`,
           maskImage:`linear-gradient(to ${edge},transparent,black)`,
-          backdropFilter:`blur(${tilt*5}px)`,pointerEvents:'none',
+          backdropFilter:`blur(${Math.min(2.5,tilt*5)}px)`,pointerEvents:'none',
         }} />
       ))}
       {vignette > 0 && <div style={{

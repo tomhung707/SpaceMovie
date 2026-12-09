@@ -8,9 +8,11 @@ import { StylePackSchema } from '../../contracts/style.schema.ts';
 import { CompiledTimelineSchema } from '../../contracts/timeline.schema.ts';
 import type { Hd2dStageProps } from '../../contracts/visual.types.ts';
 import { resolveProjectAssets } from '../../src/brief/asset-resolver.ts';
-import { sampleStageFrame } from '../../src/visual/hd2d/frame.ts';
-import { actionTiming, spriteMotions } from '../../src/visual/hd2d/motion.ts';
+import { prepareScene, sampleStageFrame } from '../../src/visual/hd2d/frame.ts';
+import { actionAnticipation, actionTiming, spriteMotions } from '../../src/visual/hd2d/motion.ts';
 import { cameraAt, lightingPresets, particlesAt } from '../../src/visual/hd2d/presets.ts';
+import { billboardYaw, project, spriteLayout, spriteMapping } from '../../src/visual/hd2d/projection.ts';
+import { propBlocks } from '../../src/visual/hd2d/scenery.ts';
 import { compileVisualPreview, hd2dSampleBrief } from '../../src/visual/hd2d/preview.ts';
 import { extractMotionContacts } from '../../src/visual/motions/contacts.ts';
 import { getStylePack, listStylePacks } from '../../src/visual/styles/index.ts';
@@ -33,7 +35,11 @@ test('cinematic style, sprite rig, assets and sample briefs resolve from the reg
   const rig = 'hd2d-sprite-v1';
   const characters = visualRegistry.characters.filter(({rigId}) => rigId === rig);
   assert.deepEqual(characters.map(({id}) => id),['traveler','villager','gatekeeper','mysterious']);
-  for (const {spriteSpec} of characters) {
+  for (const {spriteSpec,version,source} of characters) {
+    assert.equal(version,'2.0.0');
+    assert.equal(source,'original-phase5');
+    assert.equal(spriteSpec?.frameWidth,64);
+    assert.equal(spriteSpec?.frameHeight,96);
     assert.deepEqual(spriteSpec,characters[0].spriteSpec);
     assert.deepEqual(spriteSpec?.animations,spriteMotions);
     assert.deepEqual(spriteSpec?.pivot,{x:.5,y:1});
@@ -145,4 +151,88 @@ test('lighting, atmosphere and camera grammar cover the frozen presets', () => {
   const cameras = CameraPresetSchema.options.map((preset) => cameraAt(preset,.4,[1,0,1],[2,.8,0],16/9,38,24));
   assert.equal(new Set(cameras.map((camera) => JSON.stringify(camera))).size,12);
   assert.equal(cameras[CameraPresetSchema.options.indexOf('static')].orthographic,true);
+});
+
+test('village curfew is shared by scenery and placed windows, including both payoff states', () => {
+  const window = {id:'window',position:{x:0,y:1,z:-1}};
+  const evaluate = (changes: Partial<typeof base.shot>) => sampleStageFrame({...base,shot:{
+    ...base.shot,background:'ancient-village',lighting:'night',props:[window],...changes,
+  }});
+  for (const lighting of ['night','moonlight'] as const) {
+    const dark = evaluate({lighting});
+    const panes = [...dark.scenery,...dark.blocks].filter(({color}) => color === '#465478');
+    assert.equal(panes.length,6);
+    assert.ok(panes.every(({glow}) => glow === false));
+    assert.ok(dark.blocks.some(({color}) => color === '#393C58'));
+    assert.equal(dark.lights.length,0);
+    for (const changes of [{entryState:'village_reawakening'},{entryState:'warm_lantern_village'},
+      {props:[{...window,state:'lit'}]}]) {
+      const lit = evaluate({lighting,...changes});
+      const amber = [...lit.scenery,...lit.blocks].filter(({color}) => color === '#F8B365');
+      assert.equal(amber.length,6);
+      assert.ok(amber.every(({glow}) => glow === true));
+      assert.equal(lit.lights.length,4);
+    }
+  }
+});
+
+test('planted soles keep their world contact across every gait, facing, and door crossing', () => {
+  const assertPlanted = (shot: typeof base.shot) => {
+    const prepared = prepareScene({...base,shot});
+    let previous: ReturnType<typeof sampleStageFrame>['actors'][number]['feet'] | undefined;
+    let checked = 0;
+    for (let localFrame=0;localFrame<shot.localDurationFrames;localFrame++) {
+      const {feet} = sampleStageFrame({...base,shot,localFrame},prepared).actors[0];
+      for (const [i,foot] of feet.entries()) {
+        const prior = previous?.[i];
+        if (!prior || foot.raised || prior.raised) continue;
+        assert.ok(Math.hypot(...foot.at.map((n,a) => n-prior.at[a])) < 1e-10);
+        checked++;
+      }
+      previous = feet;
+    }
+    assert.ok(checked > 30);
+  };
+  for (const motion of ['walk','run','carry']) for (const facing of ['left','right','front','back'] as const) {
+    assertPlanted({...base.shot,motion,characters:[{...base.shot.characters![0],motion,facing}]});
+  }
+  const {approach,grip} = actionTiming(timeline.shots[2].localDurationFrames);
+  assertPlanted(timeline.shots[2]);
+  assert.equal(actionAnticipation(approach,96),1);
+  assert.equal(actionAnticipation(grip,96),0);
+});
+
+test('insert surfaces, world-projected hand anchors, and ground mist preserve readability', () => {
+  assert.ok(propBlocks('signpost',0,'curfew-warning').some(({shape,grain}) => shape === 'plane' && grain === 'warning'));
+  assert.ok(propBlocks('book',0,'open').some(({shape,grain}) => shape === 'tile' && grain === 'parchment'));
+  assert.ok(propBlocks('chest',0,'open').some(({grain}) => grain === 'rug'));
+  assert.ok(propBlocks('key').some(({grain}) => grain === 'key-face'));
+  for (const id of ['signpost','lantern','wooden-door','table-chair','book','key']) {
+    const state = sampleStageFrame({...base,localFrame:actionTiming(base.shot.localDurationFrames).grip,shot:{
+      ...base.shot,camera:'insert',props:[{id,instanceId:'hero-prop',position:{x:.42,y:0,z:.15}}],
+      interaction:{actorId:base.shot.character,targetPropId:'hero-prop',action:'reach',anchor:'grip'},
+    }});
+    const actor = state.actors[0], target = actor.hand!;
+    const anchor = visualRegistry.props.find((asset) => asset.id === id)!.interactionAnchors!.grip;
+    const anchorWorld = [.42+anchor.x,anchor.y,.15+anchor.z];
+    assert.ok(Math.hypot(...target.map((n,i) => n-anchorWorld[i])) < 1e-10);
+    const yaw = billboardYaw(state.camera), layout = spriteLayout(actor);
+    const [x,y] = spriteMapping(actor,state.camera,yaw).point(target);
+    const side = (x/64-.5)*layout.width;
+    const onPlane: [number,number,number] = [
+      layout.at[0]+Math.cos(yaw)*side,layout.at[1]+(1-y/96)*layout.height,layout.at[2]-Math.sin(yaw)*side,
+    ];
+    const projectPoint = project(state.camera,base.width,base.height);
+    const expected = projectPoint(target), actual = projectPoint(onPlane);
+    assert.ok(Math.hypot(actual[0]-expected[0],actual[1]-expected[1]) < 1e-8);
+  }
+  for (const particle of particlesAt(['fog'],44,30,42,100,[0,0,0])) {
+    assert.ok(particle.at[1] < .45);
+    assert.ok(particle.opacity >= .06 && particle.opacity <= .10);
+    assert.equal(particle.color,'#263852');
+  }
+  for (const [preset,expected] of [['wide',21],['medium',13],['close-up',10],['insert',28],['ots',11]] as const) {
+    const {eye,target} = cameraAt(preset,.4,[1,0,1],[2,.8,0],16/9,38,24);
+    assert.ok(Math.abs(Math.atan2(eye[1]-target[1],Math.hypot(eye[0]-target[0],eye[2]-target[2]))*180/Math.PI-expected) < 1e-8);
+  }
 });
