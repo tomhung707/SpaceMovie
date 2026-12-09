@@ -1,0 +1,162 @@
+{
+  "schemaVersion": "1.0",
+  "briefId": "cosmic-pilot-sun-vanish",
+  "automatedChecks": {
+    "schemaVersion": "1.0",
+    "briefId": "cosmic-pilot-sun-vanish",
+    "timingSource": "aligned-vo",
+    "overallStatus": "PASS",
+    "checks": [
+      {
+        "id": "assets-and-licenses",
+        "label": "Asset Registry & License Gate",
+        "status": "pass",
+        "details": [
+          "All referenced styles, characters, rigs, backgrounds, motions, expressions, and SFX exist with valid licenses."
+        ]
+      },
+      {
+        "id": "timeline-integrity",
+        "label": "Timeline Schema & Timing Authority",
+        "status": "pass",
+        "details": [
+          "Timeline schema, single 30fps timebase, and aligned-vo authority verified."
+        ]
+      },
+      {
+        "id": "frames-and-transitions",
+        "label": "Frame & Transition Boundaries",
+        "status": "pass",
+        "details": [
+          "Verified 10 shots and transition overlaps cleanly."
+        ]
+      },
+      {
+        "id": "caption-safe-zone",
+        "label": "Mobile-Safe Caption Zone & Contrast",
+        "status": "pass",
+        "details": [
+          "Font 58px, outline 8px, contrast 18.22/9.63 inside mobile-safe box (left:90, right:90, bottom:285)."
+        ]
+      },
+      {
+        "id": "sfx-timing",
+        "label": "SFX Timing & Contact Coverage",
+        "status": "pass",
+        "details": [
+          "Verified 13 SFX cues within timeline bounds and matching motion contacts."
+        ]
+      }
+    ],
+    "benchmarks": {
+      "compileTimeMs": 26.84,
+      "shotCount": 10,
+      "totalFrames": 1437,
+      "totalDurationSec": 47.9,
+      "avgShotSec": 4.79,
+      "transitionCount": 4,
+      "captionTokenCount": 185,
+      "sfxCueCount": 13
+    }
+  },
+  "continuityChecks": [
+    {
+      "id": "camera-variety",
+      "label": "Cinematic Camera Variety",
+      "status": "pass",
+      "details": [
+        "Distinct cameras used (4): push, static, pan-right, pull"
+      ]
+    },
+    {
+      "id": "scene-lighting-continuity",
+      "label": "Within-Scene Lighting Continuity",
+      "status": "pass",
+      "details": [
+        "Same-scene lighting transitions are consistent."
+      ]
+    }
+  ],
+  "aiAssistedReview": {
+    "rubric": [
+      {
+        "id": "story-intent",
+        "criterion": "Shot clearly communicates its narrative purpose and action",
+        "status": "pending",
+        "notes": "Pending frame/clip inspection."
+      },
+      {
+        "id": "character-identity",
+        "criterion": "Character identity (outfit, hair, palette, proportions) stays consistent",
+        "status": "pending",
+        "notes": "Pending frame/clip inspection."
+      },
+      {
+        "id": "prop-interaction",
+        "criterion": "Characters physically align with interaction anchors (no standing beside prop)",
+        "status": "pending",
+        "notes": "Pending frame/clip inspection."
+      },
+      {
+        "id": "physics-cleanliness",
+        "criterion": "No foot sliding, clipping, mesh penetration, or floating",
+        "status": "pending",
+        "notes": "Pending frame/clip inspection."
+      },
+      {
+        "id": "camera-purpose",
+        "criterion": "Camera framing serves the scene rather than artificial constant zoom",
+        "status": "pending",
+        "notes": "Pending frame/clip inspection."
+      },
+      {
+        "id": "lighting-consistency",
+        "criterion": "Lighting and shadow direction match scene mood across cuts",
+        "status": "pending",
+        "notes": "Pending frame/clip inspection."
+      },
+      {
+        "id": "depth-composition",
+        "criterion": "Foreground, midground, background, and fog create clear diorama depth",
+        "status": "pending",
+        "notes": "Pending frame/clip inspection."
+      },
+      {
+        "id": "visual-variety",
+        "criterion": "No excessive repetition of frame poses, motion loops, or compositions",
+        "status": "pending",
+        "notes": "Pending frame/clip inspection."
+      },
+      {
+        "id": "caption-clearance",
+        "criterion": "Subtitles remain readable within safe zone without blocking faces/props",
+        "status": "pending",
+        "notes": "Pending frame/clip inspection."
+      },
+      {
+        "id": "spatial-audio-fit",
+        "criterion": "Ambience, SFX, score, and VO match environment scale and reverberation",
+        "status": "pending",
+        "notes": "Pending frame/clip inspection."
+      },
+      {
+        "id": "cut-continuity",
+        "criterion": "Entry/exit states and props stay continuous across adjacent shots",
+        "status": "pending",
+        "notes": "Pending frame/clip inspection."
+      },
+      {
+        "id": "silent-readability",
+        "criterion": "Key story beats remain understandable even with narration muted",
+        "status": "pending",
+        "notes": "Pending frame/clip inspection."
+      }
+    ]
+  },
+  "humanApproval": {
+    "status": "pending",
+    "approvedBy": null,
+    "approvedAt": null,
+    "notes": "Artistic & Narrative QA cannot auto-pass; requires user visual & audio review."
+  }
+}

@@ -1,0 +1,414 @@
+{
+  "schemaVersion": "2.0",
+  "id": "cosmic-pilot-sun-vanish",
+  "title": "Nếu Mặt Trời biến mất?",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "seed": 808,
+  "style": "cosmic-explainer-v1",
+  "timingSource": "aligned-vo",
+  "captionMode": "karaoke",
+  "showProgressBar": true,
+  "showTitleBanner": false,
+  "caption": {
+    "fontFamily": "Segoe UI, Arial, sans-serif",
+    "fontSize": 58,
+    "color": "#FFF6E8",
+    "highlight": "#F5A623",
+    "outline": "#070B1E",
+    "outlineWidth": 8,
+    "lineSpacing": 1.24,
+    "maxLines": 2,
+    "safeZone": "mobile-9x16"
+  },
+  "shots": [
+    {
+      "id": "s01_hook",
+      "chapterId": "ch01_hook",
+      "chapterTitle": "Nếu Mặt Trời biến mất?",
+      "narrativePurpose": "Immediate curiosity hook flipping Sun light off visually",
+      "background": "deep-space",
+      "character": "cosmic-probe",
+      "motion": "pulse-callout",
+      "expression": "surprised",
+      "camera": "push",
+      "transitionIn": { "type": "cut", "overlapFrames": 0 },
+      "role": "narrator",
+      "voiceId": "narrator-vi-explainer",
+      "dialogueText": "Nếu Mặt Trời đột ngột biến mất ngay bây giờ, Trái Đất sẽ không tối sầm lại lập tức đâu.",
+      "editing": {
+        "trimVoSilence": true,
+        "leadInMs": 100,
+        "tailOutMs": 180,
+        "cameraMotif": "establish"
+      },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [
+          { "id": "cosmic-whoosh", "frame": 2, "volume": 0.72 },
+          { "id": "cosmic-impact-soft", "frame": 34, "volume": 0.8 }
+        ]
+      },
+      "cosmicScene": {
+        "template": "starfield-hook",
+        "headline": "MẶT TRỜI BIẾN MẤT?",
+        "sublabel": "Giả sử Mặt Trời tắt phụt ngay lúc này",
+        "metricValue": "00:00",
+        "calloutBadge": "CHỜ ĐÃ...",
+        "showGuideProbe": true,
+        "bodies": [
+          { "id": "sun", "label": "Mặt Trời", "kind": "star", "color": "#F5A623", "radiusPct": 24 },
+          { "id": "earth", "label": "Trái Đất", "kind": "planet", "color": "#4CC9F0", "radiusPct": 11 }
+        ]
+      }
+    },
+    {
+      "id": "s02_light_delay",
+      "chapterId": "ch01_hook",
+      "narrativePurpose": "Explain finite light travel time from Sun to Earth",
+      "background": "solar-orbit",
+      "character": "cosmic-probe",
+      "motion": "trajectory",
+      "expression": "focused",
+      "camera": "static",
+      "transitionIn": { "type": "fade", "overlapFrames": 6 },
+      "role": "narrator",
+      "voiceId": "narrator-vi-explainer",
+      "dialogueText": "Vì ánh sáng cần tám phút hai mươi giây để vượt qua gần một trăm năm mươi triệu cây số tới Trái Đất.",
+      "editing": {
+        "trimVoSilence": true,
+        "leadInMs": 100,
+        "tailOutMs": 180
+      },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [
+          { "id": "cosmic-orbit-chime", "frame": 8, "volume": 0.72 }
+        ]
+      },
+      "cosmicScene": {
+        "template": "light-travel",
+        "headline": "ÁNH SÁNG CẦN THỜI GIAN",
+        "sublabel": "Quãng đường gần một trăm năm mươi triệu ki-lô-mét",
+        "metricValue": "8:20",
+        "metricUnit": "PHÚT ĐỂ ÁNH SÁNG TỚI NƠI",
+        "showGuideProbe": true,
+        "bodies": [
+          { "id": "sun", "label": "Mặt Trời", "kind": "star", "color": "#F5A623", "radiusPct": 16 },
+          { "id": "earth", "label": "Trái Đất", "kind": "planet", "color": "#4CC9F0", "radiusPct": 10 }
+        ]
+      }
+    },
+    {
+      "id": "s03_light_speed_fact",
+      "chapterId": "ch02_delay",
+      "narrativePurpose": "Quantify speed of light and distance cleanly",
+      "background": "deep-space",
+      "character": "cosmic-probe",
+      "motion": "scale-reveal",
+      "expression": "focused",
+      "camera": "push",
+      "transitionIn": { "type": "cut", "overlapFrames": 0 },
+      "role": "narrator",
+      "voiceId": "narrator-vi-explainer",
+      "dialogueText": "Trong hơn tám phút đó, trời vẫn sáng bình thường vì những tia nắng cuối cùng vẫn đang bay tới.",
+      "editing": {
+        "trimVoSilence": true,
+        "leadInMs": 100,
+        "tailOutMs": 180
+      },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [
+          { "id": "cosmic-scale-ping", "frame": 6, "volume": 0.78 }
+        ]
+      },
+      "cosmicScene": {
+        "template": "fact-callout",
+        "headline": "TIA NẮNG CUỐI CÙNG",
+        "sublabel": "Vận tốc ánh sáng trong chân không",
+        "metricValue": "149.6M",
+        "metricUnit": "KM TỪ MẶT TRỜI ĐẾN TRÁI ĐẤT",
+        "calloutBadge": "300.000 KM/S",
+        "showGuideProbe": true
+      }
+    },
+    {
+      "id": "s04_gravity_wave",
+      "chapterId": "ch02_delay",
+      "narrativePurpose": "Clarify gravity propagates at c, not instantaneously",
+      "background": "gravity-grid",
+      "character": "cosmic-probe",
+      "motion": "pulse-callout",
+      "expression": "surprised",
+      "camera": "static",
+      "transitionIn": { "type": "fade", "overlapFrames": 6 },
+      "role": "narrator",
+      "voiceId": "narrator-vi-explainer",
+      "dialogueText": "Thậm chí lực hấp dẫn cũng truyền đi bằng tốc độ ánh sáng, nên Trái Đất vẫn quay đủ tám phút ấy.",
+      "editing": {
+        "trimVoSilence": true,
+        "leadInMs": 100,
+        "tailOutMs": 180
+      },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [
+          { "id": "cosmic-impact-soft", "frame": 28, "volume": 0.76 }
+        ]
+      },
+      "cosmicScene": {
+        "template": "gravity-well",
+        "headline": "LỰC HẤP DẪN KHÔNG TỨC THỜI",
+        "sublabel": "Sóng hấp dẫn làm phẳng không-thời gian sau tám phút",
+        "metricValue": "8:20",
+        "calloutBadge": "CÙNG VẬN TỐC ÁNH SÁNG",
+        "showGuideProbe": false,
+        "bodies": [
+          { "id": "sun", "label": "Giếng hấp dẫn Mặt Trời tan rã", "kind": "star", "color": "#F5A623", "radiusPct": 13 }
+        ]
+      }
+    },
+    {
+      "id": "s05_tangent_escape",
+      "chapterId": "ch03_drift",
+      "narrativePurpose": "Show tangential straight-line escape at 30 km/s",
+      "background": "solar-orbit",
+      "character": "cosmic-probe",
+      "motion": "trajectory",
+      "expression": "surprised",
+      "camera": "pan-right",
+      "transitionIn": { "type": "cut", "overlapFrames": 0 },
+      "role": "narrator",
+      "voiceId": "narrator-vi-explainer",
+      "dialogueText": "Đúng phút thứ tám, bầu trời tắt ngấm và Trái Đất lao thẳng vào bóng tối ba mươi cây số mỗi giây.",
+      "editing": {
+        "trimVoSilence": true,
+        "leadInMs": 100,
+        "tailOutMs": 200
+      },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [
+          { "id": "cosmic-whoosh", "frame": 4, "volume": 0.8 },
+          { "id": "cosmic-orbit-chime", "frame": 24, "volume": 0.68 }
+        ]
+      },
+      "cosmicScene": {
+        "template": "orbit-diagram",
+        "headline": "LAO THẲNG VÀO BÓNG TỐI",
+        "sublabel": "Mất lực hút, quỹ đạo tròn thành đường thẳng tiếp tuyến",
+        "metricValue": "30 km/s",
+        "calloutBadge": "CHỆCH KHỎI QUỸ ĐẠO",
+        "showGuideProbe": true,
+        "bodies": [
+          { "id": "sun-ghost", "label": "Tâm Mặt Trời đã tắt", "kind": "star", "color": "#4B5580", "secondaryColor": "#182254", "radiusPct": 16 },
+          { "id": "earth", "label": "Trái Đất", "kind": "planet", "color": "#4CC9F0", "radiusPct": 11, "orbitPct": 34, "phaseDeg": -40 },
+          { "id": "mars", "label": "Sao Hỏa", "kind": "planet", "color": "#E76E50", "radiusPct": 8, "orbitPct": 44, "phaseDeg": 120 }
+        ]
+      }
+    },
+    {
+      "id": "s06_moon_scale",
+      "chapterId": "ch03_drift",
+      "narrativePurpose": "Explain why Moon vanishes too and compare Sun vs Earth scale",
+      "background": "planetary-scale",
+      "character": "cosmic-probe",
+      "motion": "scale-reveal",
+      "expression": "neutral",
+      "camera": "static",
+      "transitionIn": { "type": "cut", "overlapFrames": 0 },
+      "role": "narrator",
+      "voiceId": "narrator-vi-explainer",
+      "dialogueText": "Mặt Trăng cũng biến mất khỏi bầu trời đêm vì nó vốn chỉ phản chiếu ánh nắng Mặt Trời.",
+      "editing": {
+        "trimVoSilence": true,
+        "leadInMs": 100,
+        "tailOutMs": 180
+      },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [
+          { "id": "cosmic-pop", "frame": 6, "volume": 0.78 }
+        ]
+      },
+      "cosmicScene": {
+        "template": "scale-compare",
+        "headline": "KHÔNG CÒN ÁNH TRĂNG",
+        "sublabel": "Đường kính Mặt Trời gấp khoảng một trăm linh chín lần Trái Đất",
+        "calloutBadge": "ĐÊM ĐEN TUYỆT ĐỐI",
+        "showGuideProbe": false,
+        "compareRatio": {
+          "leftLabel": "Mặt Trời",
+          "rightLabel": "Trái Đất",
+          "leftValue": "109",
+          "rightValue": "1",
+          "scaleFactor": 109
+        },
+        "bodies": [
+          { "id": "sun", "label": "Mặt Trời", "kind": "star", "color": "#F5A623", "radiusPct": 34 },
+          { "id": "earth", "label": "Trái Đất", "kind": "planet", "color": "#4CC9F0", "radiusPct": 6 }
+        ]
+      }
+    },
+    {
+      "id": "s07_freeze_timeline",
+      "chapterId": "ch04_freeze",
+      "narrativePurpose": "Show temperature drop timeline across 1 week and 1 year",
+      "background": "solar-orbit",
+      "character": "cosmic-probe",
+      "motion": "scale-reveal",
+      "expression": "worried",
+      "camera": "static",
+      "transitionIn": { "type": "fade", "overlapFrames": 6 },
+      "role": "narrator",
+      "voiceId": "narrator-vi-explainer",
+      "dialogueText": "Chỉ sau một tuần, mặt đất xuống dưới không độ, và sau một năm sẽ tụt tới âm bảy mươi ba độ.",
+      "editing": {
+        "trimVoSilence": true,
+        "leadInMs": 100,
+        "tailOutMs": 200
+      },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [
+          { "id": "cosmic-scale-ping", "frame": 10, "volume": 0.75 },
+          { "id": "cosmic-pop", "frame": 62, "volume": 0.72 }
+        ]
+      },
+      "cosmicScene": {
+        "template": "timeline-sweep",
+        "headline": "HÀNH TINH ĐÓNG BĂNG",
+        "sublabel": "Khí quyển chỉ giúp làm chậm cái lạnh trong thời gian ngắn",
+        "metricValue": "-73°C",
+        "calloutBadge": "SAU 1 NĂM",
+        "showGuideProbe": true,
+        "bodies": [
+          { "id": "m1", "label": "8 phút · 15°C", "kind": "star", "color": "#F5A623", "radiusPct": 11 },
+          { "id": "m2", "label": "1 tuần · <0°C", "kind": "planet", "color": "#4CC9F0", "radiusPct": 12 },
+          { "id": "m3", "label": "1 năm · -73°C", "kind": "planet", "color": "#8FA3CC", "radiusPct": 13 },
+          { "id": "m4", "label": "Đại dương băng", "kind": "moon", "color": "#FFF6E8", "radiusPct": 10 }
+        ]
+      }
+    },
+    {
+      "id": "s08_ocean_cutaway",
+      "chapterId": "ch04_freeze",
+      "narrativePurpose": "Scientific twist: ice crust insulates liquid deep ocean",
+      "background": "planetary-scale",
+      "character": "cosmic-probe",
+      "motion": "pulse-callout",
+      "expression": "focused",
+      "camera": "push",
+      "transitionIn": { "type": "cut", "overlapFrames": 0 },
+      "role": "narrator",
+      "voiceId": "narrator-vi-explainer",
+      "dialogueText": "Mặt biển hóa băng dày hàng cây số, nhưng nghịch lý là lớp băng ấy lại giữ ấm đại dương bên dưới.",
+      "editing": {
+        "trimVoSilence": true,
+        "leadInMs": 100,
+        "tailOutMs": 180
+      },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [
+          { "id": "cosmic-orbit-chime", "frame": 6, "volume": 0.75 }
+        ]
+      },
+      "cosmicScene": {
+        "template": "cutaway-layers",
+        "headline": "LỚP GIÁP GIỮ ẤM",
+        "sublabel": "Nước lỏng sâu hàng cây số vẫn tồn tại dưới tầng băng",
+        "calloutBadge": "NGHỊCH LÝ ĐỊA NHIỆT",
+        "showGuideProbe": false,
+        "bodies": [
+          { "id": "crust", "label": "Vỏ băng dày", "kind": "planet", "color": "#4CC9F0", "radiusPct": 30 },
+          { "id": "ocean", "label": "Nước lỏng", "kind": "planet", "color": "#3B82F6", "radiusPct": 22 },
+          { "id": "core", "label": "Lõi địa nhiệt", "kind": "star", "color": "#F5A623", "radiusPct": 14 }
+        ]
+      }
+    },
+    {
+      "id": "s09_deep_life",
+      "chapterId": "ch05_payoff",
+      "narrativePurpose": "Deep ocean hydrothermal vents sustain life without sunlight",
+      "background": "deep-space",
+      "character": "cosmic-probe",
+      "motion": "orbit",
+      "expression": "happy",
+      "camera": "static",
+      "transitionIn": { "type": "cut", "overlapFrames": 0 },
+      "role": "narrator",
+      "voiceId": "narrator-vi-explainer",
+      "dialogueText": "Sinh vật quanh miệng phun thủy nhiệt đáy biển vẫn sống hàng triệu năm mà không cần ánh nắng.",
+      "editing": {
+        "trimVoSilence": true,
+        "leadInMs": 100,
+        "tailOutMs": 180
+      },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [
+          { "id": "cosmic-pop", "frame": 8, "volume": 0.76 }
+        ]
+      },
+      "cosmicScene": {
+        "template": "fact-callout",
+        "headline": "SỰ SỐNG ĐÁY ĐẠI DƯƠNG",
+        "sublabel": "Vi khuẩn hóa tổng hợp sống nhờ nhiệt từ lõi hành tinh",
+        "metricValue": "+350°C",
+        "metricUnit": "MIỆNG PHUN THỦY NHIỆT ĐÁY BIỂN",
+        "calloutBadge": "KHÔNG CẦN NẮNG",
+        "showGuideProbe": true
+      }
+    },
+    {
+      "id": "s10_payoff",
+      "chapterId": "ch05_payoff",
+      "narrativePurpose": "Memorable cosmic perspective closing the loop",
+      "background": "deep-space",
+      "character": "cosmic-probe",
+      "motion": "orbit",
+      "expression": "happy",
+      "camera": "pull",
+      "transitionIn": { "type": "fade", "overlapFrames": 6 },
+      "role": "narrator",
+      "voiceId": "narrator-vi-explainer",
+      "dialogueText": "Mỗi tia nắng bạn thấy lúc này chính là bức thư đã bay qua tám phút vũ trụ để giữ sự sống.",
+      "editing": {
+        "trimVoSilence": true,
+        "leadInMs": 120,
+        "tailOutMs": 320
+      },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [
+          { "id": "cosmic-scale-ping", "frame": 6, "volume": 0.78 }
+        ]
+      },
+      "cosmicScene": {
+        "template": "light-travel",
+        "headline": "BỨC THƯ TỪ 8 PHÚT TRƯỚC",
+        "sublabel": "Ánh sáng Mặt Trời là sợi dây mong manh giữ nhịp sự sống",
+        "metricValue": "8:20",
+        "metricUnit": "GIỮ NHỊP SỰ SỐNG TRÊN TRÁI ĐẤT",
+        "showGuideProbe": true,
+        "bodies": [
+          { "id": "sun", "label": "Mặt Trời · 149.6M km", "kind": "star", "color": "#F5A623", "radiusPct": 20 },
+          { "id": "earth", "label": "Trái Đất", "kind": "planet", "color": "#4CC9F0", "radiusPct": 11 }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { BriefSchema } from '../../contracts/brief.schema.ts';
+import { AudioRegistrySchema, VisualRegistrySchema } from '../../contracts/registry.schema.ts';
+import { resolveProjectAssets } from '../../src/brief/asset-resolver.ts';
+import { buildStoryboard } from '../../src/compiler/storyboard-builder.ts';
+import { compileTimeline } from '../../src/compiler/timeline-compiler.ts';
+import { runCinematicQaReport } from '../../src/qa/qa-runner.ts';
+import { extractMotionContacts } from '../../src/visual/motions/contacts.ts';
+import { generateVoManifest } from '../audio/manifest.ts';
+
+async function main() {
+  const root = process.cwd();
+  const projectDir = path.resolve(root, 'projects/cosmic-pilot-sun-vanish');
+  const outDir = path.resolve(root, 'out/cosmic-pilot-short');
+  const briefPath = path.join(projectDir, 'brief.json');
+  const audioMasterWav = path.join(root, 'public/audio/cosmic-pilot-sun-vanish/master.wav');
+  const audioMasterM4a = path.join(outDir, 'master-audio.m4a');
+
+  fs.mkdirSync(outDir, { recursive: true });
+  fs.mkdirSync(path.dirname(audioMasterWav), { recursive: true });
+
+  const visualRegistry = VisualRegistrySchema.parse(
+    JSON.parse(fs.readFileSync(path.join(root, 'assets/visual.registry.json'), 'utf8')),
+  );
+  const audioRegistry = AudioRegistrySchema.parse(
+    JSON.parse(fs.readFileSync(path.join(root, 'assets/audio.registry.json'), 'utf8')),
+  );
+  const brief = BriefSchema.parse(JSON.parse(fs.readFileSync(briefPath, 'utf8')));
+
+  const assetResolution = resolveProjectAssets(brief, visualRegistry, audioRegistry);
+  fs.writeFileSync(
+    path.join(projectDir, 'asset-resolution.json'),
+    `${JSON.stringify(assetResolution, null, 2)}\n`,
+    'utf8',
+  );
+  if (!assetResolution.okForProduction) {
+    throw new Error(
+      `Asset resolution blocked production: ${JSON.stringify(
+        assetResolution.items.filter((i) => i.action !== 'reuse-exact'),
+      )}`,
+    );
+  }
+
+  const t0 = performance.now();
+  process.env.HF_HUB_OFFLINE = '1';
+  console.log(`Synthesizing offline VieNeu-TTS & forced alignment for ${brief.shots.length} shots...`);
+  const { manifest: voManifest, stats: voStats } = await generateVoManifest({
+    briefFile: briefPath,
+    backend: 'onnx',
+    candidate: 'faster-base',
+  });
+  const audioSynthWallMs = Math.round(voStats.wallMs);
+
+  const tCompile0 = performance.now();
+  const storyboard = buildStoryboard(brief, voManifest);
+  const storyboardPath = path.join(projectDir, 'storyboard.json');
+  fs.writeFileSync(storyboardPath, `${JSON.stringify(storyboard, null, 2)}\n`, 'utf8');
+
+  const timeline = compileTimeline(storyboard, {
+    contactExtractor: extractMotionContacts,
+    visualRegistry,
+    audioRegistry,
+  });
+  const timelinePath = path.join(projectDir, 'timeline.json');
+  fs.writeFileSync(timelinePath, `${JSON.stringify(timeline, null, 2)}\n`, 'utf8');
+  const compileTimeMs = Number((performance.now() - tCompile0).toFixed(2));
+
+  console.log('Mixing master audio + exporting SRT/VTT subtitles...');
+  const tMix0 = performance.now();
+  const mixRaw = execFileSync(
+    process.execPath,
+    [
+      path.join(root, 'scripts/audio/mix-cinematic.ts'),
+      timelinePath,
+      audioMasterWav,
+      '--aac',
+      audioMasterM4a,
+      '--stems',
+      path.join(outDir, 'stems'),
+      '--subtitles',
+      path.join(outDir, 'subtitles'),
+    ],
+    { encoding: 'utf8' },
+  );
+  const mixWallMs = Math.round(performance.now() - tMix0);
+  fs.writeFileSync(path.join(outDir, 'mix-report.json'), mixRaw, 'utf8');
+
+  const propsPath = path.join(outDir, 'render-props.json');
+  fs.writeFileSync(
+    propsPath,
+    `${JSON.stringify(
+      {
+        timeline,
+        masterAudioPath: 'audio/cosmic-pilot-sun-vanish/master.wav',
+      },
+      null,
+      2,
+    )}\n`,
+    'utf8',
+  );
+
+  const qa = runCinematicQaReport({
+    brief,
+    storyboard,
+    timeline,
+    visualRegistry,
+    audioRegistry,
+    compileTimeMs,
+  });
+  fs.writeFileSync(path.join(projectDir, 'qa-report.json'), `${JSON.stringify(qa, null, 2)}\n`, 'utf8');
+
+  const totalUtterances = voStats.shots.length;
+  const synthCacheHits = voStats.shots.filter((s) => s.synthesisCache === 'hit').length;
+  const alignCacheHits = voStats.shots.filter((s) => s.alignmentCache === 'hit').length;
+  const benchmark = {
+    schemaVersion: '1.0',
+    projectId: brief.id,
+    shots: timeline.shots.length,
+    totalFrames: timeline.totalFrames,
+    fps: timeline.fps,
+    totalDurationSec: Number((timeline.totalFrames / timeline.fps).toFixed(2)),
+    voUtterances: totalUtterances,
+    sfxCues: timeline.sfxCues.length,
+    synthCacheHits,
+    alignCacheHits,
+    synthCacheHitRate: Number((synthCacheHits / Math.max(1, totalUtterances)).toFixed(3)),
+    alignCacheHitRate: Number((alignCacheHits / Math.max(1, totalUtterances)).toFixed(3)),
+    audioSynthWallMs,
+    compileTimeMs,
+    mixWallMs,
+    totalPrepWallMs: Math.round(performance.now() - t0),
+    qaStatus: qa.automatedChecks.overallStatus,
+    shotTimingsSec: timeline.shots.map((s) => ({
+      id: s.id,
+      template: s.cosmicScene?.template ?? 'fallback',
+      durationSec: Number((s.localDurationFrames / timeline.fps).toFixed(2)),
+      captions: s.captions.length,
+      sfx: s.contactEvents.length,
+    })),
+  };
+  fs.writeFileSync(
+    path.join(projectDir, 'benchmark.json'),
+    `${JSON.stringify(benchmark, null, 2)}\n`,
+    'utf8',
+  );
+
+  console.log(JSON.stringify(benchmark, null, 2));
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

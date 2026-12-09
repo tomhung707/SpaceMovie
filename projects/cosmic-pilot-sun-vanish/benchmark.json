@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-pilot-sun-vanish",
+  "shots": 10,
+  "totalFrames": 1437,
+  "fps": 30,
+  "totalDurationSec": 47.9,
+  "voUtterances": 10,
+  "sfxCues": 13,
+  "synthCacheHits": 9,
+  "alignCacheHits": 9,
+  "synthCacheHitRate": 0.9,
+  "alignCacheHitRate": 0.9,
+  "audioSynthWallMs": 13896,
+  "compileTimeMs": 26.84,
+  "mixWallMs": 10258,
+  "totalPrepWallMs": 24434,
+  "qaStatus": "PASS",
+  "shotTimingsSec": [
+    {
+      "id": "s01_hook",
+      "template": "starfield-hook",
+      "durationSec": 4.7,
+      "captions": 20,
+      "sfx": 2
+    },
+    {
+      "id": "s02_light_delay",
+      "template": "light-travel",
+      "durationSec": 4.97,
+      "captions": 16,
+      "sfx": 1
+    },
+    {
+      "id": "s03_light_speed_fact",
+      "template": "fact-callout",
+      "durationSec": 4.93,
+      "captions": 19,
+      "sfx": 1
+    },
+    {
+      "id": "s04_gravity_wave",
+      "template": "gravity-well",
+      "durationSec": 5.17,
+      "captions": 20,
+      "sfx": 1
+    },
+    {
+      "id": "s05_tangent_escape",
+      "template": "orbit-diagram",
+      "durationSec": 5.1,
+      "captions": 18,
+      "sfx": 2
+    },
+    {
+      "id": "s06_moon_scale",
+      "template": "scale-compare",
+      "durationSec": 4.17,
+      "captions": 19,
+      "sfx": 1
+    },
+    {
+      "id": "s07_freeze_timeline",
+      "template": "timeline-sweep",
+      "durationSec": 5.1,
+      "captions": 18,
+      "sfx": 2
+    },
+    {
+      "id": "s08_ocean_cutaway",
+      "template": "cutaway-layers",
+      "durationSec": 5.27,
+      "captions": 19,
+      "sfx": 1
+    },
+    {
+      "id": "s09_deep_life",
+      "template": "fact-callout",
+      "durationSec": 4.27,
+      "captions": 18,
+      "sfx": 1
+    },
+    {
+      "id": "s10_payoff",
+      "template": "light-travel",
+      "durationSec": 5.03,
+      "captions": 18,
+      "sfx": 1
+    }
+  ],
+  "final1080x1920RenderSec": 62.7,
+  "finalMp4Bytes": 10271852
+}

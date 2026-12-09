@@ -1,0 +1,1463 @@
+{
+  "schemaVersion": "2.0",
+  "briefId": "cosmic-pilot-sun-vanish",
+  "timingSource": "aligned-vo",
+  "utterances": [
+    {
+      "shotId": "s01_hook",
+      "text": "Nếu Mặt Trời đột ngột biến mất ngay bây giờ, Trái Đất sẽ không tối sầm lại lập tức đâu.",
+      "normalizedText": "Nếu Mặt Trời đột ngột biến mất ngay bây giờ, Trái Đất sẽ không tối sầm lại lập tức đâu.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "speed": 1.04,
+      "model": "vieneu-v3-turbo",
+      "paramsHash": "5b8ee4e1b2872da70baa36a17c57ddf0a4a4143f1b0c02b95c5ed39c9643739a",
+      "audioPath": "audio/vo/fc728cb4260e33557f749f250998dd216b752022dd6dac419f4e74c5af002bfb.wav",
+      "durationMs": 4509,
+      "sampleRate": 48000,
+      "timingSource": "aligned-vo",
+      "captions": [
+        {
+          "text": " Nếu",
+          "startMs": 100,
+          "endMs": 160,
+          "timestampMs": 100,
+          "confidence": 0.6753167062997818
+        },
+        {
+          "text": " Mặt",
+          "startMs": 160,
+          "endMs": 360,
+          "timestampMs": 160,
+          "confidence": 0.23836404737085104
+        },
+        {
+          "text": " Trời",
+          "startMs": 380,
+          "endMs": 520,
+          "timestampMs": 380,
+          "confidence": 0.6164706349372864
+        },
+        {
+          "text": " đột",
+          "startMs": 520,
+          "endMs": 660,
+          "timestampMs": 520,
+          "confidence": 0.8288429379463196
+        },
+        {
+          "text": " ngột",
+          "startMs": 660,
+          "endMs": 940,
+          "timestampMs": 660,
+          "confidence": 0.5679412260651588
+        },
+        {
+          "text": " biến",
+          "startMs": 960,
+          "endMs": 1140,
+          "timestampMs": 960,
+          "confidence": 0.8834295570850372
+        },
+        {
+          "text": " mất",
+          "startMs": 1140,
+          "endMs": 1320,
+          "timestampMs": 1140,
+          "confidence": 0.8760716319084167
+        },
+        {
+          "text": " ngay",
+          "startMs": 1440,
+          "endMs": 1620,
+          "timestampMs": 1440,
+          "confidence": 0.49225320667028427
+        },
+        {
+          "text": " bây",
+          "startMs": 1620,
+          "endMs": 1780,
+          "timestampMs": 1620,
+          "confidence": 0.8729673326015472
+        },
+        {
+          "text": " giờ,",
+          "startMs": 1780,
+          "endMs": 2020,
+          "timestampMs": 1780,
+          "confidence": 0.7523496150970459
+        },
+        {
+          "text": " Trái",
+          "startMs": 2480,
+          "endMs": 2540,
+          "timestampMs": 2480,
+          "confidence": 0.5264594852924347
+        },
+        {
+          "text": " Đất",
+          "startMs": 2540,
+          "endMs": 2640,
+          "timestampMs": 2540,
+          "confidence": 0.3519598916172981
+        },
+        {
+          "text": " sẽ",
+          "startMs": 2720,
+          "endMs": 2820,
+          "timestampMs": 2720,
+          "confidence": 0.9905984997749329
+        },
+        {
+          "text": " không",
+          "startMs": 2820,
+          "endMs": 2980,
+          "timestampMs": 2820,
+          "confidence": 0.973546028137207
+        },
+        {
+          "text": " tối",
+          "startMs": 2980,
+          "endMs": 3240,
+          "timestampMs": 2980,
+          "confidence": 0.1598771228066956
+        },
+        {
+          "text": " sầm",
+          "startMs": 3240,
+          "endMs": 3500,
+          "timestampMs": 3240,
+          "confidence": 0.5639682238300642
+        },
+        {
+          "text": " lại",
+          "startMs": 3580,
+          "endMs": 3700,
+          "timestampMs": 3580,
+          "confidence": 0.9727421402931213
+        },
+        {
+          "text": " lập",
+          "startMs": 3700,
+          "endMs": 3880,
+          "timestampMs": 3700,
+          "confidence": 0.5355750471353531
+        },
+        {
+          "text": " tức",
+          "startMs": 3880,
+          "endMs": 4080,
+          "timestampMs": 3880,
+          "confidence": 0.18741523941819574
+        },
+        {
+          "text": " đâu.",
+          "startMs": 4080,
+          "endMs": 4420,
+          "timestampMs": 4080,
+          "confidence": 0.30732214264571667
+        }
+      ]
+    },
+    {
+      "shotId": "s02_light_delay",
+      "text": "Vì ánh sáng cần tám phút hai mươi giây để vượt qua gần một trăm năm mươi triệu cây số tới Trái Đất.",
+      "normalizedText": "Vì ánh sáng cần tám phút hai mươi giây để vượt qua gần một trăm năm mươi triệu cây số tới Trái Đất.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "speed": 1.04,
+      "model": "vieneu-v3-turbo",
+      "paramsHash": "556996186b06fc221a9c1a2cb192be3b8617fb735cd1f5bff4e30673a34c46a9",
+      "audioPath": "audio/vo/a7d98eb848315b7a2c51aa53f1d062ad6bda430ac9cd56896673af6ae877eb90.wav",
+      "durationMs": 4777,
+      "sampleRate": 48000,
+      "timingSource": "aligned-vo",
+      "captions": [
+        {
+          "text": " Vì ánh",
+          "startMs": 0,
+          "endMs": 300,
+          "timestampMs": 0,
+          "confidence": 0.05289948493009433
+        },
+        {
+          "text": " sáng",
+          "startMs": 300,
+          "endMs": 480,
+          "timestampMs": 300,
+          "confidence": 0.9043809473514557
+        },
+        {
+          "text": " cần",
+          "startMs": 480,
+          "endMs": 640,
+          "timestampMs": 480,
+          "confidence": 0.31563541293144226
+        },
+        {
+          "text": " tám phút",
+          "startMs": 640,
+          "endMs": 1120,
+          "timestampMs": 640,
+          "confidence": 0.034156011240611406
+        },
+        {
+          "text": " hai mươi",
+          "startMs": 1120,
+          "endMs": 1520,
+          "timestampMs": 1120,
+          "confidence": 0.06485425680875778
+        },
+        {
+          "text": " giây để",
+          "startMs": 1520,
+          "endMs": 2080,
+          "timestampMs": 1520,
+          "confidence": 0.09912606701254845
+        },
+        {
+          "text": " vượt",
+          "startMs": 2080,
+          "endMs": 2380,
+          "timestampMs": 2080,
+          "confidence": 0.9671007792154948
+        },
+        {
+          "text": " qua",
+          "startMs": 2420,
+          "endMs": 2540,
+          "timestampMs": 2420,
+          "confidence": 0.9365792870521545
+        },
+        {
+          "text": " gần",
+          "startMs": 2540,
+          "endMs": 2760,
+          "timestampMs": 2540,
+          "confidence": 0.8604530692100525
+        },
+        {
+          "text": " một trăm",
+          "startMs": 2760,
+          "endMs": 3100,
+          "timestampMs": 2760,
+          "confidence": 0.0015434311935678124
+        },
+        {
+          "text": " năm",
+          "startMs": 3100,
+          "endMs": 3240,
+          "timestampMs": 3100,
+          "confidence": 0.26455047726631165
+        },
+        {
+          "text": " mươi",
+          "startMs": 3240,
+          "endMs": 3420,
+          "timestampMs": 3240,
+          "confidence": 0.16299154547353586
+        },
+        {
+          "text": " triệu cây",
+          "startMs": 3420,
+          "endMs": 3800,
+          "timestampMs": 3420,
+          "confidence": 0.0372176655819203
+        },
+        {
+          "text": " số",
+          "startMs": 3800,
+          "endMs": 4020,
+          "timestampMs": 3800,
+          "confidence": 0.9020838141441345
+        },
+        {
+          "text": " tới Trái",
+          "startMs": 4020,
+          "endMs": 4460,
+          "timestampMs": 4020,
+          "confidence": 0.012994569532262782
+        },
+        {
+          "text": " Đất.",
+          "startMs": 4460,
+          "endMs": 4620,
+          "timestampMs": 4460,
+          "confidence": 0.8653971254825592
+        }
+      ]
+    },
+    {
+      "shotId": "s03_light_speed_fact",
+      "text": "Trong hơn tám phút đó, trời vẫn sáng bình thường vì những tia nắng cuối cùng vẫn đang bay tới.",
+      "normalizedText": "Trong hơn tám phút đó, trời vẫn sáng bình thường vì những tia nắng cuối cùng vẫn đang bay tới.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "speed": 1.04,
+      "model": "vieneu-v3-turbo",
+      "paramsHash": "1100f7e2d34b21e04e538cc788afe9aa5f49817b0c6ecc8746ff0d56e00e0f3a",
+      "audioPath": "audio/vo/8deb798970235b3e764272712444c632613fee096bcc0beb75655dbb32e26667.wav",
+      "durationMs": 4761,
+      "sampleRate": 48000,
+      "timingSource": "aligned-vo",
+      "captions": [
+        {
+          "text": " Trong",
+          "startMs": 120,
+          "endMs": 180,
+          "timestampMs": 120,
+          "confidence": 0.42745140567421913
+        },
+        {
+          "text": " hơn",
+          "startMs": 180,
+          "endMs": 380,
+          "timestampMs": 180,
+          "confidence": 0.7302225232124329
+        },
+        {
+          "text": " tám",
+          "startMs": 380,
+          "endMs": 700,
+          "timestampMs": 380,
+          "confidence": 0.1848233749859105
+        },
+        {
+          "text": " phút",
+          "startMs": 700,
+          "endMs": 920,
+          "timestampMs": 700,
+          "confidence": 0.8046411871910095
+        },
+        {
+          "text": " đó,",
+          "startMs": 920,
+          "endMs": 1200,
+          "timestampMs": 920,
+          "confidence": 0.7959624528884888
+        },
+        {
+          "text": " trời",
+          "startMs": 1680,
+          "endMs": 1740,
+          "timestampMs": 1680,
+          "confidence": 0.30193674478990334
+        },
+        {
+          "text": " vẫn",
+          "startMs": 1740,
+          "endMs": 1840,
+          "timestampMs": 1740,
+          "confidence": 0.18956734240055084
+        },
+        {
+          "text": " sáng",
+          "startMs": 1840,
+          "endMs": 2080,
+          "timestampMs": 1840,
+          "confidence": 0.8988145291805267
+        },
+        {
+          "text": " bình",
+          "startMs": 2080,
+          "endMs": 2260,
+          "timestampMs": 2080,
+          "confidence": 0.6283351182937622
+        },
+        {
+          "text": " thường",
+          "startMs": 2260,
+          "endMs": 2460,
+          "timestampMs": 2260,
+          "confidence": 0.27287499545794464
+        },
+        {
+          "text": " vì",
+          "startMs": 2460,
+          "endMs": 2800,
+          "timestampMs": 2460,
+          "confidence": 0.8201422095298767
+        },
+        {
+          "text": " những",
+          "startMs": 2800,
+          "endMs": 3040,
+          "timestampMs": 2800,
+          "confidence": 0.9877995252609253
+        },
+        {
+          "text": " tia nắng",
+          "startMs": 3040,
+          "endMs": 3340,
+          "timestampMs": 3040,
+          "confidence": 0.04927056950873521
+        },
+        {
+          "text": " cuối",
+          "startMs": 3340,
+          "endMs": 3540,
+          "timestampMs": 3340,
+          "confidence": 0.5974095910787582
+        },
+        {
+          "text": " cùng",
+          "startMs": 3540,
+          "endMs": 3720,
+          "timestampMs": 3540,
+          "confidence": 0.9947760105133057
+        },
+        {
+          "text": " vẫn",
+          "startMs": 3720,
+          "endMs": 3940,
+          "timestampMs": 3720,
+          "confidence": 0.980515718460083
+        },
+        {
+          "text": " đang",
+          "startMs": 4020,
+          "endMs": 4120,
+          "timestampMs": 4020,
+          "confidence": 0.9481513500213623
+        },
+        {
+          "text": " bay",
+          "startMs": 4120,
+          "endMs": 4320,
+          "timestampMs": 4120,
+          "confidence": 0.7988386750221252
+        },
+        {
+          "text": " tới.",
+          "startMs": 4320,
+          "endMs": 4660,
+          "timestampMs": 4320,
+          "confidence": 0.31859254597172065
+        }
+      ]
+    },
+    {
+      "shotId": "s04_gravity_wave",
+      "text": "Thậm chí lực hấp dẫn cũng truyền đi bằng tốc độ ánh sáng, nên Trái Đất vẫn quay đủ tám phút ấy.",
+      "normalizedText": "Thậm chí lực hấp dẫn cũng truyền đi bằng tốc độ ánh sáng, nên Trái Đất vẫn quay đủ tám phút ấy.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "speed": 1.04,
+      "model": "vieneu-v3-turbo",
+      "paramsHash": "a2c5db098e30a62909c621805f90cc67534bdece6bf3749cab3c02893b975e85",
+      "audioPath": "audio/vo/b67e82f0cca78c9ae570c01c28442e2539e9e012bba1a4b215b45498b7be03ca.wav",
+      "durationMs": 4979,
+      "sampleRate": 48000,
+      "timingSource": "aligned-vo",
+      "captions": [
+        {
+          "text": " Thậm",
+          "startMs": 80,
+          "endMs": 140,
+          "timestampMs": 80,
+          "confidence": 0.41653536011775333
+        },
+        {
+          "text": " chí",
+          "startMs": 140,
+          "endMs": 380,
+          "timestampMs": 140,
+          "confidence": 0.89775550365448
+        },
+        {
+          "text": " lực",
+          "startMs": 380,
+          "endMs": 560,
+          "timestampMs": 380,
+          "confidence": 0.9223924279212952
+        },
+        {
+          "text": " hấp",
+          "startMs": 580,
+          "endMs": 720,
+          "timestampMs": 580,
+          "confidence": 0.7320137321949005
+        },
+        {
+          "text": " dẫn",
+          "startMs": 720,
+          "endMs": 900,
+          "timestampMs": 720,
+          "confidence": 0.9661509096622467
+        },
+        {
+          "text": " cũng",
+          "startMs": 900,
+          "endMs": 1100,
+          "timestampMs": 900,
+          "confidence": 0.732251763343811
+        },
+        {
+          "text": " truyền đi",
+          "startMs": 1100,
+          "endMs": 1540,
+          "timestampMs": 1100,
+          "confidence": 0.028505279207365675
+        },
+        {
+          "text": " bằng",
+          "startMs": 1540,
+          "endMs": 1780,
+          "timestampMs": 1540,
+          "confidence": 0.8587426841259003
+        },
+        {
+          "text": " tốc",
+          "startMs": 1780,
+          "endMs": 1960,
+          "timestampMs": 1780,
+          "confidence": 0.27039884257343755
+        },
+        {
+          "text": " độ",
+          "startMs": 1960,
+          "endMs": 2100,
+          "timestampMs": 1960,
+          "confidence": 0.7499820590019226
+        },
+        {
+          "text": " ánh",
+          "startMs": 2100,
+          "endMs": 2340,
+          "timestampMs": 2100,
+          "confidence": 0.6286604702472687
+        },
+        {
+          "text": " sáng,",
+          "startMs": 2340,
+          "endMs": 2900,
+          "timestampMs": 2340,
+          "confidence": 0.6916783154010773
+        },
+        {
+          "text": " nên Trái",
+          "startMs": 2960,
+          "endMs": 3160,
+          "timestampMs": 2960,
+          "confidence": 0.00026025809347629547
+        },
+        {
+          "text": " Đất",
+          "startMs": 3160,
+          "endMs": 3340,
+          "timestampMs": 3160,
+          "confidence": 0.5772837251424789
+        },
+        {
+          "text": " vẫn",
+          "startMs": 3360,
+          "endMs": 3460,
+          "timestampMs": 3360,
+          "confidence": 0.9814214110374451
+        },
+        {
+          "text": " quay",
+          "startMs": 3460,
+          "endMs": 3780,
+          "timestampMs": 3460,
+          "confidence": 0.8719948828220367
+        },
+        {
+          "text": " đủ",
+          "startMs": 3780,
+          "endMs": 3960,
+          "timestampMs": 3780,
+          "confidence": 0.5696730315685272
+        },
+        {
+          "text": " tám",
+          "startMs": 3960,
+          "endMs": 4300,
+          "timestampMs": 3960,
+          "confidence": 0.27269744941440877
+        },
+        {
+          "text": " phút",
+          "startMs": 4300,
+          "endMs": 4540,
+          "timestampMs": 4300,
+          "confidence": 0.9134705662727356
+        },
+        {
+          "text": " ấy.",
+          "startMs": 4540,
+          "endMs": 4860,
+          "timestampMs": 4540,
+          "confidence": 0.4561551660299301
+        }
+      ]
+    },
+    {
+      "shotId": "s05_tangent_escape",
+      "text": "Đúng phút thứ tám, bầu trời tắt ngấm và Trái Đất lao thẳng vào bóng tối ba mươi cây số mỗi giây.",
+      "normalizedText": "Đúng phút thứ tám, bầu trời tắt ngấm và Trái Đất lao thẳng vào bóng tối ba mươi cây số mỗi giây.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "speed": 1.04,
+      "model": "vieneu-v3-turbo",
+      "paramsHash": "75c64d06e60dd054d65f0684ddc4f870426cde8b3718cc34ac38031591c1ef5c",
+      "audioPath": "audio/vo/1c992a19dc33f83696a804ddf8f2ff27aaa95c784109453e11c48c6ee071fafb.wav",
+      "durationMs": 5128,
+      "sampleRate": 48000,
+      "timingSource": "aligned-vo",
+      "captions": [
+        {
+          "text": " Đúng",
+          "startMs": 120,
+          "endMs": 220,
+          "timestampMs": 120,
+          "confidence": 0.2358880117535591
+        },
+        {
+          "text": " phút",
+          "startMs": 220,
+          "endMs": 460,
+          "timestampMs": 220,
+          "confidence": 0.8260863125324249
+        },
+        {
+          "text": " thứ tám,",
+          "startMs": 500,
+          "endMs": 940,
+          "timestampMs": 500,
+          "confidence": 0.009607552870875224
+        },
+        {
+          "text": " bầu",
+          "startMs": 1320,
+          "endMs": 1400,
+          "timestampMs": 1320,
+          "confidence": 0.41193605959415436
+        },
+        {
+          "text": " trời",
+          "startMs": 1400,
+          "endMs": 1620,
+          "timestampMs": 1400,
+          "confidence": 0.29208082748603675
+        },
+        {
+          "text": " tắt ngấm",
+          "startMs": 1620,
+          "endMs": 2040,
+          "timestampMs": 1620,
+          "confidence": 0.012550945626571774
+        },
+        {
+          "text": " và",
+          "startMs": 2040,
+          "endMs": 2160,
+          "timestampMs": 2040,
+          "confidence": 0.7312799692153931
+        },
+        {
+          "text": " Trái",
+          "startMs": 2160,
+          "endMs": 2340,
+          "timestampMs": 2160,
+          "confidence": 0.2867900585551979
+        },
+        {
+          "text": " Đất",
+          "startMs": 2340,
+          "endMs": 2460,
+          "timestampMs": 2340,
+          "confidence": 0.5231557860970497
+        },
+        {
+          "text": " lao",
+          "startMs": 2460,
+          "endMs": 2720,
+          "timestampMs": 2460,
+          "confidence": 0.45021543465554714
+        },
+        {
+          "text": " thẳng",
+          "startMs": 2720,
+          "endMs": 2920,
+          "timestampMs": 2720,
+          "confidence": 0.38143200068734584
+        },
+        {
+          "text": " vào bóng",
+          "startMs": 2980,
+          "endMs": 3280,
+          "timestampMs": 2980,
+          "confidence": 0.08891516178846359
+        },
+        {
+          "text": " tối ba",
+          "startMs": 3280,
+          "endMs": 3760,
+          "timestampMs": 3280,
+          "confidence": 0.005928069818764925
+        },
+        {
+          "text": " mươi",
+          "startMs": 3760,
+          "endMs": 4000,
+          "timestampMs": 3760,
+          "confidence": 0.3277025061349074
+        },
+        {
+          "text": " cây",
+          "startMs": 4020,
+          "endMs": 4140,
+          "timestampMs": 4020,
+          "confidence": 0.4556746520102024
+        },
+        {
+          "text": " số",
+          "startMs": 4140,
+          "endMs": 4300,
+          "timestampMs": 4140,
+          "confidence": 0.2595090866088867
+        },
+        {
+          "text": " mỗi",
+          "startMs": 4300,
+          "endMs": 4520,
+          "timestampMs": 4300,
+          "confidence": 0.805104672908783
+        },
+        {
+          "text": " giây.",
+          "startMs": 4520,
+          "endMs": 4820,
+          "timestampMs": 4520,
+          "confidence": 0.41689663380384445
+        }
+      ]
+    },
+    {
+      "shotId": "s06_moon_scale",
+      "text": "Mặt Trăng cũng biến mất khỏi bầu trời đêm vì nó vốn chỉ phản chiếu ánh nắng Mặt Trời.",
+      "normalizedText": "Mặt Trăng cũng biến mất khỏi bầu trời đêm vì nó vốn chỉ phản chiếu ánh nắng Mặt Trời.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "speed": 1.04,
+      "model": "vieneu-v3-turbo",
+      "paramsHash": "87b6a9f314af5b49fdcb232ca3db5d98053c39981bb9000f7560925e58fef1a7",
+      "audioPath": "audio/vo/a2ef054ccd851752ee64f6d8b0d1b135d2705df4a8c91e1817787685a2413d3a.wav",
+      "durationMs": 4243,
+      "sampleRate": 48000,
+      "timingSource": "aligned-vo",
+      "captions": [
+        {
+          "text": " Mặt",
+          "startMs": 140,
+          "endMs": 220,
+          "timestampMs": 140,
+          "confidence": 0.18918050453066826
+        },
+        {
+          "text": " Trăng",
+          "startMs": 260,
+          "endMs": 440,
+          "timestampMs": 260,
+          "confidence": 0.2531590824946761
+        },
+        {
+          "text": " cũng",
+          "startMs": 440,
+          "endMs": 620,
+          "timestampMs": 440,
+          "confidence": 0.9423633217811584
+        },
+        {
+          "text": " biến",
+          "startMs": 620,
+          "endMs": 800,
+          "timestampMs": 620,
+          "confidence": 0.8975697755813599
+        },
+        {
+          "text": " mất",
+          "startMs": 800,
+          "endMs": 1000,
+          "timestampMs": 800,
+          "confidence": 0.8488844633102417
+        },
+        {
+          "text": " khỏi",
+          "startMs": 1020,
+          "endMs": 1140,
+          "timestampMs": 1020,
+          "confidence": 0.7873476147651672
+        },
+        {
+          "text": " bầu",
+          "startMs": 1140,
+          "endMs": 1320,
+          "timestampMs": 1140,
+          "confidence": 0.6720528304576874
+        },
+        {
+          "text": " trời",
+          "startMs": 1320,
+          "endMs": 1560,
+          "timestampMs": 1320,
+          "confidence": 0.25628120126020804
+        },
+        {
+          "text": " đêm",
+          "startMs": 1560,
+          "endMs": 1780,
+          "timestampMs": 1560,
+          "confidence": 0.9033567905426025
+        },
+        {
+          "text": " vì",
+          "startMs": 1780,
+          "endMs": 2140,
+          "timestampMs": 1780,
+          "confidence": 0.45601174235343933
+        },
+        {
+          "text": " nó",
+          "startMs": 2140,
+          "endMs": 2340,
+          "timestampMs": 2140,
+          "confidence": 0.9501256346702576
+        },
+        {
+          "text": " vốn",
+          "startMs": 2340,
+          "endMs": 2580,
+          "timestampMs": 2340,
+          "confidence": 0.9178272783756256
+        },
+        {
+          "text": " chỉ",
+          "startMs": 2580,
+          "endMs": 2840,
+          "timestampMs": 2580,
+          "confidence": 0.8255819082260132
+        },
+        {
+          "text": " phản",
+          "startMs": 2840,
+          "endMs": 3040,
+          "timestampMs": 2840,
+          "confidence": 0.8098733425140381
+        },
+        {
+          "text": " chiếu",
+          "startMs": 3040,
+          "endMs": 3320,
+          "timestampMs": 3040,
+          "confidence": 0.680666446685791
+        },
+        {
+          "text": " ánh",
+          "startMs": 3320,
+          "endMs": 3480,
+          "timestampMs": 3320,
+          "confidence": 0.4491914166137576
+        },
+        {
+          "text": " nắng",
+          "startMs": 3480,
+          "endMs": 3600,
+          "timestampMs": 3480,
+          "confidence": 0.8564068377017975
+        },
+        {
+          "text": " Mặt",
+          "startMs": 3600,
+          "endMs": 3820,
+          "timestampMs": 3600,
+          "confidence": 0.4790549138560891
+        },
+        {
+          "text": " Trời.",
+          "startMs": 3820,
+          "endMs": 3920,
+          "timestampMs": 3820,
+          "confidence": 0.6706990152597427
+        }
+      ]
+    },
+    {
+      "shotId": "s07_freeze_timeline",
+      "text": "Chỉ sau một tuần, mặt đất xuống dưới không độ, và sau một năm sẽ tụt tới âm bảy mươi ba độ.",
+      "normalizedText": "Chỉ sau một tuần, mặt đất xuống dưới không độ, và sau một năm sẽ tụt tới âm bảy mươi ba độ.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "speed": 1.04,
+      "model": "vieneu-v3-turbo",
+      "paramsHash": "977ea085d18afb9e5485545e3a681c7594b9ac6c7f8938dbb974c8a926117b7e",
+      "audioPath": "audio/vo/cd422b20bcba8d4c881af498eac3b3b0b877a6c569b6e4bee30651338839a7e1.wav",
+      "durationMs": 4869,
+      "sampleRate": 48000,
+      "timingSource": "aligned-vo",
+      "captions": [
+        {
+          "text": " Chỉ sau",
+          "startMs": 40,
+          "endMs": 260,
+          "timestampMs": 40,
+          "confidence": 0.11963092908263206
+        },
+        {
+          "text": " một",
+          "startMs": 260,
+          "endMs": 440,
+          "timestampMs": 260,
+          "confidence": 0.7717901468276978
+        },
+        {
+          "text": " tuần,",
+          "startMs": 440,
+          "endMs": 1060,
+          "timestampMs": 440,
+          "confidence": 0.5397563771124018
+        },
+        {
+          "text": " mặt",
+          "startMs": 1120,
+          "endMs": 1200,
+          "timestampMs": 1120,
+          "confidence": 0.2172031041700393
+        },
+        {
+          "text": " đất",
+          "startMs": 1220,
+          "endMs": 1340,
+          "timestampMs": 1220,
+          "confidence": 0.9561204612255096
+        },
+        {
+          "text": " xuống",
+          "startMs": 1340,
+          "endMs": 1620,
+          "timestampMs": 1340,
+          "confidence": 0.8104965686798096
+        },
+        {
+          "text": " dưới",
+          "startMs": 1620,
+          "endMs": 1800,
+          "timestampMs": 1620,
+          "confidence": 0.7845947742462158
+        },
+        {
+          "text": " không",
+          "startMs": 1800,
+          "endMs": 1980,
+          "timestampMs": 1800,
+          "confidence": 0.8389489054679871
+        },
+        {
+          "text": " độ,",
+          "startMs": 1980,
+          "endMs": 2280,
+          "timestampMs": 1980,
+          "confidence": 0.5723239332437515
+        },
+        {
+          "text": " và sau",
+          "startMs": 2620,
+          "endMs": 2780,
+          "timestampMs": 2620,
+          "confidence": 0.06311357766389847
+        },
+        {
+          "text": " một",
+          "startMs": 2780,
+          "endMs": 2980,
+          "timestampMs": 2780,
+          "confidence": 0.8359271883964539
+        },
+        {
+          "text": " năm",
+          "startMs": 3000,
+          "endMs": 3100,
+          "timestampMs": 3000,
+          "confidence": 0.9815297722816467
+        },
+        {
+          "text": " sẽ",
+          "startMs": 3100,
+          "endMs": 3300,
+          "timestampMs": 3100,
+          "confidence": 0.8006131052970886
+        },
+        {
+          "text": " tụt tới",
+          "startMs": 3300,
+          "endMs": 3760,
+          "timestampMs": 3300,
+          "confidence": 0.007015569447901271
+        },
+        {
+          "text": " âm",
+          "startMs": 3760,
+          "endMs": 4000,
+          "timestampMs": 3760,
+          "confidence": 0.6695729643106461
+        },
+        {
+          "text": " bảy",
+          "startMs": 4000,
+          "endMs": 4220,
+          "timestampMs": 4000,
+          "confidence": 0.31489371694624424
+        },
+        {
+          "text": " mươi",
+          "startMs": 4220,
+          "endMs": 4280,
+          "timestampMs": 4220,
+          "confidence": 0.17190621067614606
+        },
+        {
+          "text": " ba độ.",
+          "startMs": 4280,
+          "endMs": 4720,
+          "timestampMs": 4280,
+          "confidence": 0.060606688261032104
+        }
+      ]
+    },
+    {
+      "shotId": "s08_ocean_cutaway",
+      "text": "Mặt biển hóa băng dày hàng cây số, nhưng nghịch lý là lớp băng ấy lại giữ ấm đại dương bên dưới.",
+      "normalizedText": "Mặt biển hóa băng dày hàng cây số, nhưng nghịch lý là lớp băng ấy lại giữ ấm đại dương bên dưới.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "speed": 1.04,
+      "model": "vieneu-v3-turbo",
+      "paramsHash": "25abdcf3439dc7830ba21b91dd8e506e918b2cc79346a5c0ab87e77bc0c74740",
+      "audioPath": "audio/vo/5d481fe1c4568a7f637bb94299feb8f0e5b7332058fa460f4da7a0e4c0fd4d9e.wav",
+      "durationMs": 5219,
+      "sampleRate": 48000,
+      "timingSource": "aligned-vo",
+      "captions": [
+        {
+          "text": " Mặt biển",
+          "startMs": 0,
+          "endMs": 260,
+          "timestampMs": 0,
+          "confidence": 0.006707201493554749
+        },
+        {
+          "text": " hóa",
+          "startMs": 260,
+          "endMs": 520,
+          "timestampMs": 260,
+          "confidence": 0.7242251833279928
+        },
+        {
+          "text": " băng",
+          "startMs": 520,
+          "endMs": 660,
+          "timestampMs": 520,
+          "confidence": 0.689931258559227
+        },
+        {
+          "text": " dày",
+          "startMs": 660,
+          "endMs": 880,
+          "timestampMs": 660,
+          "confidence": 0.5593180507421494
+        },
+        {
+          "text": " hàng",
+          "startMs": 900,
+          "endMs": 1020,
+          "timestampMs": 900,
+          "confidence": 0.4851146340370178
+        },
+        {
+          "text": " cây",
+          "startMs": 1020,
+          "endMs": 1260,
+          "timestampMs": 1020,
+          "confidence": 0.5105345584452152
+        },
+        {
+          "text": " số,",
+          "startMs": 1260,
+          "endMs": 1520,
+          "timestampMs": 1260,
+          "confidence": 0.7992851138114929
+        },
+        {
+          "text": " nhưng nghịch",
+          "startMs": 2040,
+          "endMs": 2320,
+          "timestampMs": 2040,
+          "confidence": 0.0011431544553488493
+        },
+        {
+          "text": " lý",
+          "startMs": 2340,
+          "endMs": 2480,
+          "timestampMs": 2340,
+          "confidence": 0.7041476666927338
+        },
+        {
+          "text": " là lớp",
+          "startMs": 2480,
+          "endMs": 3100,
+          "timestampMs": 2480,
+          "confidence": 0.08055365085601807
+        },
+        {
+          "text": " băng",
+          "startMs": 3120,
+          "endMs": 3260,
+          "timestampMs": 3120,
+          "confidence": 0.8817786276340485
+        },
+        {
+          "text": " ấy",
+          "startMs": 3300,
+          "endMs": 3400,
+          "timestampMs": 3300,
+          "confidence": 0.7117151618003845
+        },
+        {
+          "text": " lại",
+          "startMs": 3400,
+          "endMs": 3700,
+          "timestampMs": 3400,
+          "confidence": 0.6250249743461609
+        },
+        {
+          "text": " giữ",
+          "startMs": 3700,
+          "endMs": 3900,
+          "timestampMs": 3700,
+          "confidence": 0.7978755831718445
+        },
+        {
+          "text": " ấm",
+          "startMs": 3900,
+          "endMs": 4080,
+          "timestampMs": 3900,
+          "confidence": 0.9411652684211731
+        },
+        {
+          "text": " đại",
+          "startMs": 4080,
+          "endMs": 4180,
+          "timestampMs": 4080,
+          "confidence": 0.6912482976913452
+        },
+        {
+          "text": " dương",
+          "startMs": 4180,
+          "endMs": 4400,
+          "timestampMs": 4180,
+          "confidence": 0.8416664302349091
+        },
+        {
+          "text": " bên",
+          "startMs": 4400,
+          "endMs": 4560,
+          "timestampMs": 4400,
+          "confidence": 0.8194830417633057
+        },
+        {
+          "text": " dưới.",
+          "startMs": 4560,
+          "endMs": 4940,
+          "timestampMs": 4560,
+          "confidence": 0.8492462933063507
+        }
+      ]
+    },
+    {
+      "shotId": "s09_deep_life",
+      "text": "Sinh vật quanh miệng phun thủy nhiệt đáy biển vẫn sống hàng triệu năm mà không cần ánh nắng.",
+      "normalizedText": "Sinh vật quanh miệng phun thủy nhiệt đáy biển vẫn sống hàng triệu năm mà không cần ánh nắng.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "speed": 1.04,
+      "model": "vieneu-v3-turbo",
+      "paramsHash": "615c7694132b5c5f711b775af69b6cd68a9a79324c6b6b139164f4feaf06f0b9",
+      "audioPath": "audio/vo/86f7f265432815d85660ce384f6d61fed6141d5b71f55e49da7f593bd8aa8b1a.wav",
+      "durationMs": 4238,
+      "sampleRate": 48000,
+      "timingSource": "aligned-vo",
+      "captions": [
+        {
+          "text": " Sinh",
+          "startMs": 120,
+          "endMs": 240,
+          "timestampMs": 120,
+          "confidence": 0.1558223923202604
+        },
+        {
+          "text": " vật",
+          "startMs": 240,
+          "endMs": 400,
+          "timestampMs": 240,
+          "confidence": 0.8712382912635803
+        },
+        {
+          "text": " quanh",
+          "startMs": 400,
+          "endMs": 660,
+          "timestampMs": 400,
+          "confidence": 0.35944635421037674
+        },
+        {
+          "text": " miệng",
+          "startMs": 660,
+          "endMs": 840,
+          "timestampMs": 660,
+          "confidence": 0.7861822048823038
+        },
+        {
+          "text": " phun",
+          "startMs": 920,
+          "endMs": 1040,
+          "timestampMs": 920,
+          "confidence": 0.5405860990285873
+        },
+        {
+          "text": " thủy",
+          "startMs": 1040,
+          "endMs": 1240,
+          "timestampMs": 1040,
+          "confidence": 0.3135442645916555
+        },
+        {
+          "text": " nhiệt",
+          "startMs": 1240,
+          "endMs": 1440,
+          "timestampMs": 1240,
+          "confidence": 0.30218225065618753
+        },
+        {
+          "text": " đáy",
+          "startMs": 1500,
+          "endMs": 1600,
+          "timestampMs": 1500,
+          "confidence": 0.2739676311612129
+        },
+        {
+          "text": " biển",
+          "startMs": 1600,
+          "endMs": 1780,
+          "timestampMs": 1600,
+          "confidence": 0.9038046598434448
+        },
+        {
+          "text": " vẫn",
+          "startMs": 1780,
+          "endMs": 1980,
+          "timestampMs": 1780,
+          "confidence": 0.6842854022979736
+        },
+        {
+          "text": " sống",
+          "startMs": 1980,
+          "endMs": 2220,
+          "timestampMs": 1980,
+          "confidence": 0.8605461418628693
+        },
+        {
+          "text": " hàng",
+          "startMs": 2220,
+          "endMs": 2420,
+          "timestampMs": 2220,
+          "confidence": 0.8695212602615356
+        },
+        {
+          "text": " triệu năm",
+          "startMs": 2420,
+          "endMs": 2860,
+          "timestampMs": 2420,
+          "confidence": 0.03867455163617706
+        },
+        {
+          "text": " mà",
+          "startMs": 2860,
+          "endMs": 3160,
+          "timestampMs": 2860,
+          "confidence": 0.948623538017273
+        },
+        {
+          "text": " không",
+          "startMs": 3160,
+          "endMs": 3360,
+          "timestampMs": 3160,
+          "confidence": 0.9922707080841064
+        },
+        {
+          "text": " cần",
+          "startMs": 3360,
+          "endMs": 3540,
+          "timestampMs": 3360,
+          "confidence": 0.9914031624794006
+        },
+        {
+          "text": " ánh",
+          "startMs": 3540,
+          "endMs": 3760,
+          "timestampMs": 3540,
+          "confidence": 0.33246495202183723
+        },
+        {
+          "text": " nắng.",
+          "startMs": 3760,
+          "endMs": 4020,
+          "timestampMs": 3760,
+          "confidence": 0.7503543645143509
+        }
+      ]
+    },
+    {
+      "shotId": "s10_payoff",
+      "text": "Mỗi tia nắng bạn thấy lúc này chính là bức thư đã bay qua tám phút vũ trụ để giữ sự sống.",
+      "normalizedText": "Mỗi tia nắng bạn thấy lúc này chính là bức thư đã bay qua tám phút vũ trụ để giữ sự sống.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "speed": 1.04,
+      "model": "vieneu-v3-turbo",
+      "paramsHash": "a2966372aee0ede8d66400295556c322bbac782068fe6e225d9b62d0762a39ee",
+      "audioPath": "audio/vo/4596abe1ceb490ab048c233ce53b1dc16588ab59f7473e8d932bcf7dafd8a584.wav",
+      "durationMs": 4850,
+      "sampleRate": 48000,
+      "timingSource": "aligned-vo",
+      "captions": [
+        {
+          "text": " Mỗi tia",
+          "startMs": 100,
+          "endMs": 340,
+          "timestampMs": 100,
+          "confidence": 0.024248894516858854
+        },
+        {
+          "text": " nắng",
+          "startMs": 340,
+          "endMs": 540,
+          "timestampMs": 340,
+          "confidence": 0.8442392647266388
+        },
+        {
+          "text": " bạn",
+          "startMs": 540,
+          "endMs": 680,
+          "timestampMs": 540,
+          "confidence": 0.6628811359405518
+        },
+        {
+          "text": " thấy lúc",
+          "startMs": 680,
+          "endMs": 1120,
+          "timestampMs": 680,
+          "confidence": 0.12372725026943954
+        },
+        {
+          "text": " này",
+          "startMs": 1120,
+          "endMs": 1320,
+          "timestampMs": 1120,
+          "confidence": 0.982695460319519
+        },
+        {
+          "text": " chính",
+          "startMs": 1320,
+          "endMs": 1580,
+          "timestampMs": 1320,
+          "confidence": 0.27262991666793823
+        },
+        {
+          "text": " là",
+          "startMs": 1580,
+          "endMs": 1740,
+          "timestampMs": 1580,
+          "confidence": 0.9240456223487854
+        },
+        {
+          "text": " bức",
+          "startMs": 1740,
+          "endMs": 1920,
+          "timestampMs": 1740,
+          "confidence": 0.661684975028038
+        },
+        {
+          "text": " thư",
+          "startMs": 1980,
+          "endMs": 2160,
+          "timestampMs": 1980,
+          "confidence": 0.18500526876111204
+        },
+        {
+          "text": " đã bay",
+          "startMs": 2160,
+          "endMs": 2440,
+          "timestampMs": 2160,
+          "confidence": 0.031753093004226685
+        },
+        {
+          "text": " qua",
+          "startMs": 2440,
+          "endMs": 2640,
+          "timestampMs": 2440,
+          "confidence": 0.8372296094894409
+        },
+        {
+          "text": " tám",
+          "startMs": 2640,
+          "endMs": 2940,
+          "timestampMs": 2640,
+          "confidence": 0.2815330022519144
+        },
+        {
+          "text": " phút",
+          "startMs": 2940,
+          "endMs": 3080,
+          "timestampMs": 2940,
+          "confidence": 0.887787401676178
+        },
+        {
+          "text": " vũ",
+          "startMs": 3080,
+          "endMs": 3280,
+          "timestampMs": 3080,
+          "confidence": 0.8594517509142557
+        },
+        {
+          "text": " trụ để",
+          "startMs": 3280,
+          "endMs": 3820,
+          "timestampMs": 3280,
+          "confidence": 0.09450957004689069
+        },
+        {
+          "text": " giữ",
+          "startMs": 3820,
+          "endMs": 4040,
+          "timestampMs": 3820,
+          "confidence": 0.9201998114585876
+        },
+        {
+          "text": " sự",
+          "startMs": 4040,
+          "endMs": 4220,
+          "timestampMs": 4040,
+          "confidence": 0.6415770649909973
+        },
+        {
+          "text": " sống.",
+          "startMs": 4220,
+          "endMs": 4560,
+          "timestampMs": 4220,
+          "confidence": 0.8284548372030258
+        }
+      ]
+    }
+  ],
+  "audioHash": "8b1112ceb11bf914d6b583f44c87fd7947ae5e309759729ab0147306e0ca5ea9"
+}
