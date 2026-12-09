@@ -20,6 +20,11 @@ import './explorer.css';
 
 const visualRegistry = VisualRegistrySchema.parse(visualRegistryJson);
 const audioRegistry = AudioRegistrySchema.parse(audioRegistryJson);
+const previewSounds = [...audioRegistry.sfx, ...audioRegistry.ambience];
+const soundOptions = [
+  { value: '', label: 'Chọn âm thanh' },
+  ...previewSounds.map(({ id }) => ({ value: id, label: id })),
+];
 const benchmarkBrief = BriefSchema.parse(benchmarkBriefJson);
 const storageKey = 'animation-studio:stylepack:';
 const shotLabels: Record<string, string> = { 'tomhung-portrait':'TomHưng', dialogue: 'Hội thoại', walk: 'Đi bộ', reaction: 'Phản ứng' };
@@ -126,6 +131,9 @@ export const StyleExplorerApp: React.FC = () => {
   const [safeArea, setSafeArea] = useState(false);
   const [status, setStatus] = useState('');
   const player = useRef<PlayerRef>(null);
+  const [soundId, setSoundId] = useState('');
+  const [soundFailed, setSoundFailed] = useState(false);
+  const previewSound = previewSounds.find(({ id }) => id === soundId);
   const style = getStylePack(styleId);
   const hd2d = style.dimension === 'hd-2d';
   const landscape = aspect === '16:9';
@@ -346,6 +354,15 @@ export const StyleExplorerApp: React.FC = () => {
                     ? [...(shot.vfx ?? []),preset] : shot.vfx?.filter((value) => value !== preset)})} />{preset}</label>
               ))}
             </fieldset>}
+          </section>
+          <section className="sound-preview" aria-labelledby="sound-heading">
+            <h2 id="sound-heading">Nghe thử SFX</h2>
+            <SelectField label="ID âm thanh" value={soundId} options={soundOptions}
+              change={(id) => { setSoundFailed(false); setSoundId(id); }} />
+            {previewSound && <audio key={soundId} aria-label={soundId} controls preload="metadata"
+              src={`./${previewSound.path}`} onPlay={() => player.current?.pause()}
+              onError={() => setSoundFailed(true)} />}
+            {soundFailed && <p role="status">Không tải được tệp âm thanh. Hãy chọn một âm thanh khác.</p>}
           </section>
           <section aria-labelledby="caption-heading">
             <h2 id="caption-heading">Phụ đề</h2>
