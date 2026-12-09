@@ -218,7 +218,6 @@
                 { "id": "gatekeeper", "motion": "idle", "expression": "worried", "position": { "x": 1.05, "y": 0, "z": 0.45 }, "facing": "left" }
               ],
               "props": [
-                { "id": "wooden-door", "position": { "x": -1.75, "y": 0, "z": 0.1 } },
                 { "id": "table-chair", "position": { "x": 1.55, "y": 0, "z": -0.2 } }
               ],
               "camera": "medium",
@@ -290,13 +289,12 @@
               "motion": "look-around",
               "expression": "surprised",
               "characters": [
-                { "id": "tomhung-v1", "motion": "look-around", "expression": "surprised", "position": { "x": -0.15, "y": 0, "z": 0.6 }, "facing": "three-quarter-right", "variant": { "hood": "down" } }
+                { "id": "tomhung-v1", "motion": "look-around", "expression": "surprised", "position": { "x": 0.08, "y": 0, "z": 0.72 }, "facing": "three-quarter-right", "variant": { "hood": "down" } }
               ],
               "props": [
                 { "id": "table-chair", "position": { "x": 0.95, "y": 0, "z": 0.25 } },
                 { "id": "book", "position": { "x": 0.72, "y": 0.78, "z": 0.25 }, "state": "open" },
-                { "id": "lantern", "position": { "x": 1.15, "y": 0.78, "z": 0.25 }, "state": "lit" },
-                { "id": "window", "position": { "x": 1.45, "y": 1.15, "z": -0.35 } }
+                { "id": "lantern", "position": { "x": 1.15, "y": 0.78, "z": 0.25 }, "state": "lit" }
               ],
               "camera": "insert",
               "lighting": "candlelight",
@@ -384,6 +382,7 @@
                 { "id": "gatekeeper", "motion": "idle", "expression": "worried", "position": { "x": 0.55, "y": 0, "z": 0.45 }, "facing": "left" }
               ],
               "props": [
+                { "id": "table-chair", "position": { "x": -0.2, "y": 0, "z": 0.45 } },
                 { "id": "lantern", "position": { "x": -0.2, "y": 0.78, "z": 0.45 }, "state": "lit" }
               ],
               "camera": "close-up",
@@ -419,7 +418,6 @@
                 { "id": "mysterious", "motion": "run", "expression": "determined", "position": { "x": -0.5, "y": 0, "z": 0.65 }, "facing": "right", "variant": { "prop": "lantern" } }
               ],
               "props": [
-                { "id": "wooden-door", "position": { "x": -1.4, "y": 0, "z": 0.1 }, "state": "open" },
                 { "id": "lantern", "position": { "x": -0.2, "y": 0.9, "z": 0.65 }, "state": "lit" }
               ],
               "camera": "wide",
@@ -625,9 +623,7 @@
               "characters": [
                 { "id": "tomhung-v1", "motion": "run", "expression": "determined", "position": { "x": -0.35, "y": 0, "z": 0.68 }, "facing": "right", "variant": { "hood": "up", "prop": "lantern" } }
               ],
-              "props": [
-                { "id": "wooden-door", "position": { "x": -1.35, "y": 0, "z": 0.1 }, "state": "open" }
-              ],
+              "props": [],
               "camera": "wide",
               "lighting": "storm",
               "vfx": ["rain", "wind"],
@@ -1000,7 +996,6 @@
                 { "id": "villager", "motion": "walk", "expression": "neutral", "position": { "x": 0.35, "y": 0, "z": 0.45 }, "facing": "right" }
               ],
               "props": [
-                { "id": "wooden-door", "position": { "x": 1.35, "y": 0, "z": 0.1 }, "state": "open" },
                 { "id": "book", "position": { "x": -0.25, "y": 0.9, "z": 0.55 }, "state": "open-map" }
               ],
               "camera": "wide",
@@ -1116,6 +1111,7 @@
                 { "id": "tomhung-v1", "motion": "idle", "expression": "happy", "position": { "x": -0.3, "y": 0, "z": 0.55 }, "facing": "three-quarter-right", "variant": { "hood": "down" } }
               ],
               "props": [
+                { "id": "table-chair", "position": { "x": 0.45, "y": 0, "z": 0.4 } },
                 { "id": "lantern", "position": { "x": 0.65, "y": 0.78, "z": 0.35 }, "state": "lit" },
                 { "id": "book", "position": { "x": 0.3, "y": 0.78, "z": 0.45 }, "state": "open-map" }
               ],

@@ -504,14 +504,6 @@
       ],
       "props": [
         {
-          "id": "wooden-door",
-          "position": {
-            "x": -1.75,
-            "y": 0,
-            "z": 0.1
-          }
-        },
-        {
           "id": "table-chair",
           "position": {
             "x": 1.55,
@@ -671,9 +663,9 @@
           "motion": "look-around",
           "expression": "surprised",
           "position": {
-            "x": -0.15,
+            "x": 0.08,
             "y": 0,
-            "z": 0.6
+            "z": 0.72
           },
           "facing": "three-quarter-right",
           "variant": {
@@ -707,14 +699,6 @@
             "z": 0.25
           },
           "state": "lit"
-        },
-        {
-          "id": "window",
-          "position": {
-            "x": 1.45,
-            "y": 1.15,
-            "z": -0.35
-          }
         }
       ],
       "lighting": "candlelight",
@@ -867,6 +851,14 @@
       ],
       "props": [
         {
+          "id": "table-chair",
+          "position": {
+            "x": -0.2,
+            "y": 0,
+            "z": 0.45
+          }
+        },
+        {
           "id": "lantern",
           "position": {
             "x": -0.2,
@@ -940,15 +932,6 @@
         }
       ],
       "props": [
-        {
-          "id": "wooden-door",
-          "position": {
-            "x": -1.4,
-            "y": 0,
-            "z": 0.1
-          },
-          "state": "open"
-        },
         {
           "id": "lantern",
           "position": {
@@ -1405,17 +1388,7 @@
           }
         }
       ],
-      "props": [
-        {
-          "id": "wooden-door",
-          "position": {
-            "x": -1.35,
-            "y": 0,
-            "z": 0.1
-          },
-          "state": "open"
-        }
-      ],
+      "props": [],
       "lighting": "storm",
       "vfx": [
         "rain",
@@ -2278,15 +2251,6 @@
       ],
       "props": [
         {
-          "id": "wooden-door",
-          "position": {
-            "x": 1.35,
-            "y": 0,
-            "z": 0.1
-          },
-          "state": "open"
-        },
-        {
           "id": "book",
           "position": {
             "x": -0.25,
@@ -2576,6 +2540,14 @@
         }
       ],
       "props": [
+        {
+          "id": "table-chair",
+          "position": {
+            "x": 0.45,
+            "y": 0,
+            "z": 0.4
+          }
+        },
         {
           "id": "lantern",
           "position": {
