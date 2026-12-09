@@ -35,6 +35,27 @@ export type QaReport = {
   };
 };
 
+export type CinematicQaReport = {
+  schemaVersion: '1.0';
+  briefId: string;
+  automatedChecks: QaReport;
+  continuityChecks: QaCheckResult[];
+  aiAssistedReview: {
+    rubric: Array<{
+      id: string;
+      criterion: string;
+      status: 'pending' | 'observed-ok' | 'needs-fix';
+      notes: string;
+    }>;
+  };
+  humanApproval: {
+    status: 'pending' | 'approved' | 'changes-requested';
+    approvedBy: string | null;
+    approvedAt: string | null;
+    notes: string;
+  };
+};
+
 function linearChannel(c: number): number {
   const s = c / 255;
   return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
@@ -105,9 +126,15 @@ export function runProjectQa(input: {
       `totalDurationMs (${timeline.totalDurationMs}) !== frameToMs(${timeline.totalFrames}, ${timeline.fps}) (${expectedMs})`,
     );
   }
-  if (timeline.timingSource === 'aligned-vo' && timeline.voSpans.length !== timeline.shots.length) {
+  const expectedSpokenCount = input.storyboard.shots.filter(
+    (sh) => !sh.silent && Boolean(sh.dialogueText?.trim()),
+  ).length;
+  if (
+    timeline.timingSource === 'aligned-vo' &&
+    timeline.voSpans.length !== expectedSpokenCount
+  ) {
     timelineErrors.push(
-      `timingSource="aligned-vo" requires voSpans (${timeline.voSpans.length}) for every shot (${timeline.shots.length}).`,
+      `timingSource="aligned-vo" requires voSpans (${timeline.voSpans.length}) for every spoken shot (${expectedSpokenCount}).`,
     );
   }
   if (timeline.timingSource === 'synthetic') {
@@ -278,4 +305,88 @@ export function formatQaReportMarkdown(report: QaReport): string {
     '',
   ];
   return lines.join('\n');
+}
+
+const ARTISTIC_QA_RUBRIC = [
+  ['story-intent', 'Shot clearly communicates its narrative purpose and action'],
+  ['character-identity', 'Character identity (outfit, hair, palette, proportions) stays consistent'],
+  ['prop-interaction', 'Characters physically align with interaction anchors (no standing beside prop)'],
+  ['physics-cleanliness', 'No foot sliding, clipping, mesh penetration, or floating'],
+  ['camera-purpose', 'Camera framing serves the scene rather than artificial constant zoom'],
+  ['lighting-consistency', 'Lighting and shadow direction match scene mood across cuts'],
+  ['depth-composition', 'Foreground, midground, background, and fog create clear diorama depth'],
+  ['visual-variety', 'No excessive repetition of frame poses, motion loops, or compositions'],
+  ['caption-clearance', 'Subtitles remain readable within safe zone without blocking faces/props'],
+  ['spatial-audio-fit', 'Ambience, SFX, score, and VO match environment scale and reverberation'],
+  ['cut-continuity', 'Entry/exit states and props stay continuous across adjacent shots'],
+  ['silent-readability', 'Key story beats remain understandable even with narration muted'],
+] as const;
+
+export function runCinematicQaReport(input: {
+  brief: Brief;
+  storyboard: Storyboard;
+  timeline: CompiledTimeline;
+  visualRegistry: VisualRegistry;
+  audioRegistry: AudioRegistry;
+  compileTimeMs?: number;
+  aiObservations?: Record<string, { status: 'pending' | 'observed-ok' | 'needs-fix'; notes: string }>;
+}): CinematicQaReport {
+  const automatedChecks = runProjectQa(input);
+  const continuityChecks: QaCheckResult[] = [];
+
+  const uniqueCameras = new Set(input.timeline.shots.map((s) => s.camera));
+  continuityChecks.push({
+    id: 'camera-variety',
+    label: 'Cinematic Camera Variety',
+    status: uniqueCameras.size >= 3 || input.timeline.shots.length < 3 ? 'pass' : 'warn',
+    details: [`Distinct cameras used (${uniqueCameras.size}): ${[...uniqueCameras].join(', ')}`],
+  });
+
+  const continuityMismatches: string[] = [];
+  for (let i = 1; i < input.timeline.shots.length; i++) {
+    const prev = input.timeline.shots[i - 1];
+    const curr = input.timeline.shots[i];
+    if (
+      prev.sceneId &&
+      curr.sceneId &&
+      prev.sceneId === curr.sceneId &&
+      prev.lighting &&
+      curr.lighting &&
+      prev.lighting !== curr.lighting
+    ) {
+      continuityMismatches.push(
+        `Shot ${curr.id} changes lighting (${prev.lighting} -> ${curr.lighting}) within same scene ${curr.sceneId}.`,
+      );
+    }
+  }
+  continuityChecks.push({
+    id: 'scene-lighting-continuity',
+    label: 'Within-Scene Lighting Continuity',
+    status: continuityMismatches.length > 0 ? 'warn' : 'pass',
+    details:
+      continuityMismatches.length > 0
+        ? continuityMismatches
+        : ['Same-scene lighting transitions are consistent.'],
+  });
+
+  return {
+    schemaVersion: '1.0',
+    briefId: input.timeline.briefId,
+    automatedChecks,
+    continuityChecks,
+    aiAssistedReview: {
+      rubric: ARTISTIC_QA_RUBRIC.map(([id, criterion]) => ({
+        id,
+        criterion,
+        status: input.aiObservations?.[id]?.status ?? 'pending',
+        notes: input.aiObservations?.[id]?.notes ?? 'Pending frame/clip inspection.',
+      })),
+    },
+    humanApproval: {
+      status: 'pending',
+      approvedBy: null,
+      approvedAt: null,
+      notes: 'Artistic & Narrative QA cannot auto-pass; requires user visual & audio review.',
+    },
+  };
 }

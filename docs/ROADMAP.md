@@ -1,23 +1,21 @@
 # Roadmap
-## Gate 0 — prototype
-- Remotion vertical composition; deterministic SVG motion; three reusable scenes; configurable word highlight; frame-based shot schema with validation.
-## Gate 1 — reference/style
-- User cung cấp 3–5 video tham khảo. Phân tích kỹ thuật chung, tạo style gốc; không sao chép nhân vật hay nội dung độc quyền.
-- Build 3 shot benchmarks: dialogue/interaction, walking, reaction; review at 0/25/50/75/100%.
-## Gate 2 — audio
-- Adapter VieNeu-TTS V3 Turbo chính xác theo repo/version người dùng chọn. Không giả định API.
-- Cache keyed by normalized text + voice + model + parameters.
-- Validate Vietnamese forced alignment; use actual audio durations, correct tokenization; emit Remotion-compatible captions.
-- SFX event metadata with actual contact frames; licensed asset registry; mix and duck by VO, verify peaks and loudness.
-## Gate 3 — production
-- Production Brief JSON, missing-asset report, storyboard stills, audio-driven animatic, user approval, per-shot render cache, final QC.
-- Render two unrelated shorts in same style without editing core runtime; record wall time and AI usage.
-## References (inspect before importing)
-- https://github.com/OpenMontageInc/OpenMontage — rig, pose library, character QA; beta pipeline.
-- https://github.com/deenukhan/animation-styles — style experiments.
-- https://github.com/goodnight000/cstack — asset registry, animatic and storyboard.
-- https://github.com/ninjasweb/video-engine-skill — audio-first timing and QA.
-- https://github.com/lubomier/explainer-video-skill — audio caching and QA.
-- https://github.com/ToBeWin/HandDraw-Skill — DSL validation patterns.
-- https://github.com/remotion-dev/skills — official guidance.
-No third-party source code copied into this v0.1 prototype. Review licenses and dependencies before reuse.
+
+## Gate 0–3 (Shorts MVP — Complete at `f258a16`)
+- Remotion vertical composition, 3 original SVG StylePacks (`stickman-original-v1`, `flat-cartoon-v1`, `paper-cutout-v1`), Style Explorer, offline `rea-video` Reference Learning, local `VieNeu-TTS V3 Turbo` + `stable-ts` Vietnamese forced alignment, FFmpeg ducking + `-16 LUFS` loudness mastering, Multi-Agent Task Runner, and `procrastination-60s` end-to-end 1080x1920 MP4.
+
+## Phase 4 — HD-2D Cinematic Long-Form Animation Studio
+- **Landscape Target:** 1920x1080 (16:9, 30fps), preview 960x540; initial long-form target 5–8 min, architecture ready for 8–15 min.
+- **Visual Style Family:** `cinematic-pixel` (`cinematic-pixel-v1`), sprite-in-3D-diorama using `@remotion/three` + `@react-three/fiber` + `three` (with benchmarked layered 2.5D fallback). Legacy StylePacks remain intact.
+
+### Gate A — Technical Spike
+- Lock Phase 4 contracts (`story-bible`, `longform`, `render-cache`, `telemetry`, 16:9 resolution, silent shots, multi-track cinematic audio).
+- Build HD-2D canary (10–15s) + 4 motion benchmark clips; benchmark WebGL, fps, CPU/RAM/GPU/VRAM, and determinism.
+- Expand VieNeu-TTS narrator/dialogue presets, contact-bound SFX, seamless ambience + multi-section score, SRT/VTT export, and manual-anchor alignment accuracy benchmark.
+- Verify zero regression on legacy 2D/2.5D StylePacks.
+
+### Gate B — Cinematic Pilot (`Ngôi làng không được thắp đèn sau nửa đêm`)
+- Original 60–90s 16:9 pilot, 10–15 purposeful shots, >=3 camera presets, prop interaction, night lighting + shadows + fog, real VieNeu-TTS, 6-track cinematic audio mix, storyboard contact sheet, 960x540 preview review + fixes, 1920x1080 final MP4, QA & benchmark report.
+- **Stop after Gate B for user artistic approval.**
+
+### Gate C — Long-Form Validation (After Gate B Approval)
+- Original 5–8 min multi-chapter film reusing Gate B assets; validate incremental segment render cache resume, single-shot invalidation without re-rendering unrelated segments, continuity, wall time, cache hit rate, and output quality.

@@ -19,6 +19,11 @@ export type MotionContactInput = {
   durationFrames: number;
   fps: number;
   seed: number;
+  surface?: string;
+  interaction?: {
+    targetPropId: string;
+    action: string;
+  };
 };
 
 /**
@@ -33,4 +38,11 @@ export type VisualStageProps = {
   fps: number;
   stylePack: StylePack;
   visualRegistry: VisualRegistry;
+};
+
+export type Hd2dStageProps = VisualStageProps & {
+  width: number;
+  height: number;
+  qualityProfile: 'preview' | 'final';
+  transitionOpacity?: number;
 };

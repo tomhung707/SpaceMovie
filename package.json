@@ -20,22 +20,26 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@react-three/fiber": "^9.8.2",
     "@remotion/captions": "4.0.549",
     "@remotion/cli": "4.0.549",
     "@remotion/media-utils": "4.0.549",
     "@remotion/noise": "4.0.549",
     "@remotion/paths": "4.0.549",
     "@remotion/player": "4.0.549",
+    "@remotion/three": "4.0.549",
     "@remotion/transitions": "4.0.549",
     "react": "19.2.0",
     "react-dom": "19.2.0",
     "remotion": "4.0.549",
+    "three": "^0.187.0",
     "zod": "4.6.7"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "^5.1.4",
     "typescript": "^5.9.0",
     "vite": "^7.3.8"

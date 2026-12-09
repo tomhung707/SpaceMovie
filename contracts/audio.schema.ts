@@ -24,11 +24,33 @@ export const RemotionCaptionSchema = z.object({
 
 export type RemotionCaption = z.infer<typeof RemotionCaptionSchema>;
 
+export const AudioTrackNameSchema = z.enum([
+  'narration',
+  'dialogue',
+  'foley',
+  'ambience',
+  'score',
+  'cinematicSfx',
+]);
+export type AudioTrackName = z.infer<typeof AudioTrackNameSchema>;
+
+export const SpatialHintSchema = z.object({
+  pan: z.number().min(-1).max(1).default(0),
+  distance: z.number().min(0).max(10).default(1),
+  environment: z.string().optional(),
+});
+export type SpatialHint = z.infer<typeof SpatialHintSchema>;
+
 export const VoUtteranceSchema = z.object({
   shotId: z.string().min(1),
   text: z.string().min(1),
   normalizedText: z.string().min(1),
   voiceId: z.string().min(1),
+  speakerId: z.string().min(1).optional(),
+  role: z.enum(['narrator', 'dialogue']).optional(),
+  speed: z.number().min(0.5).max(1.5).optional(),
+  pauseAfterMs: z.number().int().nonnegative().optional(),
+  pronunciationMap: z.record(z.string(), z.string()).optional(),
   model: z.string().min(1),
   paramsHash: z.string().regex(/^[0-9a-f]{64}$/),
   audioPath: z.string().min(1),
@@ -44,7 +66,7 @@ export const VoManifestSchema = z.object({
   schemaVersion: z.literal('2.0'),
   briefId: z.string().min(1),
   timingSource: z.literal('aligned-vo'),
-  utterances: z.array(VoUtteranceSchema).min(1),
+  utterances: z.array(VoUtteranceSchema),
   audioHash: z.string().regex(/^[0-9a-f]{64}$/),
 });
 
@@ -69,6 +91,8 @@ export const SfxCueSchema = z.object({
   durationFrames: z.number().int().positive(),
   volume: z.number().min(0).max(1),
   source: z.enum(['motion-contact', 'manual-brief']),
+  track: AudioTrackNameSchema.optional(),
+  spatial: SpatialHintSchema.optional(),
 });
 
 export type SfxCue = z.infer<typeof SfxCueSchema>;

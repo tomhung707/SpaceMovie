@@ -8,4 +8,8 @@ export * from './brief.schema.ts';
 export * from './storyboard.schema.ts';
 export * from './timeline.schema.ts';
 export * from './visual.types.ts';
+export * from './story-bible.schema.ts';
+export * from './longform.schema.ts';
+export * from './render-cache.schema.ts';
+export * from './telemetry.schema.ts';
 export * from './validate.ts';

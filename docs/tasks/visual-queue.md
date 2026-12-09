@@ -1,32 +1,48 @@
-# Task Queue — Codex A (`worker/visual`, `D:\studio-visual`)
+# Task Queue — Codex A (`worker/visual`, `D:\studio-visual`) — Phase 4 Gate A + B
 
-## Owned Directories
+## Owned Directories (ONLY Edit These)
 `src/visual/`, `src/explorer/`, `explorer.html`, `vite.explorer.config.ts`, `assets/visual.registry.json`, `tests/visual/`
 
 ## Frozen Contracts (Read Only)
-- `contracts/style.schema.ts` (`StylePackSchema`)
-- `contracts/registry.schema.ts` (`VisualRegistrySchema`)
-- `contracts/visual.types.ts` (`VisualStageProps`, `MotionContactExtractor`, `PoseState`)
-- `contracts/timeline.schema.ts` (`CompiledTimelineSchema`, `ContactEventSchema`)
-- Independent fixture: `fixtures/visual/demo-timeline.fixture.json`
+- `contracts/style.schema.ts` (`StylePackSchema`, `Hd2dStyleConfigSchema`)
+- `contracts/registry.schema.ts` (`VisualRegistrySchema`, `SpriteSpecSchema`)
+- `contracts/visual.types.ts` (`VisualStageProps`, `Hd2dStageProps`, `MotionContactExtractor`)
+- `contracts/brief.schema.ts` & `contracts/timeline.schema.ts` (`CameraPreset`, `LightingPreset`, `VfxPreset`, `CompiledShot`)
 
-## Deliverables (Phase 1 / Gate 1)
-1. **3 Original StylePacks (`2d` and `2.5d`):**
-   - Keep `stickman-original-v1` (`2d`).
-   - Add 2 more original SVG-only styles (e.g., 1 expressive `2d` textured ink/paper style using SVG `<filter>` + 1 `2.5d` layered-parallax SVG style with ground-plane depth), each with `STYLE.md`, `StylePack` validated by `StylePackSchema`, and registered in `assets/visual.registry.json` with `id`, `version`, `source`, `license`, `preview`, `compatibleRigs`.
-2. **Style Explorer (`src/explorer/`):**
-   - Built on `@remotion/player` (no full video editor).
-   - Filter by `All` / `2D` / `2.5D`.
-   - Inspect palette swatches, characters, backgrounds, motions, expressions, and mobile-safe caption styling.
-   - Select and save/export `StylePack` JSON cleanly.
-3. **Data-Driven SVG Rig & 4-Phase Motions (`src/visual/rigs/`, `src/visual/motions/`):**
-   - Hierarchical pivot rig(s) with safe joint angle limits and multi-character palette support.
-   - 4-category motion/pose library (`neutral`, `attention`, `emotion`, `action`) using anticipation -> action -> hold -> settle, pure function of `(motion, frame, durationFrames, fps, seed)`.
-   - `extractMotionContacts` emitting accurate contact events (`footstep`, `success`, etc.) for the Timeline Compiler.
-4. **3 Gate 1 Benchmark Shots:**
-   - Dialogue/interaction, walking (with contact events), and reaction; verify via `tests/visual/*.test.ts`, `npm.cmd run explorer:build`, and keyframe renders at `0/25/50/75/100%`.
-
-## Prohibitions
-- Do NOT edit `contracts/`, `src/compiler/`, `src/composition/`, `src/audio/`, or `assets/audio.registry.json`.
-- Do NOT import `src/audio/`, `src/compiler/`, or `node:fs` inside browser-rendered visual modules.
-- Do NOT copy AGPL-3.0 code (`OpenMontage`) or CC BY-NC docs/assets (`Lemo-Opuscar`).
+## Deliverables (Phase 4 Gate A)
+1. **Preserve Legacy 2D/2.5D Styles & Tests:**
+   - Do NOT remove or regress `stickman-original-v1`, `flat-cartoon-v1`, `paper-cutout-v1`, or existing `tests/visual/*.test.ts`.
+2. **`cinematic-pixel-v1` StylePack (`src/visual/styles/cinematic-pixel-v1/`):**
+   - Original `dimension: 'hd-2d'`, `renderer: 'hd2d-three'` `StylePack` + `STYLE.md`, registered in `assets/visual.registry.json` (`id`, `version`, `source: 'original-phase4'`, `license: 'ORIGINAL-INTERNAL'`, `preview`, `compatibleRigs: ['hd2d-sprite-v1']`).
+   - Do NOT copy any character, asset, map, plot, or CC BY-NC doc from external projects.
+3. **HD-2D Diorama Renderer (`src/visual/hd2d/Hd2dStage.tsx` + modules):**
+   - Implement `Hd2dStage` matching `Hd2dStageProps` (replace Lead's stub).
+   - Use `@remotion/three` (`<ThreeCanvas>`) + `@react-three/fiber` v9 + `three`:
+     - Billboard/plane pixel sprites textured procedurally with crisp nearest-neighbor filtering (`THREE.NearestFilter`, `magFilter = NearestFilter`, `minFilter = NearestFilter`, `generateMipmaps = false`).
+     - 3D miniature diorama layers (foreground, midground, background, depth, occlusion, perspective/orthographic framing, contact + cast directional shadows).
+     - Directional, ambient, and point lights (lantern/candle glow, warm/cool rim contrast).
+     - Atmospheric fog presets (`rain`, `fog`, `smoke`, `fire`, `dust`, `fireflies`, `wind` vegetation sway) and controlled tilt-shift + vignette overlay.
+     - Lighting presets: `daylight`, `sunset`, `night`, `lantern`, `candlelight`, `moonlight`, `storm`.
+     - Quality profile scaling (`preview` vs `final`: shadowMapSize, pixelScale, particle counts, bloom).
+   - Also implement a clean layered 2.5D DOM/Canvas fallback (`src/visual/hd2d/Hd2dLayeredFallback.tsx`, usable when `stylePack.renderer === 'hd2d-25d'`) and benchmark WebGL stability on Windows Headless Chrome.
+   - **Strict Determinism:** All animations, sprite frame selection, particles, fog drift, and lights MUST derive purely from `(localFrame, fps, seed)`. NO `useFrame` clock accumulation or unseeded `Math.random()`.
+4. **Reusable Pixel-Art Asset Libraries (Registered in `assets/visual.registry.json`):**
+   - **4 Original Character Archetypes** sharing one sprite specification (`pivot`, `anchor`, `bounds`, `scale`, `directions`, `animations`, `variants` for hair/outfit/palette/accessories/props):
+     - `traveler`, `villager`, `gatekeeper`, `mysterious`
+   - **4 Modular Environments** (`background` kinds with `supportedDimensions: ['hd-2d']` + `surfaceType`):
+     - `ancient-village` (`dirt`), `forest` (`grass`), `inn` (`wood`), `ancient-ruins` (`stone`)
+   - **10+ Modular Props** with interaction anchors (`grip`, `hinge`, `surface`, etc.):
+     - `lantern` (`emitsLight: true`, `carryable: true`), `table-chair`, `wooden-door`, `barrel`, `book` (`carryable: true`), `key` (`carryable: true`), `signpost`, `foliage-rock`, `chest`, `window`.
+5. **Extensible Motion, Interaction & Camera Grammar:**
+   - **12 Motions** (`idle`, `walk`, `run`, `turn`, `sit`, `reach`, `pick-up`, `carry`, `open-door`, `place-object`, `look-around`, `shock`) separating locomotion/idle/action/reaction, honoring `shot.interaction` anchors (actor physically reaches/opens/places at target prop anchor — never standing detached beside it!), anti-foot-sliding stride displacement, and surface-aware `extractMotionContacts` (`footstep-dirt`, `footstep-wood`, `footstep-grass`, `footstep-stone`, `wooden-door`, `object-pick`, `object-place`, `cloth`) while keeping legacy `walk`/`celebrate` unchanged.
+   - **Camera Presets:** `wide`, `medium`, `close-up`, `insert`, `tracking`, `push`, `pull`, `pan-left`, `pan-right`, `reveal`, `ots`, `static` (purposeful framing, no constant fake zoom).
+6. **Upgrade Style Explorer (`src/explorer/`):**
+   - Keep existing 9:16 2D/2.5D filters working cleanly.
+   - Add `'hd-2d'` filter (`All | 2D | 2.5D | HD-2D`), `9:16` / `16:9` preview toggle, camera preset selector, lighting & VFX toggles, character/environment/prop inspector, motion & caption preset selector, storyboard keyframes preview strip, and `StylePack` + Scene config JSON export — driven by the same `Film` / `Hd2dStage` runtime.
+7. **Gate A Benchmarks & Tests (`tests/visual/`):**
+   - Write unit/determinism tests in `tests/visual/hd2d.test.ts` (verify registry coverage, motion contact extraction, pure deterministic transforms/frames, and fallback support).
+   - Write benchmark script `tests/visual/render-hd2d-benchmark.mjs` rendering:
+     - 10–15s HD-2D canary clip (`.mp4`) + 4 benchmark motion clips (forest fog walk, night village lantern walk, open door into inn, close-up prop interaction) into `out/hd2d-benchmark/`.
+     - Pixel determinism check (render frame 45 twice, verify SHA-256 identical).
+   - Record real measured fps, wall time, CPU/RAM/GPU/VRAM (e.g. `nvidia-smi`), WebGL console errors, and ANGLE vs fallback notes in `tests/visual/HD2D_BENCHMARK.md`.
+   - Verify `npm.cmd run typecheck`, `npm.cmd test`, and `npm.cmd run explorer:build` all pass before handoff.

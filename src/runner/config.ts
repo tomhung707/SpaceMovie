@@ -41,6 +41,8 @@ export function getWorkerConfigs(repoRoot: string = process.cwd()): Record<Worke
         'scripts/audio/',
         'assets/audio.registry.json',
         'public/sfx/',
+        'public/ambience/',
+        'public/bgm/',
         'tests/audio/',
       ],
     },

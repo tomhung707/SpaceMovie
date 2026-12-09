@@ -53,6 +53,12 @@ export function extractStyleDna(
   options: {
     dnaId: string;
     targetDimension?: StyleDimension;
+    auditVerification?: {
+      auditStatus: 'unverified' | 'verified-cleared' | 'restricted-nc' | 'rejected';
+      ipCleared: boolean;
+      licenseAuditPassed: boolean;
+      humanApprovedNotes?: string[];
+    };
   },
 ): ExtendedStyleDna {
   if (analyses.length === 0) {
@@ -162,11 +168,27 @@ export function extractStyleDna(
         : 'Subtle push/pan camera emphasis synchronized to beats',
     ],
     captionLayout: {
-      position: 'mobile-safe-bottom',
-      wordsPerPage: 5,
+      position: targetDimension === 'hd-2d' ? 'landscape-safe-bottom' : 'mobile-safe-bottom',
+      wordsPerPage: targetDimension === 'hd-2d' ? 10 : 5,
     },
-    ipCleared: true,
-    licenseAuditPassed: true,
+    auditStatus: options.auditVerification?.auditStatus ?? 'unverified',
+    ipCleared: options.auditVerification?.ipCleared ?? false,
+    licenseAuditPassed: options.auditVerification?.licenseAuditPassed ?? false,
+    evidenceTiers: {
+      measured: [
+        `avgShotSec=${avgShotSec}`,
+        `flatRatio=${avgFlatRatio.toFixed(3)}`,
+        `edgeDensity=${avgEdgeDensity.toFixed(4)}`,
+        `dominantCamera=${dominantCamera}`,
+        `sfxPerMinute=${sfxPerMinute}`,
+      ],
+      inferred: [
+        `cutCadence=${cutCadence}`,
+        `palette=[${tokens.ink},${tokens.paper},${tokens.accent}]`,
+        `regimes=${dominantRegimes.join(',') || 'anchored_pose'}`,
+      ],
+      humanApproved: options.auditVerification?.humanApprovedNotes ?? [],
+    },
   });
 
   return ExtendedStyleDnaSchema.parse({

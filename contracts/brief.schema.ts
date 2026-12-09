@@ -5,13 +5,129 @@ import { HexColorSchema } from './registry.schema.ts';
 const nonNegInt = z.number().int().nonnegative();
 const posInt = z.number().int().positive();
 
+export const CameraPresetSchema = z.enum([
+  'static',
+  'push',
+  'pull',
+  'pan-left',
+  'pan-right',
+  'wide',
+  'medium',
+  'close-up',
+  'insert',
+  'tracking',
+  'reveal',
+  'ots',
+]);
+export type CameraPreset = z.infer<typeof CameraPresetSchema>;
+
+export const LightingPresetSchema = z.enum([
+  'daylight',
+  'sunset',
+  'night',
+  'lantern',
+  'candlelight',
+  'moonlight',
+  'storm',
+]);
+export type LightingPreset = z.infer<typeof LightingPresetSchema>;
+
+export const VfxPresetSchema = z.enum([
+  'rain',
+  'fog',
+  'smoke',
+  'fire',
+  'dust',
+  'fireflies',
+  'wind',
+]);
+export type VfxPreset = z.infer<typeof VfxPresetSchema>;
+
+export const SurfaceTypeSchema = z.enum(['dirt', 'wood', 'grass', 'stone']);
+export type SurfaceType = z.infer<typeof SurfaceTypeSchema>;
+
+export const CaptionModeSchema = z.enum(['karaoke', 'cinematic', 'chapter-title', 'off']);
+export type CaptionMode = z.infer<typeof CaptionModeSchema>;
+
+export const QualityProfileSchema = z.enum(['preview', 'final']);
+export type QualityProfile = z.infer<typeof QualityProfileSchema>;
+
+export const Vec3Schema = z.object({
+  x: z.number(),
+  y: z.number(),
+  z: z.number(),
+});
+
+export const ShotCharacterPlacementSchema = z.object({
+  id: z.string().min(1),
+  motion: z.string().min(1),
+  expression: z.string().min(1),
+  position: Vec3Schema.optional(),
+  facing: z.enum(['left', 'right', 'front', 'back']).optional(),
+  variant: z
+    .object({
+      hair: z.string().min(1).optional(),
+      outfit: z.string().min(1).optional(),
+      accessory: z.string().min(1).optional(),
+      prop: z.string().min(1).optional(),
+    })
+    .optional(),
+});
+export type ShotCharacterPlacement = z.infer<typeof ShotCharacterPlacementSchema>;
+
+export const ShotPropPlacementSchema = z.object({
+  id: z.string().min(1),
+  instanceId: z.string().min(1).optional(),
+  position: Vec3Schema.optional(),
+  state: z.string().min(1).optional(),
+});
+export type ShotPropPlacement = z.infer<typeof ShotPropPlacementSchema>;
+
+export const ShotInteractionSchema = z.object({
+  actorId: z.string().min(1),
+  targetPropId: z.string().min(1),
+  anchor: z.string().min(1),
+  action: z.string().min(1),
+});
+export type ShotInteraction = z.infer<typeof ShotInteractionSchema>;
+
+export const ShotAudioCuesSchema = z.object({
+  ambience: z.string().min(1).optional(),
+  scoreMood: z.string().min(1).optional(),
+  surface: SurfaceTypeSchema.optional(),
+  cinematicSfx: z
+    .array(
+      z.object({
+        id: z.string().min(1),
+        frame: nonNegInt,
+        volume: z.number().min(0).max(1).optional(),
+        pan: z.number().min(-1).max(1).optional(),
+        distance: z.number().min(0).max(10).optional(),
+      }),
+    )
+    .optional(),
+});
+export type ShotAudioCues = z.infer<typeof ShotAudioCuesSchema>;
+
+export const DurationConstraintsSchema = z.object({
+  minFrames: posInt.optional(),
+  maxFrames: posInt.optional(),
+  targetFrames: posInt.optional(),
+});
+export type DurationConstraints = z.infer<typeof DurationConstraintsSchema>;
+
 export const CaptionStyleSchema = z.object({
   fontFamily: z.string().min(1),
-  fontSize: z.number().min(30).max(100),
+  fontSize: z.number().min(20).max(100),
   color: HexColorSchema,
   highlight: HexColorSchema,
   outline: HexColorSchema,
   outlineWidth: z.number().min(0).max(20),
+  shadow: z.string().optional(),
+  position: z.enum(['bottom', 'top', 'center']).optional(),
+  lineSpacing: z.number().min(1).max(2).optional(),
+  maxLines: z.number().int().min(1).max(4).optional(),
+  safeZone: z.enum(['mobile-9x16', 'landscape-16x9']).optional(),
 });
 
 export type CaptionStyle = z.infer<typeof CaptionStyleSchema>;
@@ -41,39 +157,71 @@ export type BriefEvent = z.infer<typeof BriefEventSchema>;
 
 export const BriefShotSchema = z.object({
   id: z.string().min(1),
+  chapterId: z.string().min(1).optional(),
+  chapterTitle: z.string().min(1).optional(),
+  sceneId: z.string().min(1).optional(),
+  narrativePurpose: z.string().min(1).optional(),
   durationFrames: posInt.optional(),
   minDurationFrames: posInt.optional(),
+  durationConstraints: DurationConstraintsSchema.optional(),
   padStartFrames: nonNegInt.default(0),
   padEndFrames: nonNegInt.default(0),
+  silent: z.boolean().optional(),
   background: z.string().min(1),
   character: z.string().min(1),
   motion: z.string().min(1),
   expression: z.string().min(1),
-  camera: z.enum(['static', 'push', 'pull', 'pan-left', 'pan-right']),
+  characters: z.array(ShotCharacterPlacementSchema).optional(),
+  props: z.array(ShotPropPlacementSchema).optional(),
+  interaction: ShotInteractionSchema.optional(),
+  lighting: LightingPresetSchema.optional(),
+  vfx: z.array(VfxPresetSchema).optional(),
+  audioCues: ShotAudioCuesSchema.optional(),
+  entryState: z.string().min(1).optional(),
+  exitState: z.string().min(1).optional(),
+  camera: CameraPresetSchema,
   transitionIn: TransitionSpecSchema.default({ type: 'cut', overlapFrames: 0 }),
   dialogueText: z.string().optional(),
   voiceId: z.string().min(1).optional(),
+  speakerId: z.string().min(1).optional(),
+  role: z.enum(['narrator', 'dialogue']).optional(),
   caption: z.array(SyntheticWordSchema).default([]),
   events: z.array(BriefEventSchema).default([]),
 });
 
 export type BriefShot = z.infer<typeof BriefShotSchema>;
 
+export function isSupportedResolution(width: number, height: number): boolean {
+  return (width === 1080 && height === 1920) || (width === 1920 && height === 1080);
+}
+
 export const BriefSchema = z
   .object({
     schemaVersion: z.literal('2.0'),
     id: z.string().min(1),
-    title: z.string().min(1).max(60),
-    width: z.literal(1080),
-    height: z.literal(1920),
+    title: z.string().min(1).max(120),
+    width: z.union([z.literal(1080), z.literal(1920)]),
+    height: z.union([z.literal(1920), z.literal(1080)]),
     fps: z.literal(30),
     seed: z.number().int().default(42),
     style: z.string().min(1),
     timingSource: TimingSourceSchema,
     caption: CaptionStyleSchema,
+    captionMode: CaptionModeSchema.optional(),
+    qualityProfile: QualityProfileSchema.optional(),
+    showProgressBar: z.boolean().optional(),
+    showTitleBanner: z.boolean().optional(),
     shots: z.array(BriefShotSchema).min(1),
   })
   .superRefine((brief, ctx) => {
+    if (!isSupportedResolution(brief.width, brief.height)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['width'],
+        message: `Unsupported resolution ${brief.width}x${brief.height}. Must be 1080x1920 (9:16) or 1920x1080 (16:9).`,
+      });
+    }
+
     const seenIds = new Set<string>();
     for (const [i, shot] of brief.shots.entries()) {
       if (seenIds.has(shot.id)) {
@@ -98,6 +246,20 @@ export const BriefSchema = z
           code: 'custom',
           path: ['shots', i, 'durationFrames'],
           message: 'durationFrames is required when timingSource is synthetic',
+        });
+      }
+
+      if (
+        brief.timingSource === 'aligned-vo' &&
+        (shot.silent || !shot.dialogueText) &&
+        shot.durationFrames === undefined &&
+        shot.durationConstraints?.targetFrames === undefined &&
+        shot.minDurationFrames === undefined
+      ) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['shots', i, 'durationFrames'],
+          message: 'Silent/non-VO shot in aligned-vo mode must provide durationFrames, durationConstraints.targetFrames, or minDurationFrames',
         });
       }
 

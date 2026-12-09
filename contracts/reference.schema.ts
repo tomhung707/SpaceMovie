@@ -48,11 +48,19 @@ export const StyleDnaSchema = z.object({
   lineTreatment: z.string().min(1),
   motionPrinciples: z.array(z.string().min(1)).min(1),
   captionLayout: z.object({
-    position: z.literal('mobile-safe-bottom'),
-    wordsPerPage: z.number().int().min(1).max(8),
+    position: z.enum(['mobile-safe-bottom', 'landscape-safe-bottom']),
+    wordsPerPage: z.number().int().min(1).max(12),
   }),
-  ipCleared: z.literal(true),
-  licenseAuditPassed: z.literal(true),
+  auditStatus: z.enum(['unverified', 'verified-cleared', 'restricted-nc', 'rejected']).default('unverified'),
+  ipCleared: z.boolean().default(false),
+  licenseAuditPassed: z.boolean().default(false),
+  evidenceTiers: z
+    .object({
+      measured: z.array(z.string()),
+      inferred: z.array(z.string()),
+      humanApproved: z.array(z.string()),
+    })
+    .optional(),
 });
 
 export const ReferenceCacheRecordSchema = z.object({

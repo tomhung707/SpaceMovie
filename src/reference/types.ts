@@ -90,7 +90,7 @@ export const ExtendedStyleDnaSchema = z.object({
   backgroundDna: DnaDimensionScoreSchema.extend({
     flatnessRatio: z.number().min(0).max(1),
     lightingSetup: z.string().min(1),
-    recommendedDimension: z.enum(['2d', '2.5d']),
+    recommendedDimension: z.enum(['2d', '2.5d', 'hd-2d']),
   }),
   colorPaletteDna: DnaDimensionScoreSchema.extend({
     tokens: z.object({
@@ -113,9 +113,9 @@ export const ExtendedStyleDnaSchema = z.object({
     cutCadence: z.enum(['fast', 'medium', 'calm']),
   }),
   captionRulesDna: DnaDimensionScoreSchema.extend({
-    safeZone: z.literal('mobile-safe-bottom'),
+    safeZone: z.enum(['mobile-safe-bottom', 'landscape-safe-bottom']),
     bottomActivityRatio: z.number().min(0).max(1),
-    wordsPerPage: z.number().int().min(1).max(8),
+    wordsPerPage: z.number().int().min(1).max(12),
   }),
   soundDesignDna: DnaDimensionScoreSchema.extend({
     hasVoiceover: z.boolean(),

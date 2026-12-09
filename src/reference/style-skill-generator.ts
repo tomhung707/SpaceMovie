@@ -79,7 +79,11 @@ export function renderStyleSkillMarkdown(
   const banner =
     dna.dataOrigin === 'self-rendered-demo-test'
       ? '> **TEST DATA NOTICE:** Generated from `self-rendered-demo-test` pipeline verification. Not an external production reference style.'
-      : '> **REFERENCE STYLE STUDY:** Original abstraction extracted from external references with IP clearance and license verification.';
+      : dna.coreDna.auditStatus === 'verified-cleared' &&
+          dna.coreDna.ipCleared &&
+          dna.coreDna.licenseAuditPassed
+        ? '> **REFERENCE STYLE STUDY (CLEARED):** Original abstraction extracted from external references with verified IP clearance and license audit.'
+        : `> **AUDIT REQUIRED (${dna.coreDna.auditStatus.toUpperCase()}):** IP/license audit has not passed for commercial production. Do NOT promote without human review.`;
 
   const p = stylePack.palette;
 
@@ -155,9 +159,11 @@ export function generateStyleSkillArtifacts(
     `# License & IP Clearance — ${options.styleId}
 
 - **Data Origin:** \`${dna.dataOrigin}\`
+- **Audit Status:** \`${dna.coreDna.auditStatus}\`
 - **IP Cleared:** \`${dna.coreDna.ipCleared}\`
 - **License Audit Passed:** \`${dna.coreDna.licenseAuditPassed}\`
 - **Output License:** \`${stylePack.license}\`
+- **Evidence Separation:** Measured (${dna.coreDna.evidenceTiers?.measured.length ?? 0}), Inferred (${dna.coreDna.evidenceTiers?.inferred.length ?? 0}), Human Approved (${dna.coreDna.evidenceTiers?.humanApproved.length ?? 0})
 - **Notes:** No third-party source code, proprietary character rigs, CC BY-NC docs, or AGPL-3.0 code were copied.
 `,
     'utf8',

@@ -11,7 +11,7 @@ import { CompiledTimelineSchema } from '../contracts/timeline.schema.ts';
 import demoBriefJson from '../projects/demo/brief.json';
 import { buildStoryboard } from './compiler/storyboard-builder.ts';
 import { compileTimeline } from './compiler/timeline-compiler.ts';
-import { Film } from './composition/Film.tsx';
+import { Film, type FilmProps } from './composition/Film.tsx';
 import { extractMotionContacts } from './visual/motions/contacts.ts';
 
 const visualRegistry = VisualRegistrySchema.parse(visualRegistryJson);
@@ -24,28 +24,60 @@ const defaultTimeline = compileTimeline(demoStoryboard, {
   audioRegistry,
 });
 
+const cinematicPlaceholderTimeline = CompiledTimelineSchema.parse({
+  ...defaultTimeline,
+  briefId: 'cinematic-placeholder',
+  width: 1920,
+  height: 1080,
+  captionMode: 'cinematic',
+  qualityProfile: 'preview',
+  showProgressBar: false,
+  showTitleBanner: false,
+});
+
+const resolveMetadata = ({ props }: { props: FilmProps }) => {
+  const validated = CompiledTimelineSchema.parse(props.timeline);
+  const masterAudioPath =
+    typeof props.masterAudioPath === 'string' ? props.masterAudioPath : undefined;
+  const qualityProfile =
+    props.qualityProfile === 'preview' || props.qualityProfile === 'final'
+      ? props.qualityProfile
+      : validated.qualityProfile;
+  return {
+    durationInFrames: validated.totalFrames,
+    fps: validated.fps,
+    width: validated.width,
+    height: validated.height,
+    props: {
+      timeline: validated,
+      masterAudioPath,
+      qualityProfile,
+      styleOverride: props.styleOverride,
+    },
+  };
+};
+
 export const Root: React.FC = () => (
-  <Composition
-    id="Demo"
-    component={Film}
-    durationInFrames={defaultTimeline.totalFrames}
-    fps={defaultTimeline.fps}
-    width={defaultTimeline.width}
-    height={defaultTimeline.height}
-    defaultProps={{ timeline: defaultTimeline }}
-    calculateMetadata={({ props }) => {
-      const validated = CompiledTimelineSchema.parse(props.timeline);
-      const masterAudioPath =
-        typeof (props as { masterAudioPath?: unknown }).masterAudioPath === 'string'
-          ? (props as { masterAudioPath?: string }).masterAudioPath
-          : undefined;
-      return {
-        durationInFrames: validated.totalFrames,
-        fps: validated.fps,
-        width: validated.width,
-        height: validated.height,
-        props: { timeline: validated, masterAudioPath },
-      };
-    }}
-  />
+  <>
+    <Composition
+      id="Demo"
+      component={Film}
+      durationInFrames={defaultTimeline.totalFrames}
+      fps={defaultTimeline.fps}
+      width={defaultTimeline.width}
+      height={defaultTimeline.height}
+      defaultProps={{ timeline: defaultTimeline }}
+      calculateMetadata={resolveMetadata}
+    />
+    <Composition
+      id="Cinematic16x9"
+      component={Film}
+      durationInFrames={cinematicPlaceholderTimeline.totalFrames}
+      fps={cinematicPlaceholderTimeline.fps}
+      width={1920}
+      height={1080}
+      defaultProps={{ timeline: cinematicPlaceholderTimeline }}
+      calculateMetadata={resolveMetadata}
+    />
+  </>
 );

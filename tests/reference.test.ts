@@ -64,6 +64,9 @@ test('Style DNA Extractor populates all 7 pillars and generates Codex/Antigravit
     targetDimension: '2d',
   });
   assert.equal(StyleDnaSchema.safeParse(dna.coreDna).success, true);
+  assert.equal(dna.coreDna.auditStatus, 'unverified');
+  assert.equal(dna.coreDna.ipCleared, false);
+  assert.equal(dna.coreDna.licenseAuditPassed, false);
   assert.equal(dna.dataOrigin, 'self-rendered-demo-test');
   for (const pillar of [
     dna.characterDna,

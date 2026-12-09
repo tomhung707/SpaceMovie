@@ -12,6 +12,7 @@ import {
   type CompiledShot,
   type CompiledTimeline,
   type ContactEvent,
+  type ContinuousAudioSpan,
   type VoSpan,
 } from '../../contracts/timeline.schema.ts';
 import type { MotionContactExtractor } from '../../contracts/visual.types.ts';
@@ -33,14 +34,26 @@ const DEFAULT_DUCKING: DuckingConfig = {
 function mergeContactEvents(
   motionContacts: ContactEvent[],
   manualEvents: Storyboard['shots'][number]['manualEvents'],
+  cinematicSfx: NonNullable<Storyboard['shots'][number]['audioCues']>['cinematicSfx'],
   durationFrames: number,
-): Array<{ type: string; localFrame: number; volume?: number; source: 'motion-contact' | 'manual-brief' }> {
+): Array<{
+  type: string;
+  localFrame: number;
+  volume?: number;
+  pan?: number;
+  distance?: number;
+  source: 'motion-contact' | 'manual-brief';
+  track?: 'foley' | 'cinematicSfx';
+}> {
   const seen = new Set<string>();
   const merged: Array<{
     type: string;
     localFrame: number;
     volume?: number;
+    pan?: number;
+    distance?: number;
     source: 'motion-contact' | 'manual-brief';
+    track?: 'foley' | 'cinematicSfx';
   }> = [];
 
   for (const ev of manualEvents) {
@@ -59,6 +72,25 @@ function mergeContactEvents(
     }
   }
 
+  for (const csfx of cinematicSfx ?? []) {
+    if (csfx.frame < 0 || csfx.frame >= durationFrames) {
+      throw new Error(`Cinematic SFX "${csfx.id}" at frame ${csfx.frame} is outside shot duration ${durationFrames}`);
+    }
+    const key = `${csfx.id}@${csfx.frame}`;
+    if (!seen.has(key)) {
+      seen.add(key);
+      merged.push({
+        type: csfx.id,
+        localFrame: csfx.frame,
+        volume: csfx.volume,
+        pan: csfx.pan,
+        distance: csfx.distance,
+        source: 'manual-brief',
+        track: 'cinematicSfx',
+      });
+    }
+  }
+
   for (const ev of motionContacts) {
     if (ev.localFrame < 0 || ev.localFrame >= durationFrames) continue;
     const key = `${ev.type}@${ev.localFrame}`;
@@ -69,12 +101,65 @@ function mergeContactEvents(
         localFrame: ev.localFrame,
         volume: ev.intensity,
         source: 'motion-contact',
+        track: 'foley',
       });
     }
   }
 
   merged.sort((a, b) => a.localFrame - b.localFrame);
   return merged;
+}
+
+function buildContinuousSpans(
+  shots: CompiledShot[],
+  track: 'ambience' | 'score',
+  assets: Map<string, { id: string }>,
+): ContinuousAudioSpan[] {
+  const spans: ContinuousAudioSpan[] = [];
+  let activeId: string | null = null;
+  let activeStart = 0;
+  let activeEnd = 0;
+  let activeChapter: string | undefined;
+
+  const flush = () => {
+    if (!activeId) return;
+    spans.push({
+      id: `${track}-${spans.length + 1}-${activeId}`,
+      assetId: activeId,
+      track,
+      ...(activeChapter ? { chapterId: activeChapter } : {}),
+      globalStartFrame: activeStart,
+      globalEndFrame: activeEnd,
+      volume: track === 'ambience' ? 0.35 : 0.42,
+      fadeInFrames: 15,
+      fadeOutFrames: 15,
+    });
+    activeId = null;
+  };
+
+  for (const shot of shots) {
+    const assetId = track === 'ambience' ? shot.audioCues?.ambience : shot.audioCues?.scoreMood;
+    if (!assetId) {
+      flush();
+      continue;
+    }
+    if (!assets.has(assetId)) {
+      throw new Error(
+        `${track === 'ambience' ? 'Ambience' : 'Score/BGM'} asset "${assetId}" missing from audio registry (shot "${shot.id}").`,
+      );
+    }
+    if (activeId === assetId) {
+      activeEnd = Math.max(activeEnd, shot.globalEndFrame);
+    } else {
+      flush();
+      activeId = assetId;
+      activeStart = shot.globalStartFrame;
+      activeEnd = shot.globalEndFrame;
+      activeChapter = shot.chapterId;
+    }
+  }
+  flush();
+  return spans;
 }
 
 /**
@@ -95,6 +180,11 @@ export function compileTimeline(
     throw new Error(`Style "${sb.style}" is missing from visual registry.`);
   }
   const sfxMap = new Map(audioRegistry.sfx.map((s) => [s.id, s]));
+  const bgMap = new Map(visualRegistry.backgrounds.map((b) => [b.id, b]));
+  const bgmMap = new Map(audioRegistry.bgm.map((b) => [b.id, b]));
+  const ambienceMap = new Map(
+    [...(audioRegistry.ambience ?? []), ...audioRegistry.bgm].map((a) => [a.id, a]),
+  );
 
   const compiledShots: CompiledShot[] = [];
   const voSpans: VoSpan[] = [];
@@ -108,6 +198,10 @@ export function compileTimeline(
     rawDurationFrames: number;
     volume: number;
     source: 'motion-contact' | 'manual-brief';
+    track?: 'foley' | 'cinematicSfx';
+    pan?: number;
+    distance?: number;
+    environment?: string;
   }> = [];
 
   let cursorFrame = 0;
@@ -130,11 +224,11 @@ export function compileTimeline(
     const globalEndFrame = globalStartFrame + shot.durationFrames;
     const shotSeed = sb.seed + i * 101;
 
-    // Validate visual asset references
     if (!visualRegistry.characters.some((c) => c.id === shot.character)) {
       throw new Error(`Character "${shot.character}" missing from visual registry`);
     }
-    if (!visualRegistry.backgrounds.some((b) => b.id === shot.background)) {
+    const bgEntry = bgMap.get(shot.background);
+    if (!bgEntry) {
       throw new Error(`Background "${shot.background}" missing from visual registry`);
     }
     if (!visualRegistry.motions.some((m) => m.id === shot.motion)) {
@@ -144,16 +238,41 @@ export function compileTimeline(
       throw new Error(`Expression "${shot.expression}" missing from visual registry`);
     }
 
+    for (const c of shot.characters ?? []) {
+      if (!visualRegistry.characters.some((ch) => ch.id === c.id)) {
+        throw new Error(`Extra character "${c.id}" missing from visual registry (shot "${shot.id}")`);
+      }
+      if (!visualRegistry.motions.some((m) => m.id === c.motion)) {
+        throw new Error(`Extra character motion "${c.motion}" missing from visual registry`);
+      }
+    }
+    for (const p of shot.props ?? []) {
+      if (!visualRegistry.props.some((pr) => pr.id === p.id)) {
+        throw new Error(`Prop "${p.id}" missing from visual registry (shot "${shot.id}")`);
+      }
+    }
+
+    const resolvedSurface = shot.audioCues?.surface ?? bgEntry.surfaceType;
     const motionContacts = contactExtractor({
       motion: shot.motion,
       durationFrames: shot.durationFrames,
       fps: sb.fps,
       seed: shotSeed,
+      ...(resolvedSurface ? { surface: resolvedSurface } : {}),
+      ...(shot.interaction
+        ? {
+            interaction: {
+              targetPropId: shot.interaction.targetPropId,
+              action: shot.interaction.action,
+            },
+          }
+        : {}),
     });
 
     const mergedEvents = mergeContactEvents(
       motionContacts,
       shot.manualEvents,
+      shot.audioCues?.cinematicSfx,
       shot.durationFrames,
     );
 
@@ -179,6 +298,10 @@ export function compileTimeline(
         rawDurationFrames,
         volume: ev.volume ?? sfxAsset.defaultVolume,
         source: ev.source,
+        track: ev.track,
+        pan: ev.pan ?? sfxAsset.spatialDefault?.pan,
+        distance: ev.distance ?? sfxAsset.spatialDefault?.distance,
+        environment: shot.background,
       });
     }
 
@@ -209,12 +332,18 @@ export function compileTimeline(
         globalStartFrame: voStart,
         globalEndFrame: voStart + voDuration,
         durationFrames: voDuration,
+        ...(shot.speakerId ? { speakerId: shot.speakerId } : {}),
+        track: shot.role === 'dialogue' ? 'dialogue' : 'narration',
       });
     }
 
     compiledShots.push({
       id: shot.id,
       index: i,
+      ...(shot.chapterId ? { chapterId: shot.chapterId } : {}),
+      ...(shot.chapterTitle ? { chapterTitle: shot.chapterTitle } : {}),
+      ...(shot.sceneId ? { sceneId: shot.sceneId } : {}),
+      ...(shot.narrativePurpose ? { narrativePurpose: shot.narrativePurpose } : {}),
       localDurationFrames: shot.durationFrames,
       globalStartFrame,
       globalEndFrame,
@@ -223,6 +352,14 @@ export function compileTimeline(
       character: shot.character,
       motion: shot.motion,
       expression: shot.expression,
+      ...(shot.characters ? { characters: shot.characters } : {}),
+      ...(shot.props ? { props: shot.props } : {}),
+      ...(shot.interaction ? { interaction: shot.interaction } : {}),
+      ...(shot.lighting ? { lighting: shot.lighting } : {}),
+      ...(shot.vfx ? { vfx: shot.vfx } : {}),
+      ...(shot.audioCues ? { audioCues: shot.audioCues } : {}),
+      ...(shot.entryState ? { entryState: shot.entryState } : {}),
+      ...(shot.exitState ? { exitState: shot.exitState } : {}),
       camera: shot.camera,
       seed: shotSeed,
       captions,
@@ -243,7 +380,20 @@ export function compileTimeline(
     durationFrames: Math.max(1, Math.min(entry.rawDurationFrames, totalFrames - entry.globalFrame)),
     volume: entry.volume,
     source: entry.source,
+    ...(entry.track ? { track: entry.track } : {}),
+    ...(entry.pan !== undefined || entry.distance !== undefined
+      ? {
+          spatial: {
+            pan: entry.pan ?? 0,
+            distance: entry.distance ?? 1,
+            ...(entry.environment ? { environment: entry.environment } : {}),
+          },
+        }
+      : {}),
   }));
+
+  const ambienceSpans = buildContinuousSpans(compiledShots, 'ambience', ambienceMap);
+  const scoreSpans = buildContinuousSpans(compiledShots, 'score', bgmMap);
 
   return CompiledTimelineSchema.parse({
     schemaVersion: '2.0',
@@ -257,9 +407,15 @@ export function compileTimeline(
     style: sb.style,
     timingSource: sb.timingSource,
     captionStyle: sb.captionStyle,
+    ...(sb.captionMode ? { captionMode: sb.captionMode } : {}),
+    ...(sb.qualityProfile ? { qualityProfile: sb.qualityProfile } : {}),
+    ...(sb.showProgressBar !== undefined ? { showProgressBar: sb.showProgressBar } : {}),
+    ...(sb.showTitleBanner !== undefined ? { showTitleBanner: sb.showTitleBanner } : {}),
     shots: compiledShots,
     voSpans,
     sfxCues,
+    ...(ambienceSpans.length > 0 ? { ambienceSpans } : {}),
+    ...(scoreSpans.length > 0 ? { scoreSpans } : {}),
     ducking,
   });
 }

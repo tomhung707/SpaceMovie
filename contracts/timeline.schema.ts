@@ -1,11 +1,25 @@
 import { z } from 'zod';
 import {
+  AudioTrackNameSchema,
   DuckingConfigSchema,
   RemotionCaptionSchema,
   SfxCueSchema,
   TimingSourceSchema,
 } from './audio.schema.ts';
-import { CaptionStyleSchema, TransitionSpecSchema } from './brief.schema.ts';
+import {
+  CameraPresetSchema,
+  CaptionModeSchema,
+  CaptionStyleSchema,
+  isSupportedResolution,
+  LightingPresetSchema,
+  QualityProfileSchema,
+  ShotAudioCuesSchema,
+  ShotCharacterPlacementSchema,
+  ShotInteractionSchema,
+  ShotPropPlacementSchema,
+  TransitionSpecSchema,
+  VfxPresetSchema,
+} from './brief.schema.ts';
 
 const nonNegInt = z.number().int().nonnegative();
 const posInt = z.number().int().positive();
@@ -33,13 +47,34 @@ export const VoSpanSchema = z.object({
   globalStartFrame: nonNegInt,
   globalEndFrame: posInt,
   durationFrames: posInt,
+  speakerId: z.string().min(1).optional(),
+  track: AudioTrackNameSchema.optional(),
 });
 
 export type VoSpan = z.infer<typeof VoSpanSchema>;
 
+export const ContinuousAudioSpanSchema = z.object({
+  id: z.string().min(1),
+  assetId: z.string().min(1),
+  track: z.enum(['ambience', 'score']),
+  chapterId: z.string().min(1).optional(),
+  mood: z.string().min(1).optional(),
+  globalStartFrame: nonNegInt,
+  globalEndFrame: posInt,
+  volume: z.number().min(0).max(1).default(0.45),
+  fadeInFrames: nonNegInt.default(15),
+  fadeOutFrames: nonNegInt.default(15),
+});
+
+export type ContinuousAudioSpan = z.infer<typeof ContinuousAudioSpanSchema>;
+
 export const CompiledShotSchema = z.object({
   id: z.string().min(1),
   index: nonNegInt,
+  chapterId: z.string().min(1).optional(),
+  chapterTitle: z.string().min(1).optional(),
+  sceneId: z.string().min(1).optional(),
+  narrativePurpose: z.string().min(1).optional(),
   localDurationFrames: posInt,
   globalStartFrame: nonNegInt,
   globalEndFrame: posInt,
@@ -48,7 +83,15 @@ export const CompiledShotSchema = z.object({
   character: z.string().min(1),
   motion: z.string().min(1),
   expression: z.string().min(1),
-  camera: z.enum(['static', 'push', 'pull', 'pan-left', 'pan-right']),
+  characters: z.array(ShotCharacterPlacementSchema).optional(),
+  props: z.array(ShotPropPlacementSchema).optional(),
+  interaction: ShotInteractionSchema.optional(),
+  lighting: LightingPresetSchema.optional(),
+  vfx: z.array(VfxPresetSchema).optional(),
+  audioCues: ShotAudioCuesSchema.optional(),
+  entryState: z.string().min(1).optional(),
+  exitState: z.string().min(1).optional(),
+  camera: CameraPresetSchema,
   seed: z.number().int(),
   captions: z.array(CompiledCaptionTokenSchema),
   contactEvents: z.array(ContactEventSchema),
@@ -61,20 +104,34 @@ export const CompiledTimelineSchema = z
     schemaVersion: z.literal('2.0'),
     briefId: z.string().min(1),
     title: z.string().min(1),
-    width: z.literal(1080),
-    height: z.literal(1920),
+    width: z.union([z.literal(1080), z.literal(1920)]),
+    height: z.union([z.literal(1920), z.literal(1080)]),
     fps: z.literal(30),
     totalFrames: posInt,
     totalDurationMs: posInt,
     style: z.string().min(1),
     timingSource: TimingSourceSchema,
     captionStyle: CaptionStyleSchema,
+    captionMode: CaptionModeSchema.optional(),
+    qualityProfile: QualityProfileSchema.optional(),
+    showProgressBar: z.boolean().optional(),
+    showTitleBanner: z.boolean().optional(),
     shots: z.array(CompiledShotSchema).min(1),
     voSpans: z.array(VoSpanSchema),
     sfxCues: z.array(SfxCueSchema),
+    ambienceSpans: z.array(ContinuousAudioSpanSchema).optional(),
+    scoreSpans: z.array(ContinuousAudioSpanSchema).optional(),
     ducking: DuckingConfigSchema,
   })
   .superRefine((tl, ctx) => {
+    if (!isSupportedResolution(tl.width, tl.height)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['width'],
+        message: `Unsupported resolution ${tl.width}x${tl.height}.`,
+      });
+    }
+
     const shotMap = new Map<string, CompiledShot>();
     for (const [i, shot] of tl.shots.entries()) {
       if (shotMap.has(shot.id)) {
@@ -196,6 +253,16 @@ export const CompiledTimelineSchema = z
           code: 'custom',
           path: ['sfxCues', i],
           message: 'SFX cue local/global frame bounds invalid',
+        });
+      }
+    }
+
+    for (const [i, span] of [...(tl.ambienceSpans ?? []), ...(tl.scoreSpans ?? [])].entries()) {
+      if (span.globalEndFrame > tl.totalFrames || span.globalEndFrame <= span.globalStartFrame) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['ambienceSpans', i],
+          message: 'Continuous audio span outside timeline bounds',
         });
       }
     }

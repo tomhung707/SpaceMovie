@@ -6,9 +6,11 @@ import {
   AudioRegistrySchema,
   VisualRegistrySchema,
 } from '../../contracts/registry.schema.ts';
+import type { QualityProfile } from '../../contracts/brief.schema.ts';
 import type { StylePack } from '../../contracts/style.schema.ts';
 import type { CompiledTimeline } from '../../contracts/timeline.schema.ts';
 import { activeShotFromTimeline } from '../compiler/timeline-compiler.ts';
+import { Hd2dStage } from '../visual/hd2d/Hd2dStage.tsx';
 import { getStylePack } from '../visual/styles/index.ts';
 import { VisualStage } from '../visual/VisualStage.tsx';
 import { AudioTrackLayer } from './AudioTrackLayer.tsx';
@@ -21,17 +23,29 @@ export type FilmProps = {
   timeline: CompiledTimeline;
   styleOverride?: StylePack;
   masterAudioPath?: string;
+  qualityProfile?: QualityProfile;
 };
 
 export const Film: React.FC<FilmProps> = ({
   timeline,
   styleOverride,
   masterAudioPath,
+  qualityProfile,
 }) => {
   const frame = useCurrentFrame();
   const { shot, localFrame } = activeShotFromTimeline(timeline, frame);
   const stylePack = styleOverride ?? getStylePack(timeline.style);
   const { ink, accent, muted, paper } = stylePack.palette;
+
+  const isHd2d =
+    stylePack.dimension === 'hd-2d' ||
+    stylePack.renderer === 'hd2d-three' ||
+    stylePack.renderer === 'hd2d-25d';
+  const resolvedQuality: QualityProfile = qualityProfile ?? timeline.qualityProfile ?? 'final';
+  const resolvedCaptionMode =
+    timeline.captionMode ?? (timeline.width === 1920 ? 'cinematic' : 'karaoke');
+  const showProgressBar = timeline.showProgressBar ?? !isHd2d;
+  const showTitleBanner = timeline.showTitleBanner ?? !isHd2d;
 
   const progressPct = ((frame + 1) / Math.max(1, timeline.totalFrames)) * 100;
 
@@ -51,7 +65,7 @@ export const Film: React.FC<FilmProps> = ({
     ? (frame - shot.globalStartFrame + 1) / (overlapFrames + 1)
     : 1;
 
-  const renderIncomingShot = () => {
+  const renderSvgIncomingShot = () => {
     const stage = (
       <VisualStage
         shot={shot}
@@ -66,14 +80,14 @@ export const Film: React.FC<FilmProps> = ({
       return <g opacity={transT}>{stage}</g>;
     }
     if (shot.transitionIn.type === 'slide') {
-      return <g transform={`translate(${(1 - transT) * 1080} 0)`}>{stage}</g>;
+      return <g transform={`translate(${(1 - transT) * timeline.width} 0)`}>{stage}</g>;
     }
     if (shot.transitionIn.type === 'wipe') {
       return (
         <>
           <defs>
             <clipPath id="shot-wipe-clip">
-              <rect x="0" y="0" width={1080 * transT} height="1920" />
+              <rect x="0" y="0" width={timeline.width * transT} height={timeline.height} />
             </clipPath>
           </defs>
           <g clipPath="url(#shot-wipe-clip)">{stage}</g>
@@ -81,6 +95,50 @@ export const Film: React.FC<FilmProps> = ({
       );
     }
     return stage;
+  };
+
+  const renderHd2dStages = () => {
+    const incomingStyle: React.CSSProperties = !inTransition
+      ? {}
+      : shot.transitionIn.type === 'fade'
+        ? { opacity: transT }
+        : shot.transitionIn.type === 'slide'
+          ? { transform: `translateX(${(1 - transT) * timeline.width}px)` }
+          : shot.transitionIn.type === 'wipe'
+            ? { clipPath: `inset(0 ${(1 - transT) * 100}% 0 0)` }
+            : {};
+
+    return (
+      <>
+        {prevShot && (
+          <AbsoluteFill>
+            <Hd2dStage
+              shot={prevShot}
+              localFrame={prevLocalFrame}
+              fps={timeline.fps}
+              width={timeline.width}
+              height={timeline.height}
+              stylePack={stylePack}
+              visualRegistry={visualRegistry}
+              qualityProfile={resolvedQuality}
+            />
+          </AbsoluteFill>
+        )}
+        <AbsoluteFill style={incomingStyle}>
+          <Hd2dStage
+            shot={shot}
+            localFrame={localFrame}
+            fps={timeline.fps}
+            width={timeline.width}
+            height={timeline.height}
+            stylePack={stylePack}
+            visualRegistry={visualRegistry}
+            qualityProfile={resolvedQuality}
+            transitionOpacity={inTransition ? transT : 1}
+          />
+        </AbsoluteFill>
+      </>
+    );
   };
 
   return (
@@ -95,62 +153,79 @@ export const Film: React.FC<FilmProps> = ({
           audioRegistry={audioRegistry}
         />
       )}
-      <svg viewBox="0 0 1080 1920" width="100%" height="100%">
-        {prevShot && (
-          <VisualStage
-            shot={prevShot}
-            localFrame={prevLocalFrame}
-            fps={timeline.fps}
-            stylePack={stylePack}
-            visualRegistry={visualRegistry}
-          />
-        )}
-        {renderIncomingShot()}
-        <text
-          x="540"
-          y="185"
-          textAnchor="middle"
-          fill={ink}
-          fontSize="35"
-          fontFamily="Arial"
-          fontWeight="bold"
-          letterSpacing="6"
-        >
-          {timeline.title}
-        </text>
-        <path
-          d="M370 220H710"
-          stroke={accent}
-          strokeWidth="8"
-          strokeLinecap="round"
-        />
-      </svg>
+
+      {isHd2d ? (
+        renderHd2dStages()
+      ) : (
+        <svg viewBox={`0 0 ${timeline.width} ${timeline.height}`} width="100%" height="100%">
+          {prevShot && (
+            <VisualStage
+              shot={prevShot}
+              localFrame={prevLocalFrame}
+              fps={timeline.fps}
+              stylePack={stylePack}
+              visualRegistry={visualRegistry}
+            />
+          )}
+          {renderSvgIncomingShot()}
+          {showTitleBanner && (
+            <>
+              <text
+                x={timeline.width / 2}
+                y="185"
+                textAnchor="middle"
+                fill={ink}
+                fontSize="35"
+                fontFamily="Arial"
+                fontWeight="bold"
+                letterSpacing="6"
+              >
+                {timeline.title}
+              </text>
+              <path
+                d={`M${timeline.width / 2 - 170} 220H${timeline.width / 2 + 170}`}
+                stroke={accent}
+                strokeWidth="8"
+                strokeLinecap="round"
+              />
+            </>
+          )}
+        </svg>
+      )}
+
       <CaptionLayer
         captions={shot.captions}
         localFrame={localFrame}
         fps={timeline.fps}
         style={timeline.captionStyle}
+        mode={resolvedCaptionMode}
+        chapterTitle={shot.chapterTitle}
+        width={timeline.width}
+        height={timeline.height}
       />
-      <div
-        style={{
-          position: 'absolute',
-          bottom: 135,
-          left: 95,
-          right: 95,
-          height: 9,
-          borderRadius: 8,
-          background: muted,
-        }}
-      >
+
+      {showProgressBar && (
         <div
           style={{
-            width: `${progressPct}%`,
+            position: 'absolute',
+            bottom: 135,
+            left: 95,
+            right: 95,
             height: 9,
             borderRadius: 8,
-            background: accent,
+            background: muted,
           }}
-        />
-      </div>
+        >
+          <div
+            style={{
+              width: `${progressPct}%`,
+              height: 9,
+              borderRadius: 8,
+              background: accent,
+            }}
+          />
+        </div>
+      )}
     </AbsoluteFill>
   );
 };

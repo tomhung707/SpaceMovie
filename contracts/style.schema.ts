@@ -1,8 +1,46 @@
 import { z } from 'zod';
 import { AssetMetadataSchema, HexColorSchema } from './registry.schema.ts';
 
-export const StyleDimensionSchema = z.enum(['2d', '2.5d']);
+export const StyleDimensionSchema = z.enum(['2d', '2.5d', 'hd-2d']);
 export type StyleDimension = z.infer<typeof StyleDimensionSchema>;
+
+export const StyleRendererSchema = z.enum(['svg', 'hd2d-three', 'hd2d-25d']);
+export type StyleRenderer = z.infer<typeof StyleRendererSchema>;
+
+export const Hd2dProfileOverridesSchema = z.object({
+  pixelScale: z.number().min(0.25).max(2).default(1),
+  shadowMapSize: z.number().int().min(256).max(4096).default(1024),
+  bloomIntensity: z.number().min(0).max(3).default(0.35),
+  dofSamples: z.number().int().min(0).max(32).default(0),
+  fogParticles: z.number().int().min(0).max(500).default(40),
+});
+
+export const Hd2dStyleConfigSchema = z.object({
+  pixelDensity: z.number().int().min(8).max(128).default(32),
+  cameraFovDeg: z.number().min(20).max(75).default(38),
+  cameraPitchDeg: z.number().min(5).max(60).default(24),
+  tiltShiftAmount: z.number().min(0).max(1).default(0.35),
+  vignetteIntensity: z.number().min(0).max(1).default(0.4),
+  fogDensity: z.number().min(0).max(1).default(0.35),
+  bloomEnabled: z.boolean().default(true),
+  shadowsEnabled: z.boolean().default(true),
+  previewProfile: Hd2dProfileOverridesSchema.default({
+    pixelScale: 0.75,
+    shadowMapSize: 512,
+    bloomIntensity: 0.25,
+    dofSamples: 0,
+    fogParticles: 24,
+  }),
+  finalProfile: Hd2dProfileOverridesSchema.default({
+    pixelScale: 1,
+    shadowMapSize: 2048,
+    bloomIntensity: 0.4,
+    dofSamples: 8,
+    fogParticles: 72,
+  }),
+});
+
+export type Hd2dStyleConfig = z.infer<typeof Hd2dStyleConfigSchema>;
 
 export const SvgFilterSpecSchema = z.object({
   paperGrain: z
@@ -41,6 +79,7 @@ export type SvgFilterSpec = z.infer<typeof SvgFilterSpecSchema>;
 export const StylePackSchema = AssetMetadataSchema.extend({
   name: z.string().min(1),
   dimension: StyleDimensionSchema,
+  renderer: StyleRendererSchema.optional(),
   description: z.string().min(1),
   palette: z.object({
     ink: HexColorSchema,
@@ -57,6 +96,7 @@ export const StylePackSchema = AssetMetadataSchema.extend({
     wobbleAmount: z.number().min(0).max(10).default(0),
   }),
   svgFilters: SvgFilterSpecSchema,
+  hd2d: Hd2dStyleConfigSchema.optional(),
   captionDefaults: z.object({
     fontFamily: z.string().min(1),
     fontSize: z.number().min(30).max(100),
