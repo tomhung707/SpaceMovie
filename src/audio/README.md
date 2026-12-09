@@ -27,3 +27,25 @@ The timeline compiler looks up contact types by SFX asset ID. `walk` emits `foot
 For the Remotion preview, pass `--props` a JSON object containing the compiled timeline under its `timeline` key. The render log should report the frame count from that timeline. To preview the mastered audio, mux the WAV into the rendered video and run `scripts/audio/loudness.ts` on the resulting MP4.
 
 See [BENCHMARK.md](../../scripts/audio/BENCHMARK.md) for hardware, commands and measured results.
+
+## Phase 6B sound library
+
+Use `libraryGroup` and `tags` in [audio.registry.json](../../assets/audio.registry.json) to discover a sound, then use its ID in the brief. Motion contacts select a surface from `audioCues.surface`. Use `audioCues.ambience` for registered beds and `audioCues.cinematicSfx` for timed props or fantasy cues. The latter takes `id` and a shot-local `frame`, with optional `pan`, `distance` and `volume`.
+
+The cinematic CLI reads `variantIds` and `reverbPreset` from the registry. Presets for one-shots are `dry`, `wood-room`, `stone-hall` and `forest`. An explicitly prepared compiled timeline can override one cue via `spatial.environment` values such as `reverb:dry`. Use the asset-level preset for normal brief authoring.
+
+To materialize the Phase 6B WAVs on a new checkout, use Python with NumPy and SciPy, plus FFmpeg on `PATH`. The registry contains the source URLs and byte hashes for the nine source OGG files. Place them under `out/phase6b/sources/` or pass a local source directory using `--source-dir`.
+
+```powershell
+$registry = Get-Content assets/audio.registry.json -Raw -Encoding UTF8 | ConvertFrom-Json
+New-Item -ItemType Directory -Force out/phase6b/sources | Out-Null
+foreach ($sound in ($registry.sfx | Where-Object sourceFile)) {
+    curl.exe -fLsS --retry 2 -o "out/phase6b/sources/$($sound.sourceFile)" $sound.sourceDownloadUrl
+    if ($LASTEXITCODE -ne 0) { throw "Download failed for $($sound.id)" }
+}
+python scripts/audio/sound_library.py build
+python scripts/audio/sound_library.py audit
+node scripts/audio/benchmark-sound-library.ts
+```
+
+The build verifies source SHA-256, writes the new sounds to ignored `public/audio/phase6b/`, and checks for identical decoded PCM across the catalogue before publishing staged files. New registry durations round up from the measured sample count. The audit saves per-asset format, size, credit and PCM hashes to `out/phase6b/library-audit.json`. The cinematic mixer reports missing optional takes and continues with the available family members. An explicit cue for a new sound requires its WAV. The [sound-design skill](skills/sound-design/SKILL.md) records the authoring workflow.

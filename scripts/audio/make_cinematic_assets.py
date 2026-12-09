@@ -346,15 +346,19 @@ def score(bpm, mood, instrument, pads, melody):
     return sound
 
 
+def seal_loop(audio):
+    # Both endpoints meet at the same sample. A 1 ms raised-cosine splice
+    # preserves the local ambience level across the join.
+    span = RATE // 1000
+    weight = (0.5 - 0.5 * np.cos(np.linspace(0, np.pi, span)))[:, None]
+    midpoint = (audio[0] + audio[-1]) / 2
+    audio[:span] = midpoint + (audio[:span] - midpoint) * weight
+    audio[-span:] = midpoint + (audio[-span:] - midpoint) * weight[::-1]
+
+
 def write_wav(relative, audio, peak, loop=False):
     if loop:
-        # Both endpoints meet at the same sample with zero slope. A 1 ms
-        # raised-cosine splice preserves the local bed level across the join.
-        span = RATE // 1000
-        weight = (0.5 - 0.5 * np.cos(np.linspace(0, np.pi, span)))[:, None]
-        midpoint = (audio[0] + audio[-1]) / 2
-        audio[:span] = midpoint + (audio[:span] - midpoint) * weight
-        audio[-span:] = midpoint + (audio[-span:] - midpoint) * weight[::-1]
+        seal_loop(audio)
     pcm = np.rint(audio * (peak * 32767 / np.max(np.abs(audio)))).astype("<i2")
     destination = ROOT / "public" / relative
     destination.parent.mkdir(parents=True, exist_ok=True)
@@ -410,9 +414,10 @@ def main():
     if args.update_registry:
         registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
         for group, additions in entries.items():
-            ids = {entry["id"] for entry in additions}
-            existing = [entry for entry in registry.get(group, []) if entry["id"] not in ids]
-            registry[group] = existing + additions
+            updates = {entry["id"]: entry for entry in additions}
+            registry[group] = [
+                {**entry, **updates.pop(entry["id"], {})} for entry in registry.get(group, [])
+            ] + list(updates.values())
         REGISTRY.write_text(json.dumps(registry, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     for group, additions in entries.items():
         for asset in additions:

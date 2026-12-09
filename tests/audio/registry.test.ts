@@ -17,13 +17,34 @@ test('registered contact sounds cover all motions and have measured WAV duration
       assert.ok(motion.compatibleRigs?.every((id) => asset.compatibleRigs?.includes(id)));
     }
   }
+  const phase6bBuilt = fs.existsSync('public/audio/phase6b');
   for (const asset of audio.sfx) {
+    if (asset.path.startsWith('audio/phase6b/') && !phase6bBuilt) continue;
     const wav = fs.readFileSync(asset.preview);
     assert.equal(wav.toString('ascii', 0, 4), 'RIFF');
     assert.equal(wav.toString('ascii', 36, 40), 'data');
     assert.equal(Math.ceil(wav.readUInt32LE(40) * 1000 / wav.readUInt32LE(28)), asset.durationMs);
   }
   assert.ok(audio.voices.some((voice) => voice.id === DEFAULT_VOICE));
+});
+
+test('the semantic sound catalogue identifies every file and documents source rights', () => {
+  const { sfx, bgm, ambience } = JSON.parse(fs.readFileSync('assets/audio.registry.json', 'utf8'));
+  const catalogue: Array<{
+    id: string; path: string; libraryGroup: string; tags: string[];
+    author: string; attribution: string; license: string; source: string;
+    sourceFile?: string; sourceSha256?: string; sourceDownloadUrl?: string; licenseUrl?: string;
+  }> = [...sfx, ...bgm, ...ambience];
+  assert.equal(new Set(catalogue.map(({ id }) => id)).size, catalogue.length);
+  assert.equal(new Set(catalogue.map(({ path }) => path)).size, catalogue.length);
+  for (const entry of catalogue) {
+    assert.ok(entry.libraryGroup && entry.tags?.length && entry.author && entry.attribution, entry.id);
+    if (entry.sourceFile) {
+      assert.ok(entry.license && entry.licenseUrl?.startsWith('https://'), entry.id);
+      assert.match(entry.sourceSha256 ?? '', /^[0-9a-f]{64}$/);
+      assert.ok(entry.source.startsWith('https://') && entry.sourceDownloadUrl?.startsWith('https://'));
+    }
+  }
 });
 
 test('calm-pulse-bgm is registered with a matching stereo PCM WAV', () => {

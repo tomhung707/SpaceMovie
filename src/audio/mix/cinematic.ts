@@ -1,8 +1,9 @@
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import type { AudioTrackName, SpatialHint } from '../../../contracts/audio.schema.ts';
-import type { AudioRegistry } from '../../../contracts/registry.schema.ts';
 import type { CompiledTimeline, ContinuousAudioSpan } from '../../../contracts/timeline.schema.ts';
 import { computeDuckingGain } from './ducking.ts';
+import { reverbPresets, resolveReverbPreset, type CinematicAudioRegistry, type ReverbPreset } from './sound-library.ts';
 
 export const cinematicTracks = ['narration', 'dialogue', 'foley', 'ambience', 'score', 'cinematicSfx'] as const;
 export const voiceTracks = new Set<AudioTrackName>(['narration', 'dialogue']);
@@ -18,6 +19,7 @@ export type MixClip = {
   fadeIn?: number;
   fadeOut?: number;
   spatial?: Pick<SpatialHint, 'pan' | 'distance'>;
+  reverb?: { preset: ReverbPreset; dryLength: number };
 };
 
 export function publicAudioPath(publicDir: string, relative: string) {
@@ -45,7 +47,7 @@ function continuity(spans: ContinuousAudioSpan[]) {
   return merged;
 }
 
-export function buildCinematicPlan(timeline: CompiledTimeline, registry: AudioRegistry, publicDir: string) {
+export function buildCinematicPlan(timeline: CompiledTimeline, registry: CinematicAudioRegistry, publicDir: string) {
   const samplesPerFrame = masterSampleRate / timeline.fps;
   const totalSamples = timeline.totalFrames * samplesPerFrame;
   const samples = (frames: number) => frames * samplesPerFrame;
@@ -54,6 +56,7 @@ export function buildCinematicPlan(timeline: CompiledTimeline, registry: AudioRe
   };
   const shots = new Map(timeline.shots.map((shot) => [shot.id, shot]));
   const effects = new Map(registry.sfx.map((asset) => [asset.id, asset]));
+  const nextTake = new Map<string, number>();
   const loops = new Set<string>();
 
   for (const vo of timeline.voSpans) {
@@ -68,24 +71,40 @@ export function buildCinematicPlan(timeline: CompiledTimeline, registry: AudioRe
     const isContact = cue.source === 'motion-contact';
     const shot = shots.get(cue.shotId);
     const surface = shot?.audioCues?.surface;
-    const variant = isContact && cue.sfxAssetId === 'footstep' && surface
+    const surfaceAsset = isContact && cue.sfxAssetId === 'footstep' && surface
       ? effects.get('footstep-' + surface)
       : undefined;
-    const asset = variant ?? effects.get(cue.sfxAssetId);
-    if (!asset) throw new Error('Unregistered SFX: ' + cue.sfxAssetId);
+    const family = surfaceAsset ?? effects.get(cue.sfxAssetId);
+    if (!family) throw new Error('Unregistered SFX: ' + cue.sfxAssetId);
     if (isContact && !shot?.contactEvents.some((contact) => contact.type === cue.type && contact.localFrame === cue.localFrame)) {
       throw new Error(`Motion SFX ${cue.id} has no matching shot contact`);
     }
-    const track = isContact ? 'foley' : cue.track ?? (asset.category === 'foley' ? 'foley' : 'cinematicSfx');
+    let asset = family;
+    if (family.variantIds?.length) {
+      const key = JSON.stringify([timeline.briefId, cue.shotId, shot?.seed ?? 0, family.id]);
+      const count = 1 + family.variantIds.length;
+      const index = nextTake.get(key) ?? createHash('sha256').update(key).digest().readUInt32LE() % count;
+      const takeId = index === 0 ? family.id : family.variantIds[index - 1];
+      const take = effects.get(takeId);
+      if (!take) throw new Error('Unregistered SFX variant: ' + takeId);
+      asset = take;
+      nextTake.set(key, (index + 1) % count);
+    }
+    const track = isContact ? 'foley' : cue.track ?? (family.category === 'foley' ? 'foley' : 'cinematicSfx');
     const start = samples(cue.globalFrame);
-    const length = variant ? Math.ceil(variant.durationMs * masterSampleRate / 1_000) : samples(cue.durationFrames);
-    const end = Math.min(totalSamples, start + length);
+    const assetLength = Math.ceil(asset.durationMs * masterSampleRate / 1_000);
+    const length = asset.id === cue.sfxAssetId ? samples(cue.durationFrames) : assetLength;
+    const preset = resolveReverbPreset(cue.spatial?.environment, asset.reverbPreset ?? family.reverbPreset);
+    const dryLength = Math.min(totalSamples - start, preset ? Math.min(length, assetLength) : length);
+    const tail = preset ? (reverbPresets[preset].delays.at(-1) ?? 0) * masterSampleRate / 1_000 : 0;
+    const end = Math.min(totalSamples, start + dryLength + tail);
     tracks[track].push({
       filename: publicAudioPath(publicDir, asset.path),
       start, end,
       gain: cue.volume,
-      fadeOut: Math.min(144, end - start),
-      spatial: cue.spatial ?? asset.spatialDefault,
+      fadeOut: Math.min(144, dryLength),
+      spatial: cue.spatial ?? asset.spatialDefault ?? family.spatialDefault,
+      ...(preset ? { reverb: { preset, dryLength } } : {}),
     });
   }
 
@@ -136,10 +155,11 @@ export function buildTrackGraph(clips: MixClip[], start: number, end: number) {
     if (clip.loop) inputs.push('-stream_loop', '-1');
     inputs.push('-i', clip.filename);
     const length = clip.end - clip.start;
+    const dryLength = clip.reverb?.dryLength ?? length;
     const sourceStart = clip.sourceStart ?? 0;
     const chain = [
       `aformat=sample_fmts=fltp:sample_rates=${masterSampleRate}:channel_layouts=stereo`,
-      `atrim=start_sample=${sourceStart}:end_sample=${sourceStart + length}`,
+      `atrim=start_sample=${sourceStart}:end_sample=${sourceStart + dryLength}`,
       'asetpts=PTS-STARTPTS',
     ];
     let gain = clip.gain;
@@ -153,7 +173,11 @@ export function buildTrackGraph(clips: MixClip[], start: number, end: number) {
     }
     if (gain !== 1) chain.push(`volume=${gain}`);
     if (clip.fadeIn) chain.push(`afade=t=in:ss=0:ns=${clip.fadeIn}:curve=qsin`);
-    if (clip.fadeOut) chain.push(`afade=t=out:ss=${length - clip.fadeOut}:ns=${clip.fadeOut}:curve=qsin`);
+    if (clip.fadeOut) chain.push(`afade=t=out:ss=${dryLength - clip.fadeOut}:ns=${clip.fadeOut}:curve=qsin`);
+    if (clip.reverb) {
+      const { delays, decay } = reverbPresets[clip.reverb.preset];
+      chain.push(`aecho=1:1:${delays.join('|')}:${decay.join('|')}`, `atrim=end_sample=${length}`);
+    }
     if (clip.start > start) chain.push(`adelay=${clip.start - start}S:all=1`);
     const label = `[clip${i}]`;
     filters.push(`[${i + 1}:a]${chain.join(',')}${label}`);

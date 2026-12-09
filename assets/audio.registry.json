@@ -14,6 +14,13 @@
       "compatibleRigs": [
         "stickman-v1",
         "hd2d-sprite-v1"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio).",
+      "libraryGroup": "Foley",
+      "tags": [
+        "footstep",
+        "generic"
       ]
     },
     {
@@ -29,6 +36,14 @@
       "compatibleRigs": [
         "stickman-v1",
         "hd2d-sprite-v1"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio).",
+      "libraryGroup": "Cinematic",
+      "tags": [
+        "sting",
+        "success",
+        "shorts"
       ]
     },
     {
@@ -49,6 +64,17 @@
       "compatibleRigs": [
         "stickman-v1",
         "hd2d-sprite-v1"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio).",
+      "libraryGroup": "Foley",
+      "tags": [
+        "footstep",
+        "dirt"
+      ],
+      "variantIds": [
+        "footstep-dirt-02",
+        "footstep-dirt-03"
       ]
     },
     {
@@ -69,6 +95,17 @@
       "compatibleRigs": [
         "stickman-v1",
         "hd2d-sprite-v1"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio).",
+      "libraryGroup": "Foley",
+      "tags": [
+        "footstep",
+        "wood"
+      ],
+      "variantIds": [
+        "footstep-wood-02",
+        "footstep-wood-03"
       ]
     },
     {
@@ -89,6 +126,17 @@
       "compatibleRigs": [
         "stickman-v1",
         "hd2d-sprite-v1"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio).",
+      "libraryGroup": "Foley",
+      "tags": [
+        "footstep",
+        "grass"
+      ],
+      "variantIds": [
+        "footstep-grass-02",
+        "footstep-grass-03"
       ]
     },
     {
@@ -109,6 +157,17 @@
       "compatibleRigs": [
         "stickman-v1",
         "hd2d-sprite-v1"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio).",
+      "libraryGroup": "Foley",
+      "tags": [
+        "footstep",
+        "stone"
+      ],
+      "variantIds": [
+        "footstep-stone-02",
+        "footstep-stone-03"
       ]
     },
     {
@@ -128,6 +187,14 @@
       "compatibleRigs": [
         "stickman-v1",
         "hd2d-sprite-v1"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio).",
+      "libraryGroup": "Props",
+      "tags": [
+        "door",
+        "open",
+        "wood"
       ]
     },
     {
@@ -147,6 +214,14 @@
       "compatibleRigs": [
         "stickman-v1",
         "hd2d-sprite-v1"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio).",
+      "libraryGroup": "Foley",
+      "tags": [
+        "cloth",
+        "movement",
+        "leather"
       ]
     },
     {
@@ -166,6 +241,14 @@
       "compatibleRigs": [
         "stickman-v1",
         "hd2d-sprite-v1"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio).",
+      "libraryGroup": "Foley",
+      "tags": [
+        "pickup",
+        "object",
+        "contact"
       ]
     },
     {
@@ -185,6 +268,14 @@
       "compatibleRigs": [
         "stickman-v1",
         "hd2d-sprite-v1"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio).",
+      "libraryGroup": "Foley",
+      "tags": [
+        "place",
+        "object",
+        "contact"
       ]
     },
     {
@@ -204,6 +295,14 @@
       "compatibleRigs": [
         "stickman-v1",
         "hd2d-sprite-v1"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio).",
+      "libraryGroup": "Ambience",
+      "tags": [
+        "wind",
+        "gust",
+        "outdoors"
       ]
     },
     {
@@ -223,6 +322,14 @@
       "compatibleRigs": [
         "stickman-v1",
         "hd2d-sprite-v1"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio).",
+      "libraryGroup": "Ambience",
+      "tags": [
+        "rain",
+        "weather",
+        "one-shot"
       ]
     },
     {
@@ -242,6 +349,14 @@
       "compatibleRigs": [
         "stickman-v1",
         "hd2d-sprite-v1"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio).",
+      "libraryGroup": "Ambience",
+      "tags": [
+        "fire",
+        "crackle",
+        "one-shot"
       ]
     },
     {
@@ -261,6 +376,14 @@
       "compatibleRigs": [
         "stickman-v1",
         "hd2d-sprite-v1"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio).",
+      "libraryGroup": "Ambience",
+      "tags": [
+        "night",
+        "insects",
+        "one-shot"
       ]
     },
     {
@@ -280,6 +403,14 @@
       "compatibleRigs": [
         "stickman-v1",
         "hd2d-sprite-v1"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio).",
+      "libraryGroup": "Ambience",
+      "tags": [
+        "storm",
+        "thunder",
+        "one-shot"
       ]
     },
     {
@@ -299,6 +430,13 @@
       "compatibleRigs": [
         "stickman-v1",
         "hd2d-sprite-v1"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio).",
+      "libraryGroup": "Cinematic",
+      "tags": [
+        "reveal",
+        "sting"
       ]
     },
     {
@@ -318,6 +456,13 @@
       "compatibleRigs": [
         "stickman-v1",
         "hd2d-sprite-v1"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio).",
+      "libraryGroup": "Cinematic",
+      "tags": [
+        "tension",
+        "drone"
       ]
     },
     {
@@ -337,7 +482,464 @@
       "compatibleRigs": [
         "stickman-v1",
         "hd2d-sprite-v1"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio).",
+      "libraryGroup": "Cinematic",
+      "tags": [
+        "hit",
+        "sub",
+        "impact"
       ]
+    },
+    {
+      "id": "footstep-dirt-02",
+      "path": "audio/phase6b/footstep-dirt-02.wav",
+      "durationMs": 270,
+      "category": "foley",
+      "defaultVolume": 0.63,
+      "surface": "dirt",
+      "version": "1.0.0",
+      "source": "scripts/audio/sound_library.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/audio/phase6b/footstep-dirt-02.wav",
+      "compatibleRigs": [
+        "stickman-v1",
+        "hd2d-sprite-v1"
+      ],
+      "libraryGroup": "Foley",
+      "tags": [
+        "footstep",
+        "dirt",
+        "take"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio)."
+    },
+    {
+      "id": "footstep-dirt-03",
+      "path": "audio/phase6b/footstep-dirt-03.wav",
+      "durationMs": 270,
+      "category": "foley",
+      "defaultVolume": 0.63,
+      "surface": "dirt",
+      "version": "1.0.0",
+      "source": "scripts/audio/sound_library.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/audio/phase6b/footstep-dirt-03.wav",
+      "compatibleRigs": [
+        "stickman-v1",
+        "hd2d-sprite-v1"
+      ],
+      "libraryGroup": "Foley",
+      "tags": [
+        "footstep",
+        "dirt",
+        "take"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio)."
+    },
+    {
+      "id": "footstep-grass-02",
+      "path": "audio/phase6b/footstep-grass-02.wav",
+      "durationMs": 775,
+      "category": "foley",
+      "defaultVolume": 0.63,
+      "surface": "grass",
+      "version": "1.0.0",
+      "source": "https://kenney.nl/assets/impact-sounds",
+      "license": "CC0-1.0",
+      "preview": "public/audio/phase6b/footstep-grass-02.wav",
+      "compatibleRigs": [
+        "stickman-v1",
+        "hd2d-sprite-v1"
+      ],
+      "libraryGroup": "Foley",
+      "tags": [
+        "footstep",
+        "grass",
+        "take"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Kenney",
+      "attribution": "footstep_grass_000.ogg by Kenney (impact-sounds), CC0 1.0; 48 kHz stereo PCM and peak normalized.",
+      "sourceFile": "footstep_grass_000.ogg",
+      "sourceDownloadUrl": "https://cc0-sounds.exi.software/sounds/kenney_impactsounds/Audio/footstep_grass_000.ogg",
+      "sourceSha256": "9d49497777405d78d7cf7f2888e28277f3a23192300cfd1d79d54876b20f479f"
+    },
+    {
+      "id": "footstep-grass-03",
+      "path": "audio/phase6b/footstep-grass-03.wav",
+      "durationMs": 690,
+      "category": "foley",
+      "defaultVolume": 0.63,
+      "surface": "grass",
+      "version": "1.0.0",
+      "source": "https://kenney.nl/assets/impact-sounds",
+      "license": "CC0-1.0",
+      "preview": "public/audio/phase6b/footstep-grass-03.wav",
+      "compatibleRigs": [
+        "stickman-v1",
+        "hd2d-sprite-v1"
+      ],
+      "libraryGroup": "Foley",
+      "tags": [
+        "footstep",
+        "grass",
+        "take"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Kenney",
+      "attribution": "footstep_grass_002.ogg by Kenney (impact-sounds), CC0 1.0; 48 kHz stereo PCM and peak normalized.",
+      "sourceFile": "footstep_grass_002.ogg",
+      "sourceDownloadUrl": "https://cc0-sounds.exi.software/sounds/kenney_impactsounds/Audio/footstep_grass_002.ogg",
+      "sourceSha256": "73a520139f5be716a403bfe9c80e0e94d1e61d8e9de04a354b336392164b53dc"
+    },
+    {
+      "id": "footstep-stone-02",
+      "path": "audio/phase6b/footstep-stone-02.wav",
+      "durationMs": 250,
+      "category": "foley",
+      "defaultVolume": 0.63,
+      "surface": "stone",
+      "version": "1.0.0",
+      "source": "scripts/audio/sound_library.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/audio/phase6b/footstep-stone-02.wav",
+      "compatibleRigs": [
+        "stickman-v1",
+        "hd2d-sprite-v1"
+      ],
+      "libraryGroup": "Foley",
+      "tags": [
+        "footstep",
+        "stone",
+        "take"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio)."
+    },
+    {
+      "id": "footstep-stone-03",
+      "path": "audio/phase6b/footstep-stone-03.wav",
+      "durationMs": 250,
+      "category": "foley",
+      "defaultVolume": 0.63,
+      "surface": "stone",
+      "version": "1.0.0",
+      "source": "scripts/audio/sound_library.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/audio/phase6b/footstep-stone-03.wav",
+      "compatibleRigs": [
+        "stickman-v1",
+        "hd2d-sprite-v1"
+      ],
+      "libraryGroup": "Foley",
+      "tags": [
+        "footstep",
+        "stone",
+        "take"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio)."
+    },
+    {
+      "id": "footstep-wood-02",
+      "path": "audio/phase6b/footstep-wood-02.wav",
+      "durationMs": 249,
+      "category": "foley",
+      "defaultVolume": 0.63,
+      "surface": "wood",
+      "version": "1.0.0",
+      "source": "https://kenney.nl/assets/impact-sounds",
+      "license": "CC0-1.0",
+      "preview": "public/audio/phase6b/footstep-wood-02.wav",
+      "compatibleRigs": [
+        "stickman-v1",
+        "hd2d-sprite-v1"
+      ],
+      "libraryGroup": "Foley",
+      "tags": [
+        "footstep",
+        "wood",
+        "take"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Kenney",
+      "attribution": "footstep_wood_001.ogg by Kenney (impact-sounds), CC0 1.0; 48 kHz stereo PCM and peak normalized.",
+      "sourceFile": "footstep_wood_001.ogg",
+      "sourceDownloadUrl": "https://cc0-sounds.exi.software/sounds/kenney_impactsounds/Audio/footstep_wood_001.ogg",
+      "sourceSha256": "e4f68e1c9fd55b4dc8ca89ed2bbab6f200171bc54bdc18aa96b80d8e7336f462"
+    },
+    {
+      "id": "footstep-wood-03",
+      "path": "audio/phase6b/footstep-wood-03.wav",
+      "durationMs": 249,
+      "category": "foley",
+      "defaultVolume": 0.63,
+      "surface": "wood",
+      "version": "1.0.0",
+      "source": "https://kenney.nl/assets/impact-sounds",
+      "license": "CC0-1.0",
+      "preview": "public/audio/phase6b/footstep-wood-03.wav",
+      "compatibleRigs": [
+        "stickman-v1",
+        "hd2d-sprite-v1"
+      ],
+      "libraryGroup": "Foley",
+      "tags": [
+        "footstep",
+        "wood",
+        "take"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Kenney",
+      "attribution": "footstep_wood_003.ogg by Kenney (impact-sounds), CC0 1.0; 48 kHz stereo PCM and peak normalized.",
+      "sourceFile": "footstep_wood_003.ogg",
+      "sourceDownloadUrl": "https://cc0-sounds.exi.software/sounds/kenney_impactsounds/Audio/footstep_wood_003.ogg",
+      "sourceSha256": "2a68a083daa9eda08fed0ea5da5280dfbe0de226196c576be02f95259dd139d9"
+    },
+    {
+      "id": "book-open",
+      "path": "audio/phase6b/book-open.wav",
+      "durationMs": 152,
+      "category": "props",
+      "defaultVolume": 0.57,
+      "version": "1.0.0",
+      "source": "https://kenney.nl/assets/rpg-audio",
+      "license": "CC0-1.0",
+      "preview": "public/audio/phase6b/book-open.wav",
+      "compatibleRigs": [
+        "stickman-v1",
+        "hd2d-sprite-v1"
+      ],
+      "libraryGroup": "Props",
+      "tags": [
+        "book",
+        "open",
+        "paper"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Kenney",
+      "attribution": "bookOpen.ogg by Kenney (rpg-audio), CC0 1.0; 48 kHz stereo PCM and peak normalized.",
+      "sourceFile": "bookOpen.ogg",
+      "sourceDownloadUrl": "https://cc0-sounds.exi.software/sounds/kenney_rpgaudio/Audio/bookOpen.ogg",
+      "sourceSha256": "953390534377222bee89ac8cd9e60a58fdc037c71a4d7c18c43cd647c7f34ba8",
+      "notes": "Field journal or old ledger opening."
+    },
+    {
+      "id": "gate-latch-metal",
+      "path": "audio/phase6b/gate-latch-metal.wav",
+      "durationMs": 262,
+      "category": "props",
+      "defaultVolume": 0.57,
+      "version": "1.0.0",
+      "source": "https://kenney.nl/assets/rpg-audio",
+      "license": "CC0-1.0",
+      "preview": "public/audio/phase6b/gate-latch-metal.wav",
+      "compatibleRigs": [
+        "stickman-v1",
+        "hd2d-sprite-v1"
+      ],
+      "libraryGroup": "Props",
+      "tags": [
+        "gate",
+        "latch",
+        "metal"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Kenney",
+      "attribution": "metalLatch.ogg by Kenney (rpg-audio), CC0 1.0; 48 kHz stereo PCM and peak normalized.",
+      "sourceFile": "metalLatch.ogg",
+      "sourceDownloadUrl": "https://cc0-sounds.exi.software/sounds/kenney_rpgaudio/Audio/metalLatch.ogg",
+      "sourceSha256": "ba9ba60b172b3ebc131a940f25793cd2e207aca7af73dc80d637277f060f1708",
+      "notes": "Latch release just before moving a wooden door."
+    },
+    {
+      "id": "pouch-coins-shift",
+      "path": "audio/phase6b/pouch-coins-shift.wav",
+      "durationMs": 339,
+      "category": "props",
+      "defaultVolume": 0.57,
+      "version": "1.0.0",
+      "source": "https://kenney.nl/assets/rpg-audio",
+      "license": "CC0-1.0",
+      "preview": "public/audio/phase6b/pouch-coins-shift.wav",
+      "compatibleRigs": [
+        "stickman-v1",
+        "hd2d-sprite-v1"
+      ],
+      "libraryGroup": "Props",
+      "tags": [
+        "pouch",
+        "coins",
+        "metal"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Kenney",
+      "attribution": "handleCoins2.ogg by Kenney (rpg-audio), CC0 1.0; 48 kHz stereo PCM and peak normalized.",
+      "sourceFile": "handleCoins2.ogg",
+      "sourceDownloadUrl": "https://cc0-sounds.exi.software/sounds/kenney_rpgaudio/Audio/handleCoins2.ogg",
+      "sourceSha256": "4b857968d64f9ac9336a10ffac6694d7547e1f01566ad6857b30bc8db3ee6c32",
+      "notes": "Small handful of coins shifting in a traveler pouch."
+    },
+    {
+      "id": "wooden-door-close",
+      "path": "audio/phase6b/wooden-door-close.wav",
+      "durationMs": 676,
+      "category": "props",
+      "defaultVolume": 0.57,
+      "version": "1.0.0",
+      "source": "https://kenney.nl/assets/rpg-audio",
+      "license": "CC0-1.0",
+      "preview": "public/audio/phase6b/wooden-door-close.wav",
+      "compatibleRigs": [
+        "stickman-v1",
+        "hd2d-sprite-v1"
+      ],
+      "libraryGroup": "Props",
+      "tags": [
+        "door",
+        "close",
+        "wood"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Kenney",
+      "attribution": "doorClose_1.ogg by Kenney (rpg-audio), CC0 1.0; 48 kHz stereo PCM and peak normalized.",
+      "sourceFile": "doorClose_1.ogg",
+      "sourceDownloadUrl": "https://cc0-sounds.exi.software/sounds/kenney_rpgaudio/Audio/doorClose_1.ogg",
+      "sourceSha256": "834d29c60a8a8bfb50b158cdb6b7dfa8f02812a408a1ee9703d038dfab0b1aeb",
+      "notes": "Closing response to the existing wooden-door open sound."
+    },
+    {
+      "id": "lantern-frame-tap",
+      "path": "audio/phase6b/lantern-frame-tap.wav",
+      "durationMs": 211,
+      "category": "props",
+      "defaultVolume": 0.57,
+      "version": "1.0.0",
+      "source": "https://kenney.nl/assets/impact-sounds",
+      "license": "CC0-1.0",
+      "preview": "public/audio/phase6b/lantern-frame-tap.wav",
+      "compatibleRigs": [
+        "stickman-v1",
+        "hd2d-sprite-v1"
+      ],
+      "libraryGroup": "Props",
+      "tags": [
+        "lantern",
+        "frame",
+        "metal",
+        "tap"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "Kenney",
+      "attribution": "impactMetal_light_004.ogg by Kenney (impact-sounds), CC0 1.0; 48 kHz stereo PCM and peak normalized.",
+      "sourceFile": "impactMetal_light_004.ogg",
+      "sourceDownloadUrl": "https://cc0-sounds.exi.software/sounds/kenney_impactsounds/Audio/impactMetal_light_004.ogg",
+      "sourceSha256": "9b1c35820fba507081261f19ab5f461f69a5e2627a7d91acdb73ca3cfc997979",
+      "notes": "Light metal impact repurposed for a lantern frame touching a surface."
+    },
+    {
+      "id": "tomhung-compass-click",
+      "path": "audio/phase6b/tomhung-compass-click.wav",
+      "durationMs": 240,
+      "category": "props",
+      "defaultVolume": 0.46,
+      "version": "1.0.0",
+      "source": "scripts/audio/sound_library.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/audio/phase6b/tomhung-compass-click.wav",
+      "compatibleRigs": [
+        "stickman-v1",
+        "hd2d-sprite-v1"
+      ],
+      "libraryGroup": "Props",
+      "tags": [
+        "tomhung",
+        "compass",
+        "brass",
+        "handling"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio).",
+      "notes": "The physical brass double click when TomHưng opens or checks the compass."
+    },
+    {
+      "id": "tomhung-compass-activate",
+      "path": "audio/phase6b/tomhung-compass-activate.wav",
+      "durationMs": 1380,
+      "category": "fantasy",
+      "defaultVolume": 0.57,
+      "version": "1.0.0",
+      "source": "scripts/audio/sound_library.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/audio/phase6b/tomhung-compass-activate.wav",
+      "compatibleRigs": [
+        "stickman-v1",
+        "hd2d-sprite-v1"
+      ],
+      "libraryGroup": "Fantasy",
+      "tags": [
+        "tomhung",
+        "compass",
+        "magic",
+        "direction"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio).",
+      "notes": "The brass double click followed by D5–A5 when the compass settles on a meaningful direction."
+    },
+    {
+      "id": "tomhung-compass-anomaly",
+      "path": "audio/phase6b/tomhung-compass-anomaly.wav",
+      "durationMs": 2440,
+      "category": "fantasy",
+      "defaultVolume": 0.53,
+      "reverbPreset": "stone-hall",
+      "version": "1.0.0",
+      "source": "scripts/audio/sound_library.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/audio/phase6b/tomhung-compass-anomaly.wav",
+      "compatibleRigs": [
+        "stickman-v1",
+        "hd2d-sprite-v1"
+      ],
+      "libraryGroup": "Fantasy",
+      "tags": [
+        "tomhung",
+        "compass",
+        "magic",
+        "anomaly"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio).",
+      "notes": "The same motif with an unstable reply when space bends or the compass cannot resolve direction."
+    },
+    {
+      "id": "cinematic-threshold-whoosh",
+      "path": "audio/phase6b/cinematic-threshold-whoosh.wav",
+      "durationMs": 1300,
+      "category": "cinematic",
+      "defaultVolume": 0.52,
+      "version": "1.0.0",
+      "source": "scripts/audio/sound_library.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/audio/phase6b/cinematic-threshold-whoosh.wav",
+      "compatibleRigs": [
+        "stickman-v1",
+        "hd2d-sprite-v1"
+      ],
+      "libraryGroup": "Cinematic",
+      "tags": [
+        "transition",
+        "threshold",
+        "air"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio).",
+      "notes": "Air pressure sweep for a cut through a threshold or an environmental shift."
     }
   ],
   "voices": [
@@ -500,6 +1102,14 @@
       "compatibleRigs": [
         "stickman-v1",
         "hd2d-sprite-v1"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio).",
+      "libraryGroup": "BGM",
+      "tags": [
+        "calm",
+        "pulse",
+        "shorts"
       ]
     },
     {
@@ -517,6 +1127,14 @@
       "compatibleRigs": [
         "stickman-v1",
         "hd2d-sprite-v1"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio).",
+      "libraryGroup": "BGM",
+      "tags": [
+        "mystery",
+        "intro",
+        "score"
       ]
     },
     {
@@ -534,6 +1152,14 @@
       "compatibleRigs": [
         "stickman-v1",
         "hd2d-sprite-v1"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio).",
+      "libraryGroup": "BGM",
+      "tags": [
+        "tension",
+        "lantern",
+        "score"
       ]
     },
     {
@@ -551,6 +1177,14 @@
       "compatibleRigs": [
         "stickman-v1",
         "hd2d-sprite-v1"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio).",
+      "libraryGroup": "BGM",
+      "tags": [
+        "revelation",
+        "outro",
+        "score"
       ]
     }
   ],
@@ -568,6 +1202,15 @@
       "compatibleRigs": [
         "stickman-v1",
         "hd2d-sprite-v1"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio).",
+      "libraryGroup": "Ambience",
+      "tags": [
+        "village",
+        "night",
+        "insects",
+        "loop"
       ]
     },
     {
@@ -583,6 +1226,15 @@
       "compatibleRigs": [
         "stickman-v1",
         "hd2d-sprite-v1"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio).",
+      "libraryGroup": "Ambience",
+      "tags": [
+        "forest",
+        "wind",
+        "night",
+        "loop"
       ]
     },
     {
@@ -598,7 +1250,41 @@
       "compatibleRigs": [
         "stickman-v1",
         "hd2d-sprite-v1"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio).",
+      "libraryGroup": "Ambience",
+      "tags": [
+        "inn",
+        "hearth",
+        "interior",
+        "loop"
       ]
+    },
+    {
+      "id": "rain-eaves-ambience",
+      "path": "audio/phase6b/rain-eaves-ambience.wav",
+      "durationMs": 24000,
+      "trackRole": "ambience",
+      "loopable": true,
+      "version": "1.0.0",
+      "source": "scripts/audio/sound_library.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/audio/phase6b/rain-eaves-ambience.wav",
+      "compatibleRigs": [
+        "stickman-v1",
+        "hd2d-sprite-v1"
+      ],
+      "libraryGroup": "Ambience",
+      "tags": [
+        "rain",
+        "eaves",
+        "interior",
+        "loop"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio).",
+      "notes": "Stereo roof rain with scattered eave drops. A bed for shelter or an alley."
     }
   ]
 }
