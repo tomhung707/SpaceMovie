@@ -39,5 +39,17 @@
       "compatibleRigs": ["stickman-v1"]
     }
   ],
-  "bgm": []
+  "bgm": [
+    {
+      "id": "calm-pulse-bgm",
+      "path": "sfx/calm-pulse-bgm.wav",
+      "durationMs": 8000,
+      "bpm": 90,
+      "version": "1.0.0",
+      "source": "scripts/audio/make_bgm.py",
+      "license": "ORIGINAL-SYNTH",
+      "preview": "public/sfx/calm-pulse-bgm.wav",
+      "compatibleRigs": ["stickman-v1"]
+    }
+  ]
 }
