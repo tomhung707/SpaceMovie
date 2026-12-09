@@ -107,6 +107,7 @@ export function planRenderSegments(
       lighting: sh.lighting ?? null,
       vfx: sh.vfx ?? [],
       camera: sh.camera,
+      cosmicScene: sh.cosmicScene ?? null,
       seed: sh.seed,
       captions: sh.captions,
     }));

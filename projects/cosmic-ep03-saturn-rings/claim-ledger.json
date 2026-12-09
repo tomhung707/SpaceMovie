@@ -4,7 +4,7 @@
   "claims": [
     {
       "id": "SR-01",
-      "statement": "Vành đai Sao Thổ không phải đĩa vật chất liền khối mà gồm hàng tỷ mảnh băng và đá nhỏ phủ bụi chuyển động quanh hành tinh.",
+      "statement": "Vành đai Sao Thổ không phải đĩa vật chất liền khối mà gồm hàng tỷ mảnh băng và đá nhỏ phủ bụi chuyển động độc lập quanh hành tinh.",
       "category": "scientific-fact",
       "sourceIds": ["SRC-NASA-SATURN"],
       "sourceUrls": ["https://science.nasa.gov/saturn/facts/"],
@@ -14,17 +14,17 @@
     },
     {
       "id": "SR-02",
-      "statement": "Các nhà khoa học cho rằng vành đai hình thành từ xác sao chổi, tiểu hành tinh hoặc mặt trăng băng bị lực hấp dẫn mạnh của Sao Thổ xé vụn khi tiến vào quá gần (vượt giới hạn thủy triều).",
-      "category": "scientific-fact",
+      "statement": "Một giả thuyết khoa học phổ biến cho rằng vành đai hình thành từ xác sao chổi, tiểu hành tinh hoặc mặt trăng băng bị lực thủy triều mạnh của Sao Thổ xé vụn khi tiến vào quá gần, nhưng nguồn gốc chính xác vẫn đang tiếp tục được nghiên cứu.",
+      "category": "simplified-model",
       "sourceIds": ["SRC-NASA-SATURN"],
       "sourceUrls": ["https://science.nasa.gov/saturn/facts/"],
-      "applicabilityConditions": "Giả thuyết khoa học được NASA hậu thuẫn từ dữ liệu quan sát tàu Cassini.",
-      "confidence": "high",
+      "applicabilityConditions": "Được NASA nêu là giả thuyết giải thích nguồn gốc chính; tuổi và thời điểm hình thành vành đai vẫn còn nhiều tranh luận khoa học.",
+      "confidence": "medium-hypothesis",
       "shotIds": ["s03_tidal_breakup", "s06_payoff"]
     },
     {
       "id": "SR-03",
-      "statement": "Chuyển động quay theo quỹ đạo giúp các mảnh băng đá duy trì vành phẳng quanh xích đạo thay vì rơi thẳng xuống hành tinh.",
+      "statement": "Chuyển động quay theo quỹ đạo giúp các hạt băng đá duy trì vành phẳng quanh xích đạo thay vì rơi thẳng xuống hành tinh.",
       "category": "scientific-fact",
       "sourceIds": ["SRC-NASA-SATURN"],
       "sourceUrls": ["https://science.nasa.gov/saturn/facts/"],
@@ -34,13 +34,23 @@
     },
     {
       "id": "SR-04",
-      "statement": "Các mặt trăng nhỏ (như mặt trăng chăn cừu và Enceladus) giúp tạo khoảng trống, giữ ranh giới và tiếp tục bổ sung vật chất băng cho một số vành ngoài.",
+      "statement": "Các mặt trăng chăn cừu dùng lực hấp dẫn giữ ranh giới và tạo khe trống sắc nét giữa các vòng vành đai chính.",
       "category": "scientific-fact",
       "sourceIds": ["SRC-NASA-SATURN"],
       "sourceUrls": ["https://science.nasa.gov/saturn/facts/"],
-      "applicabilityConditions": "Quan sát trực tiếp từ sứ mệnh Cassini.",
+      "applicabilityConditions": "Quan sát trực tiếp từ tàu Cassini đối với cấu trúc rãnh và mép vành.",
       "confidence": "high",
       "shotIds": ["s05_shepherd_moons", "s06_payoff"]
+    },
+    {
+      "id": "SR-05",
+      "statement": "Mặt trăng băng Enceladus phun luồng hơi nước và hạt băng từ vùng cực nam, cung cấp vật chất cho riêng vành E rộng lớn ở phía ngoài.",
+      "category": "scientific-fact",
+      "sourceIds": ["SRC-NASA-ENCELADUS"],
+      "sourceUrls": ["https://science.nasa.gov/saturn/moons/enceladus/"],
+      "applicabilityConditions": "Cơ chế bổ sung vật chất riêng của mặt trăng Enceladus cho vành E, khác với vai trò dọn khe và giữ ranh giới của các mặt trăng chăn cừu.",
+      "confidence": "high",
+      "shotIds": ["s05_shepherd_moons"]
     }
   ]
 }

@@ -11,39 +11,39 @@
         "https://science.nasa.gov/venus/facts/",
         "https://science.nasa.gov/mercury/facts/"
       ],
-      "applicabilityConditions": "So sánh nhiệt độ bề mặt trung bình toàn cầu giữa hai hành tinh.",
+      "applicabilityConditions": "So sánh nhiệt độ bề mặt trung bình giữa hai hành tinh; không khái quát rằng khí quyển luôn vượt trội khoảng cách trong mọi trường hợp hành tinh khác.",
       "confidence": "high",
       "shotIds": ["s01_hook", "s02_distance_compare"]
     },
     {
       "id": "VH-02",
-      "statement": "Sao Thủy chỉ có tầng ngoại quyển rất mỏng nên không thể giữ nhiệt; phần ban đêm tỏa nhiệt ra không gian rất nhanh.",
+      "statement": "Sao Thủy chỉ có tầng ngoại quyển rất mỏng nên không thể giữ nhiệt; khi quay vào ban đêm, bức xạ nhiệt từ bề mặt thoát ra không gian rất nhanh khiến nhiệt độ giảm sâu.",
       "category": "scientific-fact",
       "sourceIds": ["SRC-NASA-MERCURY"],
       "sourceUrls": ["https://science.nasa.gov/mercury/facts/"],
-      "applicabilityConditions": "Thiếu khí quyển dày khiến biên độ nhiệt ngày-đêm trên Sao Thủy cực lớn.",
+      "applicabilityConditions": "Thiếu khí quyển dày khiến biên độ nhiệt ngày-đêm trên Sao Thủy cực lớn (từ ban ngày rất nóng xuống ban đêm rất lạnh), không hàm ý mất nhiệt tức thời về mặt vật lý.",
       "confidence": "high",
       "shotIds": ["s03_mercury_escape"]
     },
     {
       "id": "VH-03",
-      "statement": "Khí quyển Sao Kim cực kỳ dày (áp suất bề mặt gấp khoảng 93 lần Trái Đất) và chứa khoảng 96% khí CO2 gây hiệu ứng nhà kính mất kiểm soát.",
+      "statement": "Khí quyển Sao Kim cực kỳ dày (áp suất bề mặt gấp khoảng 93 lần Trái Đất) và chứa khoảng 96% khí CO2: ánh sáng Mặt Trời đi xuống làm nóng bề mặt, còn bức xạ nhiệt thoát ra bị giữ lại và phản xạ ngược gây hiệu ứng nhà kính mất kiểm soát.",
       "category": "scientific-fact",
       "sourceIds": ["SRC-NASA-VENUS"],
       "sourceUrls": ["https://science.nasa.gov/venus/facts/"],
-      "applicabilityConditions": "Bức xạ hồng ngoại phát ra từ bề mặt bị tầng khí CO2 dày hấp thụ và giữ lại.",
+      "applicabilityConditions": "Phân biệt ánh sáng Mặt Trời đi vào với bức xạ nhiệt hồng ngoại bị tầng khí quyển CO2 dày giữ lại.",
       "confidence": "high",
       "shotIds": ["s04_venus_greenhouse", "s05_surface_heat"]
     },
     {
       "id": "VH-04",
-      "statement": "Nhiệt độ bề mặt Sao Kim đạt khoảng 465 độ C (khoảng 464–467°C), đủ nóng để làm nóng chảy chì, bất kể ngày hay đêm.",
+      "statement": "Nhiệt độ bề mặt Sao Kim đạt khoảng 465 độ C (khoảng 464–467°C), đủ nóng để làm nóng chảy chì bất kể ngày hay đêm, cao hơn Sao Thủy dù Sao Kim ở xa Mặt Trời hơn.",
       "category": "scientific-fact",
       "sourceIds": ["SRC-NASA-VENUS"],
       "sourceUrls": ["https://science.nasa.gov/venus/facts/"],
-      "applicabilityConditions": "Theo số liệu đo đạc hành tinh từ NASA Science.",
+      "applicabilityConditions": "Kết luận cụ thể cho cặp Sao Kim – Sao Thủy dựa trên số liệu đo đạc từ NASA Science.",
       "confidence": "high",
-      "shotIds": ["s05_surface_heat", "s06_payoff"]
+      "shotIds": ["s01_hook", "s05_surface_heat", "s06_payoff"]
     }
   ]
 }

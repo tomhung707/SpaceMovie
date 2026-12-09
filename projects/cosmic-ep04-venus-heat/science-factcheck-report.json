@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-ep04-venus-heat",
+  "auditedAt": "2026-12-10",
+  "overallFactCheckStatus": "VERIFIED",
+  "totalClaims": 4,
+  "verifiedClaims": 4,
+  "unsourcedQuantitativeClaims": 0,
+  "claimCoveragePct": 100,
+  "notes": [
+    "All 4 claims (VH-01..VH-04) trace directly to NASA Science Venus Facts and Mercury Facts (HTTP 200).",
+    "Phase 10 semantic polish: replaced 'nhiệt lập tức thoát ra' on Mercury with physically accurate rapid radiative cooling on the night side.",
+    "Added explicit inbound sunlight vs outbound thermal radiation contrast via boundary-crossing visualParams (radiation-escape on s03 vs radiation-trap on s04).",
+    "Scoped payoff comparison strictly to Venus vs Mercury instead of overgeneralizing atmosphere over orbital distance for all planets."
+  ]
+}

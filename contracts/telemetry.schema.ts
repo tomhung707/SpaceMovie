@@ -17,7 +17,10 @@ export const TokenUsageSchema = z.object({
   source: z.enum(['codex-cli-json', 'unavailable']),
   inputTokens: z.number().int().nonnegative().nullable(),
   cachedInputTokens: z.number().int().nonnegative().nullable(),
+  uncachedInputTokens: z.number().int().nonnegative().nullable().optional(),
   outputTokens: z.number().int().nonnegative().nullable(),
+  // Subset already included inside outputTokens; never sum outputTokens + reasoningOutputTokens.
+  reasoningOutputTokens: z.number().int().nonnegative().nullable().optional(),
   modelCalls: z.number().int().nonnegative(),
   retries: z.number().int().nonnegative(),
 });
