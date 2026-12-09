@@ -1,4 +1,4 @@
-import type { ShotCharacterPlacement, VfxPreset } from '../../../contracts/brief.schema.ts';
+import type { ShotCharacterPlacement, VfxPreset, VisualGrade } from '../../../contracts/brief.schema.ts';
 import type { VisualRegistry } from '../../../contracts/registry.schema.ts';
 import type { Block } from './blocks.ts';
 
@@ -49,4 +49,5 @@ export type StageFrame = {
   camera: Camera;
   lighting: Lighting;
   fog: number;
+  visualGrade?: VisualGrade;
 };

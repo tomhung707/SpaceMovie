@@ -11,16 +11,15 @@ import { compileTimeline } from '../../src/compiler/timeline-compiler.ts';
 import { actionTiming } from '../../src/visual/hd2d/motion.ts';
 import { extractMotionContacts } from '../../src/visual/motions/contacts.ts';
 
-const output = resolve('out/tomhung-ep01-last-guest/visual-check');
-const requested = process.argv.find((arg) => arg.startsWith('--shots='))?.slice(8).split(',');
-const sheetIds = ['s02', 's03', 's09', 's14', 's15', 's18', 's21', 's28', 's32', 's35', 's38', 's42'];
-const repeatIds = new Set(['s02', 's03', 's14', 's15', 's32', 's34', 's35', 's42']);
-const contactIds = new Set(['s02', 's03', 's13', 's15', 's18', 's21', 's30', 's32', 's33', 's38']);
+const output = resolve('out/tomhung-ep01-last-guest/ab-phase7');
+const sheetIds = ['s01', 's02', 's03', 's04', 's05', 's06', 's07', 's10', 's19', 's21', 's22', 's28'];
+const requested = process.argv.find((arg) => arg.startsWith('--shots='))?.slice(8).split(',') ?? sheetIds;
+const repeatIds = new Set(['s02', 's04', 's10', 's19', 's22']);
 const compiled = compileTimeline(storyboard, { visualRegistry, audioRegistry, contactExtractor: extractMotionContacts });
 const timeline = { ...compiled, voSpans: [], sfxCues: [], ambienceSpans: [], scoreSpans: [] };
 const inputProps = { timeline, qualityProfile: 'preview' };
-const shots = timeline.shots.filter(({ id }) => !requested || requested.includes(id));
-if (requested?.some((id) => !shots.some((shot) => shot.id === id))) throw new Error('Unknown Episode 01 shot');
+const shots = requested.map((id) => timeline.shots.find((shot) => shot.id === id));
+if (shots.some((shot) => !shot)) throw new Error('Unknown Episode 01 shot');
 
 const stillPath = ({ chapterId, id }) => resolve(output, `${chapterId}-${id}.png`);
 const ffmpeg = process.env.HD2D_FFMPEG ?? 'ffmpeg';
@@ -75,10 +74,9 @@ try {
   const render = (frame, file) => renderStill({ ...shared, composition, frame, scale: .5, output: file });
   for (const shot of shots) {
     const { grip, release } = actionTiming(shot.localDurationFrames);
-    const contact = shot.id === 's03' ? shot.contactEvents.find(({ type }) => type === 'object-place').localFrame
-      : shot.id === 's15' || shot.id === 's18' ? release + Math.floor((shot.localDurationFrames - release) * .60)
-      : shot.interaction?.action === 'reach' || shot.interaction?.targetPropId === 'chest' ? grip : release;
-    const localFrame = contactIds.has(shot.id) ? contact : Math.floor(shot.localDurationFrames * .53);
+    const localFrame = shot.id === 's03' ? shot.audioCues?.cinematicSfx?.filter(({ id }) => id === 'object-place')[1]?.frame ?? grip
+      : shot.id === 's02' || shot.id === 's04' || shot.id === 's19' ? release
+      : shot.id === 's13' ? grip : Math.floor(shot.localDurationFrames * .48);
     const frame = shot.globalStartFrame + localFrame;
     const file = stillPath(shot);
     await render(frame, file);
@@ -94,26 +92,15 @@ try {
     }
     metrics.repeated.push(shot.id);
   }
-  if (!requested) {
-    await tileStills(sheetIds.map((id) => shots.find((shot) => shot.id === id)), '3x4', 'ep01-audit-sheet.png');
-    for (const chapterId of new Set(shots.map((shot) => shot.chapterId))) {
-      await tileStills(shots.filter((shot) => shot.chapterId === chapterId), '4x3', `chapter-${chapterId.slice(2)}.png`);
-    }
-    for (const [id, name, at] of [
-      ['s15','placing-compass',(shot) => actionTiming(shot.localDurationFrames).release],
-      ['s18','wick-contact',(shot) => actionTiming(shot.localDurationFrames).release],
-      ['s34','hood-before-reveal',(shot) => Math.floor(shot.localDurationFrames*.12)],
-    ]) {
-      const shot = shots.find((item) => item.id === id);
-      await render(shot.globalStartFrame + at(shot), resolve(output, `${shot.chapterId}-${id}-${name}.png`));
-    }
+  if (requested === sheetIds) {
+    await tileStills(shots, '3x4', 'visual-v2-opening-sheet.png');
   }
   const unexpected = [...warnings.keys()].filter((line) =>
     !/^warn(?:ing)?\s+THREE\.Clock: This module has been deprecated\./.test(line));
   if (unexpected.length) throw new Error(`Unexpected browser warnings or errors:\n${unexpected.join('\n')}`);
 } finally {
   metrics.browserMessages = Object.fromEntries(warnings);
-  await writeFile(resolve(output, requested ? 'metrics-selection.json' : 'metrics.json'), JSON.stringify(metrics, null, 2) + '\n');
+  await writeFile(resolve(output, requested === sheetIds ? 'metrics.json' : 'metrics-selection.json'), JSON.stringify(metrics, null, 2) + '\n');
   await rm(repeatFile, { force: true });
   await browser.close({ silent: true });
 }
