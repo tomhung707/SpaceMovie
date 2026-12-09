@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { add, rotate, type Block } from './blocks.ts';
+import { add, pitchPoint, rotate, type Block } from './blocks.ts';
 import type { Vec3 } from './scene-types.ts';
 
 type Uv = [number,number];
@@ -50,7 +50,8 @@ export const shapeFaces = {
 export function blockVertex(item: Block, [x,y,z]: Vec3): Vec3 {
   const sin = Math.sin(item.roll ?? 0), cos = Math.cos(item.roll ?? 0);
   const px = x*item.size[0], py = y*item.size[1];
-  return add(item.at,rotate([px*cos-py*sin,px*sin+py*cos,z*item.size[2]],item.yaw ?? 0));
+  const point: Vec3 = [px*cos-py*sin,px*sin+py*cos,z*item.size[2]];
+  return add(item.at,rotate(item.pitch ? pitchPoint(point,item.pitch) : point,item.yaw ?? 0));
 }
 
 export function blockGeometry(shape: keyof typeof shapeFaces) {

@@ -16,11 +16,14 @@ export type Actor = {
   bend: number;
   gesture: number;
   breath: number;
+  nod?: number;
+  mouth?: number;
   cloth: number;
   feet: { at: Vec3; raised: boolean }[];
   expression: string;
   variant?: ShotCharacterPlacement['variant'];
   hand?: Vec3;
+  otherHand?: Vec3;
 };
 
 export type Light = { at: Vec3; color: string; power: number; radius: number };

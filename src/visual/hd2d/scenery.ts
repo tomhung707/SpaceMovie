@@ -74,10 +74,23 @@ export function propBlocks(kind: string, doorAngle = 0, state?: string): Block[]
         round(0,.55,0,.76,1.03,.74,wood,'wood'),round(0,.55,0,.85,.65,.82,oak,'wood'),
         round(0,1.06,0,.72,.055,.7,oak,'wood'),...[.28,.79].map((y) => round(0,y,0,.875,.075,.84,iron)),
       ];
+    case 'lamp-wick':
+      return [
+        ...[.008,.038,.068].flatMap((y) => [
+          round(-.09,y,.01,.31,.045,.25,'#CFAE77'),
+          {...round(-.09,y+.022,.01,.28,.021,.22,'#EAD3A3'),unlit:true},
+          round(-.09,y+.035,.01,.18,.014,.13,'#7A634D'),
+        ]),
+        block(.055,.048,.007,.048,.095,.093,'#785448'),
+        {...block(.135,.021,.09,.26,.035,.046,'#E1C896'),yaw:-.44},
+        {...block(.24,.018,.14,.07,.022,.019,'#EAD3A3'),yaw:-.60},
+        {...block(.24,.021,.11,.07,.022,.014,'#C2A273'),yaw:-.30},
+      ];
     case 'book':
-      return state === 'open' ? [
+      return state === 'open' || state === 'ledger' || state === 'route-map' ? [
         block(0,.031,0,.92,.06,.59,'#903F52','wood'),block(0,.077,0,.86,.045,.54,'#C6A884'),
-        block(0,.101,0,.87,.025,.54,'#EFE0B5'),floorTile(0,.116,0,.86,.535,white,'parchment'),
+        block(0,.101,0,.87,.025,.54,'#EFE0B5'),
+        floorTile(0,.116,0,.86,.535,white,state === 'ledger' ? 'ledger-page' : state === 'route-map' ? state : 'parchment'),
       ] : [
         block(0,.068,0,.46,.095,.33,'#E4C791'), block(0,.019,0,.49,.038,.36,'#903F52'),
         block(0,.128,0,.49,.042,.36,'#A95559'), block(-.22,.072,0,.04,.12,.36,'#743147'),
@@ -91,10 +104,10 @@ export function propBlocks(kind: string, doorAngle = 0, state?: string): Block[]
         block(-.039,.367,0,.021,.064,.04,'#A97524'),
         block(.039,.367,0,.021,.064,.04,'#A97524'),
         block(0,.401,0,.098,.020,.043,'#DDB16A'),
-        {...plane(0,.16,.042,.36,.32,white,'compass-face'),unlit:true},
+        {...plane(0,.16,.042,.36,.32,white,state === 'north' ? 'north-compass-face' : 'compass-face'),unlit:true},
       ];
     case 'key':
-      return [{...floorTile(0,.087,0,.4,.25,white,'key-face'),unlit:true}];
+      return [{...floorTile(state === 'at-lock' ? .14 : 0,.087,0,state === 'at-lock' ? .48 : .4,.25,white,'key-face'),unlit:true}];
     case 'signpost':
       return [
         block(0,.855,-.085,.17,1.71,.19,wood,'wood'),block(0,.97,-.058,.24,.155,.22,beam,'wood'),

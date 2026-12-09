@@ -36,7 +36,7 @@ const faces: Record<string, Face> = {
   blink:{brows:[0,0,0,0],eye:'closed',mouth:'flat'},
 };
 
-function drawFace({poly,rect}: PixelBrush, view: View, expression: string) {
+function drawFace({poly,rect}: PixelBrush, view: View, expression: string, opening?: number) {
   const {brows,eye,mouth,sweat} = faces[expression] ?? faces.neutral;
   const profile = view.profile;
   const threeQuarter = view.scale === .86;
@@ -61,7 +61,10 @@ function drawFace({poly,rect}: PixelBrush, view: View, expression: string) {
   }
   const x = profile ? 42 : threeQuarter ? 35 : 32;
   rect(x+1,23,2,1,skinShade);
-  if (mouth === 'oh' || mouth === 'gasp') {
+  if (opening) {
+    rect(x-2,26,profile ? 4 : 5,opening+1,'#694234');
+    if (opening > 1) rect(x-1,26,3,1,'#FCDFBD');
+  } else if (mouth === 'oh' || mouth === 'gasp') {
     const w = mouth === 'oh' ? 3 : 5;
     poly([[x-w/2,26],[x+w/2,26],[x+w/2+1,29],[x-w/2,30]],'#694234');
     if (mouth === 'gasp') rect(x-2,26,4,1,'#FCDFBD');
@@ -106,7 +109,7 @@ export function drawTomhung(brush: PixelBrush, actor: Actor, point?: (at: Actor[
   const {poly,rect} = localBrush(brush,turn,0);
   const torso = 34+bend;
   const body = localBrush(brush,(x) => turn(narrow(x)),torso);
-  const head = localBrush(brush,(x) => turn(narrow(x)),3+bend);
+  const head = localBrush(brush,(x) => turn(narrow(x)),3+bend+(actor.nod ?? 0));
   const armLayer = localBrush(brush,turn,torso);
   const hips = [26,38];
 
@@ -172,8 +175,12 @@ export function drawTomhung(brush: PixelBrush, actor: Actor, point?: (at: Actor[
   }
 
   const sleeve = {ink,shadow:linenShade,cloth:linen,rim:linenLight,skin,light:skinLight};
-  if (!profile) {
-    drawPixelArm(armLayer,[narrow(20),7],[narrow(14)-swing*.45,29+swing*.35],sleeve,-1,true);
+  const otherGrip = actor.otherHand && point?.(actor.otherHand);
+  if (!profile || otherGrip) {
+    const otherHand: Pixel = otherGrip
+      ? [turn(otherGrip[0]),otherGrip[1]-torso]
+      : [narrow(14)-swing*.45,29+swing*.35];
+    drawPixelArm(armLayer,[narrow(20),7],otherHand,sleeve,-1,true);
   }
   if (!rear) {
     body.poly([[23,5],[39,4],[44,9],[42,25],[39,33],[23,31],[21,18]],ink);
@@ -253,7 +260,7 @@ export function drawTomhung(brush: PixelBrush, actor: Actor, point?: (at: Actor[
     head.poly([[19,22],[24,12],[32,6],[41,11],[47,21],[46,28],[36,32],[26,30]],tealShade);
     head.poly([[27,13],[32,8],[34,12],[31,22],[28,25]],tealLight);
   }
-  if (!rear) drawFace(head,view,actor.expression);
+  if (!rear) drawFace(head,view,actor.expression,actor.mouth);
 
   const tail = rear ? 43 : 37;
   const flare = cloth+(actor.lift ? 3 : 0);

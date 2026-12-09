@@ -36,7 +36,8 @@ function BlockBatch({ items, density, shadows }: { items: Block[]; density: numb
   const { grain, shape = 'box', glow, unlit } = items[0];
   const cutout = shape === 'plane' || shape === 'tile';
   const ref = useRef<THREE.InstancedMesh>(null);
-  const map = useMemo(() => grain ? textureFor(makeGrain(grain,grain === 'warning' || grain === 'parchment' ? 64 : density)) : null,[grain,density]);
+  const nativeDetail = grain === 'warning' || grain === 'parchment' || grain === 'ledger-page' || grain === 'route-map';
+  const map = useMemo(() => grain ? textureFor(makeGrain(grain,nativeDetail ? 64 : density)) : null,[grain,density,nativeDetail]);
   const geometry = useMemo(() => blockGeometry(shape),[shape]);
   useEffect(() => () => map?.dispose(),[map]);
   useEffect(() => () => geometry.dispose(),[geometry]);
@@ -45,9 +46,9 @@ function BlockBatch({ items, density, shadows }: { items: Block[]; density: numb
     const transform = new THREE.Object3D();
     const color = new THREE.Color();
     for (let i=0; i<items.length; i++) {
-      const { at,size,yaw,roll } = items[i];
+      const { at,size,yaw,pitch,roll } = items[i];
       transform.position.set(...at);
-      transform.rotation.set(0,yaw ?? 0,roll ?? 0,'YXZ');
+      transform.rotation.set(pitch ?? 0,yaw ?? 0,roll ?? 0,'YXZ');
       transform.scale.set(...size);
       transform.updateMatrix();
       mesh.setMatrixAt(i,transform.matrix);
