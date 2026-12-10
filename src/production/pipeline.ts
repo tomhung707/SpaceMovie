@@ -15,6 +15,7 @@ import { buildStoryboard } from '../compiler/storyboard-builder.ts';
 import { compileTimeline } from '../compiler/timeline-compiler.ts';
 import { checkTopicDuplication, loadStudioMemory } from '../memory/studio-memory.ts';
 import { runUnifiedTenLevelQa, type ComprehensionQuestion } from '../qa/advanced-qa.ts';
+import { runCreativeQa } from '../qa/creative-qa.ts';
 import { runRenderedMotionQa } from '../qa/rendered-motion-qa.ts';
 import { checkVietnameseReadability } from '../qa/vietnamese-readcheck.ts';
 import {
@@ -1133,6 +1134,13 @@ export async function runFullProduction(options: ProductionStageOptions) {
       `${JSON.stringify(unifiedQa.semanticVisual, null, 2)}\n`,
     );
     writeFileAtomic(path.join(outDir, 'audio-qa-report.json'), `${JSON.stringify(unifiedQa.level6, null, 2)}\n`);
+    const creativeQa = runCreativeQa({
+      brief: valRes.brief,
+      timeline,
+      voManifest,
+      comprehensionQuestions,
+    });
+    writeFileAtomic(path.join(outDir, 'creative-qa-report.json'), `${JSON.stringify(creativeQa, null, 2)}\n`);
   }
   const qaWallMs = Math.round(performance.now() - tQa0 - prevRes.previewWallMs - publishWallMs);
 
