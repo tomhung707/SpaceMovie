@@ -153,6 +153,9 @@ function initialShot(query: URLSearchParams, styleId: string) {
 
 const debugLabels = {
   safeZones: 'Vùng chữ an toàn', rig: 'Khớp rig', focalTarget: 'Điểm nhìn', collision: 'Vùng va chạm',
+  sourceAttribution: 'Nguồn tham khảo',
+  technicalAnnotations: 'Chú thích kỹ thuật',
+  debugOverlay: 'Lớp debug',
 } satisfies Record<keyof ExplorerDebugOverlay, string>;
 const attachmentKinds = Object.keys(TOMHUNG_PROP_KINDS) as (keyof typeof TOMHUNG_PROP_KINDS)[];
 

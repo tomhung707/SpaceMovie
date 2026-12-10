@@ -2,6 +2,10 @@
 import React, { createContext, useContext, useId } from 'react';
 import type { ContinuousTransition, ExplorerDebugOverlay, MotionObjectKind, MotionTheme, MotionVec2 } from '../../../contracts/motion.schema.ts';
 import type { VisualStageProps } from '../../../contracts/visual.types.ts';
+import {
+  DEFAULT_PRODUCTION_VISIBILITY_POLICY, classifyTextCueLayer, isTextCueVisible,
+  resolveTypographyHierarchyLevel, shouldRenderNotToScaleLabel, type ProductionVisibilityPolicy,
+} from '../../../contracts/visibility.ts';
 import { artworkSeed, MorphArtwork, OriginalAssetSpecimenSvg, tomHungCanHold } from './artwork.tsx';
 import { applyAffine, layerTransform, svgMatrix, worldToScreen } from './camera.ts';
 import { motionSafeArea } from './compositions.ts';
@@ -191,21 +195,28 @@ function ObjectDrawing({ object, state, id, fps, opacity = 1, debugRig }: {
   </g>;
 }
 
-function sceneLayers(frameScene: FrameScene, stylePack: StageProps['stylePack'], id: string, fps: number, seed: number, debugRig?: boolean) {
+function sceneLayers(
+  frameScene: FrameScene, stylePack: StageProps['stylePack'], id: string, fps: number, seed: number,
+  visibilityPolicy: ProductionVisibilityPolicy, debug?: ExplorerDebugOverlay,
+) {
   const { state, shot, local } = frameScene;
   const theme = resolveTheme(state, stylePack);
   const { width, height } = state.viewport;
   const scaleLabel = shot.motionScene?.notToScaleLabel;
+  const scaleDisclaimer = { role: 'scale-disclaimer' };
+  const textCues = (shot.motionScene?.textCues ?? []).filter((cue) => isTextCueVisible(cue, visibilityPolicy, debug));
   return {
     background: <Atmosphere state={state} theme={theme} id={id} seed={seed} />,
-    world: state.objectsOrdered.map((object, i) => <ObjectDrawing key={object.spec.id} object={object} state={state} id={`${id}-object-${i}`} fps={fps} debugRig={debugRig} />),
+    world: state.objectsOrdered.map((object, i) => <ObjectDrawing key={object.spec.id} object={object} state={state} id={`${id}-object-${i}`} fps={fps} debugRig={debug?.rig} />),
     text: <g>
-      {(shot.motionScene?.textCues ?? []).map((cue, i) => <KineticText key={cue.id} id={`${id}-text-${i}`}
+      {textCues.map((cue, i) => <KineticText key={cue.id} id={`${id}-text-${i}`}
         cue={cue.role === 'title' && cue.space === 'screen' && cue.x === 0 && cue.y === 0 && state.composition
           ? { ...cue, ...state.composition.title } : cue} frame={local} fps={fps} scene={state} color={theme.ink} accent={theme.accent}
         fontFamily={stylePack.captionDefaults.fontFamily}
         outline={{ color: stylePack.captionDefaults.outline, width: stylePack.captionDefaults.outlineWidth }} />)}
-      {scaleLabel && <text x={width * (height > width ? .075 : .06)} y={height * (height > width ? .715 : .845)}
+      {shouldRenderNotToScaleLabel(scaleLabel, visibilityPolicy, debug) && <text
+        data-text-layer={classifyTextCueLayer(scaleDisclaimer)} data-hierarchy-level={String(resolveTypographyHierarchyLevel(scaleDisclaimer))}
+        x={width * (height > width ? .075 : .06)} y={height * (height > width ? .715 : .845)}
         fill={theme.muted} stroke={stylePack.captionDefaults.outline} strokeWidth="3" strokeLinejoin="round" paintOrder="stroke fill"
         fontFamily={stylePack.captionDefaults.fontFamily} fontSize={Math.min(width, height) * .022}>{scaleLabel}</text>}
     </g>,
@@ -243,6 +254,10 @@ export function CosmicMotionStage(props: StageProps) {
   const { timeline, shot, localFrame, fps, width, height, stylePack } = props;
   const explorerDebug = useContext(MotionExplorerDebugContext);
   const debug = props.debugOverlay ?? explorerDebug;
+  const visibilityPolicy = timeline?.visibilityPolicy ?? timeline?.motionTimeline?.visibilityPolicy ?? DEFAULT_PRODUCTION_VISIBILITY_POLICY;
+  const effectiveDebug = debug ?? (visibilityPolicy.showDebugOverlay
+    ? { safeZones: true, rig: true, focalTarget: true, collision: true, debugOverlay: true }
+    : undefined);
   const id = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const globalFrame = props.globalFrame ?? shot.globalStartFrame + localFrame;
   const adapted = (source: StageProps['shot']) => source.motionScene ? source
@@ -265,19 +280,21 @@ export function CosmicMotionStage(props: StageProps) {
   });
   const incoming = frameScene(incomingShot, localFrame);
   const backgroundSeed = artworkSeed(timeline?.briefId ?? 'cosmic-motion');
-  const overlay = (state: EvaluatedMotionScene) => debug && (debug.safeZones || debug.collision || debug.focalTarget)
-    ? <InspectionOverlay state={state} flags={debug} /> : null;
+  const renderLayers = (scene: FrameScene, layerId = id) =>
+    sceneLayers(scene, stylePack, layerId, fps, backgroundSeed, visibilityPolicy, effectiveDebug);
+  const overlay = (state: EvaluatedMotionScene) => effectiveDebug && (effectiveDebug.safeZones || effectiveDebug.collision || effectiveDebug.focalTarget)
+    ? <InspectionOverlay state={state} flags={effectiveDebug} /> : null;
   const stageAttrs = (state: EvaluatedMotionScene) => ({
     'data-cosmic-motion': '1', 'data-composition-family': state.composition?.family, 'data-color-mood': state.colorMood,
   });
   if (!isOverlap || !previous) {
-    const layers = sceneLayers(incoming, stylePack, id, fps, backgroundSeed, debug?.rig);
+    const layers = renderLayers(incoming);
     return <g {...stageAttrs(incoming.state)}>{layers.background}{layers.world}{layers.text}{overlay(incoming.state)}</g>;
   }
   const outgoing = frameScene(adapted(previous), props.prevShot && props.prevLocalFrame !== undefined
     ? props.prevLocalFrame : Math.max(0, Math.min(previous.localDurationFrames - 1, globalFrame - previous.globalStartFrame)));
   if (progress <= 0) {
-    const layers = sceneLayers(outgoing, stylePack, id, fps, backgroundSeed, debug?.rig);
+    const layers = renderLayers(outgoing);
     return <g {...stageAttrs(outgoing.state)}>{layers.background}{layers.world}{layers.text}{overlay(outgoing.state)}</g>;
   }
   const mixed = transitionSceneState(outgoing.state, incoming.state, transition, progress);
@@ -288,8 +305,8 @@ export function CosmicMotionStage(props: StageProps) {
   const b = to && worldToScreen(incoming.state.camera, to.position, to.depth, width, height);
   const center = a && b ? { x: lerp(a.x, b.x, mixed.progress), y: lerp(a.y, b.y, mixed.progress) }
     : a ?? b ?? transition.portalTargetCenter ?? { x: width / 2, y: height / 2 };
-  const outgoingLayers = sceneLayers({ ...outgoing, state: mixed.outgoing }, stylePack, `${id}-before`, fps, backgroundSeed, debug?.rig);
-  const incomingLayers = sceneLayers({ ...incoming, state: mixed.incoming }, stylePack, `${id}-after`, fps, backgroundSeed, debug?.rig);
+  const outgoingLayers = renderLayers({ ...outgoing, state: mixed.outgoing }, `${id}-before`);
+  const incomingLayers = renderLayers({ ...incoming, state: mixed.incoming }, `${id}-after`);
   const allLayers = new Map([...mixed.outgoing.layers, ...mixed.incoming.layers].map((layer, index) => [layer.id, index]));
   const world = [
     ...mixed.outgoing.objectsOrdered.map((object) => ({ object, state: mixed.outgoing, opacity: 1 - mixed.progress, group: 'before' })),
@@ -297,7 +314,7 @@ export function CosmicMotionStage(props: StageProps) {
     ...mixed.persistent.objectsOrdered.map((object) => ({ object, state: mixed.persistent, opacity: 1, group: 'persistent' })),
   ].sort((a, b) => (allLayers.get(a.object.layer.id) ?? allLayers.size) - (allLayers.get(b.object.layer.id) ?? allLayers.size));
   const blendedWorld = world.map(({ object, state, opacity, group }, index) => <ObjectDrawing
-    key={`${group}-${object.spec.id}`} object={object} state={state} id={`${id}-blended-${index}`} fps={fps} opacity={opacity} debugRig={debug?.rig} />);
+    key={`${group}-${object.spec.id}`} object={object} state={state} id={`${id}-blended-${index}`} fps={fps} opacity={opacity} debugRig={effectiveDebug?.rig} />);
   return <g {...stageAttrs(incoming.state)}>
     <MotionTransition id={id} type={transition.type} progress={mixed.progress} width={width} height={height} center={center}
       color={transition.occluderColor ?? resolveTheme(incoming.state, stylePack).accent}

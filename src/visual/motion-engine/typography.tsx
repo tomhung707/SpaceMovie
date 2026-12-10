@@ -2,6 +2,7 @@
 // lemomo-ai/lemo-opuscar (MIT), styles/flat-space-explainer/demo/film.js.
 import React from 'react';
 import type { KineticTextCue, MotionVec2 } from '../../../contracts/motion.schema.ts';
+import { classifyTextCueLayer, resolveTypographyHierarchyLevel } from '../../../contracts/visibility.ts';
 import { motionSafeArea } from './compositions.ts';
 import { applyAffine, worldToScreen } from './camera.ts';
 import { clamp, easeOutCubic, easingProgress, lerp, segmentProgress } from './math.ts';
@@ -117,6 +118,8 @@ export function KineticText({ cue, frame, fps, scene, id, color, accent, fontFam
       data-motion-main-text={cue.text} data-motion-subtext={cue.subtext ?? ''}
       data-motion-effective-opacity={fade * revealOpacity} data-motion-role={cue.role}
       data-noread={cue.noReadCheck ? '1' : undefined} opacity={revealOpacity}
+      data-text-layer={classifyTextCueLayer(cue)} data-hierarchy-level={String(resolveTypographyHierarchyLevel(cue))}
+      data-license-attribution={cue.licenseAttributionRequired ? '1' : undefined}
       style={{ fontFamily: `${fontFamily}, ${defaultFont}` }}>
       {lines.map(({ line, size: rawSize, secondary }, index) => {
         const lineSize = rawSize * fit;
