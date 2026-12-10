@@ -86,15 +86,18 @@ function LeaderLine({ start, end, progress, style, color }: {
   </g>;
 }
 
-function RollingDigits({ prior, value, progress, x, y, size, align }: {
-  prior: string; value: string; progress: number; x: number; y: number; size: number; align: KineticTextCue['align'];
+function RollingDigits({ clip, prior, value, progress, x, y, size, align }: {
+  clip: string; prior: string; value: string; progress: number; x: number; y: number; size: number; align: KineticTextCue['align'];
 }) {
   const glyphs = Array.from(value);
   const previous = Array.from(prior);
   const width = glyphs.map((char) => /\d/.test(char) ? .66 * size : estimatedWidth(char, size));
   const total = width.reduce((sum, w) => sum + w, 0);
   let left = x - (align === 'end' ? total : align === 'middle' ? total / 2 : 0);
-  return <g aria-label={value} textAnchor="middle">
+  return <g aria-label={value} textAnchor="middle" clipPath={`url(#${clip})`}>
+    <defs><clipPath id={clip}>
+      <rect x={left - 8} y={y - size * .96} width={total + 16} height={size * 1.24} />
+    </clipPath></defs>
     {glyphs.map((char, i) => {
       const old = previous[previous.length - glyphs.length + i] ?? '';
       const center = left + width[i] / 2;
@@ -243,7 +246,7 @@ export function KineticText({ cue, frame, fps, scene, id, color, accent, fontFam
               width={textWidth + 8} height={lineSize} rx={4} fill={accentColor} opacity={(1 - active) * .38} />}
             {rolling && !secondary ? <g fontSize={lineSize} fontWeight={760} fill={baseColor}
               stroke={stroke} strokeWidth={widthOfStroke} paintOrder="stroke fill">
-              <RollingDigits prior={metricAt(Math.max(0, tickFrame - tickLength)) ?? text} value={text}
+              <RollingDigits clip={`${clip}-digits`} prior={metricAt(Math.max(0, tickFrame - tickLength)) ?? text} value={text}
                 progress={easeOutCubic((age - tickFrame + 1) / tickLength)} x={x} y={row} size={lineSize} align={cue.align} />
             </g> : <text x={x} y={row + rise - swap * lineSize * .55} textAnchor={cue.align} fontSize={lineSize} opacity={1 - swap}
               textLength={tight} lengthAdjust={tight ? 'spacingAndGlyphs' : undefined}

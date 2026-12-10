@@ -1,18 +1,18 @@
 // ORIGINAL-INTERNAL SVG artwork for scientific explanations.
 import React from 'react';
 import type { Affine } from './camera.ts';
-import { clamp, lerp, mulberry32, segmentProgress } from './math.ts';
+import { clamp, lerp, mulberry32, segmentProgress, smoothstep } from './math.ts';
 import type { PrimitiveProps } from './primitives.tsx';
 
 const radians = Math.PI / 180;
 const ink = '#071527';
 
-function DiagramLabel({ children, x = 0, y, color = '#F1FBFF', anchor = 'middle', maxWidth }: {
-  children: string; x?: number; y: number; color?: string; anchor?: 'start' | 'middle' | 'end'; maxWidth?: number;
+function DiagramLabel({ children, x = 0, y, color = '#F1FBFF', anchor = 'middle', maxWidth, fontSize = 23 }: {
+  children: string; x?: number; y: number; color?: string; anchor?: 'start' | 'middle' | 'end'; maxWidth?: number; fontSize?: number;
 }) {
-  const fit = maxWidth !== undefined && children.length * 13 > maxWidth;
-  return <text x={x} y={y} textAnchor={anchor} fill={color} stroke={ink} strokeWidth="4" strokeLinejoin="round"
-    paintOrder="stroke" fontFamily="Segoe UI, Arial, sans-serif" fontSize="23" fontWeight="650"
+  const fit = maxWidth !== undefined && children.length * (fontSize * 13 / 23) > maxWidth;
+  return <text x={x} y={y} textAnchor={anchor} fill={color} stroke={ink} strokeWidth={fontSize < 23 ? 2.5 : 4} strokeLinejoin="round"
+    paintOrder="stroke" fontFamily="Segoe UI, Arial, sans-serif" fontSize={fontSize} fontWeight="650"
     textLength={fit ? maxWidth : undefined} lengthAdjust={fit ? 'spacingAndGlyphs' : undefined}>{children}</text>;
 }
 
@@ -91,6 +91,8 @@ export function WaterTank({ id, spec, seconds }: PrimitiveProps) {
   const waterline = lerp(78, -78, clamp(fill));
   const color = spec.color ?? '#3BBFE4';
   const glass = spec.accentColor ?? '#A9EDF7';
+  const caption = spec.metadata?.conceptualLabel ?? (spec.variant === 'conceptual' ? 'Minh họa khái niệm' : undefined);
+  const captionWidth = caption ? clamp(caption.length * 9 + 24, 72, 194) : 0;
   const clip = `${id}-tank`;
   const wave = 3 * Math.sin(seconds * 2.3);
   const surface = `M-105 ${waterline}Q-52 ${waterline + wave} 0 ${waterline}T105 ${waterline}`;
@@ -111,6 +113,11 @@ export function WaterTank({ id, spec, seconds }: PrimitiveProps) {
     </g>
     <rect x="-105" y="-80" width="210" height="160" rx="9" fill="none" stroke={glass} strokeWidth="2.6" />
     {[-53, -27, 0, 27, 53].map((tick) => <path key={tick} d={`M84 ${tick}h13`} stroke={glass} opacity=".69" />)}
+    {caption && <g data-tank-caption="conceptual">
+      <rect x={-captionWidth / 2} y="-108" width={captionWidth} height="25" rx="12.5"
+        fill={ink} fillOpacity=".94" stroke={glass} strokeOpacity=".55" />
+      <DiagramLabel y={-90} color={glass} maxWidth={captionWidth - 20} fontSize={17}>{caption}</DiagramLabel>
+    </g>}
   </g>;
 }
 
@@ -346,9 +353,42 @@ export function SurfaceMarker({ spec, objectMatrix, surfaceRadius, surfaceMarker
   </g>;
 }
 
+const barPalette = ['#FFD98B', '#79DFFA', '#C0AFF8', '#7DEBCB', '#F6A68D', '#90B5FC', '#E6C995', '#F5A6CB', '#A8D88C', '#B1C5D9'];
+
+function SemanticBarChart({ spec, progress }: { spec: PrimitiveProps['spec']; progress: number }) {
+  const { bars = [], chartUnit } = spec.metadata ?? {};
+  const baseline = 63;
+  const chartHeight = 120;
+  const maxValue = Math.max(0, ...bars.map(({ value }) => value));
+  const valid = maxValue > 0 && bars.every(({ value }) => Number.isFinite(value) && value >= 0);
+  const slotWidth = 232 / Math.max(1, bars.length);
+  return <g data-visual-evidence="diagram-graph" data-diagram-kind="bar-chart">
+    <line x1="-116" x2="116" y1={baseline} y2={baseline} stroke="#9DB4D8" strokeOpacity=".65" strokeWidth="1.4" />
+    {chartUnit && <DiagramLabel y={-89} maxWidth={220} fontSize={16}>{chartUnit}</DiagramLabel>}
+    {valid && bars.map((bar, index) => {
+      const x = -116 + (index + .5) * slotWidth;
+      const width = slotWidth * .68;
+      const height = (bar.value / maxValue) * chartHeight * progress;
+      const top = baseline - height;
+      return <g key={index}>
+        <rect data-diagram-bar="" x={x - width / 2} y={top} width={width} height={height}
+          rx={Math.min(3, width * .12)} fill={bar.color ?? barPalette[index % barPalette.length]} />
+        <DiagramLabel x={x} y={top - 7} maxWidth={slotWidth - 4} fontSize={16}>{bar.display ?? String(bar.value)}</DiagramLabel>
+        <DiagramLabel x={x} y={baseline + 20} maxWidth={slotWidth - 4} fontSize={15}>{bar.label}</DiagramLabel>
+      </g>;
+    })}
+  </g>;
+}
+
 export function DiagramGraph({ id, spec, seconds, motionFrame, visualChannels }: PrimitiveProps) {
   const metadata = spec.metadata;
   const kind = metadata?.diagramKind ?? 'line-graph';
+  const progress = clamp(visualChannels?.drawProgress ?? segmentProgress(motionFrame ?? seconds * 30, 0, metadata?.drawOnDurationFrames ?? 60));
+  const legacyBars = metadata?.diagramValues;
+  if (metadata?.bars !== undefined || kind === 'bar-chart' &&
+    (!legacyBars?.some((value) => value !== 0) || !legacyBars.every(Number.isFinite))) {
+    return <SemanticBarChart spec={spec} progress={visualChannels?.drawProgress === undefined ? smoothstep(progress) : progress} />;
+  }
   const values = metadata?.diagramValues?.length ? metadata.diagramValues : [2, 4, 3, 7, 6, 9];
   const range = Math.max(1, ...values.map(Math.abs));
   const normalized = values.map((value) => value / range);
@@ -356,7 +396,6 @@ export function DiagramGraph({ id, spec, seconds, motionFrame, visualChannels }:
   const high = Math.max(0, ...normalized);
   const yAt = (value: number) => 63 - (value - low) / Math.max(.001, high - low) * 120;
   const baseline = yAt(0);
-  const progress = clamp(visualChannels?.drawProgress ?? segmentProgress(motionFrame ?? seconds * 30, 0, metadata?.drawOnDurationFrames ?? 60));
   const phase = visualChannels?.spinPhase ?? seconds * .55;
   const travel = visualChannels?.trailEmit ?? seconds * .7;
   const pulse = clamp(visualChannels?.pulse ?? .6);

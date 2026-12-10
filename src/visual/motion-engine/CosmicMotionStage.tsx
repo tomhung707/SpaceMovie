@@ -41,8 +41,25 @@ function resolveTheme(state: EvaluatedMotionScene, style: StageProps['stylePack'
   };
 }
 
-function Atmosphere({ state, theme, id, seed }: { state: EvaluatedMotionScene; theme: MotionTheme; id: string; seed: number }) {
+function Atmosphere({ state, theme, id, seed, edgeShade = false }: {
+  state: EvaluatedMotionScene; theme: MotionTheme; id: string; seed: number; edgeShade?: boolean;
+}) {
   const { width, height } = state.viewport;
+  if (edgeShade) {
+    if (theme.edgeShadeOpacity === undefined) return null;
+    const opacity = theme.edgeShadeOpacity;
+    return <g aria-hidden="true" pointerEvents="none" data-atmosphere-edge-shade="">
+      <defs><linearGradient id={`${id}-edge-shade`} x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#050A13" stopOpacity={opacity} />
+        <stop offset=".12" stopColor="#050A13" stopOpacity={opacity} />
+        <stop offset=".31" stopColor="#050A13" stopOpacity="0" />
+        <stop offset=".62" stopColor="#050A13" stopOpacity="0" />
+        <stop offset=".86" stopColor="#050A13" stopOpacity={opacity} />
+        <stop offset="1" stopColor="#050A13" stopOpacity={opacity} />
+      </linearGradient></defs>
+      <rect width={width} height={height} fill={`url(#${id}-edge-shade)`} />
+    </g>;
+  }
   const starLayer = state.layers.find(({ id }) => id === 'stars');
   const nebulaLayer = state.layers.find(({ id }) => id === 'nebula');
   const random = mulberry32(seed);
@@ -73,7 +90,8 @@ function Atmosphere({ state, theme, id, seed }: { state: EvaluatedMotionScene; t
       </radialGradient>
     </defs>
     <rect width={width} height={height} fill={href('sky')} />
-    <g transform={svgMatrix(layerTransform(state.camera, nebulaLayer?.depth ?? .42, width, height))} opacity={nebulaLayer?.opacity ?? .9}
+    <g transform={svgMatrix(layerTransform(state.camera, nebulaLayer?.depth ?? .42, width, height))}
+      opacity={(nebulaLayer?.opacity ?? .9) * (theme.nebulaOpacity ?? 1)}
       style={{ mixBlendMode: nebulaLayer?.blendMode === 'lighter' ? 'plus-lighter' : nebulaLayer?.blendMode }}>
       <g transform={`translate(${Math.sin(drift) * width * .075} ${Math.sin(drift * .63) * height * .039})`}>
         <ellipse cx={width * .57} cy={height * .49} rx={width * .88} ry={height * .49} fill={href('haze')}
@@ -115,7 +133,18 @@ function ObjectDrawing({ object, state, id, fps, opacity = 1, debugRig }: {
     if (holder) opacity *= clamp(((activeTomHungAttachment(holder, fps)?.release ?? 0) - .75) / .25);
   }
   if (object.opacity * layer.opacity * opacity <= 0) return null;
-  const cameraMatrix = layerTransform(state.camera, depth, width, height);
+  let cameraMatrix = layerTransform(state.camera, depth, width, height);
+  const margin = spec.safeViewportMarginPx;
+  if (margin !== undefined && spec.kind !== 'tomhung-cosmic-v1') {
+    const screenPt = applyAffine(cameraMatrix, applyAffine(matrix, { x: 0, y: 0 }));
+    const horizontalMargin = Math.min(margin, width / 2);
+    const verticalMargin = Math.min(margin, height / 2);
+    const safeTop = motionSafeArea(width, height).top;
+    const dx = clamp(screenPt.x, horizontalMargin, width - horizontalMargin) - screenPt.x;
+    const dy = clamp(screenPt.y, Math.max(verticalMargin, safeTop), height - verticalMargin) - screenPt.y;
+    const [a, b, c, d, x, y] = cameraMatrix;
+    cameraMatrix = [a, b, c, d, x + dx, y + dy];
+  }
   const artScale = spec.baseRadius / 100;
   const toArt = (point: MotionVec2) => {
     const local = worldToObject(matrix, worldToObject(cameraMatrix, point));
@@ -141,8 +170,15 @@ function ObjectDrawing({ object, state, id, fps, opacity = 1, debugRig }: {
       targetPoint(attachmentObject, { x: attachmentObject.spec.baseRadius, y: 0 }).y - targetPoint(attachmentObject).y) / 100,
   } : undefined;
   const probe = activeProbeState(spec, object.frame);
-  const targetId = probe?.lookAtObjectId ?? spec.targetObjectId;
+  const moonMarkers = spec.kind === 'moon' && spec.metadata?.showNearFarMarkers;
+  const orbitCenterId = moonMarkers ? spec.orbit?.centerObjectId : undefined;
+  const targetId = orbitCenterId ?? probe?.lookAtObjectId ?? spec.targetObjectId;
   const target = targetId ? state.objectsMap.get(targetId) : undefined;
+  const parent = moonMarkers && spec.parentId ? state.objectsMap.get(spec.parentId) : undefined;
+  const orbitCenter = moonMarkers && spec.orbit ? spec.orbit.center ?? spec.position : undefined;
+  const artTarget = target ? targetPoint(target, probe?.lookOffset) : orbitCenter
+    ? toArt(worldToScreen(state.camera, parent ? applyAffine(parent.matrix, orbitCenter) : orbitCenter, depth, width, height))
+    : undefined;
   const masses = spec.kind === 'gravity-grid' || spec.kind === 'spacetime-grid'
     ? Array.from(state.objectsMap.values()).filter((mass) => massKinds.has(mass.spec.kind) && (!target || mass === target))
     .map((mass) => ({
@@ -182,7 +218,7 @@ function ObjectDrawing({ object, state, id, fps, opacity = 1, debugRig }: {
     kind: spec.kind, spec, seconds: phaseDrivenKinds.has(spec.kind) ? object.motionFrame / fps : object.seconds,
     frame: object.frame, fps, seed, objectMatrix: matrix, surfaceRadius: limbRadius, surfaceMarker,
     motionFrame: object.motionFrame, visualChannels: object.visualChannels, travelAngleDeg: object.travelAngleDeg,
-    emitProgress: object.emitProgress, masses, poseSpace, heldObject, debugRig, target: target ? targetPoint(target, probe?.lookOffset) : undefined,
+    emitProgress: object.emitProgress, masses, poseSpace, heldObject, debugRig, target: artTarget,
     insetObject: spec.kind === 'optical-inset' ? target : undefined,
   };
   const artChanged = next && (next.spec.color !== spec.color || next.spec.secondaryColor !== spec.secondaryColor
@@ -248,6 +284,7 @@ function sceneLayers(
   return {
     background: <Atmosphere state={state} theme={theme} id={id} seed={seed} />,
     world: state.objectsOrdered.map((object, i) => <ObjectDrawing key={object.spec.id} object={object} state={state} id={`${id}-object-${i}`} fps={fps} debugRig={debug?.rig} />),
+    shade: theme.edgeShadeOpacity === undefined ? undefined : <Atmosphere state={state} theme={theme} id={id} seed={seed} edgeShade />,
     text: <g>
       {textCues.map((cue, i) => <KineticText key={cue.id} id={`${id}-text-${i}`}
         cue={cue.role === 'title' && cue.space === 'screen' && cue.x === 0 && cue.y === 0 && state.composition
@@ -379,6 +416,7 @@ export function CosmicMotionStage(props: StageProps) {
   const renderLayers = (scene: FrameScene, layerId = id) =>
     sceneLayers(scene, stylePack, layerId, fps, backgroundSeed, visibilityPolicy,
       cuesByShot.get(scene.shot.id) ?? [], effectiveDebug);
+  const renderForeground = ({ shade, text }: ReturnType<typeof sceneLayers>) => shade ? <>{shade}{text}</> : text;
   const ribbon = timeline?.motionTimeline?.fovRibbon;
   const overlay = (state: EvaluatedMotionScene) => <>
     {ribbon?.enabled === true && <FovRibbon ribbon={ribbon} state={state} theme={resolveTheme(state, stylePack)} />}
@@ -390,13 +428,13 @@ export function CosmicMotionStage(props: StageProps) {
   });
   if (!isOverlap || !previous) {
     const layers = renderLayers(incoming);
-    return <g {...stageAttrs(incoming.state)}>{layers.background}{layers.world}{layers.text}{overlay(incoming.state)}</g>;
+    return <g {...stageAttrs(incoming.state)}>{layers.background}{layers.world}{renderForeground(layers)}{overlay(incoming.state)}</g>;
   }
   const outgoing = frameScene(adapted(previous), props.prevShot && props.prevLocalFrame !== undefined
     ? props.prevLocalFrame : Math.max(0, Math.min(previous.localDurationFrames - 1, globalFrame - previous.globalStartFrame)));
   if (progress <= 0) {
     const layers = renderLayers(outgoing);
-    return <g {...stageAttrs(outgoing.state)}>{layers.background}{layers.world}{layers.text}{overlay(outgoing.state)}</g>;
+    return <g {...stageAttrs(outgoing.state)}>{layers.background}{layers.world}{renderForeground(layers)}{overlay(outgoing.state)}</g>;
   }
   const mixed = transitionSceneState(outgoing.state, incoming.state, transition, progress);
   const anchors = transition.portalObjectId;
@@ -408,6 +446,13 @@ export function CosmicMotionStage(props: StageProps) {
     : a ?? b ?? transition.portalTargetCenter ?? { x: width / 2, y: height / 2 };
   const outgoingLayers = renderLayers({ ...outgoing, state: mixed.outgoing }, `${id}-before`);
   const incomingLayers = renderLayers({ ...incoming, state: mixed.incoming }, `${id}-after`);
+  const outgoingShade = mixed.outgoing.theme.edgeShadeOpacity;
+  const incomingTheme = resolveTheme(mixed.incoming, stylePack);
+  const blendedShade = outgoingShade !== undefined || incomingTheme.edgeShadeOpacity !== undefined
+    ? <Atmosphere state={mixed.incoming} theme={{ ...incomingTheme,
+      edgeShadeOpacity: lerp(outgoingShade ?? 0, incomingTheme.edgeShadeOpacity ?? 0, mixed.progress) }}
+      id={`${id}-blended`} seed={backgroundSeed} edgeShade />
+    : undefined;
   const allLayers = new Map([...mixed.outgoing.layers, ...mixed.incoming.layers].map((layer, index) => [layer.id, index]));
   const world = [
     ...mixed.outgoing.objectsOrdered.map((object) => ({ object, state: mixed.outgoing, opacity: 1 - mixed.progress, group: 'before' })),
@@ -419,7 +464,7 @@ export function CosmicMotionStage(props: StageProps) {
   return <g {...stageAttrs(incoming.state)}>
     <MotionTransition id={id} type={transition.type} progress={mixed.progress} width={width} height={height} center={center}
       color={transition.occluderColor ?? resolveTheme(incoming.state, stylePack).accent}
-      outgoing={outgoingLayers} incoming={incomingLayers} blendedWorld={blendedWorld}
+      outgoing={outgoingLayers} incoming={incomingLayers} blendedWorld={blendedWorld} blendedShade={blendedShade}
       persistentWorld={blendedWorld.filter((_, index) => world[index].group === 'persistent')} />
     {overlay(incoming.state)}
   </g>;

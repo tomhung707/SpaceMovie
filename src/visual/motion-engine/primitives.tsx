@@ -32,6 +32,28 @@ function PhotonStream({ id, spec, seconds, target, emitProgress = 1 }: Primitive
   const primary = spec.color ?? '#74F4E2';
   const length = target ? Math.hypot(target.x, target.y) : 298;
   const rotation = target ? Math.atan2(target.y, target.x) * 180 / Math.PI : 0;
+  if (spec.metadata?.beamStyle === 'ray') {
+    const core = `${id}-ray-core`;
+    return <g data-visual-evidence="photon-stream" data-beam-style="ray" transform={`rotate(${rotation})`}>
+      <defs><linearGradient id={core} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={length} y2="0">
+        <stop stopColor={primary} stopOpacity=".65" /><stop offset=".32" stopColor="#E3FFF7" />
+        <stop offset="1" stopColor={primary} stopOpacity=".7" />
+      </linearGradient></defs>
+      <g fill="none" strokeLinecap="round" opacity={emitProgress}>
+        <path d={`M0 0H${length}`} stroke={primary} strokeWidth="18" opacity=".1" />
+        <path d={`M0 0H${length}`} stroke={primary} strokeWidth="9" opacity=".24" />
+        <path d={`M0 0H${length}`} stroke={`url(#${core})`} strokeWidth="2.8" />
+      </g>
+      {Array.from({ length: 8 }, (_, i) => {
+        const phase = (i / 8 + seconds * .46 % 1 + 1) % 1;
+        const alpha = segmentProgress(emitProgress, i / 9, (i + 1) / 9);
+        return <g key={i} data-ray-pulse="" transform={`translate(${phase * length} 0)`} opacity={alpha}>
+          <ellipse rx="9" ry="4.5" fill={primary} opacity=".22" />
+          <ellipse rx="5.5" ry="2.2" fill="#E3FFF7" />
+        </g>;
+      })}
+    </g>;
+  }
   const wave = (x: number, phase = 0) => Math.sin(tau * (x * 4 - seconds * 1.8) + phase) * Math.sin(Math.PI * x) * 13;
   const path = (phase: number) => Array.from({ length: 65 }, (_, i) => {
     const x = i / 64;
@@ -50,6 +72,36 @@ function PhotonStream({ id, spec, seconds, target, emitProgress = 1 }: Primitive
         <circle r="9" fill={primary} opacity=".15" /><circle r="3.7" fill="#E3FFF7" />
       </g>;
     })}
+  </g>;
+}
+
+function OrbitRing({ id, spec, seconds }: PrimitiveProps) {
+  const color = spec.color ?? '#8BF6D9';
+  const direction = spec.metadata?.orbitalDirection;
+  const horizon = spec.variant === 'horizon-sphere';
+  const glass = `${id}-horizon-glass`;
+  return <g data-visual-evidence="orbit-ring" fill="none" stroke={color}>
+    {horizon ? <g data-orbit-variant="horizon-sphere">
+      <defs><radialGradient id={glass} cx=".42" cy=".36" r=".66">
+        <stop stopColor="#B4F6FF" stopOpacity=".19" />
+        <stop offset=".65" stopColor="#2D83C1" stopOpacity=".08" />
+        <stop offset="1" stopColor="#62DEF1" stopOpacity=".48" />
+      </radialGradient></defs>
+      <circle r="100" fill={`url(#${glass})`} stroke="#62DEF1" strokeWidth="2.3" />
+      <circle r="96.5" stroke="#62DEF1" strokeWidth="1.2" opacity=".55" />
+      <ellipse rx="100" ry="46" stroke="#62DEF1" opacity=".36" />
+      <ellipse rx="44" ry="100" stroke="#62DEF1" opacity=".27" transform="rotate(24)" />
+      <path d="M-16 0H16M0 -16V16" stroke="#62DEF1" opacity=".4" />
+      <circle r="3.4" fill="#C5F8FF" stroke="none" />
+    </g> : <>
+      <ellipse rx="100" ry="46" strokeWidth="1.2" opacity=".34" />
+      <ellipse rx="100" ry="46" strokeWidth="2.5" strokeDasharray="15 9 2 9" strokeDashoffset={-seconds * 12} opacity=".74" />
+    </>}
+    {direction && <g data-orbital-direction={direction} transform={`translate(0 -46) rotate(${direction === 'cw' ? 0 : 180})`}
+      fill={spec.accentColor ?? (horizon ? '#62DEF1' : color)}>
+      <path d="M8 0L-7 -5L-4 0L-7 5Z" strokeWidth="5" strokeLinejoin="round" opacity=".23" />
+      <path d="M8 0L-7 -5L-4 0L-7 5Z" stroke="#071527" strokeWidth="1" />
+    </g>}
   </g>;
 }
 
@@ -140,11 +192,7 @@ export function MotionPrimitive(props: PrimitiveProps & { kind: MotionObjectSpec
     case 'photon-stream': return <PhotonStream {...props} />;
     case 'gravity-grid': return <GravityGrid {...props} />;
     case 'particle-field': return <Particles {...props} />;
-    case 'orbit-ring':
-      return <g data-visual-evidence="orbit-ring" fill="none" stroke={color}>
-        <ellipse rx="100" ry="46" strokeWidth="1.2" opacity=".34" />
-        <ellipse rx="100" ry="46" strokeWidth="2.5" strokeDasharray="15 9 2 9" strokeDashoffset={-seconds * 12} opacity=".74" />
-      </g>;
+    case 'orbit-ring': return <OrbitRing {...props} />;
     case 'scale-ruler': {
       const length = (spec.metadata?.rulerLengthPx ?? spec.baseRadius * 2.4) * 100 / spec.baseRadius;
       const ticks = spec.metadata?.rulerTicks ?? 9;
