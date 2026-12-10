@@ -1,6 +1,15 @@
 {
   "schemaVersion": "1.0",
-  "runtimeVersion": "cosmic-motion-1.3.0",
+  "runtimeVersion": "cosmic-motion-1.4.0",
+  "crossTopicGate": {
+    "rule": "Promoted to validated only when exercised cleanly in >= 2 distinct Phase 12C/12D cosmic topics.",
+    "validatedPresets": [
+      "glow-breathing",
+      "earth-axial-spin",
+      "gentle-float",
+      "solar-corona-pulse"
+    ]
+  },
   "presetCount": 29,
   "presets": [
     {

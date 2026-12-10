@@ -1,22 +1,27 @@
-# Scene Recipe Library (`cosmic-motion-v1`)
+# Scene Recipe Library (`cosmic-motion-1.4.0`)
 
-Copy and adapt these 5 verified declarative `motionScene` patterns to save turns and guarantee Clean Visual + TomHưng Brand Acting compliance.
+Declarative `motionScene.recipeId` templates allow briefs to describe scientific staging concisely while compiler/runtime expands defaults (`materializeMotionShot`), with explicit authored fields overriding recipe defaults cleanly.
 
-## 1. Character-Led Opening Hook (`character-led-opening`)
-- Hero object (`motionLayers`: e.g. `earth-axial-spin` + `cloud-band-drift` or `accretion-disk-spin`, `persistMotionPhase: true`) at `(610, 740)` + `tomhung-host` at `(250, 990)` facing `three-quarter-right`, switching from `curious` (`look-at` / `hold-object`) to `surprised` (`surprise` / `point-right`) around frame `24`, with `cameraDirector: { preset: "slow-push-in", intent: "establish" }`.
-- Level 1 concise hook `title` (`<= 4` words, `y: 230..255`). No source/tech/debug cues.
+## 1. Cross-Topic Validation Gate (`>= 2` Distinct Cosmic Topics)
 
-## 2. Character-Interactive Science Beat (`side-by-side-comparison` or `journey-follow-path`)
-- Place TomHưng holding a `propKind` (`"magnifying-glass"`, `"ruler"`, `"telescope"`, `"marble"`, `"notebook"`) or `motion: "point-right"` / `"push"` / `"pull"` / `"fly"` with `gestureTargetObjectId` & `lookAtObjectId` pointed at an active visual diagram (`tangent-arrow`, `gravity-wave-ring`, `distance-track`, `clock-dial`).
-- Never leave TomHưng `idle-float` beside an inactive sphere.
+| Recipe ID | Topics Verified (`>= 2` = `validated`) | Promotion Status | Primary Purpose |
+| :--- | :--- | :--- | :--- |
+| `scientific-scale-journey` | `universe-regression`, `moon-same-face` | **validated** | Establish extreme scale/libration comparisons with scale cues |
+| `light-travel-comparison` | `universe-regression`, `moon-same-face` | **validated** | Photon beam propagation & timed/lit boundary comparison |
+| `planet-orbit-explanation` | `moon-same-face` | `candidate` | Orbit rings + Earth/Moon tidal-lock vs non-rotating contrasts |
+| `object-size-comparison` | `saturn-float` | `candidate` | Dual cosmic bodies + scale ruler size/volume contrast |
+| `planetary-cross-section` | `saturn-float` | `candidate` | Dual `density-cutaway` hemispheres for interior structure |
+| `time-evolution` | `saturn-float` | `candidate` | Quantitative curve / density trend over parameter |
+| `hypothetical-scenario` | `saturn-float` | `candidate` | Thought-experiment containment (e.g., `water-tank` buoyancy) |
+| `scientific-cause-effect` | `universe-regression` | `candidate` | Spacetime distortion / mechanism cause-effect pairing |
+| `force-vector-explanation` | *(Phase 12C reel/tests only)* | `candidate` | Gravity/orbital force vector decomposition |
+| `before-after-transform` | *(Phase 12C reel/tests only)* | `candidate` | Split or wipe transformation comparison |
+| `mechanism-demonstration` | *(Phase 12C reel/tests only)* | `candidate` | Stepwise mechanism spotlight |
+| `myth-vs-fact` | *(Phase 12C reel/tests only)* | `candidate` | Split-panel misconception debunking |
 
-## 3. Fullscreen Science Diagram / Cutaway (`scientific-cutaway` / `split-screen-comparison` / `fullscreen-science-viz`)
-- Omit `tomhung-host` (`hostPresence: "offscreen"`) so `ocean-cutaway`, `diagram-graph`, `split-panel`, `cutaway-disc`, `gravity-grid`, or `photon-stream` fills the middle safe zone (`x: 540, y: 740`, `baseRadius: 210..260`) cleanly with `cameraDirector: { preset: "camera-hold", intent: "compare", justification: "Hold steady so viewer reads layered diagram clearly" }` OR gentle `slow-push-in`.
-- Never put on-screen `scale-disclaimer`, `scale-note`, or `notToScaleLabel` badges (`showScaleDisclaimerWhenRequired: false`). When scale differs from 1:1 and could mislead, clarify it naturally in narration or visual design.
-
-## 4. Extreme Scale / Distance Pullback (`extreme-scale-comparison`)
-- Pair `distance-track` or `scale-ruler` with giant/tiny cosmic bodies (or `human-silhouette`) and animate `tomhung-host` stepping/shrinking cleanly (`scale` track or `baseRadius: 72..95`) or pointing at the comparison bar (`gestureTargetObjectId`), proving scale visually.
-
-## 5. Character-Led Discovery Payoff (`cause-effect-transformation` or `character-led-opening`)
-- Keep the central scientific system visible (e.g., `orbit-ring` + `sun` + `earth`, or `black-hole` + `observer-viewpoint`) alongside `tomhung-host` triggering `"brand-signature"` (`brandSignatureVariant: "crown-bounce"` or `"fly-wave"`) and `emotion: "proud"` while Level 1 payoff headline answers the opening question.
-- Never end on an empty backdrop without scientific evidence.
+## 2. Authoring Rules Learned in Phase 12C–12D
+1. **Always add continuous celestial `motionLayers`:** Even secondary/backdrop `earth` objects require `earth-axial-spin` (`clock-dial` / `saturn` / `sun` too) to avoid `FAULT_STATIC_MAIN_SUBJECT` in `RenderedMotionQa`.
+2. **Use `editorial-metric` over `rolling-counter`:** Vertical digit reels in `rolling-counter` can visually collide with mixed-scale `eyebrow` baselines mid-transition; `editorial-metric` + `metric-counter` animates tabular numbers cleanly.
+3. **Z-Order `optical-inset` Before Target:** In `objects[]`, list `optical-inset` *before* the target `moon` / body so the dark circular reticle renders behind the magnified subject rather than occluding it.
+4. **Rhythmic Audio & Visual Continuity:** Enable `rhythmicAudio` (`masteringPreset: "shorts-14lufs"`) and use `aperture-clip` transitions (`portalObjectId`) when carrying an anchor from beat to beat.
+5. **Clean Visual Defaults:** Never stamp `scale-disclaimer`, `NASA`/`ESA`, or `DEBUG` labels on screen (`showSourceAttribution: false`, `showScaleDisclaimerWhenRequired: false`).

@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0",
+  "briefId": "cosmic-phase12d-saturn-float",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Mật độ trung bình của Sao Thổ so với nước như thế nào?",
+      "expectedAnswer": "Khoảng 0,687 g/cm³, nhỏ hơn mức 1,00 g/cm³ của nước.",
+      "requiredChannels": ["narration", "visual"],
+      "evidenceShotId": "s04_density_counter",
+      "humanCheckStatus": "pending"
+    },
+    {
+      "id": "q2",
+      "question": "Vì sao Sao Thổ nặng gấp khoảng 95 lần Trái Đất nhưng vẫn có mật độ trung bình thấp?",
+      "expectedAnswer": "Vì thể tích nó gấp hơn 760 lần Trái Đất và thành phần chủ yếu là hyđrô và heli nhẹ.",
+      "requiredChannels": ["narration", "visual"],
+      "evidenceShotId": "s02_scale_paradox",
+      "humanCheckStatus": "pending"
+    },
+    {
+      "id": "q3",
+      "question": "Thành phần chính tạo nên Sao Thổ là gì?",
+      "expectedAnswer": "Hai nguyên tố nhẹ là hyđrô và heli.",
+      "requiredChannels": ["narration", "visual"],
+      "evidenceShotId": "s03_cutaway_density",
+      "humanCheckStatus": "pending"
+    },
+    {
+      "id": "q4",
+      "question": "Phép ví dụ Sao Thổ nổi trên nước có thể diễn ra thật ngoài đời không?",
+      "expectedAnswer": "Không. Đó chỉ là phép so sánh mật độ lý thuyết, vì Sao Thổ là hành tinh khí không có vỏ rắn và không tồn tại đại dương cỡ hành tinh.",
+      "requiredChannels": ["narration", "visual"],
+      "evidenceShotId": "s05_hypothetical_tank",
+      "humanCheckStatus": "pending"
+    },
+    {
+      "id": "q5",
+      "question": "Sao Thổ có vị trí gì đặc biệt về mật độ trong Hệ Mặt Trời?",
+      "expectedAnswer": "Là hành tinh duy nhất trong Hệ Mặt Trời có mật độ trung bình nhỏ hơn nước.",
+      "requiredChannels": ["narration", "visual"],
+      "evidenceShotId": "s06_payoff",
+      "humanCheckStatus": "pending"
+    }
+  ]
+}

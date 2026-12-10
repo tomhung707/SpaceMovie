@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-phase12d-moon-same-face",
+  "claims": [
+    {
+      "id": "CL-MOON-01",
+      "statement": "Nếu Mặt Trăng không tự quay quanh trục trong lúc bay quanh Trái Đất, người quan sát trên Trái Đất sẽ nhìn thấy hết mọi mặt của nó chỉ sau một vòng quỹ đạo (thay vì chỉ thấy 1 mặt).",
+      "category": "thought-experiment-premise",
+      "sourceIds": ["SRC-NASA-MOON-FACTS"],
+      "sourceUrls": ["https://science.nasa.gov/moon/facts/"],
+      "applicabilityConditions": "Mô hình đối chứng hình học phẳng không tính tự quay.",
+      "confidence": "high",
+      "shotIds": ["s01_hook", "s02_non_rotating"]
+    },
+    {
+      "id": "CL-MOON-02",
+      "statement": "Chu kỳ tự quay quanh trục của Mặt Trăng khớp 1:1 với chu kỳ quỹ đạo quanh Trái Đất, khoảng 27,3 ngày.",
+      "category": "scientific-fact",
+      "sourceIds": ["SRC-NASA-MOON-FACTS"],
+      "sourceUrls": ["https://science.nasa.gov/moon/facts/"],
+      "applicabilityConditions": "Chu kỳ theo hệ quy chiếu sao (sidereal period).",
+      "confidence": "high",
+      "shotIds": ["s03_tidal_lock", "s06_payoff"]
+    },
+    {
+      "id": "CL-MOON-03",
+      "statement": "Mặt xa của Mặt Trăng không chìm trong bóng tối vĩnh viễn; Mặt Trời chiếu sáng lần lượt cả mặt gần và mặt xa trong chu kỳ pha.",
+      "category": "scientific-fact",
+      "sourceIds": ["SRC-NASA-MOON-PHASES"],
+      "sourceUrls": ["https://science.nasa.gov/moon/lunar-phases-and-eclipses/"],
+      "applicabilityConditions": "Hệ Mặt Trời – Trái Đất – Mặt Trăng ở điều kiện chiếu sáng thông thường (trừ nguyệt thực ngắn hạn).",
+      "confidence": "high",
+      "shotIds": ["s04_same_side_lit"]
+    },
+    {
+      "id": "CL-MOON-04",
+      "statement": "Nhờ quỹ đạo elip và độ nghiêng trục (libration), Trái Đất có thể quan sát tổng cộng khoảng 59% bề mặt Mặt Trăng theo thời gian.",
+      "category": "scientific-fact",
+      "sourceIds": ["SRC-NASA-MOON-PHASES"],
+      "sourceUrls": ["https://science.nasa.gov/moon/lunar-phases-and-eclipses/"],
+      "applicabilityConditions": "Quan sát tích lũy qua nhiều chu kỳ quỹ đạo thay vì chỉ 50% tại một thời điểm.",
+      "confidence": "high",
+      "shotIds": ["s05_libration", "s06_payoff"]
+    }
+  ]
+}

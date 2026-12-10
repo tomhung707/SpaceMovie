@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-phase12c-universe-regression",
+  "verifiedAt": "2026-12-10",
+  "sources": [
+    {
+      "id": "SRC-VOYAGER",
+      "publisher": "NASA Science",
+      "title": "Voyager 1: What Is a Light-Day",
+      "url": "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Ánh sáng đi từ Mặt Trời đến Trái Đất mất khoảng 8 phút 20 giây.",
+        "Hệ sao Proxima Centauri cách chúng ta khoảng 4,24 năm ánh sáng."
+      ]
+    },
+    {
+      "id": "SRC-MILKY-WAY",
+      "publisher": "NASA Science",
+      "title": "How Big is Our Galaxy, the Milky Way?",
+      "url": "https://science.nasa.gov/universe/stories/quick-reads/how-big-is-our-galaxy-the-milky-way/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Một năm ánh sáng là quãng đường ánh sáng đi được trong một năm.",
+        "Proxima Centauri là ngôi sao gần Mặt Trời nhất.",
+        "Đĩa sao Ngân Hà rộng khoảng 100.000 năm ánh sáng."
+      ]
+    },
+    {
+      "id": "SRC-BAUMANN",
+      "publisher": "Cambridge University Press",
+      "title": "Cosmology — Daniel Baumann, §1.1 The Visible Universe",
+      "url": "https://assets.cambridge.org/97811088/38078/excerpt/9781108838078_excerpt.pdf#page=2",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Tuổi vũ trụ khoảng 13,8 tỷ năm.",
+        "Bán kính hiện tại của vũ trụ quan sát được khoảng 46,5 tỷ năm ánh sáng, tương ứng đường kính 93 tỷ năm ánh sáng.",
+        "Vũ trụ giãn nở trong khi ánh sáng lan truyền, nên khoảng cách hiện tại đến chân trời quan sát lớn hơn tích tốc độ ánh sáng với tuổi vũ trụ."
+      ]
+    },
+    {
+      "id": "SRC-NASA-SPACE",
+      "publisher": "NASA",
+      "title": "How Big is Space? We Asked a NASA Expert, Episode 61",
+      "url": "https://www.nasa.gov/science-research/astrophysics/how-big-is-space-we-asked-a-nasa-expert-episode-61/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Sự giãn nở làm khác biệt giữa thời gian ánh sáng truyền và khoảng cách hiện tại.",
+        "Kích thước toàn vũ trụ chưa có ước lượng đáng tin cậy."
+      ]
+    }
+  ]
+}

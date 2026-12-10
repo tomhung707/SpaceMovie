@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "verifiedAt": "2026-12-10T11:50:00Z",
+  "verifiedAt": "2026-12-10T19:52:35Z",
   "note": "Do NOT run npm test, typecheck, or explorer:build inside normal standalone topic sessions; runtime is pre-verified.",
-  "runtimeVersion": "cosmic-motion-1.3.0",
+  "runtimeVersion": "cosmic-motion-1.4.0",
   "lockedStyle": "cosmic-motion-v1",
   "hostCharacterCandidate": "tomhung-cosmic-v1",
   "cleanVisualDefault": true,
@@ -11,14 +11,18 @@
   "brandActingRequiredForShotsAtLeast": 4,
   "motionPresetsCount": 29,
   "cameraPresetsCount": 16,
+  "recipesCount": 12,
+  "recipesValidatedCrossTopic": 2,
+  "cameraPresetsValidatedCrossTopic": 3,
   "verifiedChecks": {
     "typecheckPassed": true,
-    "testsPassed": 241,
+    "testsTotal": 273,
+    "testsPassed": 271,
     "testsFailed": 0,
-    "testsSkipped": 1,
-    "negativeTestsPassed": "15/15 negative + 5/5 positive controls",
+    "testsSkipped": 2,
     "explorerBuildPassed": true,
-    "m1m5BenchmarksVerified": true,
-    "cleanVisualCanaryVerified": true
+    "crossTopicPreviewsRendered": 3,
+    "tomHungPerformanceReelRendered": true,
+    "cleanVisualVerified": true
   }
 }

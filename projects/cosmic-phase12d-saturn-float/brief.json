@@ -1,0 +1,639 @@
+{
+  "schemaVersion": "2.0",
+  "id": "cosmic-phase12d-saturn-float",
+  "title": "Vì sao Sao Thổ nhẹ đến mức có thể nổi trên nước về mặt lý thuyết?",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "seed": 1202,
+  "style": "cosmic-motion-v1",
+  "timingSource": "aligned-vo",
+  "caption": {
+    "fontFamily": "Segoe UI, Arial, sans-serif",
+    "fontSize": 54,
+    "color": "#FFF6E8",
+    "highlight": "#FFD42A",
+    "outline": "#061821",
+    "outlineWidth": 8,
+    "lineSpacing": 1.24,
+    "maxLines": 2,
+    "safeZone": "mobile-9x16"
+  },
+  "captionMode": "karaoke",
+  "showProgressBar": true,
+  "showTitleBanner": false,
+  "visibilityPolicy": {
+    "showSourceAttribution": false,
+    "showTechnicalAnnotations": false,
+    "showDebugOverlay": false,
+    "showSubtitles": true,
+    "showScientificLabels": true,
+    "showEducationalCallouts": true,
+    "showScaleDisclaimerWhenRequired": false
+  },
+  "rhythmicAudio": {
+    "masteringPreset": "shorts-14lufs",
+    "maxSfxGainDb": -24,
+    "minVoHeadroomDb": 14,
+    "breathPockets": [
+      {
+        "id": "saturn-pocket-density",
+        "beforeShotId": "s04_density_counter",
+        "durationMs": 600,
+        "depthDb": -24,
+        "attackMs": 140,
+        "releaseMs": 280
+      },
+      {
+        "id": "saturn-pocket-payoff",
+        "beforeShotId": "s06_payoff",
+        "durationMs": 580,
+        "depthDb": -30,
+        "attackMs": 140,
+        "releaseMs": 320
+      }
+    ],
+    "semanticCues": [
+      {
+        "id": "saturn-hook-chime",
+        "shotId": "s01_hook",
+        "assetId": "cosmic-orbit-chime",
+        "offsetMs": 220,
+        "durationMs": 620,
+        "gainDb": -30,
+        "fadeOutMs": 160,
+        "lowpassHz": 3200
+      },
+      {
+        "id": "saturn-scale-jcut",
+        "shotId": "s02_scale_paradox",
+        "assetId": "cosmic-orbit-chime",
+        "offsetMs": -230,
+        "durationMs": 460,
+        "gainDb": -27,
+        "fadeInMs": 220,
+        "fadeOutMs": 210,
+        "lowpassHz": 2400,
+        "reverse": true,
+        "edit": "J-cut"
+      },
+      {
+        "id": "saturn-cutaway-lcut",
+        "shotId": "s03_cutaway_density",
+        "assetId": "cosmic-orbit-chime",
+        "offsetMs": -210,
+        "durationMs": 600,
+        "gainDb": -28,
+        "fadeOutMs": 210,
+        "edit": "L-cut"
+      },
+      {
+        "id": "saturn-density-ping",
+        "shotId": "s04_density_counter",
+        "assetId": "cosmic-scale-ping",
+        "offsetMs": 1800,
+        "durationMs": 240,
+        "gainDb": -26,
+        "fadeOutMs": 90
+      },
+      {
+        "id": "saturn-tank-tick",
+        "shotId": "s05_hypothetical_tank",
+        "assetId": "cosmic-pop",
+        "offsetMs": 1400,
+        "durationMs": 130,
+        "gainDb": -32,
+        "fadeOutMs": 45
+      },
+      {
+        "id": "saturn-payoff-bloom",
+        "shotId": "s06_payoff",
+        "assetId": "cosmic-impact-soft",
+        "offsetMs": 70,
+        "durationMs": 560,
+        "gainDb": -26,
+        "fadeOutMs": 180,
+        "lowpassHz": 340
+      }
+    ]
+  },
+  "motionTimeline": {
+    "runtimeVersion": "cosmic-motion-1.4.0",
+    "fovRibbon": { "enabled": false },
+    "layers": [
+      { "id": "stars", "depth": 0.16, "opacity": 1 },
+      { "id": "nebula", "depth": 0.42, "opacity": 0.9 },
+      { "id": "world", "depth": 1, "opacity": 1 },
+      { "id": "foreground", "depth": 1.32, "opacity": 0.85 }
+    ],
+    "sharedObjects": []
+  },
+  "shots": [
+    {
+      "id": "s01_hook",
+      "chapterId": "ch01_saturn",
+      "narrativePurpose": "Mở câu hỏi nghịch lý về hành tinh nặng gấp 95 lần Trái Đất nhưng lý thuyết có thể nổi trên nước.",
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "pulse-callout",
+      "expression": "focused",
+      "dialogueText": "Sao Thổ nặng gấp khoảng chín mươi lăm lần Trái Đất. Vậy mà về mặt lý thuyết, nó lại có thể nổi trên mặt nước. Nghe thật vô lý đúng không?",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "audioCues": { "ambience": "deep-space-bed", "scoreMood": "cosmic-curiosity-bed" },
+      "camera": "pull",
+      "transitionIn": { "type": "cut", "overlapFrames": 0 },
+      "editing": { "leadInMs": 80, "tailOutMs": 140, "trimVoSilence": true },
+      "motionScene": {
+        "sceneGroupId": "saturn-journey",
+        "recipeId": "object-size-comparison",
+        "compositionFamily": "character-led-opening",
+        "colorMood": "mystery",
+        "claimIds": ["CL-SAT-01", "CL-SAT-04"],
+        "cameraDirector": {
+          "preset": "pullback-reveal",
+          "directorMode": "controlled-overshoot-settle",
+          "settleOvershoot": 0.08,
+          "intent": "establish",
+          "targetObjectId": "hook-saturn",
+          "fromZoom": 1.18,
+          "toZoom": 0.95,
+          "panX": 0,
+          "panY": -14,
+          "easing": "smoothstep"
+        },
+        "objects": [
+          {
+            "id": "hook-saturn",
+            "kind": "saturn",
+            "layerId": "world",
+            "position": { "x": 620, "y": 850 },
+            "baseRadius": 225,
+            "isHero": true,
+            "motionLayers": [
+              { "presetId": "saturn-ring-rotation", "slot": "primary", "enabled": true, "weight": 1, "speed": 1.1, "amplitude": 1 },
+              { "presetId": "saturn-ring-shimmer", "slot": "lighting", "enabled": true, "weight": 0.8, "speed": 1, "amplitude": 1 }
+            ]
+          },
+          {
+            "id": "tomhung-saturn-01",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "foreground",
+            "position": { "x": 270, "y": 1110 },
+            "baseRadius": 122,
+            "motionLayers": [
+              { "presetId": "gentle-float", "slot": "secondary", "enabled": true, "weight": 0.7, "speed": 1, "amplitude": 0.8 }
+            ],
+            "tomhungStates": [
+              { "frame": 0, "facing": "three-quarter-right", "emotion": "curious", "motion": "enter", "safeMarginPx": 96, "lookAtObjectId": "hook-saturn" },
+              { "frame": 44, "facing": "three-quarter-right", "emotion": "surprised", "motion": "hesitate", "safeMarginPx": 96, "lookAtObjectId": "hook-saturn" },
+              { "frame": 110, "facing": "three-quarter-right", "emotion": "explaining", "motion": "point-right", "safeMarginPx": 96, "gestureTargetObjectId": "hook-saturn" }
+            ]
+          }
+        ],
+        "textCues": [
+          {
+            "id": "saturn-s01-hook",
+            "role": "data-value",
+            "layoutPreset": "editorial-metric",
+            "eyebrow": "KHỐI LƯỢNG SAO THỔ",
+            "text": "95×",
+            "unitText": "TRÁI ĐẤT",
+            "nonOverlappingGroup": "hero-headline",
+            "x": 110,
+            "y": 295,
+            "align": "start",
+            "fontSize": 96,
+            "startFrame": 0,
+            "endFrame": 215,
+            "exitDurationFrames": 5,
+            "animation": "masked-reveal",
+            "claimIds": ["CL-SAT-01"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s02_scale_paradox",
+      "chapterId": "ch01_saturn",
+      "narrativePurpose": "Đối chiếu thể tích gấp ~763 lần Trái Đất khiến khối lượng phân tán loãng hơn nhiều.",
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "pulse-callout",
+      "expression": "focused",
+      "dialogueText": "Bí mật nằm ở kích thước khổng lồ. Đường kính Sao Thổ rộng hơn chín lần và thể tích gấp hơn bảy trăm sáu mươi lần Trái Đất, nhưng tổng khối lượng lại không tăng tương xứng.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "audioCues": { "ambience": "deep-space-bed", "scoreMood": "cosmic-curiosity-bed" },
+      "camera": "pull",
+      "transitionIn": { "type": "camera-zoom", "overlapFrames": 10 },
+      "editing": { "leadInMs": 80, "tailOutMs": 140, "trimVoSilence": true },
+      "motionScene": {
+        "sceneGroupId": "saturn-journey",
+        "recipeId": "object-size-comparison",
+        "compositionFamily": "side-by-side-comparison",
+        "colorMood": "discovery",
+        "claimIds": ["CL-SAT-01"],
+        "transition": { "type": "camera-zoom", "overlapFrames": 10 },
+        "cameraDirector": {
+          "preset": "pullback-reveal",
+          "directorMode": "dolly-out",
+          "intent": "compare",
+          "targetObjectId": "scale-saturn",
+          "fromZoom": 1.08,
+          "toZoom": 0.92,
+          "panX": 0,
+          "panY": 0,
+          "easing": "ease-in-out"
+        },
+        "objects": [
+          {
+            "id": "scale-earth",
+            "kind": "earth",
+            "layerId": "world",
+            "position": { "x": 240, "y": 890 },
+            "baseRadius": 34,
+            "label": "Trái Đất",
+            "motionLayers": [
+              { "presetId": "earth-axial-spin", "slot": "primary", "enabled": true, "weight": 1, "speed": 1.2, "amplitude": 1 }
+            ]
+          },
+          {
+            "id": "scale-saturn",
+            "kind": "saturn",
+            "layerId": "world",
+            "position": { "x": 670, "y": 870 },
+            "baseRadius": 250,
+            "isHero": true,
+            "motionLayers": [
+              { "presetId": "saturn-ring-rotation", "slot": "primary", "enabled": true, "weight": 1, "speed": 1, "amplitude": 1 },
+              { "presetId": "comparison-shift", "slot": "secondary", "enabled": true, "weight": 0.5, "speed": 1, "amplitude": 0.6 }
+            ]
+          },
+          {
+            "id": "scale-bar-s02",
+            "kind": "scale-ruler",
+            "layerId": "world",
+            "position": { "x": 540, "y": 1150 },
+            "baseRadius": 260,
+            "label": "Thể tích ~763×"
+          }
+        ],
+        "textCues": [
+          {
+            "id": "saturn-s02-volume",
+            "role": "data-value",
+            "layoutPreset": "editorial-metric",
+            "eyebrow": "THỂ TÍCH SO VỚI TRÁI ĐẤT",
+            "text": "763",
+            "unitText": "LẦN",
+            "nonOverlappingGroup": "hero-headline",
+            "x": 110,
+            "y": 295,
+            "align": "start",
+            "fontSize": 96,
+            "startFrame": 10,
+            "endFrame": 270,
+            "exitDurationFrames": 5,
+            "animation": "metric-counter",
+            "metric": { "from": 1, "to": 763, "format": "integer", "suffix": "×" },
+            "claimIds": ["CL-SAT-01"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s03_cutaway_density",
+      "chapterId": "ch01_saturn",
+      "narrativePurpose": "Cắt lớp cấu tạo so sánh đá & lõi kim loại của Trái Đất với hyđrô & heli của Sao Thổ.",
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "pulse-callout",
+      "expression": "focused",
+      "dialogueText": "Trái Đất được nén từ đá đặc và lõi kim loại rất nặng. Trái lại, Sao Thổ là hành tinh khí khổng lồ, cấu tạo chủ yếu từ hai nguyên tố nhẹ nhất vũ trụ là hyđrô và heli.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "audioCues": { "ambience": "deep-space-bed", "scoreMood": "cosmic-curiosity-bed" },
+      "camera": "push",
+      "transitionIn": { "type": "aperture-clip", "overlapFrames": 10 },
+      "editing": { "leadInMs": 80, "tailOutMs": 140, "trimVoSilence": true },
+      "motionScene": {
+        "sceneGroupId": "saturn-journey",
+        "recipeId": "planetary-cross-section",
+        "compositionFamily": "scientific-cutaway",
+        "colorMood": "temperature",
+        "claimIds": ["CL-SAT-02"],
+        "transition": { "type": "aperture-clip", "overlapFrames": 10, "portalObjectId": "saturn-cutaway" },
+        "cameraDirector": {
+          "preset": "slow-push-in",
+          "directorMode": "dolly-in",
+          "intent": "compare",
+          "targetObjectId": "saturn-cutaway",
+          "fromZoom": 0.96,
+          "toZoom": 1.08,
+          "panX": 0,
+          "panY": 0,
+          "easing": "smoothstep"
+        },
+        "objects": [
+          {
+            "id": "earth-cutaway",
+            "kind": "density-cutaway",
+            "layerId": "world",
+            "position": { "x": 310, "y": 820 },
+            "baseRadius": 125,
+            "color": "#45D7EF",
+            "accentColor": "#FF8659",
+            "label": "Đá & kim loại"
+          },
+          {
+            "id": "saturn-cutaway",
+            "kind": "density-cutaway",
+            "layerId": "world",
+            "position": { "x": 760, "y": 820 },
+            "baseRadius": 165,
+            "color": "#FFD42A",
+            "accentColor": "#FFEBA3",
+            "label": "Hyđrô & heli",
+            "isHero": true
+          },
+          {
+            "id": "tomhung-saturn-03",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "foreground",
+            "position": { "x": 540, "y": 1140 },
+            "baseRadius": 110,
+            "tomhungStates": [
+              { "frame": 0, "facing": "front", "emotion": "explaining", "motion": "compare-two", "safeMarginPx": 96, "gestureTargetObjectId": "saturn-cutaway", "lookAtObjectId": "earth-cutaway" }
+            ]
+          }
+        ],
+        "textCues": [
+          {
+            "id": "saturn-s03-cutaway",
+            "role": "title",
+            "layoutPreset": "editorial-metric",
+            "eyebrow": "CẤU TẠO BÊN TRONG",
+            "text": "ĐÁ ĐẶC VS KHÍ NHẸ",
+            "nonOverlappingGroup": "hero-headline",
+            "x": 110,
+            "y": 295,
+            "align": "start",
+            "fontSize": 66,
+            "startFrame": 12,
+            "endFrame": 270,
+            "exitDurationFrames": 5,
+            "animation": "masked-reveal",
+            "claimIds": ["CL-SAT-02"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s04_density_counter",
+      "chapterId": "ch01_saturn",
+      "narrativePurpose": "Hiển thị số liệu mật độ trung bình 0,687 vs nước 1,00 vs Trái Đất 5,51 g/cm³.",
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "pulse-callout",
+      "expression": "focused",
+      "dialogueText": "Khi chia khối lượng cho thể tích khổng lồ, mật độ trung bình của Sao Thổ chỉ đạt không phẩy sáu tám bảy gam trên xen ti mét khối, thấp hơn hẳn mức một phẩy không của nước và năm phẩy năm một của Trái Đất.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "audioCues": { "ambience": "deep-space-bed", "scoreMood": "cosmic-curiosity-bed" },
+      "camera": "close-up",
+      "transitionIn": { "type": "aperture-clip", "overlapFrames": 10 },
+      "editing": { "leadInMs": 80, "tailOutMs": 140, "trimVoSilence": true },
+      "motionScene": {
+        "sceneGroupId": "saturn-journey",
+        "recipeId": "time-evolution",
+        "compositionFamily": "fullscreen-science-viz",
+        "colorMood": "discovery",
+        "claimIds": ["CL-SAT-03"],
+        "transition": { "type": "aperture-clip", "overlapFrames": 10, "portalObjectId": "density-bars" },
+        "cameraDirector": {
+          "preset": "macro-reveal",
+          "directorMode": "dolly-in",
+          "intent": "emphasize",
+          "targetObjectId": "density-bars",
+          "fromZoom": 0.94,
+          "toZoom": 1.08,
+          "panX": 0,
+          "panY": 0,
+          "easing": "smoothstep"
+        },
+        "objects": [
+          {
+            "id": "density-bars",
+            "kind": "diagram-graph",
+            "layerId": "world",
+            "position": { "x": 540, "y": 900 },
+            "baseRadius": 295,
+            "isHero": true,
+            "color": "#FFD42A",
+            "accentColor": "#5CD8FF",
+            "metadata": {
+              "bars": [
+                { "label": "Sao Thổ", "value": 0.687, "display": "0,687", "color": "#FFD42A" },
+                { "label": "Nước", "value": 1.0, "display": "1,00", "color": "#5CD8FF" },
+                { "label": "Trái Đất", "value": 5.51, "display": "5,51", "color": "#FF8659" }
+              ]
+            },
+            "motionLayers": [
+              { "presetId": "metric-bar-grow", "slot": "primary", "enabled": true, "weight": 1, "speed": 1.1, "amplitude": 1 }
+            ]
+          }
+        ],
+        "textCues": [
+          {
+            "id": "saturn-s04-density",
+            "role": "data-value",
+            "layoutPreset": "editorial-metric",
+            "eyebrow": "MẬT ĐỘ SAO THỔ",
+            "text": "0,687",
+            "unitText": "g/cm³",
+            "nonOverlappingGroup": "hero-headline",
+            "x": 110,
+            "y": 295,
+            "align": "start",
+            "fontSize": 96,
+            "startFrame": 12,
+            "endFrame": 310,
+            "exitDurationFrames": 5,
+            "animation": "metric-counter",
+            "metric": { "from": 5.51, "to": 0.687, "format": "vi-decimal", "decimals": 3 },
+            "claimIds": ["CL-SAT-03"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s05_hypothetical_tank",
+      "chapterId": "ch01_saturn",
+      "narrativePurpose": "Nhấn mạnh đây chỉ là phép so sánh mật độ lý thuyết trong bể nước tưởng tượng.",
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "pulse-callout",
+      "expression": "focused",
+      "dialogueText": "Tất nhiên, đây chỉ là phép so sánh mật độ trên lý thuyết trong một bể nước khổng lồ tưởng tượng. Thực tế không thể đặt một hành tinh khí không có vỏ rắn xuống đại dương nào.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "audioCues": { "ambience": "deep-space-bed", "scoreMood": "cosmic-curiosity-bed" },
+      "camera": "wide",
+      "transitionIn": { "type": "aperture-clip", "overlapFrames": 10 },
+      "editing": { "leadInMs": 80, "tailOutMs": 140, "trimVoSilence": true },
+      "motionScene": {
+        "sceneGroupId": "saturn-journey",
+        "recipeId": "hypothetical-scenario",
+        "compositionFamily": "fullscreen-science-viz",
+        "colorMood": "light",
+        "claimIds": ["CL-SAT-04"],
+        "transition": { "type": "aperture-clip", "overlapFrames": 10, "portalObjectId": "saturn-tank" },
+        "cameraDirector": {
+          "preset": "pullback-reveal",
+          "directorMode": "dolly-out",
+          "intent": "reveal",
+          "targetObjectId": "saturn-tank",
+          "fromZoom": 1.06,
+          "toZoom": 0.94,
+          "panX": 0,
+          "panY": 0,
+          "easing": "smoothstep"
+        },
+        "objects": [
+          {
+            "id": "saturn-tank",
+            "kind": "water-tank",
+            "layerId": "world",
+            "position": { "x": 540, "y": 910 },
+            "baseRadius": 295,
+            "color": "#5CD8FF",
+            "isHero": true
+          },
+          {
+            "id": "floating-saturn",
+            "kind": "saturn",
+            "layerId": "world",
+            "position": { "x": 540, "y": 790 },
+            "baseRadius": 165,
+            "isHero": true,
+            "motionLayers": [
+              { "presetId": "density-buoyancy-bob", "slot": "primary", "enabled": true, "weight": 1, "speed": 1.2, "amplitude": 1 },
+              { "presetId": "saturn-ring-rotation", "slot": "secondary", "enabled": true, "weight": 0.8, "speed": 1, "amplitude": 1 }
+            ]
+          },
+          {
+            "id": "tomhung-saturn-05",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "foreground",
+            "position": { "x": 240, "y": 1150 },
+            "baseRadius": 106,
+            "tomhungStates": [
+              { "frame": 0, "facing": "three-quarter-right", "emotion": "thinking", "motion": "point-right", "safeMarginPx": 96, "gestureTargetObjectId": "floating-saturn", "lookAtObjectId": "floating-saturn" }
+            ]
+          }
+        ],
+        "textCues": [
+          {
+            "id": "saturn-s05-hypo",
+            "role": "title",
+            "layoutPreset": "editorial-metric",
+            "eyebrow": "MÔ HÌNH LÝ THUYẾT",
+            "text": "SO SÁNH MẬT ĐỘ",
+            "nonOverlappingGroup": "hero-headline",
+            "x": 110,
+            "y": 295,
+            "align": "start",
+            "fontSize": 66,
+            "startFrame": 12,
+            "endFrame": 270,
+            "exitDurationFrames": 5,
+            "animation": "masked-reveal",
+            "claimIds": ["CL-SAT-04"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s06_payoff",
+      "chapterId": "ch01_saturn",
+      "narrativePurpose": "Chốt lại kết luận Sao Thổ là hành tinh duy nhất nhẹ hơn nước về mật độ trung bình.",
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "pulse-callout",
+      "expression": "focused",
+      "dialogueText": "Chính lớp khí nhẹ phồng rộng đã biến Sao Thổ thành hành tinh duy nhất trong Hệ Mặt Trời nhẹ hơn nước theo mật độ trung bình.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "audioCues": { "ambience": "deep-space-bed", "scoreMood": "cosmic-curiosity-bed" },
+      "camera": "pull",
+      "transitionIn": { "type": "aperture-clip", "overlapFrames": 12 },
+      "editing": { "leadInMs": 80, "tailOutMs": 280, "trimVoSilence": true },
+      "motionScene": {
+        "sceneGroupId": "saturn-journey",
+        "recipeId": "object-size-comparison",
+        "compositionFamily": "character-led-opening",
+        "colorMood": "discovery",
+        "claimIds": ["CL-SAT-03"],
+        "transition": { "type": "aperture-clip", "overlapFrames": 12, "portalObjectId": "payoff-saturn" },
+        "cameraDirector": {
+          "preset": "pullback-reveal",
+          "directorMode": "controlled-overshoot-settle",
+          "settleOvershoot": 0.06,
+          "intent": "resolve",
+          "targetObjectId": "payoff-saturn",
+          "fromZoom": 1.12,
+          "toZoom": 0.96,
+          "panX": 0,
+          "panY": 0,
+          "easing": "smoothstep"
+        },
+        "objects": [
+          {
+            "id": "payoff-saturn",
+            "kind": "saturn",
+            "layerId": "world",
+            "position": { "x": 540, "y": 870 },
+            "baseRadius": 220,
+            "isHero": true,
+            "motionLayers": [
+              { "presetId": "saturn-ring-rotation", "slot": "primary", "enabled": true, "weight": 1, "speed": 1.1, "amplitude": 1 },
+              { "presetId": "glow-breathing", "slot": "lighting", "enabled": true, "weight": 0.85, "speed": 1.1, "amplitude": 1 }
+            ]
+          },
+          {
+            "id": "tomhung-saturn-06",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "foreground",
+            "position": { "x": 790, "y": 1125 },
+            "baseRadius": 122,
+            "tomhungStates": [
+              { "frame": 0, "facing": "three-quarter-left", "emotion": "proud", "motion": "celebrate", "safeMarginPx": 96, "lookAtObjectId": "payoff-saturn" },
+              { "frame": 110, "facing": "front", "emotion": "excited", "motion": "brand-signature", "brandSignatureVariant": "fly-wave", "safeMarginPx": 96 }
+            ]
+          }
+        ],
+        "textCues": [
+          {
+            "id": "saturn-s06-final",
+            "role": "data-value",
+            "layoutPreset": "editorial-metric",
+            "eyebrow": "HÀNH TINH DUY NHẤT",
+            "text": "0,687 < 1,00",
+            "unitText": "NHẸ HƠN NƯỚC",
+            "nonOverlappingGroup": "hero-headline",
+            "x": 110,
+            "y": 295,
+            "align": "start",
+            "fontSize": 78,
+            "startFrame": 12,
+            "endFrame": 225,
+            "exitDurationFrames": 4,
+            "animation": "masked-reveal",
+            "claimIds": ["CL-SAT-03"]
+          }
+        ]
+      }
+    }
+  ]
+}

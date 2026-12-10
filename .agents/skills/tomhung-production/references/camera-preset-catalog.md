@@ -1,23 +1,29 @@
-# Camera Director Preset Digest (`cameraDirector` — `cosmic-motion-1.3.0`)
+# Camera Director Preset Digest (`cameraDirector` — `cosmic-motion-1.4.0`)
 
-Always author `motionScene.cameraDirector` (evaluates smoothly across the entire VO shot duration) instead of short frame-clamped `cameraTrack` arrays!
+Always author `motionScene.cameraDirector` (evaluates smoothly across the entire VO shot duration) instead of short frame-clamped `cameraTrack` arrays! Phase 12C expands camera zoom bounds to `[1e-16, 1e6]` (log-space) and adds optional `directorMode` (`auto`, `dolly-in`, `dolly-out`, `controlled-overshoot-settle`, `retarget`) and `settleOvershoot` (`0..0.5`).
 
-## 16 Built-in Presets
-- Zooms: `slow-push-in` (1.0→1.14), `dramatic-push-in` (1.0→1.42), `pullback-reveal` (1.35→0.96), `extreme-scale-pullback` (2.8→0.85), `macro-reveal` (1.85→1.05), `zoom-through` (1.0→2.1 into target)
-- Pans / Parallax: `horizontal-pan`, `vertical-pan`, `parallax-orbit-2d`, `parallax-drift`
-- Tracking / Focus: `subject-tracking` (lock `targetObjectId`), `object-follow` (track + tighten), `focus-shift` (`targetObjectId` → `secondaryTargetObjectId`), `match-position` (transition alignment)
-- Settle / Hold: `camera-settle` (payoff overshoot → 1.02), `camera-hold` (**requires non-empty `justification`** — ONLY for dense diagrams/cutaways)
+## 16 Built-in Presets & Cross-Topic Gate Status
+- **Validated (`>= 2` Phase 12C/12D cosmic topics):**
+  - `slow-push-in` (`universe-regression`, `moon-same-face`, `saturn-float`)
+  - `pullback-reveal` (`universe-regression`, `moon-same-face`, `saturn-float`)
+  - `macro-reveal` (`moon-same-face`, `saturn-float`)
+- **Candidate (`< 2` Phase 12C/12D topics so far — usable declaratively, audit again in Phase 12E):**
+  - Zooms: `dramatic-push-in`, `extreme-scale-pullback` (used in `universe-regression`), `zoom-through`
+  - Pans / Parallax: `horizontal-pan` (used in `moon-same-face`), `vertical-pan`, `parallax-orbit-2d` (used in `moon-same-face`), `parallax-drift`
+  - Tracking / Focus: `subject-tracking`, `object-follow`, `focus-shift`, `match-position`
+  - Settle / Hold: `camera-settle`, `camera-hold` (**requires non-empty `justification`** — ONLY for dense static diagrams)
 
-## Example
+## Example (`cosmic-motion-1.4.0`)
 ```json
 "cameraDirector": {
-  "preset": "focus-shift",
-  "intent": "compare",
-  "targetObjectId": "tomhung-host",
-  "secondaryTargetObjectId": "jupiter-main",
-  "fromZoom": 1.12,
-  "toZoom": 0.96,
-  "easing": "ease-in-out"
+  "preset": "pullback-reveal",
+  "directorMode": "controlled-overshoot-settle",
+  "settleOvershoot": 0.08,
+  "intent": "establish",
+  "targetObjectId": "hook-saturn",
+  "fromZoom": 1.18,
+  "toZoom": 0.95,
+  "easing": "smoothstep"
 }
 ```
 - **cameraIntent:** `establish` | `discover` | `emphasize` | `compare` | `follow` | `reveal` | `transition` | `resolve`

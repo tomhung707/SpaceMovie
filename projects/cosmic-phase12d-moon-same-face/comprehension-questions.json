@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0",
+  "briefId": "cosmic-phase12d-moon-same-face",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Nếu Mặt Trăng hoàn toàn không tự quay quanh trục, điều gì sẽ xảy ra khi nó bay quanh Trái Đất?",
+      "expectedAnswer": "Ta sẽ nhìn thấy các mặt khác nhau của Mặt Trăng thay đổi liên tục trong mỗi vòng quay.",
+      "requiredChannels": ["narration", "visual"],
+      "evidenceShotId": "s02_non_rotating",
+      "humanCheckStatus": "pending"
+    },
+    {
+      "id": "q2",
+      "question": "Mất khoảng bao lâu để Mặt Trăng tự quay xong một vòng quanh trục của nó?",
+      "expectedAnswer": "Khoảng 27,3 ngày — trùng khớp đúng một vòng quỹ đạo quanh Trái Đất.",
+      "requiredChannels": ["narration", "visual"],
+      "evidenceShotId": "s03_tidal_lock",
+      "humanCheckStatus": "pending"
+    },
+    {
+      "id": "q3",
+      "question": "Mặt xa của Mặt Trăng có bị tối vĩnh viễn không?",
+      "expectedAnswer": "Không. Ánh nắng Mặt Trời vẫn chiếu sáng đều lên cả mặt gần và mặt xa khi Mặt Trăng quay quanh Trái Đất.",
+      "requiredChannels": ["narration", "visual"],
+      "evidenceShotId": "s04_same_side_lit",
+      "humanCheckStatus": "pending"
+    },
+    {
+      "id": "q4",
+      "question": "Vì sao người ta nói ta thấy 'gần như' cùng một mặt chứ không chỉ đúng 50%?",
+      "expectedAnswer": "Vì quỹ đạo elip và độ nghiêng khiến Mặt Trăng hơi lắc nhẹ theo góc nhìn, lộ khoảng 59% bề mặt theo thời gian.",
+      "requiredChannels": ["narration", "visual"],
+      "evidenceShotId": "s05_libration",
+      "humanCheckStatus": "pending"
+    },
+    {
+      "id": "q5",
+      "question": "Cơ chế giữ Mặt Trăng luôn hướng một mặt về Trái Đất gọi là gì?",
+      "expectedAnswer": "Khóa thủy triều (tự quay đồng bộ 1:1 với chu kỳ quỹ đạo).",
+      "requiredChannels": ["narration", "visual"],
+      "evidenceShotId": "s06_payoff",
+      "humanCheckStatus": "pending"
+    }
+  ]
+}

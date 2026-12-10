@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-phase12c-universe-regression",
+  "claims": [
+    {
+      "id": "CL-01",
+      "statement": "Vũ trụ khoảng 13,8 tỷ năm tuổi.",
+      "category": "scientific-fact",
+      "sourceIds": ["SRC-BAUMANN"],
+      "sourceUrls": ["https://assets.cambridge.org/97811088/38078/excerpt/9781108838078_excerpt.pdf#page=2"],
+      "applicabilityConditions": "Tuổi trong mô hình vũ trụ học chuẩn.",
+      "confidence": "high",
+      "shotIds": ["s01_hook", "s05_expansion"]
+    },
+    {
+      "id": "CL-02",
+      "statement": "Ánh sáng mất khoảng 8 phút 20 giây (08:20) từ Mặt Trời tới Trái Đất.",
+      "category": "scientific-fact",
+      "sourceIds": ["SRC-VOYAGER"],
+      "sourceUrls": ["https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/"],
+      "applicabilityConditions": "Dùng khoảng cách trung bình Mặt Trời – Trái Đất.",
+      "confidence": "high",
+      "shotIds": ["s02_sunlight"]
+    },
+    {
+      "id": "CL-03",
+      "statement": "Một năm ánh sáng là quãng đường ánh sáng truyền trong chân không trong một năm.",
+      "category": "scientific-fact",
+      "sourceIds": ["SRC-MILKY-WAY", "SRC-BAUMANN"],
+      "sourceUrls": [
+        "https://science.nasa.gov/universe/stories/quick-reads/how-big-is-our-galaxy-the-milky-way/",
+        "https://assets.cambridge.org/97811088/38078/excerpt/9781108838078_excerpt.pdf#page=2"
+      ],
+      "applicabilityConditions": "Đơn vị đo khoảng cách.",
+      "confidence": "high",
+      "shotIds": ["s02_sunlight", "s03_nearest_star"]
+    },
+    {
+      "id": "CL-04",
+      "statement": "Proxima Centauri, ngôi sao gần Mặt Trời nhất, cách khoảng 4,24 năm ánh sáng.",
+      "category": "scientific-fact",
+      "sourceIds": ["SRC-VOYAGER", "SRC-MILKY-WAY"],
+      "sourceUrls": [
+        "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/",
+        "https://science.nasa.gov/universe/stories/quick-reads/how-big-is-our-galaxy-the-milky-way/"
+      ],
+      "applicabilityConditions": "Khoảng cách làm tròn.",
+      "confidence": "high",
+      "shotIds": ["s03_nearest_star"]
+    },
+    {
+      "id": "CL-05",
+      "statement": "Đĩa sao Ngân Hà rộng khoảng 100.000 năm ánh sáng.",
+      "category": "scientific-fact",
+      "sourceIds": ["SRC-MILKY-WAY", "SRC-BAUMANN"],
+      "sourceUrls": [
+        "https://science.nasa.gov/universe/stories/quick-reads/how-big-is-our-galaxy-the-milky-way/",
+        "https://assets.cambridge.org/97811088/38078/excerpt/9781108838078_excerpt.pdf#page=2"
+      ],
+      "applicabilityConditions": "Đường kính gần đúng của đĩa sao.",
+      "confidence": "high",
+      "shotIds": ["s04_milky_way"]
+    },
+    {
+      "id": "CL-06",
+      "statement": "Khi không gian giãn nở trong lúc ánh sáng truyền đi, khoảng cách hiện tại tới nguồn sáng lớn hơn quãng thời gian truyền nhân c.",
+      "category": "scientific-fact",
+      "sourceIds": ["SRC-BAUMANN", "SRC-NASA-SPACE"],
+      "sourceUrls": [
+        "https://assets.cambridge.org/97811088/38078/excerpt/9781108838078_excerpt.pdf#page=2",
+        "https://www.nasa.gov/science-research/astrophysics/how-big-is-space-we-asked-a-nasa-expert-episode-61/"
+      ],
+      "applicabilityConditions": "Hệ quả giãn nở vũ trụ quy mô lớn.",
+      "confidence": "high",
+      "shotIds": ["s05_expansion"]
+    },
+    {
+      "id": "CL-07",
+      "statement": "Vũ trụ quan sát được có đường kính khoảng 93 tỷ năm ánh sáng; kích thước toàn bộ vũ trụ vẫn chưa xác định.",
+      "category": "scientific-fact",
+      "sourceIds": ["SRC-BAUMANN", "SRC-NASA-SPACE"],
+      "sourceUrls": [
+        "https://assets.cambridge.org/97811088/38078/excerpt/9781108838078_excerpt.pdf#page=2",
+        "https://www.nasa.gov/science-research/astrophysics/how-big-is-space-we-asked-a-nasa-expert-episode-61/"
+      ],
+      "applicabilityConditions": "Bề ngang vùng quan sát từ Trái Đất hôm nay.",
+      "confidence": "high",
+      "shotIds": ["s01_hook", "s06_payoff"]
+    }
+  ]
+}

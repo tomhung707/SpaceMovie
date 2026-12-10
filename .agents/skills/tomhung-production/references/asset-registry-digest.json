@@ -142,7 +142,28 @@
     "comet",
     "nebula-flow",
     "diagram-graph",
-    "custom-shape"
+    "custom-shape",
+    "optical-inset",
+    "spacetime-grid",
+    "density-cutaway",
+    "water-tank",
+    "spacecraft",
+    "neutron-star",
+    "white-dwarf",
+    "red-giant",
+    "elliptical-galaxy",
+    "star-cluster",
+    "clock-dial"
+  ],
+  "crossTopicValidatedObjectKinds": [
+    "earth",
+    "sun",
+    "photon-stream",
+    "orbit-ring",
+    "scale-ruler",
+    "tomhung-cosmic-v1",
+    "optical-inset",
+    "clock-dial"
   ],
   "tomhung": {
     "facing": [
@@ -187,7 +208,21 @@
       "zero-gravity",
       "push",
       "pull",
-      "dodge"
+      "dodge",
+      "point-down",
+      "compare-two",
+      "orbit-companion",
+      "celebrate",
+      "hesitate",
+      "follow-object"
+    ],
+    "crossTopicValidatedMotions": [
+      "enter",
+      "point-right",
+      "point-left",
+      "compare-two",
+      "celebrate",
+      "brand-signature"
     ],
     "brandSignatures": [
       "fly-wave",

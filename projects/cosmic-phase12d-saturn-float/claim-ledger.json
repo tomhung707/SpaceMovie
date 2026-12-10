@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-phase12d-saturn-float",
+  "claims": [
+    {
+      "id": "CL-SAT-01",
+      "statement": "Sao Thổ có khối lượng gấp khoảng 95 lần Trái Đất nhưng thể tích gấp khoảng 763 lần và bán kính rộng hơn 9 lần.",
+      "category": "scientific-fact",
+      "sourceIds": ["SRC-NASA-SATURN-FACTS"],
+      "sourceUrls": ["https://science.nasa.gov/saturn/facts/"],
+      "applicabilityConditions": "Thông số trung bình toàn hành tinh.",
+      "confidence": "high",
+      "shotIds": ["s01_hook", "s02_scale_paradox"]
+    },
+    {
+      "id": "CL-SAT-02",
+      "statement": "Sao Thổ cấu tạo chủ yếu từ hyđrô và heli, khác với cấu trúc đá và lõi kim loại đặc của Trái Đất.",
+      "category": "scientific-fact",
+      "sourceIds": ["SRC-NASA-SATURN-FACTS", "SRC-NASA-EARTH-FACTS"],
+      "sourceUrls": ["https://science.nasa.gov/saturn/facts/", "https://science.nasa.gov/earth/facts/"],
+      "applicabilityConditions": "So sánh cấu trúc vĩ mô.",
+      "confidence": "high",
+      "shotIds": ["s03_cutaway_density"]
+    },
+    {
+      "id": "CL-SAT-03",
+      "statement": "Mật độ trung bình của Sao Thổ khoảng 0,687 g/cm³, nhỏ hơn nước lỏng (~1,00 g/cm³) và nhỏ hơn nhiều so với Trái Đất (~5,51 g/cm³).",
+      "category": "scientific-fact",
+      "sourceIds": ["SRC-NASA-SATURN-FACTS", "SRC-NASA-EARTH-FACTS"],
+      "sourceUrls": ["https://science.nasa.gov/saturn/facts/", "https://science.nasa.gov/earth/facts/"],
+      "applicabilityConditions": "Mật độ trung bình bằng tổng khối lượng chia tổng thể tích.",
+      "confidence": "high",
+      "shotIds": ["s04_density_counter", "s06_payoff"]
+    },
+    {
+      "id": "CL-SAT-04",
+      "statement": "Nhận định Sao Thổ nổi trên nước chỉ là phép so sánh mật độ trên lý thuyết; hành tinh khí không có vỏ rắn và không thể đặt vào đại dương thực tế.",
+      "category": "thought-experiment-premise",
+      "sourceIds": ["SRC-NASA-SATURN-OVERVIEW", "SRC-NASA-SATURN-FACTS"],
+      "sourceUrls": ["https://science.nasa.gov/saturn/", "https://science.nasa.gov/saturn/facts/"],
+      "applicabilityConditions": "Giả định tưởng tượng về bể nước có kích thước hành tinh và bỏ qua tương tác hấp dẫn/bay hơi.",
+      "confidence": "high",
+      "shotIds": ["s01_hook", "s05_hypothetical_tank"]
+    }
+  ]
+}

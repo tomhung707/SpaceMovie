@@ -1,0 +1,714 @@
+{
+  "schemaVersion": "2.0",
+  "id": "cosmic-phase12d-moon-same-face",
+  "title": "Tại sao chúng ta luôn nhìn thấy gần như cùng một mặt của Mặt Trăng?",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "seed": 1201,
+  "style": "cosmic-motion-v1",
+  "timingSource": "aligned-vo",
+  "caption": {
+    "fontFamily": "Segoe UI, Arial, sans-serif",
+    "fontSize": 54,
+    "color": "#FFF6E8",
+    "highlight": "#FFD42A",
+    "outline": "#061821",
+    "outlineWidth": 8,
+    "lineSpacing": 1.24,
+    "maxLines": 2,
+    "safeZone": "mobile-9x16"
+  },
+  "captionMode": "karaoke",
+  "showProgressBar": true,
+  "showTitleBanner": false,
+  "visibilityPolicy": {
+    "showSourceAttribution": false,
+    "showTechnicalAnnotations": false,
+    "showDebugOverlay": false,
+    "showSubtitles": true,
+    "showScientificLabels": true,
+    "showEducationalCallouts": true,
+    "showScaleDisclaimerWhenRequired": false
+  },
+  "rhythmicAudio": {
+    "masteringPreset": "shorts-14lufs",
+    "maxSfxGainDb": -24,
+    "minVoHeadroomDb": 14,
+    "breathPockets": [
+      {
+        "id": "moon-pocket-libration",
+        "beforeShotId": "s05_libration",
+        "durationMs": 620,
+        "depthDb": -24,
+        "attackMs": 140,
+        "releaseMs": 280
+      },
+      {
+        "id": "moon-pocket-payoff",
+        "beforeShotId": "s06_payoff",
+        "durationMs": 580,
+        "depthDb": -30,
+        "attackMs": 140,
+        "releaseMs": 320
+      }
+    ],
+    "semanticCues": [
+      {
+        "id": "moon-hook-chime",
+        "shotId": "s01_hook",
+        "assetId": "cosmic-orbit-chime",
+        "offsetMs": 220,
+        "durationMs": 620,
+        "gainDb": -30,
+        "fadeOutMs": 160,
+        "lowpassHz": 3200
+      },
+      {
+        "id": "moon-nonrot-jcut",
+        "shotId": "s02_non_rotating",
+        "assetId": "cosmic-orbit-chime",
+        "offsetMs": -240,
+        "durationMs": 480,
+        "gainDb": -27,
+        "fadeInMs": 220,
+        "fadeOutMs": 220,
+        "lowpassHz": 2400,
+        "reverse": true,
+        "edit": "J-cut"
+      },
+      {
+        "id": "moon-lock-lcut",
+        "shotId": "s03_tidal_lock",
+        "assetId": "cosmic-orbit-chime",
+        "offsetMs": -210,
+        "durationMs": 640,
+        "gainDb": -28,
+        "fadeOutMs": 220,
+        "edit": "L-cut"
+      },
+      {
+        "id": "moon-cycle-ping",
+        "shotId": "s03_tidal_lock",
+        "assetId": "cosmic-scale-ping",
+        "offsetMs": 2200,
+        "durationMs": 220,
+        "gainDb": -26,
+        "fadeOutMs": 90
+      },
+      {
+        "id": "moon-libration-tick",
+        "shotId": "s05_libration",
+        "assetId": "cosmic-pop",
+        "offsetMs": 1600,
+        "durationMs": 130,
+        "gainDb": -32,
+        "fadeOutMs": 45
+      },
+      {
+        "id": "moon-payoff-bloom",
+        "shotId": "s06_payoff",
+        "assetId": "cosmic-impact-soft",
+        "offsetMs": 70,
+        "durationMs": 560,
+        "gainDb": -26,
+        "fadeOutMs": 180,
+        "lowpassHz": 340
+      }
+    ]
+  },
+  "motionTimeline": {
+    "runtimeVersion": "cosmic-motion-1.4.0",
+    "fovRibbon": { "enabled": false },
+    "layers": [
+      { "id": "stars", "depth": 0.16, "opacity": 1 },
+      { "id": "nebula", "depth": 0.42, "opacity": 0.9 },
+      { "id": "world", "depth": 1, "opacity": 1 },
+      { "id": "foreground", "depth": 1.32, "opacity": 0.85 }
+    ],
+    "sharedObjects": []
+  },
+  "shots": [
+    {
+      "id": "s01_hook",
+      "chapterId": "ch01_moon",
+      "narrativePurpose": "Đặt câu hỏi trung tâm: Mặt Trăng luôn quay một mặt về Trái Đất có nghĩa là nó không tự quay?",
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "pulse-callout",
+      "expression": "focused",
+      "dialogueText": "Đêm nào nhìn lên trời, ta cũng thấy cùng một gương mặt của Mặt Trăng. Phải chăng nó đứng yên và không hề tự quay?",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "audioCues": { "ambience": "deep-space-bed", "scoreMood": "cosmic-curiosity-bed" },
+      "camera": "pull",
+      "transitionIn": { "type": "cut", "overlapFrames": 0 },
+      "editing": { "leadInMs": 80, "tailOutMs": 140, "trimVoSilence": true },
+      "motionScene": {
+        "sceneGroupId": "moon-journey",
+        "recipeId": "planet-orbit-explanation",
+        "compositionFamily": "character-led-opening",
+        "colorMood": "mystery",
+        "claimIds": ["CL-MOON-01"],
+        "cameraDirector": {
+          "preset": "pullback-reveal",
+          "directorMode": "controlled-overshoot-settle",
+          "settleOvershoot": 0.08,
+          "intent": "establish",
+          "targetObjectId": "hook-moon",
+          "fromZoom": 1.2,
+          "toZoom": 0.96,
+          "panX": 0,
+          "panY": -16,
+          "easing": "smoothstep"
+        },
+        "objects": [
+          {
+            "id": "hook-moon-orbit",
+            "kind": "orbit-ring",
+            "layerId": "world",
+            "position": { "x": 585, "y": 870 },
+            "baseRadius": 235,
+            "color": "#5CD8FF"
+          },
+          {
+            "id": "hook-earth",
+            "kind": "earth",
+            "layerId": "world",
+            "position": { "x": 585, "y": 870 },
+            "baseRadius": 88,
+            "isHero": true,
+            "motionLayers": [
+              { "presetId": "earth-axial-spin", "slot": "primary", "enabled": true, "weight": 1, "speed": 1.2, "amplitude": 1 }
+            ]
+          },
+          {
+            "id": "hook-moon",
+            "kind": "moon",
+            "layerId": "world",
+            "position": { "x": 585, "y": 870 },
+            "baseRadius": 48,
+            "isHero": true,
+            "orbit": { "centerObjectId": "hook-earth", "radiusX": 235, "radiusY": 115, "startDeg": -40, "angularSpeedDegPerSec": 36, "trailLength": 14 },
+            "metadata": { "surfaceMarkerColor": "#FFD42A", "surfaceMarkerAngleDeg": 180 },
+            "motionLayers": [
+              { "presetId": "moon-tidal-lock", "slot": "primary", "enabled": true, "weight": 1, "speed": 1, "amplitude": 1 }
+            ]
+          },
+          {
+            "id": "tomhung-moon-01",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "foreground",
+            "position": { "x": 265, "y": 1110 },
+            "baseRadius": 122,
+            "motionLayers": [
+              { "presetId": "gentle-float", "slot": "secondary", "enabled": true, "weight": 0.7, "speed": 1, "amplitude": 0.8 }
+            ],
+            "tomhungStates": [
+              { "frame": 0, "facing": "three-quarter-right", "emotion": "curious", "motion": "enter", "safeMarginPx": 96, "lookAtObjectId": "hook-moon" },
+              { "frame": 42, "facing": "three-quarter-right", "emotion": "thinking", "motion": "curious", "safeMarginPx": 96, "lookAtObjectId": "hook-moon" },
+              { "frame": 96, "facing": "three-quarter-right", "emotion": "explaining", "motion": "point-up", "safeMarginPx": 96, "gestureTargetObjectId": "hook-moon" }
+            ]
+          }
+        ],
+        "textCues": [
+          {
+            "id": "moon-s01-hook",
+            "role": "title",
+            "layoutPreset": "editorial-metric",
+            "eyebrow": "BÍ ẨN QUỸ ĐẠO",
+            "text": "1 MẶT QUEN?",
+            "nonOverlappingGroup": "hero-headline",
+            "x": 110,
+            "y": 295,
+            "align": "start",
+            "fontSize": 84,
+            "startFrame": 0,
+            "endFrame": 195,
+            "exitDurationFrames": 5,
+            "animation": "masked-reveal",
+            "claimIds": ["CL-MOON-01"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s02_non_rotating",
+      "chapterId": "ch01_moon",
+      "narrativePurpose": "Chứng minh trực quan: nếu Mặt Trăng không tự xoay quanh trục, mặt kia sẽ lộ ra sau nửa quỹ đạo.",
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "pulse-callout",
+      "expression": "focused",
+      "dialogueText": "Thử tưởng tượng Mặt Trăng không tự xoay quanh trục khi bay quanh Trái Đất. Chỉ sau nửa vòng quỹ đạo, mặt khuất sẽ lập tức quay thẳng về phía chúng ta.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "audioCues": { "ambience": "deep-space-bed", "scoreMood": "cosmic-curiosity-bed" },
+      "camera": "push",
+      "transitionIn": { "type": "camera-zoom", "overlapFrames": 10 },
+      "editing": { "leadInMs": 80, "tailOutMs": 140, "trimVoSilence": true },
+      "motionScene": {
+        "sceneGroupId": "moon-journey",
+        "recipeId": "planet-orbit-explanation",
+        "compositionFamily": "cause-effect-transformation",
+        "colorMood": "danger",
+        "claimIds": ["CL-MOON-01"],
+        "transition": { "type": "camera-zoom", "overlapFrames": 10 },
+        "cameraDirector": {
+          "preset": "slow-push-in",
+          "directorMode": "dolly-in",
+          "intent": "compare",
+          "targetObjectId": "nonrot-earth",
+          "fromZoom": 0.96,
+          "toZoom": 1.12,
+          "panX": 0,
+          "panY": 0,
+          "easing": "ease-in-out"
+        },
+        "objects": [
+          {
+            "id": "nonrot-ring",
+            "kind": "orbit-ring",
+            "layerId": "world",
+            "position": { "x": 540, "y": 880 },
+            "baseRadius": 250,
+            "color": "#FF7A59"
+          },
+          {
+            "id": "nonrot-earth",
+            "kind": "earth",
+            "layerId": "world",
+            "position": { "x": 540, "y": 880 },
+            "baseRadius": 84,
+            "isHero": true,
+            "motionLayers": [
+              { "presetId": "earth-axial-spin", "slot": "primary", "enabled": true, "weight": 1, "speed": 1.2, "amplitude": 1 }
+            ]
+          },
+          {
+            "id": "nonrot-moon",
+            "kind": "moon",
+            "layerId": "world",
+            "position": { "x": 540, "y": 880 },
+            "baseRadius": 54,
+            "isHero": true,
+            "orbit": { "centerObjectId": "nonrot-earth", "radiusX": 250, "radiusY": 165, "startDeg": 0, "angularSpeedDegPerSec": 58, "trailLength": 16 },
+            "metadata": { "surfaceMarkerColor": "#FF6565", "surfaceMarkerAngleDeg": 180 }
+          },
+          {
+            "id": "tomhung-moon-02",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "foreground",
+            "position": { "x": 815, "y": 1150 },
+            "baseRadius": 108,
+            "tomhungStates": [
+              { "frame": 0, "facing": "three-quarter-left", "emotion": "surprised", "motion": "point-left", "safeMarginPx": 96, "gestureTargetObjectId": "nonrot-moon", "lookAtObjectId": "nonrot-moon" }
+            ]
+          }
+        ],
+        "textCues": [
+          {
+            "id": "moon-s02-nonrot",
+            "role": "title",
+            "layoutPreset": "editorial-metric",
+            "eyebrow": "NẾU KHÔNG TỰ QUAY",
+            "text": "LỘ MẶT KHUẤT",
+            "nonOverlappingGroup": "hero-headline",
+            "x": 110,
+            "y": 295,
+            "align": "start",
+            "fontSize": 74,
+            "startFrame": 10,
+            "endFrame": 225,
+            "exitDurationFrames": 5,
+            "animation": "masked-reveal",
+            "claimIds": ["CL-MOON-01"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s03_tidal_lock",
+      "chapterId": "ch01_moon",
+      "narrativePurpose": "Giải thích khóa thủy triều 1:1 với chu kỳ 27,3 ngày.",
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "pulse-callout",
+      "expression": "focused",
+      "dialogueText": "Nhưng ngoài đời thực, Mặt Trăng lại tự quay đúng một vòng mỗi hai mươi bảy phẩy ba ngày, khớp hệt thời gian đi hết một vòng quanh Trái Đất. Nhờ nhịp đồng bộ ấy, một nửa luôn hướng vào ta.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "audioCues": { "ambience": "deep-space-bed", "scoreMood": "cosmic-curiosity-bed" },
+      "camera": "wide",
+      "transitionIn": { "type": "aperture-clip", "overlapFrames": 10 },
+      "editing": { "leadInMs": 80, "tailOutMs": 140, "trimVoSilence": true },
+      "motionScene": {
+        "sceneGroupId": "moon-journey",
+        "recipeId": "planet-orbit-explanation",
+        "compositionFamily": "journey-follow-path",
+        "colorMood": "discovery",
+        "claimIds": ["CL-MOON-02"],
+        "transition": { "type": "aperture-clip", "overlapFrames": 10, "portalObjectId": "locked-earth" },
+        "cameraDirector": {
+          "preset": "parallax-orbit-2d",
+          "intent": "follow",
+          "targetObjectId": "locked-moon",
+          "fromZoom": 0.98,
+          "toZoom": 1.08,
+          "panX": 0,
+          "panY": 0,
+          "easing": "smoothstep"
+        },
+        "objects": [
+          {
+            "id": "locked-ring",
+            "kind": "orbit-ring",
+            "layerId": "world",
+            "position": { "x": 540, "y": 900 },
+            "baseRadius": 265,
+            "color": "#5CD8FF"
+          },
+          {
+            "id": "locked-earth",
+            "kind": "earth",
+            "layerId": "world",
+            "position": { "x": 540, "y": 900 },
+            "baseRadius": 88,
+            "isHero": true,
+            "motionLayers": [
+              { "presetId": "earth-axial-spin", "slot": "primary", "enabled": true, "weight": 1, "speed": 1.2, "amplitude": 1 }
+            ]
+          },
+          {
+            "id": "locked-moon",
+            "kind": "moon",
+            "layerId": "world",
+            "position": { "x": 540, "y": 900 },
+            "baseRadius": 54,
+            "isHero": true,
+            "orbit": { "centerObjectId": "locked-earth", "radiusX": 265, "radiusY": 165, "startDeg": -70, "angularSpeedDegPerSec": 52, "trailLength": 14 },
+            "metadata": { "surfaceMarkerColor": "#FFD42A", "surfaceMarkerAngleDeg": 180 },
+            "motionLayers": [
+              { "presetId": "moon-tidal-lock", "slot": "primary", "enabled": true, "weight": 1, "speed": 1, "amplitude": 1 }
+            ]
+          },
+          {
+            "id": "lock-clock",
+            "kind": "clock-dial",
+            "layerId": "world",
+            "position": { "x": 810, "y": 630 },
+            "baseRadius": 56,
+            "color": "#FFD42A"
+          }
+        ],
+        "textCues": [
+          {
+            "id": "moon-s03-period",
+            "role": "data-value",
+            "layoutPreset": "editorial-metric",
+            "eyebrow": "KHÓA THỦY TRIỀU 1:1",
+            "text": "27,3",
+            "unitText": "NGÀY",
+            "nonOverlappingGroup": "hero-headline",
+            "x": 110,
+            "y": 295,
+            "align": "start",
+            "fontSize": 96,
+            "startFrame": 12,
+            "endFrame": 270,
+            "exitDurationFrames": 5,
+            "animation": "metric-counter",
+            "metric": { "from": 0, "to": 27.3, "format": "vi-decimal", "decimals": 1 },
+            "claimIds": ["CL-MOON-02"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s04_same_side_lit",
+      "chapterId": "ch01_moon",
+      "narrativePurpose": "Làm rõ mặt xa vẫn nhận ánh sáng Mặt Trời theo chu kỳ pha, không bị tối vĩnh viễn.",
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "pulse-callout",
+      "expression": "focused",
+      "dialogueText": "Điều đó không có nghĩa nửa kia tối quanh năm. Khi Mặt Trăng chuyển động, ánh nắng Mặt Trời vẫn lần lượt chiếu sáng khắp cả mặt gần lẫn mặt xa.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "audioCues": { "ambience": "deep-space-bed", "scoreMood": "cosmic-curiosity-bed" },
+      "camera": "pan-right",
+      "transitionIn": { "type": "aperture-clip", "overlapFrames": 10 },
+      "editing": { "leadInMs": 80, "tailOutMs": 140, "trimVoSilence": true },
+      "motionScene": {
+        "sceneGroupId": "moon-journey",
+        "recipeId": "light-travel-comparison",
+        "compositionFamily": "side-by-side-comparison",
+        "colorMood": "light",
+        "claimIds": ["CL-MOON-03"],
+        "transition": { "type": "aperture-clip", "overlapFrames": 10, "portalObjectId": "lit-moon" },
+        "cameraDirector": {
+          "preset": "horizontal-pan",
+          "intent": "reveal",
+          "targetObjectId": "lit-moon",
+          "fromZoom": 0.98,
+          "toZoom": 1.04,
+          "panX": 20,
+          "panY": 0,
+          "easing": "ease-in-out"
+        },
+        "objects": [
+          {
+            "id": "sun-lit-s04",
+            "kind": "sun",
+            "layerId": "world",
+            "position": { "x": 180, "y": 860 },
+            "baseRadius": 102,
+            "motionLayers": [
+              { "presetId": "solar-corona-pulse", "slot": "lighting", "enabled": true, "weight": 0.9, "speed": 1.1, "amplitude": 1 }
+            ]
+          },
+          {
+            "id": "sunbeam-s04",
+            "kind": "photon-stream",
+            "layerId": "world",
+            "position": { "x": 280, "y": 860 },
+            "baseRadius": 230,
+            "targetObjectId": "lit-moon",
+            "color": "#FFD42A"
+          },
+          {
+            "id": "earth-s04",
+            "kind": "earth",
+            "layerId": "world",
+            "position": { "x": 580, "y": 860 },
+            "baseRadius": 66,
+            "motionLayers": [
+              { "presetId": "earth-axial-spin", "slot": "primary", "enabled": true, "weight": 1, "speed": 1.2, "amplitude": 1 }
+            ]
+          },
+          {
+            "id": "lit-moon",
+            "kind": "moon",
+            "layerId": "world",
+            "position": { "x": 580, "y": 860 },
+            "baseRadius": 46,
+            "isHero": true,
+            "orbit": { "centerObjectId": "earth-s04", "radiusX": 215, "radiusY": 125, "startDeg": 20, "angularSpeedDegPerSec": 48, "trailLength": 10 },
+            "motionLayers": [
+              { "presetId": "moon-phase-sweep", "slot": "lighting", "enabled": true, "weight": 1, "speed": 1.4, "amplitude": 1 }
+            ]
+          }
+        ],
+        "textCues": [
+          {
+            "id": "moon-s04-lit",
+            "role": "title",
+            "layoutPreset": "editorial-metric",
+            "eyebrow": "CHU KỲ PHA MẶT TRĂNG",
+            "text": "MẶT XA VẪN SÁNG",
+            "nonOverlappingGroup": "hero-headline",
+            "x": 110,
+            "y": 295,
+            "align": "start",
+            "fontSize": 66,
+            "startFrame": 12,
+            "endFrame": 235,
+            "exitDurationFrames": 5,
+            "animation": "masked-reveal",
+            "claimIds": ["CL-MOON-03"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s05_libration",
+      "chapterId": "ch01_moon",
+      "narrativePurpose": "Giải thích libration giúp Trái Đất quan sát được ~59% bề mặt Mặt Trăng thay vì đúng 50%.",
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "pulse-callout",
+      "expression": "focused",
+      "dialogueText": "Và vì quỹ đạo hơi dẹt kèm trục nghiêng nhẹ, Mặt Trăng như hơi nghiêng lắc qua lại. Theo thời gian, Trái Đất thực ra quan sát được khoảng năm mươi chín phần trăm bề mặt.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "audioCues": { "ambience": "deep-space-bed", "scoreMood": "cosmic-curiosity-bed" },
+      "camera": "close-up",
+      "transitionIn": { "type": "aperture-clip", "overlapFrames": 10 },
+      "editing": { "leadInMs": 80, "tailOutMs": 140, "trimVoSilence": true },
+      "motionScene": {
+        "sceneGroupId": "moon-journey",
+        "recipeId": "scientific-scale-journey",
+        "compositionFamily": "macro-insert",
+        "colorMood": "discovery",
+        "claimIds": ["CL-MOON-04"],
+        "transition": { "type": "aperture-clip", "overlapFrames": 10, "portalObjectId": "wobble-moon" },
+        "cameraDirector": {
+          "preset": "macro-reveal",
+          "directorMode": "dolly-in",
+          "intent": "emphasize",
+          "targetObjectId": "wobble-moon",
+          "fromZoom": 0.94,
+          "toZoom": 1.16,
+          "panX": 0,
+          "panY": 0,
+          "easing": "smoothstep"
+        },
+        "objects": [
+          {
+            "id": "libration-inset",
+            "kind": "optical-inset",
+            "layerId": "world",
+            "position": { "x": 600, "y": 870 },
+            "baseRadius": 220,
+            "color": "#5CD8FF",
+            "label": "Dao động lắc"
+          },
+          {
+            "id": "wobble-moon",
+            "kind": "moon",
+            "layerId": "world",
+            "position": { "x": 600, "y": 870 },
+            "baseRadius": 175,
+            "isHero": true,
+            "metadata": { "surfaceMarkerColor": "#FFD42A", "surfaceMarkerAngleDeg": 170 },
+            "motionLayers": [
+              { "presetId": "moon-libration-wobble", "slot": "primary", "enabled": true, "weight": 1.2, "speed": 1.8, "amplitude": 1.3 }
+            ]
+          },
+          {
+            "id": "tomhung-moon-05",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "foreground",
+            "position": { "x": 250, "y": 1125 },
+            "baseRadius": 110,
+            "tomhungStates": [
+              { "frame": 0, "facing": "three-quarter-right", "emotion": "curious", "motion": "point-right", "safeMarginPx": 96, "gestureTargetObjectId": "wobble-moon", "lookAtObjectId": "wobble-moon" }
+            ]
+          }
+        ],
+        "textCues": [
+          {
+            "id": "moon-s05-59pct",
+            "role": "data-value",
+            "layoutPreset": "editorial-metric",
+            "eyebrow": "HIỆN TƯỢNG LẮC NHẸ",
+            "text": "59%",
+            "unitText": "BỀ MẶT NHÌN THẤY",
+            "nonOverlappingGroup": "hero-headline",
+            "x": 110,
+            "y": 295,
+            "align": "start",
+            "fontSize": 96,
+            "startFrame": 12,
+            "endFrame": 270,
+            "exitDurationFrames": 5,
+            "animation": "metric-counter",
+            "metric": { "from": 50, "to": 59, "format": "integer", "suffix": "%" },
+            "claimIds": ["CL-MOON-04"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s06_payoff",
+      "chapterId": "ch01_moon",
+      "narrativePurpose": "Chốt lại câu trả lời đồng bộ 1:1 và màn chào thương hiệu của TomHưng.",
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "pulse-callout",
+      "expression": "focused",
+      "dialogueText": "Vậy Mặt Trăng vẫn tự quay đều đặn, chỉ là xoay vừa khít một nhịp với quỹ đạo quanh Trái Đất, nên ta luôn thấy gần như cùng một mặt quen thuộc.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "audioCues": { "ambience": "deep-space-bed", "scoreMood": "cosmic-curiosity-bed" },
+      "camera": "pull",
+      "transitionIn": { "type": "aperture-clip", "overlapFrames": 12 },
+      "editing": { "leadInMs": 80, "tailOutMs": 280, "trimVoSilence": true },
+      "motionScene": {
+        "sceneGroupId": "moon-journey",
+        "recipeId": "planet-orbit-explanation",
+        "compositionFamily": "character-led-opening",
+        "colorMood": "discovery",
+        "claimIds": ["CL-MOON-02", "CL-MOON-04"],
+        "transition": { "type": "aperture-clip", "overlapFrames": 12, "portalObjectId": "payoff-earth-s06" },
+        "cameraDirector": {
+          "preset": "pullback-reveal",
+          "directorMode": "controlled-overshoot-settle",
+          "settleOvershoot": 0.06,
+          "intent": "resolve",
+          "targetObjectId": "payoff-earth-s06",
+          "fromZoom": 1.12,
+          "toZoom": 0.96,
+          "panX": 0,
+          "panY": 0,
+          "easing": "smoothstep"
+        },
+        "objects": [
+          {
+            "id": "payoff-ring-s06",
+            "kind": "orbit-ring",
+            "layerId": "world",
+            "position": { "x": 540, "y": 870 },
+            "baseRadius": 235,
+            "color": "#5CD8FF"
+          },
+          {
+            "id": "payoff-earth-s06",
+            "kind": "earth",
+            "layerId": "world",
+            "position": { "x": 540, "y": 870 },
+            "baseRadius": 86,
+            "isHero": true,
+            "motionLayers": [
+              { "presetId": "earth-axial-spin", "slot": "primary", "enabled": true, "weight": 1, "speed": 1.2, "amplitude": 1 }
+            ]
+          },
+          {
+            "id": "payoff-moon-s06",
+            "kind": "moon",
+            "layerId": "world",
+            "position": { "x": 540, "y": 870 },
+            "baseRadius": 48,
+            "isHero": true,
+            "orbit": { "centerObjectId": "payoff-earth-s06", "radiusX": 235, "radiusY": 120, "startDeg": 15, "angularSpeedDegPerSec": 42, "trailLength": 12 },
+            "metadata": { "surfaceMarkerColor": "#FFD42A", "surfaceMarkerAngleDeg": 180 },
+            "motionLayers": [
+              { "presetId": "moon-tidal-lock", "slot": "primary", "enabled": true, "weight": 1, "speed": 1, "amplitude": 1 }
+            ]
+          },
+          {
+            "id": "tomhung-moon-06",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "foreground",
+            "position": { "x": 790, "y": 1120 },
+            "baseRadius": 122,
+            "tomhungStates": [
+              { "frame": 0, "facing": "three-quarter-left", "emotion": "proud", "motion": "orbit-companion", "safeMarginPx": 96, "lookAtObjectId": "payoff-earth-s06" },
+              { "frame": 115, "facing": "front", "emotion": "excited", "motion": "brand-signature", "brandSignatureVariant": "crown-bounce", "safeMarginPx": 96 }
+            ]
+          }
+        ],
+        "textCues": [
+          {
+            "id": "moon-s06-summary",
+            "role": "data-value",
+            "layoutPreset": "editorial-metric",
+            "eyebrow": "ĐỒNG BỘ QUỸ ĐẠO",
+            "text": "1 : 1",
+            "unitText": "TỰ QUAY = QUỸ ĐẠO",
+            "nonOverlappingGroup": "hero-headline",
+            "x": 110,
+            "y": 295,
+            "align": "start",
+            "fontSize": 96,
+            "startFrame": 12,
+            "endFrame": 240,
+            "exitDurationFrames": 4,
+            "animation": "masked-reveal",
+            "claimIds": ["CL-MOON-02"]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0",
+  "briefId": "cosmic-phase12c-universe-regression",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Năm ánh sáng dùng để đo gì?",
+      "expectedAnswer": "Khoảng cách ánh sáng đi trong một năm.",
+      "requiredChannels": ["narration", "visual"],
+      "evidenceShotId": "s02_sunlight",
+      "humanCheckStatus": "pending"
+    },
+    {
+      "id": "q2",
+      "question": "Vì sao ta thấy ngôi sao gần nhất của hơn bốn năm trước?",
+      "expectedAnswer": "Vì ánh sáng từ Proxima Centauri mất hơn bốn năm mới đến Trái Đất.",
+      "requiredChannels": ["narration", "visual"],
+      "evidenceShotId": "s03_nearest_star",
+      "humanCheckStatus": "pending"
+    },
+    {
+      "id": "q3",
+      "question": "Đĩa sao Ngân Hà rộng khoảng bao nhiêu?",
+      "expectedAnswer": "Khoảng 100.000 năm ánh sáng.",
+      "requiredChannels": ["narration", "visual"],
+      "evidenceShotId": "s04_milky_way",
+      "humanCheckStatus": "pending"
+    },
+    {
+      "id": "q4",
+      "question": "Vì sao khoảng cách hiện tại có thể lớn hơn khoảng cách suy từ thời gian ánh sáng đã truyền?",
+      "expectedAnswer": "Không gian giãn nở trong lúc ánh sáng truyền tới ta.",
+      "requiredChannels": ["narration", "visual"],
+      "evidenceShotId": "s05_expansion",
+      "humanCheckStatus": "pending"
+    },
+    {
+      "id": "q5",
+      "question": "Con số 93 tỷ năm ánh sáng đo phần nào?",
+      "expectedAnswer": "Đường kính hiện tại của vũ trụ quan sát được. Kích thước toàn bộ vũ trụ vẫn chưa biết.",
+      "requiredChannels": ["narration", "visual"],
+      "evidenceShotId": "s06_payoff",
+      "humanCheckStatus": "pending"
+    }
+  ]
+}

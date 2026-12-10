@@ -48,6 +48,30 @@
       "angle": "Hiệu ứng nhà kính khí quyển CO2 dày đặc giữ bức xạ nhiệt",
       "status": "baseline",
       "createdAt": "2026-12-08T12:00:00Z"
+    },
+    {
+      "projectId": "cosmic-phase12c-universe-regression",
+      "topic": "Nếu vũ trụ 13,8 tỷ năm tuổi, sao vùng quan sát được lại rộng tới 93 tỷ năm ánh sáng?",
+      "normalizedTopic": "nếu vũ trụ 13 8 tỷ năm tuổi sao vùng quan sát được lại rộng tới 93 tỷ năm ánh sáng",
+      "angle": "Baseline hồi quy Phase 12C không kế thừa code one-off: giãn nở không gian trong khi ánh sáng truyền đi",
+      "status": "awaiting-approval",
+      "createdAt": "2026-12-10T18:00:00Z"
+    },
+    {
+      "projectId": "cosmic-phase12d-moon-same-face",
+      "topic": "Vì sao chúng ta luôn nhìn thấy gần như cùng một mặt của Mặt Trăng?",
+      "normalizedTopic": "vì sao chúng ta luôn nhìn thấy gần như cùng một mặt của mặt trăng",
+      "angle": "Khóa thủy triều 1:1 (27,3 ngày), mặt xa vẫn nhận nắng Mặt Trời và hiệu ứng lắc ~59%",
+      "status": "awaiting-approval",
+      "createdAt": "2026-12-10T19:00:00Z"
+    },
+    {
+      "projectId": "cosmic-phase12d-saturn-float",
+      "topic": "Tại sao Sao Thổ nhẹ hơn nước?",
+      "normalizedTopic": "tại sao sao thổ nhẹ hơn nước",
+      "angle": "Khối lượng ~95x nhưng thể tích ~763x, cấu tạo hyđrô/heli cho mật độ ~0,687 g/cm³ (mô hình so sánh lý thuyết)",
+      "status": "awaiting-approval",
+      "createdAt": "2026-12-10T19:30:00Z"
     }
   ]
 }

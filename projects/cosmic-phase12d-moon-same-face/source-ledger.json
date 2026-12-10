@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-phase12d-moon-same-face",
+  "verifiedAt": "2026-12-10",
+  "sources": [
+    {
+      "id": "SRC-NASA-MOON-FACTS",
+      "publisher": "NASA Science",
+      "title": "Moon: Facts — Orbit and Rotation",
+      "url": "https://science.nasa.gov/moon/facts/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Mặt Trăng hoàn thành một vòng quay quanh Trái Đất và một vòng tự quay quanh trục trong khoảng 27,3 ngày (khóa thủy triều / đồng bộ 1:1).",
+        "Sự đồng bộ giữa tự quay và quỹ đạo khiến cùng một bán cầu (mặt gần) luôn hướng về Trái Đất."
+      ]
+    },
+    {
+      "id": "SRC-NASA-MOON-PHASES",
+      "publisher": "NASA Science",
+      "title": "Lunar Phases and Eclipses (including Libration)",
+      "url": "https://science.nasa.gov/moon/lunar-phases-and-eclipses/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Ánh sáng Mặt Trời vẫn chiếu lên cả mặt gần và mặt xa khi Mặt Trăng quay quanh Trái Đất theo chu kỳ pha.",
+        "Nhờ độ nghiêng trục và quỹ đạo elip (hiện tượng lắc nhẹ / libration), từ Trái Đất có thể quan sát được khoảng 59% bề mặt Mặt Trăng theo thời gian."
+      ]
+    }
+  ]
+}

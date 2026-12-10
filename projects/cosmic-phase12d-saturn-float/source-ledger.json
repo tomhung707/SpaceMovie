@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-phase12d-saturn-float",
+  "verifiedAt": "2026-12-10",
+  "sources": [
+    {
+      "id": "SRC-NASA-SATURN-FACTS",
+      "publisher": "NASA Science",
+      "title": "Saturn: Facts — Density, Volume, Mass & Composition",
+      "url": "https://science.nasa.gov/saturn/facts/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Mật độ trung bình của Sao Thổ là khoảng 0,687 g/cm³ (thấp hơn nước ở 1,00 g/cm³).",
+        "Sao Thổ rộng hơn Trái Đất khoảng 9 lần về đường kính, thể tích gấp khoảng 763 lần Trái Đất nhưng khối lượng chỉ khoảng 95 lần Trái Đất.",
+        "Sao Thổ cấu tạo chủ yếu từ hyđrô và heli, không có bề mặt rắn."
+      ]
+    },
+    {
+      "id": "SRC-NASA-EARTH-FACTS",
+      "publisher": "NASA Science",
+      "title": "Earth: Facts — Mean Density",
+      "url": "https://science.nasa.gov/earth/facts/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Trái Đất là hành tinh đất đá có mật độ trung bình cao nhất Hệ Mặt Trời (~5,51 g/cm³)."
+      ]
+    },
+    {
+      "id": "SRC-NASA-SATURN-OVERVIEW",
+      "publisher": "NASA Science",
+      "title": "Saturn Overview",
+      "url": "https://science.nasa.gov/saturn/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Sao Thổ là hành tinh khí khổng lồ; ví dụ 'nổi trên nước' chỉ là phép so sánh mật độ trung bình trên lý thuyết."
+      ]
+    }
+  ]
+}
