@@ -8,8 +8,9 @@
 
 ## 2. Standalone TomHưng Production (`tomhung-production` Master Skill)
 - When asked to make a TomHưng science YouTube Short from a topic (e.g. `"Làm video về..."`), **automatically activate `.agents/skills/tomhung-production/SKILL.md`** (or invoke `$tomhung-production`).
-- Read `memory/brand-memory.json`, `memory/production-defaults.json`, `memory/creative-preferences.json`, and `memory/topic-history.json` before authoring project artifacts (`source-ledger.json`, `claim-ledger.json`, `script.md`, `comprehension-questions.json`, `brief.json`).
-- **Runtime Lock Rule:** Treat `src/` and `contracts/` as read-only during standalone video production. Express new episodes strictly through declarative `projects/<id>/*.json`. Never modify runtime code for a single topic, never spawn Codex workers (`src/runner/`) or require Antigravity during normal single-agent production, and never render 1080p masters or upload before explicit human approval (`HUMAN_REVIEW_PENDING`).
+- Read `memory/brand-memory.json`, `memory/production-defaults.json`, `memory/creative-preferences.json`, `memory/topic-history.json`, and `.agents/skills/tomhung-production/references/{asset-registry-digest.json,scene-recipe-library.md,clean-visual-standard.md,cli-and-brief-recipe.md}` before authoring project artifacts (`source-ledger.json`, `claim-ledger.json`, `script.md`, `comprehension-questions.json`, `brief.json`).
+- **Low-Token & Runtime Lock Rule:** Treat `src/` and `contracts/` as read-only during standalone video production. Never modify runtime code, never overwrite historical `projects/*`, never write ad-hoc helper scripts in `out/`, never run full `typecheck`/`test`/`explorer:build` for a topic (runtime baseline is pre-verified), never spawn Codex workers (`src/runner/`), and never render 1080p masters or upload before explicit human approval (`HUMAN_REVIEW_PENDING`).
+- **Brand Acting Standard:** On multi-shot Shorts (`>= 4` shots), TomHưng (`tomhung-cosmic-v1`) must act in `>= 3` beats (hook, `>= 1` mid interactive/reaction beat, closing payoff) with `>= 2` distinct motions, stepping offscreen only on full-canvas diagrams.
 
 ## 3. Clean Visual Standard (Permanent User Rule)
 > "Video TomHưng phải có hình ảnh sạch, chuyên nghiệp. Không hiển thị nguồn tham khảo, chú thích kỹ thuật hoặc debug text trực tiếp trên video theo mặc định. Nguồn khoa học được lưu trong metadata và publishing package."
@@ -22,6 +23,8 @@
 ## 4. Verified CLI, Checkpoint & Verification Commands (Windows)
 - Always use `npm.cmd` and `npx.cmd` on Windows PowerShell (do not alter ExecutionPolicy; avoid multi-line inline scripts or un-declared `npx` downloads).
 - Standalone topic init: `npm.cmd run produce -- --topic="<topic>" --mode=quality --init-only`
-- Deterministic build/VO/render/QA/publish-package: `npm.cmd run produce -- --project=projects/cosmic-<slug> --mode=quality --preview-only`
+- Fast preflight before TTS: `npm.cmd run produce -- --preflight --project=projects/cosmic-<slug>`
+- Master preflight gate check: `npm.cmd run produce -- --master-preflight --project=projects/cosmic-<slug>`
+- Deterministic build/VO/staged-render/QA/publish-package/bundle: `npm.cmd run produce -- --project=projects/cosmic-<slug> --mode=quality --preview-only --bundle`
 - Resume / Status / Dry-run: `--resume`, `--status`, `--dry-run` (preserves completed TTS/render/checkpoint state in `production-state.json`; never auto-switches accounts on quota).
 - Before handoff: run `npm.cmd run typecheck`, `npm.cmd test`, and `npm.cmd run explorer:build`. Keep `node_modules`, `.venv*`, `.cache`, `CODEX_HOME`, secrets, and rendered media out of Git, and package verified review ZIPs (with `manifest.json` SHA-256) when a review milestone completes.

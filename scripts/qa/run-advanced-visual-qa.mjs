@@ -58,7 +58,7 @@ const harnessOutDir = path.resolve('.cache/qa-harness-dist');
 await build({
   root: process.cwd(),
   plugins: [react()],
-  publicDir: 'public',
+  publicDir: false,
   logLevel: 'silent',
   build: {
     outDir: harnessOutDir,
@@ -140,6 +140,8 @@ async function evaluateTimelineInChrome(tl, viewportWidth, viewportHeight, captu
   const glyphErrors = [];
   const renderedEvidenceKinds = new Set();
   const rulerSeenFrames = [];
+  let hostVisibleFrames = 0;
+  const hostDistinctMotions = new Set();
   const markerAnglesByObject = {};
   const errorCodes = new Set();
 
@@ -324,7 +326,15 @@ async function evaluateTimelineInChrome(tl, viewportWidth, viewportHeight, captu
     }
 
     // Rig invariants in rendered DOM
+    let frameHasVisibleHost = false;
     for (const th of snap.tomhungNodes) {
+      const box = th.fullBox;
+      const area = Math.max(1, (box.right - box.left) * (box.bottom - box.top));
+      const vis = intersectArea(box, { left: 0, top: 0, right: tl.width, bottom: tl.height });
+      if (box.right > box.left && vis / area >= 0.15) {
+        frameHasVisibleHost = true;
+        if (th.motion) hostDistinctMotions.add(th.motion);
+      }
       const expectsT = th.facing === 'front' || th.facing === 'three-quarter-left' || th.facing === 'three-quarter-right';
       if (expectsT && th.tEmblem !== 'visible') {
         errorCodes.add('FAULT_MISSING_T_EMBLEM_FRONT');
@@ -339,6 +349,7 @@ async function evaluateTimelineInChrome(tl, viewportWidth, viewportHeight, captu
         rigErrors.push(`Frame ${frame}: TomHưng gesture error ${th.gestureErrorPx.toFixed(1)}px > 26px.`);
       }
     }
+    if (frameHasVisibleHost) hostVisibleFrames++;
 
     // Hero visibility in Chrome viewport
     if (snap.heroes.length > 0) {
@@ -466,6 +477,8 @@ print(json.dumps({'executed': True, 'blankFrames': blanks, 'staticAdjacentPairs'
     evidenceSummary: {
       renderedEvidenceKinds: [...renderedEvidenceKinds],
       rulerSeenCount: rulerSeenFrames.length,
+      hostVisibleFrames,
+      hostDistinctMotions: [...hostDistinctMotions],
       invisibleEvidenceObjects: [],
       missingRulers: [],
       smallLabels: [],

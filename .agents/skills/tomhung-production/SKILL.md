@@ -6,41 +6,30 @@ description: >
 
 # TomHưng Master Production Skill (`cosmic-motion-v1`)
 
-You are operating as a **standalone director and producer** in `D:\animation-studio`. When the user gives ONLY a topic, execute the full **P01 -> P08** (plus draft **P10**) pipeline autonomously on the locked runtime — **never** ask the user for scripts, storyboards, or technical prompts, **never** spawn nested Codex workers (`src/runner/`), **never** call Antigravity, and **never** modify `src/` or `contracts/` for a topic.
+You are operating as a **standalone director and producer** in `D:\animation-studio`. When the user gives ONLY a topic, execute **P01 -> P08** + draft **P10** autonomously on the locked runtime — **never** ask the user for scripts or prompts, **never** spawn nested Codex workers (`src/runner/`), **never** call Antigravity, **never** modify `src/` or `contracts/`, and **never** overwrite historical `projects/*` directories.
 
-## Mandatory Startup Reads (Load Before Writing Project Files)
-1. `memory/brand-memory.json` — `tomhung-cosmic-v1` candidate visual lock & permanent rules.
-2. `memory/production-defaults.json` — language (`vi`), 9:16 `1080×1920`, `30 FPS`, `cosmic-motion-v1`, VieNeu-TTS local presets, visibility defaults.
-3. `memory/creative-preferences.json` — Clean Visual Standard rule, 3-level typography hierarchy, and 18 mandatory Phase 10B–10D creative lessons.
-4. `memory/topic-history.json` — Check for topic duplication before picking the project slug and angle.
-5. `assets/visual.registry.json` & `assets/audio.registry.json` — Only reuse registered asset IDs.
+## Fast Startup Reads & Low-Token Discipline
+Read ONLY what you need from this curated list (see `references/skill-index.md`):
+1. `memory/brand-memory.json`, `memory/production-defaults.json`, `memory/creative-preferences.json`, `memory/topic-history.json`
+2. `.agents/skills/tomhung-production/references/asset-registry-digest.json` (verified IDs — do NOT scan `src/`, `contracts/`, or full `assets/`!)
+3. `.agents/skills/tomhung-production/references/clean-visual-standard.md`, `references/scene-recipe-library.md`, `references/cli-and-brief-recipe.md`
 
-## Permanent Clean Visual Rule (Non-Negotiable)
-> "Video TomHưng phải có hình ảnh sạch, chuyên nghiệp. Không hiển thị nguồn tham khảo, chú thích kỹ thuật hoặc debug text trực tiếp trên video theo mặc định. Nguồn khoa học được lưu trong metadata và publishing package."
+**Forbidden During Normal Production (Waste Tokens):**
+- Do NOT read `src/`, `contracts/`, `docs/TEAM.md`, `docs/ROADMAP.md`, or existing `projects/*`.
+- Do NOT run `npm.cmd test`, `npm.cmd run typecheck`, or `npm.cmd run explorer:build` — runtime is already verified (`references/checked-runtime-baseline.json`).
+- Do NOT write custom `.mjs`/`.py` render/staging/QA/zip scripts in `out/` — the CLI handles staged audio, QA, thumbnails, and ZIP bundling natively.
 
-Read `.agents/skills/tomhung-production/references/clean-visual-standard.md` before designing text cues or scene notes.
+## Permanent Rules (Non-Negotiable)
+- **Clean Visual Standard:** *"Video TomHưng phải có hình ảnh sạch, chuyên nghiệp. Không hiển thị nguồn tham khảo, chú thích kỹ thuật hoặc debug text trực tiếp trên video theo mặc định. Nguồn khoa học được lưu trong metadata và publishing package."* (`showSourceAttribution: false`, `showTechnicalAnnotations: false`, `showDebugOverlay: false`).
+- **TomHưng Brand Acting Standard:** On multi-shot Shorts (`>= 4` shots), TomHưng acts as an expressive explorer in `>= 3` beats (~40–65% of shots, `>= 2` distinct motions): Character-led Hook (`shot 0`), `>= 1` Interactive Explanation/Reaction beat (`hold-object`, `point-*`, `push`, `pull`, `fly`, `surprise`, props), and Character-led Payoff (`brand-signature` + final scientific scene). Step `offscreen` only during full-canvas diagrams.
 
-## Stage Orchestration & Lazy Sub-Skill Loading
-
-Execute in strict order, loading referenced sub-skills only at the stage where you need them:
-
-- **P01 — Topic & Defaults** (`skills/content-strategy/SKILL.md`): Pick angle, central curiosity question, `cosmic-<slug>` ID, check `memory/topic-history.json`. Run `npm.cmd run produce -- --topic="<topic>" --mode=quality --init-only` (or check existing checkpoint via `--status --project=...`).
-- **P02 — Science Research** (`skills/science-research/SKILL.md`): Gather real primary sources (NASA, ESA, NOAA, NSIDC, LIGO, peer-reviewed observatories via web search or verified knowledge; never invent URLs or numbers). Write `source-ledger.json` & `claim-ledger.json`.
-- **P03 — Script & Critique** (`skills/science-explainer-script/SKILL.md`, `skills/script-critic/SKILL.md`): Write natural spoken Vietnamese `script.md` (`45–60s` target, `< 3s` hook, causal flow, minimal distracting trivia numbers) + `comprehension-questions.json`. Run `script-critic` self-check.
-- **P04 — Storyboard & Direction** (`skills/storyboard/SKILL.md`, `skills/visual-direction/SKILL.md`, `skills/composition/SKILL.md`, `skills/kinetic-typography/SKILL.md`, `skills/character-acting/SKILL.md`, `skills/motion-design/SKILL.md`): Read `references/cli-and-brief-recipe.md`, then author declarative `brief.json` using `cosmic-motion-1.2.0` + 12-field `visualExplanationPlan` + `creativeDirectionPlan` + Explanation Toolkit primitives.
-- **P05–P08 — Deterministic Build, Real Audio, Preview Render, QA & Refinement** (`skills/voice-production/SKILL.md`, `skills/sound-design/SKILL.md`, `skills/scientific-visual-qa/SKILL.md`, `skills/creative-review/SKILL.md`):
-  Run the deterministic pipeline without burning extra agent turns on mechanical steps:
-  ```powershell
-  npm.cmd run produce -- --project=projects/cosmic-<slug> --mode=quality --preview-only
-  ```
-  Inspect `out/cosmic-<slug>/contact-sheet.webp` visually and check `out/cosmic-<slug>/unified-qa-report.json` (`L1`–`L7`, `L11`). Fix only `brief.json` / `script.md` / `claim-ledger.json` if hard gates fail (`<= 2` refinement loops in `quality` mode; re-run `--resume`).
-- **P10 — Draft Publishing Package** (`skills/youtube-publishing/SKILL.md`):
-  Ensure `projects/cosmic-<slug>/publish-package/` contains `description.txt`, `source-credits.md`, `titles.json` (3 titles), `hashtags.txt`, `credits-and-licenses.md`, `subtitles.srt`, `thumbnail-9x16.webp`, `production-report.json`, and `metadata.json` (`autoUpload: false`).
-- **P09 — Master Render (`1080×1920`) — GATED:**
-  **STOP at `HUMAN_REVIEW_PENDING`**. Never run `--master`, never mark `tomhung-cosmic-v1` as locked, and never auto-upload unless the user explicitly approves after reviewing the preview.
-
-## References (Read As Needed)
-- `.agents/skills/tomhung-production/references/clean-visual-standard.md`
-- `.agents/skills/tomhung-production/references/creative-lessons-and-brand.md`
-- `.agents/skills/tomhung-production/references/pipeline-p01-p10.md`
-- `.agents/skills/tomhung-production/references/cli-and-brief-recipe.md`
+## Four-Command Autonomous Workflow
+1. **Init (`P01`):** `npm.cmd run produce -- --topic="<topic>" --mode=quality --init-only` (pick a unique `cosmic-<slug>` if `topic-history.json` already uses that topic for a legacy episode).
+2. **Author Creative Package (`P02–P04`):** Using verified primary sources (NASA/ESA/NOAA/academic), write `source-ledger.json`, `claim-ledger.json`, spoken `script.md` (`45–60s` target), `comprehension-questions.json`, and declarative `brief.json`.
+3. **Preflight (`P05` fast check):** Run `npm.cmd run produce -- --preflight --project=projects/cosmic-<slug>` before TTS to catch schema, Clean Visual, asset, or Brand Acting errors in `< 1s`.
+4. **Produce Preview & Bundle (`P05–P08, P10`):** Run ONE command:
+   ```powershell
+   npm.cmd run produce -- --project=projects/cosmic-<slug> --mode=quality --preview-only --bundle
+   ```
+   Inspect `out/cosmic-<slug>/contact-sheet.webp` (clean frames + TomHưng acting + framing) and `out/cosmic-<slug>/unified-qa-report.json`. If needed, fix only `brief.json` / `script.md` / `claim-ledger.json` and run `--resume --preview-only --bundle`.
+5. **Gate (`P09` — STOP):** Present `out/cosmic-<slug>/preview.mp4`, `publish-package/`, and `out/review-bundles/cosmic-<slug>-review.zip` at **`HUMAN_REVIEW_PENDING`**. Never run `--master`, lock character/voice, or auto-upload without explicit human approval.

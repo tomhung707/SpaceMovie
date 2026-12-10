@@ -43,6 +43,8 @@
     { "id": "L15", "sourcePhase": "10C-10D", "rule": "Reuse verified runtime primitives, registries, and cached audio before inventing custom code." },
     { "id": "L16", "sourcePhase": "10B-10D", "rule": "Prefer action, deformation, vectors, and visual state change over long verbose narration." },
     { "id": "L17", "sourcePhase": "10D", "rule": "Trim distracting secondary numbers when a single clean ratio or speed makes the physics immediately understandable." },
-    { "id": "L18", "sourcePhase": "10C-10D", "rule": "Avoid mandatory artificial zoom or wiggle when a composed hold increases comprehension." }
+    { "id": "L18", "sourcePhase": "10C-10D", "rule": "Avoid mandatory artificial zoom or wiggle when a composed hold increases comprehension." },
+    { "id": "L19", "sourcePhase": "11B", "rule": "Keep TomHưng active as a curious science explorer across hook, interactive demonstration/reaction beats, and payoff (>= 3 host shots on 5-7 shot Shorts) without acting like a corner sticker." },
+    { "id": "L20", "sourcePhase": "11B", "rule": "Use --preflight before TTS/render and --preview-only --bundle directly instead of writing ad-hoc helper scripts." }
   ]
 }

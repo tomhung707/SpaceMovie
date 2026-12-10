@@ -19,6 +19,7 @@ import {
   initProject,
   packageProjectBundle,
   planProjectAssets,
+  preflightProject,
   renderProjectMaster,
   renderProjectPreview,
   runFullProduction,
@@ -74,6 +75,9 @@ async function main() {
   const dryRun = hasFlag('--dry-run');
   const initOnly = hasFlag('--init-only');
   const previewOnly = hasFlag('--preview-only');
+  const preflightFlag = hasFlag('--preflight');
+  const masterPreflightFlag = hasFlag('--master-preflight');
+  const bundleFlag = hasFlag('--bundle');
   const statusFlag = hasFlag('--status');
   const topicFlag = getFlag('--topic=');
   const projectFlag = getFlag('--project=');
@@ -81,16 +85,29 @@ async function main() {
   const mode: ProductionMode = ProductionModeSchema.parse(modeRaw);
   const durationRange = parseDurationRange(getFlag('--duration='));
   const outDir = getFlag('--out=');
-  const concurrency = Number(getFlag('--concurrency=') ?? '1');
+  const concurrencyRaw = getFlag('--concurrency=');
+  const concurrency = concurrencyRaw ? Number(concurrencyRaw) : undefined;
   const scaleRaw = getFlag('--scale=');
   const previewScale = scaleRaw ? Number(scaleRaw) : mode === 'premium' ? 0.67 : 0.5;
 
   // Standalone flag-driven invocations (no positional subcommand)
-  if (!cmd && (topicFlag || projectFlag || statusFlag || dryRun || initOnly || previewOnly)) {
+  if (!cmd && (topicFlag || projectFlag || statusFlag || dryRun || initOnly || previewOnly || preflightFlag || masterPreflightFlag)) {
     const resolvedProjectDir =
       projectFlag ?? (topicFlag ? path.posix.join('projects', slugifyTopic(topicFlag)) : undefined);
     if (!resolvedProjectDir) {
       throw new Error('Standalone CLI requires --project=<dir> or --topic="<topic>".');
+    }
+
+    if (preflightFlag || masterPreflightFlag) {
+      const pre = preflightProject({
+        root,
+        projectDir: resolvedProjectDir,
+        outDir,
+        forMaster: masterPreflightFlag,
+      });
+      console.log(JSON.stringify(pre, null, 2));
+      if (!pre.ok) process.exit(1);
+      return;
     }
 
     if (statusFlag) {
@@ -222,6 +239,7 @@ async function main() {
         previewScale,
         mode,
         previewOnly: true,
+        bundle: bundleFlag,
         durationRange,
       });
       console.log(
@@ -231,6 +249,7 @@ async function main() {
             previewOnly: true,
             humanApprovalStatus: res.state.approval.status,
             masterRenderSkipped: true,
+            bundleZip: res.bundle?.zipPath ?? null,
             benchmark: res.benchmark,
           },
           null,

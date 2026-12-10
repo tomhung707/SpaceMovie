@@ -48,7 +48,181 @@ export interface ProductionStageOptions {
   runtimeVersion?: string;
   mode?: ProductionMode;
   previewOnly?: boolean;
+  bundle?: boolean;
   durationRange?: { min: number; max: number };
+}
+
+export function stageEpisodePublicDir(root: string, briefId: string, outDir: string): string {
+  const stagedDir = path.join(outDir, 'staged-public');
+  const srcMaster = path.join(root, 'public/audio', briefId, 'master.wav');
+  const destMaster = path.join(stagedDir, 'audio', briefId, 'master.wav');
+  if (!fs.existsSync(srcMaster) || fs.statSync(srcMaster).size === 0) {
+    throw new Error(`Missing or empty episode master audio for staging: ${srcMaster}`);
+  }
+  fs.mkdirSync(path.dirname(destMaster), { recursive: true });
+  fs.copyFileSync(srcMaster, destMaster);
+  if (!fs.existsSync(destMaster) || fs.statSync(destMaster).size === 0) {
+    throw new Error(`Failed staging master audio to: ${destMaster}`);
+  }
+  return stagedDir;
+}
+
+export function verifyEncodedVideo(
+  videoPath: string,
+  expected: { width: number; height: number; fps: number; durationSec?: number },
+): {
+  ok: boolean;
+  videoPath: string;
+  bytes: number;
+  width: number;
+  height: number;
+  fps: number;
+  durationSec: number;
+  hasAudio: boolean;
+  errors: string[];
+} {
+  const errors: string[] = [];
+  if (!fs.existsSync(videoPath)) {
+    return {
+      ok: false,
+      videoPath,
+      bytes: 0,
+      width: 0,
+      height: 0,
+      fps: 0,
+      durationSec: 0,
+      hasAudio: false,
+      errors: [`Encoded video not found: ${videoPath}`],
+    };
+  }
+  const bytes = fs.statSync(videoPath).size;
+  if (bytes === 0) errors.push(`Encoded video is 0 bytes: ${videoPath}`);
+
+  const raw = execFileSync(
+    'ffprobe',
+    ['-v', 'error', '-show_entries', 'stream=codec_type,width,height,r_frame_rate,avg_frame_rate', '-show_entries', 'format=duration', '-of', 'json', videoPath],
+    { encoding: 'utf8', windowsHide: true },
+  );
+  const parsed = JSON.parse(raw) as {
+    streams?: Array<{ codec_type?: string; width?: number; height?: number; r_frame_rate?: string; avg_frame_rate?: string }>;
+    format?: { duration?: string };
+  };
+  const vStream = (parsed.streams ?? []).find((s) => s.codec_type === 'video');
+  const aStream = (parsed.streams ?? []).find((s) => s.codec_type === 'audio');
+  const width = Number(vStream?.width ?? 0);
+  const height = Number(vStream?.height ?? 0);
+  const parseRate = (rate?: string) => {
+    if (!rate) return 0;
+    const [n, d] = rate.split('/').map(Number);
+    return d ? n / d : n || 0;
+  };
+  const fps = Number((parseRate(vStream?.avg_frame_rate) || parseRate(vStream?.r_frame_rate)).toFixed(2));
+  const durationSec = Number(Number(parsed.format?.duration ?? 0).toFixed(2));
+  const hasAudio = Boolean(aStream);
+
+  if (width !== expected.width || height !== expected.height) {
+    errors.push(`Resolution mismatch: got ${width}x${height}, expected ${expected.width}x${expected.height}.`);
+  }
+  if (Math.abs(fps - expected.fps) > 0.5) {
+    errors.push(`FPS mismatch: got ${fps}, expected ${expected.fps}.`);
+  }
+  if (!hasAudio) {
+    errors.push('Missing audio stream in encoded video.');
+  }
+  if (expected.durationSec !== undefined && Math.abs(durationSec - expected.durationSec) > 1.25) {
+    errors.push(`Duration mismatch: got ${durationSec}s, expected ~${expected.durationSec}s.`);
+  }
+
+  return {
+    ok: errors.length === 0,
+    videoPath,
+    bytes,
+    width,
+    height,
+    fps,
+    durationSec,
+    hasAudio,
+    errors,
+  };
+}
+
+export function preflightProject(options: ProductionStageOptions & { forMaster?: boolean }) {
+  const root = options.root ?? process.cwd();
+  const projectDir = path.resolve(root, options.projectDir);
+  const errors: string[] = [];
+  const warnings: string[] = [];
+  let projectId = path.basename(projectDir);
+  let previewPath = '';
+
+  const requiredFiles = ['brief.json', 'source-ledger.json', 'claim-ledger.json'];
+  for (const fn of requiredFiles) {
+    if (!fs.existsSync(path.join(projectDir, fn))) {
+      errors.push(`Missing required file: ${fn}`);
+    }
+  }
+
+  if (errors.length === 0) {
+    try {
+      const brief = BriefSchema.parse(readJson(path.join(projectDir, 'brief.json')));
+      projectId = brief.id;
+      const sourceLedger = SourceLedgerSchema.parse(readJson(path.join(projectDir, 'source-ledger.json')));
+      const claimLedger = ClaimLedgerSchema.parse(readJson(path.join(projectDir, 'claim-ledger.json')));
+      if (sourceLedger.sources.length === 0) errors.push('source-ledger.json has 0 sources.');
+      if (claimLedger.claims.length === 0) errors.push('claim-ledger.json has 0 claims.');
+
+      const { visualRegistry, audioRegistry } = loadRegistries(root);
+      const assetRes = resolveProjectAssets(brief, visualRegistry, audioRegistry);
+      if (!assetRes.okForProduction) {
+        errors.push(`Unregistered/invalid assets detected for ${brief.id}.`);
+      }
+
+      const visPolicy = brief.visibilityPolicy ?? DEFAULT_PRODUCTION_VISIBILITY_POLICY;
+      if (visPolicy.showSourceAttribution || visPolicy.showTechnicalAnnotations || visPolicy.showDebugOverlay) {
+        errors.push('Clean Visual visibilityPolicy violation: source attribution, technical annotations, and debug overlay must be false in production.');
+      }
+
+      if (brief.style === 'cosmic-motion-v1' && brief.shots.length >= 4) {
+        const hostShots = brief.shots.map((s) =>
+          Boolean(s.motionScene?.objects?.some((o) => o.kind === 'tomhung-cosmic-v1' && (o.opacity ?? 1) > 0.05)),
+        );
+        const hostCount = hostShots.filter(Boolean).length;
+        const hasHook = hostShots[0] ?? false;
+        const hasPayoff = hostShots[hostShots.length - 1] ?? false;
+        const hasMid = hostShots.slice(1, -1).some(Boolean);
+        if (hostCount < 3 || !hasHook || !hasMid || !hasPayoff) {
+          errors.push(
+            `Brand Acting check failed (${hostCount}/${brief.shots.length} host shots; hook=${hasHook}, mid=${hasMid}, payoff=${hasPayoff}). Include tomhung-cosmic-v1 in hook, mid-explanation, and payoff.`,
+          );
+        }
+      }
+
+      const outDir = resolveOutDir(root, brief.id, options.outDir);
+      previewPath = path.join(outDir, resolvePreviewNames(brief.id).video);
+
+      if (options.forMaster) {
+        const state = loadOrCreateProductionState(projectDir, brief.id);
+        const currentPreviewHash = hashFileIfExists(previewPath);
+        const currentBriefHash = hashFileIfExists(path.join(projectDir, 'brief.json'));
+        const currentRuntimeVersion = options.runtimeVersion ?? MOTION_RUNTIME_VERSION;
+        try {
+          assertMasterRenderAllowed(state, currentPreviewHash, currentBriefHash, currentRuntimeVersion);
+        } catch (err) {
+          errors.push(err instanceof Error ? err.message : String(err));
+        }
+      }
+    } catch (err) {
+      errors.push(err instanceof Error ? err.message : String(err));
+    }
+  }
+
+  return {
+    ok: errors.length === 0,
+    projectId,
+    forMaster: Boolean(options.forMaster),
+    previewPath: previewPath ? toRel(root, previewPath) : null,
+    errors,
+    warnings,
+  };
 }
 
 export function resolveOutDir(root: string, projectId: string, outOverride?: string): string {
@@ -686,6 +860,7 @@ export function renderProjectPreview(options: ProductionStageOptions) {
     state.status = 'rendering';
     saveProductionState(projectDir, state);
 
+    const stagedPublicDir = stageEpisodePublicDir(root, brief.id, outDir);
     const t0 = performance.now();
     const remotionBin = path.join(root, 'node_modules/@remotion/cli/remotion-cli.js');
     const args = [
@@ -696,8 +871,10 @@ export function renderProjectPreview(options: ProductionStageOptions) {
       previewPath,
       '--props',
       propsPath,
+      '--public-dir',
+      stagedPublicDir,
       `--scale=${previewScale}`,
-      `--concurrency=${options.concurrency ?? 1}`,
+      `--concurrency=${options.concurrency ?? 3}`,
     ];
     if (fs.existsSync(DEFAULT_CHROME)) {
       args.push('--browser-executable', DEFAULT_CHROME);
@@ -782,6 +959,7 @@ export function buildProjectPublishPackage(options: ProductionStageOptions) {
     audioRegistry,
     durationSec: Number((timeline.totalFrames / timeline.fps).toFixed(2)),
     productionState: state,
+    timeline,
   });
 
   recordStageCompletion(state, 'publish-package', {
@@ -791,7 +969,10 @@ export function buildProjectPublishPackage(options: ProductionStageOptions) {
     outputs: [
       toRel(root, metaPath),
       toRel(root, path.join(projectDir, 'publish-package/description.txt')),
+      toRel(root, path.join(projectDir, 'publish-package/source-credits.md')),
       toRel(root, path.join(projectDir, 'publish-package/credits-and-licenses.md')),
+      toRel(root, path.join(projectDir, 'publish-package/titles.json')),
+      toRel(root, path.join(projectDir, 'publish-package/hashtags.txt')),
     ],
   });
   saveProductionState(projectDir, state);
@@ -804,10 +985,16 @@ export async function runFullProduction(options: ProductionStageOptions) {
   const mode: ProductionMode = options.mode ?? 'quality';
   const tAll0 = performance.now();
 
+  const pre = preflightProject({ ...options, forMaster: false });
+  if (!pre.ok) {
+    throw new Error(`Preflight failed for ${pre.projectId}: ${pre.errors.join(' | ')}`);
+  }
+
   const valRes = validateProject(options);
   planProjectAssets(options);
   const speechRes = await synthesizeProjectSpeech(options);
   const mixRes = compileAndMixProject(options);
+  const tQa0 = performance.now();
   const qaRes = runProjectSpaceQa(options);
 
   if (qaRes.qa.overallStatus === 'FAIL' && !options.allowFailQa) {
@@ -815,7 +1002,9 @@ export async function runFullProduction(options: ProductionStageOptions) {
   }
 
   const prevRes = renderProjectPreview(options);
+  const tPub0 = performance.now();
   const pubRes = buildProjectPublishPackage(options);
+  const publishWallMs = Math.round(performance.now() - tPub0);
 
   const outDir = resolveOutDir(root, valRes.brief.id, options.outDir);
   const voManifest = VoManifestSchema.parse(readJson(path.join(projectDir, 'vo.manifest.json')));
@@ -894,6 +1083,7 @@ export async function runFullProduction(options: ProductionStageOptions) {
     );
     writeFileAtomic(path.join(outDir, 'audio-qa-report.json'), `${JSON.stringify(unifiedQa.level6, null, 2)}\n`);
   }
+  const qaWallMs = Math.round(performance.now() - tQa0 - prevRes.previewWallMs - publishWallMs);
 
   const state = loadOrCreateProductionState(projectDir, valRes.brief.id);
   state.mode = mode;
@@ -902,7 +1092,7 @@ export async function runFullProduction(options: ProductionStageOptions) {
   const previewSec = Number((prevRes.previewWallMs / 1000).toFixed(2));
   const benchmark = {
     schemaVersion: '2.0',
-    version: 'phase10',
+    version: 'phase11b',
     projectId: valRes.brief.id,
     shots: timeline.shots.length,
     totalFrames: timeline.totalFrames,
@@ -917,6 +1107,8 @@ export async function runFullProduction(options: ProductionStageOptions) {
     audioSynthWallMs: Math.round(speechRes.wallMs),
     compileTimeMs: mixRes.compileTimeMs,
     mixWallMs: mixRes.mixWallMs,
+    qaWallMs: Math.max(0, qaWallMs),
+    publishWallMs,
     previewRender540x960Sec: previewSec,
     previewBytes: prevRes.previewBytes,
     totalWallMs: Math.round(performance.now() - tAll0),
@@ -927,7 +1119,17 @@ export async function runFullProduction(options: ProductionStageOptions) {
   };
   writeFileAtomic(path.join(projectDir, 'benchmark.json'), `${JSON.stringify(benchmark, null, 2)}\n`);
 
-  return { benchmark, qa: qaRes.qa, state, publishPackage: pubRes.metadata };
+  const bundle = options.bundle
+    ? packageProjectBundle({
+        root,
+        projectDir: options.projectDir,
+        zipPath: `out/review-bundles/${valRes.brief.id}-review.zip`,
+        phase: 'standalone-production',
+        outDir: options.outDir,
+      })
+    : undefined;
+
+  return { benchmark, qa: qaRes.qa, state, publishPackage: pubRes.metadata, bundle };
 }
 
 export function approveProjectPreview(options: {
@@ -1047,6 +1249,7 @@ export function renderProjectMaster(options: ProductionStageOptions) {
     throw err;
   }
 
+  const stagedPublicDir = stageEpisodePublicDir(root, brief.id, outDir);
   const masterPath = path.join(outDir, `${brief.id}-1080x1920.mp4`);
   const t0 = performance.now();
   const remotionBin = path.join(root, 'node_modules/@remotion/cli/remotion-cli.js');
@@ -1058,13 +1261,25 @@ export function renderProjectMaster(options: ProductionStageOptions) {
     masterPath,
     '--props',
     propsPath,
-    `--concurrency=${options.concurrency ?? 1}`,
+    '--public-dir',
+    stagedPublicDir,
+    `--concurrency=${options.concurrency ?? 3}`,
   ];
   if (fs.existsSync(DEFAULT_CHROME)) {
     args.push('--browser-executable', DEFAULT_CHROME);
   }
   execFileSync(process.execPath, args, { cwd: root, stdio: 'inherit' });
   const wallMs = Math.round(performance.now() - t0);
+  const timeline = readJson(path.join(projectDir, 'timeline.json')) as ReturnType<typeof compileTimeline>;
+  const verification = verifyEncodedVideo(masterPath, {
+    width: brief.width,
+    height: brief.height,
+    fps: brief.fps,
+    durationSec: Number((timeline.totalFrames / timeline.fps).toFixed(2)),
+  });
+  if (!verification.ok) {
+    throw new Error(`Master Full HD verification failed for ${brief.id}: ${verification.errors.join(' | ')}`);
+  }
 
   recordStageCompletion(state, 'master', {
     inputHash: currentPreviewHash!,
@@ -1075,7 +1290,7 @@ export function renderProjectMaster(options: ProductionStageOptions) {
   state.status = 'master-rendered';
   saveProductionState(projectDir, state);
   buildProjectPublishPackage({ root, projectDir, outDir: options.outDir, force: true });
-  return { masterPath, masterBytes: fs.statSync(masterPath).size, wallMs };
+  return { masterPath, masterBytes: verification.bytes, wallMs, verification };
 }
 
 export function packageProjectBundle(options: {
@@ -1100,14 +1315,23 @@ export function packageProjectBundle(options: {
     { archiveName: 'brief.json', sourcePath: path.join(projectDir, 'brief.json') },
     { archiveName: 'source-ledger.json', sourcePath: path.join(projectDir, 'source-ledger.json') },
     { archiveName: 'claim-ledger.json', sourcePath: path.join(projectDir, 'claim-ledger.json') },
+    { archiveName: 'comprehension-questions.json', sourcePath: path.join(projectDir, 'comprehension-questions.json') },
     { archiveName: 'science-factcheck-report.json', sourcePath: path.join(projectDir, 'science-factcheck-report.json') },
     { archiveName: 'qa-report.json', sourcePath: path.join(projectDir, 'qa-report.json') },
     { archiveName: 'pacing-report.json', sourcePath: path.join(projectDir, 'pacing-report.json') },
     { archiveName: 'benchmark.json', sourcePath: path.join(projectDir, 'benchmark.json') },
+    { archiveName: 'unified-qa-report.json', sourcePath: path.join(outDir, 'unified-qa-report.json') },
+    { archiveName: 'semantic-visual-qa.json', sourcePath: path.join(outDir, 'semantic-visual-qa.json') },
+    { archiveName: 'audio-qa-report.json', sourcePath: path.join(outDir, 'audio-qa-report.json') },
     { archiveName: 'subtitles.srt', sourcePath: path.join(outDir, 'subtitles.srt') },
     { archiveName: 'publish-package/metadata.json', sourcePath: path.join(projectDir, 'publish-package/metadata.json') },
     { archiveName: 'publish-package/description.txt', sourcePath: path.join(projectDir, 'publish-package/description.txt') },
+    { archiveName: 'publish-package/source-credits.md', sourcePath: path.join(projectDir, 'publish-package/source-credits.md') },
     { archiveName: 'publish-package/credits-and-licenses.md', sourcePath: path.join(projectDir, 'publish-package/credits-and-licenses.md') },
+    { archiveName: 'publish-package/titles.json', sourcePath: path.join(projectDir, 'publish-package/titles.json') },
+    { archiveName: 'publish-package/hashtags.txt', sourcePath: path.join(projectDir, 'publish-package/hashtags.txt') },
+    { archiveName: 'publish-package/thumbnail-9x16.webp', sourcePath: path.join(projectDir, 'publish-package/thumbnail-9x16.webp') },
+    { archiveName: 'publish-package/production-report.json', sourcePath: path.join(projectDir, 'publish-package/production-report.json') },
   ].filter((c) => fs.existsSync(c.sourcePath));
 
   return createReviewBundleZip({

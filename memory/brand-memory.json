@@ -26,6 +26,7 @@
   },
   "permanentRules": [
     "Video TomHưng phải có hình ảnh sạch, chuyên nghiệp. Không hiển thị nguồn tham khảo, chú thích kỹ thuật hoặc debug text trực tiếp trên video theo mặc định. Nguồn khoa học được lưu trong metadata và publishing package.",
+    "TomHưng Brand Acting Standard: In multi-shot Shorts (>= 4 shots), TomHưng acts across hook, >= 1 interactive explanation/reaction beat, and closing payoff (~40-65% of shots, >= 2 distinct motions) while stepping offscreen when full-canvas scientific diagrams require total clarity.",
     "Never lock brand, character silhouette, voice identity, or render 1080p master without explicit HUMAN_REVIEW approval.",
     "Always preserve legacy styles (Stickman, Flat Cartoon, Paper Cutout, HD-2D) without regression."
   ],

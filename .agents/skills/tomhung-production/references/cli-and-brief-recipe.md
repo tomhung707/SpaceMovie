@@ -5,13 +5,16 @@
 # 1) Initialize topic checkpoint & check defaults/duplication
 npm.cmd run produce -- --topic="Điều gì xảy ra nếu Trái Đất ngừng quay?" --mode=quality --init-only
 
-# 2) Run deterministic P05-P10 preview + QA + draft publish-package (resume-safe)
-npm.cmd run produce -- --project=projects/cosmic-<slug> --mode=quality --preview-only
+# 2) Run fast schema + Clean Visual + Brand Acting preflight BEFORE TTS
+npm.cmd run produce -- --preflight --project=projects/cosmic-<slug>
 
-# 3) Resume after interruption or targeted brief refinement
-npm.cmd run produce -- --project=projects/cosmic-<slug> --resume --preview-only
+# 3) Run deterministic P05-P10 preview + QA + draft publish-package + review ZIP (resume-safe)
+npm.cmd run produce -- --project=projects/cosmic-<slug> --mode=quality --preview-only --bundle
 
-# 4) Inspect checkpoint state without mutating artifacts
+# 4) Resume after interruption or targeted brief refinement without re-synthesizing valid VO
+npm.cmd run produce -- --project=projects/cosmic-<slug> --resume --preview-only --bundle
+
+# 5) Inspect checkpoint state without mutating artifacts
 npm.cmd run produce -- --project=projects/cosmic-<slug> --status
 ```
 
@@ -34,7 +37,7 @@ npm.cmd run produce -- --project=projects/cosmic-<slug> --status
 1. **Top-level Brief fields:**
    `schemaVersion: "2.0"`, `width: 1080`, `height: 1920`, `fps: 30`, `style: "cosmic-motion-v1"`, `timingSource: "aligned-vo"`, `captionMode: "karaoke"`, `showTitleBanner: false`, `showProgressBar: true`, plus `visibilityPolicy` matching Clean Visual defaults (`showSourceAttribution: false`, `showTechnicalAnnotations: false`, `showDebugOverlay: false`).
 2. **Continuous Camera Grouping:** Give each shot a unique `motionScene.sceneGroupId` (e.g., `"s01"`, `"s02"`) when camera resets between shots, and keep every `cameraTrack[].frame` strictly `< minExpectedShotFrames`.
-3. **Host Placement & Absence:** Keep `tomhung-cosmic-v1` on `layerId: "world"`, away from center hero diagrams (no occlusion), and omit `tomhung-host` completely (`hostPresence: "offscreen"`) in full-screen scientific diagrams/cutaways. Avoid putting `tomhung-host` into `sharedObjects` unless every shot wants it visible.
+3. **Host Placement, Acting & Absence:** Keep `tomhung-cosmic-v1` on `layerId: "world"`, away from center hero diagrams (no occlusion). On `>= 4`-shot Shorts, include `tomhung-cosmic-v1` in `>= 3` shots (hook `shot 0`, at least one mid interactive/reaction beat, and closing payoff) with `>= 2` distinct motions (`hold-object`, `point-right`, `fly`, `surprise`, `brand-signature`). Omit `tomhung-host` (`hostPresence: "offscreen"`) only in full-screen scientific diagrams/cutaways. Avoid putting `tomhung-host` into `sharedObjects` unless every shot wants it visible.
 4. **`visualExplanationPlan.beats[]` Required Fields:** Every shot in `shots[]` must have a matching beat with `beatId`, `shotId`, `narration`, `scientificClaim`, `viewerQuestion`, `visualEvidence`, `subject`, `subjectAction`, `hostAction`, `hostPresence`, `cameraIntent`, `compositionFamily`, `transitionMotivation`, `expectedViewerTakeaway`, `sourceReference`, and `requiredVisualKinds`. Note: do NOT use words `"đứng yên"`, `"giữ nguyên"`, `"hold"`, `"static"` inside `subjectAction` or `cameraIntent` if the target object intentionally rotates or orbits!
 5. **`comprehension-questions.json` Format:** `{ "schemaVersion": "1.0", "briefId": "cosmic-<slug>", "questions": [ { "id": "q1", "question": "...", "expectedAnswer": "...", "requiredChannels": ["narration", "visual"], "evidenceShotId": "s01_hook", "humanCheckStatus": "pending" } ] }`.
 6. **Ledgers:** Both `source-ledger.json` and `claim-ledger.json` must validate against `SourceLedgerSchema` / `ClaimLedgerSchema` (`src/qa/space-explainer-qa.ts`) with real URLs (`https://...`) and `shotIds` covering `100%` of spoken scientific shots. Keep `notToScaleLabel` clean (`"Không theo tỉ lệ thật"`) with zero agency names on frame.

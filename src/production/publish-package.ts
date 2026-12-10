@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { Brief } from '../../contracts/brief.schema.ts';
 import type { AudioRegistry, VisualRegistry } from '../../contracts/registry.schema.ts';
+import type { CompiledTimeline } from '../../contracts/timeline.schema.ts';
 import type { SourceLedger } from '../qa/space-explainer-qa.ts';
 import { writeFileAtomic, type ProductionState } from './checkpoint.ts';
 
@@ -55,7 +56,64 @@ function buildHashtags(brief: Brief): string[] {
     tags.add('#saothuy');
   }
   if (text.includes('mặt trời')) tags.add('#mattroi');
+  if (text.includes('trái đất')) tags.add('#traidat');
+  if (text.includes('vũ trụ')) tags.add('#vutru');
   return [...tags].slice(0, 8);
+}
+
+export function selectBestThumbnailFrame(timeline?: CompiledTimeline): {
+  shotId: string;
+  frame: number;
+  reason: string;
+} {
+  if (!timeline || !Array.isArray(timeline.shots) || timeline.shots.length === 0) {
+    return { shotId: 's01', frame: 15, reason: 'Fallback default frame 15 (no timeline shots provided).' };
+  }
+  const preferredFamilies = new Set([
+    'character-led-opening',
+    'extreme-scale-comparison',
+    'cause-effect-transformation',
+    'character-reaction-closeup',
+    'side-by-side-comparison',
+  ]);
+  let best = {
+    score: -1,
+    shotId: timeline.shots[0].id,
+    frame: Math.min(timeline.shots[0].globalEndFrame - 1, timeline.shots[0].globalStartFrame + Math.min(18, Math.floor(timeline.shots[0].localDurationFrames * 0.45))),
+    reason: 'Default mid-first-shot frame.',
+  };
+
+  for (const shot of timeline.shots) {
+    const objs = shot.motionScene?.objects ?? [];
+    const hasHost = objs.some((o) => o.kind === 'tomhung-cosmic-v1' && (o.opacity ?? 1) > 0.1);
+    const hasHeroSubject = objs.some(
+      (o) => o.kind !== 'tomhung-cosmic-v1' && o.kind !== 'guide-probe-v1' && (o.isHero || o.baseRadius >= 90),
+    );
+    const fam = shot.motionScene?.compositionFamily ?? '';
+    const primaryTitle = (shot.motionScene?.textCues ?? []).find(
+      (c) => (c.role === 'title' || c.role === 'educational-callout') && !c.role.includes('debug'),
+    );
+    const titleWords = primaryTitle ? primaryTitle.text.trim().split(/\s+/).length : 0;
+    const score =
+      (hasHost ? 4 : 0) +
+      (hasHeroSubject ? 3 : 0) +
+      (preferredFamilies.has(fam) ? 2 : 0) +
+      (titleWords > 0 && titleWords <= 5 ? 2 : 0);
+
+    if (score > best.score) {
+      const localPick = Math.min(
+        Math.max(12, Math.round(shot.localDurationFrames * 0.45)),
+        Math.max(1, shot.localDurationFrames - 8),
+      );
+      best = {
+        score,
+        shotId: shot.id,
+        frame: Math.min(Math.max(0, shot.globalStartFrame + localPick), Math.max(0, timeline.totalFrames - 1)),
+        reason: `Highest visual cover score (${score}): host=${hasHost}, heroSubject=${hasHeroSubject}, family=${fam || 'default'}, conciseTitle=${titleWords > 0 && titleWords <= 5}.`,
+      };
+    }
+  }
+  return { shotId: best.shotId, frame: best.frame, reason: best.reason };
 }
 
 export function generatePublishPackage(options: {
@@ -68,6 +126,7 @@ export function generatePublishPackage(options: {
   audioRegistry: AudioRegistry;
   durationSec: number;
   productionState: ProductionState;
+  timeline?: CompiledTimeline;
 }): { packageDir: string; metadata: ReadyToPublishMetadata } {
   const packageDir = path.join(options.projectDir, 'publish-package');
   fs.mkdirSync(packageDir, { recursive: true });
@@ -174,17 +233,18 @@ export function generatePublishPackage(options: {
     path.join(options.outDir, `${options.brief.id}-preview.mp4`),
   ];
   const previewVideo = previewCandidates.find((p) => fs.existsSync(p));
+  const thumbPick = selectBestThumbnailFrame(options.timeline);
   let hasThumb = fs.existsSync(thumbFile);
-  if (!hasThumb && previewVideo) {
+  if (previewVideo) {
     try {
       execFileSync(
         'ffmpeg',
-        ['-v', 'error', '-y', '-i', previewVideo, '-vf', 'select=gte(n\\,15)', '-frames:v', '1', '-c:v', 'libwebp', '-quality', '88', thumbFile],
+        ['-v', 'error', '-y', '-i', previewVideo, '-vf', `select=gte(n\\,${thumbPick.frame})`, '-frames:v', '1', '-c:v', 'libwebp', '-quality', '88', thumbFile],
         { stdio: 'ignore', windowsHide: true },
       );
       hasThumb = fs.existsSync(thumbFile);
     } catch {
-      hasThumb = false;
+      hasThumb = fs.existsSync(thumbFile);
     }
   }
 
@@ -210,6 +270,7 @@ export function generatePublishPackage(options: {
           showEducationalCallouts: true,
           showScaleDisclaimerWhenRequired: true,
         },
+        thumbnailSelection: thumbPick,
         sourcesCount: options.sourceLedger.sources.length,
         humanApprovalStatus: options.productionState.approval.status,
         autoUpload: false,

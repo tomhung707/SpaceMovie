@@ -23,6 +23,7 @@ export const SEMANTIC_QA_ERROR_CODES = {
   EMPTY_PAYOFF: 'FAULT_EMPTY_PAYOFF',
   COMPOSITION_MONOTONY: 'FAULT_COMPOSITION_MONOTONY',
   CLEAN_VISUAL_VIOLATION: 'FAULT_CLEAN_VISUAL_POLLUTION',
+  BRAND_ACTING_INSUFFICIENT: 'FAULT_HOST_LOGO_ONLY',
 } as const;
 
 export type SemanticVisualIssue = {
@@ -46,7 +47,23 @@ export type RenderedEvidenceSnapshot = {
     labelOverlaps: string[];
     markerAnglesByObject?: Record<string, Array<{ frame: number; angle: number }>>;
     hostOccludingEvidence?: string[];
+    hostVisibleFrames?: number;
+    hostDistinctMotions?: string[];
   };
+};
+
+export type BrandActingReport = {
+  hostVisibleShots: number;
+  totalShots: number;
+  hostVisibleRatio: number;
+  hasHookHost: boolean;
+  hasMidActingHost: boolean;
+  hasPayoffHost: boolean;
+  interactiveActingShots: number;
+  distinctHostMotions: string[];
+  renderedHostFramesObserved: number | null;
+  status: 'pass' | 'warn' | 'fail';
+  notes: string[];
 };
 
 export type SemanticVisualQaReport = {
@@ -61,6 +78,7 @@ export type SemanticVisualQaReport = {
     status: 'pass' | 'warn' | 'fail';
     details: string[];
   }>;
+  brandActing: BrandActingReport;
   metrics: {
     beatsAudited: number;
     claimToVisualCoveragePct: number;
@@ -152,6 +170,12 @@ export function runSemanticVisualQa(input: {
   let coveredBeats = 0;
   const compositions: string[] = [];
   let hostBesidePlanetCount = 0;
+  let hostVisibleShots = 0;
+  let interactiveActingShots = 0;
+  const distinctHostMotions = new Set<string>();
+  let hasHookHost = false;
+  let hasMidActingHost = false;
+  let hasPayoffHost = false;
 
   if (
     visibilityPolicy.showSourceAttribution ||
@@ -174,6 +198,24 @@ export function runSemanticVisualQa(input: {
     compositions.push(comp);
 
     const hasHost = objs.some((o) => o.kind === 'tomhung-cosmic-v1' && (o.opacity ?? 1) > 0.05);
+    if (hasHost) {
+      hostVisibleShots++;
+      if (shotIdx === 0) hasHookHost = true;
+      else if (shotIdx === timeline.shots.length - 1) hasPayoffHost = true;
+      else hasMidActingHost = true;
+      const hostObj = objs.find((o) => o.kind === 'tomhung-cosmic-v1');
+      const states = hostObj?.tomhungStates ?? [];
+      for (const st of states) {
+        if (st.motion) distinctHostMotions.add(st.motion);
+      }
+      const isInteractive = states.some(
+        (st) =>
+          Boolean(st.gestureTargetObjectId) ||
+          Boolean(st.handAttachment) ||
+          ['hold-object', 'point-left', 'point-right', 'point-up', 'point-down', 'inspect', 'surprise', 'curious', 'brand-signature', 'present', 'react', 'fly'].includes(st.motion),
+      );
+      if (isInteractive) interactiveActingShots++;
+    }
     const sphereKinds = new Set(['earth', 'sun', 'moon', 'saturn', 'venus', 'mercury', 'black-hole', 'marble']);
     const simplePlanetCount = objs.filter((o) => sphereKinds.has(o.kind)).length;
     const explanationDiagramCount = objs.filter((o) =>
@@ -524,6 +566,32 @@ export function runSemanticVisualQa(input: {
     ? Math.round((coveredBeats / timeline.shots.length) * 100)
     : 100;
 
+  const totalShots = timeline.shots.length;
+  const hostVisibleRatio = totalShots ? Number((hostVisibleShots / totalShots).toFixed(2)) : 0;
+  const brandActingNotes: string[] = [];
+  const isLongMultiShotCosmic = brief.style === 'cosmic-motion-v1' && totalShots >= 4;
+  if (isLongMultiShotCosmic) {
+    if (hostVisibleShots < 3) {
+      brandActingNotes.push(`Host appears in ${hostVisibleShots}/${totalShots} shots (need >= 3 for multi-beat storytelling).`);
+    }
+    if (!hasHookHost) brandActingNotes.push('Missing TomHưng in hook shot (shot 0).');
+    if (!hasMidActingHost) brandActingNotes.push('Missing TomHưng in mid-explanation / discovery shots.');
+    if (!hasPayoffHost) brandActingNotes.push('Missing TomHưng in closing payoff shot.');
+    if (distinctHostMotions.size < 2) {
+      brandActingNotes.push(`Host uses only ${distinctHostMotions.size} distinct motion(s) (need >= 2).`);
+    }
+    if (brandActingNotes.length > 0) {
+      fail(
+        SEMANTIC_QA_ERROR_CODES.BRAND_ACTING_INSUFFICIENT,
+        'P1',
+        'brand-acting',
+        `TomHưng Brand Acting insufficient (${hostVisibleShots}/${totalShots} shots): ${brandActingNotes.join(' ')}`,
+      );
+    }
+  } else {
+    brandActingNotes.push(`Short ${totalShots}-shot fixture (${hostVisibleShots}/${totalShots} host shots).`);
+  }
+
   const hasHard = issues.some((i) => i.severity === 'P0' || i.severity === 'P1');
   const status: UnifiedQaStatus = hasHard ? 'FAIL' : issues.length > 0 ? 'PASS_WITH_WARNINGS' : 'PASS';
 
@@ -532,6 +600,7 @@ export function runSemanticVisualQa(input: {
     ['semantic-motion', '3. Semantic Motion Purpose (No Decorative Jitter)'],
     ['composition-repetition', '4. Composition Diversity & Anti-Monotony'],
     ['host-action-relevance', '5. Host Action Relevance & Zero Occlusion'],
+    ['brand-acting', '5b. TomHưng Brand Acting Standard (Hook + Mid Interaction + Payoff)'],
     ['scientific-geometry', '6. Scientific Geometry & Lunar Rotation Fidelity'],
     ['object-visibility', '7-8. Object Visibility & Camera Arrival'],
     ['subtitle-label-readability', '9. Scientific Label Size (>=24px) & Zero Overlap'],
@@ -562,6 +631,19 @@ export function runSemanticVisualQa(input: {
     errorCodes: [...errorCodes],
     issues,
     criteria,
+    brandActing: {
+      hostVisibleShots,
+      totalShots,
+      hostVisibleRatio,
+      hasHookHost,
+      hasMidActingHost,
+      hasPayoffHost,
+      interactiveActingShots,
+      distinctHostMotions: [...distinctHostMotions],
+      renderedHostFramesObserved: re?.hostVisibleFrames ?? null,
+      status: brandActingNotes.length > 0 && isLongMultiShotCosmic ? 'fail' : 'pass',
+      notes: brandActingNotes.length > 0 ? brandActingNotes : ['TomHưng drives hook, mid-explanation interaction, and closing payoff cleanly.'],
+    },
     metrics: {
       beatsAudited: Math.max(timeline.shots.length, explanationBeats.length),
       claimToVisualCoveragePct,
