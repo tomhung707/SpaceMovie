@@ -19,6 +19,11 @@ import {
   type VoSpan,
 } from '../../contracts/timeline.schema.ts';
 import type { MotionContactExtractor } from '../../contracts/visual.types.ts';
+import {
+  resolveSceneRecipe,
+  SCENE_RECIPES,
+  type SceneRecipeId,
+} from '../visual/motion-engine/scene-recipes.ts';
 
 export type MotionSfxMapper = (
   markers: MotionEventMarker[],
@@ -266,6 +271,27 @@ export function compileTimeline(
       }
     }
 
+    const expandedMotionScene = (() => {
+      const ms = shot.motionScene;
+      if (!ms?.recipeId || !Object.hasOwn(SCENE_RECIPES, ms.recipeId)) return ms;
+      const overrides = Object.fromEntries(
+        Object.entries(ms).filter(([, v]) => v !== undefined && (!Array.isArray(v) || v.length > 0)),
+      );
+      return {
+        objects: [],
+        cameraTrack: [],
+        textCues: [],
+        beats: [],
+        motionEvents: [],
+        ...resolveSceneRecipe(ms.recipeId as SceneRecipeId, ms.recipeParams, overrides, {
+          width: sb.width,
+          height: sb.height,
+          durationFrames: shot.durationFrames,
+          fps: sb.fps,
+        }),
+      };
+    })();
+
     const resolvedSurface = shot.audioCues?.surface ?? bgEntry.surfaceType;
     const motionContacts = contactExtractor({
       motion: shot.motion,
@@ -281,15 +307,15 @@ export function compileTimeline(
             },
           }
         : {}),
-      ...(shot.motionScene ? { motionScene: shot.motionScene } : {}),
+      ...(expandedMotionScene ? { motionScene: expandedMotionScene } : {}),
       ...(sb.motionTimeline ? { motionTimeline: sb.motionTimeline } : {}),
       shotGlobalStartFrame: globalStartFrame,
     });
 
     const sfxMapper = options.motionSfxMapper ?? mapMotionEventMarkersToSfx;
     const motionSfxEvents =
-      shot.motionScene?.motionEvents?.length
-        ? sfxMapper(shot.motionScene.motionEvents, {
+      expandedMotionScene?.motionEvents?.length
+        ? sfxMapper(expandedMotionScene.motionEvents, {
             fps: sb.fps,
             audioRegistry,
           })
@@ -405,7 +431,7 @@ export function compileTimeline(
       camera: shot.camera,
       ...(shot.editing ? { editing: shot.editing } : {}),
       ...(shot.cosmicScene ? { cosmicScene: shot.cosmicScene } : {}),
-      ...(shot.motionScene ? { motionScene: shot.motionScene } : {}),
+      ...(expandedMotionScene ? { motionScene: expandedMotionScene } : {}),
       seed: shotSeed,
       captions,
       contactEvents,
@@ -516,6 +542,7 @@ export function compileTimeline(
     visibilityPolicy:
       sb.visibilityPolicy ?? sb.motionTimeline?.visibilityPolicy ?? DEFAULT_PRODUCTION_VISIBILITY_POLICY,
     ...(sb.motionTimeline ? { motionTimeline: sb.motionTimeline } : {}),
+    ...(sb.rhythmicAudio ? { rhythmicAudio: sb.rhythmicAudio } : {}),
     shots: compiledShots,
     voSpans,
     sfxCues,

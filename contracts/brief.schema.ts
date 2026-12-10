@@ -297,6 +297,7 @@ export const TransitionSpecSchema = z.object({
     'iris-portal',
     'morph',
     'layer-occlusion',
+    'aperture-clip',
   ]),
   overlapFrames: nonNegInt,
 });

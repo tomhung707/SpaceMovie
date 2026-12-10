@@ -83,12 +83,15 @@ def roi_mask(shape_hw, boxes, pad_px: int = 2) -> np.ndarray:
     return mask
 
 
-def mask_stats(diff: np.ndarray, flow: np.ndarray, mask: np.ndarray):
+def mask_stats(diff: np.ndarray, flow: np.ndarray, mask: np.ndarray, has_roi_boxes: bool = True):
+    if not has_roi_boxes:
+        return {"roiStatus": "missing-bounding-boxes", "coveragePct": None, "meanDiff": None, "activePixelPct": None, "meanFlowPx": None, "p95FlowPx": None}
     if not np.any(mask):
-        return {"coveragePct": 0.0, "meanDiff": 0.0, "activePixelPct": 0.0, "meanFlowPx": 0.0, "p95FlowPx": 0.0}
+        return {"roiStatus": "empty-mask", "coveragePct": 0.0, "meanDiff": None, "activePixelPct": None, "meanFlowPx": None, "p95FlowPx": None}
     d = diff[mask]
     fl = flow[mask]
     return {
+        "roiStatus": "measured",
         "coveragePct": round(float(np.mean(mask) * 100.0), 2),
         "meanDiff": round(float(np.mean(d)), 3),
         "activePixelPct": round(float(np.mean(d > 3.5) * 100.0), 2),
@@ -162,16 +165,17 @@ def analyze(manifest_path: str, video_path: str, ffmpeg_exe: str, out_path: str)
         prev_shot_id = (prev_meta or {}).get("shotId")
         is_shot_cut = prev_shot_id is not None and shot_id is not None and prev_shot_id != shot_id
 
+        has_manifest_frames = len(frame_lookup) > 0
         m_subj = roi_mask((target_h, target_w), subj_boxes)
         m_tom = roi_mask((target_h, target_w), tom_boxes)
         m_text = roi_mask((target_h, target_w), text_boxes)
         m_bg = ~(m_subj | m_tom | m_text)
 
-        st_global = mask_stats(diff, flow, np.ones((target_h, target_w), dtype=bool))
-        st_subj = mask_stats(diff, flow, m_subj)
-        st_tom = mask_stats(diff, flow, m_tom)
-        st_bg = mask_stats(diff, flow, m_bg)
-        st_text = mask_stats(diff, flow, m_text)
+        st_global = mask_stats(diff, flow, np.ones((target_h, target_w), dtype=bool), True)
+        st_subj = mask_stats(diff, flow, m_subj, has_manifest_frames)
+        st_tom = mask_stats(diff, flow, m_tom, has_manifest_frames)
+        st_bg = mask_stats(diff, flow, m_bg, True)
+        st_text = mask_stats(diff, flow, m_text, True)
 
         all_pairs.append({
             "sampleIndex": i,
@@ -207,7 +211,7 @@ def analyze(manifest_path: str, video_path: str, ffmpeg_exe: str, out_path: str)
                 if st_text["meanFlowPx"] > 1.85 and st_global["meanFlowPx"] > 0.15:
                     acc["textCenterJitterCount"] += 1
 
-            subj_still = (not np.any(m_subj) or (st_subj["meanDiff"] < 0.75 and st_subj["meanFlowPx"] < 0.08))
+            subj_still = (not np.any(m_subj) or ((st_subj["meanDiff"] or 0.0) < 0.75 and (st_subj["meanFlowPx"] or 0.0) < 0.08))
             global_still = st_global["meanDiff"] < 0.55 and st_global["meanFlowPx"] < 0.07
             if subj_still and global_still:
                 acc["staticRun"] += 1
@@ -273,6 +277,7 @@ def analyze(manifest_path: str, video_path: str, ffmpeg_exe: str, out_path: str)
         "analysisResolution": {"width": target_w, "height": target_h},
         "totalSampledFrames": n_frames,
         "durationSec": round((n_frames - 1) / sample_fps, 2),
+        "roiBoundingBoxesProvided": len(frame_lookup) > 0,
         "maxUnintendedStaticDwellSec": max_unintended_dwell,
         "shots": shot_summaries,
         "loopContinuity": loop_reports,

@@ -13,6 +13,7 @@ import { buildStoryboard } from './compiler/storyboard-builder.ts';
 import { compileTimeline } from './compiler/timeline-compiler.ts';
 import { Film, type FilmProps } from './composition/Film.tsx';
 import { extractMotionContacts } from './visual/motions/contacts.ts';
+import { TOMHUNG_PERFORMANCE_REEL, TomHungPerformanceReel } from './visual/motion-engine/TomHungPerformanceReel.tsx';
 
 const visualRegistry = VisualRegistrySchema.parse(visualRegistryJson);
 const audioRegistry = AudioRegistrySchema.parse(audioRegistryJson);
@@ -78,6 +79,14 @@ export const Root: React.FC = () => (
       height={1080}
       defaultProps={{ timeline: cinematicPlaceholderTimeline }}
       calculateMetadata={resolveMetadata}
+    />
+    <Composition
+      id="TomHungPerformanceReel"
+      component={TomHungPerformanceReel}
+      durationInFrames={TOMHUNG_PERFORMANCE_REEL.durationInFrames}
+      fps={TOMHUNG_PERFORMANCE_REEL.fps}
+      width={TOMHUNG_PERFORMANCE_REEL.width}
+      height={TOMHUNG_PERFORMANCE_REEL.height}
     />
   </>
 );

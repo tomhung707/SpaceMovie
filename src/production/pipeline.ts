@@ -16,6 +16,7 @@ import { compileTimeline } from '../compiler/timeline-compiler.ts';
 import { checkTopicDuplication, loadStudioMemory } from '../memory/studio-memory.ts';
 import { runUnifiedTenLevelQa, type ComprehensionQuestion } from '../qa/advanced-qa.ts';
 import { runRenderedMotionQa } from '../qa/rendered-motion-qa.ts';
+import { checkVietnameseReadability } from '../qa/vietnamese-readcheck.ts';
 import {
   ClaimLedgerSchema,
   runSpaceExplainerQa,
@@ -51,6 +52,8 @@ export interface ProductionStageOptions {
   previewOnly?: boolean;
   bundle?: boolean;
   durationRange?: { min: number; max: number };
+  imageFormat?: 'png' | 'jpeg';
+  jpegQuality?: number;
 }
 
 export function stageEpisodePublicDir(root: string, briefId: string, outDir: string): string {
@@ -187,6 +190,15 @@ export function preflightProject(options: ProductionStageOptions & { forMaster?:
         errors.push(
           'Clean Visual visibilityPolicy violation: source attribution, technical annotations, debug overlay, and default scale disclaimer must be false in production.',
         );
+      }
+
+      const viRead = checkVietnameseReadability(brief);
+      for (const issue of viRead.issues) {
+        if (issue.severity === 'error') {
+          errors.push(`[${issue.code}] ${issue.shotId}/${issue.cueId}: ${issue.message}`);
+        } else {
+          warnings.push(`[${issue.code}] ${issue.shotId}/${issue.cueId}: ${issue.message}`);
+        }
       }
 
       if (brief.style === 'cosmic-motion-v1' && brief.shots.length >= 4) {
@@ -869,6 +881,7 @@ export function renderProjectPreview(options: ProductionStageOptions) {
     const stagedPublicDir = stageEpisodePublicDir(root, brief.id, outDir);
     const t0 = performance.now();
     const remotionBin = path.join(root, 'node_modules/@remotion/cli/remotion-cli.js');
+    const imageFormat = options.imageFormat ?? 'png';
     const args = [
       remotionBin,
       'render',
@@ -881,7 +894,11 @@ export function renderProjectPreview(options: ProductionStageOptions) {
       stagedPublicDir,
       `--scale=${previewScale}`,
       `--concurrency=${options.concurrency ?? 3}`,
+      `--image-format=${imageFormat}`,
     ];
+    if (imageFormat === 'jpeg' && options.jpegQuality !== undefined) {
+      args.push(`--jpeg-quality=${Math.max(1, Math.min(100, Math.round(options.jpegQuality)))}`);
+    }
     if (fs.existsSync(DEFAULT_CHROME)) {
       args.push('--browser-executable', DEFAULT_CHROME);
     }

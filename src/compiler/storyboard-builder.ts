@@ -272,6 +272,7 @@ export function buildStoryboard(rawBrief: Brief, voManifest?: VoManifest): Story
     ...(brief.showTitleBanner !== undefined ? { showTitleBanner: brief.showTitleBanner } : {}),
     ...(brief.visibilityPolicy ? { visibilityPolicy: brief.visibilityPolicy } : {}),
     ...(brief.motionTimeline ? { motionTimeline: brief.motionTimeline } : {}),
+    ...(brief.rhythmicAudio ? { rhythmicAudio: brief.rhythmicAudio } : {}),
     shots,
   });
 }

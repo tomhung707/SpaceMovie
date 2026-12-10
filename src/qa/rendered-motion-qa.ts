@@ -115,6 +115,19 @@ const COSMIC_MAIN_SUBJECT_KINDS = new Set([
   'asteroid',
   'ocean-cutaway',
   'diagram-graph',
+  'optical-inset',
+  'spacetime-grid',
+  'density-cutaway',
+  'water-tank',
+  'spacecraft',
+  'neutron-star',
+  'white-dwarf',
+  'red-giant',
+  'elliptical-galaxy',
+  'star-cluster',
+  'clock-dial',
+  'photon-stream',
+  'orbit-ring',
 ]);
 
 function clamp01(v: number): number {
@@ -787,6 +800,48 @@ export function auditTimelineMotionQuality(
     },
     ...(options.pixelReport ? { pixelAnalysis: options.pixelReport } : {}),
   };
+}
+
+export type VoDeadAirEntry = {
+  shotId: string;
+  shotDurationSec: number;
+  lastSpokenEndSec: number | null;
+  trailingGapSec: number;
+  intentionalHoldReason: string | null;
+  flaggedDeadAir: boolean;
+};
+
+/**
+ * Authoritative VO-stem dead-air detector: uses aligned word endMs timestamps from
+ * VoManifest (never master audio RMS, which includes BGM/ambience).
+ */
+export function detectVoDeadAir(
+  timeline: CompiledTimeline,
+  voManifest?: { utterances: Array<{ shotId: string; words: Array<{ endMs: number }> }> },
+  maxUnjustifiedGapSec = 1.6,
+): VoDeadAirEntry[] {
+  const byShot = new Map((voManifest?.utterances ?? []).map((u) => [u.shotId, u]));
+  const fps = timeline.fps || 30;
+  return timeline.shots.map((shot) => {
+    const shotDurationSec = Number((shot.localDurationFrames / fps).toFixed(2));
+    const utt = byShot.get(shot.id);
+    const maxWordMs = utt?.words?.length ? Math.max(...utt.words.map((w) => w.endMs)) : null;
+    const lastSpokenEndSec = maxWordMs !== null ? Number((maxWordMs / 1000).toFixed(2)) : null;
+    const trailingGapSec =
+      lastSpokenEndSec !== null ? Number(Math.max(0, shotDurationSec - lastSpokenEndSec).toFixed(2)) : 0;
+    const reason =
+      shot.motionScene?.intentionalHoldReason?.trim() ||
+      shot.editing?.intentionalHoldReason?.trim() ||
+      null;
+    return {
+      shotId: shot.id,
+      shotDurationSec,
+      lastSpokenEndSec,
+      trailingGapSec,
+      intentionalHoldReason: reason,
+      flaggedDeadAir: lastSpokenEndSec !== null && trailingGapSec > maxUnjustifiedGapSec && !reason,
+    };
+  });
 }
 
 export function runRenderedMotionQa(input: {

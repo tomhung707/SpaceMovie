@@ -89,6 +89,10 @@ async function main() {
   const concurrency = concurrencyRaw ? Number(concurrencyRaw) : undefined;
   const scaleRaw = getFlag('--scale=');
   const previewScale = scaleRaw ? Number(scaleRaw) : mode === 'premium' ? 0.67 : 0.5;
+  const imageFormatRaw = getFlag('--image-format=');
+  const imageFormat = imageFormatRaw === 'jpeg' || imageFormatRaw === 'png' ? imageFormatRaw : undefined;
+  const jpegQualityRaw = getFlag('--jpeg-quality=');
+  const jpegQuality = jpegQualityRaw ? Number(jpegQualityRaw) : undefined;
 
   // Standalone flag-driven invocations (no positional subcommand)
   if (!cmd && (topicFlag || projectFlag || statusFlag || dryRun || initOnly || previewOnly || preflightFlag || masterPreflightFlag)) {
@@ -237,6 +241,8 @@ async function main() {
         force: force ? true : !resumeFlag,
         concurrency,
         previewScale,
+        imageFormat,
+        jpegQuality,
         mode,
         previewOnly: true,
         bundle: bundleFlag,

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { RemotionCaptionSchema, TimingSourceSchema } from './audio.schema.ts';
+import { RemotionCaptionSchema, RhythmicAudioPlanSchema, TimingSourceSchema } from './audio.schema.ts';
 import { MotionSceneSpecSchema, MotionTimelineSpecSchema } from './motion.schema.ts';
 import { ProductionVisibilityPolicySchema } from './visibility.ts';
 import {
@@ -82,6 +82,7 @@ export const StoryboardSchema = z
     showTitleBanner: z.boolean().optional(),
     visibilityPolicy: ProductionVisibilityPolicySchema.optional(),
     motionTimeline: MotionTimelineSpecSchema.optional(),
+    rhythmicAudio: RhythmicAudioPlanSchema.optional(),
     shots: z.array(StoryboardShotSchema).min(1),
   })
   .superRefine((sb, ctx) => {
