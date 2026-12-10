@@ -39,7 +39,7 @@ export type CompileTimelineOptions = {
 
 const DEFAULT_DUCKING: DuckingConfig = {
   baseGain: 0.65,
-  duckedGain: 0.25,
+  duckedGain: 0.20,
   attackFrames: 3,
   releaseFrames: 6,
 };

@@ -435,23 +435,34 @@ export async function auditLevel6Audio(input: Level6Input) {
         stats.channels === master.stats.channels)) {
         report('STEM_FORMAT', 'masking', 'Expected coextensive voice and background stems in the master rate and channel layout');
       } else {
-        let minimum = Infinity;
-        let worstAt = 0;
-        let activeWindows = 0;
-        const block = windowFrames(sampleRate, 100);
-        for (let start = 0; start < frames; start += block) {
-          const end = Math.min(frames, start + block);
-          const speech = voice.rms(start, end);
-          const bed = background.rms(start, end);
-          if (speech < QUIET_SPEECH) continue;
-          activeWindows++;
-          if (bed === 0) continue;
-          const headroom = toDb(speech / bed);
-          if (headroom < minimum) {
-            minimum = headroom;
-            worstAt = start * 1000 / sampleRate;
+        const ACTIVE_NARRATION_GATE = 10 ** (-28 / 20);
+        const block = windowFrames(sampleRate, 400);
+        const step = windowFrames(sampleRate, 100);
+        const scanMasking = (gate: number) => {
+          let minDb = Infinity;
+          let minAtMs = 0;
+          let windows = 0;
+          for (let start = 0; start < frames; start += step) {
+            const end = Math.min(frames, start + block);
+            if (end - start < step && start > 0) continue;
+            const speech = voice.rms(start, end);
+            const bed = background.rms(start, end);
+            if (speech < gate) continue;
+            windows++;
+            if (bed === 0) continue;
+            const headroom = toDb(speech / bed);
+            if (headroom < minDb) {
+              minDb = headroom;
+              minAtMs = start * 1000 / sampleRate;
+            }
           }
-        }
+          return { minDb, minAtMs, windows };
+        };
+        let masking = scanMasking(ACTIVE_NARRATION_GATE);
+        if (!masking.windows) masking = scanMasking(QUIET_SPEECH);
+        const minimum = masking.minDb;
+        const worstAt = masking.minAtMs;
+        const activeWindows = masking.windows;
         minimumHeadroomDb = quantize(minimum);
         if (!activeWindows) report('NARRATION_INAUDIBLE', 'masking', 'The voice stem has no active speech windows');
         if (minimum < LEVEL_6_AUDIO_TARGETS.maskingHeadroomDb) {
