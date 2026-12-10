@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0",
+  "briefId": "cosmic-sun-vanish-full-10c",
+  "questions": [
+    {
+      "id": "sv_q1",
+      "question": "Nếu Mặt Trời đột ngột biến mất trong thí nghiệm tưởng tượng, Trái Đất có tối sầm ngay lập tức không và vì sao?",
+      "expectedAnswer": "Không. Ánh sáng đi qua ~149,6 triệu km mất khoảng 8 phút 20 giây mới tới Trái Đất, nên trong ~8:20 đầu bầu trời vẫn sáng bình thường.",
+      "requiredChannels": ["narration", "visual"],
+      "evidenceShotId": "s02_light_journey",
+      "humanCheckStatus": "pending"
+    },
+    {
+      "id": "sv_q2",
+      "question": "Sự thay đổi lực hấp dẫn có truyền đi tức thời ngay khi Mặt Trời biến mất không?",
+      "expectedAnswer": "Không. Theo Thuyết Tương đối rộng và LIGO, biến thiên trường hấp dẫn cũng lan truyền với tốc độ ánh sáng c (~8 phút 20 giây tới Trái Đất).",
+      "requiredChannels": ["narration", "visual"],
+      "evidenceShotId": "s03_gravity_wave",
+      "humanCheckStatus": "pending"
+    },
+    {
+      "id": "sv_q3",
+      "question": "Sau mốc 8 phút 20 giây, quỹ đạo Trái Đất và ánh sáng Mặt Trăng thay đổi ra sao?",
+      "expectedAnswer": "Trái Đất tiếp tục lao thẳng theo đường tiếp tuyến (~29,78 km/s trong mô hình hai vật thể giản lược), còn Mặt Trăng không biến mất mà tối sầm do hết ánh nắng phản xạ.",
+      "requiredChannels": ["narration", "visual"],
+      "evidenceShotId": "s04_tangent_escape",
+      "humanCheckStatus": "pending"
+    },
+    {
+      "id": "sv_q4",
+      "question": "Khi mặt đại dương đóng băng, lớp băng mặt biển đóng vai trò gì đối với tầng nước sâu bên dưới?",
+      "expectedAnswer": "Theo NSIDC, lớp băng đóng vai trò hàng rào cách nhiệt, làm chậm quá trình thất thoát nhiệt của đại dương sâu.",
+      "requiredChannels": ["narration", "visual"],
+      "evidenceShotId": "s05_ocean_insulation",
+      "humanCheckStatus": "pending"
+    },
+    {
+      "id": "sv_q5",
+      "question": "Ở đáy đại dương không có ánh nắng hiện nay, sinh vật quanh miệng phun thủy nhiệt lấy năng lượng bằng cơ chế nào?",
+      "expectedAnswer": "Bằng hóa tổng hợp (chemosynthesis), sử dụng năng lượng từ phản ứng hóa học của khoáng chất do miệng phun giải phóng.",
+      "requiredChannels": ["narration", "visual"],
+      "evidenceShotId": "s06_vents_chemo",
+      "humanCheckStatus": "pending"
+    }
+  ]
+}

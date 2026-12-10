@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0",
+  "briefId": "cosmic-moon-tidal-lock-10c",
+  "questions": [
+    {
+      "id": "ml_q1",
+      "question": "Mặt khuất của Mặt Trăng lần đầu được con người nhìn thấy bằng tàu vũ trụ vào năm nào?",
+      "expectedAnswer": "Năm 1959 (nhờ tàu vũ trụ chụp ảnh; từ Trái Đất ta luôn thấy gần như cùng một mặt).",
+      "requiredChannels": ["narration", "visual"],
+      "evidenceShotId": "s01_hook",
+      "humanCheckStatus": "pending"
+    },
+    {
+      "id": "ml_q2",
+      "question": "Mặt Trăng có đứng yên không tự quay quanh trục của chính nó hay không?",
+      "expectedAnswer": "Không. Mặt Trăng tự quay đúng 1 vòng quanh trục mỗi ~27,32 ngày (655,72 giờ), bằng đúng chu kỳ quay quanh Trái Đất.",
+      "requiredChannels": ["narration", "visual"],
+      "evidenceShotId": "s02_non_rotating_test",
+      "humanCheckStatus": "pending"
+    },
+    {
+      "id": "ml_q3",
+      "question": "Khóa thủy triều đồng bộ (tidal locking) hình thành bằng cơ chế vật lý nào?",
+      "expectedAnswer": "Lực hấp dẫn Trái Đất kéo phình thủy triều trên Mặt Trăng thuở sơ khai và tạo mô-men hãm dần tốc độ tự quay cho đến khi khớp 1:1 với chu kỳ quỹ đạo.",
+      "requiredChannels": ["narration", "visual"],
+      "evidenceShotId": "s04_tidal_braking",
+      "humanCheckStatus": "pending"
+    },
+    {
+      "id": "ml_q4",
+      "question": "Vì sao câu hỏi nói ta thấy 'gần như' cùng một mặt thay vì đúng tuyệt đối một nửa?",
+      "expectedAnswer": "Do hiệu ứng lắc (libration): quỹ đạo elip có độ lệch tâm 0,0549 khiến vận tốc thay đổi và trục Mặt Trăng nghiêng 6,68° so với mặt phẳng quỹ đạo.",
+      "requiredChannels": ["narration", "visual"],
+      "evidenceShotId": "s06_libration_payoff",
+      "humanCheckStatus": "pending"
+    },
+    {
+      "id": "ml_q5",
+      "question": "Trong mô hình minh họa trực quan, điều gì xảy ra nếu Mặt Trăng thực sự KHÔNG tự quay quanh trục khi bay quanh Trái Đất?",
+      "expectedAnswer": "Người quan sát trên Trái Đất sẽ lần lượt nhìn thấy cả mặt trước lẫn mặt sau của Mặt Trăng trong một chu kỳ quỹ đạo.",
+      "requiredChannels": ["narration", "visual"],
+      "evidenceShotId": "s02_non_rotating_test",
+      "humanCheckStatus": "pending"
+    }
+  ]
+}

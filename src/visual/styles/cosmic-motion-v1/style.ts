@@ -7,7 +7,7 @@ export const cosmicMotionV1 = StylePackSchema.parse({
   source: 'animation-studio-original:phase10b',
   license: 'ORIGINAL-INTERNAL',
   preview: 'explorer.html?style=cosmic-motion-v1',
-  compatibleRigs: ['cosmic-motion-v1'],
+  compatibleRigs: ['cosmic-motion-v1', 'tomhung-cosmic-v1'],
   name: 'Cosmic Motion',
   dimension: '2.5d',
   renderer: 'svg-motion',

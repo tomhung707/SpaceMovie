@@ -1,0 +1,126 @@
+{
+  "schemaVersion": "1.0",
+  "briefId": "cosmic-moon-tidal-lock-10c",
+  "archetype": "mystery",
+  "centralQuestion": "Vì sao chúng ta luôn nhìn thấy gần như cùng một mặt của Mặt Trăng?",
+  "hookPromise": "Giải mã bí ẩn mặt khuất Mặt Trăng bằng bài kiểm tra không tự quay và nhịp quay 27,32 ngày",
+  "closingTakeaway": "Khóa thủy triều đồng bộ cùng hiệu ứng lắc cho thấy hơi nhỉnh hơn một nửa bề mặt",
+  "beats": [
+    {
+      "beatId": "ml_b1_hook",
+      "narrativePurpose": "Đặt bí ẩn mặt khuất của Mặt Trăng chụp lần đầu năm 1959",
+      "scienceClaimIds": [
+        "CL-ML-01"
+      ],
+      "expectedTakeaway": "Mặt khuất chưa từng lộ diện từ Trái Đất tới năm 1959",
+      "heroObject": "moon-hero",
+      "focalTarget": "moon-hero",
+      "compositionFamily": "character-led-opening",
+      "characterId": "tomhung-cosmic-v1",
+      "facing": "three-quarter-right",
+      "emotion": "curious",
+      "motion": "present",
+      "cameraAction": "establish Earth-Moon observation pair",
+      "transitionIntent": "cut",
+      "colorAndLighting": "mystery",
+      "expectedVisualPayoff": "Mặt Trăng quay cùng mặt hướng về ống nhòm của TomHưng"
+    },
+    {
+      "beatId": "ml_b2_non_rotating",
+      "narrativePurpose": "Phản chứng: nếu Mặt Trăng không tự quay, Trái Đất sẽ thấy đủ hai mặt",
+      "scienceClaimIds": [
+        "CL-ML-01",
+        "CL-ML-02"
+      ],
+      "expectedTakeaway": "Mặt Trăng thực sự CÓ tự quay quanh trục",
+      "heroObject": "moon-test",
+      "focalTarget": "moon-test",
+      "compositionFamily": "side-by-side-comparison",
+      "characterId": "tomhung-cosmic-v1",
+      "facing": "three-quarter-right",
+      "emotion": "explaining",
+      "motion": "point-right",
+      "gestureTarget": "moon-test",
+      "cameraAction": "revolve counterfactual test showing both near and far hemispheres",
+      "transitionIntent": "match-cut",
+      "colorAndLighting": "discovery",
+      "expectedVisualPayoff": "Nhìn rõ sự khác biệt nếu không tự quay"
+    },
+    {
+      "beatId": "ml_b3_synchronous",
+      "narrativePurpose": "Chu kỳ tự quay bằng đúng chu kỳ quỹ đạo 27,32 ngày",
+      "scienceClaimIds": [
+        "CL-ML-02"
+      ],
+      "expectedTakeaway": "Tự quay 1 vòng / 27,32 ngày = quay quanh Trái Đất",
+      "heroObject": "moon-sync",
+      "focalTarget": "moon-sync",
+      "compositionFamily": "journey-follow-path",
+      "characterId": "tomhung-cosmic-v1",
+      "facing": "front",
+      "emotion": "explaining",
+      "motion": "hold-object",
+      "cameraAction": "track Moon circling Earth keeping same face inward + 27,32d counter",
+      "transitionIntent": "camera-zoom",
+      "colorAndLighting": "light",
+      "expectedVisualPayoff": "Bộ đếm chạm 27,32 ngày với cùng một mặt hướng tâm"
+    },
+    {
+      "beatId": "ml_b4_tidal",
+      "narrativePurpose": "Cơ chế hãm thủy triều từ lực hấp dẫn Trái Đất thuở sơ khai",
+      "scienceClaimIds": [
+        "CL-ML-03"
+      ],
+      "expectedTakeaway": "Lực hấp dẫn kéo phình thủy triều hãm tốc độ quay về 1:1",
+      "heroObject": "gravity-bulge",
+      "focalTarget": "moon-tidal",
+      "compositionFamily": "cause-effect-transformation",
+      "characterId": "tomhung-cosmic-v1",
+      "facing": "three-quarter-left",
+      "emotion": "surprised",
+      "motion": "surprise",
+      "cameraAction": "visualize tidal torque grid braking early Moon rotation",
+      "transitionIntent": "scale-handoff",
+      "colorAndLighting": "danger",
+      "expectedVisualPayoff": "Trục xoay chậm dần khớp hướng kéo về Trái Đất"
+    },
+    {
+      "beatId": "ml_b5_libration_ellipse",
+      "narrativePurpose": "Quỹ đạo elip độ lệch tâm 0,0549 khiến vận tốc biến thiên trong khi tự quay đều",
+      "scienceClaimIds": [
+        "CL-ML-04"
+      ],
+      "expectedTakeaway": "Chuyển động quỹ đạo nhanh chậm luân phiên hé lộ mép Đông – Tây Mặt Trăng",
+      "heroObject": "moon-ellipse",
+      "focalTarget": "moon-ellipse",
+      "compositionFamily": "fullscreen-science-viz",
+      "characterId": "tomhung-cosmic-v1",
+      "facing": "three-quarter-right",
+      "emotion": "curious",
+      "motion": "present",
+      "cameraAction": "trace elliptical speed contrast 0,970 - 1,082 km/s",
+      "transitionIntent": "camera-zoom",
+      "colorAndLighting": "light",
+      "expectedVisualPayoff": "Mặt Trăng hơi xoay góc tương đối khi đi qua điểm cận địa và viễn địa"
+    },
+    {
+      "beatId": "ml_b6_libration_payoff",
+      "narrativePurpose": "Kết hợp độ nghiêng trục 6,68° cho phép nhìn hơi nhỉnh hơn một nửa bề mặt",
+      "scienceClaimIds": [
+        "CL-ML-04"
+      ],
+      "expectedTakeaway": "Ta quan sát được hơi nhỉnh hơn một nửa bề mặt theo thời gian",
+      "heroObject": "tomhung-host",
+      "focalTarget": "moon-libration",
+      "compositionFamily": "character-reaction-closeup",
+      "characterId": "tomhung-cosmic-v1",
+      "facing": "front",
+      "emotion": "proud",
+      "motion": "brand-signature",
+      "cameraAction": "close reaction shot resolving the riddle cleanly",
+      "transitionIntent": "iris-portal",
+      "colorAndLighting": "discovery",
+      "expectedVisualPayoff": "TomHưng chốt trọn vẹn cụm từ 'gần như cùng một mặt'"
+    }
+  ]
+}

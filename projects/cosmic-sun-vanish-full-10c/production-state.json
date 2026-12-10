@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-sun-vanish-full-10c",
+  "status": "draft",
+  "updatedAt": "2026-12-09T20:58:48.777Z",
+  "heartbeatAt": "2026-12-09T20:58:48.777Z",
+  "lastError": null,
+  "stages": {
+    "speech": {
+      "status": "completed",
+      "inputHash": "687dd52a274e3d291f521d28f446356455bf035bd275636272f4f9871b5d407d",
+      "completedAt": "2026-12-09T20:58:48.777Z",
+      "wallMs": 219,
+      "cacheStatus": "hit",
+      "outputs": [
+        "projects/cosmic-sun-vanish-full-10c/vo.manifest.json"
+      ]
+    }
+  },
+  "approval": {
+    "status": "pending",
+    "approvedBy": null,
+    "approvedAt": null,
+    "previewHash": null,
+    "briefHash": null,
+    "runtimeVersion": null,
+    "notes": "Awaiting human review of preview video."
+  }
+}

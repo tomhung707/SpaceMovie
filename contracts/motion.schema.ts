@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { HexColorSchema } from './registry.schema.ts';
 
-export const MOTION_RUNTIME_VERSION = 'cosmic-motion-1.1.0';
+export const MOTION_RUNTIME_VERSION = 'cosmic-motion-1.2.0';
 
 const nonNegInt = z.number().int().nonnegative();
 const posInt = z.number().int().positive();
@@ -83,6 +83,10 @@ export const CompositionFamilySchema = z.enum([
   'fullscreen-science-viz',
   'character-reaction-closeup',
   'cause-effect-transformation',
+  'split-screen-comparison',
+  'top-down-diagram',
+  'macro-insert',
+  'pov-observer',
 ]);
 export type CompositionFamily = z.infer<typeof CompositionFamilySchema>;
 
@@ -121,6 +125,14 @@ export const MotionObjectKindSchema = z.enum([
   'prop-ruler',
   'prop-telescope',
   'prop-notebook',
+  'ocean-cutaway',
+  'hydrothermal-vent',
+  'tangent-arrow',
+  'gravity-wave-ring',
+  'distance-track',
+  'observer-viewpoint',
+  'surface-marker',
+  'split-panel',
   'custom-shape',
 ]);
 export type MotionObjectKind = z.infer<typeof MotionObjectKindSchema>;
@@ -343,6 +355,27 @@ export const MotionObjectSpecSchema = z.object({
       humanHeightMeters: z.number().positive().max(3).optional(),
       silhouetteLabel: z.string().max(48).optional(),
       propLabel: z.string().max(48).optional(),
+      freezeProgress: z.number().min(0).max(1).optional(),
+      showOrganisms: z.boolean().optional(),
+      plumeIntensity: z.number().min(0).max(1).optional(),
+      angleDeg: z.number().min(-360).max(360).optional(),
+      lengthPx: z.number().positive().max(2400).optional(),
+      velocityLabel: z.string().max(48).optional(),
+      speedLabel: z.string().max(48).optional(),
+      distanceLabel: z.string().max(48).optional(),
+      startLabel: z.string().max(48).optional(),
+      endLabel: z.string().max(48).optional(),
+      fovDeg: z.number().min(5).max(120).optional(),
+      viewLabel: z.string().max(48).optional(),
+      markerColor: HexColorSchema.optional(),
+      markerLabel: z.string().max(48).optional(),
+      angleOffsetDeg: z.number().min(-360).max(360).optional(),
+      leftTitle: z.string().max(48).optional(),
+      rightTitle: z.string().max(48).optional(),
+      orientation: z.enum(['horizontal', 'vertical']).optional(),
+      surfaceMarkerColor: HexColorSchema.optional(),
+      surfaceMarkerAngleDeg: z.number().min(-360).max(360).optional(),
+      humanLabelCompact: z.string().max(32).optional(),
     })
     .optional(),
 });
@@ -544,10 +577,40 @@ export const MotionSceneSpecSchema = z.object({
 });
 export type MotionSceneSpec = z.infer<typeof MotionSceneSpecSchema>;
 
+export const VisualExplanationBeatSchema = z.object({
+  beatId: z.string().min(1),
+  shotId: z.string().min(1),
+  narration: z.string().min(1).max(320),
+  scientificClaim: z.string().min(1).max(320),
+  viewerQuestion: z.string().min(1).max(200),
+  visualEvidence: z.string().min(1).max(280),
+  subject: z.string().min(1).max(120),
+  subjectAction: z.string().min(1).max(200),
+  hostAction: z.string().min(1).max(200),
+  hostPresence: z.enum(['hero', 'secondary', 'offscreen']).default('secondary'),
+  cameraIntent: z.string().min(1).max(200),
+  compositionFamily: CompositionFamilySchema,
+  transitionMotivation: z.string().min(1).max(200),
+  expectedViewerTakeaway: z.string().min(1).max(240),
+  sourceReference: z.string().min(1).max(240),
+  requiredVisualKinds: z.array(MotionObjectKindSchema).default([]),
+  expectedRotationRule: z.enum(['non-rotating', 'synchronous', 'none']).optional(),
+});
+export type VisualExplanationBeat = z.infer<typeof VisualExplanationBeatSchema>;
+
+export const VisualExplanationPlanSchema = z.object({
+  schemaVersion: z.literal('1.0').default('1.0'),
+  briefId: z.string().min(1),
+  centralQuestion: z.string().min(1).max(220),
+  beats: z.array(VisualExplanationBeatSchema).min(1),
+});
+export type VisualExplanationPlan = z.infer<typeof VisualExplanationPlanSchema>;
+
 export const MotionTimelineSpecSchema = z.object({
   runtimeVersion: z.string().min(1).default(MOTION_RUNTIME_VERSION),
   theme: MotionThemeSchema.optional(),
   creativeDirectionPlan: CreativeDirectionPlanSchema.optional(),
+  visualExplanationPlan: VisualExplanationPlanSchema.optional(),
   layers: z.array(ParallaxLayerSchema).default([
     { id: 'stars', depth: 0.16, opacity: 1 },
     { id: 'nebula', depth: 0.42, opacity: 0.9 },

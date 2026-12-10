@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-earth-marble-host",
+  "status": "draft",
+  "updatedAt": "2026-12-09T20:42:45.735Z",
+  "heartbeatAt": "2026-12-09T20:42:45.735Z",
+  "lastError": null,
+  "stages": {
+    "speech": {
+      "status": "completed",
+      "inputHash": "3491009b7e90b13d5929970a19a79dc371de159ad2c6b915b8ea5da3ae3eb8ed",
+      "completedAt": "2026-12-09T20:42:45.735Z",
+      "wallMs": 188,
+      "cacheStatus": "hit",
+      "outputs": [
+        "projects/cosmic-earth-marble-host/vo.manifest.json"
+      ]
+    }
+  },
+  "approval": {
+    "status": "pending",
+    "approvedBy": null,
+    "approvedAt": null,
+    "previewHash": null,
+    "briefHash": null,
+    "runtimeVersion": null,
+    "notes": "Awaiting human review of preview video."
+  }
+}

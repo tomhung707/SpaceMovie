@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-pilot-sun-vanish-motion-ab",
+  "claims": [
+    {
+      "id": "CL-01",
+      "statement": "Sự kiện Mặt Trời đột ngột biến mất ngay lập tức là một thí nghiệm tưởng tượng (thought experiment) để minh họa ánh sáng và hấp dẫn, không phải hiện tượng vật lý có thể tự xảy ra.",
+      "category": "thought-experiment-premise",
+      "sourceIds": [
+        "SRC-LIGO-GW"
+      ],
+      "sourceUrls": [
+        "https://www.ligo.caltech.edu/page/what-are-gw"
+      ],
+      "applicabilityConditions": "Giả định mô phỏng; trong thực tế bảo toàn khối lượng/năng lượng không cho phép ngôi sao tự biến mất tức thời.",
+      "confidence": "certain-framing",
+      "shotIds": [
+        "s01_hook"
+      ]
+    },
+    {
+      "id": "CL-02",
+      "statement": "Ánh sáng từ Mặt Trời đi qua khoảng cách trung bình ~149,6 triệu km tới Trái Đất mất tổng thời gian trung bình khoảng 8 phút 20 giây (~499 giây).",
+      "category": "scientific-fact",
+      "sourceIds": [
+        "SRC-NASA-SUN",
+        "SRC-NASA-EARTH"
+      ],
+      "sourceUrls": [
+        "https://science.nasa.gov/sun/facts/",
+        "https://science.nasa.gov/earth/facts/"
+      ],
+      "applicabilityConditions": "Giá trị trung bình tại 1 AU; đồng hồ động trong cảnh chỉ thời gian mô phỏng đã trôi qua tiến tới tổng 8:20.",
+      "confidence": "high",
+      "shotIds": [
+        "s01_hook",
+        "s02_light_delay"
+      ]
+    }
+  ]
+}

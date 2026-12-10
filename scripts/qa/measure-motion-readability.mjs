@@ -113,9 +113,18 @@ try {
         const vp = svg.getBoundingClientRect();
         return Array.from(svg.querySelectorAll('[data-motion-text]')).map((el) => {
           const b = el.getBoundingClientRect();
+          const mainText = el.getAttribute('data-motion-main-text') ?? '';
+          const subText = el.getAttribute('data-motion-subtext') ?? '';
+          const combinedText = mainText
+            ? (subText ? `${mainText} ${subText}` : mainText)
+            : (el.getAttribute('data-motion-full-text') ?? '');
+          const effOpacity = Number(el.getAttribute('data-motion-effective-opacity') ?? '1');
           return {
             id: el.getAttribute('data-motion-text') ?? '',
-            text: el.getAttribute('data-motion-full-text') ?? '',
+            text: combinedText,
+            mainText,
+            subText,
+            effectiveOpacity: Number.isFinite(effOpacity) ? effOpacity : 1,
             role: el.getAttribute('data-motion-role') ?? '',
             noRead: el.getAttribute('data-noread') === '1',
             left: Number(((b.left - vp.left) * (tl.width / vp.width)).toFixed(1)),
@@ -149,7 +158,7 @@ try {
         boundsErrors.push(`Frame ${frame}: cue "${box.id}" (${box.right},${box.bottom}) encroaches mobile/caption safe zone (${safeRightLimit}x${safeBottomLimit}).`);
       }
 
-      if (!box.noRead && fullyInViewport) {
+      if (!box.noRead && fullyInViewport && box.effectiveOpacity >= 0.75) {
         visibleKeys.add(key);
         const rec = seen.get(key) ?? {
           id: box.id,

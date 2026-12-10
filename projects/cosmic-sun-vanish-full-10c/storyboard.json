@@ -1,0 +1,3022 @@
+{
+  "schemaVersion": "2.0",
+  "briefId": "cosmic-sun-vanish-full-10c",
+  "title": "Nếu Mặt Trời biến mất ngay bây giờ?",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "seed": 1201,
+  "style": "cosmic-motion-v1",
+  "timingSource": "aligned-vo",
+  "captionStyle": {
+    "fontFamily": "Segoe UI, Arial, sans-serif",
+    "fontSize": 52,
+    "color": "#FFF6E8",
+    "highlight": "#FFD42A",
+    "outline": "#061821",
+    "outlineWidth": 8,
+    "lineSpacing": 1.24,
+    "maxLines": 2,
+    "safeZone": "mobile-9x16"
+  },
+  "captionMode": "karaoke",
+  "showProgressBar": true,
+  "showTitleBanner": false,
+  "motionTimeline": {
+    "runtimeVersion": "cosmic-motion-1.1.0",
+    "creativeDirectionPlan": {
+      "schemaVersion": "1.0",
+      "briefId": "cosmic-sun-vanish-full-10c",
+      "archetype": "cause-and-effect",
+      "centralQuestion": "Nếu Mặt Trời đột ngột biến mất ngay bây giờ, Trái Đất sẽ trải qua chuỗi sự kiện gì?",
+      "hookPromise": "8 phút 20 giây đầu bầu trời vẫn sáng rực trước khi bóng tối, sóng hấp dẫn và kỷ nguyên băng giá ập tới",
+      "closingTakeaway": "Mọi tia nắng hay ánh trăng ta nhìn thấy đều là tín hiệu đến từ quá khứ hơn 8 phút trước",
+      "beats": [
+        {
+          "beatId": "sv_b1_hook",
+          "narrativePurpose": "Mở đầu bằng thí nghiệm tưởng tượng trong 3 giây đầu với TomHưng",
+          "scienceClaimIds": [
+            "CL-01",
+            "CL-02"
+          ],
+          "expectedTakeaway": "Mặt Trời biến mất chỉ là giả định mô phỏng; Trái Đất chưa tối ngay",
+          "heroObject": "earth",
+          "focalTarget": "earth",
+          "compositionFamily": "character-led-opening",
+          "characterId": "tomhung-cosmic-v1",
+          "facing": "three-quarter-right",
+          "emotion": "surprised",
+          "motion": "point-right",
+          "gestureTarget": "earth",
+          "cameraAction": "establish Sun extinguishing to ghost ring while Earth stays illuminated",
+          "transitionIntent": "cut",
+          "colorAndLighting": "mystery",
+          "expectedVisualPayoff": "Mặt Trời tắt nhưng Trái Đất vẫn rực sáng dưới tay chỉ của TomHưng"
+        },
+        {
+          "beatId": "sv_b2_light_delay",
+          "narrativePurpose": "Giải thích khoảng cách 149,6 triệu km và thời gian truyền ánh sáng trung bình 8 phút 20 giây",
+          "scienceClaimIds": [
+            "CL-02"
+          ],
+          "expectedTakeaway": "Đồng hồ mô phỏng đếm tới mốc 08:20 tổng thời gian truyền nắng",
+          "heroObject": "earth",
+          "focalTarget": "earth",
+          "compositionFamily": "journey-follow-path",
+          "characterId": "tomhung-cosmic-v1",
+          "facing": "three-quarter-right",
+          "emotion": "explaining",
+          "motion": "present",
+          "cameraAction": "follow photon stream toward Earth as 00:00 -> 08:20 ticks",
+          "transitionIntent": "camera-zoom",
+          "colorAndLighting": "light",
+          "expectedVisualPayoff": "Tia sáng cuối cùng chạm Trái Đất đúng mốc 08:20"
+        },
+        {
+          "beatId": "sv_b3_gravity",
+          "narrativePurpose": "Minh họa biến thiên trường hấp dẫn truyền với tốc độ ánh sáng c theo LIGO",
+          "scienceClaimIds": [
+            "CL-03"
+          ],
+          "expectedTakeaway": "Hấp dẫn cũng mất ~8 phút 20 giây mới truyền tới quỹ đạo Trái Đất",
+          "heroObject": "gravity-mesh",
+          "focalTarget": "earth",
+          "compositionFamily": "fullscreen-science-viz",
+          "characterId": "tomhung-cosmic-v1",
+          "facing": "three-quarter-left",
+          "emotion": "thinking",
+          "motion": "think",
+          "cameraAction": "observe expanding spacetime ripple across full vertical frame",
+          "transitionIntent": "match-cut",
+          "colorAndLighting": "mystery",
+          "expectedVisualPayoff": "Vòng sóng hấp dẫn lan tới Trái Đất khớp nhịp c"
+        },
+        {
+          "beatId": "sv_b4_tangent_moon",
+          "narrativePurpose": "Trái Đất rời quỹ đạo bay theo tiếp tuyến ~29,78 km/s và Mặt Trăng tối sầm vì hết ánh nắng phản xạ",
+          "scienceClaimIds": [
+            "CL-04",
+            "CL-05"
+          ],
+          "expectedTakeaway": "Trái Đất bay thẳng theo tiếp tuyến; Mặt Trăng không biến mất mà chỉ tắt nắng",
+          "heroObject": "earth",
+          "focalTarget": "earth",
+          "compositionFamily": "cause-effect-transformation",
+          "characterId": "tomhung-cosmic-v1",
+          "facing": "front",
+          "emotion": "surprised",
+          "motion": "surprise",
+          "cameraAction": "follow Earth departing circular ring along tangent vector past darkened Moon",
+          "transitionIntent": "scale-handoff",
+          "colorAndLighting": "danger",
+          "expectedVisualPayoff": "Mũi tên tiếp tuyến và Mặt Trăng tối hình ảnh rõ rệt"
+        },
+        {
+          "beatId": "sv_b5_ice_insulation",
+          "narrativePurpose": "Lớp băng mặt biển đóng vai trò cách nhiệt cho đại dương sâu theo NSIDC",
+          "scienceClaimIds": [
+            "CL-06"
+          ],
+          "expectedTakeaway": "Lớp băng bề mặt giữ nhiệt cho nước sâu bên dưới",
+          "heroObject": "ocean-cutaway",
+          "focalTarget": "ocean-cutaway",
+          "compositionFamily": "scientific-cutaway",
+          "characterId": "tomhung-cosmic-v1",
+          "facing": "three-quarter-right",
+          "emotion": "explaining",
+          "motion": "point-right",
+          "gestureTarget": "ocean-cutaway",
+          "cameraAction": "push slightly into stratified ice cap and deep liquid water layer",
+          "transitionIntent": "camera-zoom",
+          "colorAndLighting": "temperature",
+          "expectedVisualPayoff": "Mặt cắt băng cách nhiệt nổi bật trên tầng nước sâu"
+        },
+        {
+          "beatId": "sv_b6_vents",
+          "narrativePurpose": "Sinh vật đáy biển hóa tổng hợp nhờ năng lượng phản ứng hóa học khoáng chất theo NOAA",
+          "scienceClaimIds": [
+            "CL-07"
+          ],
+          "expectedTakeaway": "Vi khuẩn hóa tổng hợp dùng năng lượng hóa học quanh miệng phun thủy nhiệt",
+          "heroObject": "chemo-particles",
+          "focalTarget": "chemo-particles",
+          "compositionFamily": "fullscreen-science-viz",
+          "characterId": "tomhung-cosmic-v1",
+          "facing": "three-quarter-right",
+          "emotion": "curious",
+          "motion": "talk-gesture",
+          "cameraAction": "inspect mineral plume particles around hydrothermal vents",
+          "transitionIntent": "camera-zoom",
+          "colorAndLighting": "temperature",
+          "expectedVisualPayoff": "Luồng hạt khoáng chất rực sáng nơi đáy biển sâu"
+        },
+        {
+          "beatId": "sv_b7_payoff",
+          "narrativePurpose": "Đúc kết thông điệp mọi tia nắng hay ánh trăng đều đến từ quá khứ hơn 8 phút 20 giây trước",
+          "scienceClaimIds": [
+            "CL-08",
+            "CL-01",
+            "CL-02"
+          ],
+          "expectedTakeaway": "Ánh sáng Mặt Trời và ánh trăng luôn mang thông điệp từ hơn 8 phút trước",
+          "heroObject": "tomhung-host",
+          "focalTarget": "tomhung-host",
+          "compositionFamily": "character-reaction-closeup",
+          "characterId": "tomhung-cosmic-v1",
+          "facing": "front",
+          "emotion": "proud",
+          "motion": "brand-signature",
+          "cameraAction": "warm close hero shot of TomHưng waving beside radiant starfield payoff",
+          "transitionIntent": "iris-portal",
+          "colorAndLighting": "discovery",
+          "expectedVisualPayoff": "TomHưng vẫy chào trọn vẹn câu trả lời cho hook mở đầu"
+        }
+      ]
+    },
+    "layers": [
+      {
+        "id": "stars",
+        "depth": 0.16,
+        "opacity": 1
+      },
+      {
+        "id": "nebula",
+        "depth": 0.42,
+        "opacity": 0.9
+      },
+      {
+        "id": "world",
+        "depth": 1,
+        "opacity": 1
+      },
+      {
+        "id": "foreground",
+        "depth": 1.25,
+        "opacity": 0.9
+      }
+    ],
+    "sharedObjects": [
+      {
+        "id": "tomhung-host",
+        "kind": "tomhung-cosmic-v1",
+        "label": "TomHưng",
+        "layerId": "world",
+        "position": {
+          "x": 280,
+          "y": 1030
+        },
+        "pivot": {
+          "x": 0,
+          "y": 0
+        },
+        "anchor": {
+          "x": 0,
+          "y": 0
+        },
+        "baseRadius": 115,
+        "rotationDeg": 0,
+        "scale": 1,
+        "opacity": 1
+      }
+    ],
+    "cameraTrack": [],
+    "globalEvents": []
+  },
+  "shots": [
+    {
+      "id": "s01_hook",
+      "index": 0,
+      "chapterId": "ch01_hook",
+      "narrativePurpose": "Mở đầu bằng thí nghiệm tưởng tượng: Mặt Trời tắt nhưng Trái Đất chưa tối ngay",
+      "durationFrames": 210,
+      "durationSource": "audio-vo",
+      "padStartFrames": 2,
+      "padEndFrames": 4,
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "orbit",
+      "expression": "surprised",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [
+          {
+            "id": "cosmic-whoosh",
+            "frame": 14,
+            "volume": 0.6
+          }
+        ]
+      },
+      "camera": "wide",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "motionScene": {
+        "sceneGroupId": "sv-s01",
+        "compositionFamily": "character-led-opening",
+        "colorMood": "mystery",
+        "objects": [
+          {
+            "id": "sun-ghost",
+            "kind": "sun",
+            "layerId": "world",
+            "position": {
+              "x": 470,
+              "y": 530
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 175,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "tracks": {
+              "scale": [
+                {
+                  "frame": 0,
+                  "value": 1
+                },
+                {
+                  "frame": 34,
+                  "value": 1.12,
+                  "easing": "ease-out"
+                },
+                {
+                  "frame": 56,
+                  "value": 0.08,
+                  "easing": "ease-in"
+                }
+              ],
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 1
+                },
+                {
+                  "frame": 38,
+                  "value": 1
+                },
+                {
+                  "frame": 58,
+                  "value": 0.14,
+                  "easing": "ease-out"
+                }
+              ]
+            }
+          },
+          {
+            "id": "earth",
+            "kind": "earth",
+            "label": "Trái Đất vẫn sáng",
+            "layerId": "world",
+            "position": {
+              "x": 760,
+              "y": 1000
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 145,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "isHero": true
+          },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "world",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 90,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "tomhungStates": [
+              {
+                "frame": 0,
+                "facing": "front",
+                "emotion": "surprised",
+                "motion": "enter",
+                "motionBlendFrames": 8
+              },
+              {
+                "frame": 40,
+                "facing": "three-quarter-right",
+                "emotion": "explaining",
+                "motion": "point-right",
+                "lookAtObjectId": "earth",
+                "gestureTargetObjectId": "earth",
+                "motionBlendFrames": 8
+              }
+            ],
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 270,
+                  "y": 1040
+                },
+                {
+                  "frame": 45,
+                  "x": 300,
+                  "y": 1020,
+                  "easing": "ease-out"
+                }
+              ]
+            }
+          }
+        ],
+        "cameraTrack": [
+          {
+            "frame": 0,
+            "x": 540,
+            "y": 830,
+            "zoom": 0.95,
+            "zoomSpace": "log",
+            "rotationDeg": 0,
+            "easing": "ease-in-out"
+          },
+          {
+            "frame": 110,
+            "x": 540,
+            "y": 860,
+            "zoom": 1.02,
+            "zoomSpace": "log",
+            "rotationDeg": 0,
+            "easing": "ease-out"
+          }
+        ],
+        "textCues": [
+          {
+            "id": "sv-title-1",
+            "text": "GIẢ ĐỊNH TƯỞNG TƯỢNG",
+            "subtext": "Mặt Trời biến mất?",
+            "role": "title",
+            "startFrame": 4,
+            "endFrame": 160,
+            "space": "screen",
+            "x": 540,
+            "y": 230,
+            "align": "middle",
+            "fontSize": 52,
+            "animation": "masked-rise",
+            "claimIds": [
+              "CL-01"
+            ]
+          },
+          {
+            "id": "sv-scale-1",
+            "text": "Thí nghiệm tưởng tượng · Không theo tỉ lệ",
+            "role": "scale-note",
+            "startFrame": 8,
+            "endFrame": 155,
+            "space": "screen",
+            "x": 540,
+            "y": 1350,
+            "align": "middle",
+            "fontSize": 28,
+            "animation": "clip-wipe"
+          }
+        ],
+        "beats": [
+          {
+            "id": "svb1",
+            "startFrame": 0,
+            "endFrame": 70,
+            "label": "Giả định Mặt Trời tắt",
+            "focusObjectId": "sun-ghost"
+          },
+          {
+            "id": "svb2",
+            "startFrame": 70,
+            "endFrame": 150,
+            "label": "Trái Đất vẫn sáng nắng",
+            "focusObjectId": "earth"
+          }
+        ],
+        "motionEvents": [
+          {
+            "id": "sve1",
+            "type": "character-reaction",
+            "characterEvent": "character-appear",
+            "frame": 4,
+            "intensity": 0.7
+          },
+          {
+            "id": "sve2",
+            "type": "scientific-interaction",
+            "characterEvent": "character-interact",
+            "frame": 42,
+            "intensity": 0.65
+          }
+        ],
+        "claimIds": [
+          "CL-01",
+          "CL-02"
+        ],
+        "notToScaleLabel": "Thí nghiệm tưởng tượng · Không theo tỉ lệ"
+      },
+      "dialogueText": "Trong một thí nghiệm tưởng tượng, giả sử Mặt Trời đột ngột biến mất ngay bây giờ. Bầu trời Trái Đất vẫn chưa tối sầm ngay lập tức.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "voPath": "audio/vo/aaa0669a94431b6eb318c5744cac2831580014e15d6c4e9bdef4a1f111591ede.wav",
+      "voSourceStartMs": 60,
+      "voSourceEndMs": 6860,
+      "editing": {
+        "leadInMs": 70,
+        "tailOutMs": 120,
+        "trimVoSilence": true,
+        "cameraMotif": "establish"
+      },
+      "captions": [
+        {
+          "text": " Trong",
+          "startMs": 107,
+          "endMs": 147,
+          "timestampMs": 107,
+          "confidence": 0.4987616208381951
+        },
+        {
+          "text": " một",
+          "startMs": 147,
+          "endMs": 327,
+          "timestampMs": 147,
+          "confidence": 0.8756165504455566
+        },
+        {
+          "text": " thí",
+          "startMs": 367,
+          "endMs": 467,
+          "timestampMs": 367,
+          "confidence": 0.26226402952791733
+        },
+        {
+          "text": " nghiệm",
+          "startMs": 467,
+          "endMs": 707,
+          "timestampMs": 467,
+          "confidence": 0.9901849826176962
+        },
+        {
+          "text": " tưởng tượng,",
+          "startMs": 707,
+          "endMs": 1247,
+          "timestampMs": 707,
+          "confidence": 0.13272876725477545
+        },
+        {
+          "text": " giả",
+          "startMs": 1747,
+          "endMs": 1827,
+          "timestampMs": 1747,
+          "confidence": 0.28292403370141983
+        },
+        {
+          "text": " sử",
+          "startMs": 1887,
+          "endMs": 2027,
+          "timestampMs": 1887,
+          "confidence": 0.5135317891836166
+        },
+        {
+          "text": " Mặt",
+          "startMs": 2027,
+          "endMs": 2227,
+          "timestampMs": 2027,
+          "confidence": 0.3285241527482867
+        },
+        {
+          "text": " Trời",
+          "startMs": 2267,
+          "endMs": 2387,
+          "timestampMs": 2267,
+          "confidence": 0.4778263792395592
+        },
+        {
+          "text": " đột",
+          "startMs": 2387,
+          "endMs": 2587,
+          "timestampMs": 2387,
+          "confidence": 0.8020484447479248
+        },
+        {
+          "text": " ngột",
+          "startMs": 2587,
+          "endMs": 2827,
+          "timestampMs": 2587,
+          "confidence": 0.3813222963362932
+        },
+        {
+          "text": " biến",
+          "startMs": 2827,
+          "endMs": 3047,
+          "timestampMs": 2827,
+          "confidence": 0.8979945182800293
+        },
+        {
+          "text": " mất",
+          "startMs": 3047,
+          "endMs": 3227,
+          "timestampMs": 3047,
+          "confidence": 0.9122270047664642
+        },
+        {
+          "text": " ngay",
+          "startMs": 3287,
+          "endMs": 3447,
+          "timestampMs": 3287,
+          "confidence": 0.7808860242366791
+        },
+        {
+          "text": " bây",
+          "startMs": 3447,
+          "endMs": 3627,
+          "timestampMs": 3447,
+          "confidence": 0.9347499310970306
+        },
+        {
+          "text": " giờ.",
+          "startMs": 3627,
+          "endMs": 3847,
+          "timestampMs": 3627,
+          "confidence": 0.8913905322551727
+        },
+        {
+          "text": " Bầu",
+          "startMs": 4667,
+          "endMs": 4787,
+          "timestampMs": 4667,
+          "confidence": 0.7659242451190948
+        },
+        {
+          "text": " trời",
+          "startMs": 4787,
+          "endMs": 5027,
+          "timestampMs": 4787,
+          "confidence": 0.3076385022316875
+        },
+        {
+          "text": " Trái",
+          "startMs": 5027,
+          "endMs": 5267,
+          "timestampMs": 5027,
+          "confidence": 0.4383829780854285
+        },
+        {
+          "text": " Đất",
+          "startMs": 5267,
+          "endMs": 5447,
+          "timestampMs": 5267,
+          "confidence": 0.6595093309879303
+        },
+        {
+          "text": " vẫn",
+          "startMs": 5487,
+          "endMs": 5587,
+          "timestampMs": 5487,
+          "confidence": 0.9925002455711365
+        },
+        {
+          "text": " chưa",
+          "startMs": 5587,
+          "endMs": 5787,
+          "timestampMs": 5587,
+          "confidence": 0.9461974501609802
+        },
+        {
+          "text": " tối sầm",
+          "startMs": 5787,
+          "endMs": 6327,
+          "timestampMs": 5787,
+          "confidence": 0.09065535008752097
+        },
+        {
+          "text": " ngay",
+          "startMs": 6327,
+          "endMs": 6567,
+          "timestampMs": 6327,
+          "confidence": 0.5740883946418762
+        },
+        {
+          "text": " lập",
+          "startMs": 6567,
+          "endMs": 6707,
+          "timestampMs": 6567,
+          "confidence": 0.9417289793491364
+        },
+        {
+          "text": " tức.",
+          "startMs": 6707,
+          "endMs": 6807,
+          "timestampMs": 6707,
+          "confidence": 0.23558896415973624
+        }
+      ],
+      "manualEvents": []
+    },
+    {
+      "id": "s02_light_journey",
+      "index": 1,
+      "chapterId": "ch01_hook",
+      "narrativePurpose": "Ánh sáng cần tổng thời gian trung bình 8 phút 20 giây cho quãng đường 149,6 triệu km",
+      "durationFrames": 198,
+      "durationSource": "audio-vo",
+      "padStartFrames": 2,
+      "padEndFrames": 4,
+      "background": "solar-orbit",
+      "character": "tomhung-cosmic-v1",
+      "motion": "trajectory",
+      "expression": "focused",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [
+          {
+            "id": "cosmic-orbit-chime",
+            "frame": 10,
+            "volume": 0.55
+          }
+        ]
+      },
+      "camera": "push",
+      "transitionIn": {
+        "type": "camera-zoom",
+        "overlapFrames": 8
+      },
+      "motionScene": {
+        "sceneGroupId": "sv-s02",
+        "compositionFamily": "journey-follow-path",
+        "colorMood": "light",
+        "objects": [
+          {
+            "id": "sun-remnant",
+            "kind": "orbit-ring",
+            "layerId": "world",
+            "position": {
+              "x": 450,
+              "y": 530
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 150,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "color": "#94A3B8"
+          },
+          {
+            "id": "earth",
+            "kind": "earth",
+            "layerId": "world",
+            "position": {
+              "x": 750,
+              "y": 1020
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 145,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "isHero": true
+          },
+          {
+            "id": "photons",
+            "kind": "photon-stream",
+            "layerId": "world",
+            "position": {
+              "x": 450,
+              "y": 530
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 280,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "color": "#FFB703",
+            "targetObjectId": "earth",
+            "tracks": {
+              "emitProgress": [
+                {
+                  "frame": 0,
+                  "value": 0.08
+                },
+                {
+                  "frame": 180,
+                  "value": 1,
+                  "easing": "linear"
+                }
+              ]
+            }
+          },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "world",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 90,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "tomhungStates": [
+              {
+                "frame": 0,
+                "facing": "three-quarter-right",
+                "emotion": "explaining",
+                "motion": "present",
+                "lookAtObjectId": "earth",
+                "handAttachment": {
+                  "hand": "right",
+                  "propKind": "pointer"
+                },
+                "motionBlendFrames": 8
+              }
+            ],
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 290,
+                  "y": 1010
+                },
+                {
+                  "frame": 160,
+                  "x": 310,
+                  "y": 980,
+                  "easing": "ease-in-out"
+                }
+              ]
+            }
+          }
+        ],
+        "cameraTrack": [
+          {
+            "frame": 0,
+            "x": 540,
+            "y": 840,
+            "zoom": 0.96,
+            "zoomSpace": "log",
+            "rotationDeg": 0,
+            "easing": "ease-in-out"
+          },
+          {
+            "frame": 160,
+            "x": 550,
+            "y": 870,
+            "zoom": 1.05,
+            "zoomSpace": "log",
+            "rotationDeg": 0,
+            "easing": "ease-out"
+          }
+        ],
+        "textCues": [
+          {
+            "id": "sv-title-2",
+            "text": "HÀNH TRÌNH ÁNH SÁNG",
+            "subtext": "149,6 triệu km ≈ 8 phút 20 giây",
+            "role": "title",
+            "startFrame": 4,
+            "endFrame": 195,
+            "space": "screen",
+            "x": 540,
+            "y": 230,
+            "align": "middle",
+            "fontSize": 50,
+            "animation": "word-stagger",
+            "claimIds": [
+              "CL-02"
+            ]
+          },
+          {
+            "id": "sv-clock-820",
+            "text": "08:20",
+            "subtext": "Thời gian mô phỏng",
+            "role": "metric",
+            "startFrame": 6,
+            "endFrame": 195,
+            "space": "screen",
+            "x": 760,
+            "y": 520,
+            "align": "middle",
+            "fontSize": 66,
+            "animation": "metric-counter",
+            "metric": {
+              "from": 0,
+              "to": 500,
+              "format": "clock-mmss",
+              "decimals": 0
+            },
+            "claimIds": [
+              "CL-02"
+            ],
+            "noReadCheck": true
+          },
+          {
+            "id": "sv-scale-2",
+            "text": "Không theo tỉ lệ khoảng cách thật",
+            "role": "scale-note",
+            "startFrame": 8,
+            "endFrame": 190,
+            "space": "screen",
+            "x": 540,
+            "y": 1365,
+            "align": "middle",
+            "fontSize": 28,
+            "animation": "clip-wipe"
+          }
+        ],
+        "beats": [
+          {
+            "id": "svb3",
+            "startFrame": 0,
+            "endFrame": 180,
+            "label": "Dòng photon vượt 1 AU trong 8:20",
+            "focusObjectId": "photons"
+          }
+        ],
+        "motionEvents": [
+          {
+            "id": "sve3",
+            "type": "measurement-reveal",
+            "characterEvent": "scientific-reveal",
+            "frame": 140,
+            "intensity": 0.7
+          }
+        ],
+        "claimIds": [
+          "CL-02"
+        ],
+        "notToScaleLabel": "Không theo tỉ lệ khoảng cách thật"
+      },
+      "dialogueText": "Từ khoảng cách trung bình một trăm bốn mươi chín phẩy sáu triệu ki-lô-mét, ánh nắng cần khoảng tám phút hai mươi giây mới tới được Trái Đất.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "voPath": "audio/vo/1edde91a9ba5693f48f03f20494f56d27d293fa8a285b49a9e9ab3286b03f459.wav",
+      "voSourceStartMs": 0,
+      "voSourceEndMs": 6400,
+      "editing": {
+        "leadInMs": 60,
+        "tailOutMs": 120,
+        "trimVoSilence": true,
+        "cameraMotif": "match-cut"
+      },
+      "captions": [
+        {
+          "text": " Từ",
+          "startMs": 87,
+          "endMs": 167,
+          "timestampMs": 87,
+          "confidence": 0.29515523242298514
+        },
+        {
+          "text": " khoảng",
+          "startMs": 167,
+          "endMs": 387,
+          "timestampMs": 167,
+          "confidence": 0.9425139129161835
+        },
+        {
+          "text": " cách",
+          "startMs": 387,
+          "endMs": 567,
+          "timestampMs": 387,
+          "confidence": 0.8881344199180603
+        },
+        {
+          "text": " trung",
+          "startMs": 567,
+          "endMs": 747,
+          "timestampMs": 567,
+          "confidence": 0.281992021795304
+        },
+        {
+          "text": " bình",
+          "startMs": 747,
+          "endMs": 927,
+          "timestampMs": 747,
+          "confidence": 0.8214445412158966
+        },
+        {
+          "text": " một trăm bốn mươi",
+          "startMs": 927,
+          "endMs": 1807,
+          "timestampMs": 927,
+          "confidence": 0.0015625441446900368
+        },
+        {
+          "text": " chín",
+          "startMs": 1847,
+          "endMs": 1987,
+          "timestampMs": 1847,
+          "confidence": 0.4229150041937828
+        },
+        {
+          "text": " phẩy",
+          "startMs": 1987,
+          "endMs": 2227,
+          "timestampMs": 1987,
+          "confidence": 0.5422204062342644
+        },
+        {
+          "text": " sáu",
+          "startMs": 2227,
+          "endMs": 2527,
+          "timestampMs": 2227,
+          "confidence": 0.5195778335134188
+        },
+        {
+          "text": " triệu ki-lô-mét,",
+          "startMs": 2527,
+          "endMs": 3247,
+          "timestampMs": 2527,
+          "confidence": 0.1479934807466634
+        },
+        {
+          "text": " ánh",
+          "startMs": 3667,
+          "endMs": 3767,
+          "timestampMs": 3667,
+          "confidence": 0.4187360694631934
+        },
+        {
+          "text": " nắng",
+          "startMs": 3767,
+          "endMs": 3947,
+          "timestampMs": 3767,
+          "confidence": 0.876607358455658
+        },
+        {
+          "text": " cần",
+          "startMs": 3947,
+          "endMs": 4147,
+          "timestampMs": 3947,
+          "confidence": 0.7702572345733643
+        },
+        {
+          "text": " khoảng",
+          "startMs": 4147,
+          "endMs": 4487,
+          "timestampMs": 4147,
+          "confidence": 0.9712128341197968
+        },
+        {
+          "text": " tám phút",
+          "startMs": 4487,
+          "endMs": 4827,
+          "timestampMs": 4487,
+          "confidence": 0.07305236680864861
+        },
+        {
+          "text": " hai mươi",
+          "startMs": 4927,
+          "endMs": 5267,
+          "timestampMs": 4927,
+          "confidence": 0.035382211208343506
+        },
+        {
+          "text": " giây mới",
+          "startMs": 5267,
+          "endMs": 5487,
+          "timestampMs": 5267,
+          "confidence": 0.047199772379826754
+        },
+        {
+          "text": " tới được",
+          "startMs": 5487,
+          "endMs": 5967,
+          "timestampMs": 5487,
+          "confidence": 0.05201031903076606
+        },
+        {
+          "text": " Trái Đất.",
+          "startMs": 5967,
+          "endMs": 6407,
+          "timestampMs": 5967,
+          "confidence": 0.08528077154187486
+        }
+      ],
+      "manualEvents": []
+    },
+    {
+      "id": "s03_gravity_wave",
+      "index": 2,
+      "chapterId": "ch02_gravity",
+      "narrativePurpose": "Biến thiên lực hấp dẫn lan truyền bằng tốc độ ánh sáng c theo LIGO, không tức thời",
+      "durationFrames": 184,
+      "durationSource": "audio-vo",
+      "padStartFrames": 2,
+      "padEndFrames": 3,
+      "background": "gravity-grid",
+      "character": "tomhung-cosmic-v1",
+      "motion": "pulse-callout",
+      "expression": "focused",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "mystery-intro-score"
+      },
+      "camera": "wide",
+      "transitionIn": {
+        "type": "match-cut",
+        "overlapFrames": 8
+      },
+      "motionScene": {
+        "sceneGroupId": "sv-s03",
+        "compositionFamily": "fullscreen-science-viz",
+        "colorMood": "mystery",
+        "objects": [
+          {
+            "id": "gravity-mesh",
+            "kind": "gravity-grid",
+            "layerId": "world",
+            "position": {
+              "x": 540,
+              "y": 760
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 280,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "color": "#45D7EF",
+            "tracks": {
+              "scale": [
+                {
+                  "frame": 0,
+                  "value": 0.9
+                },
+                {
+                  "frame": 160,
+                  "value": 1.15,
+                  "easing": "ease-out"
+                }
+              ]
+            }
+          },
+          {
+            "id": "earth",
+            "kind": "earth",
+            "layerId": "world",
+            "position": {
+              "x": 540,
+              "y": 820
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 135,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "isHero": true
+          },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "world",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 90,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "tomhungStates": [
+              {
+                "frame": 0,
+                "facing": "three-quarter-left",
+                "emotion": "thinking",
+                "motion": "think",
+                "lookAtObjectId": "earth",
+                "handAttachment": {
+                  "hand": "right",
+                  "propKind": "magnifying-glass"
+                },
+                "motionBlendFrames": 8
+              }
+            ],
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 770,
+                  "y": 1080
+                },
+                {
+                  "frame": 130,
+                  "x": 750,
+                  "y": 1060,
+                  "easing": "ease-in-out"
+                }
+              ]
+            }
+          }
+        ],
+        "cameraTrack": [
+          {
+            "frame": 0,
+            "x": 540,
+            "y": 830,
+            "zoom": 0.96,
+            "zoomSpace": "log",
+            "rotationDeg": 0,
+            "easing": "ease-in-out"
+          },
+          {
+            "frame": 140,
+            "x": 540,
+            "y": 830,
+            "zoom": 1.06,
+            "zoomSpace": "log",
+            "rotationDeg": 0,
+            "easing": "ease-out"
+          }
+        ],
+        "textCues": [
+          {
+            "id": "sv-title-3",
+            "text": "HẤP DẪN LAN TRUYỀN = c",
+            "subtext": "Không tác động tức thời",
+            "role": "title",
+            "startFrame": 4,
+            "endFrame": 180,
+            "space": "screen",
+            "x": 540,
+            "y": 230,
+            "align": "middle",
+            "fontSize": 50,
+            "animation": "masked-rise",
+            "claimIds": [
+              "CL-03"
+            ]
+          },
+          {
+            "id": "sv-scale-3",
+            "text": "Sóng biến thiên trường hấp dẫn · Không theo tỉ lệ",
+            "role": "scale-note",
+            "startFrame": 6,
+            "endFrame": 175,
+            "space": "screen",
+            "x": 540,
+            "y": 1355,
+            "align": "middle",
+            "fontSize": 28,
+            "animation": "clip-wipe"
+          }
+        ],
+        "beats": [
+          {
+            "id": "svb4",
+            "startFrame": 0,
+            "endFrame": 180,
+            "label": "Gợn hấp dẫn lan với vận tốc c",
+            "focusObjectId": "earth"
+          }
+        ],
+        "motionEvents": [
+          {
+            "id": "sve4",
+            "type": "object-reveal",
+            "characterEvent": "scientific-reveal",
+            "frame": 18,
+            "intensity": 0.68
+          }
+        ],
+        "claimIds": [
+          "CL-03"
+        ],
+        "notToScaleLabel": "Sơ đồ trường hấp dẫn minh họa"
+      },
+      "dialogueText": "Ngay cả thay đổi của trường hấp dẫn cũng không truyền đi tức thời, mà lan tỏa với vận tốc bằng đúng tốc độ ánh sáng.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "voPath": "audio/vo/6d427a7d4c997c277ccf486cb87bc7c31aae618fa858d2e268bb1a1189774487.wav",
+      "voSourceStartMs": 60,
+      "voSourceEndMs": 6020,
+      "editing": {
+        "leadInMs": 60,
+        "tailOutMs": 110,
+        "trimVoSilence": true,
+        "cameraMotif": "clue-insert"
+      },
+      "captions": [
+        {
+          "text": " Ngay",
+          "startMs": 107,
+          "endMs": 207,
+          "timestampMs": 107,
+          "confidence": 0.32743197679519653
+        },
+        {
+          "text": " cả",
+          "startMs": 207,
+          "endMs": 387,
+          "timestampMs": 207,
+          "confidence": 0.9351550340652466
+        },
+        {
+          "text": " thay đổi",
+          "startMs": 387,
+          "endMs": 767,
+          "timestampMs": 387,
+          "confidence": 0.14486317501177837
+        },
+        {
+          "text": " của",
+          "startMs": 767,
+          "endMs": 987,
+          "timestampMs": 767,
+          "confidence": 0.9356863498687744
+        },
+        {
+          "text": " trường",
+          "startMs": 987,
+          "endMs": 1227,
+          "timestampMs": 987,
+          "confidence": 0.3233103644452058
+        },
+        {
+          "text": " hấp",
+          "startMs": 1227,
+          "endMs": 1347,
+          "timestampMs": 1227,
+          "confidence": 0.8985887467861176
+        },
+        {
+          "text": " dẫn",
+          "startMs": 1347,
+          "endMs": 1587,
+          "timestampMs": 1347,
+          "confidence": 0.9534944891929626
+        },
+        {
+          "text": " cũng",
+          "startMs": 1587,
+          "endMs": 1827,
+          "timestampMs": 1587,
+          "confidence": 0.9846162796020508
+        },
+        {
+          "text": " không",
+          "startMs": 1827,
+          "endMs": 2047,
+          "timestampMs": 1827,
+          "confidence": 0.9946808218955994
+        },
+        {
+          "text": " truyền đi",
+          "startMs": 2047,
+          "endMs": 2467,
+          "timestampMs": 2047,
+          "confidence": 0.14744962729819236
+        },
+        {
+          "text": " tức",
+          "startMs": 2467,
+          "endMs": 2687,
+          "timestampMs": 2467,
+          "confidence": 0.2497697696647568
+        },
+        {
+          "text": " thời,",
+          "startMs": 2687,
+          "endMs": 3427,
+          "timestampMs": 2687,
+          "confidence": 0.2907322693208698
+        },
+        {
+          "text": " mà lan",
+          "startMs": 3487,
+          "endMs": 3687,
+          "timestampMs": 3487,
+          "confidence": 0.20683465898036957
+        },
+        {
+          "text": " tỏa",
+          "startMs": 3987,
+          "endMs": 4087,
+          "timestampMs": 3987,
+          "confidence": 0.27297815658494073
+        },
+        {
+          "text": " với",
+          "startMs": 4087,
+          "endMs": 4167,
+          "timestampMs": 4087,
+          "confidence": 0.983063280582428
+        },
+        {
+          "text": " vận",
+          "startMs": 4167,
+          "endMs": 4367,
+          "timestampMs": 4167,
+          "confidence": 0.6585289835929871
+        },
+        {
+          "text": " tốc",
+          "startMs": 4407,
+          "endMs": 4547,
+          "timestampMs": 4407,
+          "confidence": 0.27554182580206543
+        },
+        {
+          "text": " bằng",
+          "startMs": 4547,
+          "endMs": 4847,
+          "timestampMs": 4547,
+          "confidence": 0.9426970183849335
+        },
+        {
+          "text": " đúng",
+          "startMs": 4847,
+          "endMs": 5107,
+          "timestampMs": 4847,
+          "confidence": 0.8651319742202759
+        },
+        {
+          "text": " tốc",
+          "startMs": 5107,
+          "endMs": 5327,
+          "timestampMs": 5107,
+          "confidence": 0.3419416168083747
+        },
+        {
+          "text": " độ",
+          "startMs": 5327,
+          "endMs": 5427,
+          "timestampMs": 5327,
+          "confidence": 0.817166805267334
+        },
+        {
+          "text": " ánh",
+          "startMs": 5427,
+          "endMs": 5647,
+          "timestampMs": 5427,
+          "confidence": 0.40223661437630653
+        },
+        {
+          "text": " sáng.",
+          "startMs": 5647,
+          "endMs": 5967,
+          "timestampMs": 5647,
+          "confidence": 0.8128608614206314
+        }
+      ],
+      "manualEvents": []
+    },
+    {
+      "id": "s04_tangent_escape",
+      "index": 3,
+      "chapterId": "ch03_after_820",
+      "narrativePurpose": "Sau 8 phút 20 giây, Trái Đất bay theo tiếp tuyến ~29,78 km/s và Mặt Trăng tắt ánh nắng phản xạ",
+      "durationFrames": 239,
+      "durationSource": "audio-vo",
+      "padStartFrames": 2,
+      "padEndFrames": 4,
+      "background": "solar-orbit",
+      "character": "tomhung-cosmic-v1",
+      "motion": "trajectory",
+      "expression": "surprised",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "lantern-tension-score",
+        "cinematicSfx": [
+          {
+            "id": "cosmic-whoosh",
+            "frame": 20,
+            "volume": 0.65
+          }
+        ]
+      },
+      "camera": "tracking",
+      "transitionIn": {
+        "type": "scale-handoff",
+        "overlapFrames": 8
+      },
+      "motionScene": {
+        "sceneGroupId": "sv-s04",
+        "compositionFamily": "cause-effect-transformation",
+        "colorMood": "danger",
+        "objects": [
+          {
+            "id": "old-orbit",
+            "kind": "orbit-ring",
+            "layerId": "world",
+            "position": {
+              "x": 540,
+              "y": 780
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 220,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "color": "#64748B"
+          },
+          {
+            "id": "earth",
+            "kind": "earth",
+            "label": "~29,78 km/s",
+            "layerId": "world",
+            "position": {
+              "x": 380,
+              "y": 820
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 120,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "isHero": true,
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 380,
+                  "y": 860
+                },
+                {
+                  "frame": 180,
+                  "x": 760,
+                  "y": 660,
+                  "easing": "linear"
+                }
+              ]
+            }
+          },
+          {
+            "id": "dark-moon",
+            "kind": "moon",
+            "label": "Mặt Trăng tối",
+            "layerId": "world",
+            "position": {
+              "x": 790,
+              "y": 980
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 65,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0.9
+                },
+                {
+                  "frame": 110,
+                  "value": 0.3,
+                  "easing": "ease-out"
+                }
+              ]
+            }
+          },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "world",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 90,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "tomhungStates": [
+              {
+                "frame": 0,
+                "facing": "front",
+                "emotion": "surprised",
+                "motion": "surprise",
+                "lookAtObjectId": "earth",
+                "motionBlendFrames": 8
+              }
+            ],
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 280,
+                  "y": 1070
+                },
+                {
+                  "frame": 140,
+                  "x": 320,
+                  "y": 1050,
+                  "easing": "ease-out"
+                }
+              ]
+            }
+          }
+        ],
+        "cameraTrack": [
+          {
+            "frame": 0,
+            "x": 540,
+            "y": 830,
+            "zoom": 0.96,
+            "zoomSpace": "log",
+            "rotationDeg": 0,
+            "easing": "ease-in-out"
+          },
+          {
+            "frame": 160,
+            "x": 560,
+            "y": 810,
+            "zoom": 1,
+            "zoomSpace": "log",
+            "rotationDeg": 0,
+            "easing": "ease-out"
+          }
+        ],
+        "textCues": [
+          {
+            "id": "sv-title-4",
+            "text": "BAY THEO TIẾP TUYẾN",
+            "subtext": "~29,78 km/s · Mặt Trăng tắt nắng",
+            "role": "title",
+            "startFrame": 4,
+            "endFrame": 200,
+            "space": "screen",
+            "x": 540,
+            "y": 230,
+            "align": "middle",
+            "fontSize": 50,
+            "animation": "masked-rise",
+            "claimIds": [
+              "CL-04",
+              "CL-05"
+            ]
+          },
+          {
+            "id": "sv-scale-4",
+            "text": "Mô hình hai vật thể giản lược · Không theo tỉ lệ",
+            "role": "scale-note",
+            "startFrame": 6,
+            "endFrame": 195,
+            "space": "screen",
+            "x": 540,
+            "y": 1355,
+            "align": "middle",
+            "fontSize": 28,
+            "animation": "clip-wipe"
+          }
+        ],
+        "beats": [
+          {
+            "id": "svb5",
+            "startFrame": 0,
+            "endFrame": 180,
+            "label": "Trái Đất thoát tiếp tuyến & Mặt Trăng tắt sáng",
+            "focusObjectId": "earth"
+          }
+        ],
+        "motionEvents": [
+          {
+            "id": "sve5",
+            "type": "object-reveal",
+            "characterEvent": "character-surprise",
+            "frame": 12,
+            "intensity": 0.74
+          }
+        ],
+        "claimIds": [
+          "CL-04",
+          "CL-05"
+        ],
+        "notToScaleLabel": "Mô hình hai vật thể giản lược · Không theo tỉ lệ"
+      },
+      "dialogueText": "Sau tám phút hai mươi giây, Trái Đất lao thẳng theo đường tiếp tuyến gần ba mươi ki-lô-mét trên giây, còn Mặt Trăng cũng tối sầm vì hết ánh nắng phản xạ.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "voPath": "audio/vo/fb14a418c458079cd8e563e7133d9f94f4e25a390d30f20fd6a87e80491a4782.wav",
+      "voSourceStartMs": 120,
+      "voSourceEndMs": 7860,
+      "editing": {
+        "leadInMs": 60,
+        "tailOutMs": 120,
+        "trimVoSilence": true,
+        "cameraMotif": "reaction"
+      },
+      "captions": [
+        {
+          "text": " Sau tám",
+          "startMs": 107,
+          "endMs": 467,
+          "timestampMs": 107,
+          "confidence": 0.04860877990722656
+        },
+        {
+          "text": " phút",
+          "startMs": 467,
+          "endMs": 687,
+          "timestampMs": 467,
+          "confidence": 0.7247489541769028
+        },
+        {
+          "text": " hai mươi",
+          "startMs": 767,
+          "endMs": 1047,
+          "timestampMs": 767,
+          "confidence": 0.08914858847856522
+        },
+        {
+          "text": " giây,",
+          "startMs": 1047,
+          "endMs": 1227,
+          "timestampMs": 1047,
+          "confidence": 0.19435631716623902
+        },
+        {
+          "text": " Trái Đất",
+          "startMs": 1787,
+          "endMs": 2067,
+          "timestampMs": 1787,
+          "confidence": 0.010614566155709326
+        },
+        {
+          "text": " lao",
+          "startMs": 2087,
+          "endMs": 2287,
+          "timestampMs": 2087,
+          "confidence": 0.4710737317800522
+        },
+        {
+          "text": " thẳng",
+          "startMs": 2347,
+          "endMs": 2447,
+          "timestampMs": 2347,
+          "confidence": 0.44955179644748566
+        },
+        {
+          "text": " theo",
+          "startMs": 2447,
+          "endMs": 2727,
+          "timestampMs": 2447,
+          "confidence": 0.22349650140677113
+        },
+        {
+          "text": " đường",
+          "startMs": 2727,
+          "endMs": 2807,
+          "timestampMs": 2727,
+          "confidence": 0.7253026068210602
+        },
+        {
+          "text": " tiếp",
+          "startMs": 2807,
+          "endMs": 3067,
+          "timestampMs": 2807,
+          "confidence": 0.4551943311271316
+        },
+        {
+          "text": " tuyến",
+          "startMs": 3107,
+          "endMs": 3267,
+          "timestampMs": 3107,
+          "confidence": 0.18389580853772713
+        },
+        {
+          "text": " gần",
+          "startMs": 3267,
+          "endMs": 3567,
+          "timestampMs": 3267,
+          "confidence": 0.9110676646232605
+        },
+        {
+          "text": " ba mươi",
+          "startMs": 3567,
+          "endMs": 4007,
+          "timestampMs": 3567,
+          "confidence": 0.00202921312302351
+        },
+        {
+          "text": " ki-lô-mét",
+          "startMs": 4147,
+          "endMs": 4387,
+          "timestampMs": 4147,
+          "confidence": 0.24382698897776814
+        },
+        {
+          "text": " trên",
+          "startMs": 4387,
+          "endMs": 4627,
+          "timestampMs": 4387,
+          "confidence": 0.19456535033047354
+        },
+        {
+          "text": " giây,",
+          "startMs": 4627,
+          "endMs": 4867,
+          "timestampMs": 4627,
+          "confidence": 0.5161539763212204
+        },
+        {
+          "text": " còn Mặt",
+          "startMs": 5167,
+          "endMs": 5407,
+          "timestampMs": 5167,
+          "confidence": 0.006677711848169565
+        },
+        {
+          "text": " Trăng",
+          "startMs": 5487,
+          "endMs": 5587,
+          "timestampMs": 5487,
+          "confidence": 0.4519514814019203
+        },
+        {
+          "text": " cũng",
+          "startMs": 5587,
+          "endMs": 5787,
+          "timestampMs": 5587,
+          "confidence": 0.35024580359458923
+        },
+        {
+          "text": " tối",
+          "startMs": 5787,
+          "endMs": 6067,
+          "timestampMs": 5787,
+          "confidence": 0.17057332186959684
+        },
+        {
+          "text": " sầm",
+          "startMs": 6067,
+          "endMs": 6367,
+          "timestampMs": 6067,
+          "confidence": 0.6730891565481821
+        },
+        {
+          "text": " vì",
+          "startMs": 6367,
+          "endMs": 6627,
+          "timestampMs": 6367,
+          "confidence": 0.7527066469192505
+        },
+        {
+          "text": " hết",
+          "startMs": 6627,
+          "endMs": 6807,
+          "timestampMs": 6627,
+          "confidence": 0.8630192279815674
+        },
+        {
+          "text": " ánh",
+          "startMs": 6807,
+          "endMs": 7027,
+          "timestampMs": 6807,
+          "confidence": 0.3568305838853121
+        },
+        {
+          "text": " nắng",
+          "startMs": 7027,
+          "endMs": 7207,
+          "timestampMs": 7027,
+          "confidence": 0.8637640178203583
+        },
+        {
+          "text": " phản",
+          "startMs": 7207,
+          "endMs": 7447,
+          "timestampMs": 7207,
+          "confidence": 0.7805235385894775
+        },
+        {
+          "text": " xạ.",
+          "startMs": 7447,
+          "endMs": 7747,
+          "timestampMs": 7447,
+          "confidence": 0.32729870826005936
+        }
+      ],
+      "manualEvents": []
+    },
+    {
+      "id": "s05_ocean_insulation",
+      "index": 4,
+      "chapterId": "ch04_earth_survival",
+      "narrativePurpose": "Bề mặt đại dương đóng băng tạo hàng rào cách nhiệt cho nước sâu theo NSIDC",
+      "durationFrames": 233,
+      "durationSource": "audio-vo",
+      "padStartFrames": 2,
+      "padEndFrames": 3,
+      "background": "planetary-scale",
+      "character": "tomhung-cosmic-v1",
+      "motion": "scale-reveal",
+      "expression": "focused",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed"
+      },
+      "camera": "push",
+      "transitionIn": {
+        "type": "camera-zoom",
+        "overlapFrames": 8
+      },
+      "motionScene": {
+        "sceneGroupId": "sv-s05",
+        "compositionFamily": "scientific-cutaway",
+        "colorMood": "temperature",
+        "objects": [
+          {
+            "id": "ocean-cutaway",
+            "kind": "earth",
+            "label": "Băng bề mặt cách nhiệt",
+            "layerId": "world",
+            "position": {
+              "x": 680,
+              "y": 780
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 210,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "isHero": true
+          },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "world",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 90,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "tomhungStates": [
+              {
+                "frame": 0,
+                "facing": "three-quarter-right",
+                "emotion": "explaining",
+                "motion": "point-right",
+                "lookAtObjectId": "ocean-cutaway",
+                "gestureTargetObjectId": "ocean-cutaway",
+                "motionBlendFrames": 8
+              }
+            ],
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 270,
+                  "y": 1030
+                },
+                {
+                  "frame": 120,
+                  "x": 300,
+                  "y": 1010,
+                  "easing": "ease-in-out"
+                }
+              ]
+            }
+          }
+        ],
+        "cameraTrack": [
+          {
+            "frame": 0,
+            "x": 540,
+            "y": 830,
+            "zoom": 0.96,
+            "zoomSpace": "log",
+            "rotationDeg": 0,
+            "easing": "ease-in-out"
+          },
+          {
+            "frame": 140,
+            "x": 550,
+            "y": 820,
+            "zoom": 1.05,
+            "zoomSpace": "log",
+            "rotationDeg": 0,
+            "easing": "ease-out"
+          }
+        ],
+        "textCues": [
+          {
+            "id": "sv-title-5",
+            "text": "ÁO BĂNG CÁCH NHIỆT",
+            "subtext": "Giữ nhiệt cho tầng đại dương sâu",
+            "role": "title",
+            "startFrame": 4,
+            "endFrame": 195,
+            "space": "screen",
+            "x": 540,
+            "y": 230,
+            "align": "middle",
+            "fontSize": 50,
+            "animation": "word-stagger",
+            "claimIds": [
+              "CL-06"
+            ]
+          },
+          {
+            "id": "sv-scale-5",
+            "text": "Minh họa mặt cắt giữ nhiệt NSIDC",
+            "role": "scale-note",
+            "startFrame": 6,
+            "endFrame": 190,
+            "space": "screen",
+            "x": 540,
+            "y": 1355,
+            "align": "middle",
+            "fontSize": 28,
+            "animation": "clip-wipe"
+          }
+        ],
+        "beats": [
+          {
+            "id": "svb6",
+            "startFrame": 0,
+            "endFrame": 190,
+            "label": "Lớp băng mặt biển cách nhiệt cho nước sâu",
+            "focusObjectId": "ocean-cutaway"
+          }
+        ],
+        "motionEvents": [
+          {
+            "id": "sve6",
+            "type": "scientific-interaction",
+            "characterEvent": "character-interact",
+            "frame": 20,
+            "intensity": 0.65
+          }
+        ],
+        "claimIds": [
+          "CL-06"
+        ],
+        "notToScaleLabel": "Mặt cắt lớp băng cách nhiệt (minh họa)"
+      },
+      "dialogueText": "Khi mặt đại dương đóng băng, chính lớp băng trên cùng lại đóng vai trò như tấm áo cách nhiệt, làm chậm quá trình mất nhiệt của tầng nước sâu bên dưới.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "voPath": "audio/vo/71a3ade3f26538249a7b823e8f3830896c1d9a43d01b28d2ec2581a484ed196f.wav",
+      "voSourceStartMs": 0,
+      "voSourceEndMs": 7580,
+      "editing": {
+        "leadInMs": 60,
+        "tailOutMs": 110,
+        "trimVoSilence": true,
+        "cameraMotif": "reveal-closeup"
+      },
+      "captions": [
+        {
+          "text": " Khi",
+          "startMs": 87,
+          "endMs": 207,
+          "timestampMs": 87,
+          "confidence": 0.4887891667895019
+        },
+        {
+          "text": " mặt",
+          "startMs": 207,
+          "endMs": 367,
+          "timestampMs": 207,
+          "confidence": 0.8744876086711884
+        },
+        {
+          "text": " đại",
+          "startMs": 407,
+          "endMs": 567,
+          "timestampMs": 407,
+          "confidence": 0.8633205592632294
+        },
+        {
+          "text": " dương",
+          "startMs": 567,
+          "endMs": 807,
+          "timestampMs": 567,
+          "confidence": 0.8029846847057343
+        },
+        {
+          "text": " đóng",
+          "startMs": 807,
+          "endMs": 1167,
+          "timestampMs": 807,
+          "confidence": 0.6677559614181519
+        },
+        {
+          "text": " băng,",
+          "startMs": 1167,
+          "endMs": 1387,
+          "timestampMs": 1167,
+          "confidence": 0.6790162324905396
+        },
+        {
+          "text": " chính lớp",
+          "startMs": 1847,
+          "endMs": 2087,
+          "timestampMs": 1847,
+          "confidence": 0.41704240441322327
+        },
+        {
+          "text": " băng",
+          "startMs": 2087,
+          "endMs": 2287,
+          "timestampMs": 2087,
+          "confidence": 0.9035688936710358
+        },
+        {
+          "text": " trên",
+          "startMs": 2287,
+          "endMs": 2487,
+          "timestampMs": 2287,
+          "confidence": 0.27091837072828184
+        },
+        {
+          "text": " cùng",
+          "startMs": 2487,
+          "endMs": 2667,
+          "timestampMs": 2487,
+          "confidence": 0.44423291087150574
+        },
+        {
+          "text": " lại",
+          "startMs": 2667,
+          "endMs": 2847,
+          "timestampMs": 2667,
+          "confidence": 0.945370078086853
+        },
+        {
+          "text": " đóng",
+          "startMs": 2847,
+          "endMs": 3147,
+          "timestampMs": 2847,
+          "confidence": 0.9363753199577332
+        },
+        {
+          "text": " vai",
+          "startMs": 3147,
+          "endMs": 3267,
+          "timestampMs": 3147,
+          "confidence": 0.6196645498275757
+        },
+        {
+          "text": " trò",
+          "startMs": 3267,
+          "endMs": 3547,
+          "timestampMs": 3267,
+          "confidence": 0.30686282393495884
+        },
+        {
+          "text": " như",
+          "startMs": 3547,
+          "endMs": 3847,
+          "timestampMs": 3547,
+          "confidence": 0.69204181432724
+        },
+        {
+          "text": " tấm",
+          "startMs": 3847,
+          "endMs": 4127,
+          "timestampMs": 3847,
+          "confidence": 0.3809176871124009
+        },
+        {
+          "text": " áo",
+          "startMs": 4127,
+          "endMs": 4327,
+          "timestampMs": 4127,
+          "confidence": 0.8282998204231262
+        },
+        {
+          "text": " cách",
+          "startMs": 4327,
+          "endMs": 4507,
+          "timestampMs": 4327,
+          "confidence": 0.8401783108711243
+        },
+        {
+          "text": " nhiệt,",
+          "startMs": 4507,
+          "endMs": 4827,
+          "timestampMs": 4507,
+          "confidence": 0.500393096357584
+        },
+        {
+          "text": " làm chậm",
+          "startMs": 5127,
+          "endMs": 5467,
+          "timestampMs": 5127,
+          "confidence": 0.000557674269657582
+        },
+        {
+          "text": " quá",
+          "startMs": 5527,
+          "endMs": 5627,
+          "timestampMs": 5527,
+          "confidence": 0.9058871865272522
+        },
+        {
+          "text": " trình",
+          "startMs": 5627,
+          "endMs": 5827,
+          "timestampMs": 5627,
+          "confidence": 0.1711166124975231
+        },
+        {
+          "text": " mất",
+          "startMs": 5827,
+          "endMs": 6067,
+          "timestampMs": 5827,
+          "confidence": 0.9005252718925476
+        },
+        {
+          "text": " nhiệt",
+          "startMs": 6067,
+          "endMs": 6247,
+          "timestampMs": 6067,
+          "confidence": 0.9698592722415924
+        },
+        {
+          "text": " của",
+          "startMs": 6247,
+          "endMs": 6467,
+          "timestampMs": 6247,
+          "confidence": 0.9697133302688599
+        },
+        {
+          "text": " tầng",
+          "startMs": 6467,
+          "endMs": 6727,
+          "timestampMs": 6467,
+          "confidence": 0.2583354954440438
+        },
+        {
+          "text": " nước",
+          "startMs": 6727,
+          "endMs": 6807,
+          "timestampMs": 6727,
+          "confidence": 0.9914803504943848
+        },
+        {
+          "text": " sâu",
+          "startMs": 6807,
+          "endMs": 7047,
+          "timestampMs": 6807,
+          "confidence": 0.7509106695652008
+        },
+        {
+          "text": " bên",
+          "startMs": 7047,
+          "endMs": 7187,
+          "timestampMs": 7047,
+          "confidence": 0.8962275981903076
+        },
+        {
+          "text": " dưới.",
+          "startMs": 7187,
+          "endMs": 7587,
+          "timestampMs": 7187,
+          "confidence": 0.8032707273960114
+        }
+      ],
+      "manualEvents": []
+    },
+    {
+      "id": "s06_vents_chemo",
+      "index": 5,
+      "chapterId": "ch05_payoff",
+      "narrativePurpose": "Miệng phun thủy nhiệt vận hành bằng hóa tổng hợp dùng năng lượng hóa học khoáng chất theo NOAA",
+      "durationFrames": 188,
+      "durationSource": "audio-vo",
+      "padStartFrames": 2,
+      "padEndFrames": 4,
+      "background": "planetary-scale",
+      "character": "tomhung-cosmic-v1",
+      "motion": "pulse-callout",
+      "expression": "focused",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed"
+      },
+      "camera": "push",
+      "transitionIn": {
+        "type": "camera-zoom",
+        "overlapFrames": 8
+      },
+      "motionScene": {
+        "sceneGroupId": "sv-s06",
+        "compositionFamily": "fullscreen-science-viz",
+        "colorMood": "temperature",
+        "objects": [
+          {
+            "id": "chemo-particles",
+            "kind": "particle-field",
+            "label": "Hóa tổng hợp thủy nhiệt",
+            "layerId": "world",
+            "position": {
+              "x": 650,
+              "y": 780
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 270,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "color": "#45D7EF",
+            "isHero": true
+          },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "world",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 90,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "tomhungStates": [
+              {
+                "frame": 0,
+                "facing": "three-quarter-right",
+                "emotion": "curious",
+                "motion": "talk-gesture",
+                "lookAtObjectId": "chemo-particles",
+                "handAttachment": {
+                  "hand": "left",
+                  "propKind": "notebook"
+                },
+                "motionBlendFrames": 8
+              }
+            ],
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 280,
+                  "y": 1030
+                },
+                {
+                  "frame": 120,
+                  "x": 310,
+                  "y": 1000,
+                  "easing": "ease-in-out"
+                }
+              ]
+            }
+          }
+        ],
+        "cameraTrack": [
+          {
+            "frame": 0,
+            "x": 540,
+            "y": 830,
+            "zoom": 0.96,
+            "zoomSpace": "log",
+            "rotationDeg": 0,
+            "easing": "ease-in-out"
+          },
+          {
+            "frame": 140,
+            "x": 550,
+            "y": 820,
+            "zoom": 1.05,
+            "zoomSpace": "log",
+            "rotationDeg": 0,
+            "easing": "ease-out"
+          }
+        ],
+        "textCues": [
+          {
+            "id": "sv-title-6",
+            "text": "HÓA TỔNG HỢP",
+            "subtext": "Năng lượng hóa học khoáng chất",
+            "role": "title",
+            "startFrame": 4,
+            "endFrame": 175,
+            "space": "screen",
+            "x": 540,
+            "y": 230,
+            "align": "middle",
+            "fontSize": 52,
+            "animation": "masked-rise",
+            "claimIds": [
+              "CL-07"
+            ]
+          }
+        ],
+        "beats": [
+          {
+            "id": "svb7",
+            "startFrame": 0,
+            "endFrame": 175,
+            "label": "Hóa tổng hợp quanh miệng phun thủy nhiệt",
+            "focusObjectId": "chemo-particles"
+          }
+        ],
+        "motionEvents": [
+          {
+            "id": "sve7",
+            "type": "object-reveal",
+            "characterEvent": "scientific-reveal",
+            "frame": 18,
+            "intensity": 0.7
+          }
+        ],
+        "claimIds": [
+          "CL-07"
+        ],
+        "notToScaleLabel": "Sơ đồ hóa tổng hợp đáy biển NOAA"
+      },
+      "dialogueText": "Dưới đáy biển sâu, vi khuẩn quanh miệng phun thủy nhiệt vẫn sống nhờ phản ứng hóa học khoáng chất, không cần tới ánh nắng.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "voPath": "audio/vo/0ba13e422f2e74e4756fa7bc3acc1a8c5071b90c921be15ba936a8acfdfb3684.wav",
+      "voSourceStartMs": 160,
+      "voSourceEndMs": 6200,
+      "editing": {
+        "leadInMs": 60,
+        "tailOutMs": 120,
+        "trimVoSilence": true,
+        "cameraMotif": "clue-insert"
+      },
+      "captions": [
+        {
+          "text": " Dưới",
+          "startMs": 107,
+          "endMs": 227,
+          "timestampMs": 107,
+          "confidence": 0.5170213263481855
+        },
+        {
+          "text": " đáy",
+          "startMs": 227,
+          "endMs": 427,
+          "timestampMs": 227,
+          "confidence": 0.48566995933651924
+        },
+        {
+          "text": " biển",
+          "startMs": 427,
+          "endMs": 587,
+          "timestampMs": 427,
+          "confidence": 0.8203386068344116
+        },
+        {
+          "text": " sâu,",
+          "startMs": 587,
+          "endMs": 1287,
+          "timestampMs": 587,
+          "confidence": 0.681821271777153
+        },
+        {
+          "text": " vi khuẩn",
+          "startMs": 1347,
+          "endMs": 1647,
+          "timestampMs": 1347,
+          "confidence": 0.009638231247663498
+        },
+        {
+          "text": " quanh",
+          "startMs": 1727,
+          "endMs": 1947,
+          "timestampMs": 1727,
+          "confidence": 0.8554288744926453
+        },
+        {
+          "text": " miệng",
+          "startMs": 1947,
+          "endMs": 2107,
+          "timestampMs": 1947,
+          "confidence": 0.8266170024871826
+        },
+        {
+          "text": " phun",
+          "startMs": 2107,
+          "endMs": 2307,
+          "timestampMs": 2107,
+          "confidence": 0.416967049241066
+        },
+        {
+          "text": " thủy",
+          "startMs": 2307,
+          "endMs": 2487,
+          "timestampMs": 2307,
+          "confidence": 0.19997673952457262
+        },
+        {
+          "text": " nhiệt",
+          "startMs": 2487,
+          "endMs": 2767,
+          "timestampMs": 2487,
+          "confidence": 0.6298123598098755
+        },
+        {
+          "text": " vẫn",
+          "startMs": 2767,
+          "endMs": 3027,
+          "timestampMs": 2767,
+          "confidence": 0.3165285587310791
+        },
+        {
+          "text": " sống",
+          "startMs": 3027,
+          "endMs": 3327,
+          "timestampMs": 3027,
+          "confidence": 0.9001685976982117
+        },
+        {
+          "text": " nhờ",
+          "startMs": 3327,
+          "endMs": 3627,
+          "timestampMs": 3327,
+          "confidence": 0.90385302901268
+        },
+        {
+          "text": " phản",
+          "startMs": 3627,
+          "endMs": 3807,
+          "timestampMs": 3627,
+          "confidence": 0.521830752491951
+        },
+        {
+          "text": " ứng",
+          "startMs": 3807,
+          "endMs": 4027,
+          "timestampMs": 3807,
+          "confidence": 0.8870699107646942
+        },
+        {
+          "text": " hóa",
+          "startMs": 4027,
+          "endMs": 4247,
+          "timestampMs": 4027,
+          "confidence": 0.634041735281547
+        },
+        {
+          "text": " học",
+          "startMs": 4247,
+          "endMs": 4427,
+          "timestampMs": 4247,
+          "confidence": 0.20367638766765594
+        },
+        {
+          "text": " khoáng",
+          "startMs": 4507,
+          "endMs": 4607,
+          "timestampMs": 4507,
+          "confidence": 0.7250868678092957
+        },
+        {
+          "text": " chất,",
+          "startMs": 4607,
+          "endMs": 4827,
+          "timestampMs": 4607,
+          "confidence": 0.6298814043402672
+        },
+        {
+          "text": " không",
+          "startMs": 5207,
+          "endMs": 5267,
+          "timestampMs": 5207,
+          "confidence": 0.9314035773277283
+        },
+        {
+          "text": " cần",
+          "startMs": 5267,
+          "endMs": 5367,
+          "timestampMs": 5267,
+          "confidence": 0.9885270595550537
+        },
+        {
+          "text": " tới ánh",
+          "startMs": 5367,
+          "endMs": 5787,
+          "timestampMs": 5367,
+          "confidence": 0.002038253946276806
+        },
+        {
+          "text": " nắng.",
+          "startMs": 5787,
+          "endMs": 6047,
+          "timestampMs": 5787,
+          "confidence": 0.7393777370452881
+        }
+      ],
+      "manualEvents": []
+    },
+    {
+      "id": "s07_cosmic_payoff",
+      "index": 6,
+      "chapterId": "ch05_payoff",
+      "narrativePurpose": "Đúc kết câu hỏi mở đầu: mọi tia nắng và ánh trăng đều đến từ hơn 8 phút 20 giây trước",
+      "durationFrames": 203,
+      "durationSource": "audio-vo",
+      "padStartFrames": 2,
+      "padEndFrames": 5,
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "pulse-callout",
+      "expression": "happy",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "revelation-outro-score",
+        "cinematicSfx": [
+          {
+            "id": "tomhung-brand-signature",
+            "frame": 120,
+            "volume": 0.65
+          }
+        ]
+      },
+      "camera": "pull",
+      "transitionIn": {
+        "type": "iris-portal",
+        "overlapFrames": 8
+      },
+      "motionScene": {
+        "sceneGroupId": "sv-s07",
+        "compositionFamily": "character-reaction-closeup",
+        "colorMood": "discovery",
+        "objects": [
+          {
+            "id": "earth-glow",
+            "kind": "earth",
+            "layerId": "world",
+            "position": {
+              "x": 760,
+              "y": 720
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 125,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1
+          },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "world",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 90,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 1,
+            "tomhungStates": [
+              {
+                "frame": 0,
+                "facing": "three-quarter-right",
+                "emotion": "explaining",
+                "motion": "present",
+                "lookAtObjectId": "earth-glow",
+                "motionBlendFrames": 8
+              },
+              {
+                "frame": 95,
+                "facing": "front",
+                "emotion": "proud",
+                "motion": "brand-signature",
+                "motionBlendFrames": 8,
+                "brandSignatureVariant": "fly-wave"
+              }
+            ],
+            "isHero": true,
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 430,
+                  "y": 990
+                },
+                {
+                  "frame": 110,
+                  "x": 520,
+                  "y": 950,
+                  "easing": "ease-in-out"
+                }
+              ]
+            }
+          }
+        ],
+        "cameraTrack": [
+          {
+            "frame": 0,
+            "x": 540,
+            "y": 850,
+            "zoom": 1,
+            "zoomSpace": "log",
+            "rotationDeg": 0,
+            "easing": "ease-in-out"
+          },
+          {
+            "frame": 145,
+            "zoom": 1.15,
+            "zoomSpace": "log",
+            "rotationDeg": 0,
+            "targetObjectId": "tomhung-host",
+            "easing": "ease-out"
+          }
+        ],
+        "textCues": [
+          {
+            "id": "sv-title-7",
+            "text": "QUÁ KHỨ 8 PHÚT 20 GIÂY",
+            "subtext": "Tín hiệu từ Mặt Trời tới Trái Đất",
+            "role": "callout",
+            "startFrame": 4,
+            "endFrame": 190,
+            "space": "screen",
+            "x": 540,
+            "y": 230,
+            "align": "middle",
+            "fontSize": 48,
+            "animation": "masked-rise",
+            "claimIds": [
+              "CL-08"
+            ]
+          }
+        ],
+        "beats": [
+          {
+            "id": "svb8",
+            "startFrame": 0,
+            "endFrame": 195,
+            "label": "TomHưng vẫy chào đúc kết thông điệp 8:20",
+            "focusObjectId": "tomhung-host"
+          }
+        ],
+        "motionEvents": [
+          {
+            "id": "sve8",
+            "type": "character-reaction",
+            "characterEvent": "brand-signature",
+            "frame": 100,
+            "intensity": 0.75
+          }
+        ],
+        "claimIds": [
+          "CL-08",
+          "CL-01",
+          "CL-02"
+        ]
+      },
+      "dialogueText": "Còn trên mặt đất, mọi tia nắng ấm áp và ánh trăng ta nhìn thấy đều là tín hiệu đến từ quá khứ hơn tám phút hai mươi giây trước!",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "voPath": "audio/vo/18bfa33a0663bd68c8aa6525919a2a6ccec1855a30e9d57cee73cc70c2b4da9a.wav",
+      "voSourceStartMs": 80,
+      "voSourceEndMs": 6600,
+      "editing": {
+        "leadInMs": 60,
+        "tailOutMs": 160,
+        "trimVoSilence": true,
+        "cameraMotif": "reaction"
+      },
+      "captions": [
+        {
+          "text": " Còn",
+          "startMs": 107,
+          "endMs": 187,
+          "timestampMs": 107,
+          "confidence": 0.5197424460202456
+        },
+        {
+          "text": " trên",
+          "startMs": 187,
+          "endMs": 487,
+          "timestampMs": 187,
+          "confidence": 0.21295813185800702
+        },
+        {
+          "text": " mặt",
+          "startMs": 487,
+          "endMs": 627,
+          "timestampMs": 487,
+          "confidence": 0.8125776648521423
+        },
+        {
+          "text": " đất,",
+          "startMs": 627,
+          "endMs": 807,
+          "timestampMs": 627,
+          "confidence": 0.49505291506648064
+        },
+        {
+          "text": " mọi",
+          "startMs": 1367,
+          "endMs": 1447,
+          "timestampMs": 1367,
+          "confidence": 0.8591654896736145
+        },
+        {
+          "text": " tia nắng",
+          "startMs": 1447,
+          "endMs": 1767,
+          "timestampMs": 1447,
+          "confidence": 0.01379042735332329
+        },
+        {
+          "text": " ấm",
+          "startMs": 1767,
+          "endMs": 2047,
+          "timestampMs": 1767,
+          "confidence": 0.9256713191668192
+        },
+        {
+          "text": " áp",
+          "startMs": 2047,
+          "endMs": 2247,
+          "timestampMs": 2047,
+          "confidence": 0.8331113159656525
+        },
+        {
+          "text": " và",
+          "startMs": 2407,
+          "endMs": 2507,
+          "timestampMs": 2407,
+          "confidence": 0.6713877320289612
+        },
+        {
+          "text": " ánh trăng ta",
+          "startMs": 2507,
+          "endMs": 2987,
+          "timestampMs": 2507,
+          "confidence": 0.0046540379407815635
+        },
+        {
+          "text": " nhìn",
+          "startMs": 2987,
+          "endMs": 3127,
+          "timestampMs": 2987,
+          "confidence": 0.966793417930603
+        },
+        {
+          "text": " thấy đều",
+          "startMs": 3127,
+          "endMs": 3647,
+          "timestampMs": 3127,
+          "confidence": 0.03016117243957221
+        },
+        {
+          "text": " là",
+          "startMs": 3647,
+          "endMs": 3767,
+          "timestampMs": 3647,
+          "confidence": 0.9108103513717651
+        },
+        {
+          "text": " tín hiệu",
+          "startMs": 3767,
+          "endMs": 4187,
+          "timestampMs": 3767,
+          "confidence": 0.0390085258683636
+        },
+        {
+          "text": " đến",
+          "startMs": 4187,
+          "endMs": 4387,
+          "timestampMs": 4187,
+          "confidence": 0.939617395401001
+        },
+        {
+          "text": " từ quá",
+          "startMs": 4387,
+          "endMs": 4787,
+          "timestampMs": 4387,
+          "confidence": 0.01548290250836241
+        },
+        {
+          "text": " khứ",
+          "startMs": 4787,
+          "endMs": 4987,
+          "timestampMs": 4787,
+          "confidence": 0.47112084180116653
+        },
+        {
+          "text": " hơn",
+          "startMs": 4987,
+          "endMs": 5267,
+          "timestampMs": 4987,
+          "confidence": 0.847232460975647
+        },
+        {
+          "text": " tám",
+          "startMs": 5267,
+          "endMs": 5547,
+          "timestampMs": 5267,
+          "confidence": 0.2767155300747011
+        },
+        {
+          "text": " phút",
+          "startMs": 5547,
+          "endMs": 5787,
+          "timestampMs": 5547,
+          "confidence": 0.9124177098274231
+        },
+        {
+          "text": " hai mươi",
+          "startMs": 5787,
+          "endMs": 6187,
+          "timestampMs": 5787,
+          "confidence": 0.03176725283265114
+        },
+        {
+          "text": " giây trước!",
+          "startMs": 6187,
+          "endMs": 6527,
+          "timestampMs": 6187,
+          "confidence": 0.14451041113049237
+        }
+      ],
+      "manualEvents": []
+    }
+  ]
+}
