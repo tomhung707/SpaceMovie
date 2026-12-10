@@ -1,0 +1,146 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-m4-universe-scale-cinematic",
+  "claims": [
+    {
+      "id": "CL-01",
+      "statement": "Vũ trụ khoảng 13,8 tỷ năm tuổi.",
+      "category": "scientific-fact",
+      "sourceIds": [
+        "SRC-BAUMANN"
+      ],
+      "sourceUrls": [
+        "https://assets.cambridge.org/97811088/38078/excerpt/9781108838078_excerpt.pdf#page=2"
+      ],
+      "applicabilityConditions": "Tuổi trong mô hình vũ trụ học chuẩn.",
+      "confidence": "high",
+      "shotIds": [
+        "s01_hook",
+        "s05_expansion"
+      ]
+    },
+    {
+      "id": "CL-02",
+      "statement": "Ánh sáng mất khoảng 8 phút 20 giây từ Mặt Trời tới Trái Đất.",
+      "category": "scientific-fact",
+      "sourceIds": [
+        "SRC-VOYAGER"
+      ],
+      "sourceUrls": [
+        "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/"
+      ],
+      "applicabilityConditions": "Dùng khoảng cách trung bình Mặt Trời – Trái Đất.",
+      "confidence": "high",
+      "shotIds": [
+        "s02_sunlight"
+      ]
+    },
+    {
+      "id": "CL-03",
+      "statement": "Một năm ánh sáng là quãng đường ánh sáng truyền trong chân không trong một năm.",
+      "category": "scientific-fact",
+      "sourceIds": [
+        "SRC-MILKY-WAY",
+        "SRC-BAUMANN"
+      ],
+      "sourceUrls": [
+        "https://science.nasa.gov/universe/stories/quick-reads/how-big-is-our-galaxy-the-milky-way/",
+        "https://assets.cambridge.org/97811088/38078/excerpt/9781108838078_excerpt.pdf#page=2"
+      ],
+      "applicabilityConditions": "Đơn vị đo khoảng cách.",
+      "confidence": "high",
+      "shotIds": [
+        "s02_sunlight",
+        "s03_nearest_star"
+      ]
+    },
+    {
+      "id": "CL-04",
+      "statement": "Proxima Centauri, ngôi sao gần Mặt Trời nhất, cách khoảng 4,24 năm ánh sáng.",
+      "category": "scientific-fact",
+      "sourceIds": [
+        "SRC-VOYAGER",
+        "SRC-MILKY-WAY"
+      ],
+      "sourceUrls": [
+        "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/",
+        "https://science.nasa.gov/universe/stories/quick-reads/how-big-is-our-galaxy-the-milky-way/"
+      ],
+      "applicabilityConditions": "Khoảng cách làm tròn.",
+      "confidence": "high",
+      "shotIds": [
+        "s03_nearest_star"
+      ]
+    },
+    {
+      "id": "CL-05",
+      "statement": "Đĩa sao Ngân Hà rộng khoảng 100.000 năm ánh sáng.",
+      "category": "scientific-fact",
+      "sourceIds": [
+        "SRC-MILKY-WAY",
+        "SRC-BAUMANN"
+      ],
+      "sourceUrls": [
+        "https://science.nasa.gov/universe/stories/quick-reads/how-big-is-our-galaxy-the-milky-way/",
+        "https://assets.cambridge.org/97811088/38078/excerpt/9781108838078_excerpt.pdf#page=2"
+      ],
+      "applicabilityConditions": "Đường kính gần đúng của đĩa sao; các cấu trúc mờ và quầng thiên hà mở rộng ra xa hơn.",
+      "confidence": "high",
+      "shotIds": [
+        "s04_milky_way"
+      ]
+    },
+    {
+      "id": "CL-06",
+      "statement": "Do không gian giãn nở trong lúc ánh sáng lan truyền, khoảng cách hiện tại có thể lớn hơn quãng đường suy từ thời gian ánh sáng truyền nhân với tốc độ ánh sáng.",
+      "category": "scientific-fact",
+      "sourceIds": [
+        "SRC-BAUMANN",
+        "SRC-NASA-SPACE"
+      ],
+      "sourceUrls": [
+        "https://assets.cambridge.org/97811088/38078/excerpt/9781108838078_excerpt.pdf#page=2",
+        "https://www.nasa.gov/science-research/astrophysics/how-big-is-space-we-asked-a-nasa-expert-episode-61/"
+      ],
+      "applicabilityConditions": "So sánh ở thang vũ trụ học, với các điểm không bị ràng buộc hấp dẫn và khoảng cách đo trên cùng lát cắt thời gian vũ trụ.",
+      "confidence": "high",
+      "shotIds": [
+        "s01_hook",
+        "s05_expansion"
+      ]
+    },
+    {
+      "id": "CL-07",
+      "statement": "Vũ trụ quan sát được có đường kính hiện tại khoảng 93 tỷ năm ánh sáng.",
+      "category": "scientific-fact",
+      "sourceIds": [
+        "SRC-BAUMANN"
+      ],
+      "sourceUrls": [
+        "https://assets.cambridge.org/97811088/38078/excerpt/9781108838078_excerpt.pdf#page=2"
+      ],
+      "applicabilityConditions": "Xấp xỉ hai lần bán kính chân trời hạt 46,5 tỷ năm ánh sáng trong mô hình vũ trụ học chuẩn. Tâm trong sơ đồ là vị trí người quan sát.",
+      "confidence": "high",
+      "shotIds": [
+        "s01_hook",
+        "s06_payoff"
+      ]
+    },
+    {
+      "id": "CL-08",
+      "statement": "Chưa biết kích thước toàn bộ vũ trụ, kể cả vũ trụ hữu hạn hay vô hạn.",
+      "category": "scientific-fact",
+      "sourceIds": [
+        "SRC-NASA-SPACE"
+      ],
+      "sourceUrls": [
+        "https://www.nasa.gov/science-research/astrophysics/how-big-is-space-we-asked-a-nasa-expert-episode-61/"
+      ],
+      "applicabilityConditions": "Chân trời quan sát là giới hạn tín hiệu có thể đến người quan sát tính đến hiện tại.",
+      "confidence": "high",
+      "shotIds": [
+        "s06_payoff"
+      ]
+    }
+  ]
+}
