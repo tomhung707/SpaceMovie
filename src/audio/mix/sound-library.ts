@@ -1,5 +1,17 @@
+import path from 'node:path';
 import { z } from 'zod';
 import { AudioRegistrySchema, SfxRegistryEntrySchema } from '../../../contracts/registry.schema.ts';
+
+export const masterSampleRate = 48_000;
+
+export function publicAudioPath(publicDir: string, relative: string) {
+  const filename = path.resolve(publicDir, relative);
+  const inside = path.relative(publicDir, filename);
+  if (!inside || path.isAbsolute(inside) || inside === '..' || inside.startsWith('..' + path.sep)) {
+    throw new Error('Audio path must be inside public/: ' + relative);
+  }
+  return filename;
+}
 
 export const reverbPresets = {
   'wood-room': { delays: [15, 29, 47, 71, 113, 167], decay: [0.14, 0.1, 0.075, 0.05, 0.035, 0.02] },

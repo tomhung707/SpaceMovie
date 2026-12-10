@@ -7,8 +7,8 @@ import {
   buildCinematicPlan, buildDuckedMasterGraph, buildTrackGraph, cinematicTracks,
   duckingKeyframes, masterSampleRate, publicAudioPath, type MixClip,
 } from './cinematic.ts';
-import { ffmpeg, loudnessTarget, measureLoudness } from './ffmpeg.ts';
-import { measureLoopSeam, verifyMasterQc } from './master-qc.ts';
+import { buildLoudnormSecondPass, ffmpeg, loudnessPreset, measureLoudnorm } from './ffmpeg.ts';
+import { measureLoopSeam, verifyMasterQc, verifyVoHeadroom } from './master-qc.ts';
 import type { CinematicAudioRegistry } from './sound-library.ts';
 
 const maxInputs = 20;
@@ -123,27 +123,49 @@ export async function mixCinematic(input: {
     const envelope = path.join(temp, 'ducking.f32');
     await writeEnvelope(envelope, duckingKeyframes(timeline), plan.samplesPerFrame);
     const premaster = path.join(temp, 'premaster.wav');
-    const auditStems: Record<string, string> = stemsDir ? {
+    const rhythmic = plan.rhythmic;
+    const checkHeadroom = rhythmic !== undefined && timeline.voSpans.length > 0;
+    const exportAuditStems = Boolean(stemsDir) || checkHeadroom;
+    const auditStems: Record<string, string> = exportAuditStems ? {
       dialogue: path.join(temp, 'voice-stem.wav'),
       background: path.join(temp, 'background.wav'),
       sfx: path.join(temp, 'sfx.wav'),
+      ...(rhythmic ? {
+        underscore: path.join(temp, 'underscore.wav'),
+        sfxPostDuck: path.join(temp, 'sfx-post-duck.wav'),
+      } : {}),
     } : {};
-    await renderFloat(temp, premaster, buildDuckedMasterGraph(stems, envelope, Boolean(stemsDir)), auditStems);
+    await renderFloat(temp, premaster, buildDuckedMasterGraph(stems, envelope, exportAuditStems, rhythmic?.breathPockets), auditStems);
+    const headroom = checkHeadroom ? await verifyVoHeadroom({
+      voice: auditStems.dialogue, background: auditStems.background,
+      underscore: auditStems.underscore, sfx: auditStems.sfxPostDuck,
+    }, rhythmic.minVoHeadroomDb, plan.totalSamples) : undefined;
+    if (headroom && !headroom.pass) throw new Error('VO headroom QC failed: ' + JSON.stringify(headroom));
 
     const master = path.join(temp, 'master.wav');
     const encoded = path.join(temp, video ? 'master.mp4' : 'master.m4a');
-    const raw = measureLoudness(premaster);
+    const masteringPreset = rhythmic?.masteringPreset;
+    const { target } = loudnessPreset(masteringPreset);
+    const measured = measureLoudnorm(premaster, masteringPreset);
+    const { integratedLufs, truePeakDbtp } = measured;
+    const raw = { integratedLufs, truePeakDbtp };
     const allowSilence = cinematicTracks.every((track) => plan.tracks[track].every((clip) => clip.gain === 0));
     const silent = raw.truePeakDbtp === -Infinity;
     if (!(allowSilence && silent) && !Number.isFinite(raw.integratedLufs)) {
       throw new Error('The premaster is below the integrated-loudness measurement gate');
     }
-    let gain = silent ? 0 : loudnessTarget.integrated - raw.integratedLufs;
-    let ceiling = -1.65;
+    let gain = silent ? 0 : target.integrated - raw.integratedLufs;
+    let ceiling = target.truePeak - 0.65;
     for (let attempt = 1; attempt <= 3; attempt++) {
       const limit = 10**(ceiling / 20);
+      const normalize = masteringPreset === 'shorts-14lufs' && !silent
+        ? [buildLoudnormSecondPass(measured, masteringPreset, raw.integratedLufs + gain, ceiling)]
+        : [
+          'aresample=192000:dither_method=none', 'volume=' + gain + 'dB',
+          'alimiter=limit=' + limit + ':level=0:attack=5:release=50:latency=1',
+        ];
       const filters = [
-        'aresample=192000:dither_method=none', `volume=${gain}dB`, `alimiter=limit=${limit}:level=0:attack=5:release=50:latency=1`,
+        ...normalize,
         `aresample=${masterSampleRate}:dither_method=none`, `apad=whole_len=${plan.totalSamples}`, `atrim=end_sample=${plan.totalSamples}`,
       ];
       ffmpeg(['-v', 'error', '-y', '-i', premaster, '-af', filters.join(','), '-c:a', 'pcm_s24le', '-fflags', '+bitexact', master]);
@@ -153,7 +175,8 @@ export async function mixCinematic(input: {
       ffmpeg(['-v', 'error', '-y', ...encode, '-c:a', 'aac', '-b:a', '256k',
         '-movie_timescale', String(masterSampleRate), '-movflags', '+faststart', encoded]);
       const qc = verifyMasterQc({
-        master, encoded, totalFrames: timeline.totalFrames, fps: timeline.fps, allowSilence, expectVideo: Boolean(video),
+        master, encoded, totalFrames: timeline.totalFrames, fps: timeline.fps,
+        allowSilence, expectVideo: Boolean(video), masteringPreset,
       });
       if (qc.pass) {
         if (stemsDir) {
@@ -163,19 +186,25 @@ export async function mixCinematic(input: {
           }
           await publish(stems[cinematicTracks.indexOf('score')], path.join(stemsDir, 'bgm.wav'));
           for (const [name, filename] of Object.entries(auditStems)) {
-            await publish(filename, path.join(stemsDir, `${name}.wav`));
+            await publish(filename, path.join(stemsDir, name === 'sfxPostDuck' ? 'sfx-post-duck.wav' : name + '.wav'));
           }
         }
         if (encodedOutput) await publish(encoded, encodedOutput);
         await publish(master, output);
-        return { premaster: raw, masteringGainDb: gain, limiterCeilingDb: ceiling, attempt, unavailableVariants: plan.unavailableVariants, loopQc, qc };
+        return {
+          premaster: raw, masteringGainDb: gain, limiterCeilingDb: ceiling, attempt,
+          unavailableVariants: plan.unavailableVariants, loopQc, qc, ...(headroom ? { headroom } : {}),
+        };
       }
       if (attempt === 3 || !qc.formatPass || !qc.syncPass || allowSilence) {
         throw new Error(`Master QC failed: ${JSON.stringify(qc, formatAudioReport)}`);
       }
       const maxPeak = Math.max(qc.pcm.truePeakDbtp, qc.aac.truePeakDbtp);
-      if (maxPeak > loudnessTarget.truePeak) ceiling -= maxPeak - loudnessTarget.truePeak + 0.2;
-      if (!qc.pcm.pass || !qc.aac.pass) gain += loudnessTarget.integrated - qc.pcm.integratedLufs;
+      if (maxPeak > target.truePeak) ceiling -= maxPeak - target.truePeak + 0.2;
+      if (Math.abs(qc.pcm.integratedLufs - target.integrated) > target.tolerance ||
+          Math.abs(qc.aac.integratedLufs - target.integrated) > target.tolerance) {
+        gain += target.integrated - qc.pcm.integratedLufs;
+      }
     }
     throw new Error('Mastering ended without a verification result');
   } finally {
