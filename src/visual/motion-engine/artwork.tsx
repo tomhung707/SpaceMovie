@@ -382,7 +382,50 @@ function Venus({ id, seconds, spec }: SurfaceProps) {
   </g>;
 }
 
-function Rock({ id, seed, spec, kind, objectMatrix, seconds, visualChannels }: SurfaceProps & Pick<ArtProps, 'objectMatrix'> & {
+function MoonOrbitOverlay({ id, spec, target, objectMatrix, visualChannels }: Pick<ArtProps,
+  'id' | 'spec' | 'target' | 'objectMatrix' | 'visualChannels'>) {
+  const { showNearFarMarkers, nearSideLabel, farSideLabel, showSelfRotationArc,
+    selfRotationDirection = 'ccw', referenceAxisDeg, surfaceMarkerAngleDeg = 0 } = spec.metadata ?? {};
+  const inward = target && (target.x || target.y)
+    ? Math.atan2(target.y, target.x) * 360 / tau
+    : surfaceMarkerAngleDeg + (visualChannels?.spinPhase ?? 0) * 360;
+  const clockwise = selfRotationDirection === 'cw';
+  const rotationColor = '#B8A9FF';
+  return <g data-moon-orbit-overlay="">
+    {(showSelfRotationArc || referenceAxisDeg !== undefined) &&
+      <g data-moon-reference-axis={referenceAxisDeg ?? 0} transform={`rotate(${referenceAxisDeg ?? 0})`}
+        stroke="#E4F6FF" opacity=".57">
+        <path d="M8 0H88" strokeWidth="1.7" strokeDasharray="4 5" />
+        <path d="M88 -5L97 0L88 5" fill="none" strokeWidth="2" strokeLinejoin="round" />
+        <circle r="3.7" fill="#071527" strokeWidth="1.5" />
+      </g>}
+    {showNearFarMarkers && <>
+      <g data-moon-side="near">
+        <path d="M93 -26Q108 0 93 26Q99 0 93 -26Z" transform={`rotate(${inward})`}
+          fill="#FFD65E" stroke="#071527" strokeWidth="1.4" />
+        <LimbBeacon angle={inward} radius={99} color="#FFD65E" matrix={objectMatrix} label={nearSideLabel ?? 'Mặt gần'} />
+      </g>
+      <g data-moon-side="far">
+        <LimbBeacon angle={inward + 180} radius={99} color="#8BBFD7" matrix={objectMatrix} label={farSideLabel ?? 'Mặt xa'} />
+      </g>
+    </>}
+    {showSelfRotationArc && <g data-moon-self-rotation={selfRotationDirection}>
+      {selfRotationDirection === 'none' ? <g data-moon-axis-badge="" transform="translate(0 -118)">
+        <rect x="-12" y="-9" width="24" height="18" rx="5" fill="#071527" stroke={rotationColor} strokeWidth="1.5" />
+        <path d="M-3 -4V4M3 -4V4" stroke={rotationColor} strokeWidth="2.5" strokeLinecap="round" />
+      </g> : <>
+        <defs><marker id={`${id}-self-rotation-tip`} viewBox="0 0 10 10" refX="8" refY="5"
+          markerWidth="4" markerHeight="4" orient="auto">
+          <path d="M0 0L10 5L0 10L2 5Z" fill={rotationColor} />
+        </marker></defs>
+        <path d={clockwise ? 'M-84 -84A119 119 0 0 1 84 -84' : 'M84 -84A119 119 0 0 0 -84 -84'}
+          fill="none" stroke={rotationColor} strokeWidth="3.3" strokeLinecap="round" markerEnd={`url(#${id}-self-rotation-tip)`} />
+      </>}
+    </g>}
+  </g>;
+}
+
+function Rock({ id, seed, spec, kind, objectMatrix, seconds, visualChannels, target }: SurfaceProps & Pick<ArtProps, 'objectMatrix' | 'target'> & {
   kind: 'mercury' | 'moon' | 'asteroid';
 }) {
   const rng = mulberry32(seed);
@@ -434,6 +477,8 @@ function Rock({ id, seed, spec, kind, objectMatrix, seconds, visualChannels }: S
       : <circle r="99" fill="none" stroke={url(`${id}-limb`)} strokeWidth="2.2" />}
     {moon && spec.metadata?.surfaceMarkerColor && <LimbBeacon color={spec.metadata.surfaceMarkerColor}
       angle={(spec.metadata.surfaceMarkerAngleDeg ?? 0) + (visualChannels?.spinPhase ?? 0) * 360} radius={100} matrix={objectMatrix} />}
+    {moon && (spec.metadata?.showNearFarMarkers || spec.metadata?.showSelfRotationArc || spec.metadata?.referenceAxisDeg !== undefined) &&
+      <MoonOrbitOverlay id={id} spec={spec} target={target} objectMatrix={objectMatrix} visualChannels={visualChannels} />}
   </g>;
 }
 

@@ -112,16 +112,21 @@ export function portalRadius(center: MotionVec2, width: number, height: number, 
   return Math.hypot(farX, farY) * clamp(progress) ** 1.34;
 }
 
-type SceneLayers = { background: ReactNode; world: ReactNode; text: ReactNode };
+type SceneLayers = { background: ReactNode; world: ReactNode; shade?: ReactNode; text: ReactNode };
 
-export function MotionTransition({ id, type, progress, width, height, center, color, outgoing, incoming, blendedWorld, persistentWorld }: {
+export function MotionTransition({ id, type, progress, width, height, center, color, outgoing, incoming, blendedWorld, persistentWorld, blendedShade }: {
   id: string; type: ContinuousTransition['type']; progress: number; width: number; height: number; center: MotionVec2;
-  color: string; outgoing: SceneLayers; incoming: SceneLayers; blendedWorld: ReactNode; persistentWorld?: ReactNode;
+  color: string; outgoing: SceneLayers; incoming: SceneLayers; blendedWorld: ReactNode; persistentWorld?: ReactNode; blendedShade?: ReactNode;
 }) {
-  const from = <>{outgoing.background}{outgoing.world}{outgoing.text}</>;
-  const to = <>{incoming.background}{incoming.world}{incoming.text}</>;
+  const foreground = ({ shade, text }: SceneLayers) => shade ? <>{shade}{text}</> : text;
+  const from = <>{outgoing.background}{outgoing.world}{foreground(outgoing)}</>;
+  const to = <>{incoming.background}{incoming.world}{foreground(incoming)}</>;
   if (progress <= 0) return from;
   if (progress >= 1 || type === 'none') return to;
+  const fadingOutgoingText = (opacity: number) => {
+    const text = <g opacity={opacity}>{outgoing.text}</g>;
+    return blendedShade ? <>{blendedShade}{text}</> : text;
+  };
   if (type === 'aperture-clip') {
     const { x, y } = center;
     const r = portalRadius(center, width, height, progress);
@@ -137,7 +142,7 @@ export function MotionTransition({ id, type, progress, width, height, center, co
       <g clipPath={`url(#${inside})`}>{incoming.background}{incoming.world}</g>
       {persistentWorld}
       <circle cx={x} cy={y} r={r} fill="none" stroke={color} strokeWidth={width * .003} opacity={.85 * Math.sin(Math.PI * progress)} />
-      <g opacity={1 - progress}>{outgoing.text}</g>
+      {fadingOutgoingText(1 - progress)}
       <g opacity={progress}>{incoming.text}</g>
     </g>;
   }
@@ -163,7 +168,7 @@ export function MotionTransition({ id, type, progress, width, height, center, co
       {blendedWorld}
       <circle cx={center.x} cy={center.y} r={radius} fill="none" stroke={color} strokeWidth={width * .008}
         opacity={.7 * Math.sin(Math.PI * progress)} />
-      <g opacity={1 - progress}>{outgoing.text}</g>
+      {fadingOutgoingText(1 - progress)}
       <g opacity={progress}>{incoming.text}</g>
     </g>;
   }
@@ -204,7 +209,7 @@ export function MotionTransition({ id, type, progress, width, height, center, co
     {outgoing.background}
     <g opacity={progress}>{incoming.background}</g>
     {blendedWorld}
-    <g opacity={1 - focus}>{outgoing.text}</g>
+    {fadingOutgoingText(1 - focus)}
     <g opacity={focus}>{incoming.text}</g>
   </g>;
 }
