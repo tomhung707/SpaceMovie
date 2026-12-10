@@ -1,0 +1,138 @@
+{
+  "schemaVersion": "1.0",
+  "briefId": "cosmic-d3-moon-tidal-lock",
+  "centralQuestion": "Vì sao chúng ta luôn nhìn thấy gần như cùng một mặt của Mặt Trăng?",
+  "beats": [
+    {
+      "beatId": "d3_b1_hook_pov",
+      "shotId": "s01_hook",
+      "narration": "Từ Trái Đất, ta luôn thấy gần như cùng một mặt của Mặt Trăng; mặt khuất chỉ lộ diện qua ảnh tàu vũ trụ năm 1959.",
+      "scientificClaim": "Từ Trái Đất ta luôn thấy cùng một bán cầu Mặt Trăng; mặt khuất được chụp lần đầu năm 1959 (Luna 3).",
+      "viewerQuestion": "Từ góc nhìn người quan sát trên Trái Đất, mặt nào của Mặt Trăng luôn hướng về phía ta?",
+      "visualEvidence": "Nón góc nhìn từ Trái Đất chiếu thẳng vào dấu màu cố định trên mặt gần của Mặt Trăng.",
+      "subject": "observer-cone",
+      "subjectAction": "Tia quan sát từ Trái Đất khóa chặt vào bán cầu có dấu màu vàng trên Mặt Trăng.",
+      "hostAction": "TomHưng cầm kính thiên văn bên góc dưới trái quan sát Mặt Trăng.",
+      "hostPresence": "secondary",
+      "cameraIntent": "Khung POV nối góc nhìn Trái Đất lên Mặt Trăng mang dấu màu rõ ràng.",
+      "compositionFamily": "pov-observer",
+      "transitionMotivation": "Kiểm chứng ngay giả thuyết sai lầm rằng Mặt Trăng không tự quay.",
+      "expectedViewerTakeaway": "Mặt có dấu màu cố định luôn quay về phía người quan sát Trái Đất.",
+      "sourceReference": "NASA Moon Facts / Luna 3 (1959)",
+      "requiredVisualKinds": [
+        "observer-viewpoint",
+        "moon",
+        "earth"
+      ]
+    },
+    {
+      "beatId": "d3_b2_non_rotating",
+      "shotId": "s02_non_rotating_test",
+      "narration": "Nhiều người tưởng Mặt Trăng đứng yên không tự quay. Nhưng nếu không tự quay quanh trục, người ở Trái Đất đã thấy đủ cả hai mặt rồi.",
+      "scientificClaim": "Nếu Mặt Trăng không tự quay quanh trục khi bay quanh Trái Đất, người quan sát sẽ lần lượt thấy cả mặt gần lẫn mặt khuất.",
+      "viewerQuestion": "Nếu Mặt Trăng thực sự đứng yên không tự quay thì dấu màu trên bề mặt sẽ xoay thế nào?",
+      "visualEvidence": "Mặt Trăng bay quanh Trái Đất với góc quay bằng 0 khiến dấu màu hướng ra ngoài, để lộ mặt sau vào góc nhìn Trái Đất.",
+      "subject": "moon-test",
+      "subjectAction": "Mặt Trăng không tự quay quanh trục khi chuyển động trên quỹ đạo tròn, làm dấu màu quay lưng về Trái Đất.",
+      "hostAction": "TomHưng chỉ vào mô hình phản chứng không tự quay.",
+      "hostPresence": "secondary",
+      "cameraIntent": "Góc nhìn từ trên xuống (top-down) cho thấy rõ hướng của dấu màu.",
+      "compositionFamily": "top-down-diagram",
+      "transitionMotivation": "Đặt hai kịch bản cạnh nhau để thấy bí mật quay đồng bộ.",
+      "expectedViewerTakeaway": "Nếu không tự quay quanh trục, ta sẽ thấy cả mặt sau Mặt Trăng.",
+      "sourceReference": "NASA SVS Lunar Phase & Libration Kinematics",
+      "requiredVisualKinds": [
+        "moon",
+        "earth",
+        "observer-viewpoint"
+      ],
+      "expectedRotationRule": "non-rotating"
+    },
+    {
+      "beatId": "d3_b3_split_sync",
+      "shotId": "s03_synchronous_rotation",
+      "narration": "Thực ra Mặt Trăng tự quay đúng một vòng trong khoảng 27,32 ngày, khớp chính xác chu kỳ quay quanh Trái Đất.",
+      "scientificClaim": "Chu kỳ tự quay theo sao và chu kỳ quỹ đạo của Mặt Trăng đều xấp xỉ 27,32 ngày (quay đồng bộ 1:1).",
+      "viewerQuestion": "So sánh trực tiếp thì quay đồng bộ khác gì so với không tự quay?",
+      "visualEvidence": "Khung chia đôi màn hình: bên trái không tự quay làm dấu màu trôi lệch, bên phải quay đồng bộ giữ dấu màu luôn hướng Trái Đất.",
+      "subject": "moon-sync",
+      "subjectAction": "Mặt Trăng bên phải tự quay cùng chiều quỹ đạo để luôn hướng dấu màu vàng vào Trái Đất.",
+      "hostAction": "TomHưng tạm rời khung hình để hai nửa so sánh hiển thị rộng rãi.",
+      "hostPresence": "offscreen",
+      "cameraIntent": "Bố cục chia đôi hai cột đối chiếu trực tiếp hai mô hình.",
+      "compositionFamily": "split-screen-comparison",
+      "transitionMotivation": "Giải thích lực nào đã hãm Mặt Trăng về đúng nhịp đồng bộ này.",
+      "expectedViewerTakeaway": "Mặt Trăng có tự quay đúng 1 vòng mỗi 27,32 ngày để luôn giữ một mặt hướng Trái Đất.",
+      "sourceReference": "NASA Moon Fact Sheet (Sidereal period 27.32 d)",
+      "requiredVisualKinds": [
+        "split-panel",
+        "moon",
+        "earth"
+      ],
+      "expectedRotationRule": "synchronous"
+    },
+    {
+      "beatId": "d3_b4_tidal_braking",
+      "shotId": "s04_tidal_braking",
+      "narration": "Đó là khóa thủy triều: hấp dẫn Trái Đất đã kéo phình vỏ Mặt Trăng thuở sơ khai và hãm dần nhịp tự quay của nó về tỉ lệ 1:1.",
+      "scientificClaim": "Tương tác hấp dẫn Trái Đất gây phình thủy triều và mô-men hãm đưa Mặt Trăng vào trạng thái khóa thủy triều 1:1.",
+      "viewerQuestion": "Cơ chế vật lý nào tạo nên sự trùng khớp hoàn hảo 27,32 ngày đó?",
+      "visualEvidence": "Lưới trường hấp dẫn màu đỏ kéo căng quanh Mặt Trăng thể hiện lực phình và hãm quay.",
+      "subject": "moon-tidal",
+      "subjectAction": "Mặt Trăng chịu biến dạng nhẹ dưới tác động lưới lực hấp dẫn hướng về Trái Đất.",
+      "hostAction": "TomHưng thể hiện biểu cảm ngạc nhiên bên góc dưới nhìn mô hình hãm thủy triều.",
+      "hostPresence": "secondary",
+      "cameraIntent": "Đẩy nhẹ vào trường lực kéo phình và Mặt Trăng.",
+      "compositionFamily": "cause-effect-transformation",
+      "transitionMotivation": "Nếu đã khóa 1:1, vì sao ta vẫn thấy hơi nhỉnh hơn một nửa bề mặt?",
+      "expectedViewerTakeaway": "Khóa thủy triều đã hãm nhịp tự quay Mặt Trăng khớp chu kỳ quỹ đạo.",
+      "sourceReference": "NASA Science Moon Tidal Locking",
+      "requiredVisualKinds": [
+        "moon",
+        "gravity-grid"
+      ]
+    },
+    {
+      "beatId": "d3_b5_libration",
+      "shotId": "s05_libration_ellipse",
+      "narration": "Vì quỹ đạo Mặt Trăng hơi hình bầu dục, tốc độ bay quanh Trái Đất lúc nhanh lúc chậm trong khi nhịp tự quay lại đều đặn, giúp ta hé nhìn sang hai mép Đông Tây.",
+      "scientificClaim": "Độ lệch tâm quỹ đạo (~0,0549) tạo vận tốc biến thiên (0,970–1,082 km/s) trong khi tự quay đều, gây hiệu ứng lắc theo kinh độ.",
+      "viewerQuestion": "Điều gì giúp ta thỉnh thoảng nhìn hé sang mép khuất của Mặt Trăng?",
+      "visualEvidence": "Quỹ đạo elip toàn màn hình làm Mặt Trăng lắc nhẹ góc xoay tương đối trên quỹ đạo.",
+      "subject": "moon-ellipse",
+      "subjectAction": "Mặt Trăng lắc nhẹ góc tương đối qua lại khi chạy trên quỹ đạo elip.",
+      "hostAction": "TomHưng tạm rời khung để toàn màn hình tập trung vào quỹ đạo elip và chuyển động lắc.",
+      "hostPresence": "offscreen",
+      "cameraIntent": "Toàn cảnh quỹ đạo elip rõ tâm lệch và chuyển động lắc.",
+      "compositionFamily": "fullscreen-science-viz",
+      "transitionMotivation": "Tổng hợp độ lệch elip và độ nghiêng trục 6,68° cho kết luận cuối.",
+      "expectedViewerTakeaway": "Quỹ đạo elip khiến ta nhìn hé thêm sang hai rìa Đông Tây Mặt Trăng.",
+      "sourceReference": "NASA Moon Fact Sheet (Eccentricity 0.0549)",
+      "requiredVisualKinds": [
+        "orbit-ring",
+        "moon"
+      ]
+    },
+    {
+      "beatId": "d3_b6_payoff",
+      "shotId": "s06_libration_payoff",
+      "narration": "Cộng thêm trục nghiêng 6,68°, hiệu ứng lắc nhẹ cho phép ta quan sát hơi nhỉnh hơn một nửa bề mặt Mặt Trăng theo thời gian!",
+      "scientificClaim": "Kết hợp trục nghiêng ~6,68° và độ lệch tâm tạo hiệu ứng lắc giúp quan sát hơi nhỉnh hơn 50% (lên tới ~59% theo thời gian).",
+      "viewerQuestion": "Vậy rốt cuộc câu trả lời trọn vẹn nhất cho bí ẩn Mặt Trăng là gì?",
+      "visualEvidence": "Mặt Trăng lắc trục 6,68° đối diện Trái Đất cùng TomHưng vẫy tay chốt trọn vẹn bài học.",
+      "subject": "moon-libration",
+      "subjectAction": "Mặt Trăng nghiêng lắc nhẹ quanh mốc 6,68° đối diện Trái Đất.",
+      "hostAction": "TomHưng vẫy tay brand-signature chốt trọn vẹn kết luận gần như cùng một mặt.",
+      "hostPresence": "secondary",
+      "cameraIntent": "Khung kết cân đối cả Mặt Trăng lắc, Trái Đất và TomHưng.",
+      "compositionFamily": "character-reaction-closeup",
+      "transitionMotivation": "Hoàn tất giải đáp câu hỏi mở đầu một cách dễ hiểu.",
+      "expectedViewerTakeaway": "Khóa thủy triều giữ một mặt hướng Trái Đất, còn hiệu ứng lắc giúp ta thấy nhỉnh hơn một nửa.",
+      "sourceReference": "NASA Moon Fact Sheet & SVS Libration (Axis tilt 6.68 deg)",
+      "requiredVisualKinds": [
+        "moon",
+        "earth"
+      ]
+    }
+  ]
+}

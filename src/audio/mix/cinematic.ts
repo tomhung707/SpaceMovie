@@ -227,24 +227,34 @@ export function duckingKeyframes(timeline: Pick<CompiledTimeline, 'totalFrames' 
   return gains;
 }
 
-export function buildDuckedMasterGraph(orderedStems: string[], envelope: string) {
+export function buildDuckedMasterGraph(orderedStems: string[], envelope: string, exportStems = false) {
   const inputs = orderedStems.flatMap((filename) => ['-i', filename]);
   inputs.push('-f', 'f32le', '-ar', String(masterSampleRate), '-ac', '1', '-i', envelope);
   const voice = cinematicTracks.flatMap((track, i) => voiceTracks.has(track) ? [`[${i}:a]`] : []);
   const foley = cinematicTracks.indexOf('foley');
-  const effects = cinematicTracks.flatMap((track, i) => voiceTracks.has(track) || i === foley ? [] : [`[${i}:a]`]);
+  const sfx = cinematicTracks.indexOf('cinematicSfx');
+  const effects = (['ambience', 'score'] as const).map((track) => `[${cinematicTracks.indexOf(track)}:a]`);
+  effects.push(exportStems ? '[sfxDry]' : `[${sfx}:a]`);
+  const sum = (labels: string[]) => `${labels.join('')}amix=inputs=${labels.length}:duration=first:normalize=0:dropout_transition=0`;
   return {
     inputs,
     graph: [
+      ...(exportStems ? [
+        `[${foley}:a]asplit=2[foleyDry][foleyStem]`,
+        `[${sfx}:a]asplit=2[sfxDry][sfxStem]`,
+        `${sum(['[foleyStem]', '[sfxStem]'])}[sfx]`,
+      ] : []),
       `[${orderedStems.length}:a]asplit=2[bedGain][foleyGain]`,
       '[bedGain]aeval=0.70*val(0),pan=stereo|c0=c0|c1=c0[envelope]',
       // Half the attenuation in dB preserves contact transients under VO. The fixed
       // trim leaves headroom when dialogue drops away, and an authored zero still mutes.
       '[foleyGain]aeval=0.58*sqrt(val(0)),pan=stereo|c0=c0|c1=c0[contactEnvelope]',
-      `[${foley}:a][contactEnvelope]amultiply[contacts]`,
-      `${effects.join('')}amix=inputs=${effects.length}:duration=first:normalize=0:dropout_transition=0[effects]`,
+      `${exportStems ? '[foleyDry]' : `[${foley}:a]`}[contactEnvelope]amultiply[contacts]`,
+      `${sum(effects)}[effects]`,
       '[effects][envelope]amultiply[ducked]',
-      `${voice.join('')}[ducked][contacts]amix=inputs=${voice.length + 2}:duration=first:normalize=0:dropout_transition=0[mix]`,
+      `${sum(voice)}${exportStems ? ',asplit=2[voice][dialogue]' : '[voice]'}`,
+      `${sum(['[ducked]', '[contacts]'])}${exportStems ? ',asplit=2[bed][background]' : '[bed]'}`,
+      `${sum(['[voice]', '[bed]'])}[mix]`,
     ].join(';\n'),
   };
 }

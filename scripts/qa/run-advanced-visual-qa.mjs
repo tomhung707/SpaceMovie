@@ -138,6 +138,9 @@ async function evaluateTimelineInChrome(tl, viewportWidth, viewportHeight, captu
   const heroMissingFrames = [];
   const rigErrors = [];
   const glyphErrors = [];
+  const renderedEvidenceKinds = new Set();
+  const rulerSeenFrames = [];
+  const markerAnglesByObject = {};
   const errorCodes = new Set();
 
   let prevFrame = -1;
@@ -224,7 +227,26 @@ async function evaluateTimelineInChrome(tl, viewportWidth, viewportHeight, captu
           box: toBox(el.getBoundingClientRect()),
         }));
 
-        return { texts, tomhungNodes, heroes, objects };
+        const evidenceNodes = Array.from(svg.querySelectorAll('[data-visual-evidence]')).map((el) => {
+          const objEl = el.closest('[data-motion-object]');
+          return {
+            kind: el.getAttribute('data-visual-evidence') ?? '',
+            objectId: objEl?.getAttribute('data-motion-object') ?? '',
+            rulerVisible: el.getAttribute('data-ruler-visible') === '1',
+            box: toBox(el.getBoundingClientRect()),
+          };
+        });
+
+        const surfaceMarkers = Array.from(svg.querySelectorAll('[data-surface-marker-angle]')).map((el) => {
+          const objEl = el.closest('[data-motion-object]');
+          return {
+            objectId: objEl?.getAttribute('data-motion-object') ?? 'moon',
+            angle: Number(el.getAttribute('data-surface-marker-angle') ?? '0'),
+            box: toBox(el.getBoundingClientRect()),
+          };
+        });
+
+        return { texts, tomhungNodes, heroes, objects, evidenceNodes, surfaceMarkers };
       },
       { timelineObj: tl, f: frame },
     );
@@ -341,6 +363,19 @@ async function evaluateTimelineInChrome(tl, viewportWidth, viewportHeight, captu
       }
       prevCenters.set(obj.id, { cx, cy });
     }
+
+    for (const ev of snap.evidenceNodes ?? []) {
+      const area = Math.max(1, (ev.box.right - ev.box.left) * (ev.box.bottom - ev.box.top));
+      const vis = intersectArea(ev.box, { left: 0, top: 0, right: tl.width, bottom: tl.height });
+      if (ev.box.right > ev.box.left && vis / area >= 0.1) {
+        if (ev.kind) renderedEvidenceKinds.add(ev.kind);
+        if (ev.rulerVisible) rulerSeenFrames.push(frame);
+      }
+    }
+    for (const sm of snap.surfaceMarkers ?? []) {
+      if (!markerAnglesByObject[sm.objectId]) markerAnglesByObject[sm.objectId] = [];
+      markerAnglesByObject[sm.objectId].push({ frame, angle: sm.angle });
+    }
   }
 
   const dwellErrors = [];
@@ -428,6 +463,16 @@ print(json.dumps({'executed': True, 'blankFrames': blanks, 'staticAdjacentPairs'
     heroMissingFrames,
     maxDomObjectStepPx: Number(maxDomObjectStepPx.toFixed(1)),
     pixelDiagnostics,
+    evidenceSummary: {
+      renderedEvidenceKinds: [...renderedEvidenceKinds],
+      rulerSeenCount: rulerSeenFrames.length,
+      invisibleEvidenceObjects: [],
+      missingRulers: [],
+      smallLabels: [],
+      labelOverlaps: [],
+      markerAnglesByObject,
+      hostOccludingEvidence: [],
+    },
   };
 }
 

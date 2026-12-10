@@ -1,0 +1,126 @@
+{
+  "schemaVersion": "1.0",
+  "briefId": "cosmic-d3-moon-tidal-lock",
+  "archetype": "mystery",
+  "centralQuestion": "Vì sao chúng ta luôn nhìn thấy gần như cùng một mặt của Mặt Trăng?",
+  "hookPromise": "Dùng dấu màu cố định so sánh mô hình không tự quay và quay đồng bộ 27,32 ngày",
+  "closingTakeaway": "Khóa thủy triều giữ cùng một mặt, còn hiệu ứng lắc 6,68° giúp thấy hơi nhỉnh hơn một nửa",
+  "beats": [
+    {
+      "beatId": "ml_b1_hook",
+      "narrativePurpose": "Góc nhìn Trái Đất chiếu vào dấu màu cố định trên Mặt Trăng",
+      "scienceClaimIds": [
+        "CL-ML-01"
+      ],
+      "expectedTakeaway": "Ta luôn thấy mặt gần mang dấu màu",
+      "heroObject": "moon-hero",
+      "focalTarget": "moon-hero",
+      "compositionFamily": "pov-observer",
+      "characterId": "tomhung-cosmic-v1",
+      "facing": "three-quarter-right",
+      "emotion": "curious",
+      "motion": "present",
+      "cameraAction": "POV line of sight from Earth to marked Moon",
+      "transitionIntent": "cut",
+      "colorAndLighting": "mystery",
+      "expectedVisualPayoff": "Nón quan sát nối thẳng tới dấu màu vàng"
+    },
+    {
+      "beatId": "ml_b2_non_rotating",
+      "narrativePurpose": "Mô phỏng Mặt Trăng không tự quay làm lộ mặt sau",
+      "scienceClaimIds": [
+        "CL-ML-01",
+        "CL-ML-02"
+      ],
+      "expectedTakeaway": "Nếu không tự quay, mặt khuất sẽ lộ diện",
+      "heroObject": "moon-test",
+      "focalTarget": "moon-test",
+      "compositionFamily": "top-down-diagram",
+      "characterId": "tomhung-cosmic-v1",
+      "facing": "three-quarter-right",
+      "emotion": "explaining",
+      "motion": "point-right",
+      "gestureTarget": "moon-test",
+      "cameraAction": "top-down non-rotating orbit test",
+      "transitionIntent": "match-cut",
+      "colorAndLighting": "discovery",
+      "expectedVisualPayoff": "Dấu màu giữ nguyên hướng không gian, xoay lưng về Trái Đất"
+    },
+    {
+      "beatId": "ml_b3_synchronous",
+      "narrativePurpose": "So sánh chia đôi giữa không tự quay và quay đồng bộ 27,32 ngày",
+      "scienceClaimIds": [
+        "CL-ML-02"
+      ],
+      "expectedTakeaway": "Quay đồng bộ giữ dấu màu luôn hướng Trái Đất",
+      "heroObject": "moon-sync",
+      "focalTarget": "moon-sync",
+      "compositionFamily": "split-screen-comparison",
+      "characterId": "tomhung-cosmic-v1",
+      "facing": "front",
+      "emotion": "explaining",
+      "motion": "hold-object",
+      "cameraAction": "split-panel comparison side by side",
+      "transitionIntent": "camera-zoom",
+      "colorAndLighting": "light",
+      "expectedVisualPayoff": "Bên phải dấu màu luôn hướng tâm, bên trái xoay lệch"
+    },
+    {
+      "beatId": "ml_b4_tidal",
+      "narrativePurpose": "Khóa thủy triều hãm nhịp tự quay về 1:1",
+      "scienceClaimIds": [
+        "CL-ML-03"
+      ],
+      "expectedTakeaway": "Hấp dẫn kéo phình và hãm nhịp quay",
+      "heroObject": "moon-tidal",
+      "focalTarget": "moon-tidal",
+      "compositionFamily": "cause-effect-transformation",
+      "characterId": "tomhung-cosmic-v1",
+      "facing": "three-quarter-right",
+      "emotion": "surprised",
+      "motion": "surprise",
+      "cameraAction": "push in on tidal bulge stress grid",
+      "transitionIntent": "scale-handoff",
+      "colorAndLighting": "danger",
+      "expectedVisualPayoff": "Lưới lực đỏ thể hiện mô-men hãm thủy triều"
+    },
+    {
+      "beatId": "ml_b5_libration_ellipse",
+      "narrativePurpose": "Quỹ đạo elip khiến Mặt Trăng lắc mép Đông Tây",
+      "scienceClaimIds": [
+        "CL-ML-04"
+      ],
+      "expectedTakeaway": "Quỹ đạo bầu dục hé lộ hai mép Đông Tây",
+      "heroObject": "moon-ellipse",
+      "focalTarget": "moon-ellipse",
+      "compositionFamily": "fullscreen-science-viz",
+      "characterId": "tomhung-cosmic-v1",
+      "facing": "three-quarter-right",
+      "emotion": "curious",
+      "motion": "present",
+      "cameraAction": "full screen elliptical orbit libration",
+      "transitionIntent": "camera-zoom",
+      "colorAndLighting": "light",
+      "expectedVisualPayoff": "Dấu màu lắc nhẹ qua lại quanh hướng nhìn"
+    },
+    {
+      "beatId": "ml_b6_libration_payoff",
+      "narrativePurpose": "Chốt hiệu ứng lắc 6,68° thấy hơi nhỉnh hơn một nửa",
+      "scienceClaimIds": [
+        "CL-ML-04"
+      ],
+      "expectedTakeaway": "Thấy hơi nhỉnh hơn 50% bề mặt theo thời gian",
+      "heroObject": "tomhung-host",
+      "focalTarget": "moon-libration",
+      "compositionFamily": "character-reaction-closeup",
+      "characterId": "tomhung-cosmic-v1",
+      "facing": "front",
+      "emotion": "proud",
+      "motion": "brand-signature",
+      "cameraAction": "frame Moon libration 6,68° + Earth + TomHưng",
+      "transitionIntent": "iris-portal",
+      "colorAndLighting": "discovery",
+      "expectedVisualPayoff": "TomHưng vẫy tay kết bài rõ ràng, dễ hiểu"
+    }
+  ]
+}

@@ -2,13 +2,15 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import type { RemotionCaption, SfxCue, VoManifest } from '../../contracts/audio.schema.ts';
 import type { CharacterSfxEventType } from '../../contracts/motion.schema.ts';
+import type { AudioRegistry } from '../../contracts/registry.schema.ts';
+import type { CompiledTimeline } from '../../contracts/timeline.schema.ts';
 import { extractManifestEmphasis } from './emphasis-cues.ts';
 import { hash, normalizeText } from './local-runtime.ts';
 import { ffmpeg, measureLoudness } from './mix/ffmpeg.ts';
 import {
-  CHARACTER_SFX, CHARACTER_SFX_MAX_GAIN, CHARACTER_SFX_MIN_GAP_MS, characterSfxEventForAsset,
+  CHARACTER_SFX, CHARACTER_SFX_MAX_GAIN, CHARACTER_SFX_MIN_GAP_MS, characterSfxEventForAsset, mapMotionEventMarkersToSfx,
 } from './motion-sfx-mapper.ts';
-import { prepareScientificPronunciation, restorePronunciation } from './tts/voices.ts';
+import { EXPLAINER_VOICE_ID, preparePronunciation, prepareScientificPronunciation, restorePronunciation } from './tts/voices.ts';
 
 export const LEVEL_6_AUDIO_TARGETS = {
   integratedLufs: -16,
@@ -125,13 +127,17 @@ type AudioIssue = {
   subject: string;
   detail: string;
 };
-type ActualCue = Pick<SfxCue, 'sfxAssetId' | 'globalFrame' | 'volume'> & { characterEvent?: CharacterSfxEventType };
-type ExpectedCue = Pick<SfxCue, 'sfxAssetId' | 'globalFrame'>;
-type PronunciationFixture = {
+type ExpectedCue = Pick<SfxCue, 'sfxAssetId' | 'globalFrame'> & { shotId?: string };
+type ActualCue = ExpectedCue & Pick<SfxCue, 'volume'> & { characterEvent?: CharacterSfxEventType };
+export type PronunciationFixture = {
   written: string;
   spoken: string;
   captions: RemotionCaption[];
   overrides?: Record<string, string>;
+  /** Manifest captions have already been restored to their written form. */
+  captionForm?: 'written' | 'spoken';
+  voiceId?: string;
+  shotId?: string;
 };
 
 type Level6Input = {
@@ -158,14 +164,61 @@ type Level6Input = {
   ffmpeg?: boolean;
 };
 
+type Level6BuildOptions = Omit<Level6Input, 'voiceStemPath' | 'backgroundStemPath' | 'motion' | 'pronunciationFixtures'> & {
+  stemsDir?: string;
+  timeline?: CompiledTimeline;
+  registry?: AudioRegistry;
+};
+
+function buildMotionAudit(timeline: CompiledTimeline, registry?: AudioRegistry): Level6Input['motion'] {
+  // The compiler applies the restraint policy independently to each shot's markers.
+  if (!registry && timeline.shots.some((shot) => shot.motionScene?.motionEvents.length)) return undefined;
+  const expected = timeline.shots.flatMap((shot) => {
+    const contacts = new Map(shot.contactEvents.map(({ type, localFrame, intensity }) => [
+      JSON.stringify([type, localFrame]), { type, localFrame, intensity },
+    ]));
+    const markers = shot.motionScene?.motionEvents ?? [];
+    const mapped = registry ? mapMotionEventMarkersToSfx(markers, { fps: timeline.fps, audioRegistry: registry }) : [];
+    for (const { type, frame: localFrame, volume: intensity } of mapped) {
+      const key = JSON.stringify([type, localFrame]);
+      if (!contacts.has(key)) contacts.set(key, { type, localFrame, intensity });
+    }
+    return [...contacts.values()].filter(({ intensity }) => intensity > 0).map(({ type, localFrame }) => ({
+      sfxAssetId: type, globalFrame: shot.globalStartFrame + localFrame, shotId: shot.id,
+    }));
+  });
+  return { fps: timeline.fps, cues: timeline.sfxCues, expected };
+}
+
+/** Build a Level 6 audit from published mix stems and the original timeline and VO evidence. */
+export function buildLevel6AudioAuditInput({ stemsDir, timeline, registry, ...input }: Level6BuildOptions): Level6Input {
+  const pronunciationFixtures: PronunciationFixture[] | undefined = input.manifest?.utterances.map((utterance) => {
+    const { shotId, text: written, normalizedText, captions, voiceId, pronunciationMap: overrides } = utterance;
+    // Existing manifests store normalized written text and record the synthesis dictionary separately.
+    const spoken = normalizedText === normalizeText(written)
+      ? preparePronunciation(normalizedText, overrides).spoken
+      : normalizedText;
+    return { shotId, written, spoken, captions, voiceId, overrides, captionForm: 'written' };
+  });
+  return {
+    ...input,
+    voiceStemPath: stemsDir ? path.join(stemsDir, 'dialogue.wav') : undefined,
+    backgroundStemPath: stemsDir ? path.join(stemsDir, 'background.wav') : undefined,
+    pronunciationFixtures,
+    motion: timeline && buildMotionAudit(timeline, registry),
+  };
+}
+
 type DecodedWav = ReturnType<typeof decodeWav>;
 const QUIET_SPEECH = 10 ** (-50 / 20);
 const windowFrames = (rate: number, ms: number) => Math.max(1, Math.round(rate * ms / 1000));
 
-function speechPauses(voice: DecodedWav, intentionalTailMs = 0) {
+function measureSpeech(voice: DecodedWav, intentionalTailMs = 0) {
   const { sampleRate, frames } = voice.stats;
   const block = windowFrames(sampleRate, 20);
   const pauses: { startMs: number; endMs: number }[] = [];
+  let speechOnsetMs: number | null = null;
+  let speechEndMs: number | null = null;
   let quietStart: number | undefined;
   for (let start = 0; start < frames; start += block) {
     const end = Math.min(start + block, frames);
@@ -173,6 +226,9 @@ function speechPauses(voice: DecodedWav, intentionalTailMs = 0) {
     if (isQuiet) {
       quietStart ??= start;
       if (end !== frames) continue;
+    } else {
+      speechOnsetMs ??= start * 1000 / sampleRate;
+      speechEndMs = end * 1000 / sampleRate;
     }
     if (quietStart === undefined) continue;
     const startMs = quietStart * 1000 / sampleRate;
@@ -180,7 +236,10 @@ function speechPauses(voice: DecodedWav, intentionalTailMs = 0) {
     if (endMs - startMs > LEVEL_6_AUDIO_TARGETS.maxSpeechPauseMs) pauses.push({ startMs, endMs });
     quietStart = undefined;
   }
-  return pauses;
+  return {
+    pauses, speechOnsetMs, speechEndMs,
+    trailingSilenceMs: speechEndMs === null ? null : frames * 1000 / sampleRate - speechEndMs,
+  };
 }
 
 function auditMotion(motion: NonNullable<Level6Input['motion']>, issues: AudioIssue[]) {
@@ -197,10 +256,11 @@ function auditMotion(motion: NonNullable<Level6Input['motion']>, issues: AudioIs
       Number.isFinite(volume) && volume >= 0 && volume <= 1;
     if (!valid) error('INVALID_SFX_CUE', sfxAssetId, 'Expected a valid cue frame and gain');
     return valid;
-  }).sort(byFrame);
+  }).filter(({ volume }) => volume > 0).sort(byFrame);
   const used = new Set<number>();
-  for (const { globalFrame, sfxAssetId } of [...motion.expected].sort(byFrame)) {
+  for (const { globalFrame, sfxAssetId, shotId } of [...motion.expected].sort(byFrame)) {
     const index = actual.findIndex((cue, i) => !used.has(i) && cue.sfxAssetId === sfxAssetId &&
+      (shotId === undefined || cue.shotId === shotId) &&
       Math.abs(cue.globalFrame - globalFrame) <= toleranceFrames);
     if (!Number.isInteger(globalFrame) || globalFrame < 0 || index < 0) {
       error('GESTURE_SFX_DESYNC', sfxAssetId, 'No unused matching sound within ' + toleranceFrames + ' frames of ' + globalFrame);
@@ -210,7 +270,7 @@ function auditMotion(motion: NonNullable<Level6Input['motion']>, issues: AudioIs
   }
 
   const last = new Map<string, number>();
-  for (const { globalFrame, sfxAssetId, volume, characterEvent } of actual) {
+  for (const { globalFrame, sfxAssetId, volume, characterEvent, shotId } of actual) {
     const assetEvent = characterSfxEventForAsset(sfxAssetId);
     const events = new Set([characterEvent, assetEvent].filter((event) => event !== undefined));
     const rules: [string, number][] = [];
@@ -222,11 +282,12 @@ function auditMotion(motion: NonNullable<Level6Input['motion']>, issues: AudioIs
     if (sfxAssetId === 'cosmic-pop') rules.push(['pop', popCooldownFrames]);
     if (sfxAssetId === 'cinematic-threshold-whoosh' || sfxAssetId === 'cosmic-whoosh') rules.push(['whoosh', whooshCooldownFrames]);
     for (const [rule, frames] of rules) {
-      const previous = last.get(rule) ?? -Infinity;
+      const key = JSON.stringify([shotId, rule]);
+      const previous = last.get(key) ?? -Infinity;
       if (globalFrame - previous < frames) {
         error('SFX_COOLDOWN', sfxAssetId, rule + ' requires ' + frames + ' frames between ' + previous + ' and ' + globalFrame);
       }
-      last.set(rule, globalFrame);
+      last.set(key, globalFrame);
     }
   }
 }
@@ -298,9 +359,15 @@ export async function auditLevel6Audio(input: Level6Input) {
           repeat.stats.signature !== master.stats.signature)) {
         report('MIX_SIGNATURE_MISMATCH', input.repeatMixPath, 'Expected a separate repeat mix with identical decoded audio');
       }
+      if (!repeat && input.expectedMixSignature === undefined) {
+        report('MIX_REPRODUCIBILITY_UNVERIFIED', input.repeatMixPath, 'The repeat mix could not be decoded', 'unverified');
+      }
     } else if (input.expectedMixSignature === undefined) {
       report('MIX_REPRODUCIBILITY_UNVERIFIED', input.masterPath, 'Supply an independent repeat mix or expected SHA-256', 'unverified');
     }
+  } else {
+    report('LOUDNESS_UNVERIFIED', input.masterPath, 'The master could not be decoded', 'unverified');
+    report('MIX_REPRODUCIBILITY_UNVERIFIED', input.masterPath, 'The master could not be decoded', 'unverified');
   }
 
   for (const filename of input.requiredAudioPaths ?? []) {
@@ -309,6 +376,14 @@ export async function auditLevel6Audio(input: Level6Input) {
   }
 
   const alignment = input.manifest && extractManifestEmphasis(input.manifest, input.emphasisByShot);
+  // Times are local to the source VO WAV and measured in 20 ms RMS windows.
+  const speechTiming: {
+    shotId: string;
+    speechOnsetMs: number | null;
+    speechEndMs: number | null;
+    trailingSilenceMs: number | null;
+    lowConfidenceTokens: RemotionCaption[];
+  }[] = [];
   if (input.manifest && alignment && alignment.length > 0) {
     for (const [index, entry] of alignment.entries()) {
       const utterance = input.manifest.utterances[index];
@@ -323,17 +398,29 @@ export async function auditLevel6Audio(input: Level6Input) {
 
       const filename = path.resolve(input.publicDir ?? 'public', utterance.audioPath);
       const audio = await load(filename);
+      const timing = audio && measureSpeech(audio, utterance.pauseAfterMs);
+      speechTiming.push({
+        shotId: entry.shotId,
+        speechOnsetMs: timing?.speechOnsetMs ?? null,
+        speechEndMs: timing?.speechEndMs ?? null,
+        trailingSilenceMs: timing?.trailingSilenceMs ?? null,
+        lowConfidenceTokens: diagnostics.lowConfidenceIndices.map((i) => utterance.captions[i]),
+      });
+      if (timing?.speechOnsetMs == null) {
+        report('SPEECH_TIMING_UNVERIFIED', entry.shotId, 'No active speech windows could be measured in the VO file', 'unverified');
+      }
       if (!audio) continue;
       checkSignal(audio, entry.shotId);
       if (audio.stats.sampleRate !== utterance.sampleRate || Math.abs(audio.stats.durationMs - utterance.durationMs) > 2) {
         report('VO_MANIFEST_AUDIO_MISMATCH', entry.shotId, 'VO file rate or duration differs from the manifest');
       }
-      for (const { startMs, endMs } of speechPauses(audio, utterance.pauseAfterMs)) {
+      for (const { startMs, endMs } of timing?.pauses ?? []) {
         report('DEAD_AIR', entry.shotId, 'Quiet voiced-shot audio from ' + startMs + ' to ' + endMs + ' ms');
       }
     }
   } else {
     report('ALIGNMENT_UNVERIFIED', 'manifest', 'Supply a forced-alignment manifest to verify VO files, pauses and speech timing', 'unverified');
+    report('SPEECH_TIMING_UNVERIFIED', 'manifest', 'Supply a manifest with VO file paths to measure speech timing', 'unverified');
   }
 
   let minimumHeadroomDb: number | null = null;
@@ -348,30 +435,41 @@ export async function auditLevel6Audio(input: Level6Input) {
         stats.channels === master.stats.channels)) {
         report('STEM_FORMAT', 'masking', 'Expected coextensive voice and background stems in the master rate and channel layout');
       } else {
-        let minimum = Infinity;
-        let worstAt = 0;
-        let activeWindows = 0;
-        const block = windowFrames(sampleRate, 100);
-        for (let start = 0; start < frames; start += block) {
-          const end = Math.min(frames, start + block);
-          const speech = voice.rms(start, end);
-          const bed = background.rms(start, end);
-          if (speech < QUIET_SPEECH) continue;
-          activeWindows++;
-          if (bed === 0) continue;
-          const headroom = toDb(speech / bed);
-          if (headroom < minimum) {
-            minimum = headroom;
-            worstAt = start * 1000 / sampleRate;
+        const ACTIVE_NARRATION_GATE = 10 ** (-28 / 20);
+        const block = windowFrames(sampleRate, 400);
+        const step = windowFrames(sampleRate, 100);
+        const scanMasking = (gate: number) => {
+          let minDb = Infinity;
+          let minAtMs = 0;
+          let windows = 0;
+          for (let start = 0; start < frames; start += step) {
+            const end = Math.min(frames, start + block);
+            if (end - start < step && start > 0) continue;
+            const speech = voice.rms(start, end);
+            const bed = background.rms(start, end);
+            if (speech < gate) continue;
+            windows++;
+            if (bed === 0) continue;
+            const headroom = toDb(speech / bed);
+            if (headroom < minDb) {
+              minDb = headroom;
+              minAtMs = start * 1000 / sampleRate;
+            }
           }
-        }
+          return { minDb, minAtMs, windows };
+        };
+        let masking = scanMasking(ACTIVE_NARRATION_GATE);
+        if (!masking.windows) masking = scanMasking(QUIET_SPEECH);
+        const minimum = masking.minDb;
+        const worstAt = masking.minAtMs;
+        const activeWindows = masking.windows;
         minimumHeadroomDb = quantize(minimum);
         if (!activeWindows) report('NARRATION_INAUDIBLE', 'masking', 'The voice stem has no active speech windows');
         if (minimum < LEVEL_6_AUDIO_TARGETS.maskingHeadroomDb) {
           report('NARRATION_MASKING', 'masking', 'Voice headroom falls to ' + minimumHeadroomDb + ' dB at ' + worstAt + ' ms');
         }
       }
-    }
+    } else report('MASKING_UNVERIFIED', 'masking', 'The master or stems could not be decoded', 'unverified');
   } else {
     report('MASKING_UNVERIFIED', 'masking', 'Supply common-origin voice and background stems', 'unverified');
   }
@@ -380,14 +478,20 @@ export async function auditLevel6Audio(input: Level6Input) {
     report('PRONUNCIATION_UNVERIFIED', 'pronunciation', 'Supply an expected spoken form and aligned captions', 'unverified');
   }
   for (const fixture of input.pronunciationFixtures ?? []) {
+    const subject = fixture.shotId ?? fixture.written;
     try {
-      const prepared = prepareScientificPronunciation(fixture.written, fixture.overrides);
-      if (prepared.spoken !== fixture.spoken || normalizeText(fixture.captions.map(({ text }) => text).join('')) !== fixture.spoken ||
-        normalizeText(restorePronunciation(fixture.captions, prepared.replacements).map(({ text }) => text).join('')) !== normalizeText(fixture.written)) {
-        report('PRONUNCIATION_FIXTURE', fixture.written, 'Spoken form or restored caption text differs from the fixture');
+      const prepare = fixture.voiceId === undefined || fixture.voiceId === EXPLAINER_VOICE_ID
+        ? prepareScientificPronunciation : preparePronunciation;
+      const prepared = prepare(fixture.written, fixture.overrides);
+      const transcript = (captions: RemotionCaption[]) => normalizeText(captions.map(({ text }) => text).join(''));
+      const writtenCaptions = fixture.captionForm === 'written'
+        ? fixture.captions : restorePronunciation(fixture.captions, prepared.replacements);
+      if (prepared.spoken !== fixture.spoken || transcript(writtenCaptions) !== normalizeText(fixture.written) ||
+          (fixture.captionForm !== 'written' && transcript(fixture.captions) !== fixture.spoken)) {
+        report('PRONUNCIATION_FIXTURE', subject, 'Spoken form or restored caption text differs from the fixture');
       }
     } catch (error) {
-      report('PRONUNCIATION_FIXTURE', fixture.written, (error as Error).message);
+      report('PRONUNCIATION_FIXTURE', subject, (error as Error).message);
     }
   }
   if (input.motion) auditMotion(input.motion, issues);
@@ -397,6 +501,8 @@ export async function auditLevel6Audio(input: Level6Input) {
     pass: issues.length === 0,
     status: issues.some(({ severity }) => severity === 'error') ? 'fail' as const
       : issues.length ? 'incomplete' as const : 'pass' as const,
-    master: master?.stats ?? null, loudness, minimumHeadroomDb, alignment: alignment ?? null, issues,
+    master: master?.stats ?? null, loudness, minimumHeadroomDb, alignment: alignment ?? null, speechTiming,
+    unverifiedChecks: [...new Set(issues.filter(({ severity }) => severity === 'unverified').map(({ code }) => code))],
+    issues,
   };
 }

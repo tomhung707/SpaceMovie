@@ -1,0 +1,157 @@
+{
+  "schemaVersion": "1.0",
+  "briefId": "cosmic-d2-sun-vanish",
+  "centralQuestion": "Nếu Mặt Trời đột ngột biến mất ngay bây giờ, Trái Đất sẽ trải qua chuỗi sự kiện gì?",
+  "beats": [
+    {
+      "beatId": "d2_b1_hook",
+      "shotId": "s01_hook",
+      "narration": "Trong một thí nghiệm tưởng tượng, giả sử Mặt Trời đột ngột biến mất ngay bây giờ. Bầu trời Trái Đất vẫn chưa tối sầm ngay lập tức.",
+      "scientificClaim": "Mặt Trời biến mất tức thời chỉ là giả định tưởng tượng; bầu trời Trái Đất không tối ngay trong 8 phút 20 giây đầu.",
+      "viewerQuestion": "Vì sao Mặt Trời tắt mà Trái Đất vẫn còn nắng?",
+      "visualEvidence": "Mặt Trời co tắt thành vòng bóng mờ trong khi Trái Đất vẫn sáng rực.",
+      "subject": "earth",
+      "subjectAction": "Mặt Trời mờ tắt còn Trái Đất vẫn giữ ánh sáng.",
+      "hostAction": "TomHưng xuất hiện bên góc trái chỉ về Trái Đất vẫn sáng.",
+      "hostPresence": "secondary",
+      "cameraIntent": "Khung lập cảnh rõ hai thiên thể và trạng thái ánh sáng đối nghịch.",
+      "compositionFamily": "character-led-opening",
+      "transitionMotivation": "Tia nắng cuối cùng bắt đầu hành trình 8 phút 20 giây.",
+      "expectedViewerTakeaway": "Mặt Trời biến mất là giả định mô phỏng và Trái Đất chưa tối ngay.",
+      "sourceReference": "NASA Sun Fact Sheet (https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html)",
+      "requiredVisualKinds": [
+        "sun",
+        "earth"
+      ]
+    },
+    {
+      "beatId": "d2_b2_light_delay",
+      "shotId": "s02_light_journey",
+      "narration": "Từ khoảng cách trung bình 149,6 triệu km, ánh nắng cần khoảng 8 phút 20 giây mới tới được Trái Đất.",
+      "scientificClaim": "Khoảng cách trung bình 1 AU ≈ 149,6 triệu km khiến ánh sáng mất ~8 phút 20 giây mới tới Trái Đất.",
+      "viewerQuestion": "Tia nắng cuối cùng mất chính xác bao lâu để đi hết quãng đường 1 AU?",
+      "visualEvidence": "Dòng photon rời vị trí Mặt Trời tiến tới Trái Đất cùng đồng hồ 08:20.",
+      "subject": "photons",
+      "subjectAction": "Dòng hạt photon chạy dần tới Trái Đất khớp đồng hồ 08:20.",
+      "hostAction": "TomHưng cầm que chỉ thuyết minh hướng bay của tia nắng cuối.",
+      "hostPresence": "secondary",
+      "cameraIntent": "Đẩy nhẹ theo dòng ánh sáng chạm Trái Đất.",
+      "compositionFamily": "journey-follow-path",
+      "transitionMotivation": "Khi photon đang chạy, lực hấp dẫn cũng truyền đi ở chính tốc độ này.",
+      "expectedViewerTakeaway": "Ánh sáng mất trung bình khoảng 8 phút 20 giây cho quãng đường 149,6 triệu km.",
+      "sourceReference": "NASA Earth Fact Sheet / 1 AU Light Travel Time",
+      "requiredVisualKinds": [
+        "photon-stream",
+        "earth"
+      ]
+    },
+    {
+      "beatId": "d2_b3_gravity_wave",
+      "shotId": "s03_gravity_wave",
+      "narration": "Ngay cả thay đổi của trường hấp dẫn cũng không truyền đi tức thời, mà lan tỏa với vận tốc bằng đúng tốc độ ánh sáng.",
+      "scientificClaim": "Thay đổi của trường hấp dẫn truyền đi với tốc độ ánh sáng c (theo thuyết tương đối rộng và quan sát LIGO).",
+      "viewerQuestion": "Lực hấp dẫn có mất ngay lập tức không, hay cũng có độ trễ giống ánh sáng?",
+      "visualEvidence": "Mặt sóng hấp dẫn lan tỏa ở tốc độ c qua lưới không-thời gian tới Trái Đất.",
+      "subject": "gravity-wave",
+      "subjectAction": "Các vòng sóng hấp dẫn lan rộng dần chạm tới Trái Đất trên lưới hấp dẫn.",
+      "hostAction": "TomHưng rời khung hình để nhường toàn màn hình cho sơ đồ sóng hấp dẫn.",
+      "hostPresence": "offscreen",
+      "cameraIntent": "Toàn cảnh 9:16 mở rộng vòng sóng từ tâm ra tới Trái Đất.",
+      "compositionFamily": "fullscreen-science-viz",
+      "transitionMotivation": "Ngay khi sóng chạm tới mốc 8:20, quỹ đạo tròn biến mất.",
+      "expectedViewerTakeaway": "Biến thiên hấp dẫn lan truyền với tốc độ ánh sáng c, không tức thời.",
+      "sourceReference": "LIGO Scientific Collaboration (https://www.ligo.caltech.edu/page/what-are-gw)",
+      "requiredVisualKinds": [
+        "gravity-wave-ring",
+        "gravity-grid",
+        "earth"
+      ]
+    },
+    {
+      "beatId": "d2_b4_tangent",
+      "shotId": "s04_tangent_escape",
+      "narration": "Sau 8 phút 20 giây, Trái Đất lao thẳng theo đường tiếp tuyến gần 30 km/s, còn Mặt Trăng cũng tối sầm vì hết ánh nắng phản xạ.",
+      "scientificClaim": "Khi lực hướng tâm biến mất, Trái Đất bay theo tiếp tuyến ~29,78 km/s; Mặt Trăng tối vì không còn ánh nắng phản xạ.",
+      "viewerQuestion": "Trái Đất sẽ văng đi theo hướng nào và Mặt Trăng biến đi đâu?",
+      "visualEvidence": "Quỹ đạo cũ đứt đoạn, mũi tên tiếp tuyến ~29,78 km/s phóng thẳng kèm Mặt Trăng tối dần.",
+      "subject": "tangent-vec",
+      "subjectAction": "Mũi tên tiếp tuyến chỉ hướng bay thẳng của Trái Đất trong khi Mặt Trăng tối dần.",
+      "hostAction": "TomHưng thu gọn góc dưới trái quan sát sự kiện thoát quỹ đạo.",
+      "hostPresence": "secondary",
+      "cameraIntent": "Bắt trọn quỹ đạo tròn cũ, mũi tên tiếp tuyến và Mặt Trăng tắt nắng.",
+      "compositionFamily": "top-down-diagram",
+      "transitionMotivation": "Ngoài vũ trụ lạnh giá, bề mặt đại dương trên Trái Đất bắt đầu đóng băng.",
+      "expectedViewerTakeaway": "Trái Đất rời quỹ đạo theo tiếp tuyến; Mặt Trăng không biến mất mà chỉ tắt sáng.",
+      "sourceReference": "NASA Earth & Moon Fact Sheets",
+      "requiredVisualKinds": [
+        "orbit-ring",
+        "tangent-arrow",
+        "earth",
+        "moon"
+      ]
+    },
+    {
+      "beatId": "d2_b5_ocean_ice",
+      "shotId": "s05_ocean_insulation",
+      "narration": "Khi mặt đại dương đóng băng, chính lớp băng trên cùng lại đóng vai trò như tấm áo cách nhiệt, làm chậm quá trình mất nhiệt của tầng nước sâu bên dưới.",
+      "scientificClaim": "Băng biển có hệ số dẫn nhiệt thấp hơn nước mở, đóng vai trò cách nhiệt giúp tầng nước sâu mất nhiệt chậm hơn.",
+      "viewerQuestion": "Nếu ngoài trời đóng băng, nước sâu dưới đại dương trông như thế nào?",
+      "visualEvidence": "Mặt cắt đại dương trực quan tách rõ lớp băng bề mặt cách nhiệt bên trên và tầng nước lỏng sâu bên dưới.",
+      "subject": "ocean-cutaway-diagram",
+      "subjectAction": "Mặt cắt băng dày lên ở trên mặt, giữ lại lớp nước lỏng xanh thẫm phía dưới.",
+      "hostAction": "TomHưng tạm rời khung để toàn bộ màn hình hiển thị mặt cắt đại dương rõ ràng.",
+      "hostPresence": "offscreen",
+      "cameraIntent": "Cận cảnh mặt cắt 2 lớp băng/nước và mũi tên giữ nhiệt.",
+      "compositionFamily": "scientific-cutaway",
+      "transitionMotivation": "Lặn xuống sâu hơn tới đáy biển nơi sinh vật vẫn tồn tại không cần nắng.",
+      "expectedViewerTakeaway": "Lớp băng trên bề mặt giúp cách nhiệt và làm chậm quá trình mất nhiệt dưới đáy biển.",
+      "sourceReference": "NSIDC Sea Ice Thermodynamics",
+      "requiredVisualKinds": [
+        "ocean-cutaway"
+      ]
+    },
+    {
+      "beatId": "d2_b6_hydrothermal",
+      "shotId": "s06_vents_chemo",
+      "narration": "Dưới đáy biển sâu, vi khuẩn quanh miệng phun thủy nhiệt vẫn sống nhờ phản ứng hóa học khoáng chất, không cần tới ánh nắng.",
+      "scientificClaim": "Hệ sinh thái miệng phun thủy nhiệt dựa vào hóa tổng hợp từ phản ứng hóa học khoáng chất, độc lập với quang hợp.",
+      "viewerQuestion": "Không có ánh nắng thì sự sống dưới đáy biển lấy năng lượng từ đâu?",
+      "visualEvidence": "Ống khói miệng phun thủy nhiệt phun luồng khoáng nóng cùng cụm vi khuẩn hóa tổng hợp xung quanh.",
+      "subject": "vent-diagram",
+      "subjectAction": "Luồng khoáng nóng bốc lên từ miệng phun thủy nhiệt nuôi dưỡng vi khuẩn hóa tổng hợp.",
+      "hostAction": "TomHưng cầm kính lúp góc dưới trái quan sát hệ sinh thái hóa tổng hợp.",
+      "hostPresence": "secondary",
+      "cameraIntent": "Zoom cận cảnh miệng phun đáy biển sâu và quần thể vi sinh.",
+      "compositionFamily": "macro-insert",
+      "transitionMotivation": "Trở lại mặt đất khép lại câu hỏi ban đầu về ánh sáng đến từ quá khứ.",
+      "expectedViewerTakeaway": "Quần thể đáy biển sống nhờ hóa tổng hợp khoáng chất, không phụ thuộc ánh nắng.",
+      "sourceReference": "NOAA Ocean Exploration Hydrothermal Vents",
+      "requiredVisualKinds": [
+        "hydrothermal-vent"
+      ]
+    },
+    {
+      "beatId": "d2_b7_payoff",
+      "shotId": "s07_cosmic_payoff",
+      "narration": "Còn trên mặt đất, mọi tia nắng ấm áp và ánh trăng ta nhìn thấy đều là tín hiệu đến từ quá khứ hơn 8 phút 20 giây trước!",
+      "scientificClaim": "Mọi tia nắng hay ánh trăng nhìn thấy từ Trái Đất đều truyền tới từ hơn 8 phút 20 giây trước.",
+      "viewerQuestion": "Bài học cốt lõi cho câu hỏi mở đầu về ánh sáng Mặt Trời là gì?",
+      "visualEvidence": "Mặt Trời chiếu dòng photon sáng qua Trái Đất và Mặt Trăng khép lại vòng kết nối 8:20 cùng TomHưng.",
+      "subject": "payoff-sun",
+      "subjectAction": "Mặt Trời rực sáng truyền luồng ánh sáng tới Trái Đất và Mặt Trăng.",
+      "hostAction": "TomHưng vẫy tay brand-signature chốt trọn vẹn câu trả lời.",
+      "hostPresence": "secondary",
+      "cameraIntent": "Lùi nhẹ mở toàn cảnh bộ ba Mặt Trời – Photon – Trái Đất & Mặt Trăng.",
+      "compositionFamily": "character-reaction-closeup",
+      "transitionMotivation": "Khép lại video với thông điệp thị giác trọn vẹn.",
+      "expectedViewerTakeaway": "Mọi tia nắng ta đang ngắm đều là tín hiệu vượt qua 1 AU từ hơn 8 phút trước.",
+      "sourceReference": "NASA Sun-Earth Connection",
+      "requiredVisualKinds": [
+        "sun",
+        "photon-stream",
+        "earth",
+        "moon"
+      ]
+    }
+  ]
+}

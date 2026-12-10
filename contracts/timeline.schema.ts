@@ -7,6 +7,7 @@ import {
   TimingSourceSchema,
 } from './audio.schema.ts';
 import { MotionSceneSpecSchema, MotionTimelineSpecSchema } from './motion.schema.ts';
+import { ProductionVisibilityPolicySchema } from './visibility.ts';
 import {
   CameraPresetSchema,
   CaptionModeSchema,
@@ -124,6 +125,7 @@ export const CompiledTimelineSchema = z
     qualityProfile: QualityProfileSchema.optional(),
     showProgressBar: z.boolean().optional(),
     showTitleBanner: z.boolean().optional(),
+    visibilityPolicy: ProductionVisibilityPolicySchema.optional(),
     motionTimeline: MotionTimelineSpecSchema.optional(),
     shots: z.array(CompiledShotSchema).min(1),
     voSpans: z.array(VoSpanSchema),

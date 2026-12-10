@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "1.0",
+  "briefId": "cosmic-d1-earth-marble",
+  "centralQuestion": "Nếu Trái Đất thu nhỏ thành viên bi 1,6 cm, Mặt Trời sẽ lớn bằng cỡ nào và cách bao xa?",
+  "beats": [
+    {
+      "beatId": "d1_b1_marble_hook",
+      "shotId": "s01_marble_hook",
+      "narration": "Nếu Trái Đất rộng 12.742 km thu nhỏ thành viên bi 1,6 cm, Mặt Trời sẽ lớn cỡ nào?",
+      "scientificClaim": "Trái Đất có đường kính trung bình ~12.742 km, quy đổi giả định thành viên bi 1,6 cm.",
+      "viewerQuestion": "Đặt Trái Đất vào lòng bàn tay như một viên bi thì Mặt Trời lớn tới mức nào?",
+      "visualEvidence": "TomHưng nâng viên bi thủy tinh xanh chuyển hóa trực quan thành Trái Đất.",
+      "subject": "earth-marble",
+      "subjectAction": "Viên bi 1,6 cm xoay nhẹ và chuyển sắc sang hình hài Trái Đất.",
+      "hostAction": "TomHưng cầm và nâng viên bi lên ngang tầm mắt.",
+      "hostPresence": "secondary",
+      "cameraIntent": "Đẩy nhẹ vào viên bi để khóa điểm quy chiếu 1,6 cm.",
+      "compositionFamily": "character-led-opening",
+      "transitionMotivation": "Viên bi nhỏ dẫn sang phép đo đường kính gấp 109 lần.",
+      "expectedViewerTakeaway": "Trái Đất 12.742 km được quy đổi thành viên bi 1,6 cm.",
+      "sourceReference": "NASA Earth Fact Sheet (https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html)",
+      "requiredVisualKinds": [
+        "marble"
+      ]
+    },
+    {
+      "beatId": "d1_b2_scale_109x",
+      "shotId": "s02_ratio_109x",
+      "narration": "Đường kính Mặt Trời đạt khoảng 1,4 triệu km, tức lớn gấp 109 lần Trái Đất.",
+      "scientificClaim": "Đường kính Mặt Trời ~1.391.400 km, gấp ~109 lần đường kính Trái Đất.",
+      "viewerQuestion": "Chênh lệch kích thước giữa Mặt Trời và Trái Đất đo bằng tỉ lệ tuyến tính ra sao?",
+      "visualEvidence": "Thước đo 109x đặt giữa Trái Đất và Mặt Trời cùng bộ đếm 1 -> 109x.",
+      "subject": "scale-ruler-109",
+      "subjectAction": "Thước đo 109x kết nối hai thiên thể kèm bộ đếm tăng tới 109x.",
+      "hostAction": "TomHưng chỉ thước đo và đối chiếu hai hành tinh.",
+      "hostPresence": "secondary",
+      "cameraIntent": "Khung rộng cố định giúp đọc rõ thước đo và bộ đếm.",
+      "compositionFamily": "extreme-scale-comparison",
+      "transitionMotivation": "Từ tỉ lệ 109x phóng mở đúng kích thước thật bên cạnh con người.",
+      "expectedViewerTakeaway": "Mặt Trời có đường kính gấp 109 lần Trái Đất.",
+      "sourceReference": "NASA Sun Fact Sheet (https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html)",
+      "requiredVisualKinds": [
+        "earth",
+        "sun",
+        "scale-ruler"
+      ]
+    },
+    {
+      "beatId": "d1_b3_human_height",
+      "shotId": "s03_human_height_reveal",
+      "narration": "Nhân lên 109 lần, Mặt Trời sẽ là quả cầu cao 1,74 m — cao ngang một người trưởng thành.",
+      "scientificClaim": "1,6 cm x 109 ≈ 1,74 m, xấp xỉ chiều cao người trưởng thành (~1,70 m).",
+      "viewerQuestion": "Quả cầu 1,74 m đặt cạnh người thật trông khổng lồ ra sao so với viên bi 1,6 cm?",
+      "visualEvidence": "Hình người 1,70 m gắn nhãn gọn đứng cạnh quả cầu Mặt Trời 1,74 m và viên bi 1,6 cm.",
+      "subject": "sun-true-scale",
+      "subjectAction": "Quả cầu Mặt Trời 1,74 m hiện cạnh bóng người 1,70 m và viên bi 1,6 cm.",
+      "hostAction": "TomHưng đứng gọn bên dưới góc trái quan sát quả cầu khổng lồ.",
+      "hostPresence": "secondary",
+      "cameraIntent": "Lùi máy nhẹ để bao trọn cả người, quả cầu 1,74 m và viên bi.",
+      "compositionFamily": "side-by-side-comparison",
+      "transitionMotivation": "Sau khi thấy kích thước, lùi máy xa hơn nữa để lộ khoảng cách 188 m.",
+      "expectedViewerTakeaway": "Mặt Trời tỉ lệ bằng quả cầu cao 1,74 m — ngang người trưởng thành.",
+      "sourceReference": "NASA Sun & Earth Fact Sheets (NSIDC/NSSDC)",
+      "requiredVisualKinds": [
+        "human-silhouette",
+        "sun",
+        "marble"
+      ]
+    },
+    {
+      "beatId": "d1_b4_distance_payoff",
+      "shotId": "s04_cosmic_payoff",
+      "narration": "Và theo đúng tỉ lệ đó, viên bi Trái Đất phải đứng cách quả cầu Mặt Trời gần 190 mét!",
+      "scientificClaim": "Khoảng cách 1 AU theo tỉ lệ thu nhỏ 1,6 cm : 12.742 km tương ứng ~188 mét.",
+      "viewerQuestion": "Nếu giữ đúng tỉ lệ đó thì viên bi Trái Đất phải nằm cách quả cầu Mặt Trời bao xa?",
+      "visualEvidence": "Thước đo khoảng cách nối Mặt Trời 1,74 m tới viên bi 1,6 cm với camera pullback.",
+      "subject": "distance-track-188m",
+      "subjectAction": "Camera kéo lùi dần hé lộ đường đo ≈ 188 m giữa Mặt Trời 1,74 m và viên bi 1,6 cm.",
+      "hostAction": "TomHưng đứng bên dưới đường đo vẫy tay chốt trọn vẹn phép quy đổi.",
+      "hostPresence": "secondary",
+      "cameraIntent": "Camera pullback từ zoom 0.94 xuống 0.62 mở rộng không gian khoảng cách.",
+      "compositionFamily": "journey-follow-path",
+      "transitionMotivation": "Kết thúc trọn vẹn câu hỏi kích thước và khoảng cách từ hook.",
+      "expectedViewerTakeaway": "Viên bi Trái Đất đứng cách quả cầu Mặt Trời cao ngang người gần 188 m.",
+      "sourceReference": "NASA Planetary Fact Sheet (1 AU ≈ 149,6 triệu km)",
+      "requiredVisualKinds": [
+        "distance-track",
+        "sun",
+        "marble"
+      ]
+    }
+  ]
+}

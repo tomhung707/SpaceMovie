@@ -1,0 +1,731 @@
+{
+  "schemaVersion": "2.0",
+  "briefId": "cosmic-d1-earth-marble",
+  "timingSource": "aligned-vo",
+  "utterances": [
+    {
+      "shotId": "s01_marble_hook",
+      "text": "Nếu Trái Đất rộng mười hai nghìn bảy trăm bốn hai ki-lô-mét thu nhỏ thành viên bi một phẩy sáu xăng-ti-mét, Mặt Trời sẽ lớn cỡ nào?",
+      "normalizedText": "Nếu Trái Đất rộng mười hai nghìn bảy trăm bốn hai ki-lô-mét thu nhỏ thành viên bi một phẩy sáu xăng-ti-mét, Mặt Trời sẽ lớn cỡ nào?",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "speed": 1,
+      "pronunciationMap": {
+        "mm": "mi li mét",
+        "cm": "xen ti mét",
+        "m": "mét",
+        "km": "ki lô mét",
+        "m/s": "mét trên giây",
+        "km/s": "ki lô mét trên giây",
+        "km/h": "ki lô mét trên giờ",
+        "m²": "mét vuông",
+        "m³": "mét khối",
+        "°C": "độ xê",
+        "°F": "độ ép",
+        "%": "phần trăm",
+        "×": "lần",
+        "CO2": "xê ô hai",
+        "CO₂": "xê ô hai",
+        "AU": "đơn vị thiên văn",
+        "NASA": "Na-sa",
+        "NOAA": "Nô-a",
+        "LIGO": "Lai-gô",
+        "ISS": "Trạm Vũ trụ Quốc tế",
+        "ESA": "ê ét a",
+        "NSIDC": "en ét i đê xê",
+        "tỉ lệ": "tỉ lệ",
+        "tỷ lệ": "tỉ lệ",
+        "chân trời sự kiện": "chân trời sự kiện",
+        "lực thủy triều": "lực thủy triều",
+        "Roche": "Rô-sơ",
+        "spaghettification": "sự kéo giãn do lực thủy triều"
+      },
+      "model": "vieneu-v3-turbo",
+      "paramsHash": "dd5eb1b056ab5d54ac3cc3fb9bca6979eda0c75cb8f21dd302cb77d0d4f5776f",
+      "audioPath": "audio/vo/c14befa656f949bf8dde8c0d34f356dcae8914c7f56e1d48ea54ec588855ecc8.wav",
+      "durationMs": 6760,
+      "sampleRate": 48000,
+      "timingSource": "aligned-vo",
+      "captions": [
+        {
+          "text": " Nếu Trái",
+          "startMs": 0,
+          "endMs": 280,
+          "timestampMs": 0,
+          "confidence": 0.034228898817673326
+        },
+        {
+          "text": " Đất",
+          "startMs": 280,
+          "endMs": 420,
+          "timestampMs": 280,
+          "confidence": 0.6542090475559235
+        },
+        {
+          "text": " rộng",
+          "startMs": 460,
+          "endMs": 660,
+          "timestampMs": 460,
+          "confidence": 0.41808144748210907
+        },
+        {
+          "text": " mười hai",
+          "startMs": 660,
+          "endMs": 940,
+          "timestampMs": 660,
+          "confidence": 0.03702149773016572
+        },
+        {
+          "text": " nghìn",
+          "startMs": 940,
+          "endMs": 1140,
+          "timestampMs": 940,
+          "confidence": 0.5149822682142258
+        },
+        {
+          "text": " bảy",
+          "startMs": 1140,
+          "endMs": 1400,
+          "timestampMs": 1140,
+          "confidence": 0.30751297591875
+        },
+        {
+          "text": " trăm bốn",
+          "startMs": 1400,
+          "endMs": 1760,
+          "timestampMs": 1400,
+          "confidence": 0.005844291388560426
+        },
+        {
+          "text": " hai",
+          "startMs": 1760,
+          "endMs": 1980,
+          "timestampMs": 1760,
+          "confidence": 0.7012428641319275
+        },
+        {
+          "text": " ki-lô-mét",
+          "startMs": 1980,
+          "endMs": 2460,
+          "timestampMs": 1980,
+          "confidence": 0.23191799812290506
+        },
+        {
+          "text": " thu",
+          "startMs": 2460,
+          "endMs": 2720,
+          "timestampMs": 2460,
+          "confidence": 0.29719512288769084
+        },
+        {
+          "text": " nhỏ",
+          "startMs": 2720,
+          "endMs": 2960,
+          "timestampMs": 2720,
+          "confidence": 0.9303911030292511
+        },
+        {
+          "text": " thành",
+          "startMs": 2960,
+          "endMs": 3240,
+          "timestampMs": 2960,
+          "confidence": 0.24080540612339973
+        },
+        {
+          "text": " viên",
+          "startMs": 3240,
+          "endMs": 3440,
+          "timestampMs": 3240,
+          "confidence": 0.97672238945961
+        },
+        {
+          "text": " bi một",
+          "startMs": 3440,
+          "endMs": 3860,
+          "timestampMs": 3440,
+          "confidence": 0.044668667018413544
+        },
+        {
+          "text": " phẩy",
+          "startMs": 3860,
+          "endMs": 4020,
+          "timestampMs": 3860,
+          "confidence": 0.5369792530934016
+        },
+        {
+          "text": " sáu",
+          "startMs": 4020,
+          "endMs": 4320,
+          "timestampMs": 4020,
+          "confidence": 0.560607281823953
+        },
+        {
+          "text": " xăng-ti-mét,",
+          "startMs": 4320,
+          "endMs": 4920,
+          "timestampMs": 4320,
+          "confidence": 0.4054077408315303
+        },
+        {
+          "text": " Mặt",
+          "startMs": 5440,
+          "endMs": 5500,
+          "timestampMs": 5440,
+          "confidence": 0.28943436592817307
+        },
+        {
+          "text": " Trời",
+          "startMs": 5500,
+          "endMs": 5720,
+          "timestampMs": 5500,
+          "confidence": 0.41410287003964186
+        },
+        {
+          "text": " sẽ lớn",
+          "startMs": 5720,
+          "endMs": 6140,
+          "timestampMs": 5720,
+          "confidence": 0.03996629640460014
+        },
+        {
+          "text": " cỡ",
+          "startMs": 6140,
+          "endMs": 6280,
+          "timestampMs": 6140,
+          "confidence": 0.4398064762353897
+        },
+        {
+          "text": " nào?",
+          "startMs": 6280,
+          "endMs": 6580,
+          "timestampMs": 6280,
+          "confidence": 0.536077618598938
+        }
+      ]
+    },
+    {
+      "shotId": "s02_ratio_109x",
+      "text": "Đường kính Mặt Trời đạt khoảng một phẩy bốn triệu ki-lô-mét, tức lớn gấp một trăm linh chín lần Trái Đất.",
+      "normalizedText": "Đường kính Mặt Trời đạt khoảng một phẩy bốn triệu ki-lô-mét, tức lớn gấp một trăm linh chín lần Trái Đất.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "speed": 1,
+      "pronunciationMap": {
+        "mm": "mi li mét",
+        "cm": "xen ti mét",
+        "m": "mét",
+        "km": "ki lô mét",
+        "m/s": "mét trên giây",
+        "km/s": "ki lô mét trên giây",
+        "km/h": "ki lô mét trên giờ",
+        "m²": "mét vuông",
+        "m³": "mét khối",
+        "°C": "độ xê",
+        "°F": "độ ép",
+        "%": "phần trăm",
+        "×": "lần",
+        "CO2": "xê ô hai",
+        "CO₂": "xê ô hai",
+        "AU": "đơn vị thiên văn",
+        "NASA": "Na-sa",
+        "NOAA": "Nô-a",
+        "LIGO": "Lai-gô",
+        "ISS": "Trạm Vũ trụ Quốc tế",
+        "ESA": "ê ét a",
+        "NSIDC": "en ét i đê xê",
+        "tỉ lệ": "tỉ lệ",
+        "tỷ lệ": "tỉ lệ",
+        "chân trời sự kiện": "chân trời sự kiện",
+        "lực thủy triều": "lực thủy triều",
+        "Roche": "Rô-sơ",
+        "spaghettification": "sự kéo giãn do lực thủy triều"
+      },
+      "model": "vieneu-v3-turbo",
+      "paramsHash": "96f474d5116903692d7ee0a36d9b98b955aca02c060cfa4cb4da7b3939fe88d8",
+      "audioPath": "audio/vo/e5b2ca3e0472167de48520d0ba95cde9a9b7edda4be8f4023195d40d71db775a.wav",
+      "durationMs": 5560,
+      "sampleRate": 48000,
+      "timingSource": "aligned-vo",
+      "captions": [
+        {
+          "text": " Đường",
+          "startMs": 100,
+          "endMs": 200,
+          "timestampMs": 100,
+          "confidence": 0.24895630776882172
+        },
+        {
+          "text": " kính",
+          "startMs": 200,
+          "endMs": 420,
+          "timestampMs": 200,
+          "confidence": 0.7061578929424286
+        },
+        {
+          "text": " Mặt",
+          "startMs": 420,
+          "endMs": 580,
+          "timestampMs": 420,
+          "confidence": 0.28932515159249306
+        },
+        {
+          "text": " Trời",
+          "startMs": 640,
+          "endMs": 800,
+          "timestampMs": 640,
+          "confidence": 0.5230214893817902
+        },
+        {
+          "text": " đạt khoảng",
+          "startMs": 800,
+          "endMs": 1240,
+          "timestampMs": 800,
+          "confidence": 0.13373180106282234
+        },
+        {
+          "text": " một phẩy",
+          "startMs": 1240,
+          "endMs": 1660,
+          "timestampMs": 1240,
+          "confidence": 0.07276631891727448
+        },
+        {
+          "text": " bốn",
+          "startMs": 1660,
+          "endMs": 1820,
+          "timestampMs": 1660,
+          "confidence": 0.49390725791454315
+        },
+        {
+          "text": " triệu ki-lô-mét,",
+          "startMs": 1820,
+          "endMs": 2180,
+          "timestampMs": 1820,
+          "confidence": 0.08311063971905241
+        },
+        {
+          "text": " tức lớn",
+          "startMs": 2960,
+          "endMs": 3300,
+          "timestampMs": 2960,
+          "confidence": 0.13953785289777443
+        },
+        {
+          "text": " gấp",
+          "startMs": 3300,
+          "endMs": 3500,
+          "timestampMs": 3300,
+          "confidence": 0.7741325199604034
+        },
+        {
+          "text": " một trăm",
+          "startMs": 3640,
+          "endMs": 4000,
+          "timestampMs": 3640,
+          "confidence": 0.012038586661219597
+        },
+        {
+          "text": " linh",
+          "startMs": 4000,
+          "endMs": 4120,
+          "timestampMs": 4000,
+          "confidence": 0.8734789490699768
+        },
+        {
+          "text": " chín",
+          "startMs": 4120,
+          "endMs": 4420,
+          "timestampMs": 4120,
+          "confidence": 0.5289232581853867
+        },
+        {
+          "text": " lần",
+          "startMs": 4420,
+          "endMs": 4760,
+          "timestampMs": 4420,
+          "confidence": 0.7511423826217651
+        },
+        {
+          "text": " Trái",
+          "startMs": 4760,
+          "endMs": 5040,
+          "timestampMs": 4760,
+          "confidence": 0.3345563872717321
+        },
+        {
+          "text": " Đất.",
+          "startMs": 5040,
+          "endMs": 5220,
+          "timestampMs": 5040,
+          "confidence": 0.8054458200931549
+        }
+      ]
+    },
+    {
+      "shotId": "s03_human_height_reveal",
+      "text": "Nhân lên một trăm linh chín lần, Mặt Trời sẽ là quả cầu cao một phẩy bảy bốn mét — cao ngang một người trưởng thành.",
+      "normalizedText": "Nhân lên một trăm linh chín lần, Mặt Trời sẽ là quả cầu cao một phẩy bảy bốn mét — cao ngang một người trưởng thành.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "speed": 1,
+      "pronunciationMap": {
+        "mm": "mi li mét",
+        "cm": "xen ti mét",
+        "m": "mét",
+        "km": "ki lô mét",
+        "m/s": "mét trên giây",
+        "km/s": "ki lô mét trên giây",
+        "km/h": "ki lô mét trên giờ",
+        "m²": "mét vuông",
+        "m³": "mét khối",
+        "°C": "độ xê",
+        "°F": "độ ép",
+        "%": "phần trăm",
+        "×": "lần",
+        "CO2": "xê ô hai",
+        "CO₂": "xê ô hai",
+        "AU": "đơn vị thiên văn",
+        "NASA": "Na-sa",
+        "NOAA": "Nô-a",
+        "LIGO": "Lai-gô",
+        "ISS": "Trạm Vũ trụ Quốc tế",
+        "ESA": "ê ét a",
+        "NSIDC": "en ét i đê xê",
+        "tỉ lệ": "tỉ lệ",
+        "tỷ lệ": "tỉ lệ",
+        "chân trời sự kiện": "chân trời sự kiện",
+        "lực thủy triều": "lực thủy triều",
+        "Roche": "Rô-sơ",
+        "spaghettification": "sự kéo giãn do lực thủy triều"
+      },
+      "model": "vieneu-v3-turbo",
+      "paramsHash": "72fffa47ccdb6cc8a7017f85ed41805326dfcdcc6cdf01fad0a9036ae09922e2",
+      "audioPath": "audio/vo/e6f46305d5cdad5be35b3d323adfb48613b797bd7a8e6908b7336f9448c3a223.wav",
+      "durationMs": 6055,
+      "sampleRate": 48000,
+      "timingSource": "aligned-vo",
+      "captions": [
+        {
+          "text": " Nhân lên",
+          "startMs": 60,
+          "endMs": 360,
+          "timestampMs": 60,
+          "confidence": 0.06676276586949825
+        },
+        {
+          "text": " một",
+          "startMs": 360,
+          "endMs": 600,
+          "timestampMs": 360,
+          "confidence": 0.22067618370056152
+        },
+        {
+          "text": " trăm linh",
+          "startMs": 700,
+          "endMs": 1000,
+          "timestampMs": 700,
+          "confidence": 0.013110954881994985
+        },
+        {
+          "text": " chín",
+          "startMs": 1100,
+          "endMs": 1240,
+          "timestampMs": 1100,
+          "confidence": 0.47852829098701477
+        },
+        {
+          "text": " lần,",
+          "startMs": 1240,
+          "endMs": 1880,
+          "timestampMs": 1240,
+          "confidence": 0.7025594115257263
+        },
+        {
+          "text": " Mặt",
+          "startMs": 1880,
+          "endMs": 2000,
+          "timestampMs": 1880,
+          "confidence": 0.37700227089226246
+        },
+        {
+          "text": " Trời",
+          "startMs": 2040,
+          "endMs": 2200,
+          "timestampMs": 2040,
+          "confidence": 0.4842743813060224
+        },
+        {
+          "text": " sẽ",
+          "startMs": 2200,
+          "endMs": 2400,
+          "timestampMs": 2200,
+          "confidence": 0.9315720796585083
+        },
+        {
+          "text": " là",
+          "startMs": 2400,
+          "endMs": 2520,
+          "timestampMs": 2400,
+          "confidence": 0.9157527089118958
+        },
+        {
+          "text": " quả",
+          "startMs": 2520,
+          "endMs": 2720,
+          "timestampMs": 2520,
+          "confidence": 0.558176577091217
+        },
+        {
+          "text": " cầu",
+          "startMs": 2720,
+          "endMs": 2920,
+          "timestampMs": 2720,
+          "confidence": 0.8352510333061218
+        },
+        {
+          "text": " cao",
+          "startMs": 2920,
+          "endMs": 3200,
+          "timestampMs": 2920,
+          "confidence": 0.976304680109024
+        },
+        {
+          "text": " một",
+          "startMs": 3200,
+          "endMs": 3300,
+          "timestampMs": 3200,
+          "confidence": 0.2609005272388458
+        },
+        {
+          "text": " phẩy",
+          "startMs": 3300,
+          "endMs": 3580,
+          "timestampMs": 3300,
+          "confidence": 0.5391702602307001
+        },
+        {
+          "text": " bảy",
+          "startMs": 3580,
+          "endMs": 3840,
+          "timestampMs": 3580,
+          "confidence": 0.5215812772512436
+        },
+        {
+          "text": " bốn mét —",
+          "startMs": 3860,
+          "endMs": 4140,
+          "timestampMs": 3860,
+          "confidence": 0.0017136759124696255
+        },
+        {
+          "text": " cao",
+          "startMs": 4740,
+          "endMs": 4900,
+          "timestampMs": 4740,
+          "confidence": 0.5140080377459526
+        },
+        {
+          "text": " ngang",
+          "startMs": 4900,
+          "endMs": 5020,
+          "timestampMs": 4900,
+          "confidence": 0.6538489907979965
+        },
+        {
+          "text": " một",
+          "startMs": 5020,
+          "endMs": 5240,
+          "timestampMs": 5020,
+          "confidence": 0.9865530133247375
+        },
+        {
+          "text": " người",
+          "startMs": 5260,
+          "endMs": 5360,
+          "timestampMs": 5260,
+          "confidence": 0.6125139594078064
+        },
+        {
+          "text": " trưởng thành.",
+          "startMs": 5360,
+          "endMs": 5860,
+          "timestampMs": 5360,
+          "confidence": 0.05556431722288835
+        }
+      ]
+    },
+    {
+      "shotId": "s04_cosmic_payoff",
+      "text": "Và theo đúng tỉ lệ đó, viên bi Trái Đất phải đứng cách quả cầu Mặt Trời gần một trăm chín mươi mét!",
+      "normalizedText": "Và theo đúng tỉ lệ đó, viên bi Trái Đất phải đứng cách quả cầu Mặt Trời gần một trăm chín mươi mét!",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "speed": 1,
+      "pronunciationMap": {
+        "mm": "mi li mét",
+        "cm": "xen ti mét",
+        "m": "mét",
+        "km": "ki lô mét",
+        "m/s": "mét trên giây",
+        "km/s": "ki lô mét trên giây",
+        "km/h": "ki lô mét trên giờ",
+        "m²": "mét vuông",
+        "m³": "mét khối",
+        "°C": "độ xê",
+        "°F": "độ ép",
+        "%": "phần trăm",
+        "×": "lần",
+        "CO2": "xê ô hai",
+        "CO₂": "xê ô hai",
+        "AU": "đơn vị thiên văn",
+        "NASA": "Na-sa",
+        "NOAA": "Nô-a",
+        "LIGO": "Lai-gô",
+        "ISS": "Trạm Vũ trụ Quốc tế",
+        "ESA": "ê ét a",
+        "NSIDC": "en ét i đê xê",
+        "tỉ lệ": "tỉ lệ",
+        "tỷ lệ": "tỉ lệ",
+        "chân trời sự kiện": "chân trời sự kiện",
+        "lực thủy triều": "lực thủy triều",
+        "Roche": "Rô-sơ",
+        "spaghettification": "sự kéo giãn do lực thủy triều"
+      },
+      "model": "vieneu-v3-turbo",
+      "paramsHash": "10c6f68477e1f942511131e87424597cf12c3744664e101c904e535c549d74e8",
+      "audioPath": "audio/vo/4466eaa8307c0022e88701cd05130dca6a6493fcd9c8cc8521eed14d5d844699.wav",
+      "durationMs": 5160,
+      "sampleRate": 48000,
+      "timingSource": "aligned-vo",
+      "captions": [
+        {
+          "text": " Và theo",
+          "startMs": 40,
+          "endMs": 340,
+          "timestampMs": 40,
+          "confidence": 0.04611276835203171
+        },
+        {
+          "text": " đúng",
+          "startMs": 340,
+          "endMs": 540,
+          "timestampMs": 340,
+          "confidence": 0.8024713695049286
+        },
+        {
+          "text": " tỉ lệ",
+          "startMs": 540,
+          "endMs": 920,
+          "timestampMs": 540,
+          "confidence": 0.009449642025477564
+        },
+        {
+          "text": " đó,",
+          "startMs": 920,
+          "endMs": 1780,
+          "timestampMs": 920,
+          "confidence": 0.7174502611160278
+        },
+        {
+          "text": " viên",
+          "startMs": 1820,
+          "endMs": 1880,
+          "timestampMs": 1820,
+          "confidence": 0.5005944184958935
+        },
+        {
+          "text": " bi Trái",
+          "startMs": 1880,
+          "endMs": 2280,
+          "timestampMs": 1880,
+          "confidence": 0.02099354937672615
+        },
+        {
+          "text": " Đất",
+          "startMs": 2280,
+          "endMs": 2420,
+          "timestampMs": 2280,
+          "confidence": 0.5000943727791309
+        },
+        {
+          "text": " phải",
+          "startMs": 2460,
+          "endMs": 2560,
+          "timestampMs": 2460,
+          "confidence": 0.9696465134620667
+        },
+        {
+          "text": " đứng",
+          "startMs": 2560,
+          "endMs": 2740,
+          "timestampMs": 2560,
+          "confidence": 0.952607125043869
+        },
+        {
+          "text": " cách",
+          "startMs": 2740,
+          "endMs": 2900,
+          "timestampMs": 2740,
+          "confidence": 0.9404665231704712
+        },
+        {
+          "text": " quả",
+          "startMs": 2900,
+          "endMs": 3160,
+          "timestampMs": 2900,
+          "confidence": 0.7026009559631348
+        },
+        {
+          "text": " cầu",
+          "startMs": 3160,
+          "endMs": 3340,
+          "timestampMs": 3160,
+          "confidence": 0.7459554076194763
+        },
+        {
+          "text": " Mặt",
+          "startMs": 3340,
+          "endMs": 3520,
+          "timestampMs": 3340,
+          "confidence": 0.384574887342751
+        },
+        {
+          "text": " Trời",
+          "startMs": 3580,
+          "endMs": 3720,
+          "timestampMs": 3580,
+          "confidence": 0.539967343211174
+        },
+        {
+          "text": " gần",
+          "startMs": 3720,
+          "endMs": 3960,
+          "timestampMs": 3720,
+          "confidence": 0.7594435214996338
+        },
+        {
+          "text": " một trăm",
+          "startMs": 3960,
+          "endMs": 4260,
+          "timestampMs": 3960,
+          "confidence": 0.00026835096650756896
+        },
+        {
+          "text": " chín",
+          "startMs": 4260,
+          "endMs": 4380,
+          "timestampMs": 4260,
+          "confidence": 0.2039109617471695
+        },
+        {
+          "text": " mươi mét!",
+          "startMs": 4380,
+          "endMs": 4800,
+          "timestampMs": 4380,
+          "confidence": 0.007634420646354556
+        }
+      ]
+    }
+  ],
+  "audioHash": "004be940ee498e9931c36146c41cc7a9d25fe2926d11aa0c9e09128dd17ff5b5"
+}

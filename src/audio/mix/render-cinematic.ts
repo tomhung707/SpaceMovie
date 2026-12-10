@@ -37,10 +37,14 @@ export async function buildAvailableCinematicPlan(timeline: CompiledTimeline, re
   return { ...buildCinematicPlan(timeline, available, publicDir), unavailableVariants };
 }
 
-async function renderFloat(temp: string, destination: string, render: { inputs: string[]; graph: string }) {
+async function renderFloat(
+  temp: string, destination: string, render: { inputs: string[]; graph: string }, stems: Record<string, string> = {},
+) {
   const graphPath = path.join(temp, 'mix.ffgraph');
   await fs.writeFile(graphPath, render.graph);
-  ffmpeg(['-v', 'error', ...render.inputs, '-/filter_complex', graphPath, '-map', '[mix]', '-c:a', 'pcm_f32le', destination], temp);
+  const outputs = Object.entries({ mix: destination, ...stems }).flatMap(([label, filename]) =>
+    ['-map', `[${label}]`, '-c:a', 'pcm_f32le', '-fflags', '+bitexact', filename]);
+  ffmpeg(['-v', 'error', ...render.inputs, '-filter_complex_threads', '1', '-/filter_complex', graphPath, ...outputs], temp);
 }
 
 async function renderStem(clips: MixClip[], totalSamples: number, temp: string, name: string) {
@@ -119,7 +123,12 @@ export async function mixCinematic(input: {
     const envelope = path.join(temp, 'ducking.f32');
     await writeEnvelope(envelope, duckingKeyframes(timeline), plan.samplesPerFrame);
     const premaster = path.join(temp, 'premaster.wav');
-    await renderFloat(temp, premaster, buildDuckedMasterGraph(stems, envelope));
+    const auditStems: Record<string, string> = stemsDir ? {
+      dialogue: path.join(temp, 'voice-stem.wav'),
+      background: path.join(temp, 'background.wav'),
+      sfx: path.join(temp, 'sfx.wav'),
+    } : {};
+    await renderFloat(temp, premaster, buildDuckedMasterGraph(stems, envelope, Boolean(stemsDir)), auditStems);
 
     const master = path.join(temp, 'master.wav');
     const encoded = path.join(temp, video ? 'master.mp4' : 'master.m4a');
@@ -134,10 +143,10 @@ export async function mixCinematic(input: {
     for (let attempt = 1; attempt <= 3; attempt++) {
       const limit = 10**(ceiling / 20);
       const filters = [
-        'aresample=192000', `volume=${gain}dB`, `alimiter=limit=${limit}:level=0:attack=5:release=50:latency=1`,
-        `aresample=${masterSampleRate}`, `apad=whole_len=${plan.totalSamples}`, `atrim=end_sample=${plan.totalSamples}`,
+        'aresample=192000:dither_method=none', `volume=${gain}dB`, `alimiter=limit=${limit}:level=0:attack=5:release=50:latency=1`,
+        `aresample=${masterSampleRate}:dither_method=none`, `apad=whole_len=${plan.totalSamples}`, `atrim=end_sample=${plan.totalSamples}`,
       ];
-      ffmpeg(['-v', 'error', '-y', '-i', premaster, '-af', filters.join(','), '-c:a', 'pcm_s24le', master]);
+      ffmpeg(['-v', 'error', '-y', '-i', premaster, '-af', filters.join(','), '-c:a', 'pcm_s24le', '-fflags', '+bitexact', master]);
       const encode = video
         ? ['-i', video, '-i', master, '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy']
         : ['-i', master, '-map', '0:a:0'];
@@ -149,7 +158,12 @@ export async function mixCinematic(input: {
       if (qc.pass) {
         if (stemsDir) {
           for (const [i, track] of cinematicTracks.entries()) {
-            await publish(stems[i], path.join(stemsDir, `${track}.wav`));
+            const name = track === 'dialogue' ? 'dialogue-track' : track;
+            await publish(stems[i], path.join(stemsDir, `${name}.wav`));
+          }
+          await publish(stems[cinematicTracks.indexOf('score')], path.join(stemsDir, 'bgm.wav'));
+          for (const [name, filename] of Object.entries(auditStems)) {
+            await publish(filename, path.join(stemsDir, `${name}.wav`));
           }
         }
         if (encodedOutput) await publish(encoded, encodedOutput);

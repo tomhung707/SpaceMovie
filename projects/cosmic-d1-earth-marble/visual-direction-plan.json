@@ -1,0 +1,101 @@
+{
+  "schemaVersion": "1.0",
+  "briefId": "cosmic-d1-earth-marble",
+  "archetype": "scale-comparison",
+  "centralQuestion": "Nếu Trái Đất thu nhỏ thành viên bi 1,6 cm, Mặt Trời sẽ lớn cỡ nào và cách bao xa?",
+  "hookPromise": "TomHưng cầm viên bi 1,6 cm và lật mở quả cầu 1,74 m cách gần 188 m",
+  "closingTakeaway": "Mặt Trời 1,74 m cao ngang người trưởng thành và cách viên bi 1,6 cm tới ~188 m",
+  "beats": [
+    {
+      "beatId": "em_b1_hook",
+      "startFrame": 0,
+      "endFrame": 120,
+      "narrativePurpose": "TomHưng cầm viên bi Trái Đất 1,6 cm",
+      "scienceClaimIds": [
+        "CL-EM-01"
+      ],
+      "expectedTakeaway": "Trái Đất quy đổi thành viên bi 1,6 cm",
+      "heroObject": "earth-marble",
+      "focalTarget": "earth-marble",
+      "compositionFamily": "character-led-opening",
+      "characterId": "tomhung-cosmic-v1",
+      "facing": "three-quarter-right",
+      "emotion": "curious",
+      "motion": "hold-object",
+      "gestureTarget": "earth-marble",
+      "cameraAction": "gentle push-in on marble & TomHưng",
+      "transitionIntent": "cut",
+      "colorAndLighting": "discovery",
+      "emphasisWord": "viên",
+      "expectedVisualPayoff": "Viên bi hóa Trái Đất ngay cạnh TomHưng"
+    },
+    {
+      "beatId": "em_b2_ratio",
+      "startFrame": 0,
+      "endFrame": 120,
+      "narrativePurpose": "Thước đo 109x đường kính giữa Trái Đất và Mặt Trời",
+      "scienceClaimIds": [
+        "CL-EM-02"
+      ],
+      "expectedTakeaway": "Hệ số đường kính 109 lần",
+      "heroObject": "scale-ruler-109",
+      "focalTarget": "sun-giant",
+      "compositionFamily": "extreme-scale-comparison",
+      "characterId": "tomhung-cosmic-v1",
+      "facing": "three-quarter-right",
+      "emotion": "explaining",
+      "motion": "point-right",
+      "gestureTarget": "sun-giant",
+      "cameraAction": "steady scale comparison frame",
+      "transitionIntent": "scale-handoff",
+      "colorAndLighting": "light",
+      "emphasisWord": "một",
+      "expectedVisualPayoff": "Thước đo 109x và bộ đếm 109x rõ ràng"
+    },
+    {
+      "beatId": "em_b3_human_reveal",
+      "startFrame": 0,
+      "endFrame": 130,
+      "narrativePurpose": "So sánh người 1,70 m với Mặt Trời 1,74 m và bi 1,6 cm",
+      "scienceClaimIds": [
+        "CL-EM-03"
+      ],
+      "expectedTakeaway": "Quả cầu Mặt Trời 1,74 m cao ngang người",
+      "heroObject": "sun-true-scale",
+      "focalTarget": "sun-true-scale",
+      "compositionFamily": "side-by-side-comparison",
+      "characterId": "tomhung-cosmic-v1",
+      "facing": "front",
+      "emotion": "surprised",
+      "motion": "surprise",
+      "lookAtTarget": "sun-true-scale",
+      "cameraAction": "pull-back framing human 1,70m + Sun 1,74m + marble",
+      "transitionIntent": "camera-zoom",
+      "colorAndLighting": "discovery",
+      "emphasisWord": "trưởng",
+      "expectedVisualPayoff": "Nhãn Người 1,70 m gọn gàng bên quả cầu 1,74 m"
+    },
+    {
+      "beatId": "em_b4_payoff",
+      "startFrame": 0,
+      "endFrame": 130,
+      "narrativePurpose": "Camera pullback dọc đường đo ≈ 188 m nối Mặt Trời 1,74 m và viên bi 1,6 cm",
+      "scienceClaimIds": [
+        "CL-EM-03"
+      ],
+      "expectedTakeaway": "Viên bi đứng cách quả cầu Mặt Trời gần 188 m",
+      "heroObject": "distance-track-188m",
+      "focalTarget": "distance-track-188m",
+      "compositionFamily": "journey-follow-path",
+      "characterId": "tomhung-cosmic-v1",
+      "facing": "front",
+      "emotion": "proud",
+      "motion": "brand-signature",
+      "cameraAction": "pullback across 188 m distance track",
+      "transitionIntent": "match-cut",
+      "colorAndLighting": "mystery",
+      "emphasisWord": "trăm",
+      "expectedVisualPayoff": "Đường đo ≈ 188 m giữa Mặt Trời và viên bi cùng TomHưng"
+    }
+  ]
+}

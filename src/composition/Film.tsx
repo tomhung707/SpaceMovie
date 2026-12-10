@@ -44,8 +44,10 @@ export const Film: React.FC<FilmProps> = ({
   const isCosmic = stylePack.renderer === 'svg-cosmic';
   const isMotion = stylePack.renderer === 'svg-motion';
   const resolvedQuality: QualityProfile = qualityProfile ?? timeline.qualityProfile ?? 'final';
-  const resolvedCaptionMode =
-    timeline.captionMode ?? (timeline.width === 1920 ? 'cinematic' : 'karaoke');
+  const showSubtitles = timeline.visibilityPolicy?.showSubtitles ?? true;
+  const resolvedCaptionMode = showSubtitles
+    ? (timeline.captionMode ?? (timeline.width === 1920 ? 'cinematic' : 'karaoke'))
+    : 'off';
   const showProgressBar = timeline.showProgressBar ?? (!isHd2d && ((!isCosmic && !isMotion) || timeline.width === 1080));
   const showTitleBanner = timeline.showTitleBanner ?? (!isHd2d && !isCosmic && !isMotion);
 
