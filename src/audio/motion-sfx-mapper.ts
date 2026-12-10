@@ -1,4 +1,6 @@
-import type { CharacterSfxEventType, MotionEventMarker, MotionEventType } from '../../contracts/motion.schema.ts';
+import type {
+  CharacterSfxEventType, MotionEventMarker, MotionEventType, MotionSemanticEventCategory,
+} from '../../contracts/motion.schema.ts';
 import type { AudioRegistry } from '../../contracts/registry.schema.ts';
 
 const semanticAssets = {
@@ -9,6 +11,17 @@ const semanticAssets = {
   'portal-transition': 'cinematic-threshold-whoosh',
   'character-reaction': 'reveal-sting',
 } satisfies Record<MotionEventType, string>;
+
+export const MOTION_CATEGORY_SFX = {
+  'camera-travel': 'cosmic-whoosh',
+  'scale-reveal': 'cosmic-scale-ping',
+  'object-transformation': 'cosmic-impact-soft',
+  'space-flyby': 'cosmic-whoosh',
+  'discovery': 'cosmic-pop',
+  'energy-pulse': 'cosmic-pop',
+  'portal': 'cinematic-threshold-whoosh',
+  'physical-interaction': 'object-place',
+} as const satisfies Record<MotionSemanticEventCategory, string>;
 
 export const CHARACTER_SFX = {
   'character-float': { assetId: 'tomhung-float', cooldownMs: 1400 },
@@ -26,6 +39,8 @@ export const CHARACTER_SFX = {
 
 export const CHARACTER_SFX_MIN_GAP_MS = 180;
 export const CHARACTER_SFX_MAX_GAIN = 0.28;
+// The default preview ducking ratio (0.20 / 0.65) puts a single capped cue about 13 dB below unity VO gain.
+const MOTION_SFX_MAX_GAIN = 0.72;
 
 export function characterSfxEventForAsset(assetId: string): CharacterSfxEventType | undefined {
   return (Object.keys(CHARACTER_SFX) as CharacterSfxEventType[]).find((event) => CHARACTER_SFX[event].assetId === assetId);
@@ -56,8 +71,23 @@ export function mapMotionEventMarkersToSfx(
     || b.intensity - a.intensity
     || compareText(a.characterEvent ?? '', b.characterEvent ?? '')
     || compareText(a.sfxAssetId ?? '', b.sfxAssetId ?? '')
-    || (a.pan ?? -2) - (b.pan ?? -2),
+    || (a.pan ?? -2) - (b.pan ?? -2)
+    || compareText(a.motionCategory ?? '', b.motionCategory ?? ''),
   );
+  const candidates = sortedMarkers.map((marker) => {
+    const { type, motionCategory, characterEvent, intensity, sfxAssetId } = marker;
+    const isPortal = motionCategory === 'portal' || (!motionCategory && type === 'portal-transition');
+    const legacyId = characterEvent ? CHARACTER_SFX[characterEvent].assetId : semanticAssets[type];
+    const defaultId = motionCategory ? MOTION_CATEGORY_SFX[motionCategory] : legacyId;
+    const asset = sfxById.get(sfxAssetId ?? '') ?? sfxById.get(defaultId)
+      ?? (isPortal && !characterEvent ? sfxById.get('cosmic-whoosh') : undefined);
+    const assetEvent = asset && characterSfxEventForAsset(asset.id);
+    const characterEvents = new Set([characterEvent, assetEvent].filter((event) => event !== undefined));
+    const isCritical = !characterEvents.size && intensity >= 0.9 && (isPortal || type === 'camera-arrival');
+    return { marker, asset, defaultId, characterEvents, isCritical, isPortal };
+  });
+  const criticalPortals = candidates.filter(({ asset, isCritical, isPortal }) => asset && isCritical && isPortal);
+  let portalIndex = 0;
   const cues: Array<{ type: string; frame: number; volume: number; pan?: number }> = [];
   let lastCueFrame = -Infinity;
   let lastWhooshFrame = -Infinity;
@@ -65,40 +95,43 @@ export function mapMotionEventMarkersToSfx(
   let lastCharacterFrame = -Infinity;
   const lastCharacterEvent = new Map<CharacterSfxEventType, number>();
 
-  for (const { type, characterEvent, frame, intensity, pan, sfxAssetId } of sortedMarkers) {
-    const defaultId = characterEvent ? CHARACTER_SFX[characterEvent].assetId : semanticAssets[type];
-    const asset = sfxById.get(sfxAssetId ?? '') ?? sfxById.get(defaultId)
-      ?? (!characterEvent && type === 'portal-transition' ? sfxById.get('cosmic-whoosh') : undefined);
-    const assetEvent = asset && characterSfxEventForAsset(asset.id);
-    const characterEvents = [...new Set([characterEvent, assetEvent].filter((event) => event !== undefined))];
-    const isCharacter = characterEvents.length > 0;
-    const isCritical = !isCharacter && intensity >= 0.9 && (type === 'camera-arrival' || type === 'portal-transition');
+  for (const { marker, asset, defaultId, characterEvents, isCritical, isPortal } of candidates) {
+    const { type, motionCategory, characterEvent, frame, intensity, pan } = marker;
     if (!isCritical && frame - lastCueFrame < minGapFrames) continue;
     if (!asset) {
-      throw new Error('No registered SFX for motion event "' + (characterEvent ?? type) +
+      throw new Error('No registered SFX for motion event "' + (motionCategory ?? characterEvent ?? type) +
         '" at frame ' + frame + ' (default "' + defaultId + '")');
     }
-    if (isCharacter) {
+    if (characterEvents.size) {
       if (!Number.isFinite(fps) || fps <= 0) throw new Error('Character SFX requires a positive fps');
       if (frame - lastCharacterFrame < Math.ceil(CHARACTER_SFX_MIN_GAP_MS * fps / 1000)) continue;
-      if (characterEvents.some((event) => frame - (lastCharacterEvent.get(event) ?? -Infinity)
+      if ([...characterEvents].some((event) => frame - (lastCharacterEvent.get(event) ?? -Infinity)
         < Math.ceil(CHARACTER_SFX[event].cooldownMs * fps / 1000))) continue;
     }
 
-    const isWhoosh = asset.id === semanticAssets['portal-transition'] || asset.id === 'cosmic-whoosh';
-    const isPop = asset.id === semanticAssets['object-reveal'];
-    if (isWhoosh && frame - lastWhooshFrame < whooshCooldownFrames) continue;
+    const isWhoosh = isPortal || motionCategory === 'camera-travel' || motionCategory === 'space-flyby'
+      || asset.id === semanticAssets['portal-transition'] || asset.id === 'cosmic-whoosh';
+    const isPop = motionCategory === 'energy-pulse' || motionCategory === 'discovery'
+      || asset.id === semanticAssets['object-reveal'];
+    if (isWhoosh) {
+      if (frame - lastWhooshFrame < whooshCooldownFrames) continue;
+      while ((criticalPortals[portalIndex]?.marker.frame ?? Infinity) < frame) portalIndex++;
+      const nextPortal = criticalPortals[portalIndex]?.marker;
+      // Preserve legacy-only ordering. In categorized motion, reserve the sweep for a critical portal.
+      if (!(isCritical && isPortal) && nextPortal && (motionCategory || nextPortal.motionCategory)
+          && nextPortal.frame - frame < whooshCooldownFrames) continue;
+    }
     if (isPop && frame - lastPopFrame < popCooldownFrames) continue;
 
     const gain = type === 'character-reaction' ? 0.65 : 1;
-    const volume = isCharacter
+    const volume = characterEvents.size
       ? Math.min(CHARACTER_SFX_MAX_GAIN, intensity * asset.defaultVolume * 0.75)
-      : Math.max(0.15, Math.min(0.72, intensity * asset.defaultVolume * gain));
+      : Math.max(0.15, Math.min(MOTION_SFX_MAX_GAIN, intensity * asset.defaultVolume * gain));
     cues.push({ type: asset.id, frame, volume, ...(pan !== undefined ? { pan } : {}) });
     lastCueFrame = frame;
     if (isWhoosh) lastWhooshFrame = frame;
     if (isPop) lastPopFrame = frame;
-    if (isCharacter) {
+    if (characterEvents.size) {
       lastCharacterFrame = frame;
       for (const event of characterEvents) lastCharacterEvent.set(event, frame);
     }
