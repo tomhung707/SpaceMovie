@@ -132,8 +132,22 @@ function ObjectDrawing({ object, state, id, fps, opacity = 1, debugRig }: {
   const crossKind = next && next.spec.kind !== spec.kind;
   // The same object ID seeds geometry across all shots and renderer instances.
   const seed = artworkSeed(spec.id);
+  const surfaceRadiusFor = (art: typeof spec, kind = art.kind) => {
+    if (kind !== 'surface-marker' || !art.parentId || art.parentId === art.id) return undefined;
+    const parent = state.objectsMap.get(art.parentId);
+    if (!parent) return undefined;
+    // Centered children find the limb automatically. Authored offsets put the foot of the beacon directly on the body.
+    if (art.orbit || art.tracks?.position?.length || [art.position, art.pivot, art.anchor].some(({ x, y }) => x || y)) return 0;
+    const center = worldToObject(parent.matrix, applyAffine(matrix, { x: 0, y: 0 }));
+    if (Math.hypot(center.x, center.y) > 1e-6) return 0;
+    const angle = (art.metadata?.angleOffsetDeg ?? 0) * Math.PI / 180;
+    const radialStep = applyAffine(matrix, { x: artScale * Math.cos(angle), y: artScale * Math.sin(angle) });
+    const step = worldToObject(parent.matrix, radialStep);
+    return parent.spec.baseRadius / Math.max(1e-6, Math.hypot(step.x - center.x, step.y - center.y));
+  };
   const attrs = {
-    kind: spec.kind, spec, seconds: object.seconds, frame: object.frame, fps, seed,
+    kind: spec.kind, spec, seconds: object.seconds, frame: object.frame, fps, seed, objectMatrix: matrix,
+    surfaceRadius: surfaceRadiusFor(spec),
     emitProgress: object.emitProgress, masses, poseSpace, heldObject, debugRig, target: target ? targetPoint(target, probe?.lookOffset) : undefined,
   };
   const artChanged = next && (next.spec.color !== spec.color || next.spec.secondaryColor !== spec.secondaryColor
@@ -158,14 +172,18 @@ function ObjectDrawing({ object, state, id, fps, opacity = 1, debugRig }: {
     <g transform={svgMatrix(matrix)}>
       <g transform={`scale(${artScale})`}>
         {crossKind
-          ? <MorphArtwork id={id} {...attrs} targetKind={next.spec.kind} targetSpec={next.spec} progress={nextMix} />
+          ? <MorphArtwork id={id} {...attrs} targetKind={next.spec.kind} targetSpec={next.spec} progress={nextMix}
+              targetSurfaceRadius={surfaceRadiusFor(next.spec)} />
           : <>
             <g opacity={artChanged ? 1 - nextMix : undefined}>
-              <MorphArtwork id={id} {...attrs} targetKind={spec.morphTargetKind} progress={object.morphProgress} />
+              <MorphArtwork id={id} {...attrs} targetKind={spec.morphTargetKind} progress={object.morphProgress}
+                targetSurfaceRadius={surfaceRadiusFor(spec, spec.morphTargetKind)} />
             </g>
             {artChanged && <g opacity={nextMix}>
               <MorphArtwork id={`${id}-new`} {...attrs} spec={next.spec} frame={next.frame}
-                targetKind={next.spec.morphTargetKind} progress={next.morphProgress} />
+                seconds={next.seconds} emitProgress={next.emitProgress} surfaceRadius={surfaceRadiusFor(next.spec)}
+                targetKind={next.spec.morphTargetKind} progress={next.morphProgress}
+                targetSurfaceRadius={surfaceRadiusFor(next.spec, next.spec.morphTargetKind)} />
             </g>}
           </>}
       </g>

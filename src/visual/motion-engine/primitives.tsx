@@ -1,6 +1,10 @@
 // ORIGINAL-INTERNAL SVG diagram primitives.
 import React from 'react';
 import type { MotionObjectSpec, MotionVec2 } from '../../../contracts/motion.schema.ts';
+import type { Affine } from './camera.ts';
+import {
+  DistanceTrack, GravityWaveRing, HydrothermalVent, ObserverViewpoint, OceanCutaway, SplitPanel, SurfaceMarker, TangentArrow,
+} from './explanation-primitives.tsx';
 import { clamp, mulberry32, segmentProgress } from './math.ts';
 
 const tau = Math.PI * 2;
@@ -14,6 +18,8 @@ export type PrimitiveProps = {
   target?: MotionVec2;
   masses?: { center: MotionVec2; radius: number }[];
   emitProgress?: number;
+  objectMatrix?: Affine;
+  surfaceRadius?: number;
 };
 
 function PhotonStream({ id, spec, seconds, target, emitProgress = 1 }: PrimitiveProps) {
@@ -25,7 +31,7 @@ function PhotonStream({ id, spec, seconds, target, emitProgress = 1 }: Primitive
     const x = i / 64;
     return `${i ? 'L' : 'M'}${x * length} ${wave(x, phase)}`;
   }).join('');
-  return <g transform={`rotate(${rotation})`}>
+  return <g data-visual-evidence="photon-stream" transform={`rotate(${rotation})`}>
     <defs><linearGradient id={`${id}-wave`}><stop stopColor={primary} stopOpacity=".27" /><stop offset=".48" stopColor={primary} />
       <stop offset="1" stopColor="#C3FFF4" stopOpacity=".55" /></linearGradient></defs>
     <path d={`M0 0H${length}`} fill="none" stroke={primary} strokeOpacity=".27" strokeDasharray="5 12" />
@@ -54,7 +60,7 @@ function GravityGrid({ spec, masses = [] }: PrimitiveProps) {
     }
     return `${x + dx} ${y + dy}`;
   };
-  return <g fill="none" stroke={color} strokeWidth="1" opacity=".54">
+  return <g data-visual-evidence="gravity-grid" fill="none" stroke={color} strokeWidth="1" opacity=".54">
     {Array.from({ length: 30 }, (_, i) => {
       const horizontal = i < 15;
       const line = (i % 15 - 7) * 17;
@@ -108,15 +114,23 @@ const icons = {
   gravity: 'M-70 -37Q-40 -47 -22 -27T22 -27Q43 -45 70 -37M-70 -15Q-40 -23 -20 9T20 9Q44 -21 70 -15M-70 16Q-45 5 -24 31T24 31Q49 7 70 16M-47 -52Q-30 13 -43 55M0 -47v84M47 -52Q30 13 43 55',
 };
 
-export function MotionPrimitive(props: PrimitiveProps & { kind: string }) {
+export function MotionPrimitive(props: PrimitiveProps & { kind: MotionObjectSpec['kind'] }) {
   const { spec, id, seconds, target } = props;
   const color = spec.color ?? '#8BF6D9';
   switch (props.kind) {
+    case 'ocean-cutaway': return <OceanCutaway {...props} />;
+    case 'hydrothermal-vent': return <HydrothermalVent {...props} />;
+    case 'tangent-arrow': return <TangentArrow {...props} />;
+    case 'gravity-wave-ring': return <GravityWaveRing {...props} />;
+    case 'distance-track': return <DistanceTrack {...props} />;
+    case 'observer-viewpoint': return <ObserverViewpoint {...props} />;
+    case 'surface-marker': return <SurfaceMarker {...props} />;
+    case 'split-panel': return <SplitPanel {...props} />;
     case 'photon-stream': return <PhotonStream {...props} />;
     case 'gravity-grid': return <GravityGrid {...props} />;
     case 'particle-field': return <Particles {...props} />;
     case 'orbit-ring':
-      return <g fill="none" stroke={color}>
+      return <g data-visual-evidence="orbit-ring" fill="none" stroke={color}>
         <ellipse rx="100" ry="46" strokeWidth="1.2" opacity=".34" />
         <ellipse rx="100" ry="46" strokeWidth="2.5" strokeDasharray="15 9 2 9" strokeDashoffset={-seconds * 12} opacity=".74" />
       </g>;
@@ -124,11 +138,12 @@ export function MotionPrimitive(props: PrimitiveProps & { kind: string }) {
       const length = (spec.metadata?.rulerLengthPx ?? spec.baseRadius * 2.4) * 100 / spec.baseRadius;
       const ticks = spec.metadata?.rulerTicks ?? 9;
       const label = spec.metadata?.rulerLabel ?? spec.metadata?.scaleLabel;
-      return <g stroke={color} strokeWidth="2.5" fill="none" strokeLinecap="square">
+      return <g data-visual-evidence="scale-ruler" data-ruler-visible="1" stroke={color} strokeWidth="2.5" fill="none" strokeLinecap="square">
         <path d={`M${-length / 2} -18v36m0 -18H${length / 2}m0 -18v36`} />
         {Array.from({ length: ticks - 2 }, (_, i) => <path key={i}
           d={`M${length * ((i + 1) / (ticks - 1) - .5)} 0v${i % 2 ? 12 : 7}`} />)}
-        {label && <text y="43" fill={color} stroke="none" textAnchor="middle" fontFamily={font} fontSize="20">{label}</text>}
+        {label && <text y="43" fill={color} stroke="#071527" strokeWidth="4" strokeLinejoin="round" paintOrder="stroke"
+          textAnchor="middle" fontFamily={font} fontSize="23" fontWeight="650">{label}</text>}
       </g>;
     }
     case 'leader-line': {

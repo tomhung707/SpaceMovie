@@ -2,24 +2,18 @@
 // was informed by lemomo-ai/lemo-opuscar (MIT), demo/flat.js.
 import React, { useId, useState } from 'react';
 import { MotionObjectSpecSchema, type MotionObjectKind, type MotionObjectSpec, type MotionVec2 } from '../../../contracts/motion.schema.ts';
+import { LimbBeacon } from './explanation-primitives.tsx';
 import { GuideProbe, probePoses } from './guide-probe.tsx';
 import { clamp, lerp, mulberry32 } from './math.ts';
 import { activeProbeState } from './scene-graph.ts';
-import { MotionPrimitive } from './primitives.tsx';
+import { MotionPrimitive, type PrimitiveProps } from './primitives.tsx';
 import { HumanSilhouette, TomHungCosmic, TomHungInstrument } from './tomhung-cosmic.tsx';
 import { evaluateTomHungPose, tomHungBodyPoint, TOMHUNG_PROP_KINDS, type TomHungPoseInput } from './tomhung-rig.ts';
 
-type ArtProps = {
-  id: string;
+type ArtProps = PrimitiveProps & {
   kind: MotionObjectKind;
-  spec: MotionObjectSpec;
-  seconds: number;
-  seed: number;
   frame?: number;
   fps?: number;
-  target?: MotionVec2;
-  masses?: { center: MotionVec2; radius: number }[];
-  emitProgress?: number;
   poseSpace?: Pick<TomHungPoseInput, 'resolveObject' | 'worldToArt' | 'artToScreen'>;
   heldObject?: { spec: MotionObjectSpec; center: MotionVec2; scale: number };
   debugRig?: boolean;
@@ -88,7 +82,7 @@ const cloudBands = [
 function Earth({ id, seconds, seed, spec }: SurfaceProps) {
   const shift = 5 * Math.sin(seconds * .23);
   const rng = mulberry32(seed);
-  return <g>
+  return <g data-visual-evidence="earth">
     <SphereDefs id={id} colors={['#319EB6', spec.color ?? '#105C85', '#092B59', '#070F29']} light="#78D9FF" />
     <circle r="120" fill={url(`${id}-halo`)} opacity=".85" />
     <g clipPath={url(sphere(id))}>
@@ -134,7 +128,7 @@ function Earth({ id, seconds, seed, spec }: SurfaceProps) {
 function Sun({ id, seconds, seed, spec }: SurfaceProps) {
   const rng = mulberry32(seed);
   const primary = spec.color ?? '#FFB044';
-  return <g>
+  return <g data-visual-evidence="sun">
     <SphereDefs id={id} colors={['#FFF8C1', '#FFD46B', primary, '#EA4D2A', '#9D252A']} light="#FF8E53" />
     <defs><radialGradient id={`${id}-corona`}>
       <stop offset=".46" stopColor="#FF791D" stopOpacity=".92" /><stop offset=".66" stopColor="#FF9B36" stopOpacity=".29" />
@@ -229,7 +223,9 @@ function Venus({ id, seconds, spec }: SurfaceProps) {
   </g>;
 }
 
-function Rock({ id, seed, spec, kind }: SurfaceProps & { kind: 'mercury' | 'moon' | 'asteroid' }) {
+function Rock({ id, seed, spec, kind, objectMatrix }: SurfaceProps & Pick<ArtProps, 'objectMatrix'> & {
+  kind: 'mercury' | 'moon' | 'asteroid';
+}) {
   const rng = mulberry32(seed);
   const moon = kind === 'moon';
   const asteroid = kind === 'asteroid';
@@ -240,7 +236,7 @@ function Rock({ id, seed, spec, kind }: SurfaceProps & { kind: 'mercury' | 'moon
   }));
   const colors = moon ? ['#F1E9DA', '#B6B3BD', spec.color ?? '#777D8F', '#30394C']
     : ['#BBC9CA', '#74899C', spec.color ?? '#4D6277', '#222C45'];
-  return <g>
+  return <g data-visual-evidence={moon ? kind : undefined}>
     <SphereDefs id={id} colors={colors} light={moon ? '#DCD9F0' : '#BEE2EF'} />
     <defs><clipPath id={`${id}-rock`}><path d={outline} /></clipPath></defs>
     <g clipPath={url(asteroid ? `${id}-rock` : sphere(id))}>
@@ -266,6 +262,8 @@ function Rock({ id, seed, spec, kind }: SurfaceProps & { kind: 'mercury' | 'moon
     </g>
     {asteroid ? <path d={outline} fill="none" stroke={url(`${id}-limb`)} strokeWidth="3" />
       : <circle r="99" fill="none" stroke={url(`${id}-limb`)} strokeWidth="2.2" />}
+    {moon && spec.metadata?.surfaceMarkerColor && <LimbBeacon color={spec.metadata.surfaceMarkerColor}
+      angle={spec.metadata.surfaceMarkerAngleDeg ?? 0} radius={100} matrix={objectMatrix} />}
   </g>;
 }
 
@@ -303,7 +301,7 @@ function BlackHole({ id, seconds, spec }: SurfaceProps) {
 }
 
 function Marble({ id, seconds, spec }: SurfaceProps) {
-  return <g>
+  return <g data-visual-evidence="marble">
     <SphereDefs id={id} colors={['#62D4D5', spec.color ?? '#217694', '#153A77', '#091A43']} light="#A8F8ED" />
     <circle r="110" fill={url(`${id}-halo`)} opacity=".6" />
     <g clipPath={url(sphere(id))}>
@@ -431,11 +429,11 @@ export function MotionArtwork(props: ArtProps) {
   }
 }
 
-export function MorphArtwork({ targetKind, progress, targetSpec, ...props }: ArtProps & {
-  targetKind?: MotionObjectKind; progress: number; targetSpec?: MotionObjectSpec;
+export function MorphArtwork({ targetKind, progress, targetSpec, targetSurfaceRadius, ...props }: ArtProps & {
+  targetKind?: MotionObjectKind; progress: number; targetSpec?: MotionObjectSpec; targetSurfaceRadius?: number;
 }) {
   if (!targetKind || progress <= 0) return <MotionArtwork {...props} />;
-  const incoming = { ...props, id: `${props.id}-next`, kind: targetKind, spec: targetSpec ?? props.spec };
+  const incoming = { ...props, id: `${props.id}-next`, kind: targetKind, spec: targetSpec ?? props.spec, surfaceRadius: targetSurfaceRadius };
   if (progress >= 1) return <MotionArtwork {...incoming} />;
   // Spherical assets share the same core silhouette. A feathered radial mask
   // reveals the incoming surface and atmosphere without making the core translucent.

@@ -165,13 +165,21 @@ export function TomHungInstrument({ kind, spec }: { kind: InstrumentKind; spec: 
 
 export function HumanSilhouette({ spec }: { spec: MotionObjectSpec }) {
   const height = spec.metadata?.humanHeightMeters ?? spec.trueScaleMeters ?? 1.7;
-  const label = spec.metadata?.silhouetteLabel ?? spec.metadata?.scaleLabel ?? spec.label
-    ?? `${height.toLocaleString('vi-VN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} m`;
-  return <g data-human-height-m={height} fill={spec.color ?? '#BCDAEF'} stroke={ink} strokeWidth="1.7" strokeLinejoin="round">
+  const label = spec.metadata?.humanLabelCompact ?? spec.metadata?.silhouetteLabel ?? spec.metadata?.scaleLabel ?? spec.label
+    ?? `Người ${height.toLocaleString('vi-VN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} m`;
+  const textWidth = Array.from(label).length * 9;
+  const badgeWidth = Math.min(154, Math.max(52, textWidth + 16));
+  const fitText = textWidth > badgeWidth - 16;
+  return <g data-visual-evidence="human-silhouette" data-human-height-m={height}
+    fill={spec.color ?? '#BCDAEF'} stroke={ink} strokeWidth="1.7" strokeLinejoin="round">
     <circle cy="-86" r="13" />
     <path d="M-9 -73L-9 -67 -26 -61Q-32 -57 -34 -38L-42 12Q-43 21 -36 22Q-31 22 -29 16L-18 -29 -18 4 -15 31 -16 89 -23 94Q-26 99 -19 100H-6L0 23 6 100H19Q26 99 23 94L16 89 15 31 18 4 18 -29 29 16Q31 22 36 22Q43 21 42 12L34 -38Q32 -57 26 -61L9 -67 9 -73Z" />
-    <text y="126" fill={spec.accentColor ?? body} strokeWidth="3" paintOrder="stroke" textAnchor="middle"
-      fontFamily="Segoe UI, Arial, sans-serif" fontWeight="600" fontSize="27">{label}</text>
+    {label && <g data-human-label="compact">
+      <rect x={-badgeWidth / 2} y="-61" width={badgeWidth} height="24" rx="12" fill={ink} stroke="#779AB7" strokeWidth="1" />
+      <text y="-49" fill={spec.accentColor ?? body} stroke="none" textAnchor="middle" dominantBaseline="central"
+        fontFamily="Segoe UI, Arial, sans-serif" fontWeight="650" fontSize="16"
+        textLength={fitText ? badgeWidth - 16 : undefined} lengthAdjust={fitText ? 'spacingAndGlyphs' : undefined}>{label}</text>
+    </g>}
   </g>;
 }
 
