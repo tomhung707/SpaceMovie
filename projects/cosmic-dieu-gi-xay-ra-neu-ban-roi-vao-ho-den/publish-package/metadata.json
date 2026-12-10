@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-dieu-gi-xay-ra-neu-ban-roi-vao-ho-den",
+  "title": "Điều gì xảy ra nếu bạn rơi vào hố đen?",
+  "language": "vi",
+  "format": "youtube-shorts-9x16",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationSec": 42.57,
+  "hashtags": [
+    "#kienthucvutru",
+    "#khoahoc",
+    "#thienvan",
+    "#shorts",
+    "#hoden"
+  ],
+  "description": "Điều gì xảy ra nếu bạn rơi vào hố đen?\n\nNếu rơi vào hố đen, bạn và người quan sát từ xa sẽ thấy hai diễn biến khác nhau. TomHưng minh họa chân trời sự kiện, vì sao chênh lệch lực hút kéo dài cơ thể như sợi mì, và cách khối lượng hố đen ảnh hưởng đến nơi lực đó có thể phá hủy vật rơi.\n\nNguồn tham khảo khoa học:\n- NASA Goddard Space Flight Center — New NASA Black Hole Visualization Takes Viewers Beyond the Brink: https://science.nasa.gov/universe/black-holes/new-nasa-black-hole-visualization-takes-viewers-beyond-the-brink/\n- NASA Astronomy Picture of the Day — Frequently Asked Questions (FAQs) on Black Holes: https://science.nasa.gov/apod/frequently-asked-questions-faqs-on-black-holes/\n- NASA Jet Propulsion Laboratory — What Happens When Something Gets ‘Too Close’ to a Black Hole?: https://science.nasa.gov/universe/black-holes/what-happens-when-something-gets-too-close-to-a-black-hole/\n\n#kienthucvutru #khoahoc #thienvan #shorts #hoden",
+  "sources": [
+    {
+      "id": "SRC-NASA-PLUNGE",
+      "publisher": "NASA Goddard Space Flight Center",
+      "title": "New NASA Black Hole Visualization Takes Viewers Beyond the Brink",
+      "url": "https://science.nasa.gov/universe/black-holes/new-nasa-black-hole-visualization-takes-viewers-beyond-the-brink/"
+    },
+    {
+      "id": "SRC-NASA-FAQ",
+      "publisher": "NASA Astronomy Picture of the Day",
+      "title": "Frequently Asked Questions (FAQs) on Black Holes",
+      "url": "https://science.nasa.gov/apod/frequently-asked-questions-faqs-on-black-holes/"
+    },
+    {
+      "id": "SRC-NASA-TIDES",
+      "publisher": "NASA Jet Propulsion Laboratory",
+      "title": "What Happens When Something Gets ‘Too Close’ to a Black Hole?",
+      "url": "https://science.nasa.gov/universe/black-holes/what-happens-when-something-gets-too-close-to-a-black-hole/"
+    }
+  ],
+  "creditsAndLicenses": {
+    "stylePack": {
+      "id": "cosmic-motion-v1",
+      "license": "ORIGINAL-INTERNAL",
+      "source": "animation-studio-original:phase10b"
+    },
+    "voice": [
+      "narrator-vi-explainer"
+    ],
+    "audioAssets": [
+      {
+        "id": "deep-space-bed",
+        "license": "ORIGINAL-INTERNAL",
+        "origin": "scripts/audio/make_cosmic_assets.py"
+      },
+      {
+        "id": "cosmic-whoosh",
+        "license": "ORIGINAL-INTERNAL",
+        "origin": "scripts/audio/make_cosmic_assets.py"
+      },
+      {
+        "id": "cosmic-scale-ping",
+        "license": "ORIGINAL-INTERNAL",
+        "origin": "scripts/audio/make_cosmic_assets.py"
+      }
+    ]
+  },
+  "files": {
+    "subtitlesSrt": "projects/cosmic-dieu-gi-xay-ra-neu-ban-roi-vao-ho-den/publish-package/subtitles.srt",
+    "descriptionTxt": "projects/cosmic-dieu-gi-xay-ra-neu-ban-roi-vao-ho-den/publish-package/description.txt",
+    "creditsMd": "projects/cosmic-dieu-gi-xay-ra-neu-ban-roi-vao-ho-den/publish-package/credits-and-licenses.md",
+    "sourceCreditsMd": "projects/cosmic-dieu-gi-xay-ra-neu-ban-roi-vao-ho-den/publish-package/source-credits.md",
+    "titlesJson": "projects/cosmic-dieu-gi-xay-ra-neu-ban-roi-vao-ho-den/publish-package/titles.json",
+    "hashtagsTxt": "projects/cosmic-dieu-gi-xay-ra-neu-ban-roi-vao-ho-den/publish-package/hashtags.txt",
+    "productionReportJson": "projects/cosmic-dieu-gi-xay-ra-neu-ban-roi-vao-ho-den/publish-package/production-report.json",
+    "thumbnailWebp": "projects/cosmic-dieu-gi-xay-ra-neu-ban-roi-vao-ho-den/publish-package/thumbnail-9x16.webp",
+    "masterVideo": null
+  },
+  "autoUpload": false,
+  "humanApprovalStatus": "pending",
+  "masterRenderApproved": false
+}

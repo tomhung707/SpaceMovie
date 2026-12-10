@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-tai-sao-chung-ta-khong-cam-thay-trai-dat",
+  "title": "Tại sao chúng ta không cảm thấy Trái Đất đang quay?",
+  "language": "vi",
+  "format": "youtube-shorts-9x16",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationSec": 45.03,
+  "hashtags": [
+    "#kienthucvutru",
+    "#khoahoc",
+    "#thienvan",
+    "#shorts",
+    "#mattroi",
+    "#traidat"
+  ],
+  "description": "Tại sao chúng ta không cảm thấy Trái Đất đang quay?\n\nTại sao chúng ta không cảm thấy Trái Đất đang quay?\n\nNguồn tham khảo khoa học:\n- NASA NSSDC — Earth Fact Sheet: https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html\n- Caltech/IPAC Cool Cosmos — Why don't we feel Earth move?: https://coolcosmos.ipac.caltech.edu/ask/60-Why-don-t-we-feel-Earth-move\n- Penn State, Department of Meteorology and Atmospheric Science — 10.3 Effects of Earth’s Rotation: Apparent Forces: https://courses.ems.psu.edu/meteo300/node/709\n- University of Illinois, Department of Physics — Spinning Earth Transport?: https://van.physics.illinois.edu/ask/listing/13825\n- University of Texas at Arlington — Why can’t we feel the Earth moving?: https://www.uta.edu/news/news-releases/2025/09/22/why-cant-we-feel-the-earth-moving\n- NASA — What Is Earth?: https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-earth/\n\n#kienthucvutru #khoahoc #thienvan #shorts #mattroi #traidat",
+  "sources": [
+    {
+      "id": "SRC-NASA",
+      "publisher": "NASA NSSDC",
+      "title": "Earth Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+    },
+    {
+      "id": "SRC-CALTECH",
+      "publisher": "Caltech/IPAC Cool Cosmos",
+      "title": "Why don't we feel Earth move?",
+      "url": "https://coolcosmos.ipac.caltech.edu/ask/60-Why-don-t-we-feel-Earth-move"
+    },
+    {
+      "id": "SRC-PENN",
+      "publisher": "Penn State, Department of Meteorology and Atmospheric Science",
+      "title": "10.3 Effects of Earth’s Rotation: Apparent Forces",
+      "url": "https://courses.ems.psu.edu/meteo300/node/709"
+    },
+    {
+      "id": "SRC-ILLINOIS",
+      "publisher": "University of Illinois, Department of Physics",
+      "title": "Spinning Earth Transport?",
+      "url": "https://van.physics.illinois.edu/ask/listing/13825"
+    },
+    {
+      "id": "SRC-UTA",
+      "publisher": "University of Texas at Arlington",
+      "title": "Why can’t we feel the Earth moving?",
+      "url": "https://www.uta.edu/news/news-releases/2025/09/22/why-cant-we-feel-the-earth-moving"
+    },
+    {
+      "id": "SRC-NASA-DAY",
+      "publisher": "NASA",
+      "title": "What Is Earth?",
+      "url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-earth/"
+    }
+  ],
+  "creditsAndLicenses": {
+    "stylePack": {
+      "id": "cosmic-motion-v1",
+      "license": "ORIGINAL-INTERNAL",
+      "source": "animation-studio-original:phase10b"
+    },
+    "voice": [
+      "narrator-vi-explainer"
+    ],
+    "audioAssets": [
+      {
+        "id": "deep-space-bed",
+        "license": "ORIGINAL-INTERNAL",
+        "origin": "scripts/audio/make_cosmic_assets.py"
+      },
+      {
+        "id": "cosmic-curiosity-bed",
+        "license": "ORIGINAL-INTERNAL",
+        "origin": "scripts/audio/make_cosmic_assets.py"
+      },
+      {
+        "id": "cosmic-orbit-chime",
+        "license": "ORIGINAL-INTERNAL",
+        "origin": "scripts/audio/make_cosmic_assets.py"
+      },
+      {
+        "id": "cosmic-pop",
+        "license": "ORIGINAL-INTERNAL",
+        "origin": "scripts/audio/make_cosmic_assets.py"
+      },
+      {
+        "id": "cosmic-impact-soft",
+        "license": "ORIGINAL-INTERNAL",
+        "origin": "scripts/audio/make_cosmic_assets.py"
+      }
+    ]
+  },
+  "files": {
+    "subtitlesSrt": "projects/cosmic-tai-sao-chung-ta-khong-cam-thay-trai-dat/publish-package/subtitles.srt",
+    "descriptionTxt": "projects/cosmic-tai-sao-chung-ta-khong-cam-thay-trai-dat/publish-package/description.txt",
+    "creditsMd": "projects/cosmic-tai-sao-chung-ta-khong-cam-thay-trai-dat/publish-package/credits-and-licenses.md",
+    "sourceCreditsMd": "projects/cosmic-tai-sao-chung-ta-khong-cam-thay-trai-dat/publish-package/source-credits.md",
+    "titlesJson": "projects/cosmic-tai-sao-chung-ta-khong-cam-thay-trai-dat/publish-package/titles.json",
+    "hashtagsTxt": "projects/cosmic-tai-sao-chung-ta-khong-cam-thay-trai-dat/publish-package/hashtags.txt",
+    "productionReportJson": "projects/cosmic-tai-sao-chung-ta-khong-cam-thay-trai-dat/publish-package/production-report.json",
+    "thumbnailWebp": "projects/cosmic-tai-sao-chung-ta-khong-cam-thay-trai-dat/publish-package/thumbnail-9x16.webp",
+    "masterVideo": null
+  },
+  "autoUpload": false,
+  "humanApprovalStatus": "pending",
+  "masterRenderApproved": false
+}

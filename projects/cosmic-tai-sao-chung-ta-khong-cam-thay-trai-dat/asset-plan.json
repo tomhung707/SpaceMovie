@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-tai-sao-chung-ta-khong-cam-thay-trai-dat",
+  "status": "ready-for-production",
+  "stylePack": "cosmic-motion-v1",
+  "reusedTemplates": [],
+  "newTemplatesRequired": [],
+  "reusedVisualAssets": [
+    "cosmic-motion-v1",
+    "tomhung-cosmic-v1",
+    "deep-space"
+  ],
+  "newVisualAssetsRequired": [],
+  "reusedAudioAssets": [
+    "narrator-vi-explainer",
+    "deep-space-bed",
+    "cosmic-curiosity-bed",
+    "cosmic-orbit-chime",
+    "cosmic-pop",
+    "cosmic-impact-soft"
+  ],
+  "newAudioAssetsRequired": []
+}

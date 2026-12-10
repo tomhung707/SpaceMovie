@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-vu-tru-lon-den-muc-nao",
+  "title": "Vũ trụ lớn đến mức nào?",
+  "language": "vi",
+  "format": "youtube-shorts-9x16",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationSec": 45.97,
+  "hashtags": [
+    "#kienthucvutru",
+    "#khoahoc",
+    "#thienvan",
+    "#shorts",
+    "#mattroi",
+    "#traidat",
+    "#vutru"
+  ],
+  "description": "Vũ trụ lớn đến mức nào?\n\nÁnh sáng Mặt Trời đến Trái Đất mất khoảng 8 phút 20 giây. Cùng TomHưng đi từ khoảng cách quen thuộc ấy, qua ngôi sao gần nhất và đĩa sao Ngân Hà, đến đường kính khoảng 93 tỷ năm ánh sáng của vũ trụ quan sát được.\n\nKhông gian giãn nở trong lúc ánh sáng truyền tới ta. Điều đó giải thích vì sao khoảng cách hiện tại lớn đến vậy, dù vũ trụ khoảng 13,8 tỷ năm tuổi. Kích thước toàn bộ vũ trụ vẫn chưa được xác định.\n\nNguồn khoa học\n- NASA Science · Voyager 1: What Is a Light-Day\n  https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/\n- NASA Science · How Big is Our Galaxy, the Milky Way?\n  https://science.nasa.gov/universe/stories/quick-reads/how-big-is-our-galaxy-the-milky-way/\n- Cambridge University Press · Cosmology — Daniel Baumann, §1.1 The Visible Universe\n  https://assets.cambridge.org/97811088/38078/excerpt/9781108838078_excerpt.pdf#page=2\n- NASA · How Big is Space? We Asked a NASA Expert, Episode 61\n  https://www.nasa.gov/science-research/astrophysics/how-big-is-space-we-asked-a-nasa-expert-episode-61/\n\n#kienthucvutru #khoahoc #thienvan #shorts #mattroi #traidat #vutru",
+  "sources": [
+    {
+      "id": "SRC-VOYAGER",
+      "publisher": "NASA Science",
+      "title": "Voyager 1: What Is a Light-Day",
+      "url": "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/"
+    },
+    {
+      "id": "SRC-MILKY-WAY",
+      "publisher": "NASA Science",
+      "title": "How Big is Our Galaxy, the Milky Way?",
+      "url": "https://science.nasa.gov/universe/stories/quick-reads/how-big-is-our-galaxy-the-milky-way/"
+    },
+    {
+      "id": "SRC-BAUMANN",
+      "publisher": "Cambridge University Press",
+      "title": "Cosmology — Daniel Baumann, §1.1 The Visible Universe",
+      "url": "https://assets.cambridge.org/97811088/38078/excerpt/9781108838078_excerpt.pdf#page=2"
+    },
+    {
+      "id": "SRC-NASA-SPACE",
+      "publisher": "NASA",
+      "title": "How Big is Space? We Asked a NASA Expert, Episode 61",
+      "url": "https://www.nasa.gov/science-research/astrophysics/how-big-is-space-we-asked-a-nasa-expert-episode-61/"
+    }
+  ],
+  "creditsAndLicenses": {
+    "stylePack": {
+      "id": "cosmic-motion-v1",
+      "license": "ORIGINAL-INTERNAL",
+      "source": "animation-studio-original:phase10b"
+    },
+    "voice": [
+      "narrator-vi-explainer"
+    ],
+    "audioAssets": [
+      {
+        "id": "deep-space-bed",
+        "license": "ORIGINAL-INTERNAL",
+        "origin": "scripts/audio/make_cosmic_assets.py"
+      },
+      {
+        "id": "cosmic-pop",
+        "license": "ORIGINAL-INTERNAL",
+        "origin": "scripts/audio/make_cosmic_assets.py"
+      },
+      {
+        "id": "cosmic-orbit-chime",
+        "license": "ORIGINAL-INTERNAL",
+        "origin": "scripts/audio/make_cosmic_assets.py"
+      },
+      {
+        "id": "cosmic-whoosh",
+        "license": "ORIGINAL-INTERNAL",
+        "origin": "scripts/audio/make_cosmic_assets.py"
+      },
+      {
+        "id": "cosmic-scale-ping",
+        "license": "ORIGINAL-INTERNAL",
+        "origin": "scripts/audio/make_cosmic_assets.py"
+      }
+    ]
+  },
+  "files": {
+    "subtitlesSrt": "projects/cosmic-vu-tru-lon-den-muc-nao/publish-package/subtitles.srt",
+    "descriptionTxt": "projects/cosmic-vu-tru-lon-den-muc-nao/publish-package/description.txt",
+    "creditsMd": "projects/cosmic-vu-tru-lon-den-muc-nao/publish-package/credits-and-licenses.md",
+    "sourceCreditsMd": "projects/cosmic-vu-tru-lon-den-muc-nao/publish-package/source-credits.md",
+    "titlesJson": "projects/cosmic-vu-tru-lon-den-muc-nao/publish-package/titles.json",
+    "hashtagsTxt": "projects/cosmic-vu-tru-lon-den-muc-nao/publish-package/hashtags.txt",
+    "productionReportJson": "projects/cosmic-vu-tru-lon-den-muc-nao/publish-package/production-report.json",
+    "thumbnailWebp": "projects/cosmic-vu-tru-lon-den-muc-nao/publish-package/thumbnail-9x16.webp",
+    "masterVideo": null
+  },
+  "autoUpload": false,
+  "humanApprovalStatus": "pending",
+  "masterRenderApproved": false
+}

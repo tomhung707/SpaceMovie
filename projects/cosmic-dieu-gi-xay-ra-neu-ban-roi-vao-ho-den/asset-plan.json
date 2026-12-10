@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-dieu-gi-xay-ra-neu-ban-roi-vao-ho-den",
+  "status": "ready-for-production",
+  "stylePack": "cosmic-motion-v1",
+  "reusedTemplates": [],
+  "newTemplatesRequired": [],
+  "reusedVisualAssets": [
+    "cosmic-motion-v1",
+    "tomhung-cosmic-v1",
+    "deep-space"
+  ],
+  "newVisualAssetsRequired": [],
+  "reusedAudioAssets": [
+    "narrator-vi-explainer",
+    "deep-space-bed",
+    "cosmic-whoosh",
+    "cosmic-scale-ping"
+  ],
+  "newAudioAssetsRequired": []
+}

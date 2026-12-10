@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-vu-tru-lon-den-muc-nao",
+  "status": "ready-for-production",
+  "stylePack": "cosmic-motion-v1",
+  "reusedTemplates": [],
+  "newTemplatesRequired": [],
+  "reusedVisualAssets": [
+    "cosmic-motion-v1",
+    "tomhung-cosmic-v1",
+    "deep-space",
+    "guide-probe-v1"
+  ],
+  "newVisualAssetsRequired": [],
+  "reusedAudioAssets": [
+    "narrator-vi-explainer",
+    "deep-space-bed",
+    "cosmic-pop",
+    "cosmic-orbit-chime",
+    "cosmic-whoosh",
+    "cosmic-scale-ping"
+  ],
+  "newAudioAssetsRequired": []
+}

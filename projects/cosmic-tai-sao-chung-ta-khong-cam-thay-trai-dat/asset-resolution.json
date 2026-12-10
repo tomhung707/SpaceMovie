@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "1.0",
+  "briefId": "cosmic-tai-sao-chung-ta-khong-cam-thay-trai-dat",
+  "okForProduction": true,
+  "reusedCount": 12,
+  "variantCandidateCount": 0,
+  "missingCount": 0,
+  "licenseBlockedCount": 0,
+  "items": [
+    {
+      "kind": "style",
+      "requestedId": "cosmic-motion-v1",
+      "action": "reuse-exact",
+      "resolvedId": "cosmic-motion-v1",
+      "license": "ORIGINAL-INTERNAL",
+      "reason": "Matched verified asset in project registry."
+    },
+    {
+      "kind": "character",
+      "requestedId": "tomhung-cosmic-v1",
+      "action": "reuse-exact",
+      "resolvedId": "tomhung-cosmic-v1",
+      "license": "ORIGINAL-INTERNAL",
+      "reason": "Matched verified asset in project registry."
+    },
+    {
+      "kind": "background",
+      "requestedId": "deep-space",
+      "action": "reuse-exact",
+      "resolvedId": "deep-space",
+      "license": "ORIGINAL-INTERNAL",
+      "reason": "Matched verified asset in project registry."
+    },
+    {
+      "kind": "motion",
+      "requestedId": "pulse-callout",
+      "action": "reuse-exact",
+      "resolvedId": "pulse-callout",
+      "license": "ORIGINAL-INTERNAL",
+      "reason": "Matched verified asset in project registry."
+    },
+    {
+      "kind": "voice",
+      "requestedId": "narrator-vi-explainer",
+      "action": "reuse-exact",
+      "resolvedId": "narrator-vi-explainer",
+      "license": "Apache-2.0",
+      "reason": "Matched verified asset in project registry."
+    },
+    {
+      "kind": "ambience",
+      "requestedId": "deep-space-bed",
+      "action": "reuse-exact",
+      "resolvedId": "deep-space-bed",
+      "license": "ORIGINAL-INTERNAL",
+      "reason": "Matched verified asset in project registry."
+    },
+    {
+      "kind": "bgm",
+      "requestedId": "cosmic-curiosity-bed",
+      "action": "reuse-exact",
+      "resolvedId": "cosmic-curiosity-bed",
+      "license": "ORIGINAL-INTERNAL",
+      "reason": "Matched verified asset in project registry."
+    },
+    {
+      "kind": "sfx",
+      "requestedId": "cosmic-orbit-chime",
+      "action": "reuse-exact",
+      "resolvedId": "cosmic-orbit-chime",
+      "license": "ORIGINAL-INTERNAL",
+      "reason": "Matched verified asset in project registry."
+    },
+    {
+      "kind": "motion",
+      "requestedId": "orbit",
+      "action": "reuse-exact",
+      "resolvedId": "orbit",
+      "license": "ORIGINAL-INTERNAL",
+      "reason": "Matched verified asset in project registry."
+    },
+    {
+      "kind": "motion",
+      "requestedId": "trajectory",
+      "action": "reuse-exact",
+      "resolvedId": "trajectory",
+      "license": "ORIGINAL-INTERNAL",
+      "reason": "Matched verified asset in project registry."
+    },
+    {
+      "kind": "sfx",
+      "requestedId": "cosmic-pop",
+      "action": "reuse-exact",
+      "resolvedId": "cosmic-pop",
+      "license": "ORIGINAL-INTERNAL",
+      "reason": "Matched verified asset in project registry."
+    },
+    {
+      "kind": "sfx",
+      "requestedId": "cosmic-impact-soft",
+      "action": "reuse-exact",
+      "resolvedId": "cosmic-impact-soft",
+      "license": "ORIGINAL-INTERNAL",
+      "reason": "Matched verified asset in project registry."
+    }
+  ]
+}

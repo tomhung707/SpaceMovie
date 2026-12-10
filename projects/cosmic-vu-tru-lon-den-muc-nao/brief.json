@@ -1,0 +1,3990 @@
+{
+  "schemaVersion": "2.0",
+  "id": "cosmic-vu-tru-lon-den-muc-nao",
+  "title": "Vũ trụ lớn đến mức nào?",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "seed": 910,
+  "style": "cosmic-motion-v1",
+  "timingSource": "aligned-vo",
+  "caption": {
+    "fontFamily": "Segoe UI, Arial, sans-serif",
+    "fontSize": 54,
+    "color": "#FFF6E8",
+    "highlight": "#FFD42A",
+    "outline": "#061821",
+    "outlineWidth": 8,
+    "lineSpacing": 1.24,
+    "maxLines": 2,
+    "safeZone": "mobile-9x16"
+  },
+  "captionMode": "karaoke",
+  "showProgressBar": true,
+  "showTitleBanner": false,
+  "visibilityPolicy": {
+    "showSourceAttribution": false,
+    "showTechnicalAnnotations": false,
+    "showDebugOverlay": false,
+    "showSubtitles": true,
+    "showScientificLabels": true,
+    "showEducationalCallouts": true,
+    "showScaleDisclaimerWhenRequired": true
+  },
+  "motionTimeline": {
+    "runtimeVersion": "cosmic-motion-1.2.0",
+    "visualExplanationPlan": {
+      "schemaVersion": "1.0",
+      "briefId": "cosmic-vu-tru-lon-den-muc-nao",
+      "centralQuestion": "Vũ trụ lớn đến mức nào?",
+      "beats": [
+        {
+          "beatId": "b1",
+          "shotId": "s01_hook",
+          "narration": "Vũ trụ mới mười ba phẩy tám tỷ năm tuổi. Sao phần ta thấy lại rộng tới chín mươi ba tỷ năm ánh sáng?",
+          "scientificClaim": "Vũ trụ khoảng 13,8 tỷ năm tuổi. Do không gian giãn nở trong lúc ánh sáng lan truyền, khoảng cách hiện tại có thể lớn hơn quãng đường suy từ thời gian ánh sáng truyền nhân với tốc độ ánh sáng. Vũ trụ quan sát được có đường kính hiện tại khoảng 93 tỷ năm ánh sáng.",
+          "viewerQuestion": "Vì sao đường kính quan sát tính bằng năm ánh sáng lớn hơn con số tuổi?",
+          "visualEvidence": "Vòng quan sát hiện quanh Trái Đất và các cụm sao; cảnh tiến nhẹ đến vùng sáng.",
+          "subject": "horizon",
+          "subjectAction": "Vòng quan sát hiện quanh Trái Đất và các cụm sao; cảnh tiến nhẹ đến vùng sáng.",
+          "hostAction": "TomHưng giật mình và hướng về vùng quan sát.",
+          "hostPresence": "hero",
+          "cameraIntent": "Đẩy sát vào vòng quan sát để mở câu hỏi về kích thước.",
+          "compositionFamily": "character-led-opening",
+          "transitionMotivation": "Mở bằng câu hỏi tuổi vũ trụ và đường kính.",
+          "expectedViewerTakeaway": "Tuổi 13,8 tỷ năm khơi ra câu hỏi được giải ở cảnh giãn nở.",
+          "sourceReference": "https://assets.cambridge.org/97811088/38078/excerpt/9781108838078_excerpt.pdf#page=2 | https://www.nasa.gov/science-research/astrophysics/how-big-is-space-we-asked-a-nasa-expert-episode-61/",
+          "requiredVisualKinds": [
+            "orbit-ring",
+            "earth"
+          ]
+        },
+        {
+          "beatId": "b2",
+          "shotId": "s02_sunlight",
+          "narration": "Thử bắt đầu từ Trái Đất. Ánh sáng Mặt Trời mất khoảng tám phút hai mươi giây để tới đây. Quãng đường ánh sáng đi trong một năm gọi là một năm ánh sáng.",
+          "scientificClaim": "Ánh sáng mất khoảng 8 phút 20 giây từ Mặt Trời tới Trái Đất. Một năm ánh sáng là quãng đường ánh sáng truyền trong chân không trong một năm.",
+          "viewerQuestion": "Năm ánh sáng đo gì?",
+          "visualEvidence": "Tia vàng đi từ rìa Mặt Trời tới Trái Đất trên đường đo.",
+          "subject": "sun-earth-path",
+          "subjectAction": "Tia vàng đi từ rìa Mặt Trời tới Trái Đất trên đường đo.",
+          "hostAction": "TomHưng chỉ theo tia sáng để dẫn mắt tới Trái Đất.",
+          "hostPresence": "secondary",
+          "cameraIntent": "Giữ cả hai đầu đường đi trong khung để chiều truyền rõ ràng.",
+          "compositionFamily": "journey-follow-path",
+          "transitionMotivation": "Mở rộng thước đo thêm một cấp.",
+          "expectedViewerTakeaway": "Tia sáng đi một quãng đường, mất thời gian để đến nơi.",
+          "sourceReference": "NASA Science (SRC-VOYAGER, SRC-MILKY-WAY)",
+          "requiredVisualKinds": [
+            "sun",
+            "earth",
+            "distance-track"
+          ]
+        },
+        {
+          "beatId": "b3",
+          "shotId": "s03_nearest_star",
+          "narration": "Rời Hệ Mặt Trời, tới ngôi sao gần nhất cũng đã hơn bốn năm ánh sáng. Nghĩa là ánh sáng bạn nhận hôm nay đã rời ngôi sao ấy hơn bốn năm trước.",
+          "scientificClaim": "Một năm ánh sáng là quãng đường ánh sáng truyền trong chân không trong một năm. Proxima Centauri, ngôi sao gần Mặt Trời nhất, cách khoảng 4,24 năm ánh sáng.",
+          "viewerQuestion": "Ta thấy Proxima Centauri của thời điểm nào?",
+          "visualEvidence": "Một xung sáng vượt đường đo từ Proxima Centauri đến Trái Đất.",
+          "subject": "nearest-star",
+          "subjectAction": "Một xung sáng vượt đường đo từ Proxima Centauri đến Trái Đất.",
+          "hostAction": "Cả khung dành cho đường truyền liên sao.",
+          "hostPresence": "offscreen",
+          "cameraIntent": "Lùi nhẹ để mở khoảng trống giữa hai đầu tia.",
+          "compositionFamily": "fullscreen-science-viz",
+          "transitionMotivation": "Mở rộng thước đo thêm một cấp.",
+          "expectedViewerTakeaway": "Ánh sáng từ Proxima Centauri ta nhận hôm nay đã đi hơn bốn năm.",
+          "sourceReference": "NASA Science (SRC-VOYAGER, SRC-MILKY-WAY)",
+          "requiredVisualKinds": [
+            "sun",
+            "earth",
+            "distance-track"
+          ]
+        },
+        {
+          "beatId": "b4",
+          "shotId": "s04_milky_way",
+          "narration": "Lùi thêm một bước, cả vùng sao lân cận chỉ là một chấm nhỏ. Đĩa sao của Ngân Hà rộng khoảng một trăm nghìn năm ánh sáng.",
+          "scientificClaim": "Đĩa sao Ngân Hà rộng khoảng 100.000 năm ánh sáng.",
+          "viewerQuestion": "Vùng lân cận Hệ Mặt Trời lớn cỡ nào so với Ngân Hà?",
+          "visualEvidence": "Máy quay lùi để lộ các cánh xoắn, trong đó vị trí lân cận Mặt Trời được khoanh bằng vòng lam.",
+          "subject": "galaxy-core",
+          "subjectAction": "Máy quay lùi để lộ các cánh xoắn, trong đó vị trí lân cận Mặt Trời được khoanh bằng vòng lam.",
+          "hostAction": "Cả khung dành cho sơ đồ nhìn từ trên xuống.",
+          "hostPresence": "offscreen",
+          "cameraIntent": "Cho thấy vị trí tương đối của Mặt Trời trong đĩa sao.",
+          "compositionFamily": "top-down-diagram",
+          "transitionMotivation": "Mở rộng thước đo thêm một cấp.",
+          "expectedViewerTakeaway": "Khoảng cách đến sao gần nhất rất nhỏ so với bề ngang đĩa sao Ngân Hà.",
+          "sourceReference": "https://science.nasa.gov/universe/stories/quick-reads/how-big-is-our-galaxy-the-milky-way/ | https://assets.cambridge.org/97811088/38078/excerpt/9781108838078_excerpt.pdf#page=2",
+          "requiredVisualKinds": [
+            "sun",
+            "orbit-ring",
+            "distance-track"
+          ]
+        },
+        {
+          "beatId": "b5",
+          "shotId": "s05_expansion",
+          "narration": "Giờ tưởng tượng một tia sáng đang bay về phía ta, trong khi các khoảng cách trong không gian giãn ra. Vì thế, nơi phát ra ánh sáng có thể ở xa hơn nhiều vào lúc ta nhận được nó.",
+          "scientificClaim": "Vũ trụ khoảng 13,8 tỷ năm tuổi. Do không gian giãn nở trong lúc ánh sáng lan truyền, khoảng cách hiện tại có thể lớn hơn quãng đường suy từ thời gian ánh sáng truyền nhân với tốc độ ánh sáng.",
+          "viewerQuestion": "Vì sao không thể lấy tuổi vũ trụ nhân tốc độ ánh sáng để tìm bán kính quan sát?",
+          "visualEvidence": "Trong lúc tia vàng đi sang trái, lưới và các mốc không gian giãn theo trục ngang. Hai đầu chuyển động đối xứng quanh trung điểm sơ đồ.",
+          "subject": "space-grid",
+          "subjectAction": "Trong lúc tia vàng đi sang trái, lưới và các mốc không gian giãn theo trục ngang. Hai đầu chuyển động đối xứng quanh trung điểm sơ đồ.",
+          "hostAction": "Cả khung dành cho hai chuyển động đồng thời.",
+          "hostPresence": "offscreen",
+          "cameraIntent": "Định khung ổn định để thấy khoảng cách giữa các mốc tăng trong lúc tia sáng chạy.",
+          "compositionFamily": "scientific-cutaway",
+          "transitionMotivation": "Chuyển từ các khoảng cách lân cận sang lý do khoảng cách vũ trụ học tăng.",
+          "expectedViewerTakeaway": "Khoảng cách hiện tại đã tăng trong thời gian ánh sáng truyền.",
+          "sourceReference": "https://assets.cambridge.org/97811088/38078/excerpt/9781108838078_excerpt.pdf#page=2 | https://www.nasa.gov/science-research/astrophysics/how-big-is-space-we-asked-a-nasa-expert-episode-61/",
+          "requiredVisualKinds": [
+            "gravity-grid",
+            "marble",
+            "earth",
+            "sun"
+          ]
+        },
+        {
+          "beatId": "b6",
+          "shotId": "s06_payoff",
+          "narration": "Con số chín mươi ba tỷ năm ánh sáng là bề ngang của vùng ta quan sát được hôm nay. Còn toàn bộ vũ trụ lớn đến đâu, chúng ta vẫn chưa biết.",
+          "scientificClaim": "Vũ trụ quan sát được có đường kính hiện tại khoảng 93 tỷ năm ánh sáng. Chưa biết kích thước toàn bộ vũ trụ, kể cả vũ trụ hữu hạn hay vô hạn.",
+          "viewerQuestion": "Chín mươi ba tỷ năm ánh sáng là đường kính của vùng nào?",
+          "visualEvidence": "Vòng sáng bao lấy trường cụm sao; thước cắt ngang vòng qua vị trí người quan sát. Nền sao tiếp tục bên ngoài vòng.",
+          "subject": "observable-horizon",
+          "subjectAction": "Vòng sáng bao lấy trường cụm sao; thước cắt ngang vòng qua vị trí người quan sát. Nền sao tiếp tục bên ngoài vòng.",
+          "hostAction": "TomHưng nhún vương miện bên cạnh kết quả.",
+          "hostPresence": "secondary",
+          "cameraIntent": "Khung đủ rộng để thấy cả vòng quan sát và nền sao bên ngoài.",
+          "compositionFamily": "cause-effect-transformation",
+          "transitionMotivation": "Chuyển từ sơ đồ giãn nở một chiều sang vòng quan sát mọi hướng.",
+          "expectedViewerTakeaway": "Con số chỉ kích thước phần quan sát được hiện nay; kích thước toàn vũ trụ chưa rõ.",
+          "sourceReference": "https://assets.cambridge.org/97811088/38078/excerpt/9781108838078_excerpt.pdf#page=2 | https://www.nasa.gov/science-research/astrophysics/how-big-is-space-we-asked-a-nasa-expert-episode-61/",
+          "requiredVisualKinds": [
+            "orbit-ring",
+            "distance-track",
+            "earth",
+            "marble"
+          ]
+        }
+      ]
+    },
+    "sharedObjects": []
+  },
+  "shots": [
+    {
+      "id": "s01_hook",
+      "chapterId": "ch01_scale",
+      "narrativePurpose": "Tuổi 13,8 tỷ năm khơi ra câu hỏi được giải ở cảnh giãn nở.",
+      "padStartFrames": 0,
+      "padEndFrames": 0,
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "pulse-callout",
+      "expression": "focused",
+      "dialogueText": "Vũ trụ mới mười ba phẩy tám tỷ năm tuổi. Sao phần ta thấy lại rộng tới chín mươi ba tỷ năm ánh sáng?",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "cinematicSfx": [
+          {
+            "id": "cosmic-pop",
+            "frame": 10,
+            "volume": 0.1
+          }
+        ]
+      },
+      "camera": "static",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "editing": {
+        "leadInMs": 80,
+        "tailOutMs": 150,
+        "trimVoSilence": true
+      },
+      "caption": [],
+      "events": [],
+      "motionScene": {
+        "sceneGroupId": "s01_hook",
+        "compositionFamily": "character-led-opening",
+        "colorMood": "mystery",
+        "objects": [
+          {
+            "id": "hook-galaxy-0",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 592,
+              "y": 794
+            },
+            "baseRadius": 4,
+            "color": "#A1BAFF",
+            "opacity": 0.88
+          },
+          {
+            "id": "hook-galaxy-1",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 544,
+              "y": 783
+            },
+            "baseRadius": 5,
+            "color": "#E9DFFF",
+            "opacity": 0.4767139324620563
+          },
+          {
+            "id": "hook-galaxy-2",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 581,
+              "y": 769
+            },
+            "baseRadius": 6,
+            "color": "#9FE5FF",
+            "opacity": 0.7453980232138515
+          },
+          {
+            "id": "hook-galaxy-3",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 598,
+              "y": 807
+            },
+            "baseRadius": 7,
+            "color": "#D7B4FF",
+            "opacity": 0.7009927234435719
+          },
+          {
+            "id": "hook-galaxy-4",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 537,
+              "y": 791
+            },
+            "baseRadius": 4,
+            "color": "#FAE1BB",
+            "opacity": 0.506298385171214
+          },
+          {
+            "id": "hook-galaxy-5",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 564,
+              "y": 755
+            },
+            "baseRadius": 5,
+            "color": "#A1BAFF",
+            "opacity": 0.8751105907036998
+          },
+          {
+            "id": "hook-galaxy-6",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 605,
+              "y": 817
+            },
+            "baseRadius": 6,
+            "color": "#E9DFFF",
+            "opacity": 0.4552763943211015
+          },
+          {
+            "id": "hook-galaxy-7",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 518,
+              "y": 762
+            },
+            "baseRadius": 7,
+            "color": "#9FE5FF",
+            "opacity": 0.7860074512696997
+          },
+          {
+            "id": "hook-galaxy-8",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 623,
+              "y": 783
+            },
+            "baseRadius": 4,
+            "color": "#D7B4FF",
+            "opacity": 0.6547653309179684
+          },
+          {
+            "id": "hook-galaxy-9",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 571,
+              "y": 825
+            },
+            "baseRadius": 3,
+            "color": "#FAE1BB",
+            "opacity": 0.5427147479203734
+          },
+          {
+            "id": "hook-galaxy-10",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 504,
+              "y": 757
+            },
+            "baseRadius": 4,
+            "color": "#A1BAFF",
+            "opacity": 0.8606596930263151
+          },
+          {
+            "id": "hook-galaxy-11",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 611,
+              "y": 759
+            },
+            "baseRadius": 5,
+            "color": "#E9DFFF",
+            "opacity": 0.4429386516417698
+          },
+          {
+            "id": "hook-galaxy-12",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 586,
+              "y": 836
+            },
+            "baseRadius": 2,
+            "color": "#9FE5FF",
+            "opacity": 0.8210159520197192
+          },
+          {
+            "id": "hook-galaxy-13",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 515,
+              "y": 732
+            },
+            "baseRadius": 3,
+            "color": "#D7B4FF",
+            "opacity": 0.6087706151166625
+          },
+          {
+            "id": "hook-galaxy-14",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 654,
+              "y": 820
+            },
+            "baseRadius": 4,
+            "color": "#FAE1BB",
+            "opacity": 0.5843443434135067
+          },
+          {
+            "id": "hook-galaxy-15",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 503,
+              "y": 805
+            },
+            "baseRadius": 5,
+            "color": "#A1BAFF",
+            "opacity": 0.8372896374536967
+          },
+          {
+            "id": "hook-galaxy-16",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 528,
+              "y": 720
+            },
+            "baseRadius": 2,
+            "color": "#E9DFFF",
+            "opacity": 0.4402491069127125
+          },
+          {
+            "id": "hook-galaxy-17",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 668,
+              "y": 801
+            },
+            "baseRadius": 3,
+            "color": "#9FE5FF",
+            "opacity": 0.8488674264728486
+          },
+          {
+            "id": "hook-galaxy-18",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 528,
+              "y": 833
+            },
+            "baseRadius": 4,
+            "color": "#D7B4FF",
+            "opacity": 0.5650530032307415
+          },
+          {
+            "id": "hook-galaxy-19",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 548,
+              "y": 713
+            },
+            "baseRadius": 5,
+            "color": "#FAE1BB",
+            "opacity": 0.6293367704578365
+          },
+          {
+            "id": "hook-galaxy-20",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 645,
+              "y": 858
+            },
+            "baseRadius": 2,
+            "color": "#A1BAFF",
+            "opacity": 0.8060392036855911
+          },
+          {
+            "id": "hook-galaxy-21",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 452,
+              "y": 749
+            },
+            "baseRadius": 3,
+            "color": "#E9DFFF",
+            "opacity": 0.44732730817939387
+          },
+          {
+            "id": "hook-galaxy-22",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 621,
+              "y": 730
+            },
+            "baseRadius": 4,
+            "color": "#9FE5FF",
+            "opacity": 0.8683238995553906
+          },
+          {
+            "id": "hook-galaxy-23",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 670,
+              "y": 861
+            },
+            "baseRadius": 5,
+            "color": "#D7B4FF",
+            "opacity": 0.5255557070599057
+          },
+          {
+            "id": "hook-galaxy-24",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 453,
+              "y": 790
+            },
+            "baseRadius": 2,
+            "color": "#FAE1BB",
+            "opacity": 0.6756921527710593
+          },
+          {
+            "id": "hook-galaxy-25",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 618,
+              "y": 719
+            },
+            "baseRadius": 3,
+            "color": "#A1BAFF",
+            "opacity": 0.7682974477345322
+          },
+          {
+            "id": "hook-galaxy-26",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 592,
+              "y": 878
+            },
+            "baseRadius": 4,
+            "color": "#E9DFFF",
+            "opacity": 0.4638586352320467
+          },
+          {
+            "id": "hook-galaxy-27",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 465,
+              "y": 694
+            },
+            "baseRadius": 5,
+            "color": "#9FE5FF",
+            "opacity": 0.8785205470822268
+          },
+          {
+            "id": "hook-galaxy-28",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 714,
+              "y": 799
+            },
+            "baseRadius": 2,
+            "color": "#D7B4FF",
+            "opacity": 0.4920343488503037
+          },
+          {
+            "id": "hook-galaxy-29",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 573,
+              "y": 882
+            },
+            "baseRadius": 3,
+            "color": "#FAE1BB",
+            "opacity": 0.7213500318330264
+          },
+          {
+            "id": "hook-galaxy-30",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 418,
+              "y": 715
+            },
+            "baseRadius": 4,
+            "color": "#A1BAFF",
+            "opacity": 0.7257419595314839
+          },
+          {
+            "id": "hook-galaxy-31",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 703,
+              "y": 763
+            },
+            "baseRadius": 5,
+            "color": "#E9DFFF",
+            "opacity": 0.48910828421456803
+          },
+          {
+            "id": "hook-galaxy-32",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 507,
+              "y": 864
+            },
+            "baseRadius": 2,
+            "color": "#9FE5FF",
+            "opacity": 0.8790041364787313
+          },
+          {
+            "id": "hook-galaxy-33",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 542,
+              "y": 671
+            },
+            "baseRadius": 3,
+            "color": "#D7B4FF",
+            "opacity": 0.46597892533334395
+          },
+          {
+            "id": "hook-galaxy-34",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 722,
+              "y": 883
+            },
+            "baseRadius": 4,
+            "color": "#FAE1BB",
+            "opacity": 0.7642809525679717
+          },
+          {
+            "id": "hook-galaxy-35",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 431,
+              "y": 820
+            },
+            "baseRadius": 5,
+            "color": "#A1BAFF",
+            "opacity": 0.6802642954367091
+          },
+          {
+            "id": "hook-galaxy-36",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 488,
+              "y": 658
+            },
+            "baseRadius": 2,
+            "color": "#E9DFFF",
+            "opacity": 0.5219539290500146
+          },
+          {
+            "id": "hook-galaxy-37",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 760,
+              "y": 843
+            },
+            "baseRadius": 3,
+            "color": "#9FE5FF",
+            "opacity": 0.8697531725949874
+          },
+          {
+            "id": "hook-galaxy-38",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 413,
+              "y": 814
+            },
+            "baseRadius": 4,
+            "color": "#D7B4FF",
+            "opacity": 0.4485475785995946
+          },
+          {
+            "id": "hook-galaxy-39",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 652,
+              "y": 694
+            },
+            "baseRadius": 5,
+            "color": "#FAE1BB",
+            "opacity": 0.8025766709491611
+          },
+          {
+            "id": "hook-galaxy-40",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 628,
+              "y": 923
+            },
+            "baseRadius": 2,
+            "color": "#A1BAFF",
+            "opacity": 0.6338859001192869
+          },
+          {
+            "id": "hook-galaxy-41",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 365,
+              "y": 705
+            },
+            "baseRadius": 3,
+            "color": "#E9DFFF",
+            "opacity": 0.5609356079092869
+          },
+          {
+            "id": "hook-galaxy-42",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 656,
+              "y": 687
+            },
+            "baseRadius": 4,
+            "color": "#9FE5FF",
+            "opacity": 0.8511788531474773
+          },
+          {
+            "id": "hook-galaxy-43",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 725,
+              "y": 923
+            },
+            "baseRadius": 5,
+            "color": "#D7B4FF",
+            "opacity": 0.44051511763784906
+          },
+          {
+            "id": "hook-galaxy-44",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 349,
+              "y": 731
+            },
+            "baseRadius": 2,
+            "color": "#FAE1BB",
+            "opacity": 0.8345349738724039
+          },
+          {
+            "id": "horizon",
+            "kind": "orbit-ring",
+            "layerId": "world",
+            "position": {
+              "x": 570,
+              "y": 790
+            },
+            "baseRadius": 230,
+            "color": "#9B9BEF",
+            "opacity": 0.75,
+            "isHero": true,
+            "tracks": {
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 2.08
+                }
+              ]
+            }
+          },
+          {
+            "id": "home",
+            "kind": "earth",
+            "layerId": "world",
+            "position": {
+              "x": 570,
+              "y": 790
+            },
+            "baseRadius": 54,
+            "opacity": 0.94
+          },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "world",
+            "position": {
+              "x": 235,
+              "y": 990
+            },
+            "baseRadius": 119,
+            "tomhungStates": [
+              {
+                "frame": 0,
+                "facing": "three-quarter-right",
+                "emotion": "surprised",
+                "motion": "surprise",
+                "lookAtObjectId": "horizon",
+                "gestureTargetObjectId": "horizon"
+              }
+            ]
+          }
+        ],
+        "cameraTrack": [
+          {
+            "frame": 0,
+            "x": 540,
+            "y": 960,
+            "zoom": 1
+          },
+          {
+            "frame": 34,
+            "x": 540,
+            "y": 960,
+            "zoom": 1.045
+          }
+        ],
+        "textCues": [
+          {
+            "id": "hook",
+            "text": "VŨ TRỤ LỚN CỠ NÀO?",
+            "role": "title",
+            "space": "screen",
+            "x": 490,
+            "y": 258,
+            "fontSize": 56,
+            "startFrame": 0,
+            "endFrame": 164,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "age",
+            "text": "TUỔI VŨ TRỤ",
+            "role": "scientific-label",
+            "space": "screen",
+            "x": 490,
+            "y": 392,
+            "fontSize": 37,
+            "startFrame": 0,
+            "endFrame": 164,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "age-number",
+            "text": "13,8 tỷ năm",
+            "role": "data-value",
+            "space": "screen",
+            "x": 490,
+            "y": 489,
+            "fontSize": 80,
+            "startFrame": 5,
+            "endFrame": 164,
+            "animation": "emphasis-pop"
+          },
+          {
+            "id": "scale-note",
+            "text": "Minh họa không theo tỉ lệ",
+            "role": "scale-disclaimer",
+            "space": "screen",
+            "x": 490,
+            "y": 1282,
+            "fontSize": 31,
+            "startFrame": 0,
+            "endFrame": 164,
+            "animation": "masked-rise"
+          }
+        ],
+        "claimIds": [
+          "CL-01",
+          "CL-06",
+          "CL-07"
+        ]
+      }
+    },
+    {
+      "id": "s02_sunlight",
+      "chapterId": "ch01_scale",
+      "narrativePurpose": "Tia sáng đi một quãng đường, mất thời gian để đến nơi.",
+      "padStartFrames": 0,
+      "padEndFrames": 0,
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "pulse-callout",
+      "expression": "focused",
+      "dialogueText": "Thử bắt đầu từ Trái Đất. Ánh sáng Mặt Trời mất khoảng tám phút hai mươi giây để tới đây. Quãng đường ánh sáng đi trong một năm gọi là một năm ánh sáng.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "cinematicSfx": [
+          {
+            "id": "cosmic-orbit-chime",
+            "frame": 129,
+            "volume": 0.1
+          }
+        ]
+      },
+      "camera": "static",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "editing": {
+        "leadInMs": 80,
+        "tailOutMs": 150,
+        "trimVoSilence": true
+      },
+      "caption": [],
+      "events": [],
+      "motionScene": {
+        "sceneGroupId": "s02_sunlight",
+        "compositionFamily": "journey-follow-path",
+        "colorMood": "light",
+        "objects": [
+          {
+            "id": "sun",
+            "kind": "sun",
+            "layerId": "world",
+            "position": {
+              "x": 238,
+              "y": 760
+            },
+            "baseRadius": 119,
+            "isHero": true
+          },
+          {
+            "id": "earth",
+            "kind": "earth",
+            "layerId": "world",
+            "position": {
+              "x": 761,
+              "y": 760
+            },
+            "baseRadius": 79
+          },
+          {
+            "id": "sun-earth-path",
+            "kind": "distance-track",
+            "layerId": "world",
+            "position": {
+              "x": 518,
+              "y": 760
+            },
+            "baseRadius": 139,
+            "color": "#6D9DC7",
+            "opacity": 0.72
+          },
+          {
+            "id": "photon",
+            "kind": "sun",
+            "layerId": "world",
+            "position": {
+              "x": 355,
+              "y": 760
+            },
+            "baseRadius": 13,
+            "color": "#FFDB81",
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 355,
+                  "y": 760
+                },
+                {
+                  "frame": 55,
+                  "x": 355,
+                  "y": 760
+                },
+                {
+                  "frame": 129,
+                  "x": 684,
+                  "y": 760
+                }
+              ]
+            }
+          },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "world",
+            "position": {
+              "x": 290,
+              "y": 1034
+            },
+            "baseRadius": 101,
+            "tomhungStates": [
+              {
+                "frame": 0,
+                "facing": "three-quarter-right",
+                "emotion": "explaining",
+                "motion": "point-right",
+                "lookAtObjectId": "sun-earth-path",
+                "gestureTargetObjectId": "sun-earth-path"
+              }
+            ]
+          }
+        ],
+        "cameraTrack": [
+          {
+            "frame": 0,
+            "x": 540,
+            "y": 960,
+            "zoom": 1
+          }
+        ],
+        "textCues": [
+          {
+            "id": "route",
+            "text": "MẶT TRỜI → TRÁI ĐẤT",
+            "role": "title",
+            "space": "screen",
+            "x": 490,
+            "y": 258,
+            "fontSize": 56,
+            "startFrame": 0,
+            "endFrame": 249,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "sun-time",
+            "text": "8 phút 20 giây",
+            "role": "data-value",
+            "space": "screen",
+            "x": 490,
+            "y": 474,
+            "fontSize": 76,
+            "startFrame": 80,
+            "endFrame": 145,
+            "animation": "emphasis-pop"
+          },
+          {
+            "id": "light-year",
+            "text": "Một năm ánh sáng là",
+            "role": "scientific-label",
+            "space": "screen",
+            "x": 490,
+            "y": 1137,
+            "fontSize": 42,
+            "startFrame": 145,
+            "endFrame": 249,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "light-year-more",
+            "text": "quãng đường ánh sáng đi trong một năm",
+            "role": "scientific-label",
+            "space": "screen",
+            "x": 490,
+            "y": 1193,
+            "fontSize": 37,
+            "startFrame": 145,
+            "endFrame": 249,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "scale-note",
+            "text": "Minh họa không theo tỉ lệ",
+            "role": "scale-disclaimer",
+            "space": "screen",
+            "x": 490,
+            "y": 1282,
+            "fontSize": 31,
+            "startFrame": 0,
+            "endFrame": 249,
+            "animation": "masked-rise"
+          }
+        ],
+        "claimIds": [
+          "CL-02",
+          "CL-03"
+        ]
+      }
+    },
+    {
+      "id": "s03_nearest_star",
+      "chapterId": "ch01_scale",
+      "narrativePurpose": "Ánh sáng từ Proxima Centauri ta nhận hôm nay đã đi hơn bốn năm.",
+      "padStartFrames": 0,
+      "padEndFrames": 0,
+      "background": "deep-space",
+      "character": "guide-probe-v1",
+      "motion": "pulse-callout",
+      "expression": "focused",
+      "dialogueText": "Rời Hệ Mặt Trời, tới ngôi sao gần nhất cũng đã hơn bốn năm ánh sáng. Nghĩa là ánh sáng bạn nhận hôm nay đã rời ngôi sao ấy hơn bốn năm trước.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "audioCues": {
+        "ambience": "deep-space-bed"
+      },
+      "camera": "static",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "editing": {
+        "leadInMs": 80,
+        "tailOutMs": 150,
+        "trimVoSilence": true
+      },
+      "caption": [],
+      "events": [],
+      "motionScene": {
+        "sceneGroupId": "s03_nearest_star",
+        "compositionFamily": "fullscreen-science-viz",
+        "colorMood": "darkness",
+        "objects": [
+          {
+            "id": "nearest-star",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 265,
+              "y": 795
+            },
+            "baseRadius": 75,
+            "color": "#F7664F",
+            "isHero": true
+          },
+          {
+            "id": "home",
+            "kind": "earth",
+            "layerId": "world",
+            "position": {
+              "x": 752,
+              "y": 795
+            },
+            "baseRadius": 65
+          },
+          {
+            "id": "interstellar-path",
+            "kind": "distance-track",
+            "layerId": "world",
+            "position": {
+              "x": 526,
+              "y": 795
+            },
+            "baseRadius": 135,
+            "color": "#7090C9",
+            "opacity": 0.62
+          },
+          {
+            "id": "photon",
+            "kind": "sun",
+            "layerId": "world",
+            "position": {
+              "x": 340,
+              "y": 795
+            },
+            "baseRadius": 13,
+            "color": "#FFDB81",
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 340,
+                  "y": 795
+                },
+                {
+                  "frame": 135,
+                  "x": 340,
+                  "y": 795
+                },
+                {
+                  "frame": 217,
+                  "x": 686,
+                  "y": 795
+                }
+              ]
+            }
+          }
+        ],
+        "cameraTrack": [
+          {
+            "frame": 0,
+            "x": 540,
+            "y": 960,
+            "zoom": 1.05
+          },
+          {
+            "frame": 44,
+            "x": 540,
+            "y": 960,
+            "zoom": 1
+          }
+        ],
+        "textCues": [
+          {
+            "id": "nearest",
+            "text": "NGÔI SAO GẦN NHẤT",
+            "role": "title",
+            "space": "screen",
+            "x": 490,
+            "y": 258,
+            "fontSize": 56,
+            "startFrame": 0,
+            "endFrame": 245,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "proxima",
+            "text": "Proxima Centauri",
+            "role": "scientific-label",
+            "space": "screen",
+            "x": 267,
+            "y": 1005,
+            "fontSize": 40,
+            "startFrame": 0,
+            "endFrame": 245,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "home-label",
+            "text": "Trái Đất",
+            "role": "scientific-label",
+            "space": "screen",
+            "x": 750,
+            "y": 1005,
+            "fontSize": 40,
+            "startFrame": 0,
+            "endFrame": 245,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "star-distance",
+            "text": "4,24",
+            "role": "data-value",
+            "space": "screen",
+            "x": 490,
+            "y": 471,
+            "fontSize": 109,
+            "startFrame": 75,
+            "endFrame": 245,
+            "animation": "emphasis-pop"
+          },
+          {
+            "id": "distance-unit",
+            "text": "năm ánh sáng",
+            "role": "scientific-label",
+            "space": "screen",
+            "x": 490,
+            "y": 577,
+            "fontSize": 42,
+            "startFrame": 76,
+            "endFrame": 245,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "scale-note",
+            "text": "Minh họa không theo tỉ lệ",
+            "role": "scale-disclaimer",
+            "space": "screen",
+            "x": 490,
+            "y": 1282,
+            "fontSize": 31,
+            "startFrame": 0,
+            "endFrame": 245,
+            "animation": "masked-rise"
+          }
+        ],
+        "claimIds": [
+          "CL-03",
+          "CL-04"
+        ]
+      }
+    },
+    {
+      "id": "s04_milky_way",
+      "chapterId": "ch01_scale",
+      "narrativePurpose": "Khoảng cách đến sao gần nhất rất nhỏ so với bề ngang đĩa sao Ngân Hà.",
+      "padStartFrames": 0,
+      "padEndFrames": 0,
+      "background": "deep-space",
+      "character": "guide-probe-v1",
+      "motion": "pulse-callout",
+      "expression": "focused",
+      "dialogueText": "Lùi thêm một bước, cả vùng sao lân cận chỉ là một chấm nhỏ. Đĩa sao của Ngân Hà rộng khoảng một trăm nghìn năm ánh sáng.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "audioCues": {
+        "ambience": "deep-space-bed"
+      },
+      "camera": "static",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "editing": {
+        "leadInMs": 80,
+        "tailOutMs": 150,
+        "trimVoSilence": true
+      },
+      "caption": [],
+      "events": [],
+      "motionScene": {
+        "sceneGroupId": "s04_milky_way",
+        "compositionFamily": "top-down-diagram",
+        "colorMood": "discovery",
+        "objects": [
+          {
+            "id": "arm-0",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 542,
+              "y": 853
+            },
+            "baseRadius": 5.12,
+            "color": "#A1BAFF",
+            "opacity": 0.88
+          },
+          {
+            "id": "arm-1",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 481,
+              "y": 840
+            },
+            "baseRadius": 6.4,
+            "color": "#E9DFFF",
+            "opacity": 0.4891833632249888
+          },
+          {
+            "id": "arm-2",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 519,
+              "y": 820
+            },
+            "baseRadius": 7.68,
+            "color": "#9FE5FF",
+            "opacity": 0.7052574854466009
+          },
+          {
+            "id": "arm-3",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 546,
+              "y": 860
+            },
+            "baseRadius": 8.96,
+            "color": "#D7B4FF",
+            "opacity": 0.7605372599306257
+          },
+          {
+            "id": "arm-4",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 488,
+              "y": 854
+            },
+            "baseRadius": 5.12,
+            "color": "#FAE1BB",
+            "opacity": 0.45862036353590274
+          },
+          {
+            "id": "arm-5",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 492,
+              "y": 811
+            },
+            "baseRadius": 6.4,
+            "color": "#A1BAFF",
+            "opacity": 0.8721808511218424
+          },
+          {
+            "id": "arm-6",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 555,
+              "y": 861
+            },
+            "baseRadius": 7.68,
+            "color": "#E9DFFF",
+            "opacity": 0.5318885512214382
+          },
+          {
+            "id": "arm-7",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 466,
+              "y": 835
+            },
+            "baseRadius": 8.96,
+            "color": "#9FE5FF",
+            "opacity": 0.6467606653575029
+          },
+          {
+            "id": "arm-8",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 537,
+              "y": 820
+            },
+            "baseRadius": 5.12,
+            "color": "#D7B4FF",
+            "opacity": 0.808670527112836
+          },
+          {
+            "id": "arm-9",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 545,
+              "y": 875
+            },
+            "baseRadius": 6.4,
+            "color": "#FAE1BB",
+            "opacity": 0.44237206710628957
+          },
+          {
+            "id": "arm-10",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 464,
+              "y": 844
+            },
+            "baseRadius": 7.68,
+            "color": "#A1BAFF",
+            "opacity": 0.8492792143889951
+          },
+          {
+            "id": "arm-11",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 500,
+              "y": 802
+            },
+            "baseRadius": 8.96,
+            "color": "#E9DFFF",
+            "opacity": 0.583700307317852
+          },
+          {
+            "id": "arm-12",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 565,
+              "y": 872
+            },
+            "baseRadius": 5.12,
+            "color": "#9FE5FF",
+            "opacity": 0.5892049391649279
+          },
+          {
+            "id": "arm-13",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 450,
+              "y": 828
+            },
+            "baseRadius": 6.4,
+            "color": "#D7B4FF",
+            "opacity": 0.8462358217015062
+          },
+          {
+            "id": "arm-14",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 556,
+              "y": 823
+            },
+            "baseRadius": 7.68,
+            "color": "#FAE1BB",
+            "opacity": 0.44159345437978204
+          },
+          {
+            "id": "arm-15",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 530,
+              "y": 885
+            },
+            "baseRadius": 8.96,
+            "color": "#A1BAFF",
+            "opacity": 0.812923010775709
+          },
+          {
+            "id": "arm-16",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 443,
+              "y": 824
+            },
+            "baseRadius": 5.12,
+            "color": "#E9DFFF",
+            "opacity": 0.6409356875637138
+          },
+          {
+            "id": "arm-17",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 522,
+              "y": 798
+            },
+            "baseRadius": 6.4,
+            "color": "#9FE5FF",
+            "opacity": 0.536681550431512
+          },
+          {
+            "id": "arm-18",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 571,
+              "y": 884
+            },
+            "baseRadius": 7.68,
+            "color": "#D7B4FF",
+            "opacity": 0.8705628834144483
+          },
+          {
+            "id": "arm-19",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 436,
+              "y": 821
+            },
+            "baseRadius": 8.96,
+            "color": "#FAE1BB",
+            "opacity": 0.45633987161844375
+          },
+          {
+            "id": "arm-20",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 575,
+              "y": 828
+            },
+            "baseRadius": 5.12,
+            "color": "#A1BAFF",
+            "opacity": 0.765696554542865
+          },
+          {
+            "id": "arm-21",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 507,
+              "y": 889
+            },
+            "baseRadius": 6.4,
+            "color": "#E9DFFF",
+            "opacity": 0.6995262196022962
+          },
+          {
+            "id": "arm-22",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 434,
+              "y": 799
+            },
+            "baseRadius": 5.12,
+            "color": "#9FE5FF",
+            "opacity": 0.49292402821263837
+          },
+          {
+            "id": "arm-23",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 556,
+              "y": 806
+            },
+            "baseRadius": 6.4,
+            "color": "#D7B4FF",
+            "opacity": 0.8799224675489206
+          },
+          {
+            "id": "arm-24",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 567,
+              "y": 898
+            },
+            "baseRadius": 2.56,
+            "color": "#FAE1BB",
+            "opacity": 0.4855630967149233
+          },
+          {
+            "id": "arm-25",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 422,
+              "y": 810
+            },
+            "baseRadius": 3.84,
+            "color": "#A1BAFF",
+            "opacity": 0.7109568519838487
+          },
+          {
+            "id": "arm-26",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 593,
+              "y": 834
+            },
+            "baseRadius": 5.12,
+            "color": "#E9DFFF",
+            "opacity": 0.7553071025894111
+          },
+          {
+            "id": "arm-27",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 480,
+              "y": 888
+            },
+            "baseRadius": 6.4,
+            "color": "#9FE5FF",
+            "opacity": 0.4610427959698397
+          },
+          {
+            "id": "arm-28",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 444,
+              "y": 777
+            },
+            "baseRadius": 2.56,
+            "color": "#D7B4FF",
+            "opacity": 0.8736492651796031
+          },
+          {
+            "id": "arm-29",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 595,
+              "y": 828
+            },
+            "baseRadius": 3.84,
+            "color": "#FAE1BB",
+            "opacity": 0.5271858501444107
+          },
+          {
+            "id": "arm-30",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 548,
+              "y": 910
+            },
+            "baseRadius": 5.12,
+            "color": "#A1BAFF",
+            "opacity": 0.6525949747700691
+          },
+          {
+            "id": "arm-31",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 410,
+              "y": 796
+            },
+            "baseRadius": 6.4,
+            "color": "#E9DFFF",
+            "opacity": 0.8043132544465975
+          },
+          {
+            "id": "arm-32",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 611,
+              "y": 841
+            },
+            "baseRadius": 2.56,
+            "color": "#9FE5FF",
+            "opacity": 0.4433040728060758
+          },
+          {
+            "id": "arm-33",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 456,
+              "y": 883
+            },
+            "baseRadius": 3.84,
+            "color": "#D7B4FF",
+            "opacity": 0.8521891954271203
+          },
+          {
+            "id": "arm-34",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 468,
+              "y": 763
+            },
+            "baseRadius": 5.12,
+            "color": "#FAE1BB",
+            "opacity": 0.5782494545815975
+          },
+          {
+            "id": "arm-35",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 625,
+              "y": 861
+            },
+            "baseRadius": 6.4,
+            "color": "#A1BAFF",
+            "opacity": 0.5947594702355549
+          },
+          {
+            "id": "arm-36",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 509,
+              "y": 912
+            },
+            "baseRadius": 2.56,
+            "color": "#E9DFFF",
+            "opacity": 0.843061162470969
+          },
+          {
+            "id": "arm-37",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 405,
+              "y": 778
+            },
+            "baseRadius": 3.84,
+            "color": "#9FE5FF",
+            "opacity": 0.44096878342430856
+          },
+          {
+            "id": "arm-38",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 628,
+              "y": 850
+            },
+            "baseRadius": 5.12,
+            "color": "#D7B4FF",
+            "opacity": 0.8170677081126544
+          },
+          {
+            "id": "arm-39",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 433,
+              "y": 878
+            },
+            "baseRadius": 6.4,
+            "color": "#FAE1BB",
+            "opacity": 0.6351241470687581
+          },
+          {
+            "id": "arm-40",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 499,
+              "y": 758
+            },
+            "baseRadius": 2.56,
+            "color": "#A1BAFF",
+            "opacity": 0.541561469474844
+          },
+          {
+            "id": "arm-41",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 635,
+              "y": 897
+            },
+            "baseRadius": 3.84,
+            "color": "#E9DFFF",
+            "opacity": 0.8687965024665321
+          },
+          {
+            "id": "arm-42",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 454,
+              "y": 898
+            },
+            "baseRadius": 5.12,
+            "color": "#9FE5FF",
+            "opacity": 0.45420292760044495
+          },
+          {
+            "id": "arm-43",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 414,
+              "y": 756
+            },
+            "baseRadius": 6.4,
+            "color": "#D7B4FF",
+            "opacity": 0.7707813499465166
+          },
+          {
+            "id": "arm-44",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 646,
+              "y": 863
+            },
+            "baseRadius": 2.56,
+            "color": "#FAE1BB",
+            "opacity": 0.6937670940790114
+          },
+          {
+            "id": "arm-45",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 413,
+              "y": 873
+            },
+            "baseRadius": 3.84,
+            "color": "#A1BAFF",
+            "opacity": 0.49678245510582525
+          },
+          {
+            "id": "arm-46",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 531,
+              "y": 758
+            },
+            "baseRadius": 5.12,
+            "color": "#E9DFFF",
+            "opacity": 0.8796899248436907
+          },
+          {
+            "id": "arm-47",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 623,
+              "y": 927
+            },
+            "baseRadius": 6.4,
+            "color": "#9FE5FF",
+            "opacity": 0.4820657803927739
+          },
+          {
+            "id": "arm-48",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 397,
+              "y": 865
+            },
+            "baseRadius": 2.56,
+            "color": "#D7B4FF",
+            "opacity": 0.7166203020698836
+          },
+          {
+            "id": "arm-49",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 444,
+              "y": 739
+            },
+            "baseRadius": 3.84,
+            "color": "#FAE1BB",
+            "opacity": 0.7500097689457508
+          },
+          {
+            "id": "arm-50",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 662,
+              "y": 884
+            },
+            "baseRadius": 5.12,
+            "color": "#A1BAFF",
+            "opacity": 0.4636054614918533
+          },
+          {
+            "id": "arm-51",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 392,
+              "y": 866
+            },
+            "baseRadius": 6.4,
+            "color": "#E9DFFF",
+            "opacity": 0.8749670905900856
+          },
+          {
+            "id": "arm-52",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 558,
+              "y": 760
+            },
+            "baseRadius": 2.56,
+            "color": "#9FE5FF",
+            "opacity": 0.5225767618544412
+          },
+          {
+            "id": "arm-53",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 594,
+              "y": 947
+            },
+            "baseRadius": 3.84,
+            "color": "#D7B4FF",
+            "opacity": 0.6584345035440571
+          },
+          {
+            "id": "arm-54",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 356,
+              "y": 819
+            },
+            "baseRadius": 5.12,
+            "color": "#FAE1BB",
+            "opacity": 0.7998542639590803
+          },
+          {
+            "id": "arm-55",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 502,
+              "y": 736
+            },
+            "baseRadius": 6.4,
+            "color": "#A1BAFF",
+            "opacity": 0.4443888145638095
+          },
+          {
+            "id": "arm-56",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 670,
+              "y": 912
+            },
+            "baseRadius": 2.56,
+            "color": "#E9DFFF",
+            "opacity": 0.8549637137434942
+          },
+          {
+            "id": "arm-57",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 369,
+              "y": 855
+            },
+            "baseRadius": 3.84,
+            "color": "#9FE5FF",
+            "opacity": 0.5728562229377395
+          },
+          {
+            "id": "arm-58",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 582,
+              "y": 763
+            },
+            "baseRadius": 5.12,
+            "color": "#D7B4FF",
+            "opacity": 0.6003599854714812
+          },
+          {
+            "id": "arm-59",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 561,
+              "y": 956
+            },
+            "baseRadius": 6.4,
+            "color": "#FAE1BB",
+            "opacity": 0.839757474325673
+          },
+          {
+            "id": "arm-60",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 341,
+              "y": 772
+            },
+            "baseRadius": 2.56,
+            "color": "#A1BAFF",
+            "opacity": 0.4404984945332356
+          },
+          {
+            "id": "arm-61",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 577,
+              "y": 755
+            },
+            "baseRadius": 3.84,
+            "color": "#E9DFFF",
+            "opacity": 0.8211016977732788
+          },
+          {
+            "id": "arm-62",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 659,
+              "y": 944
+            },
+            "baseRadius": 5.12,
+            "color": "#9FE5FF",
+            "opacity": 0.6293301400815308
+          },
+          {
+            "id": "arm-63",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 344,
+              "y": 837
+            },
+            "baseRadius": 6.4,
+            "color": "#D7B4FF",
+            "opacity": 0.5465248687870268
+          },
+          {
+            "id": "arm-64",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 605,
+              "y": 767
+            },
+            "baseRadius": 2.56,
+            "color": "#FAE1BB",
+            "opacity": 0.8668829532948591
+          },
+          {
+            "id": "arm-65",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 529,
+              "y": 961
+            },
+            "baseRadius": 3.84,
+            "color": "#A1BAFF",
+            "opacity": 0.45221103768651855
+          },
+          {
+            "id": "arm-66",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 352,
+              "y": 734
+            },
+            "baseRadius": 5.12,
+            "color": "#E9DFFF",
+            "opacity": 0.7757880621720348
+          },
+          {
+            "id": "arm-67",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 653,
+              "y": 798
+            },
+            "baseRadius": 6.4,
+            "color": "#9FE5FF",
+            "opacity": 0.6879841681414559
+          },
+          {
+            "id": "arm-68",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 617,
+              "y": 970
+            },
+            "baseRadius": 2.56,
+            "color": "#D7B4FF",
+            "opacity": 0.5007559243291481
+          },
+          {
+            "id": "arm-69",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 319,
+              "y": 807
+            },
+            "baseRadius": 3.84,
+            "color": "#FAE1BB",
+            "opacity": 0.8793025357898184
+          },
+          {
+            "id": "arm-70",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 630,
+              "y": 773
+            },
+            "baseRadius": 5.12,
+            "color": "#A1BAFF",
+            "opacity": 0.4786938793085951
+          },
+          {
+            "id": "arm-71",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 501,
+              "y": 962
+            },
+            "baseRadius": 6.4,
+            "color": "#E9DFFF",
+            "opacity": 0.7222438438759138
+          },
+          {
+            "id": "arm-72",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 378,
+              "y": 708
+            },
+            "baseRadius": 2.56,
+            "color": "#9FE5FF",
+            "opacity": 0.7446489927747498
+          },
+          {
+            "id": "arm-73",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 708,
+              "y": 855
+            },
+            "baseRadius": 3.84,
+            "color": "#D7B4FF",
+            "opacity": 0.4663065538315867
+          },
+          {
+            "id": "arm-74",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 542,
+              "y": 977
+            },
+            "baseRadius": 5.12,
+            "color": "#FAE1BB",
+            "opacity": 0.8761333984966131
+          },
+          {
+            "id": "arm-75",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 304,
+              "y": 766
+            },
+            "baseRadius": 6.4,
+            "color": "#A1BAFF",
+            "opacity": 0.5180645350234625
+          },
+          {
+            "id": "arm-76",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 662,
+              "y": 787
+            },
+            "baseRadius": 2.56,
+            "color": "#E9DFFF",
+            "opacity": 0.6642751357432908
+          },
+          {
+            "id": "arm-77",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 477,
+              "y": 963
+            },
+            "baseRadius": 3.84,
+            "color": "#9FE5FF",
+            "opacity": 0.7952966985272091
+          },
+          {
+            "id": "arm-78",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 409,
+              "y": 692
+            },
+            "baseRadius": 5.12,
+            "color": "#D7B4FF",
+            "opacity": 0.44562552780960707
+          },
+          {
+            "id": "arm-79",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 731,
+              "y": 911
+            },
+            "baseRadius": 6.4,
+            "color": "#FAE1BB",
+            "opacity": 0.8576008137453429
+          },
+          {
+            "id": "arm-80",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 445,
+              "y": 954
+            },
+            "baseRadius": 2.56,
+            "color": "#A1BAFF",
+            "opacity": 0.5675244137541664
+          },
+          {
+            "id": "arm-81",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 314,
+              "y": 719
+            },
+            "baseRadius": 3.84,
+            "color": "#E9DFFF",
+            "opacity": 0.6060025374029363
+          },
+          {
+            "id": "arm-82",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 700,
+              "y": 812
+            },
+            "baseRadius": 5.12,
+            "color": "#9FE5FF",
+            "opacity": 0.8363270858386957
+          },
+          {
+            "id": "arm-83",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 452,
+              "y": 962
+            },
+            "baseRadius": 6.4,
+            "color": "#D7B4FF",
+            "opacity": 0.4401829191852036
+          },
+          {
+            "id": "arm-84",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 437,
+              "y": 682
+            },
+            "baseRadius": 2.56,
+            "color": "#FAE1BB",
+            "opacity": 0.8250221364384336
+          },
+          {
+            "id": "arm-85",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 727,
+              "y": 957
+            },
+            "baseRadius": 3.84,
+            "color": "#A1BAFF",
+            "opacity": 0.6235577504526071
+          },
+          {
+            "id": "arm-86",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 351,
+              "y": 904
+            },
+            "baseRadius": 5.12,
+            "color": "#E9DFFF",
+            "opacity": 0.5515682499633869
+          },
+          {
+            "id": "arm-87",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 364,
+              "y": 682
+            },
+            "baseRadius": 6.4,
+            "color": "#9FE5FF",
+            "opacity": 0.8648235846463197
+          },
+          {
+            "id": "arm-88",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 740,
+              "y": 854
+            },
+            "baseRadius": 2.56,
+            "color": "#D7B4FF",
+            "opacity": 0.45036560584128005
+          },
+          {
+            "id": "arm-89",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 419,
+              "y": 955
+            },
+            "baseRadius": 3.84,
+            "color": "#FAE1BB",
+            "opacity": 0.780713162286039
+          },
+          {
+            "id": "arm-90",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 462,
+              "y": 676
+            },
+            "baseRadius": 5.12,
+            "color": "#A1BAFF",
+            "opacity": 0.6821815178298358
+          },
+          {
+            "id": "arm-91",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 708,
+              "y": 989
+            },
+            "baseRadius": 6.4,
+            "color": "#E9DFFF",
+            "opacity": 0.5048416352207153
+          },
+          {
+            "id": "arm-92",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 282,
+              "y": 839
+            },
+            "baseRadius": 2.56,
+            "color": "#9FE5FF",
+            "opacity": 0.8787605734347861
+          },
+          {
+            "id": "arm-93",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 457,
+              "y": 670
+            },
+            "baseRadius": 3.84,
+            "color": "#D7B4FF",
+            "opacity": 0.47544977011471395
+          },
+          {
+            "id": "arm-94",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 768,
+              "y": 910
+            },
+            "baseRadius": 5.12,
+            "color": "#FAE1BB",
+            "opacity": 0.7278235137021142
+          },
+          {
+            "id": "arm-95",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 375,
+              "y": 939
+            },
+            "baseRadius": 6.4,
+            "color": "#A1BAFF",
+            "opacity": 0.7392285525683768
+          },
+          {
+            "id": "arm-96",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 485,
+              "y": 671
+            },
+            "baseRadius": 2.56,
+            "color": "#E9DFFF",
+            "opacity": 0.4691441691498624
+          },
+          {
+            "id": "arm-97",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 685,
+              "y": 1011
+            },
+            "baseRadius": 3.84,
+            "color": "#9FE5FF",
+            "opacity": 0.8771473668381808
+          },
+          {
+            "id": "arm-98",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 247,
+              "y": 777
+            },
+            "baseRadius": 5.12,
+            "color": "#D7B4FF",
+            "opacity": 0.5136523500515222
+          },
+          {
+            "id": "arm-99",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 573,
+              "y": 694
+            },
+            "baseRadius": 6.4,
+            "color": "#FAE1BB",
+            "opacity": 0.6701127546538683
+          },
+          {
+            "id": "arm-100",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 761,
+              "y": 973
+            },
+            "baseRadius": 2.56,
+            "color": "#A1BAFF",
+            "opacity": 0.7906437705075267
+          },
+          {
+            "id": "arm-101",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 319,
+              "y": 907
+            },
+            "baseRadius": 3.84,
+            "color": "#E9DFFF",
+            "opacity": 0.44701334085793154
+          },
+          {
+            "id": "arm-102",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 514,
+              "y": 669
+            },
+            "baseRadius": 5.12,
+            "color": "#9FE5FF",
+            "opacity": 0.8600986366978732
+          },
+          {
+            "id": "arm-103",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 664,
+              "y": 1027
+            },
+            "baseRadius": 6.4,
+            "color": "#D7B4FF",
+            "opacity": 0.5622577851057504
+          },
+          {
+            "id": "arm-104",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 240,
+              "y": 725
+            },
+            "baseRadius": 2.56,
+            "color": "#FAE1BB",
+            "opacity": 0.6116831489310086
+          },
+          {
+            "id": "arm-105",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 684,
+              "y": 748
+            },
+            "baseRadius": 3.84,
+            "color": "#A1BAFF",
+            "opacity": 0.8327724148866568
+          },
+          {
+            "id": "arm-106",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 705,
+              "y": 1023
+            },
+            "baseRadius": 5.12,
+            "color": "#E9DFFF",
+            "opacity": 0.44002227981048697
+          },
+          {
+            "id": "arm-107",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 258,
+              "y": 853
+            },
+            "baseRadius": 6.4,
+            "color": "#9FE5FF",
+            "opacity": 0.8288262608243155
+          },
+          {
+            "id": "arm-108",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 556,
+              "y": 674
+            },
+            "baseRadius": 2.56,
+            "color": "#D7B4FF",
+            "opacity": 0.6178110467957828
+          },
+          {
+            "id": "arm-109",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 645,
+              "y": 1039
+            },
+            "baseRadius": 3.84,
+            "color": "#FAE1BB",
+            "opacity": 0.5566880582247997
+          },
+          {
+            "id": "arm-110",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 248,
+              "y": 687
+            },
+            "baseRadius": 5.12,
+            "color": "#A1BAFF",
+            "opacity": 0.8626198480472665
+          },
+          {
+            "id": "arm-111",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 767,
+              "y": 817
+            },
+            "baseRadius": 6.4,
+            "color": "#E9DFFF",
+            "opacity": 0.448667932799766
+          },
+          {
+            "id": "arm-112",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 598,
+              "y": 1042
+            },
+            "baseRadius": 2.56,
+            "color": "#9FE5FF",
+            "opacity": 0.7855531788786834
+          },
+          {
+            "id": "arm-113",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 213,
+              "y": 779
+            },
+            "baseRadius": 3.84,
+            "color": "#D7B4FF",
+            "opacity": 0.6763632330868761
+          },
+          {
+            "id": "arm-114",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 617,
+              "y": 691
+            },
+            "baseRadius": 5.12,
+            "color": "#FAE1BB",
+            "opacity": 0.5090367080061541
+          },
+          {
+            "id": "arm-115",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 622,
+              "y": 1049
+            },
+            "baseRadius": 6.4,
+            "color": "#A1BAFF",
+            "opacity": 0.87806441977559
+          },
+          {
+            "id": "arm-116",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 260,
+              "y": 660
+            },
+            "baseRadius": 2.56,
+            "color": "#E9DFFF",
+            "opacity": 0.472335739390563
+          },
+          {
+            "id": "galaxy-core",
+            "kind": "sun",
+            "layerId": "world",
+            "position": {
+              "x": 512,
+              "y": 840
+            },
+            "baseRadius": 22,
+            "color": "#FBD6A6",
+            "opacity": 0.78,
+            "isHero": true
+          },
+          {
+            "id": "local-marker",
+            "kind": "orbit-ring",
+            "layerId": "world",
+            "position": {
+              "x": 681,
+              "y": 861
+            },
+            "baseRadius": 22,
+            "color": "#98FAEF",
+            "opacity": 0.95
+          },
+          {
+            "id": "local-dot",
+            "kind": "earth",
+            "layerId": "world",
+            "position": {
+              "x": 681,
+              "y": 861
+            },
+            "baseRadius": 9
+          },
+          {
+            "id": "galaxy-span",
+            "kind": "distance-track",
+            "layerId": "world",
+            "position": {
+              "x": 505,
+              "y": 1090
+            },
+            "baseRadius": 183,
+            "color": "#8BB5E0",
+            "opacity": 0.7
+          }
+        ],
+        "cameraTrack": [
+          {
+            "frame": 0,
+            "x": 540,
+            "y": 960,
+            "zoom": 1.17
+          },
+          {
+            "frame": 65,
+            "x": 540,
+            "y": 960,
+            "zoom": 1
+          }
+        ],
+        "textCues": [
+          {
+            "id": "galaxy",
+            "text": "ĐĨA SAO NGÂN HÀ",
+            "role": "title",
+            "space": "screen",
+            "x": 490,
+            "y": 258,
+            "fontSize": 56,
+            "startFrame": 0,
+            "endFrame": 193,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "galaxy-span-number",
+            "text": "100.000",
+            "role": "data-value",
+            "space": "screen",
+            "x": 490,
+            "y": 461,
+            "fontSize": 107,
+            "startFrame": 110,
+            "endFrame": 193,
+            "animation": "emphasis-pop"
+          },
+          {
+            "id": "galaxy-span-unit",
+            "text": "năm ánh sáng",
+            "role": "scientific-label",
+            "space": "screen",
+            "x": 490,
+            "y": 557,
+            "fontSize": 43,
+            "startFrame": 111,
+            "endFrame": 193,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "local",
+            "text": "Gần Mặt Trời",
+            "role": "scientific-label",
+            "space": "screen",
+            "x": 695,
+            "y": 965,
+            "fontSize": 34,
+            "startFrame": 23,
+            "endFrame": 193,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "scale-note",
+            "text": "Minh họa không theo tỉ lệ",
+            "role": "scale-disclaimer",
+            "space": "screen",
+            "x": 490,
+            "y": 1282,
+            "fontSize": 31,
+            "startFrame": 0,
+            "endFrame": 193,
+            "animation": "masked-rise"
+          }
+        ],
+        "claimIds": [
+          "CL-05"
+        ]
+      }
+    },
+    {
+      "id": "s05_expansion",
+      "chapterId": "ch02_horizon",
+      "narrativePurpose": "Khoảng cách hiện tại đã tăng trong thời gian ánh sáng truyền.",
+      "padStartFrames": 0,
+      "padEndFrames": 0,
+      "background": "deep-space",
+      "character": "guide-probe-v1",
+      "motion": "pulse-callout",
+      "expression": "focused",
+      "dialogueText": "Giờ tưởng tượng một tia sáng đang bay về phía ta, trong khi các khoảng cách trong không gian giãn ra. Vì thế, nơi phát ra ánh sáng có thể ở xa hơn nhiều vào lúc ta nhận được nó.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "cinematicSfx": [
+          {
+            "id": "cosmic-whoosh",
+            "frame": 30,
+            "volume": 0.1
+          }
+        ]
+      },
+      "camera": "static",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "editing": {
+        "leadInMs": 80,
+        "tailOutMs": 150,
+        "trimVoSilence": true
+      },
+      "caption": [],
+      "events": [],
+      "motionScene": {
+        "sceneGroupId": "s05_expansion",
+        "compositionFamily": "scientific-cutaway",
+        "colorMood": "mystery",
+        "objects": [
+          {
+            "id": "space-grid",
+            "kind": "gravity-grid",
+            "layerId": "world",
+            "position": {
+              "x": 515,
+              "y": 803
+            },
+            "baseRadius": 221,
+            "color": "#6B8DCF",
+            "opacity": 0.7,
+            "isHero": true,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 0.62
+                },
+                {
+                  "frame": 78,
+                  "value": 0.62
+                },
+                {
+                  "frame": 249,
+                  "value": 1.18
+                }
+              ]
+            }
+          },
+          {
+            "id": "space-marker-0",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 382,
+              "y": 800
+            },
+            "baseRadius": 10,
+            "color": "#A8C9F5",
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 382,
+                  "y": 800
+                },
+                {
+                  "frame": 78,
+                  "x": 382,
+                  "y": 800
+                },
+                {
+                  "frame": 249,
+                  "x": 224,
+                  "y": 800
+                }
+              ]
+            }
+          },
+          {
+            "id": "space-marker-1",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 648,
+              "y": 800
+            },
+            "baseRadius": 10,
+            "color": "#A8C9F5",
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 648,
+                  "y": 800
+                },
+                {
+                  "frame": 78,
+                  "x": 648,
+                  "y": 800
+                },
+                {
+                  "frame": 249,
+                  "x": 806,
+                  "y": 800
+                }
+              ]
+            }
+          },
+          {
+            "id": "space-marker-2",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 382,
+              "y": 682
+            },
+            "baseRadius": 10,
+            "color": "#A8C9F5",
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 382,
+                  "y": 682
+                },
+                {
+                  "frame": 78,
+                  "x": 382,
+                  "y": 682
+                },
+                {
+                  "frame": 249,
+                  "x": 224,
+                  "y": 682
+                }
+              ]
+            }
+          },
+          {
+            "id": "space-marker-3",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 648,
+              "y": 682
+            },
+            "baseRadius": 10,
+            "color": "#A8C9F5",
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 648,
+                  "y": 682
+                },
+                {
+                  "frame": 78,
+                  "x": 648,
+                  "y": 682
+                },
+                {
+                  "frame": 249,
+                  "x": 806,
+                  "y": 682
+                }
+              ]
+            }
+          },
+          {
+            "id": "space-marker-4",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 382,
+              "y": 918
+            },
+            "baseRadius": 10,
+            "color": "#A8C9F5",
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 382,
+                  "y": 918
+                },
+                {
+                  "frame": 78,
+                  "x": 382,
+                  "y": 918
+                },
+                {
+                  "frame": 249,
+                  "x": 224,
+                  "y": 918
+                }
+              ]
+            }
+          },
+          {
+            "id": "space-marker-5",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 648,
+              "y": 918
+            },
+            "baseRadius": 10,
+            "color": "#A8C9F5",
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 648,
+                  "y": 918
+                },
+                {
+                  "frame": 78,
+                  "x": 648,
+                  "y": 918
+                },
+                {
+                  "frame": 249,
+                  "x": 806,
+                  "y": 918
+                }
+              ]
+            }
+          },
+          {
+            "id": "observer",
+            "kind": "earth",
+            "layerId": "world",
+            "position": {
+              "x": 224,
+              "y": 800
+            },
+            "baseRadius": 46,
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 382,
+                  "y": 800
+                },
+                {
+                  "frame": 78,
+                  "x": 382,
+                  "y": 800
+                },
+                {
+                  "frame": 249,
+                  "x": 224,
+                  "y": 800
+                }
+              ]
+            }
+          },
+          {
+            "id": "emitter",
+            "kind": "sun",
+            "layerId": "world",
+            "position": {
+              "x": 648,
+              "y": 800
+            },
+            "baseRadius": 30,
+            "color": "#B5D5FF",
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 648,
+                  "y": 800
+                },
+                {
+                  "frame": 78,
+                  "x": 648,
+                  "y": 800
+                },
+                {
+                  "frame": 249,
+                  "x": 806,
+                  "y": 800
+                }
+              ]
+            }
+          },
+          {
+            "id": "photon",
+            "kind": "sun",
+            "layerId": "world",
+            "position": {
+              "x": 648,
+              "y": 800
+            },
+            "baseRadius": 13,
+            "color": "#FFDB81",
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 648,
+                  "y": 800
+                },
+                {
+                  "frame": 29,
+                  "x": 648,
+                  "y": 800
+                },
+                {
+                  "frame": 249,
+                  "x": 224,
+                  "y": 800
+                }
+              ]
+            }
+          }
+        ],
+        "cameraTrack": [
+          {
+            "frame": 0,
+            "x": 540,
+            "y": 960,
+            "zoom": 1
+          }
+        ],
+        "textCues": [
+          {
+            "id": "expansion",
+            "text": "KHÔNG GIAN GIÃN NỞ",
+            "role": "title",
+            "space": "screen",
+            "x": 490,
+            "y": 258,
+            "fontSize": 56,
+            "startFrame": 0,
+            "endFrame": 282,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "spacing",
+            "text": "Các mốc xa nhau dần",
+            "role": "scientific-label",
+            "space": "screen",
+            "x": 490,
+            "y": 460,
+            "fontSize": 47,
+            "startFrame": 80,
+            "endFrame": 282,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "light-in-transit",
+            "text": "Tia sáng đang truyền",
+            "role": "scientific-label",
+            "space": "screen",
+            "x": 490,
+            "y": 1074,
+            "fontSize": 43,
+            "startFrame": 24,
+            "endFrame": 157,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "scale-note",
+            "text": "Minh họa không theo tỉ lệ",
+            "role": "scale-disclaimer",
+            "space": "screen",
+            "x": 490,
+            "y": 1282,
+            "fontSize": 31,
+            "startFrame": 0,
+            "endFrame": 282,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "emitter-recedes",
+            "text": "Nguồn phát xa hơn",
+            "role": "scientific-label",
+            "space": "screen",
+            "x": 490,
+            "y": 1074,
+            "fontSize": 43,
+            "startFrame": 157,
+            "endFrame": 282,
+            "animation": "masked-rise"
+          }
+        ],
+        "claimIds": [
+          "CL-01",
+          "CL-06"
+        ]
+      }
+    },
+    {
+      "id": "s06_payoff",
+      "chapterId": "ch02_horizon",
+      "narrativePurpose": "Con số chỉ kích thước phần quan sát được hiện nay; kích thước toàn vũ trụ chưa rõ.",
+      "padStartFrames": 0,
+      "padEndFrames": 0,
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "pulse-callout",
+      "expression": "focused",
+      "dialogueText": "Con số chín mươi ba tỷ năm ánh sáng là bề ngang của vùng ta quan sát được hôm nay. Còn toàn bộ vũ trụ lớn đến đâu, chúng ta vẫn chưa biết.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "cinematicSfx": [
+          {
+            "id": "cosmic-scale-ping",
+            "frame": 11,
+            "volume": 0.1
+          }
+        ]
+      },
+      "camera": "static",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "editing": {
+        "leadInMs": 80,
+        "tailOutMs": 380,
+        "trimVoSilence": true
+      },
+      "caption": [],
+      "events": [],
+      "motionScene": {
+        "sceneGroupId": "s06_payoff",
+        "compositionFamily": "cause-effect-transformation",
+        "colorMood": "discovery",
+        "objects": [
+          {
+            "id": "cluster-0",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 549,
+              "y": 799
+            },
+            "baseRadius": 3,
+            "color": "#A1BAFF",
+            "opacity": 0.35
+          },
+          {
+            "id": "cluster-1",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 485,
+              "y": 831
+            },
+            "baseRadius": 4,
+            "color": "#E9DFFF",
+            "opacity": 0.48
+          },
+          {
+            "id": "cluster-2",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 525,
+              "y": 738
+            },
+            "baseRadius": 5,
+            "color": "#9FE5FF",
+            "opacity": 0.61
+          },
+          {
+            "id": "cluster-3",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 564,
+              "y": 856
+            },
+            "baseRadius": 6,
+            "color": "#D7B4FF",
+            "opacity": 0.74
+          },
+          {
+            "id": "cluster-4",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 440,
+              "y": 785
+            },
+            "baseRadius": 7,
+            "color": "#FAE1BB",
+            "opacity": 0.87
+          },
+          {
+            "id": "cluster-5",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 595,
+              "y": 751
+            },
+            "baseRadius": 3,
+            "color": "#A1BAFF",
+            "opacity": 0.35
+          },
+          {
+            "id": "cluster-6",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 495,
+              "y": 893
+            },
+            "baseRadius": 4,
+            "color": "#E9DFFF",
+            "opacity": 0.48
+          },
+          {
+            "id": "cluster-7",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 472,
+              "y": 707
+            },
+            "baseRadius": 5,
+            "color": "#9FE5FF",
+            "opacity": 0.61
+          },
+          {
+            "id": "cluster-8",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 624,
+              "y": 837
+            },
+            "baseRadius": 6,
+            "color": "#D7B4FF",
+            "opacity": 0.74
+          },
+          {
+            "id": "cluster-9",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 412,
+              "y": 844
+            },
+            "baseRadius": 7,
+            "color": "#FAE1BB",
+            "opacity": 0.87
+          },
+          {
+            "id": "cluster-10",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 572,
+              "y": 688
+            },
+            "baseRadius": 3,
+            "color": "#A1BAFF",
+            "opacity": 0.35
+          },
+          {
+            "id": "cluster-11",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 558,
+              "y": 922
+            },
+            "baseRadius": 4,
+            "color": "#E9DFFF",
+            "opacity": 0.48
+          },
+          {
+            "id": "cluster-12",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 404,
+              "y": 732
+            },
+            "baseRadius": 5,
+            "color": "#9FE5FF",
+            "opacity": 0.61
+          },
+          {
+            "id": "cluster-13",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 656,
+              "y": 769
+            },
+            "baseRadius": 6,
+            "color": "#D7B4FF",
+            "opacity": 0.74
+          },
+          {
+            "id": "cluster-14",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 437,
+              "y": 917
+            },
+            "baseRadius": 7,
+            "color": "#FAE1BB",
+            "opacity": 0.87
+          },
+          {
+            "id": "cluster-15",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 501,
+              "y": 651
+            },
+            "baseRadius": 3,
+            "color": "#A1BAFF",
+            "opacity": 0.35
+          },
+          {
+            "id": "cluster-16",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 637,
+              "y": 898
+            },
+            "baseRadius": 4,
+            "color": "#E9DFFF",
+            "opacity": 0.48
+          },
+          {
+            "id": "cluster-17",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 362,
+              "y": 806
+            },
+            "baseRadius": 5,
+            "color": "#9FE5FF",
+            "opacity": 0.61
+          },
+          {
+            "id": "cluster-18",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 635,
+              "y": 684
+            },
+            "baseRadius": 6,
+            "color": "#D7B4FF",
+            "opacity": 0.74
+          },
+          {
+            "id": "cluster-19",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 512,
+              "y": 966
+            },
+            "baseRadius": 7,
+            "color": "#FAE1BB",
+            "opacity": 0.87
+          },
+          {
+            "id": "cluster-20",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 410,
+              "y": 668
+            },
+            "baseRadius": 3,
+            "color": "#A1BAFF",
+            "opacity": 0.35
+          },
+          {
+            "id": "cluster-21",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 694,
+              "y": 822
+            },
+            "baseRadius": 4,
+            "color": "#E9DFFF",
+            "opacity": 0.48
+          },
+          {
+            "id": "cluster-22",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 373,
+              "y": 901
+            },
+            "baseRadius": 5,
+            "color": "#9FE5FF",
+            "opacity": 0.61
+          },
+          {
+            "id": "cluster-23",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 560,
+              "y": 620
+            },
+            "baseRadius": 6,
+            "color": "#D7B4FF",
+            "opacity": 0.74
+          },
+          {
+            "id": "cluster-24",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 613,
+              "y": 961
+            },
+            "baseRadius": 7,
+            "color": "#FAE1BB",
+            "opacity": 0.87
+          },
+          {
+            "id": "cluster-25",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 338,
+              "y": 741
+            },
+            "baseRadius": 3,
+            "color": "#A1BAFF",
+            "opacity": 0.35
+          },
+          {
+            "id": "cluster-26",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 697,
+              "y": 717
+            },
+            "baseRadius": 4,
+            "color": "#E9DFFF",
+            "opacity": 0.48
+          },
+          {
+            "id": "cluster-27",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 444,
+              "y": 982
+            },
+            "baseRadius": 5,
+            "color": "#9FE5FF",
+            "opacity": 0.61
+          },
+          {
+            "id": "cluster-28",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 452,
+              "y": 609
+            },
+            "baseRadius": 6,
+            "color": "#D7B4FF",
+            "opacity": 0.74
+          },
+          {
+            "id": "cluster-29",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 702,
+              "y": 894
+            },
+            "baseRadius": 7,
+            "color": "#FAE1BB",
+            "opacity": 0.87
+          },
+          {
+            "id": "cluster-30",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 318,
+              "y": 852
+            },
+            "baseRadius": 3,
+            "color": "#A1BAFF",
+            "opacity": 0.35
+          },
+          {
+            "id": "cluster-31",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 635,
+              "y": 621
+            },
+            "baseRadius": 4,
+            "color": "#E9DFFF",
+            "opacity": 0.48
+          },
+          {
+            "id": "cluster-32",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 556,
+              "y": 1011
+            },
+            "baseRadius": 5,
+            "color": "#9FE5FF",
+            "opacity": 0.61
+          },
+          {
+            "id": "cluster-33",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 347,
+              "y": 665
+            },
+            "baseRadius": 6,
+            "color": "#D7B4FF",
+            "opacity": 0.74
+          },
+          {
+            "id": "cluster-34",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 741,
+              "y": 781
+            },
+            "baseRadius": 7,
+            "color": "#FAE1BB",
+            "opacity": 0.87
+          },
+          {
+            "id": "cluster-35",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 367,
+              "y": 964
+            },
+            "baseRadius": 3,
+            "color": "#A1BAFF",
+            "opacity": 0.35
+          },
+          {
+            "id": "cluster-36",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 521,
+              "y": 571
+            },
+            "baseRadius": 4,
+            "color": "#E9DFFF",
+            "opacity": 0.48
+          },
+          {
+            "id": "cluster-37",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 675,
+              "y": 970
+            },
+            "baseRadius": 5,
+            "color": "#9FE5FF",
+            "opacity": 0.61
+          },
+          {
+            "id": "cluster-38",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 287,
+              "y": 777
+            },
+            "baseRadius": 6,
+            "color": "#D7B4FF",
+            "opacity": 0.74
+          },
+          {
+            "id": "cluster-39",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 709,
+              "y": 656
+            },
+            "baseRadius": 7,
+            "color": "#FAE1BB",
+            "opacity": 0.87
+          },
+          {
+            "id": "cluster-40",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 477,
+              "y": 1035
+            },
+            "baseRadius": 3,
+            "color": "#A1BAFF",
+            "opacity": 0.35
+          },
+          {
+            "id": "cluster-41",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 390,
+              "y": 593
+            },
+            "baseRadius": 4,
+            "color": "#E9DFFF",
+            "opacity": 0.48
+          },
+          {
+            "id": "cluster-42",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 757,
+              "y": 864
+            },
+            "baseRadius": 5,
+            "color": "#9FE5FF",
+            "opacity": 0.61
+          },
+          {
+            "id": "cluster-43",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 298,
+              "y": 913
+            },
+            "baseRadius": 6,
+            "color": "#D7B4FF",
+            "opacity": 0.74
+          },
+          {
+            "id": "cluster-44",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 608,
+              "y": 563
+            },
+            "baseRadius": 7,
+            "color": "#FAE1BB",
+            "opacity": 0.87
+          },
+          {
+            "id": "observable-horizon",
+            "kind": "orbit-ring",
+            "layerId": "world",
+            "position": {
+              "x": 520,
+              "y": 799
+            },
+            "baseRadius": 267,
+            "color": "#A6BFFF",
+            "opacity": 0.9,
+            "isHero": true,
+            "tracks": {
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 2.08
+                }
+              ]
+            }
+          },
+          {
+            "id": "observer",
+            "kind": "earth",
+            "layerId": "world",
+            "position": {
+              "x": 520,
+              "y": 799
+            },
+            "baseRadius": 28
+          },
+          {
+            "id": "diameter",
+            "kind": "distance-track",
+            "layerId": "world",
+            "position": {
+              "x": 520,
+              "y": 799
+            },
+            "baseRadius": 229,
+            "color": "#C2D8FF",
+            "opacity": 0.76
+          },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "world",
+            "position": {
+              "x": 205,
+              "y": 1109
+            },
+            "baseRadius": 106,
+            "tomhungStates": [
+              {
+                "frame": 0,
+                "facing": "three-quarter-right",
+                "emotion": "proud",
+                "motion": "brand-signature",
+                "lookAtObjectId": "observable-horizon",
+                "gestureTargetObjectId": "observable-horizon",
+                "brandSignatureVariant": "crown-bounce"
+              }
+            ]
+          }
+        ],
+        "cameraTrack": [
+          {
+            "frame": 0,
+            "x": 540,
+            "y": 960,
+            "zoom": 1
+          }
+        ],
+        "textCues": [
+          {
+            "id": "observable",
+            "text": "VŨ TRỤ QUAN SÁT ĐƯỢC",
+            "role": "title",
+            "space": "screen",
+            "x": 490,
+            "y": 258,
+            "fontSize": 56,
+            "startFrame": 0,
+            "endFrame": 240,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "diameter-number",
+            "text": "93 tỷ",
+            "role": "data-value",
+            "space": "screen",
+            "x": 490,
+            "y": 469,
+            "fontSize": 120,
+            "startFrame": 0,
+            "endFrame": 240,
+            "animation": "emphasis-pop"
+          },
+          {
+            "id": "diameter-unit",
+            "text": "năm ánh sáng",
+            "role": "scientific-label",
+            "space": "screen",
+            "x": 490,
+            "y": 561,
+            "fontSize": 48,
+            "startFrame": 0,
+            "endFrame": 240,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "diameter-label",
+            "text": "Đường kính vùng quan sát",
+            "role": "scientific-label",
+            "space": "screen",
+            "x": 586,
+            "y": 1127,
+            "fontSize": 39,
+            "startFrame": 10,
+            "endFrame": 240,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "total-size",
+            "text": "Còn toàn vũ trụ? Chưa rõ.",
+            "role": "educational-callout",
+            "space": "screen",
+            "x": 532,
+            "y": 1232,
+            "fontSize": 44,
+            "startFrame": 137,
+            "endFrame": 240,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "scale-note",
+            "text": "Minh họa không theo tỉ lệ",
+            "role": "scale-disclaimer",
+            "space": "screen",
+            "x": 490,
+            "y": 1310,
+            "fontSize": 31,
+            "startFrame": 0,
+            "endFrame": 240,
+            "animation": "masked-rise"
+          }
+        ],
+        "claimIds": [
+          "CL-07",
+          "CL-08"
+        ]
+      }
+    }
+  ]
+}

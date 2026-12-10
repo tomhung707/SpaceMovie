@@ -1,0 +1,1706 @@
+{
+  "schemaVersion": "2.0",
+  "id": "cosmic-tai-sao-chung-ta-khong-cam-thay-trai-dat",
+  "title": "Tại sao chúng ta không cảm thấy Trái Đất đang quay?",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "seed": 80456,
+  "style": "cosmic-motion-v1",
+  "timingSource": "aligned-vo",
+  "captionMode": "karaoke",
+  "showTitleBanner": false,
+  "showProgressBar": true,
+  "caption": {
+    "fontFamily": "Segoe UI, Arial, sans-serif",
+    "fontSize": 54,
+    "color": "#FFF6E8",
+    "highlight": "#FFD42A",
+    "outline": "#061821",
+    "outlineWidth": 8,
+    "lineSpacing": 1.24,
+    "maxLines": 2,
+    "safeZone": "mobile-9x16"
+  },
+  "visibilityPolicy": {
+    "showSourceAttribution": false,
+    "showTechnicalAnnotations": false,
+    "showDebugOverlay": false,
+    "showSubtitles": true,
+    "showScientificLabels": true,
+    "showEducationalCallouts": true,
+    "showScaleDisclaimerWhenRequired": true
+  },
+  "motionTimeline": {
+    "runtimeVersion": "cosmic-motion-1.2.0",
+    "visualExplanationPlan": {
+      "schemaVersion": "1.0",
+      "briefId": "cosmic-tai-sao-chung-ta-khong-cam-thay-trai-dat",
+      "centralQuestion": "Tại sao chúng ta không cảm thấy Trái Đất đang quay?",
+      "beats": [
+        {
+          "beatId": "b1",
+          "shotId": "s01_hook",
+          "narration": "Bạn có thấy Trái Đất quay không? Ở xích đạo, mặt đất chạy gần một nghìn sáu trăm bảy mươi ki lô mét mỗi giờ.",
+          "scientificClaim": "Tại xích đạo, tốc độ bề mặt do Trái Đất tự quay xấp xỉ 1.670 km/h.",
+          "viewerQuestion": "Mặt đất ở đâu chuyển động với tốc độ gần 1.670 km/h?",
+          "visualEvidence": "Trái Đất đang xoay, có mốc sáng và số tốc độ ghi rõ vị trí xích đạo.",
+          "subject": "rotating-earth",
+          "subjectAction": "Địa cầu xoay với vòng chỉ chiều quay và mốc sáng gần rìa.",
+          "hostAction": "TomHưng nhìn địa cầu rồi giật mình và chỉ vào số tốc độ.",
+          "hostPresence": "hero",
+          "cameraIntent": "Đẩy máy nhẹ để nổi bật địa cầu.",
+          "compositionFamily": "character-led-opening",
+          "transitionMotivation": "Từ câu hỏi trực tiếp, phóng to lát cắt xích đạo của chính địa cầu.",
+          "expectedViewerTakeaway": "Ở xích đạo, do Trái Đất tự quay.",
+          "sourceReference": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+          "requiredVisualKinds": [
+            "earth",
+            "orbit-ring",
+            "surface-marker"
+          ]
+        },
+        {
+          "beatId": "b2",
+          "shotId": "s02_corotation",
+          "narration": "Ngay từ đầu, bạn đã quay cùng mặt đất. Cây cối, nhà cửa và cả không khí quanh bạn cũng chuyển động theo Trái Đất.",
+          "scientificClaim": "Người tại chỗ và môi trường xung quanh phần lớn cùng chuyển động với mặt đất.",
+          "viewerQuestion": "Những gì đang cùng quay với bạn?",
+          "visualEvidence": "Mốc trên bề mặt và khí quyển dịch đồng thời quanh cùng trục trong sơ đồ nhìn từ trên cực.",
+          "subject": "common-earth",
+          "subjectAction": "Các mốc người, mặt đất và không khí đi theo các cung đồng tâm quanh trục.",
+          "hostAction": "Toàn khung dành cho sơ đồ quay cùng nhau.",
+          "hostPresence": "offscreen",
+          "cameraIntent": "Nhìn dọc trục để thấy các mốc cùng tiến theo cung.",
+          "compositionFamily": "top-down-diagram",
+          "transitionMotivation": "Theo mốc người vào thí nghiệm nhảy ngắn tại mặt đất.",
+          "expectedViewerTakeaway": "Mặt đất, cây cối, nhà cửa và phần lớn không khí quanh bạn.",
+          "sourceReference": "https://coolcosmos.ipac.caltech.edu/ask/60-Why-don-t-we-feel-Earth-move | https://www.uta.edu/news/news-releases/2025/09/22/why-cant-we-feel-the-earth-moving",
+          "requiredVisualKinds": [
+            "earth",
+            "surface-marker",
+            "orbit-ring"
+          ]
+        },
+        {
+          "beatId": "b3",
+          "shotId": "s03_jump",
+          "narration": "Thử nhảy thẳng lên. Khi chân rời đất, bạn vẫn mang theo vận tốc ngang ban đầu. Thế nên bạn đáp xuống gần đúng chỗ cũ.",
+          "scientificClaim": "Khi nhảy thẳng lên, người giữ gần như nguyên vận tốc ngang ban đầu và đáp gần điểm xuất phát so với mặt đất.",
+          "viewerQuestion": "Vì sao bạn đáp gần chỗ cũ khi nhảy thẳng lên?",
+          "visualEvidence": "Mốc vàng chạy ngang bên dưới TomHưng trong cú nhảy. Hai mũi tên cùng chiều gợi vận tốc ngang của nhân vật và mặt đất.",
+          "subject": "tomhung-host",
+          "subjectAction": "TomHưng nhảy và hạ xuống mốc đang trượt sang phải cùng nhân vật.",
+          "hostAction": "TomHưng bật khỏi mốc vàng rồi đáp lại khi cả hai đã dịch ngang.",
+          "hostPresence": "secondary",
+          "cameraIntent": "Lấy trọn quãng nhảy và quãng dịch ngang chung.",
+          "compositionFamily": "journey-follow-path",
+          "transitionMotivation": "Từ vận tốc ngang mang theo, cắt sang hai đường chuyển động của xe.",
+          "expectedViewerTakeaway": "Khi rời đất, bạn vẫn có vận tốc ngang mà mình đã có cùng mặt đất.",
+          "sourceReference": "https://van.physics.illinois.edu/ask/listing/13825",
+          "requiredVisualKinds": [
+            "tomhung-cosmic-v1",
+            "distance-track",
+            "tangent-arrow"
+          ]
+        },
+        {
+          "beatId": "b4",
+          "shotId": "s04_brake",
+          "narration": "Ngồi trên xe chạy đều, bạn thấy khá êm. Xe phanh gấp, người bạn chúi về trước. Cơ thể dễ nhận ra thay đổi vận tốc đột ngột như thế.",
+          "scientificClaim": "Cơ thể dễ cảm nhận gia tốc, chẳng hạn lực và sự thay đổi vận tốc khi xe phanh gấp.",
+          "viewerQuestion": "Tại sao bạn dễ cảm nhận xe phanh gấp?",
+          "visualEvidence": "Hai ô có xe tượng trưng. Trong ô phanh, chấm hành khách chúi về phía trước xe.",
+          "subject": "brake-panels",
+          "subjectAction": "Xe làn trên chạy đều; xe làn dưới giảm tốc nhanh, chấm hành khách vượt lên trong khoang rồi ổn định.",
+          "hostAction": "Toàn khung dành cho so sánh hai làn.",
+          "hostPresence": "offscreen",
+          "cameraIntent": "Cùng kích thước và góc nhìn cho cả hai làn.",
+          "compositionFamily": "split-screen-comparison",
+          "transitionMotivation": "Nối từ thay đổi vận tốc đột ngột đến đổi hướng từ từ trên đường tròn.",
+          "expectedViewerTakeaway": "Vận tốc thay đổi nhanh và cơ thể có xu hướng giữ đà.",
+          "sourceReference": "https://coolcosmos.ipac.caltech.edu/ask/60-Why-don-t-we-feel-Earth-move",
+          "requiredVisualKinds": [
+            "split-panel",
+            "tangent-arrow"
+          ]
+        },
+        {
+          "beatId": "b5",
+          "shotId": "s05_curvature",
+          "narration": "Trái Đất quay nên hướng chuyển động của bạn vẫn đổi. Nhưng sự đổi hướng ấy rất từ từ. Ngay ở xích đạo, gia tốc này chỉ cỡ ba phần nghìn gia tốc trọng trường.",
+          "scientificClaim": "Tại xích đạo, gia tốc hướng tâm do Trái Đất tự quay xấp xỉ 0,034 m/s², bằng khoảng 0,35% gia tốc trọng trường tại chỗ.",
+          "viewerQuestion": "Trái Đất tự quay có làm hướng chuyển động của bạn đổi không?",
+          "visualEvidence": "Mốc, mũi tên vận tốc và mũi tên gia tốc hướng về trục quay đồng bộ; dưới sơ đồ có tỉ lệ gia tốc.",
+          "subject": "curve-point",
+          "subjectAction": "Mốc bề mặt chạy trên cung tròn; mũi tên trắng tiếp tuyến quay theo nó và mũi tên xanh chĩa về trục.",
+          "hostAction": "Toàn khung dành cho sơ đồ vectơ.",
+          "hostPresence": "offscreen",
+          "cameraIntent": "Nhìn dọc trục để thấy mũi tên đổi hướng.",
+          "compositionFamily": "fullscreen-science-viz",
+          "transitionMotivation": "Từ mốc trên bề mặt, mở rộng ra phía chiếu sáng của Mặt Trời.",
+          "expectedViewerTakeaway": "Có. Hướng đổi rất từ từ và gia tốc hướng tâm rất nhỏ so với gia tốc trọng trường.",
+          "sourceReference": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html | https://courses.ems.psu.edu/meteo300/node/709 | https://coolcosmos.ipac.caltech.edu/ask/60-Why-don-t-we-feel-Earth-move",
+          "requiredVisualKinds": [
+            "earth",
+            "tangent-arrow",
+            "surface-marker"
+          ]
+        },
+        {
+          "beatId": "b6",
+          "shotId": "s06_payoff",
+          "narration": "Vậy nên bạn thấy mặt đất yên ổn ngay cả khi đang quay cùng nó. Và mỗi lần Mặt Trời mọc, nơi bạn đứng vừa quay dần về phía ánh sáng.",
+          "scientificClaim": "Ta thấy môi trường gần như ổn định vì đang quay cùng nó. Mặt Trời mọc khi nơi người quan sát quay dần về phía được chiếu sáng.",
+          "viewerQuestion": "Bạn có thể thấy dấu hiệu nào của sự tự quay mỗi ngày?",
+          "visualEvidence": "Tia sáng đến từ cùng một hướng. Mốc trên Trái Đất vượt đường ranh sáng tối; TomHưng chỉ theo mốc.",
+          "subject": "sunrise-earth",
+          "subjectAction": "Điểm vàng đi qua ranh giới đêm sang phía chiếu sáng.",
+          "hostAction": "TomHưng chỉ theo mốc tiến vào vùng sáng rồi bật vương miện để chốt.",
+          "hostPresence": "secondary",
+          "cameraIntent": "Giữ toàn bộ đĩa Trái Đất và hướng chiếu sáng trong khung.",
+          "compositionFamily": "cause-effect-transformation",
+          "transitionMotivation": "Hoàn lại câu hỏi bằng một dấu hiệu quen thuộc: bình minh.",
+          "expectedViewerTakeaway": "Mặt Trời mọc khi nơi ta đứng quay về phía sáng.",
+          "sourceReference": "https://coolcosmos.ipac.caltech.edu/ask/60-Why-don-t-we-feel-Earth-move | https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-earth/",
+          "requiredVisualKinds": [
+            "earth",
+            "surface-marker",
+            "tangent-arrow"
+          ]
+        }
+      ]
+    },
+    "sharedObjects": []
+  },
+  "shots": [
+    {
+      "id": "s01_hook",
+      "chapterId": "ch01_cung_quay",
+      "narrativePurpose": "Trái Đất đang xoay, có mốc sáng và số tốc độ ghi rõ vị trí xích đạo.",
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "pulse-callout",
+      "expression": "surprised",
+      "camera": "static",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "dialogueText": "Bạn có thấy Trái Đất quay không? Ở xích đạo, mặt đất chạy gần một nghìn sáu trăm bảy mươi ki lô mét mỗi giờ.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "editing": {
+        "leadInMs": 90,
+        "tailOutMs": 170,
+        "trimVoSilence": true
+      },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [
+          {
+            "id": "cosmic-orbit-chime",
+            "frame": 65,
+            "volume": 0.08
+          }
+        ]
+      },
+      "caption": [],
+      "events": [],
+      "motionScene": {
+        "sceneGroupId": "s01_hook",
+        "compositionFamily": "character-led-opening",
+        "colorMood": "mystery",
+        "objects": [
+          {
+            "id": "axis-loop",
+            "kind": "orbit-ring",
+            "layerId": "world",
+            "position": {
+              "x": 620,
+              "y": 745
+            },
+            "baseRadius": 272,
+            "color": "#66E6FF",
+            "opacity": 0.48,
+            "rotationDeg": -20,
+            "scaleY": 0.55
+          },
+          {
+            "id": "rotating-earth",
+            "kind": "earth",
+            "layerId": "world",
+            "position": {
+              "x": 620,
+              "y": 730
+            },
+            "baseRadius": 240,
+            "isHero": true,
+            "tracks": {
+              "rotationDeg": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 150,
+                  "value": 29
+                }
+              ]
+            }
+          },
+          {
+            "id": "hook-beacon",
+            "kind": "surface-marker",
+            "layerId": "world",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 240,
+            "parentId": "rotating-earth",
+            "metadata": {
+              "angleOffsetDeg": -15,
+              "markerColor": "#FFD56C"
+            }
+          },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "world",
+            "position": {
+              "x": 254,
+              "y": 971
+            },
+            "baseRadius": 100,
+            "tomhungStates": [
+              {
+                "frame": 0,
+                "motion": "look-at",
+                "emotion": "curious",
+                "facing": "three-quarter-right",
+                "lookAtObjectId": "rotating-earth",
+                "gestureTargetObjectId": "rotating-earth"
+              },
+              {
+                "frame": 23,
+                "motion": "surprise",
+                "emotion": "surprised",
+                "facing": "three-quarter-right",
+                "lookAtObjectId": "rotating-earth",
+                "gestureTargetObjectId": "rotating-earth"
+              },
+              {
+                "frame": 80,
+                "motion": "point-right",
+                "emotion": "explaining",
+                "facing": "three-quarter-right",
+                "lookAtObjectId": "rotating-earth",
+                "gestureTargetObjectId": "rotating-earth"
+              }
+            ]
+          }
+        ],
+        "textCues": [
+          {
+            "id": "hook-title",
+            "text": "Ta đang quay?",
+            "x": 520,
+            "y": 250,
+            "fontSize": 74,
+            "role": "title",
+            "space": "screen",
+            "color": "#F2FAFF",
+            "startFrame": 0,
+            "endFrame": 156,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "hook-speed",
+            "text": "1.670 km/h",
+            "x": 520,
+            "y": 1140,
+            "fontSize": 84,
+            "role": "data-value",
+            "space": "screen",
+            "color": "#FFD56C",
+            "startFrame": 65,
+            "endFrame": 175,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "hook-limit",
+            "text": "Tại xích đạo",
+            "x": 520,
+            "y": 1224,
+            "fontSize": 38,
+            "role": "scientific-label",
+            "space": "screen",
+            "color": "#F2FAFF",
+            "startFrame": 65,
+            "endFrame": 175,
+            "animation": "masked-rise"
+          }
+        ],
+        "cameraTrack": [
+          {
+            "frame": 0,
+            "x": 540,
+            "y": 960,
+            "zoom": 1
+          },
+          {
+            "frame": 44,
+            "x": 553,
+            "y": 946,
+            "zoom": 1.04
+          }
+        ],
+        "claimIds": [
+          "CL-01"
+        ]
+      }
+    },
+    {
+      "id": "s02_corotation",
+      "chapterId": "ch01_cung_quay",
+      "narrativePurpose": "Mốc trên bề mặt và khí quyển dịch đồng thời quanh cùng trục trong sơ đồ nhìn từ trên cực.",
+      "background": "deep-space",
+      "motion": "orbit",
+      "expression": "focused",
+      "camera": "static",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "dialogueText": "Ngay từ đầu, bạn đã quay cùng mặt đất. Cây cối, nhà cửa và cả không khí quanh bạn cũng chuyển động theo Trái Đất.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "editing": {
+        "leadInMs": 115,
+        "tailOutMs": 170,
+        "trimVoSilence": true
+      },
+      "audioCues": {
+        "ambience": "deep-space-bed"
+      },
+      "caption": [],
+      "events": [],
+      "motionScene": {
+        "sceneGroupId": "s02_corotation",
+        "compositionFamily": "top-down-diagram",
+        "colorMood": "discovery",
+        "objects": [
+          {
+            "id": "air-ring",
+            "kind": "orbit-ring",
+            "layerId": "world",
+            "position": {
+              "x": 525,
+              "y": 735
+            },
+            "baseRadius": 285,
+            "color": "#66E6FF",
+            "opacity": 0.6,
+            "tracks": {
+              "rotationDeg": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 206,
+                  "value": -74
+                }
+              ]
+            }
+          },
+          {
+            "id": "common-earth",
+            "kind": "earth",
+            "layerId": "world",
+            "position": {
+              "x": 525,
+              "y": 735
+            },
+            "baseRadius": 215,
+            "isHero": true,
+            "tracks": {
+              "rotationDeg": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 206,
+                  "value": -74
+                }
+              ]
+            }
+          },
+          {
+            "id": "surface-beacon",
+            "kind": "surface-marker",
+            "layerId": "world",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 210,
+            "parentId": "common-earth",
+            "metadata": {
+              "angleOffsetDeg": -55,
+              "markerColor": "#FFD56C"
+            }
+          },
+          {
+            "id": "air-beacon",
+            "kind": "surface-marker",
+            "layerId": "world",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 276,
+            "parentId": "air-ring",
+            "metadata": {
+              "angleOffsetDeg": -55,
+              "markerColor": "#66E6FF"
+            }
+          },
+          {
+            "id": "common-direction",
+            "kind": "tangent-arrow",
+            "layerId": "world",
+            "position": {
+              "x": 173,
+              "y": -130
+            },
+            "baseRadius": 32,
+            "color": "#FFD56C",
+            "metadata": {
+              "lengthPx": 115,
+              "angleDeg": -37
+            },
+            "parentId": "common-earth"
+          },
+          {
+            "id": "spin-axis",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 525,
+              "y": 735
+            },
+            "baseRadius": 12,
+            "color": "#F2FAFF"
+          }
+        ],
+        "textCues": [
+          {
+            "id": "corotation-title",
+            "text": "Cùng quay một nhịp",
+            "x": 520,
+            "y": 241,
+            "fontSize": 62,
+            "role": "title",
+            "space": "screen",
+            "color": "#F2FAFF",
+            "startFrame": 0,
+            "endFrame": 156,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "surface-label",
+            "text": "●  Bạn và mặt đất",
+            "x": 520,
+            "y": 1098,
+            "fontSize": 38,
+            "role": "scientific-label",
+            "space": "screen",
+            "color": "#FFD56C",
+            "startFrame": 5,
+            "endFrame": 180,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "air-label",
+            "text": "●  Không khí xung quanh",
+            "x": 520,
+            "y": 1160,
+            "fontSize": 38,
+            "role": "scientific-label",
+            "space": "screen",
+            "color": "#66E6FF",
+            "startFrame": 112,
+            "endFrame": 180,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "corotation-scale",
+            "text": "Không theo tỉ lệ thật",
+            "x": 520,
+            "y": 1240,
+            "fontSize": 29,
+            "role": "scale-disclaimer",
+            "space": "screen",
+            "color": "#B8D1DC",
+            "startFrame": 0,
+            "endFrame": 150,
+            "animation": "masked-rise"
+          }
+        ],
+        "cameraTrack": [
+          {
+            "frame": 0,
+            "x": 540,
+            "y": 960,
+            "zoom": 1
+          }
+        ],
+        "claimIds": [
+          "CL-02"
+        ]
+      },
+      "character": "tomhung-cosmic-v1"
+    },
+    {
+      "id": "s03_jump",
+      "chapterId": "ch01_cung_quay",
+      "narrativePurpose": "Mốc vàng chạy ngang bên dưới TomHưng trong cú nhảy. Hai mũi tên cùng chiều gợi vận tốc ngang của nhân vật và mặt đất.",
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "trajectory",
+      "expression": "focused",
+      "camera": "static",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "dialogueText": "Thử nhảy thẳng lên. Khi chân rời đất, bạn vẫn mang theo vận tốc ngang ban đầu. Thế nên bạn đáp xuống gần đúng chỗ cũ.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "editing": {
+        "leadInMs": 115,
+        "tailOutMs": 170,
+        "trimVoSilence": true
+      },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "cinematicSfx": [
+          {
+            "id": "cosmic-pop",
+            "frame": 54,
+            "volume": 0.07
+          }
+        ]
+      },
+      "caption": [],
+      "events": [],
+      "motionScene": {
+        "sceneGroupId": "s03_jump",
+        "compositionFamily": "journey-follow-path",
+        "colorMood": "light",
+        "objects": [
+          {
+            "id": "jump-ground",
+            "kind": "distance-track",
+            "layerId": "world",
+            "position": {
+              "x": 514,
+              "y": 1008
+            },
+            "baseRadius": 100,
+            "color": "#66E6FF",
+            "metadata": {
+              "lengthPx": 610,
+              "startLabel": "",
+              "endLabel": "",
+              "distanceLabel": ""
+            }
+          },
+          {
+            "id": "landing-mark",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 290,
+              "y": 986
+            },
+            "baseRadius": 22,
+            "color": "#FFD56C",
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 290,
+                  "y": 986
+                },
+                {
+                  "frame": 170,
+                  "x": 718,
+                  "y": 986
+                }
+              ]
+            }
+          },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "world",
+            "position": {
+              "x": 290,
+              "y": 889
+            },
+            "baseRadius": 76,
+            "tomhungStates": [
+              {
+                "frame": 0,
+                "motion": "think",
+                "emotion": "thinking",
+                "facing": "three-quarter-right",
+                "lookAtObjectId": "landing-mark",
+                "gestureTargetObjectId": "landing-mark"
+              },
+              {
+                "frame": 53,
+                "motion": "jump",
+                "emotion": "excited",
+                "facing": "three-quarter-right",
+                "lookAtObjectId": "landing-mark",
+                "gestureTargetObjectId": "landing-mark"
+              },
+              {
+                "frame": 166,
+                "motion": "present",
+                "emotion": "proud",
+                "facing": "three-quarter-right",
+                "lookAtObjectId": "landing-mark",
+                "gestureTargetObjectId": "landing-mark"
+              }
+            ],
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 290,
+                  "y": 889
+                },
+                {
+                  "frame": 53,
+                  "x": 423,
+                  "y": 889
+                },
+                {
+                  "frame": 82,
+                  "x": 496,
+                  "y": 735
+                },
+                {
+                  "frame": 106,
+                  "x": 557,
+                  "y": 675
+                },
+                {
+                  "frame": 133,
+                  "x": 625,
+                  "y": 731
+                },
+                {
+                  "frame": 166,
+                  "x": 708,
+                  "y": 889
+                },
+                {
+                  "frame": 170,
+                  "x": 718,
+                  "y": 889
+                }
+              ]
+            }
+          },
+          {
+            "id": "ground-speed",
+            "kind": "tangent-arrow",
+            "layerId": "world",
+            "position": {
+              "x": 234,
+              "y": 1080
+            },
+            "baseRadius": 32,
+            "color": "#66E6FF",
+            "metadata": {
+              "lengthPx": 174,
+              "angleDeg": 0
+            },
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 234,
+                  "y": 1080
+                },
+                {
+                  "frame": 170,
+                  "x": 662,
+                  "y": 1080
+                }
+              ]
+            }
+          },
+          {
+            "id": "host-speed",
+            "kind": "tangent-arrow",
+            "layerId": "world",
+            "position": {
+              "x": 326,
+              "y": 633
+            },
+            "baseRadius": 32,
+            "color": "#FFD56C",
+            "metadata": {
+              "lengthPx": 168,
+              "angleDeg": 0
+            },
+            "tracks": {
+              "position": [
+                {
+                  "frame": 53,
+                  "x": 378,
+                  "y": 684
+                },
+                {
+                  "frame": 106,
+                  "x": 512,
+                  "y": 575
+                },
+                {
+                  "frame": 166,
+                  "x": 663,
+                  "y": 684
+                },
+                {
+                  "frame": 170,
+                  "x": 673,
+                  "y": 684
+                }
+              ],
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 52,
+                  "value": 0
+                },
+                {
+                  "frame": 65,
+                  "value": 1
+                },
+                {
+                  "frame": 156,
+                  "value": 1
+                },
+                {
+                  "frame": 165,
+                  "value": 0
+                }
+              ]
+            }
+          }
+        ],
+        "textCues": [
+          {
+            "id": "jump-title",
+            "text": "Thử nhảy tại chỗ",
+            "x": 520,
+            "y": 242,
+            "fontSize": 68,
+            "role": "title",
+            "space": "screen",
+            "color": "#F2FAFF",
+            "startFrame": 0,
+            "endFrame": 156,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "jump-motion",
+            "text": "Cùng vận tốc ngang",
+            "x": 520,
+            "y": 1195,
+            "fontSize": 48,
+            "role": "educational-callout",
+            "space": "screen",
+            "color": "#F2FAFF",
+            "startFrame": 84,
+            "endFrame": 209,
+            "animation": "masked-rise"
+          }
+        ],
+        "cameraTrack": [
+          {
+            "frame": 0,
+            "x": 540,
+            "y": 960,
+            "zoom": 1
+          }
+        ],
+        "claimIds": [
+          "CL-03"
+        ]
+      }
+    },
+    {
+      "id": "s04_brake",
+      "chapterId": "ch02_cam_nhan",
+      "narrativePurpose": "Hai ô có xe tượng trưng. Trong ô phanh, chấm hành khách chúi về phía trước xe.",
+      "background": "deep-space",
+      "motion": "orbit",
+      "expression": "focused",
+      "camera": "static",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "dialogueText": "Ngồi trên xe chạy đều, bạn thấy khá êm. Xe phanh gấp, người bạn chúi về trước. Cơ thể dễ nhận ra thay đổi vận tốc đột ngột như thế.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "editing": {
+        "leadInMs": 115,
+        "tailOutMs": 170,
+        "trimVoSilence": true
+      },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "cinematicSfx": [
+          {
+            "id": "cosmic-impact-soft",
+            "frame": 132,
+            "volume": 0.055
+          }
+        ]
+      },
+      "caption": [],
+      "events": [],
+      "motionScene": {
+        "sceneGroupId": "s04_brake",
+        "compositionFamily": "split-screen-comparison",
+        "colorMood": "temperature",
+        "objects": [
+          {
+            "id": "brake-panels",
+            "kind": "split-panel",
+            "layerId": "world",
+            "position": {
+              "x": 517,
+              "y": 754
+            },
+            "baseRadius": 345,
+            "isHero": true,
+            "metadata": {
+              "orientation": "vertical",
+              "leftTitle": "",
+              "rightTitle": ""
+            }
+          },
+          {
+            "id": "steady-lane",
+            "kind": "distance-track",
+            "layerId": "world",
+            "position": {
+              "x": 520,
+              "y": 622
+            },
+            "baseRadius": 100,
+            "color": "#66E6FF",
+            "metadata": {
+              "lengthPx": 560,
+              "startLabel": "",
+              "endLabel": "",
+              "distanceLabel": ""
+            }
+          },
+          {
+            "id": "brake-lane",
+            "kind": "distance-track",
+            "layerId": "world",
+            "position": {
+              "x": 520,
+              "y": 928
+            },
+            "baseRadius": 100,
+            "color": "#FF9F89",
+            "metadata": {
+              "lengthPx": 560,
+              "startLabel": "",
+              "endLabel": "",
+              "distanceLabel": ""
+            }
+          },
+          {
+            "id": "steady-car",
+            "kind": "custom-shape",
+            "layerId": "world",
+            "position": {
+              "x": 235,
+              "y": 548
+            },
+            "baseRadius": 62,
+            "color": "#66E6FF",
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 235,
+                  "y": 548
+                },
+                {
+                  "frame": 241,
+                  "x": 796,
+                  "y": 548
+                }
+              ]
+            },
+            "scaleX": 1.38,
+            "scaleY": 0.46
+          },
+          {
+            "id": "steady-cabin",
+            "kind": "custom-shape",
+            "layerId": "world",
+            "position": {
+              "x": -13,
+              "y": -50
+            },
+            "baseRadius": 41,
+            "parentId": "steady-car",
+            "color": "#66E6FF",
+            "scaleX": 1.08,
+            "scaleY": 1.36
+          },
+          {
+            "id": "steady-rear-wheel",
+            "kind": "custom-shape",
+            "layerId": "world",
+            "position": {
+              "x": -40,
+              "y": 63
+            },
+            "baseRadius": 14,
+            "parentId": "steady-car",
+            "color": "#152642",
+            "scaleX": 1,
+            "scaleY": 2.8
+          },
+          {
+            "id": "steady-front-wheel",
+            "kind": "custom-shape",
+            "layerId": "world",
+            "position": {
+              "x": 41,
+              "y": 63
+            },
+            "baseRadius": 14,
+            "parentId": "steady-car",
+            "color": "#152642",
+            "scaleX": 1,
+            "scaleY": 2.8
+          },
+          {
+            "id": "steady-rider",
+            "kind": "custom-shape",
+            "layerId": "world",
+            "position": {
+              "x": -15,
+              "y": -42
+            },
+            "baseRadius": 11,
+            "color": "#F2FAFF",
+            "parentId": "steady-car",
+            "scaleX": 0.6,
+            "scaleY": 2.4
+          },
+          {
+            "id": "braking-car",
+            "kind": "custom-shape",
+            "layerId": "world",
+            "position": {
+              "x": 235,
+              "y": 871
+            },
+            "baseRadius": 62,
+            "color": "#FF9F89",
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 235,
+                  "y": 871
+                },
+                {
+                  "frame": 99,
+                  "x": 466,
+                  "y": 871
+                },
+                {
+                  "frame": 124,
+                  "x": 516,
+                  "y": 871
+                },
+                {
+                  "frame": 145,
+                  "x": 527,
+                  "y": 871
+                },
+                {
+                  "frame": 258,
+                  "x": 527,
+                  "y": 871
+                }
+              ]
+            },
+            "scaleX": 1.38,
+            "scaleY": 0.46
+          },
+          {
+            "id": "braking-cabin",
+            "kind": "custom-shape",
+            "layerId": "world",
+            "position": {
+              "x": -13,
+              "y": -50
+            },
+            "baseRadius": 41,
+            "parentId": "braking-car",
+            "color": "#FF9F89",
+            "scaleX": 1.08,
+            "scaleY": 1.36
+          },
+          {
+            "id": "braking-rear-wheel",
+            "kind": "custom-shape",
+            "layerId": "world",
+            "position": {
+              "x": -40,
+              "y": 63
+            },
+            "baseRadius": 14,
+            "parentId": "braking-car",
+            "color": "#152642",
+            "scaleX": 1,
+            "scaleY": 2.8
+          },
+          {
+            "id": "braking-front-wheel",
+            "kind": "custom-shape",
+            "layerId": "world",
+            "position": {
+              "x": 41,
+              "y": 63
+            },
+            "baseRadius": 14,
+            "parentId": "braking-car",
+            "color": "#152642",
+            "scaleX": 1,
+            "scaleY": 2.8
+          },
+          {
+            "id": "braking-rider",
+            "kind": "custom-shape",
+            "layerId": "world",
+            "position": {
+              "x": -15,
+              "y": -42
+            },
+            "baseRadius": 11,
+            "color": "#F2FAFF",
+            "parentId": "braking-car",
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": -15,
+                  "y": -42
+                },
+                {
+                  "frame": 115,
+                  "x": -15,
+                  "y": -42
+                },
+                {
+                  "frame": 137,
+                  "x": 19,
+                  "y": -60
+                },
+                {
+                  "frame": 149,
+                  "x": 22,
+                  "y": -44
+                },
+                {
+                  "frame": 180,
+                  "x": -15,
+                  "y": -42
+                }
+              ]
+            },
+            "scaleX": 0.6,
+            "scaleY": 2.4
+          },
+          {
+            "id": "steady-arrow",
+            "kind": "tangent-arrow",
+            "layerId": "world",
+            "position": {
+              "x": 255,
+              "y": 677
+            },
+            "baseRadius": 32,
+            "color": "#66E6FF",
+            "metadata": {
+              "lengthPx": 144,
+              "angleDeg": 0
+            }
+          },
+          {
+            "id": "brake-arrow",
+            "kind": "tangent-arrow",
+            "layerId": "world",
+            "position": {
+              "x": 255,
+              "y": 983
+            },
+            "baseRadius": 32,
+            "color": "#FF9F89",
+            "metadata": {
+              "lengthPx": 144,
+              "angleDeg": 0
+            },
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1
+                },
+                {
+                  "frame": 99,
+                  "value": 1
+                },
+                {
+                  "frame": 130,
+                  "value": 0.18
+                }
+              ]
+            }
+          }
+        ],
+        "textCues": [
+          {
+            "id": "brake-title",
+            "text": "Khi xe phanh gấp",
+            "x": 520,
+            "y": 244,
+            "fontSize": 65,
+            "role": "title",
+            "space": "screen",
+            "color": "#F2FAFF",
+            "startFrame": 0,
+            "endFrame": 156,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "steady-caption",
+            "text": "Chạy đều",
+            "x": 520,
+            "y": 433,
+            "fontSize": 38,
+            "role": "scientific-label",
+            "space": "screen",
+            "color": "#66E6FF",
+            "startFrame": 0,
+            "endFrame": 250,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "brake-caption",
+            "text": "Phanh gấp",
+            "x": 520,
+            "y": 806,
+            "fontSize": 38,
+            "role": "scientific-label",
+            "space": "screen",
+            "color": "#FF9F89",
+            "startFrame": 98,
+            "endFrame": 250,
+            "animation": "masked-rise"
+          }
+        ],
+        "cameraTrack": [
+          {
+            "frame": 0,
+            "x": 540,
+            "y": 960,
+            "zoom": 1
+          }
+        ],
+        "claimIds": [
+          "CL-04"
+        ]
+      },
+      "character": "tomhung-cosmic-v1"
+    },
+    {
+      "id": "s05_curvature",
+      "chapterId": "ch02_cam_nhan",
+      "narrativePurpose": "Mốc, mũi tên vận tốc và mũi tên gia tốc hướng về trục quay đồng bộ; dưới sơ đồ có tỉ lệ gia tốc.",
+      "background": "deep-space",
+      "motion": "orbit",
+      "expression": "focused",
+      "camera": "static",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "dialogueText": "Trái Đất quay nên hướng chuyển động của bạn vẫn đổi. Nhưng sự đổi hướng ấy rất từ từ. Ngay ở xích đạo, gia tốc này chỉ cỡ ba phần nghìn gia tốc trọng trường.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "editing": {
+        "leadInMs": 115,
+        "tailOutMs": 170,
+        "trimVoSilence": true
+      },
+      "audioCues": {
+        "ambience": "deep-space-bed"
+      },
+      "caption": [],
+      "events": [],
+      "motionScene": {
+        "sceneGroupId": "s05_curvature",
+        "compositionFamily": "fullscreen-science-viz",
+        "colorMood": "discovery",
+        "objects": [
+          {
+            "id": "curve-orbit",
+            "kind": "orbit-ring",
+            "layerId": "world",
+            "position": {
+              "x": 511,
+              "y": 757
+            },
+            "baseRadius": 235,
+            "color": "#66E6FF",
+            "opacity": 0.8
+          },
+          {
+            "id": "curve-earth",
+            "kind": "earth",
+            "layerId": "world",
+            "position": {
+              "x": 511,
+              "y": 757
+            },
+            "baseRadius": 211,
+            "isHero": true,
+            "tracks": {
+              "rotationDeg": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 255,
+                  "value": -75
+                }
+              ]
+            },
+            "opacity": 0.8
+          },
+          {
+            "id": "curve-point",
+            "kind": "surface-marker",
+            "layerId": "world",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 235,
+            "parentId": "curve-earth",
+            "metadata": {
+              "angleOffsetDeg": -14,
+              "markerColor": "#FFD56C"
+            }
+          },
+          {
+            "id": "inward-vector",
+            "kind": "tangent-arrow",
+            "layerId": "world",
+            "position": {
+              "x": 205,
+              "y": -51
+            },
+            "baseRadius": 32,
+            "color": "#66E6FF",
+            "metadata": {
+              "lengthPx": 140,
+              "angleDeg": 166
+            },
+            "parentId": "curve-earth"
+          },
+          {
+            "id": "velocity-vector",
+            "kind": "tangent-arrow",
+            "layerId": "world",
+            "position": {
+              "x": 205,
+              "y": -51
+            },
+            "baseRadius": 32,
+            "color": "#F2FAFF",
+            "metadata": {
+              "lengthPx": 155,
+              "angleDeg": -104
+            },
+            "parentId": "curve-earth"
+          },
+          {
+            "id": "curve-axis",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 511,
+              "y": 757
+            },
+            "baseRadius": 13,
+            "color": "#66E6FF"
+          }
+        ],
+        "textCues": [
+          {
+            "id": "curve-title",
+            "text": "Đổi hướng rất chậm",
+            "x": 520,
+            "y": 236,
+            "fontSize": 65,
+            "role": "title",
+            "space": "screen",
+            "color": "#F2FAFF",
+            "startFrame": 0,
+            "endFrame": 156,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "curve-key-v",
+            "text": "→ Vận tốc",
+            "x": 333,
+            "y": 1050,
+            "fontSize": 38,
+            "role": "scientific-label",
+            "space": "screen",
+            "color": "#F2FAFF",
+            "startFrame": 0,
+            "endFrame": 256,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "curve-key-a",
+            "text": "→ Gia tốc",
+            "x": 706,
+            "y": 1050,
+            "fontSize": 38,
+            "role": "scientific-label",
+            "space": "screen",
+            "color": "#66E6FF",
+            "startFrame": 0,
+            "endFrame": 256,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "curve-ratio",
+            "text": "≈ 0,35% của g",
+            "x": 520,
+            "y": 1170,
+            "fontSize": 76,
+            "role": "data-value",
+            "space": "screen",
+            "color": "#FFD56C",
+            "startFrame": 165,
+            "endFrame": 256,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "curve-g",
+            "text": "g: gia tốc trọng trường",
+            "x": 520,
+            "y": 1252,
+            "fontSize": 33,
+            "role": "scientific-label",
+            "space": "screen",
+            "color": "#F2FAFF",
+            "startFrame": 165,
+            "endFrame": 256,
+            "animation": "masked-rise"
+          }
+        ],
+        "cameraTrack": [
+          {
+            "frame": 0,
+            "x": 540,
+            "y": 960,
+            "zoom": 1
+          }
+        ],
+        "claimIds": [
+          "CL-05"
+        ]
+      },
+      "character": "tomhung-cosmic-v1"
+    },
+    {
+      "id": "s06_payoff",
+      "chapterId": "ch02_cam_nhan",
+      "narrativePurpose": "Tia sáng đến từ cùng một hướng. Mốc trên Trái Đất vượt đường ranh sáng tối; TomHưng chỉ theo mốc.",
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "orbit",
+      "expression": "focused",
+      "camera": "static",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "dialogueText": "Vậy nên bạn thấy mặt đất yên ổn ngay cả khi đang quay cùng nó. Và mỗi lần Mặt Trời mọc, nơi bạn đứng vừa quay dần về phía ánh sáng.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "editing": {
+        "leadInMs": 115,
+        "tailOutMs": 400,
+        "trimVoSilence": true
+      },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed"
+      },
+      "caption": [],
+      "events": [],
+      "motionScene": {
+        "sceneGroupId": "s06_payoff",
+        "compositionFamily": "cause-effect-transformation",
+        "colorMood": "light",
+        "objects": [
+          {
+            "id": "sunlight-0",
+            "kind": "tangent-arrow",
+            "layerId": "world",
+            "position": {
+              "x": 849,
+              "y": 695
+            },
+            "baseRadius": 38,
+            "color": "#FFD56C",
+            "opacity": 0.88,
+            "metadata": {
+              "lengthPx": 132,
+              "angleDeg": 180
+            }
+          },
+          {
+            "id": "sunlight-1",
+            "kind": "tangent-arrow",
+            "layerId": "world",
+            "position": {
+              "x": 849,
+              "y": 744
+            },
+            "baseRadius": 38,
+            "color": "#FFD56C",
+            "opacity": 0.88,
+            "metadata": {
+              "lengthPx": 132,
+              "angleDeg": 180
+            }
+          },
+          {
+            "id": "sunlight-2",
+            "kind": "tangent-arrow",
+            "layerId": "world",
+            "position": {
+              "x": 849,
+              "y": 793
+            },
+            "baseRadius": 38,
+            "color": "#FFD56C",
+            "opacity": 0.88,
+            "metadata": {
+              "lengthPx": 132,
+              "angleDeg": 180
+            }
+          },
+          {
+            "id": "sun-glow",
+            "kind": "sun",
+            "layerId": "world",
+            "position": {
+              "x": 915,
+              "y": 744
+            },
+            "baseRadius": 76,
+            "color": "#FFBA5D"
+          },
+          {
+            "id": "sunrise-earth",
+            "kind": "earth",
+            "layerId": "world",
+            "position": {
+              "x": 560,
+              "y": 753
+            },
+            "baseRadius": 244,
+            "isHero": true,
+            "tracks": {
+              "rotationDeg": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 230,
+                  "value": -90
+                }
+              ]
+            }
+          },
+          {
+            "id": "sunrise-observer",
+            "kind": "surface-marker",
+            "layerId": "world",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 239,
+            "parentId": "sunrise-earth",
+            "metadata": {
+              "angleOffsetDeg": 158,
+              "markerColor": "#FFD56C"
+            }
+          },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "world",
+            "position": {
+              "x": 235,
+              "y": 982
+            },
+            "baseRadius": 91,
+            "tomhungStates": [
+              {
+                "frame": 0,
+                "motion": "point-right",
+                "emotion": "explaining",
+                "facing": "three-quarter-right",
+                "lookAtObjectId": "sunrise-earth",
+                "gestureTargetObjectId": "sunrise-earth"
+              },
+              {
+                "frame": 198,
+                "motion": "brand-signature",
+                "emotion": "proud",
+                "facing": "three-quarter-right",
+                "lookAtObjectId": "sunrise-earth",
+                "gestureTargetObjectId": "sunrise-earth",
+                "brandSignatureVariant": "crown-bounce"
+              }
+            ]
+          }
+        ],
+        "textCues": [
+          {
+            "id": "payoff-title",
+            "text": "Ta quay cùng nhau",
+            "x": 520,
+            "y": 245,
+            "fontSize": 61,
+            "role": "title",
+            "space": "screen",
+            "color": "#F2FAFF",
+            "startFrame": 0,
+            "endFrame": 156,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "payoff-dawn",
+            "text": "Bình minh",
+            "x": 520,
+            "y": 1180,
+            "fontSize": 60,
+            "role": "educational-callout",
+            "space": "screen",
+            "color": "#FFD56C",
+            "startFrame": 155,
+            "endFrame": 230,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "payoff-scale",
+            "text": "Không theo tỉ lệ thật",
+            "x": 520,
+            "y": 1270,
+            "fontSize": 29,
+            "role": "scale-disclaimer",
+            "space": "screen",
+            "color": "#B8D1DC",
+            "startFrame": 0,
+            "endFrame": 230,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "payoff-night",
+            "text": "Đêm",
+            "role": "scientific-label",
+            "space": "screen",
+            "x": 415,
+            "y": 1072,
+            "fontSize": 38,
+            "color": "#B8D1DC",
+            "startFrame": 24,
+            "endFrame": 224,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "payoff-day",
+            "text": "Ngày",
+            "role": "scientific-label",
+            "space": "screen",
+            "x": 700,
+            "y": 1072,
+            "fontSize": 38,
+            "color": "#FFD56C",
+            "startFrame": 24,
+            "endFrame": 224,
+            "animation": "masked-rise"
+          }
+        ],
+        "cameraTrack": [
+          {
+            "frame": 0,
+            "x": 540,
+            "y": 960,
+            "zoom": 1
+          },
+          {
+            "frame": 45,
+            "x": 549,
+            "y": 960,
+            "zoom": 0.98
+          }
+        ],
+        "claimIds": [
+          "CL-06"
+        ]
+      }
+    }
+  ]
+}

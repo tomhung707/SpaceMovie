@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-dieu-gi-xay-ra-neu-ban-roi-vao-ho-den",
+  "claims": [
+    {
+      "id": "CL-01",
+      "statement": "Cùng một cú rơi có hai góc nhìn.",
+      "category": "scientific-fact",
+      "sourceIds": [
+        "SRC-NASA-PLUNGE",
+        "SRC-NASA-FAQ"
+      ],
+      "sourceUrls": [
+        "https://science.nasa.gov/universe/black-holes/new-nasa-black-hole-visualization-takes-viewers-beyond-the-brink/",
+        "https://science.nasa.gov/apod/frequently-asked-questions-faqs-on-black-holes/"
+      ],
+      "applicabilityConditions": "Đối chiếu một vật rơi với người quan sát ở xa hố đen.",
+      "confidence": "high",
+      "shotIds": [
+        "s01_hook"
+      ]
+    },
+    {
+      "id": "CL-02",
+      "statement": "Người ngoài thấy hình ảnh chậm và mờ dần trước khi mất dấu bạn.",
+      "category": "scientific-fact",
+      "sourceIds": [
+        "SRC-NASA-FAQ"
+      ],
+      "sourceUrls": [
+        "https://science.nasa.gov/apod/frequently-asked-questions-faqs-on-black-holes/"
+      ],
+      "applicabilityConditions": "Người ở xa nhận ánh sáng phát ra phía ngoài chân trời.",
+      "confidence": "high",
+      "shotIds": [
+        "s02_observer"
+      ]
+    },
+    {
+      "id": "CL-03",
+      "statement": "Bạn có thể vượt chân trời hố đen siêu khối lượng theo đồng hồ của chính mình.",
+      "category": "scientific-fact",
+      "sourceIds": [
+        "SRC-NASA-FAQ",
+        "SRC-NASA-PLUNGE"
+      ],
+      "sourceUrls": [
+        "https://science.nasa.gov/apod/frequently-asked-questions-faqs-on-black-holes/",
+        "https://science.nasa.gov/universe/black-holes/new-nasa-black-hole-visualization-takes-viewers-beyond-the-brink/"
+      ],
+      "applicabilityConditions": "Mô hình hố đen siêu khối lượng đủ lớn, bỏ qua môi trường vật chất nóng; ranh giới là mô hình sơ đồ.",
+      "confidence": "high",
+      "shotIds": [
+        "s03_horizon"
+      ]
+    },
+    {
+      "id": "CL-04",
+      "statement": "Chênh lệch lực hút giữa chân và đầu làm cơ thể dài ra và hẹp lại.",
+      "category": "scientific-fact",
+      "sourceIds": [
+        "SRC-NASA-TIDES",
+        "SRC-NASA-FAQ"
+      ],
+      "sourceUrls": [
+        "https://science.nasa.gov/universe/black-holes/what-happens-when-something-gets-too-close-to-a-black-hole/",
+        "https://science.nasa.gov/apod/frequently-asked-questions-faqs-on-black-holes/"
+      ],
+      "applicabilityConditions": "Vật rơi chân trước. Mũi tên và độ biến dạng cho thấy tương quan, không định lượng.",
+      "confidence": "high",
+      "shotIds": [
+        "s04_tides"
+      ]
+    },
+    {
+      "id": "CL-05",
+      "statement": "Với hố đen khối lượng sao, bạn có thể bị xé trước ranh giới. Với hố đen siêu khối lượng, điều đó có thể xảy ra sau khi vượt qua.",
+      "category": "scientific-fact",
+      "sourceIds": [
+        "SRC-NASA-PLUNGE",
+        "SRC-NASA-FAQ"
+      ],
+      "sourceUrls": [
+        "https://science.nasa.gov/universe/black-holes/new-nasa-black-hole-visualization-takes-viewers-beyond-the-brink/",
+        "https://science.nasa.gov/apod/frequently-asked-questions-faqs-on-black-holes/"
+      ],
+      "applicabilityConditions": "Vị trí phá hủy còn phụ thuộc quỹ đạo và khả năng chịu lực của vật thể.",
+      "confidence": "high",
+      "shotIds": [
+        "s05_mass"
+      ]
+    },
+    {
+      "id": "CL-06",
+      "statement": "Tín hiệu ánh sáng phát ra từ bên trong chân trời cũng không thể tới người ở ngoài.",
+      "category": "scientific-fact",
+      "sourceIds": [
+        "SRC-NASA-FAQ",
+        "SRC-NASA-TIDES"
+      ],
+      "sourceUrls": [
+        "https://science.nasa.gov/apod/frequently-asked-questions-faqs-on-black-holes/",
+        "https://science.nasa.gov/universe/black-holes/what-happens-when-something-gets-too-close-to-a-black-hole/"
+      ],
+      "applicabilityConditions": "Áp dụng cho tín hiệu ánh sáng và vật chất đã ở bên trong chân trời sự kiện.",
+      "confidence": "high",
+      "shotIds": [
+        "s06_payoff"
+      ]
+    }
+  ]
+}

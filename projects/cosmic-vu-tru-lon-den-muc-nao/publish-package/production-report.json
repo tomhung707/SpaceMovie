@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-vu-tru-lon-den-muc-nao",
+  "durationSec": 45.97,
+  "style": "cosmic-motion-v1",
+  "visibilityPolicy": {
+    "showSourceAttribution": false,
+    "showTechnicalAnnotations": false,
+    "showDebugOverlay": false,
+    "showSubtitles": true,
+    "showScientificLabels": true,
+    "showEducationalCallouts": true,
+    "showScaleDisclaimerWhenRequired": true
+  },
+  "thumbnailSelection": {
+    "shotId": "s01_hook",
+    "frame": 74,
+    "reason": "Highest visual cover score (11): host=true, heroSubject=true, family=character-led-opening, conciseTitle=true."
+  },
+  "sourcesCount": 4,
+  "humanApprovalStatus": "pending",
+  "autoUpload": false
+}

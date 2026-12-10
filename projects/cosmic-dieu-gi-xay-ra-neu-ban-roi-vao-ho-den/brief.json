@@ -1,0 +1,1410 @@
+{
+  "schemaVersion": "2.0",
+  "id": "cosmic-dieu-gi-xay-ra-neu-ban-roi-vao-ho-den",
+  "title": "Điều gì xảy ra nếu bạn rơi vào hố đen?",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "seed": 48472,
+  "style": "cosmic-motion-v1",
+  "timingSource": "aligned-vo",
+  "caption": {
+    "fontFamily": "Segoe UI, Arial, sans-serif",
+    "fontSize": 54,
+    "color": "#FFF6E8",
+    "highlight": "#FFD42A",
+    "outline": "#061821",
+    "outlineWidth": 8,
+    "lineSpacing": 1.24,
+    "maxLines": 2,
+    "safeZone": "mobile-9x16"
+  },
+  "captionMode": "karaoke",
+  "showProgressBar": true,
+  "showTitleBanner": false,
+  "visibilityPolicy": {
+    "showSourceAttribution": false,
+    "showTechnicalAnnotations": false,
+    "showDebugOverlay": false,
+    "showSubtitles": true,
+    "showScientificLabels": true,
+    "showEducationalCallouts": true,
+    "showScaleDisclaimerWhenRequired": true
+  },
+  "motionTimeline": {
+    "runtimeVersion": "cosmic-motion-1.2.0",
+    "sharedObjects": [],
+    "visualExplanationPlan": {
+      "schemaVersion": "1.0",
+      "briefId": "cosmic-dieu-gi-xay-ra-neu-ban-roi-vao-ho-den",
+      "centralQuestion": "Điều gì xảy ra nếu bạn rơi vào hố đen?",
+      "beats": [
+        {
+          "beatId": "b01",
+          "shotId": "s01_hook",
+          "narration": "Rơi vào hố đen, bạn sẽ thấy gì? Người ở xa lại thấy một chuyện khác.",
+          "scientificClaim": "Cùng một cú rơi có hai góc nhìn.",
+          "viewerQuestion": "Hai người thấy cú rơi thế nào?",
+          "visualEvidence": "Hố đen lớn lên trong khung khi TomHưng lướt về phía nó.",
+          "subject": "black-hole",
+          "subjectAction": "Hố đen lớn dần trong khung hình.",
+          "hostAction": "TomHưng bay tới rồi giật mình.",
+          "hostPresence": "hero",
+          "cameraIntent": "Đưa hố đen lên cận cảnh để mở cú rơi.",
+          "compositionFamily": "character-led-opening",
+          "transitionMotivation": "Cắt sang mắt người ở xa.",
+          "expectedViewerTakeaway": "Cùng một cú rơi có hai góc nhìn.",
+          "sourceReference": "https://science.nasa.gov/universe/black-holes/new-nasa-black-hole-visualization-takes-viewers-beyond-the-brink/ | https://science.nasa.gov/apod/frequently-asked-questions-faqs-on-black-holes/",
+          "requiredVisualKinds": [
+            "black-hole",
+            "tomhung-cosmic-v1"
+          ]
+        },
+        {
+          "beatId": "b02",
+          "shotId": "s02_observer",
+          "narration": "Người ở xa thấy bạn rơi chậm dần. Ánh sáng từ bạn dịch về phía đỏ rồi yếu dần. Họ mất dấu bạn trước khi thấy bạn vượt qua ranh giới.",
+          "scientificClaim": "Người ngoài thấy hình ảnh chậm và mờ dần trước khi mất dấu bạn.",
+          "viewerQuestion": "Người ở xa thấy gì?",
+          "visualEvidence": "Chấm tín hiệu chậm lại, chuyển đỏ rồi mờ trước khi tới vùng tối.",
+          "subject": "signal-white",
+          "subjectAction": "Tín hiệu chậm dần, đổi màu và tắt ở ngoài.",
+          "hostAction": "Toàn khung dành cho góc nhìn từ xa.",
+          "hostPresence": "offscreen",
+          "cameraIntent": "Giữ cùng trường nhìn để thấy tốc độ và độ mờ.",
+          "compositionFamily": "pov-observer",
+          "transitionMotivation": "Đổi sang trải nghiệm người rơi.",
+          "expectedViewerTakeaway": "Người ngoài thấy hình ảnh chậm và mờ dần trước khi mất dấu bạn.",
+          "sourceReference": "https://science.nasa.gov/apod/frequently-asked-questions-faqs-on-black-holes/",
+          "requiredVisualKinds": [
+            "black-hole",
+            "observer-viewpoint",
+            "marble"
+          ]
+        },
+        {
+          "beatId": "b03",
+          "shotId": "s03_horizon",
+          "narration": "Còn đồng hồ của bạn vẫn chạy bình thường. Với hố đen siêu khối lượng, bạn có thể vượt chân trời sự kiện mà không cảm thấy cú va chạm nào.",
+          "scientificClaim": "Bạn có thể vượt chân trời hố đen siêu khối lượng theo đồng hồ của chính mình.",
+          "viewerQuestion": "Người rơi trải nghiệm chân trời sự kiện thế nào?",
+          "visualEvidence": "Một chấm sáng băng qua vòng ranh giới bằng một chuyển động liền mạch.",
+          "subject": "fall-marker",
+          "subjectAction": "Chấm sáng di chuyển xuyên vòng ranh giới theo đường liền mạch.",
+          "hostAction": "TomHưng quay sang chỉ theo đường đi của chấm sáng.",
+          "hostPresence": "secondary",
+          "cameraIntent": "Lấy ranh giới làm tâm khung.",
+          "compositionFamily": "journey-follow-path",
+          "transitionMotivation": "Tiến gần để thấy chênh lệch lực.",
+          "expectedViewerTakeaway": "Bạn có thể vượt chân trời hố đen siêu khối lượng theo đồng hồ của chính mình.",
+          "sourceReference": "https://science.nasa.gov/apod/frequently-asked-questions-faqs-on-black-holes/ | https://science.nasa.gov/universe/black-holes/new-nasa-black-hole-visualization-takes-viewers-beyond-the-brink/",
+          "requiredVisualKinds": [
+            "black-hole",
+            "gravity-wave-ring",
+            "marble",
+            "tomhung-cosmic-v1"
+          ]
+        },
+        {
+          "beatId": "b04",
+          "shotId": "s04_tides",
+          "narration": "Nếu rơi chân trước, chân bạn ở gần hố đen hơn đầu, nên bị kéo mạnh hơn. Cơ thể bị ép ngang và kéo dài như một sợi mì.",
+          "scientificClaim": "Chênh lệch lực hút giữa chân và đầu làm cơ thể dài ra và hẹp lại.",
+          "viewerQuestion": "Vì sao cơ thể bị kéo dài?",
+          "visualEvidence": "Hai mũi tên cùng hướng hút, mũi tên phía chân dài hơn. Hình người dài ra và hẹp lại.",
+          "subject": "traveler",
+          "subjectAction": "Hình người dài theo phương rơi và hẹp theo phương ngang.",
+          "hostAction": "Toàn khung dành cho hai vectơ lực.",
+          "hostPresence": "offscreen",
+          "cameraIntent": "Cắt gần để hai vectơ và sự biến dạng hiện rõ.",
+          "compositionFamily": "scientific-cutaway",
+          "transitionMotivation": "Đặt chênh lệch lực vào hai trường hợp.",
+          "expectedViewerTakeaway": "Chênh lệch lực hút giữa chân và đầu làm cơ thể dài ra và hẹp lại.",
+          "sourceReference": "https://science.nasa.gov/universe/black-holes/what-happens-when-something-gets-too-close-to-a-black-hole/ | https://science.nasa.gov/apod/frequently-asked-questions-faqs-on-black-holes/",
+          "requiredVisualKinds": [
+            "human-silhouette",
+            "tangent-arrow",
+            "black-hole"
+          ]
+        },
+        {
+          "beatId": "b05",
+          "shotId": "s05_mass",
+          "narration": "Với hố đen khối lượng sao, lực ấy có thể xé toạc bạn trước khi qua ranh giới. Với hố đen siêu khối lượng, chuyện đó có thể xảy ra sau khi bạn đã đi vào.",
+          "scientificClaim": "Với hố đen khối lượng sao, bạn có thể bị xé trước ranh giới. Với hố đen siêu khối lượng, điều đó có thể xảy ra sau khi vượt qua.",
+          "viewerQuestion": "Bạn bị xé toạc ở đâu trong hai trường hợp?",
+          "visualEvidence": "Hai sơ đồ cho thấy hình người biến dạng bên ngoài và bên trong hai hố đen tương ứng.",
+          "subject": "mass-panel",
+          "subjectAction": "Hai hình người biến dạng ở hai phía khác nhau so với ranh giới vùng tối.",
+          "hostAction": "Toàn khung dành cho hai sơ đồ so sánh.",
+          "hostPresence": "offscreen",
+          "cameraIntent": "Xếp hai sơ đồ dọc trong cùng khung.",
+          "compositionFamily": "split-screen-comparison",
+          "transitionMotivation": "Trở lại câu hỏi về đường thoát.",
+          "expectedViewerTakeaway": "Với hố đen khối lượng sao, bạn có thể bị xé trước ranh giới. Với hố đen siêu khối lượng, điều đó có thể xảy ra sau khi vượt qua.",
+          "sourceReference": "https://science.nasa.gov/universe/black-holes/new-nasa-black-hole-visualization-takes-viewers-beyond-the-brink/ | https://science.nasa.gov/apod/frequently-asked-questions-faqs-on-black-holes/",
+          "requiredVisualKinds": [
+            "split-panel",
+            "black-hole",
+            "human-silhouette"
+          ]
+        },
+        {
+          "beatId": "b06",
+          "shotId": "s06_payoff",
+          "narration": "Chân trời sự kiện là điểm không thể quay về. Một khi đã vượt qua, ngay cả ánh sáng bạn phát đi cũng không thoát ra ngoài được.",
+          "scientificClaim": "Tín hiệu ánh sáng phát ra từ bên trong chân trời cũng không thể tới người ở ngoài.",
+          "viewerQuestion": "Vì sao chân trời sự kiện là ranh giới một chiều?",
+          "visualEvidence": "Chấm tín hiệu ở bên trong vùng tối đi sâu vào rồi tắt cạnh mũi tên hướng vào.",
+          "subject": "inner-light",
+          "subjectAction": "Chấm sáng tiến vào vùng tối rồi tắt.",
+          "hostAction": "TomHưng chỉ vào mô hình rồi nhún vương miện.",
+          "hostPresence": "hero",
+          "cameraIntent": "Dẫn mắt từ TomHưng sang vùng tối.",
+          "compositionFamily": "cause-effect-transformation",
+          "transitionMotivation": "Khép lại với tín hiệu mất hút.",
+          "expectedViewerTakeaway": "Tín hiệu ánh sáng phát ra từ bên trong chân trời cũng không thể tới người ở ngoài.",
+          "sourceReference": "https://science.nasa.gov/apod/frequently-asked-questions-faqs-on-black-holes/ | https://science.nasa.gov/universe/black-holes/what-happens-when-something-gets-too-close-to-a-black-hole/",
+          "requiredVisualKinds": [
+            "black-hole",
+            "marble",
+            "tangent-arrow",
+            "tomhung-cosmic-v1"
+          ]
+        }
+      ]
+    }
+  },
+  "shots": [
+    {
+      "id": "s01_hook",
+      "chapterId": "ch01_hook",
+      "narrativePurpose": "Hai người thấy cú rơi thế nào?",
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "pulse-callout",
+      "expression": "focused",
+      "camera": "static",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "cinematicSfx": [
+          {
+            "id": "cosmic-whoosh",
+            "frame": 2,
+            "volume": 0.19
+          }
+        ]
+      },
+      "dialogueText": "Rơi vào hố đen, bạn sẽ thấy gì? Người ở xa lại thấy một chuyện khác.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "editing": {
+        "leadInMs": 45,
+        "tailOutMs": 130,
+        "trimVoSilence": true
+      },
+      "motionScene": {
+        "sceneGroupId": "s01_hook",
+        "compositionFamily": "character-led-opening",
+        "colorMood": "mystery",
+        "objects": [
+          {
+            "id": "black-hole",
+            "kind": "black-hole",
+            "position": {
+              "x": 603,
+              "y": 767
+            },
+            "baseRadius": 200,
+            "isHero": true,
+            "tracks": {
+              "scale": [
+                {
+                  "frame": 0,
+                  "value": 0.9,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 66,
+                  "value": 1.13,
+                  "easing": "ease-out"
+                }
+              ]
+            }
+          },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "position": {
+              "x": 261,
+              "y": 1037
+            },
+            "baseRadius": 105,
+            "layerId": "world",
+            "tomhungStates": [
+              {
+                "frame": 0,
+                "motion": "fly",
+                "emotion": "curious",
+                "facing": "three-quarter-right",
+                "lookAtObjectId": "black-hole",
+                "gestureTargetObjectId": "black-hole"
+              },
+              {
+                "frame": 20,
+                "motion": "surprise",
+                "emotion": "surprised",
+                "facing": "three-quarter-right",
+                "lookAtObjectId": "black-hole",
+                "gestureTargetObjectId": "black-hole"
+              }
+            ],
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 228,
+                  "y": 1090,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 25,
+                  "x": 270,
+                  "y": 1006,
+                  "easing": "ease-out"
+                }
+              ]
+            }
+          }
+        ],
+        "textCues": [
+          {
+            "id": "hook-title",
+            "text": "RƠI VÀO HỐ ĐEN?",
+            "x": 515,
+            "y": 256,
+            "fontSize": 72,
+            "role": "title",
+            "startFrame": 0,
+            "endFrame": 119,
+            "animation": "masked-rise"
+          }
+        ],
+        "claimIds": [
+          "CL-01"
+        ],
+        "beats": [
+          {
+            "id": "beat-1-1",
+            "startFrame": 0,
+            "endFrame": 60,
+            "label": "Cú rơi"
+          },
+          {
+            "id": "beat-1-2",
+            "startFrame": 61,
+            "endFrame": 119,
+            "label": "Hé lộ góc nhìn thứ hai"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s02_observer",
+      "chapterId": "ch02_perspectives",
+      "narrativePurpose": "Người ở xa thấy gì?",
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "pulse-callout",
+      "expression": "focused",
+      "camera": "static",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "audioCues": {
+        "ambience": "deep-space-bed"
+      },
+      "dialogueText": "Người ở xa thấy bạn rơi chậm dần. Ánh sáng từ bạn dịch về phía đỏ rồi yếu dần. Họ mất dấu bạn trước khi thấy bạn vượt qua ranh giới.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "editing": {
+        "leadInMs": 65,
+        "tailOutMs": 130,
+        "trimVoSilence": true
+      },
+      "motionScene": {
+        "sceneGroupId": "s02_observer",
+        "compositionFamily": "pov-observer",
+        "colorMood": "darkness",
+        "objects": [
+          {
+            "id": "black-hole",
+            "kind": "black-hole",
+            "position": {
+              "x": 544,
+              "y": 904
+            },
+            "baseRadius": 216,
+            "isHero": true
+          },
+          {
+            "id": "observer",
+            "kind": "observer-viewpoint",
+            "position": {
+              "x": 223,
+              "y": 491
+            },
+            "baseRadius": 63,
+            "color": "#63DCEB",
+            "metadata": {
+              "angleDeg": 43,
+              "fovDeg": 30
+            }
+          },
+          {
+            "id": "signal-white",
+            "kind": "marble",
+            "position": {
+              "x": 360,
+              "y": 523
+            },
+            "baseRadius": 15,
+            "color": "#F8F1D4",
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 360,
+                  "y": 523,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 57,
+                  "x": 489,
+                  "y": 596,
+                  "easing": "ease-out"
+                },
+                {
+                  "frame": 116,
+                  "x": 544,
+                  "y": 647,
+                  "easing": "ease-out"
+                },
+                {
+                  "frame": 192,
+                  "x": 555,
+                  "y": 661,
+                  "easing": "ease-out"
+                }
+              ],
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 1,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 91,
+                  "value": 1,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 126,
+                  "value": 0,
+                  "easing": "linear"
+                }
+              ]
+            }
+          },
+          {
+            "id": "signal-red",
+            "kind": "marble",
+            "position": {
+              "x": 360,
+              "y": 523
+            },
+            "baseRadius": 13,
+            "color": "#FF675A",
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 360,
+                  "y": 523,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 57,
+                  "x": 489,
+                  "y": 596,
+                  "easing": "ease-out"
+                },
+                {
+                  "frame": 116,
+                  "x": 544,
+                  "y": 647,
+                  "easing": "ease-out"
+                },
+                {
+                  "frame": 192,
+                  "x": 555,
+                  "y": 661,
+                  "easing": "ease-out"
+                }
+              ],
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 91,
+                  "value": 0,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 126,
+                  "value": 1,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 151,
+                  "value": 0.65,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 188,
+                  "value": 0,
+                  "easing": "linear"
+                }
+              ]
+            }
+          }
+        ],
+        "textCues": [
+          {
+            "id": "observer-title",
+            "text": "NHÌN TỪ XA",
+            "x": 516,
+            "y": 250,
+            "fontSize": 67,
+            "role": "title",
+            "startFrame": 0,
+            "endFrame": 250,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "signal-label",
+            "text": "Tín hiệu mờ dần",
+            "x": 510,
+            "y": 1247,
+            "fontSize": 41,
+            "role": "educational-callout",
+            "startFrame": 121,
+            "endFrame": 250,
+            "animation": "masked-rise"
+          }
+        ],
+        "claimIds": [
+          "CL-02"
+        ],
+        "beats": [
+          {
+            "id": "beat-2-1",
+            "startFrame": 2,
+            "endFrame": 77,
+            "label": "Chậm dần"
+          },
+          {
+            "id": "beat-2-2",
+            "startFrame": 82,
+            "endFrame": 190,
+            "label": "Dịch đỏ và mờ"
+          },
+          {
+            "id": "beat-2-3",
+            "startFrame": 191,
+            "endFrame": 250,
+            "label": "Mất dấu trước ranh giới"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s03_horizon",
+      "chapterId": "ch02_perspectives",
+      "narrativePurpose": "Người rơi trải nghiệm chân trời sự kiện thế nào?",
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "pulse-callout",
+      "expression": "focused",
+      "camera": "static",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "cinematicSfx": [
+          {
+            "id": "cosmic-scale-ping",
+            "frame": 27,
+            "volume": 0.19
+          }
+        ]
+      },
+      "dialogueText": "Còn đồng hồ của bạn vẫn chạy bình thường. Với hố đen siêu khối lượng, bạn có thể vượt chân trời sự kiện mà không cảm thấy cú va chạm nào.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "editing": {
+        "leadInMs": 65,
+        "tailOutMs": 130,
+        "trimVoSilence": true
+      },
+      "motionScene": {
+        "sceneGroupId": "s03_horizon",
+        "compositionFamily": "journey-follow-path",
+        "colorMood": "discovery",
+        "objects": [
+          {
+            "id": "black-hole",
+            "kind": "black-hole",
+            "position": {
+              "x": 612,
+              "y": 812
+            },
+            "baseRadius": 158,
+            "isHero": true,
+            "opacity": 0.78
+          },
+          {
+            "id": "horizon-ring",
+            "kind": "gravity-wave-ring",
+            "position": {
+              "x": 612,
+              "y": 812
+            },
+            "baseRadius": 141,
+            "color": "#67CCEA",
+            "opacity": 0.7,
+            "metadata": {
+              "speedLabel": "Ranh giới"
+            }
+          },
+          {
+            "id": "fall-marker",
+            "kind": "marble",
+            "position": {
+              "x": 523,
+              "y": 483
+            },
+            "baseRadius": 16,
+            "color": "#FFDA74",
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 523,
+                  "y": 483,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 79,
+                  "x": 543,
+                  "y": 522,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 121,
+                  "x": 566,
+                  "y": 594,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 156,
+                  "x": 594,
+                  "y": 706,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 196,
+                  "x": 621,
+                  "y": 841,
+                  "easing": "linear"
+                }
+              ],
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 1,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 194,
+                  "value": 1,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 210,
+                  "value": 0,
+                  "easing": "linear"
+                }
+              ]
+            }
+          },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "position": {
+              "x": 242,
+              "y": 1051
+            },
+            "baseRadius": 104,
+            "layerId": "world",
+            "tomhungStates": [
+              {
+                "frame": 0,
+                "motion": "look-at",
+                "emotion": "thinking",
+                "facing": "three-quarter-right",
+                "lookAtObjectId": "fall-marker",
+                "gestureTargetObjectId": "fall-marker"
+              },
+              {
+                "frame": 116,
+                "motion": "point-right",
+                "emotion": "explaining",
+                "facing": "three-quarter-right",
+                "lookAtObjectId": "fall-marker",
+                "gestureTargetObjectId": "fall-marker"
+              }
+            ]
+          }
+        ],
+        "textCues": [
+          {
+            "id": "horizon-title",
+            "text": "CHÂN TRỜI SỰ KIỆN",
+            "x": 516,
+            "y": 251,
+            "fontSize": 63,
+            "role": "title",
+            "startFrame": 0,
+            "endFrame": 224,
+            "animation": "masked-rise"
+          }
+        ],
+        "notToScaleLabel": "Sơ đồ không theo tỉ lệ",
+        "claimIds": [
+          "CL-03"
+        ],
+        "beats": [
+          {
+            "id": "beat-3-1",
+            "startFrame": 3,
+            "endFrame": 105,
+            "label": "Thời gian riêng"
+          },
+          {
+            "id": "beat-3-2",
+            "startFrame": 125,
+            "endFrame": 224,
+            "label": "Băng qua chân trời"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s04_tides",
+      "chapterId": "ch03_tides",
+      "narrativePurpose": "Vì sao cơ thể bị kéo dài?",
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "pulse-callout",
+      "expression": "focused",
+      "camera": "static",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "audioCues": {
+        "ambience": "deep-space-bed"
+      },
+      "dialogueText": "Nếu rơi chân trước, chân bạn ở gần hố đen hơn đầu, nên bị kéo mạnh hơn. Cơ thể bị ép ngang và kéo dài như một sợi mì.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "editing": {
+        "leadInMs": 65,
+        "tailOutMs": 130,
+        "trimVoSilence": true
+      },
+      "motionScene": {
+        "sceneGroupId": "s04_tides",
+        "compositionFamily": "scientific-cutaway",
+        "colorMood": "danger",
+        "objects": [
+          {
+            "id": "black-hole",
+            "kind": "black-hole",
+            "position": {
+              "x": 530,
+              "y": 1190
+            },
+            "baseRadius": 128,
+            "isHero": true,
+            "opacity": 0.84
+          },
+          {
+            "id": "traveler",
+            "kind": "human-silhouette",
+            "position": {
+              "x": 514,
+              "y": 661
+            },
+            "baseRadius": 128,
+            "metadata": {
+              "humanLabelCompact": "",
+              "silhouetteLabel": ""
+            },
+            "isHero": true,
+            "color": "#B7F4FF",
+            "tracks": {
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 1,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 137,
+                  "value": 1,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 202,
+                  "value": 1.58,
+                  "easing": "ease-in"
+                }
+              ],
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 137,
+                  "value": 1,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 202,
+                  "value": 0.68,
+                  "easing": "ease-in"
+                }
+              ]
+            }
+          },
+          {
+            "id": "head-force",
+            "kind": "tangent-arrow",
+            "position": {
+              "x": 302,
+              "y": 557
+            },
+            "baseRadius": 92,
+            "color": "#7AE9E9",
+            "metadata": {
+              "angleDeg": 75,
+              "lengthPx": 117
+            },
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 70,
+                  "value": 0,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 82,
+                  "value": 1,
+                  "easing": "linear"
+                }
+              ]
+            }
+          },
+          {
+            "id": "foot-force",
+            "kind": "tangent-arrow",
+            "position": {
+              "x": 681,
+              "y": 765
+            },
+            "baseRadius": 92,
+            "color": "#FFC472",
+            "metadata": {
+              "angleDeg": 105,
+              "lengthPx": 201
+            },
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 56,
+                  "value": 0,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 67,
+                  "value": 1,
+                  "easing": "linear"
+                }
+              ]
+            }
+          }
+        ],
+        "textCues": [
+          {
+            "id": "tides-title",
+            "text": "LỰC KÉO CHÊNH LỆCH",
+            "x": 515,
+            "y": 252,
+            "fontSize": 59,
+            "role": "title",
+            "startFrame": 0,
+            "endFrame": 214,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "head-label",
+            "text": "Đầu",
+            "x": 295,
+            "y": 509,
+            "fontSize": 36,
+            "role": "scientific-label",
+            "startFrame": 70,
+            "endFrame": 214,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "foot-label",
+            "text": "Chân",
+            "x": 687,
+            "y": 724,
+            "fontSize": 36,
+            "role": "scientific-label",
+            "startFrame": 56,
+            "endFrame": 214,
+            "animation": "masked-rise"
+          }
+        ],
+        "notToScaleLabel": "Sơ đồ không theo tỉ lệ",
+        "claimIds": [
+          "CL-04"
+        ],
+        "beats": [
+          {
+            "id": "beat-4-1",
+            "startFrame": 3,
+            "endFrame": 134,
+            "label": "Chênh lệch lực hút"
+          },
+          {
+            "id": "beat-4-2",
+            "startFrame": 141,
+            "endFrame": 214,
+            "label": "Kéo dài và ép ngang"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s05_mass",
+      "chapterId": "ch03_tides",
+      "narrativePurpose": "Bạn bị xé toạc ở đâu trong hai trường hợp?",
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "pulse-callout",
+      "expression": "focused",
+      "camera": "static",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "audioCues": {
+        "ambience": "deep-space-bed"
+      },
+      "dialogueText": "Với hố đen khối lượng sao, lực ấy có thể xé toạc bạn trước khi qua ranh giới. Với hố đen siêu khối lượng, chuyện đó có thể xảy ra sau khi bạn đã đi vào.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "editing": {
+        "leadInMs": 65,
+        "tailOutMs": 130,
+        "trimVoSilence": true
+      },
+      "motionScene": {
+        "sceneGroupId": "s05_mass",
+        "compositionFamily": "split-screen-comparison",
+        "colorMood": "mystery",
+        "objects": [
+          {
+            "id": "mass-panel",
+            "kind": "split-panel",
+            "position": {
+              "x": 529,
+              "y": 833
+            },
+            "baseRadius": 396,
+            "opacity": 0.19,
+            "metadata": {
+              "orientation": "vertical"
+            }
+          },
+          {
+            "id": "stellar-hole",
+            "kind": "black-hole",
+            "position": {
+              "x": 655,
+              "y": 585
+            },
+            "baseRadius": 86,
+            "isHero": true
+          },
+          {
+            "id": "giant-hole",
+            "kind": "black-hole",
+            "position": {
+              "x": 667,
+              "y": 1057
+            },
+            "baseRadius": 148,
+            "isHero": true
+          },
+          {
+            "id": "stellar-traveler",
+            "kind": "human-silhouette",
+            "position": {
+              "x": 612,
+              "y": 410
+            },
+            "baseRadius": 45,
+            "metadata": {
+              "humanLabelCompact": "",
+              "silhouetteLabel": ""
+            },
+            "color": "#FFBF80",
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 612,
+                  "y": 410,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 57,
+                  "x": 627,
+                  "y": 433,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 101,
+                  "x": 644,
+                  "y": 475,
+                  "easing": "linear"
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 1,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 60,
+                  "value": 1,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 100,
+                  "value": 1.65,
+                  "easing": "linear"
+                }
+              ],
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 60,
+                  "value": 1,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 100,
+                  "value": 0.55,
+                  "easing": "linear"
+                }
+              ],
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 1,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 102,
+                  "value": 1,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 133,
+                  "value": 0,
+                  "easing": "linear"
+                }
+              ]
+            }
+          },
+          {
+            "id": "giant-traveler",
+            "kind": "human-silhouette",
+            "position": {
+              "x": 639,
+              "y": 875
+            },
+            "baseRadius": 43,
+            "metadata": {
+              "humanLabelCompact": "",
+              "silhouetteLabel": ""
+            },
+            "color": "#AEEFF7",
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 639,
+                  "y": 875,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 156,
+                  "x": 639,
+                  "y": 875,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 219,
+                  "x": 655,
+                  "y": 1009,
+                  "easing": "linear"
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 1,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 220,
+                  "value": 1,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 248,
+                  "value": 1.65,
+                  "easing": "linear"
+                }
+              ],
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 220,
+                  "value": 1,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 248,
+                  "value": 0.55,
+                  "easing": "linear"
+                }
+              ],
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 1,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 250,
+                  "value": 1,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 271,
+                  "value": 0,
+                  "easing": "linear"
+                }
+              ]
+            }
+          }
+        ],
+        "textCues": [
+          {
+            "id": "stellar-kind",
+            "text": "KHỐI LƯỢNG SAO",
+            "x": 329,
+            "y": 484,
+            "fontSize": 42,
+            "role": "educational-callout",
+            "startFrame": 0,
+            "endFrame": 273,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "stellar-result",
+            "text": "Bên ngoài",
+            "x": 336,
+            "y": 643,
+            "fontSize": 34,
+            "role": "scientific-label",
+            "startFrame": 78,
+            "endFrame": 273,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "giant-kind",
+            "text": "SIÊU KHỐI LƯỢNG",
+            "x": 333,
+            "y": 952,
+            "fontSize": 42,
+            "role": "educational-callout",
+            "startFrame": 0,
+            "endFrame": 273,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "giant-result",
+            "text": "Bên trong",
+            "x": 338,
+            "y": 1141,
+            "fontSize": 34,
+            "role": "scientific-label",
+            "startFrame": 208,
+            "endFrame": 273,
+            "animation": "masked-rise"
+          }
+        ],
+        "notToScaleLabel": "Sơ đồ không theo tỉ lệ",
+        "claimIds": [
+          "CL-05"
+        ],
+        "beats": [
+          {
+            "id": "beat-5-1",
+            "startFrame": 3,
+            "endFrame": 135,
+            "label": "Hố đen khối lượng sao"
+          },
+          {
+            "id": "beat-5-2",
+            "startFrame": 150,
+            "endFrame": 273,
+            "label": "Hố đen siêu khối lượng"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s06_payoff",
+      "chapterId": "ch04_payoff",
+      "narrativePurpose": "Vì sao chân trời sự kiện là ranh giới một chiều?",
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "pulse-callout",
+      "expression": "focused",
+      "camera": "static",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "audioCues": {
+        "ambience": "deep-space-bed"
+      },
+      "dialogueText": "Chân trời sự kiện là điểm không thể quay về. Một khi đã vượt qua, ngay cả ánh sáng bạn phát đi cũng không thoát ra ngoài được.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "editing": {
+        "leadInMs": 65,
+        "tailOutMs": 250,
+        "trimVoSilence": true
+      },
+      "motionScene": {
+        "sceneGroupId": "s06_payoff",
+        "compositionFamily": "cause-effect-transformation",
+        "colorMood": "discovery",
+        "objects": [
+          {
+            "id": "black-hole",
+            "kind": "black-hole",
+            "position": {
+              "x": 614,
+              "y": 762
+            },
+            "baseRadius": 209,
+            "isHero": true
+          },
+          {
+            "id": "inner-direction",
+            "kind": "tangent-arrow",
+            "position": {
+              "x": 573,
+              "y": 659
+            },
+            "baseRadius": 92,
+            "color": "#FFDF85",
+            "metadata": {
+              "angleDeg": 67,
+              "lengthPx": 108
+            }
+          },
+          {
+            "id": "inner-light",
+            "kind": "marble",
+            "position": {
+              "x": 550,
+              "y": 638
+            },
+            "baseRadius": 11,
+            "color": "#FFDD82",
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 550,
+                  "y": 638,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 143,
+                  "x": 550,
+                  "y": 638,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 170,
+                  "x": 589,
+                  "y": 725,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 196,
+                  "x": 616,
+                  "y": 775,
+                  "easing": "linear"
+                }
+              ],
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0.94,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 174,
+                  "value": 0.94,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 198,
+                  "value": 0,
+                  "easing": "linear"
+                }
+              ]
+            }
+          },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "position": {
+              "x": 263,
+              "y": 1083
+            },
+            "baseRadius": 108,
+            "layerId": "world",
+            "tomhungStates": [
+              {
+                "frame": 0,
+                "motion": "point-right",
+                "emotion": "explaining",
+                "facing": "three-quarter-right",
+                "lookAtObjectId": "black-hole",
+                "gestureTargetObjectId": "black-hole"
+              },
+              {
+                "frame": 166,
+                "motion": "brand-signature",
+                "emotion": "proud",
+                "facing": "three-quarter-right",
+                "lookAtObjectId": "black-hole",
+                "gestureTargetObjectId": "black-hole",
+                "brandSignatureVariant": "crown-bounce"
+              }
+            ]
+          }
+        ],
+        "textCues": [
+          {
+            "id": "payoff-title",
+            "text": "CHUYẾN ĐI MỘT CHIỀU",
+            "x": 517,
+            "y": 261,
+            "fontSize": 57,
+            "role": "title",
+            "startFrame": 0,
+            "endFrame": 216,
+            "animation": "masked-rise"
+          }
+        ],
+        "claimIds": [
+          "CL-06"
+        ],
+        "beats": [
+          {
+            "id": "beat-6-1",
+            "startFrame": 3,
+            "endFrame": 83,
+            "label": "Điểm không thể quay về"
+          },
+          {
+            "id": "beat-6-2",
+            "startFrame": 89,
+            "endFrame": 216,
+            "label": "Tín hiệu ánh sáng không thoát"
+          }
+        ]
+      }
+    }
+  ]
+}

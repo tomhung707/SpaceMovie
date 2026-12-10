@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "1.0",
+  "briefId": "cosmic-dieu-gi-xay-ra-neu-ban-roi-vao-ho-den",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Người ở xa thấy gì?",
+      "expectedAnswer": "Người ngoài thấy hình ảnh chậm và mờ dần trước khi mất dấu bạn.",
+      "requiredChannels": [
+        "narration",
+        "visual"
+      ],
+      "evidenceShotId": "s02_observer",
+      "humanCheckStatus": "pending",
+      "expectedTakeaway": "Người ngoài thấy hình ảnh chậm và mờ dần trước khi mất dấu bạn.",
+      "shotId": "s02_observer",
+      "verifiedByChannel": "multi-channel"
+    },
+    {
+      "id": "q2",
+      "question": "Người rơi trải nghiệm chân trời sự kiện thế nào?",
+      "expectedAnswer": "Bạn có thể vượt chân trời hố đen siêu khối lượng theo đồng hồ của chính mình.",
+      "requiredChannels": [
+        "narration",
+        "visual"
+      ],
+      "evidenceShotId": "s03_horizon",
+      "humanCheckStatus": "pending",
+      "expectedTakeaway": "Bạn có thể vượt chân trời hố đen siêu khối lượng theo đồng hồ của chính mình.",
+      "shotId": "s03_horizon",
+      "verifiedByChannel": "multi-channel"
+    },
+    {
+      "id": "q3",
+      "question": "Vì sao cơ thể bị kéo dài?",
+      "expectedAnswer": "Chênh lệch lực hút giữa chân và đầu làm cơ thể dài ra và hẹp lại.",
+      "requiredChannels": [
+        "narration",
+        "visual"
+      ],
+      "evidenceShotId": "s04_tides",
+      "humanCheckStatus": "pending",
+      "expectedTakeaway": "Chênh lệch lực hút giữa chân và đầu làm cơ thể dài ra và hẹp lại.",
+      "shotId": "s04_tides",
+      "verifiedByChannel": "multi-channel"
+    },
+    {
+      "id": "q4",
+      "question": "Bạn bị xé toạc ở đâu trong hai trường hợp?",
+      "expectedAnswer": "Với hố đen khối lượng sao, bạn có thể bị xé trước ranh giới. Với hố đen siêu khối lượng, điều đó có thể xảy ra sau khi vượt qua.",
+      "requiredChannels": [
+        "narration",
+        "visual"
+      ],
+      "evidenceShotId": "s05_mass",
+      "humanCheckStatus": "pending",
+      "expectedTakeaway": "Với hố đen khối lượng sao, bạn có thể bị xé trước ranh giới. Với hố đen siêu khối lượng, điều đó có thể xảy ra sau khi vượt qua.",
+      "shotId": "s05_mass",
+      "verifiedByChannel": "multi-channel"
+    },
+    {
+      "id": "q5",
+      "question": "Vì sao chân trời sự kiện là ranh giới một chiều?",
+      "expectedAnswer": "Tín hiệu ánh sáng phát ra từ bên trong chân trời cũng không thể tới người ở ngoài.",
+      "requiredChannels": [
+        "narration",
+        "visual"
+      ],
+      "evidenceShotId": "s06_payoff",
+      "humanCheckStatus": "pending",
+      "expectedTakeaway": "Tín hiệu ánh sáng phát ra từ bên trong chân trời cũng không thể tới người ở ngoài.",
+      "shotId": "s06_payoff",
+      "verifiedByChannel": "multi-channel"
+    }
+  ]
+}
