@@ -3,6 +3,11 @@ import React, { useId } from 'react';
 import type { CosmicSceneSpec } from '../../../contracts/brief.schema.ts';
 import type { CompiledShot } from '../../../contracts/timeline.schema.ts';
 import type { VisualStageProps } from '../../../contracts/visual.types.ts';
+import {
+  DEFAULT_PRODUCTION_VISIBILITY_POLICY,
+  shouldRenderNotToScaleLabel,
+  type ProductionVisibilityPolicy,
+} from '../../../contracts/visibility.ts';
 import { cameraTransform } from '../motions/pose.ts';
 import { ease } from '../rigs/geometry.ts';
 import {
@@ -66,15 +71,17 @@ function headlineLines(headline: string, lineLimit: number) {
   return split === undefined ? [headline] : [headline.slice(0, split), headline.slice(split).trimStart()];
 }
 
-export function CosmicExplainerStage({ shot, localFrame, fps, width, height, stylePack }: CosmicStageProps) {
+export function CosmicExplainerStage({ shot, localFrame, fps, width, height, stylePack, timeline }: CosmicStageProps) {
   const id = `cosmic-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
   const scene = shot.cosmicScene ?? fallbackScene(shot);
   const theme = diagramTheme(stylePack, scene);
+  const visibilityPolicy = timeline?.visibilityPolicy ?? DEFAULT_PRODUCTION_VISIBILITY_POLICY;
+  const showScaleBadge = shouldRenderNotToScaleLabel(scene.notToScaleLabel, visibilityPolicy);
   const progress = progressAt(localFrame, shot.localDurationFrames);
   const time = localFrame / fps;
   const native = nativePortraitLayout(scene, width, height);
   const diagramProps = { scene, theme, progress, time, motion: shot.motion, id, seed: shot.seed, portrait: !!native };
-  if (native) return <NativePortrait {...{ shot, width, height, localFrame, native, diagramProps }} />;
+  if (native) return <NativePortrait {...{ shot, width, height, localFrame, native, diagramProps, visibilityPolicy }} />;
 
   const { portrait, scale, plotX, plotY, headingY, badgeY } = layoutFor(width, height);
   const Diagram = templates[scene.template];
@@ -119,7 +126,7 @@ export function CosmicExplainerStage({ shot, localFrame, fps, width, height, sty
       {scene.calloutBadge && <Badge x={metric ? 194 : 0} y={0} text={scene.calloutBadge}
         width={metric ? 360 : 620} theme={theme} />}
     </g>}
-    {scene.notToScaleLabel && <g transform={'translate(' + plotX + ' ' + badgeY + ') scale(' + scale + ')'}>
+    {showScaleBadge && scene.notToScaleLabel && <g transform={'translate(' + plotX + ' ' + badgeY + ') scale(' + scale + ')'}>
       <Badge x={0} y={0} anchor="start" text={scene.notToScaleLabel} theme={theme} width={236} />
     </g>}
   </g>;
@@ -138,9 +145,10 @@ function annotationsByPosition(annotations: CosmicSceneSpec['annotations']) {
   return slots;
 }
 
-function NativePortrait({ shot, width, height, localFrame, native, diagramProps }: {
+function NativePortrait({ shot, width, height, localFrame, native, diagramProps, visibilityPolicy }: {
   shot: CompiledShot; width: number; height: number; localFrame: number;
   native: NonNullable<ReturnType<typeof nativePortraitLayout>>; diagramProps: DiagramProps;
+  visibilityPolicy: Partial<ProductionVisibilityPolicy>;
 }) {
   const { scene, theme, id, time, progress } = diagramProps;
   const { left, top, right, bottom } = shortsSafe;
@@ -198,7 +206,9 @@ function NativePortrait({ shot, width, height, localFrame, native, diagramProps 
           size={native.name === 'cinematic-data' ? 55 : 41} text={metric} fill={theme.highlight} weight={730} />}
         {scene.calloutBadge && <Badge x={wideBadge ? center : 892} y={footerY} anchor={wideBadge ? 'middle' : 'end'}
           width={wideBadge ? 498 : 448} text={scene.calloutBadge} theme={theme} />}
-        {scene.notToScaleLabel && <Badge x={76} y={1367} anchor="start" text={scene.notToScaleLabel} theme={theme} width={409} />}
+        {shouldRenderNotToScaleLabel(scene.notToScaleLabel, visibilityPolicy) && scene.notToScaleLabel && (
+          <Badge x={76} y={1367} anchor="start" text={scene.notToScaleLabel} theme={theme} width={409} />
+        )}
         {guide && <GuideProbe x={823} y={177} time={time} theme={theme} scale={0.34} />}
         {annotationBadge('top', 76, 175, 'start')}
         {annotationBadge('mid-left', 76, middleY, 'start')}

@@ -20,7 +20,7 @@
    - Zero heavy sketchy outlines or messy painterly noise. Celestial bodies use clean geometric circles, atmospheric translucent halos (`opacity: 0.14–0.28`), crisp flat terminator shading arcs, lunar craters, and basalt seafloor cutaway structures.
 4. **Typography, Vietnamese Numeric Formatting & Kinetic Metric Hierarchy:**
    - **Vietnamese numbers consistently:** use `,` for decimals and `.` for thousands (`149,6 triệu km`, `1,39 triệu km`, `12.742 km`, `~29,78 km/s`).
-   - **Non-to-scale honesty:** Whenever planetary radii and orbital distances cannot fit 1:1 on screen, set `notToScaleLabel: "Minh họa không theo tỉ lệ"`.
+   - **Non-to-scale honesty without visual clutter:** Keep default frames clean (`showScaleDisclaimerWhenRequired: false`, never render `"Sơ đồ không theo tỉ lệ"` or `"Minh họa không theo tỉ lệ"` by default). Whenever planetary radii and orbital distances cannot fit 1:1 on screen, express that naturally in narration, caption context, or comparative design, and log `notToScaleLabel` / caveats in metadata when needed.
    - **One Hero Number Per Shot:** e.g., `8:20`, `149,6 triệu km`, `~29,78 km/s`. Rendered large in high-contrast cream (`#FFF6E8`) with concise micro-unit label (`#4CC9F0` or `#8FA3CC`).
    - **Subtitle Safe Zones (`@remotion/captions`):**
      - `9:16` Shorts: karaoke captions inside `left: 72, right: 156, bottom: 295`, max 2 lines.

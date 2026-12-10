@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-clean-visual-scale-canary",
+  "verifiedAt": "2026-12-10",
+  "sources": [
+    {
+      "id": "SRC-NASA-EARTH",
+      "publisher": "NASA Science",
+      "title": "Earth Facts",
+      "url": "https://science.nasa.gov/earth/facts/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Trái Đất có bán kính trung bình khoảng 6.371 km."
+      ]
+    }
+  ]
+}

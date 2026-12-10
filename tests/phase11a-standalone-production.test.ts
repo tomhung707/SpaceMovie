@@ -277,7 +277,15 @@ test('15. Clean Visual visibility policy blocks NOAA/source/tech/debug cues whil
     true,
   );
   assert.equal(shouldRenderNotToScaleLabel('Sơ đồ hóa tổng hợp đáy biển NOAA', DEFAULT_PRODUCTION_VISIBILITY_POLICY), false);
-  assert.equal(shouldRenderNotToScaleLabel('Không theo tỉ lệ thật', DEFAULT_PRODUCTION_VISIBILITY_POLICY), true);
+  assert.equal(shouldRenderNotToScaleLabel('Không theo tỉ lệ thật', DEFAULT_PRODUCTION_VISIBILITY_POLICY), false);
+  assert.equal(shouldRenderNotToScaleLabel('Sơ đồ không theo tỉ lệ', DEFAULT_PRODUCTION_VISIBILITY_POLICY), false);
+  assert.equal(
+    shouldRenderNotToScaleLabel('Không theo tỉ lệ thật', {
+      ...DEFAULT_PRODUCTION_VISIBILITY_POLICY,
+      showScaleDisclaimerWhenRequired: true,
+    }),
+    true,
+  );
 });
 
 test('16. Semantic Visual QA catches production Clean Visual policy violations and approves clean timelines', () => {

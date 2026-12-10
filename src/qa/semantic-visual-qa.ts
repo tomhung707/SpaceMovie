@@ -7,6 +7,7 @@ import {
   classifyTextCueLayer,
   DEFAULT_PRODUCTION_VISIBILITY_POLICY,
   isTextCueVisible,
+  shouldRenderNotToScaleLabel,
 } from '../../contracts/visibility.ts';
 import { evaluateMotionScene } from '../visual/motion-engine/scene-graph.ts';
 import { worldToScreen } from '../visual/motion-engine/camera.ts';
@@ -180,13 +181,14 @@ export function runSemanticVisualQa(input: {
   if (
     visibilityPolicy.showSourceAttribution ||
     visibilityPolicy.showTechnicalAnnotations ||
-    visibilityPolicy.showDebugOverlay
+    visibilityPolicy.showDebugOverlay ||
+    visibilityPolicy.showScaleDisclaimerWhenRequired
   ) {
     fail(
       SEMANTIC_QA_ERROR_CODES.CLEAN_VISUAL_VIOLATION,
       'P1',
       'clean-visual-standard',
-      'Production visibilityPolicy must keep showSourceAttribution, showTechnicalAnnotations, and showDebugOverlay disabled by default.',
+      'Production visibilityPolicy must keep showSourceAttribution, showTechnicalAnnotations, showDebugOverlay, and showScaleDisclaimerWhenRequired disabled by default.',
     );
   }
 
@@ -325,13 +327,15 @@ export function runSemanticVisualQa(input: {
       for (const cue of visibleCues) {
         if (
           !cue.licenseAttributionRequired &&
-          ['source-attribution', 'technical-annotation', 'debug-overlay'].includes(classifyTextCueLayer(cue))
+          ['source-attribution', 'technical-annotation', 'debug-overlay', 'scale-disclaimer'].includes(
+            classifyTextCueLayer(cue),
+          )
         ) {
           fail(
             SEMANTIC_QA_ERROR_CODES.CLEAN_VISUAL_VIOLATION,
             'P1',
             'clean-visual-standard',
-            `Visible text cue "${cue.id}" in "${shot.id}" leaks source/technical/debug metadata onto rendered video frames.`,
+            `Visible text cue "${cue.id}" in "${shot.id}" leaks source/technical/debug/scale-disclaimer text onto rendered video frames.`,
             { shotId: shot.id, beatId: beat?.beatId },
           );
         }
@@ -344,6 +348,15 @@ export function runSemanticVisualQa(input: {
             { shotId: shot.id, beatId: beat?.beatId },
           );
         }
+      }
+      if (ms.notToScaleLabel && shouldRenderNotToScaleLabel(ms.notToScaleLabel, visibilityPolicy)) {
+        fail(
+          SEMANTIC_QA_ERROR_CODES.CLEAN_VISUAL_VIOLATION,
+          'P1',
+          'clean-visual-standard',
+          `notToScaleLabel in "${shot.id}" would render on screen under current visibilityPolicy; disable showScaleDisclaimerWhenRequired or move scale clarity to narration/metadata.`,
+          { shotId: shot.id, beatId: beat?.beatId },
+        );
       }
       if (ms.notToScaleLabel && ['technical-annotation', 'debug-overlay'].includes(classifyScaleNote(ms.notToScaleLabel))) {
         fail(

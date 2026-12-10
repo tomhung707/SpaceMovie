@@ -1,0 +1,296 @@
+{
+  "schemaVersion": "2.0",
+  "id": "cosmic-clean-visual-scale-canary",
+  "title": "Clean Visual Scale Canary 4s",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "seed": 1102,
+  "style": "cosmic-motion-v1",
+  "timingSource": "synthetic",
+  "captionMode": "karaoke",
+  "showProgressBar": true,
+  "showTitleBanner": false,
+  "visibilityPolicy": {
+    "showSourceAttribution": false,
+    "showTechnicalAnnotations": false,
+    "showDebugOverlay": false,
+    "showSubtitles": true,
+    "showScientificLabels": true,
+    "showEducationalCallouts": true,
+    "showScaleDisclaimerWhenRequired": false
+  },
+  "caption": {
+    "fontFamily": "Segoe UI, Arial, sans-serif",
+    "fontSize": 54,
+    "color": "#FFF6E8",
+    "highlight": "#FFD42A",
+    "outline": "#061821",
+    "outlineWidth": 8,
+    "lineSpacing": 1.24,
+    "maxLines": 2,
+    "safeZone": "mobile-9x16"
+  },
+  "motionTimeline": {
+    "runtimeVersion": "cosmic-motion-1.3.0",
+    "visualExplanationPlan": {
+      "schemaVersion": "1.0",
+      "briefId": "cosmic-clean-visual-scale-canary",
+      "centralQuestion": "Khung hình sạch khi không hiển thị nhãn không theo tỉ lệ mặc định trông ra sao?",
+      "beats": [
+        {
+          "beatId": "cv_b1",
+          "shotId": "s01_canary",
+          "narration": "Trái Đất quay quanh Mặt Trời trên một khung hình sạch hoàn toàn.",
+          "scientificClaim": "Trái Đất có bán kính trung bình khoảng 6.371 km.",
+          "viewerQuestion": "Nhãn khoa học và nhân vật có rõ nét mà không bị chữ thừa che?",
+          "visualEvidence": "Mặt Trời vàng, Trái Đất xoay trục và nhãn bán kính 6.371 km rõ nét.",
+          "subject": "earth-cv",
+          "subjectAction": "Trái Đất tự quay và di chuyển nhẹ quanh Mặt Trời.",
+          "hostAction": "TomHưng chỉ tay giới thiệu Trái Đất.",
+          "hostPresence": "secondary",
+          "cameraIntent": "Đẩy nhẹ vào hệ Mặt Trời - Trái Đất suốt cả shot.",
+          "compositionFamily": "character-led-opening",
+          "transitionMotivation": "Canary 4 giây kiểm chứng Clean Visual Policy.",
+          "expectedViewerTakeaway": "Không có chữ Sơ đồ không theo tỉ lệ, Nguồn NASA, hay Debug trên khung hình.",
+          "sourceReference": "NASA Science Earth Facts",
+          "requiredVisualKinds": [
+            "sun",
+            "earth"
+          ]
+        }
+      ]
+    },
+    "layers": [
+      {
+        "id": "stars",
+        "depth": 0.16,
+        "opacity": 1
+      },
+      {
+        "id": "nebula",
+        "depth": 0.42,
+        "opacity": 0.9
+      },
+      {
+        "id": "world",
+        "depth": 1,
+        "opacity": 1
+      }
+    ],
+    "sharedObjects": []
+  },
+  "shots": [
+    {
+      "id": "s01_canary",
+      "durationFrames": 120,
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "orbit",
+      "expression": "happy",
+      "camera": "push",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "role": "narrator",
+      "voiceId": "narrator-vi-explainer",
+      "dialogueText": "Trái Đất quay quanh Mặt Trời trên một khung hình sạch.",
+      "caption": [
+        {
+          "text": "Trái Đất quay quanh",
+          "startFrame": 4,
+          "endFrame": 56
+        },
+        {
+          "text": " Mặt Trời rất sạch.",
+          "startFrame": 56,
+          "endFrame": 112
+        }
+      ],
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [
+          {
+            "id": "cosmic-whoosh",
+            "frame": 2,
+            "volume": 0.4
+          }
+        ]
+      },
+      "motionScene": {
+        "sceneGroupId": "cv-scale-s01",
+        "compositionFamily": "character-led-opening",
+        "colorMood": "discovery",
+        "notToScaleLabel": "Sơ đồ không theo tỉ lệ",
+        "claimIds": [
+          "CL-CV-01"
+        ],
+        "cameraDirector": {
+          "preset": "slow-push-in",
+          "intent": "establish",
+          "fromZoom": 0.95,
+          "toZoom": 1.1
+        },
+        "objects": [
+          {
+            "id": "sun-cv",
+            "kind": "sun",
+            "isHero": false,
+            "position": {
+              "x": 270,
+              "y": 540
+            },
+            "baseRadius": 130,
+            "motionLayers": [
+              {
+                "presetId": "sun-corona-pulse",
+                "enabled": true,
+                "amplitude": 0.8
+              }
+            ]
+          },
+          {
+            "id": "earth-cv",
+            "kind": "earth",
+            "isHero": true,
+            "position": {
+              "x": 670,
+              "y": 780
+            },
+            "baseRadius": 155,
+            "motionLayers": [
+              {
+                "presetId": "earth-axial-spin",
+                "enabled": true
+              },
+              {
+                "presetId": "cloud-band-drift",
+                "enabled": true
+              }
+            ]
+          },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "position": {
+              "x": 250,
+              "y": 1060
+            },
+            "baseRadius": 105,
+            "motionLayers": [
+              {
+                "presetId": "character-hover",
+                "enabled": true,
+                "amplitude": 0.65
+              }
+            ],
+            "tomhungStates": [
+              {
+                "frame": 0,
+                "facing": "three-quarter-right",
+                "emotion": "explaining",
+                "motion": "point-right",
+                "gestureTargetObjectId": "earth-cv",
+                "lookAtObjectId": "earth-cv",
+                "motionBlendFrames": 0
+              },
+              {
+                "frame": 60,
+                "facing": "front",
+                "emotion": "proud",
+                "motion": "brand-signature",
+                "brandSignatureVariant": "crown-bounce",
+                "motionBlendFrames": 12
+              }
+            ]
+          }
+        ],
+        "textCues": [
+          {
+            "id": "cv-title-1",
+            "role": "title",
+            "text": "HÀNH TINH XANH",
+            "subtext": "Bán kính 6.371 km",
+            "x": 540,
+            "y": 235,
+            "fontSize": 52,
+            "startFrame": 0,
+            "endFrame": 116
+          },
+          {
+            "id": "cv-sci-1",
+            "role": "scientific-label",
+            "text": "Trái Đất · 6.371 km",
+            "x": 670,
+            "y": 1015,
+            "fontSize": 30,
+            "startFrame": 4,
+            "endFrame": 116
+          },
+          {
+            "id": "cv-hidden-scale-1",
+            "role": "scale-disclaimer",
+            "text": "Sơ đồ không theo tỉ lệ",
+            "x": 540,
+            "y": 1245,
+            "fontSize": 28,
+            "startFrame": 0,
+            "endFrame": 116
+          },
+          {
+            "id": "cv-hidden-scale-2",
+            "role": "scale-note",
+            "text": "Không theo tỉ lệ thật",
+            "x": 540,
+            "y": 1285,
+            "fontSize": 28,
+            "startFrame": 0,
+            "endFrame": 116
+          },
+          {
+            "id": "cv-hidden-scale-3",
+            "role": "scale-disclaimer",
+            "text": "Minh họa không theo tỉ lệ",
+            "x": 540,
+            "y": 1320,
+            "fontSize": 28,
+            "startFrame": 0,
+            "endFrame": 116
+          },
+          {
+            "id": "cv-hidden-src",
+            "role": "source-attribution",
+            "text": "Nguồn NASA",
+            "x": 540,
+            "y": 1350,
+            "fontSize": 28,
+            "startFrame": 0,
+            "endFrame": 116
+          },
+          {
+            "id": "cv-hidden-tech",
+            "role": "technical-annotation",
+            "text": "Claim CL-CV-01",
+            "x": 540,
+            "y": 1380,
+            "fontSize": 24,
+            "startFrame": 0,
+            "endFrame": 116
+          },
+          {
+            "id": "cv-hidden-dbg",
+            "role": "debug-overlay",
+            "text": "DEBUG frame=30",
+            "x": 540,
+            "y": 1405,
+            "fontSize": 24,
+            "startFrame": 0,
+            "endFrame": 116
+          }
+        ]
+      }
+    }
+  ]
+}

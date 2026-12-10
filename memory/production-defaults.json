@@ -28,7 +28,14 @@
     "showSubtitles": true,
     "showScientificLabels": true,
     "showEducationalCallouts": true,
-    "showScaleDisclaimerWhenRequired": true
+    "showScaleDisclaimerWhenRequired": false
+  },
+  "reviewPackaging": {
+    "mode": "three-tier-lite-plus-mp4",
+    "liteZipMaxMb": 5,
+    "liteZipExcludes": ["*.mp4", "*.wav", "src/", "contracts/", ".cache/", "node_modules/", ".venv*/"],
+    "separatePreviewMp4MaxMb": 10,
+    "fullArchiveLocalOnly": true
   },
   "commercialLicenseRequired": true,
   "paidApiDefaultAllowed": false,

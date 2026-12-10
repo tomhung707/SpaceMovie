@@ -10,7 +10,7 @@
     "showSubtitles": true,
     "showScientificLabels": true,
     "showEducationalCallouts": true,
-    "showScaleDisclaimerWhenRequired": true
+    "showScaleDisclaimerWhenRequired": false
   },
   "thumbnailSelection": {
     "shotId": "s01_hook",

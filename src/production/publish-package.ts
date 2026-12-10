@@ -5,6 +5,7 @@ import type { Brief } from '../../contracts/brief.schema.ts';
 import type { AudioRegistry, VisualRegistry } from '../../contracts/registry.schema.ts';
 import type { CompiledTimeline } from '../../contracts/timeline.schema.ts';
 import type { SourceLedger } from '../qa/space-explainer-qa.ts';
+import { DEFAULT_PRODUCTION_VISIBILITY_POLICY } from '../../contracts/visibility.ts';
 import { writeFileAtomic, type ProductionState } from './checkpoint.ts';
 
 export interface ReadyToPublishMetadata {
@@ -261,15 +262,7 @@ export function generatePublishPackage(options: {
         projectId: options.brief.id,
         durationSec: options.durationSec,
         style: options.brief.style,
-        visibilityPolicy: options.brief.visibilityPolicy ?? {
-          showSourceAttribution: false,
-          showTechnicalAnnotations: false,
-          showDebugOverlay: false,
-          showSubtitles: true,
-          showScientificLabels: true,
-          showEducationalCallouts: true,
-          showScaleDisclaimerWhenRequired: true,
-        },
+        visibilityPolicy: options.brief.visibilityPolicy ?? DEFAULT_PRODUCTION_VISIBILITY_POLICY,
         thumbnailSelection: thumbPick,
         sourcesCount: options.sourceLedger.sources.length,
         humanApprovalStatus: options.productionState.approval.status,

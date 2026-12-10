@@ -93,8 +93,8 @@ function cueTag(markup: string, id: string) {
   return markup.match(new RegExp('<g data-motion-text="' + id + '"[^>]*>'))?.[0] ?? '';
 }
 
-test('production defaults hide inspection text, agency scale notes, and geometric overlays', () => {
-  for (const scaleLabel of agencyNotes) {
+test('production defaults hide inspection text, agency scale notes, scale disclaimers, and geometric overlays', () => {
+  for (const scaleLabel of [...agencyNotes, scaleDisclaimer]) {
     const markup = render({ scaleLabel });
     assert.ok(!markup.includes(scaleLabel));
     for (const [id, text] of inspectionCues) {
@@ -105,7 +105,7 @@ test('production defaults hide inspection text, agency scale notes, and geometri
   }
 });
 
-test('audience text and genuine scale disclaimers expose layer and hierarchy metadata', () => {
+test('audience text renders cleanly while scale disclaimers appear only when explicitly opted in', () => {
   const markup = render();
   for (const [, text, layer, level] of audienceCues) {
     const tag = cueTag(markup, layer);
@@ -114,7 +114,11 @@ test('audience text and genuine scale disclaimers expose layer and hierarchy met
     assert.ok(tag.includes('data-hierarchy-level="' + level + '"'));
     assert.ok(!tag.includes('data-license-attribution'));
   }
-  assert.match(markup, /<text data-text-layer="scale-disclaimer" data-hierarchy-level="2"[^>]*>Không theo tỉ lệ thật<\/text>/);
+  assert.ok(!markup.includes(scaleDisclaimer));
+  const optedIn = render({ policy: { showScaleDisclaimerWhenRequired: true } });
+  assert.match(optedIn, /<text data-text-layer="scale-disclaimer" data-hierarchy-level="2"[^>]*>Không theo tỉ lệ thật<\/text>/);
+  const debugOptedIn = render({ debug: { scaleDisclaimer: true } });
+  assert.match(debugOptedIn, /<text data-text-layer="scale-disclaimer" data-hierarchy-level="2"[^>]*>Không theo tỉ lệ thật<\/text>/);
 });
 
 test('required credit remains visible when production source attribution is disabled', () => {

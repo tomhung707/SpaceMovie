@@ -178,8 +178,15 @@ export function preflightProject(options: ProductionStageOptions & { forMaster?:
       }
 
       const visPolicy = brief.visibilityPolicy ?? DEFAULT_PRODUCTION_VISIBILITY_POLICY;
-      if (visPolicy.showSourceAttribution || visPolicy.showTechnicalAnnotations || visPolicy.showDebugOverlay) {
-        errors.push('Clean Visual visibilityPolicy violation: source attribution, technical annotations, and debug overlay must be false in production.');
+      if (
+        visPolicy.showSourceAttribution ||
+        visPolicy.showTechnicalAnnotations ||
+        visPolicy.showDebugOverlay ||
+        visPolicy.showScaleDisclaimerWhenRequired
+      ) {
+        errors.push(
+          'Clean Visual visibilityPolicy violation: source attribution, technical annotations, debug overlay, and default scale disclaimer must be false in production.',
+        );
       }
 
       if (brief.style === 'cosmic-motion-v1' && brief.shots.length >= 4) {
@@ -412,7 +419,6 @@ export function initProject(options: {
           template: 'starfield-hook',
           layout: 'full-bleed-hero',
           headline: title.toUpperCase().slice(0, 72),
-          notToScaleLabel: 'Minh họa không theo tỉ lệ',
           claimIds: ['CL-01'],
           showGuideProbe: false,
           bodies: [{ id: 'primary-body', label: options.topic.slice(0, 48), kind: 'planet', color: '#F5A623', radiusPct: 28 }],
@@ -438,7 +444,6 @@ export function initProject(options: {
           template: 'gravity-well',
           layout: 'immersive-diagram',
           headline: 'CƠ CHẾ VẬT LÝ',
-          notToScaleLabel: 'Minh họa không theo tỉ lệ',
           claimIds: ['CL-01'],
           showGuideProbe: false,
         },
@@ -1152,13 +1157,24 @@ export async function runFullProduction(options: ProductionStageOptions) {
     ? packageProjectBundle({
         root,
         projectDir: options.projectDir,
+        zipPath: `out/review-bundles/${valRes.brief.id}-review-lite.zip`,
+        phase: 'standalone-production-lite',
+        outDir: options.outDir,
+        lite: true,
+      })
+    : undefined;
+  const fullBundle = options.bundle
+    ? packageProjectBundle({
+        root,
+        projectDir: options.projectDir,
         zipPath: `out/review-bundles/${valRes.brief.id}-review.zip`,
         phase: 'standalone-production',
         outDir: options.outDir,
+        lite: false,
       })
     : undefined;
 
-  return { benchmark, qa: qaRes.qa, state, publishPackage: pubRes.metadata, bundle };
+  return { benchmark, qa: qaRes.qa, state, publishPackage: pubRes.metadata, bundle, fullBundle };
 }
 
 export function approveProjectPreview(options: {
@@ -1328,6 +1344,7 @@ export function packageProjectBundle(options: {
   zipPath: string;
   phase: string;
   outDir?: string;
+  lite?: boolean;
 }) {
   const root = options.root ?? process.cwd();
   const projectDir = path.resolve(root, options.projectDir);
@@ -1337,8 +1354,8 @@ export function packageProjectBundle(options: {
   const pyExe = path.join(root, '.venv-audio/Scripts/python.exe');
   const commitHash = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
 
-  const candidates = [
-    { archiveName: names.video, sourcePath: path.join(outDir, names.video) },
+  const rawCandidates = [
+    ...(options.lite ? [] : [{ archiveName: names.video, sourcePath: path.join(outDir, names.video) }]),
     { archiveName: names.sheet, sourcePath: path.join(outDir, names.sheet) },
     { archiveName: 'script.md', sourcePath: path.join(projectDir, 'script.md') },
     { archiveName: 'brief.json', sourcePath: path.join(projectDir, 'brief.json') },
@@ -1361,7 +1378,12 @@ export function packageProjectBundle(options: {
     { archiveName: 'publish-package/hashtags.txt', sourcePath: path.join(projectDir, 'publish-package/hashtags.txt') },
     { archiveName: 'publish-package/thumbnail-9x16.webp', sourcePath: path.join(projectDir, 'publish-package/thumbnail-9x16.webp') },
     { archiveName: 'publish-package/production-report.json', sourcePath: path.join(projectDir, 'publish-package/production-report.json') },
-  ].filter((c) => fs.existsSync(c.sourcePath));
+  ];
+  const candidates = rawCandidates.filter(
+    (c) =>
+      fs.existsSync(c.sourcePath) &&
+      (!options.lite || !/\.(mp4|wav|mov|mkv)$/i.test(c.archiveName)),
+  );
 
   return createReviewBundleZip({
     zipPath: path.resolve(root, options.zipPath),

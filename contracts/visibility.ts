@@ -20,7 +20,7 @@ export const ProductionVisibilityPolicySchema = z.object({
   showSubtitles: z.boolean().default(true),
   showScientificLabels: z.boolean().default(true),
   showEducationalCallouts: z.boolean().default(true),
-  showScaleDisclaimerWhenRequired: z.boolean().default(true),
+  showScaleDisclaimerWhenRequired: z.boolean().default(false),
 });
 export type ProductionVisibilityPolicy = z.infer<typeof ProductionVisibilityPolicySchema>;
 
@@ -35,6 +35,7 @@ export type VisibilityDebugFlags = {
   sourceAttribution?: boolean;
   technicalAnnotations?: boolean;
   debugOverlay?: boolean;
+  scaleDisclaimer?: boolean;
 };
 
 export type TextCueLike = {
@@ -135,7 +136,7 @@ export function isTextCueVisible(
     case 'educational-callout':
       return resolved.showEducationalCallouts;
     case 'scale-disclaimer':
-      return resolved.showScaleDisclaimerWhenRequired;
+      return Boolean(resolved.showScaleDisclaimerWhenRequired || debug?.scaleDisclaimer);
     case 'subtitle':
       return resolved.showSubtitles;
     case 'title':
@@ -162,5 +163,5 @@ export function shouldRenderNotToScaleLabel(
   if (category === 'debug-overlay') {
     return Boolean(resolved.showDebugOverlay || debug?.debugOverlay);
   }
-  return resolved.showScaleDisclaimerWhenRequired;
+  return Boolean(resolved.showScaleDisclaimerWhenRequired || debug?.scaleDisclaimer);
 }

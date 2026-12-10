@@ -12,7 +12,7 @@ Copy and adapt these 5 verified declarative `motionScene` patterns to save turns
 
 ## 3. Fullscreen Science Diagram / Cutaway (`scientific-cutaway` / `split-screen-comparison` / `fullscreen-science-viz`)
 - Omit `tomhung-host` (`hostPresence: "offscreen"`) so `ocean-cutaway`, `diagram-graph`, `split-panel`, `cutaway-disc`, `gravity-grid`, or `photon-stream` fills the middle safe zone (`x: 540, y: 740`, `baseRadius: 210..260`) cleanly with `cameraDirector: { preset: "camera-hold", intent: "compare", justification: "Hold steady so viewer reads layered diagram clearly" }` OR gentle `slow-push-in`.
-- Use `scale-disclaimer` only where needed (`notToScaleLabel: "Không theo tỉ lệ thật"`).
+- Never put on-screen `scale-disclaimer`, `scale-note`, or `notToScaleLabel` badges (`showScaleDisclaimerWhenRequired: false`). When scale differs from 1:1 and could mislead, clarify it naturally in narration or visual design.
 
 ## 4. Extreme Scale / Distance Pullback (`extreme-scale-comparison`)
 - Pair `distance-track` or `scale-ruler` with giant/tiny cosmic bodies (or `human-silhouette`) and animate `tomhung-host` stepping/shrinking cleanly (`scale` track or `baseRadius: 72..95`) or pointing at the comparison bar (`gestureTargetObjectId`), proving scale visually.

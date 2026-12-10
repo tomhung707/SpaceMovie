@@ -19,6 +19,7 @@ import {
 import { buildStoryboard } from '../src/compiler/storyboard-builder.ts';
 import { compileTimeline } from '../src/compiler/timeline-compiler.ts';
 import { loadOrCreateProductionState } from '../src/production/checkpoint.ts';
+import { packageProjectBundle } from '../src/production/pipeline.ts';
 import { generatePublishPackage } from '../src/production/publish-package.ts';
 import { runSemanticVisualQa, SEMANTIC_QA_ERROR_CODES } from '../src/qa/semantic-visual-qa.ts';
 import { SourceLedgerSchema } from '../src/qa/space-explainer-qa.ts';
@@ -41,6 +42,7 @@ const tsxHooks = registerHooks({
 const { CosmicMotionStage, MotionExplorerDebugContext } = await import(
   '../src/visual/motion-engine/CosmicMotionStage.tsx'
 );
+const { CosmicExplainerStage } = await import('../src/visual/cosmic/CosmicExplainerStage.tsx');
 tsxHooks.deregister();
 
 const root = process.cwd();
@@ -182,6 +184,26 @@ function buildCleanVisualTestBrief(overrides: Partial<Record<string, unknown>> =
               endFrame: 110,
             },
             {
+              id: 'cue-scale-disclaimer',
+              role: 'scale-disclaimer',
+              text: 'Sơ đồ không theo tỉ lệ',
+              x: 540,
+              y: 1200,
+              fontSize: 28,
+              startFrame: 0,
+              endFrame: 110,
+            },
+            {
+              id: 'cue-scale-note',
+              role: 'scale-note',
+              text: 'Không theo tỉ lệ thật',
+              x: 540,
+              y: 1160,
+              fontSize: 28,
+              startFrame: 0,
+              endFrame: 110,
+            },
+            {
               id: 'cue-license-req',
               role: 'source-attribution',
               text: 'Credit: CC-BY License Required',
@@ -209,14 +231,18 @@ test('Clean Visual Standard hides source/tech/debug layers in production, keeps 
     audioRegistry,
   });
 
+  assert.equal(DEFAULT_PRODUCTION_VISIBILITY_POLICY.showScaleDisclaimerWhenRequired, false);
   assert.deepEqual(timeline.visibilityPolicy, DEFAULT_PRODUCTION_VISIBILITY_POLICY);
   assert.equal(classifyTextCueLayer({ role: 'title', text: 'TRÁI ĐẤT' }), 'title');
   assert.equal(resolveTypographyHierarchyLevel({ role: 'title' }), 1);
   assert.equal(resolveTypographyHierarchyLevel({ role: 'scientific-label' }), 2);
   assert.equal(resolveTypographyHierarchyLevel({ role: 'subtitle' }), 3);
   assert.equal(shouldRenderNotToScaleLabel('Sơ đồ hóa tổng hợp đáy biển NOAA', timeline.visibilityPolicy), false);
-  assert.equal(shouldRenderNotToScaleLabel('Không theo tỉ lệ thật', timeline.visibilityPolicy), true);
+  assert.equal(shouldRenderNotToScaleLabel('Sơ đồ không theo tỉ lệ', timeline.visibilityPolicy), false);
+  assert.equal(shouldRenderNotToScaleLabel('Không theo tỉ lệ thật', timeline.visibilityPolicy), false);
+  assert.equal(shouldRenderNotToScaleLabel('Minh họa không theo tỉ lệ', timeline.visibilityPolicy), false);
   assert.equal(isTextCueVisible({ role: 'source-attribution', text: 'Nguồn NASA' }, timeline.visibilityPolicy), false);
+  assert.equal(isTextCueVisible({ role: 'scale-disclaimer', text: 'Sơ đồ không theo tỉ lệ' }, timeline.visibilityPolicy), false);
   assert.equal(
     isTextCueVisible({ role: 'source-attribution', text: 'Credit', licenseAttributionRequired: true }, timeline.visibilityPolicy),
     true,
@@ -238,6 +264,8 @@ test('Clean Visual Standard hides source/tech/debug layers in production, keeps 
   );
   assert.ok(!prodHtml.includes('Nguồn NASA / ESA'), 'Production render must hide source attribution');
   assert.ok(!prodHtml.includes('Sơ đồ hóa tổng hợp đáy biển NOAA'), 'Production render must hide NOAA scale-note');
+  assert.ok(!prodHtml.includes('Sơ đồ không theo tỉ lệ'), 'Production render must hide scale disclaimer');
+  assert.ok(!prodHtml.includes('Không theo tỉ lệ thật'), 'Production render must hide scale note');
   assert.ok(!prodHtml.includes('Claim CL-01 technical evidence note'), 'Production render must hide technical annotation');
   assert.ok(!prodHtml.includes('DEBUG sceneGroupId=cv-s01'), 'Production render must hide debug overlay');
   assert.ok(prodHtml.includes('TRÁI ĐẤT XANH'), 'Production render must keep Level 1 title');
@@ -267,7 +295,7 @@ test('Clean Visual Standard hides source/tech/debug layers in production, keeps 
   const semQa = runSemanticVisualQa({ brief, timeline });
   assert.equal(semQa.status, 'PASS', JSON.stringify(semQa.issues));
 
-  // Enabling showSourceAttribution in production must trip CLEAN_VISUAL_VIOLATION
+  // Enabling showSourceAttribution or showScaleDisclaimerWhenRequired in production must trip CLEAN_VISUAL_VIOLATION
   const pollutedBrief = buildCleanVisualTestBrief({
     visibilityPolicy: { ...DEFAULT_PRODUCTION_VISIBILITY_POLICY, showSourceAttribution: true },
   });
@@ -279,6 +307,93 @@ test('Clean Visual Standard hides source/tech/debug layers in production, keeps 
   const pollutedQa = runSemanticVisualQa({ brief: pollutedBrief, timeline: pollutedTimeline });
   assert.equal(pollutedQa.status, 'FAIL');
   assert.ok(pollutedQa.errorCodes.includes(SEMANTIC_QA_ERROR_CODES.CLEAN_VISUAL_VIOLATION));
+
+  const scalePollutedBrief = buildCleanVisualTestBrief({
+    visibilityPolicy: { ...DEFAULT_PRODUCTION_VISIBILITY_POLICY, showScaleDisclaimerWhenRequired: true },
+  });
+  const scalePollutedTimeline = compileTimeline(buildStoryboard(scalePollutedBrief), {
+    contactExtractor: extractMotionContacts,
+    visualRegistry,
+    audioRegistry,
+  });
+  const scalePollutedQa = runSemanticVisualQa({ brief: scalePollutedBrief, timeline: scalePollutedTimeline });
+  assert.equal(scalePollutedQa.status, 'FAIL');
+  assert.ok(scalePollutedQa.errorCodes.includes(SEMANTIC_QA_ERROR_CODES.CLEAN_VISUAL_VIOLATION));
+});
+
+test('Legacy CosmicExplainerStage also hides notToScaleLabel in production unless opted in', () => {
+  const cosmicPack = getStylePack('cosmic-explainer-v1');
+  const shotWithDisclaimer = {
+    ...compileTimeline(buildStoryboard(buildCleanVisualTestBrief()), {
+      contactExtractor: extractMotionContacts,
+      visualRegistry,
+      audioRegistry,
+    }).shots[0],
+    cosmicScene: {
+      template: 'orbit-diagram' as const,
+      layout: 'full-bleed-hero' as const,
+      headline: 'QUỸ ĐẠO HÀNH TINH',
+      notToScaleLabel: 'Sơ đồ không theo tỉ lệ',
+      claimIds: ['CL-01'],
+      showGuideProbe: false,
+      bodies: [
+        { id: 'sun', label: 'Mặt Trời', kind: 'star' as const, color: '#F5A623', radiusPct: 24 },
+        { id: 'earth', label: 'Trái Đất', kind: 'planet' as const, color: '#4CC9F0', radiusPct: 12, orbitPct: 48 },
+      ],
+    },
+  };
+  const hiddenHtml = renderToStaticMarkup(
+    React.createElement(
+      'svg',
+      null,
+      React.createElement(CosmicExplainerStage, {
+        shot: shotWithDisclaimer,
+        localFrame: 30,
+        fps: 30,
+        width: 1080,
+        height: 1920,
+        stylePack: cosmicPack,
+      }),
+    ),
+  );
+  assert.ok(!hiddenHtml.includes('Sơ đồ không theo tỉ lệ'));
+
+  const optedInHtml = renderToStaticMarkup(
+    React.createElement(
+      'svg',
+      null,
+      React.createElement(CosmicExplainerStage, {
+        shot: shotWithDisclaimer,
+        localFrame: 30,
+        fps: 30,
+        width: 1080,
+        height: 1920,
+        stylePack: cosmicPack,
+        timeline: {
+          visibilityPolicy: { ...DEFAULT_PRODUCTION_VISIBILITY_POLICY, showScaleDisclaimerWhenRequired: true },
+        } as never,
+      }),
+    ),
+  );
+  assert.ok(optedInHtml.includes('Sơ đồ không theo tỉ lệ'));
+});
+
+test('packageProjectBundle lite mode omits heavy MP4/WAV media and keeps ZIP lightweight', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'clean-visual-lite-'));
+  try {
+    const outZip = path.join(tmp, 'lite-review.zip');
+    const res = packageProjectBundle({
+      root,
+      projectDir: 'projects/cosmic-earth-stop-spin',
+      zipPath: outZip,
+      phase: 'test-lite',
+      lite: true,
+    });
+    assert.ok(res.zipBytes > 0 && res.zipBytes < 5 * 1024 * 1024);
+    assert.equal(res.entries.some((e) => /\.(mp4|wav)$/i.test(e.name)), false);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
 });
 
 test('Publishing package preserves complete source-credits and ledgers off-screen', () => {

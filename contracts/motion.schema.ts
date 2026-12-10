@@ -269,6 +269,7 @@ export const ExplorerDebugOverlaySchema = z.object({
   sourceAttribution: z.boolean().optional(),
   technicalAnnotations: z.boolean().optional(),
   debugOverlay: z.boolean().optional(),
+  scaleDisclaimer: z.boolean().optional(),
 });
 export type ExplorerDebugOverlay = z.infer<typeof ExplorerDebugOverlaySchema>;
 

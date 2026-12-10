@@ -157,6 +157,7 @@ const debugLabels = {
   sourceAttribution: 'Nguồn tham khảo',
   technicalAnnotations: 'Chú thích kỹ thuật',
   debugOverlay: 'Lớp debug',
+  scaleDisclaimer: 'Lưu ý tỉ lệ',
 } satisfies Record<keyof ExplorerDebugOverlay, string>;
 const attachmentKinds = Object.keys(TOMHUNG_PROP_KINDS) as (keyof typeof TOMHUNG_PROP_KINDS)[];
 

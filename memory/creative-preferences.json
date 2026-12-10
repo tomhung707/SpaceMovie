@@ -8,7 +8,7 @@
     "showSubtitles": true,
     "showScientificLabels": true,
     "showEducationalCallouts": true,
-    "showScaleDisclaimerWhenRequired": true
+    "showScaleDisclaimerWhenRequired": false
   },
   "typographyHierarchy": {
     "level1Primary": [
@@ -19,7 +19,7 @@
     "level2Supporting": [
       "Essential scientific planet/body labels and physical units",
       "Diagram component names inside cutaways/vectors",
-      "Short viewer-necessary scale disclaimers ('Không theo tỉ lệ thật') when objects are unscaled"
+      "Explain non-1:1 astronomical scale naturally in narration and visual design instead of stamping on-screen scale disclaimers by default"
     ],
     "level3Subtitle": [
       "Forced-aligned Vietnamese karaoke/phrase subtitles synced with VieNeu-TTS audio within mobile 9:16 safe zone"
@@ -47,6 +47,8 @@
     { "id": "L19", "sourcePhase": "11B", "rule": "Keep TomHưng active as a curious science explorer across hook, interactive demonstration/reaction beats, and payoff (>= 3 host shots on 5-7 shot Shorts) without acting like a corner sticker." },
     { "id": "L20", "sourcePhase": "11B", "rule": "Use --preflight before TTS/render and --preview-only --bundle directly instead of writing ad-hoc helper scripts." },
     { "id": "L21", "sourcePhase": "11C", "rule": "Never leave multi-shot cameras static or freeze cameraTrack after frame ~44: always use motionScene.cameraDirector (full-duration preset) or progress: 0..1 normalized keyframes unless camera-hold has explicit justification." },
-    { "id": "L22", "sourcePhase": "11C", "rule": "Animate cosmic subjects natively via motionLayers (earth-axial-spin + cloud-band-drift, accretion-disk-spin + infall-particle-spiral, galaxy-spiral-rotation, saturn-ring-rotation, diagram-draw-on) and persistMotionPhase: true across continuous cuts." }
+    { "id": "L22", "sourcePhase": "11C", "rule": "Animate cosmic subjects natively via motionLayers (earth-axial-spin + cloud-band-drift, accretion-disk-spin + infall-particle-spiral, galaxy-spiral-rotation, saturn-ring-rotation, diagram-draw-on) and persistMotionPhase: true across continuous cuts." },
+    { "id": "L23", "sourcePhase": "11C-hotfix", "rule": "Keep showScaleDisclaimerWhenRequired: false by default. Never draw 'Sơ đồ không theo tỉ lệ', 'Không theo tỉ lệ thật', or 'Minh họa không theo tỉ lệ' onto production video frames; convey scale caveats through narration and proportional visual design while logging full facts/sources in source-ledger.json and video description." },
+    { "id": "L24", "sourcePhase": "11C-hotfix", "rule": "Use the 3-tier Review Packaging Standard on every milestone: (A) Review ZIP Lite (< 5 MB, no MP4/WAV/repo/cache/deps), (B) separate preview MP4 files (H.264/AAC, 24-30fps, target < 10 MB/file), and (C) Full Archive kept local." }
   ]
 }

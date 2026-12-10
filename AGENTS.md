@@ -16,15 +16,16 @@
 > "Video TomHưng phải có hình ảnh sạch, chuyên nghiệp. Không hiển thị nguồn tham khảo, chú thích kỹ thuật hoặc debug text trực tiếp trên video theo mặc định. Nguồn khoa học được lưu trong metadata và publishing package."
 
 - Enforce `DEFAULT_PRODUCTION_VISIBILITY_POLICY` (`contracts/visibility.ts`):
-  - `showSourceAttribution: false`, `showTechnicalAnnotations: false`, `showDebugOverlay: false`
-  - `showSubtitles: true`, `showScientificLabels: true`, `showEducationalCallouts: true`, `showScaleDisclaimerWhenRequired: true`
-- Put all citations/credits into `source-ledger.json`, `claim-ledger.json`, `publish-package/description.txt`, and `publish-package/source-credits.md`. Only keep an on-screen credit when `licenseAttributionRequired: true`.
+  - `showSourceAttribution: false`, `showTechnicalAnnotations: false`, `showDebugOverlay: false`, `showScaleDisclaimerWhenRequired: false`
+  - `showSubtitles: true`, `showScientificLabels: true`, `showEducationalCallouts: true`
+- Never display default on-screen scale disclaimers (`"Sơ đồ không theo tỉ lệ"`, `"Không theo tỉ lệ thật"`, `"Minh họa không theo tỉ lệ"`) or agency sources (`NASA`, `ESA`, `NOAA`) on video frames. Express scale caveats naturally in narration or illustration, and put all citations/credits into `source-ledger.json`, `claim-ledger.json`, `publish-package/description.txt`, and `publish-package/source-credits.md`. Only keep an on-screen credit when `licenseAttributionRequired: true`.
 
-## 4. Verified CLI, Checkpoint & Verification Commands (Windows)
+## 4. Verified CLI, Checkpoint, Lightweight Review & Verification Commands (Windows)
 - Always use `npm.cmd` and `npx.cmd` on Windows PowerShell (do not alter ExecutionPolicy; avoid multi-line inline scripts or un-declared `npx` downloads).
 - Standalone topic init: `npm.cmd run produce -- --topic="<topic>" --mode=quality --init-only`
 - Fast preflight before TTS: `npm.cmd run produce -- --preflight --project=projects/cosmic-<slug>`
 - Master preflight gate check: `npm.cmd run produce -- --master-preflight --project=projects/cosmic-<slug>`
 - Deterministic build/VO/staged-render/QA/publish-package/bundle: `npm.cmd run produce -- --project=projects/cosmic-<slug> --mode=quality --preview-only --bundle`
 - Resume / Status / Dry-run: `--resume`, `--status`, `--dry-run` (preserves completed TTS/render/checkpoint state in `production-state.json`; never auto-switches accounts on quota).
-- Before handoff: run `npm.cmd run typecheck`, `npm.cmd test`, and `npm.cmd run explorer:build`. Keep `node_modules`, `.venv*`, `.cache`, `CODEX_HOME`, secrets, and rendered media out of Git, and package verified review ZIPs (with `manifest.json` SHA-256) when a review milestone completes.
+- **Persistent 3-Tier Review Rule:** Every milestone delivers (A) **Review ZIP Lite** (`< 5 MB`, reports + digests + WebP contact sheets + `manifest.json` SHA-256, zero `.mp4`/`.wav`/source/cache/deps), (B) separate preview **MP4s** (H.264/AAC, 24–30fps, target `< 10 MB/file`), and (C) **Full Archive** stored locally. Report exact paths, byte sizes, and SHA-256 checksums.
+- Before handoff: run `npm.cmd run typecheck`, `npm.cmd test`, and `npm.cmd run explorer:build`. Keep `node_modules`, `.venv*`, `.cache`, `CODEX_HOME`, secrets, and rendered media out of Git.

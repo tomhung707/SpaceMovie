@@ -59,10 +59,10 @@ Every visual beat must answer four creative questions before rendering:
   - `showSubtitles: true`
   - `showScientificLabels: true`
   - `showEducationalCallouts: true`
-  - `showScaleDisclaimerWhenRequired: true`
-- **Exceptions:** Attribution required by asset license (`licenseAttributionRequired: true`) must still comply or select an attribution-free commercial asset. Style Explorer & QA views may enable `sourceAttribution`, `technicalAnnotations`, and `debugOverlay` toggles during engineering inspection.
+  - `showScaleDisclaimerWhenRequired: false`
+- **Exceptions:** Attribution required by asset license (`licenseAttributionRequired: true`) must still comply or select an attribution-free commercial asset. Style Explorer & QA views may enable `sourceAttribution`, `technicalAnnotations`, `debugOverlay`, or `scaleDisclaimer` toggles during engineering inspection.
 - **Typography Hierarchy:**
   1. **Level 1 — Primary:** Hook question, core data-value/metric, and key educational discovery callout.
-  2. **Level 2 — Supporting:** Essential planet/diagram names, measurement units, and viewer-necessary scale disclaimers (`"Không theo tỉ lệ thật"`).
+  2. **Level 2 — Supporting:** Essential planet/diagram names and measurement units. Clarify non-1:1 scale naturally in narration or visual design instead of stamping default on-screen `"Sơ đồ không theo tỉ lệ"` text.
   3. **Level 3 — Subtitle:** Forced-aligned spoken captions inside mobile-safe margins.
 - **Keep Sources Off-Frame:** Route all scientific agency credits (`NASA`, `ESA`, `NOAA`, `NSIDC`, `LIGO`) to `source-ledger.json`, `claim-ledger.json`, `publish-package/description.txt`, and `publish-package/source-credits.md`.

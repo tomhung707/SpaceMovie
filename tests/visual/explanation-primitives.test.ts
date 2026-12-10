@@ -9,7 +9,8 @@ import {
   CompositionFamilySchema, MotionObjectSpecSchema, type MotionObjectKind,
 } from '../../contracts/motion.schema.ts';
 import { VisualRegistrySchema } from '../../contracts/registry.schema.ts';
-import { CompiledShotSchema, type CompiledShot } from '../../contracts/timeline.schema.ts';
+import { CompiledShotSchema, type CompiledShot, type CompiledTimeline } from '../../contracts/timeline.schema.ts';
+import { DEFAULT_PRODUCTION_VISIBILITY_POLICY } from '../../contracts/visibility.ts';
 import { explanationKinds, explanationPreviewShot, explanationToolkitShotId } from '../../src/explorer/explanationSamples.ts';
 import { applyAffine, worldToScreen } from '../../src/visual/motion-engine/camera.ts';
 import { motionSafeArea, resolveComposition } from '../../src/visual/motion-engine/compositions.ts';
@@ -45,9 +46,9 @@ function artwork(kind: MotionObjectKind, metadata: Record<string, unknown> = {},
   return svgMarkup(React.createElement(MotionArtwork, { id: kind, kind, spec, seconds, seed: 77, emitProgress }));
 }
 
-function stage(shot: CompiledShot, localFrame: number, width = 1080, height = 1920) {
+function stage(shot: CompiledShot, localFrame: number, width = 1080, height = 1920, timeline?: CompiledTimeline) {
   return svgMarkup(React.createElement(CosmicMotionStage, {
-    shot, localFrame, fps, width, height, stylePack, visualRegistry: registry,
+    shot, localFrame, fps, width, height, stylePack, visualRegistry: registry, timeline,
   }));
 }
 
@@ -139,8 +140,14 @@ test('compact human badge fits inside the silhouette art and clears the baseline
   const timeline = readJson('../../projects/cosmic-earth-marble-host/timeline.json');
   const shot = CompiledShotSchema.parse(timeline.shots.find(({ id }: { id: string }) => id === 's03_human_height_reveal'));
   const { width, height } = timeline;
+  const optedInTimeline = {
+    ...timeline,
+    visibilityPolicy: { ...DEFAULT_PRODUCTION_VISIBILITY_POLICY, showScaleDisclaimerWhenRequired: true },
+  };
   for (const frame of [30, 60, 95, 120]) {
-    const markup = stage(shot, frame, width, height);
+    const defaultMarkup = stage(shot, frame, width, height);
+    assert.equal(defaultMarkup.match(/data-motion-text="em-scale-3"/), null);
+    const markup = stage(shot, frame, width, height, optedInTimeline);
     const badge = markup.match(/data-human-label="compact"><rect x="([^"]+)" y="([^"]+)" width="([^"]+)" height="([^"]+)"/);
     const note = markup.match(/data-motion-text="em-scale-3".*?<text x="[^"]+" y="([^"]+)".*?font-size="([^"]+)"/);
     assert.ok(badge && note);

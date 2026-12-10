@@ -424,27 +424,6 @@ export function runSpaceExplainerQa(input: {
         `Shot ${sh.id} discusses Enceladus / particle rings; use particle-field template.`,
       );
     }
-
-    if (
-      [
-        'starfield-hook',
-        'light-travel',
-        'gravity-well',
-        'orbit-diagram',
-        'reflected-sunlight',
-        'cutaway-layers',
-        'hydrothermal-ecosystem',
-        'boundary-crossing',
-        'dual-clock',
-        'tidal-deformation',
-        'particle-field',
-      ].includes(cs.template) &&
-      !cs.notToScaleLabel?.trim()
-    ) {
-      visualMatchErrors.push(
-        `Schematic shot ${sh.id} (${cs.template}) must display cosmicScene.notToScaleLabel ("Minh họa không theo tỉ lệ").`,
-      );
-    }
   }
   explainerChecks.push({
     id: 'semantic-template-fitness',

@@ -25,7 +25,8 @@
     "status": "candidate"
   },
   "permanentRules": [
-    "Video TomHưng phải có hình ảnh sạch, chuyên nghiệp. Không hiển thị nguồn tham khảo, chú thích kỹ thuật hoặc debug text trực tiếp trên video theo mặc định. Nguồn khoa học được lưu trong metadata và publishing package.",
+    "Video TomHưng phải có hình ảnh sạch, chuyên nghiệp. Không hiển thị nguồn tham khảo, chú thích kỹ thuật, debug text hoặc cảnh báo tỷ lệ mặc định (như 'Sơ đồ không theo tỉ lệ', 'Không theo tỉ lệ thật', 'Minh họa không theo tỉ lệ') trực tiếp trên video theo mặc định. Khi tỷ lệ có thể gây hiểu lầm, diễn đạt tự nhiên trong lời thoại hoặc thiết kế minh họa phù hợp; nguồn khoa học lưu trong source-ledger.json, brief và mô tả video.",
+    "Persistent Review Packaging Rule: Mọi phase tiếp theo xuất riêng (A) Review ZIP Lite (< 5 MB, chỉ gồm báo cáo QA/motion/camera/token/regression, digest, WebP contact sheets và manifest.json — không chứa MP4/WAV/source/cache), (B) các video preview H.264+AAC riêng lẻ (< 10 MB/file nếu đủ nét), và (C) giữ Full Archive trên máy local.",
     "TomHưng Brand Acting Standard: In multi-shot Shorts (>= 4 shots), TomHưng acts across hook, >= 1 interactive explanation/reaction beat, and closing payoff (~40-65% of shots, >= 2 distinct motions) while stepping offscreen when full-canvas scientific diagrams require total clarity.",
     "Never lock brand, character silhouette, voice identity, or render 1080p master without explicit HUMAN_REVIEW approval.",
     "Always preserve legacy styles (Stickman, Flat Cartoon, Paper Cutout, HD-2D) without regression."

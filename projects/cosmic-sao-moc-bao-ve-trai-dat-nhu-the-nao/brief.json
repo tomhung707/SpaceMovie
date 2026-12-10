@@ -29,7 +29,7 @@
     "showSubtitles": true,
     "showScientificLabels": true,
     "showEducationalCallouts": true,
-    "showScaleDisclaimerWhenRequired": true
+    "showScaleDisclaimerWhenRequired": false
   },
   "motionTimeline": {
     "runtimeVersion": "cosmic-motion-1.3.0",

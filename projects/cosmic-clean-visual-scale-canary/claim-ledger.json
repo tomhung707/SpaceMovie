@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-clean-visual-scale-canary",
+  "claims": [
+    {
+      "id": "CL-CV-01",
+      "statement": "Trái Đất có bán kính trung bình khoảng 6.371 km.",
+      "category": "scientific-fact",
+      "sourceIds": [
+        "SRC-NASA-EARTH"
+      ],
+      "sourceUrls": [
+        "https://science.nasa.gov/earth/facts/"
+      ],
+      "applicabilityConditions": "Canary 4s kiểm chứng Clean Visual sau khi tắt scale disclaimer mặc định.",
+      "confidence": "high",
+      "shotIds": [
+        "s01_canary"
+      ]
+    }
+  ]
+}

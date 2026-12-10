@@ -9,6 +9,7 @@ import ts from 'typescript';
 import { BriefSchema, CosmicSceneSpecSchema } from '../../contracts/brief.schema.ts';
 import { AudioRegistrySchema, VisualRegistrySchema } from '../../contracts/registry.schema.ts';
 import { StylePackSchema } from '../../contracts/style.schema.ts';
+import { DEFAULT_PRODUCTION_VISIBILITY_POLICY } from '../../contracts/visibility.ts';
 import { cosmicLayoutLabels, cosmicSampleShots, cosmicShotLabels, cosmicStyleId } from '../../src/explorer/cosmicSamples.ts';
 import { elapsedMetric, layoutFor, nativePortraitLayout, plotHeight } from '../../src/visual/cosmic/scene.ts';
 import { compileVisualPreview } from '../../src/visual/hd2d/preview.ts';
@@ -125,7 +126,25 @@ test('cosmic templates compile and render deterministically in both aspect ratio
         assert.match(mid, /data-shorts-safe=""/);
         assert.match(mid, /<rect x="64" y="150" width="846" height="1250"/);
       }
-      if (scene.notToScaleLabel) assert.ok(mid.includes(scene.notToScaleLabel));
+      if (scene.notToScaleLabel) {
+        assert.ok(!mid.includes(scene.notToScaleLabel));
+        const optedIn = renderToStaticMarkup(createElement('svg', { viewBox: [0, 0, width, height].join(' ') },
+          createElement(CosmicExplainerStage, {
+            ...stageProps,
+            shot: { ...shot, seed: shot.seed, cosmicScene: scene },
+            localFrame: 59,
+            timeline: {
+              ...timeline,
+              visibilityPolicy: {
+                ...DEFAULT_PRODUCTION_VISIBILITY_POLICY,
+                ...timeline.visibilityPolicy,
+                showScaleDisclaimerWhenRequired: true,
+              },
+            },
+          }),
+        ));
+        assert.ok(optedIn.includes(scene.notToScaleLabel));
+      }
 
       for (const variant of layouts) {
         const alternate = { ...scene, layout: variant };
@@ -226,7 +245,7 @@ for (const topic of productionTopics) {
         assert.ok(markup.includes('data-cosmic-layout="' + scene.layout + '"'), shot.id);
         assert.match(markup, /<rect x="64" y="150" width="846" height="1250"/);
         assert.doesNotMatch(markup, /NaN|Infinity/);
-        if (scene.notToScaleLabel) assert.ok(markup.includes(scene.notToScaleLabel), shot.id);
+        if (scene.notToScaleLabel) assert.ok(!markup.includes(scene.notToScaleLabel), shot.id);
         if (scene.calloutBadge) assert.ok(markup.includes(scene.calloutBadge), shot.id);
       }
       const last = renders[2];

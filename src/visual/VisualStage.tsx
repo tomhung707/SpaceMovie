@@ -15,7 +15,7 @@ export const VisualStage: React.FC<VisualStageProps> = (props) => {
   }
   if (stylePack.renderer === 'svg-cosmic') {
     return <CosmicExplainerStage shot={shot} localFrame={localFrame} fps={fps}
-      width={width ?? 1080} height={height ?? 1920} stylePack={stylePack} />;
+      width={width ?? 1080} height={height ?? 1920} stylePack={stylePack} timeline={props.timeline} />;
   }
   const camera = cameraTransform(shot.camera, localFrame, shot.localDurationFrames, shot.seed);
   const character = visualRegistry.characters.find(({ id }) => id === shot.character);
