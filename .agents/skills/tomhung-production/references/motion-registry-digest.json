@@ -1,0 +1,302 @@
+{
+  "schemaVersion": "1.0",
+  "runtimeVersion": "cosmic-motion-1.3.0",
+  "presetCount": 29,
+  "presets": [
+    {
+      "id": "earth-axial-spin",
+      "category": "celestial",
+      "compatibleKinds": [
+        "earth"
+      ],
+      "loopMode": "continuous",
+      "defaultDurationFrames": 240,
+      "semanticPurpose": "Carry continents and surface markers around Earth."
+    },
+    {
+      "id": "cloud-band-drift",
+      "category": "atmospheric",
+      "compatibleKinds": [
+        "earth"
+      ],
+      "loopMode": "continuous",
+      "defaultDurationFrames": 320,
+      "semanticPurpose": "Move cloud bands independently of the surface."
+    },
+    {
+      "id": "day-night-terminator-sweep",
+      "category": "lighting",
+      "compatibleKinds": [
+        "earth"
+      ],
+      "loopMode": "ping-pong",
+      "defaultDurationFrames": 200,
+      "semanticPurpose": "Shift the visible day-night boundary."
+    },
+    {
+      "id": "solar-corona-pulse",
+      "category": "energy",
+      "compatibleKinds": [
+        "sun"
+      ],
+      "loopMode": "continuous",
+      "defaultDurationFrames": 180,
+      "semanticPurpose": "Breathe the corona and flare brightness."
+    },
+    {
+      "id": "solar-plasma-shimmer",
+      "category": "energy",
+      "compatibleKinds": [
+        "sun"
+      ],
+      "loopMode": "procedural",
+      "defaultDurationFrames": 200,
+      "semanticPurpose": "Animate streams of plasma across the photosphere."
+    },
+    {
+      "id": "starfield-twinkle",
+      "category": "environmental",
+      "compatibleKinds": [
+        "*"
+      ],
+      "loopMode": "procedural",
+      "defaultDurationFrames": 90,
+      "semanticPurpose": "Vary background star brightness."
+    },
+    {
+      "id": "moon-tidal-lock",
+      "category": "orbital",
+      "compatibleKinds": [
+        "moon"
+      ],
+      "loopMode": "track-following",
+      "defaultDurationFrames": 90,
+      "semanticPurpose": "Keep the same lunar face toward its orbital parent."
+    },
+    {
+      "id": "moon-phase-sweep",
+      "category": "lighting",
+      "compatibleKinds": [
+        "moon"
+      ],
+      "loopMode": "continuous",
+      "defaultDurationFrames": 240,
+      "semanticPurpose": "Carry the lunar shadow through a phase cycle."
+    },
+    {
+      "id": "moon-libration-wobble",
+      "category": "celestial",
+      "compatibleKinds": [
+        "moon"
+      ],
+      "loopMode": "ping-pong",
+      "defaultDurationFrames": 90,
+      "semanticPurpose": "Show a small oscillation of the visible lunar face."
+    },
+    {
+      "id": "accretion-disk-spin",
+      "category": "gravitational",
+      "compatibleKinds": [
+        "black-hole"
+      ],
+      "loopMode": "continuous",
+      "defaultDurationFrames": 140,
+      "semanticPurpose": "Rotate the luminous accretion streaks."
+    },
+    {
+      "id": "infall-particle-spiral",
+      "category": "gravitational",
+      "compatibleKinds": [
+        "black-hole"
+      ],
+      "loopMode": "continuous",
+      "defaultDurationFrames": 100,
+      "semanticPurpose": "Trace matter spiraling inward."
+    },
+    {
+      "id": "gravitational-lensing-shimmer",
+      "category": "gravitational",
+      "compatibleKinds": [
+        "black-hole"
+      ],
+      "loopMode": "procedural",
+      "defaultDurationFrames": 90,
+      "semanticPurpose": "Vary the brightness of the lensing ring."
+    },
+    {
+      "id": "tidal-stretch",
+      "category": "interaction",
+      "compatibleKinds": [
+        "black-hole",
+        "asteroid",
+        "human-silhouette"
+      ],
+      "loopMode": "one-shot",
+      "defaultDurationFrames": 90,
+      "semanticPurpose": "Demonstrate deformation under a gravity gradient."
+    },
+    {
+      "id": "galaxy-spiral-rotation",
+      "category": "celestial",
+      "compatibleKinds": [
+        "galaxy"
+      ],
+      "loopMode": "continuous",
+      "defaultDurationFrames": 500,
+      "semanticPurpose": "Rotate inner and outer spiral material at different rates."
+    },
+    {
+      "id": "saturn-ring-rotation",
+      "category": "orbital",
+      "compatibleKinds": [
+        "saturn"
+      ],
+      "loopMode": "continuous",
+      "defaultDurationFrames": 220,
+      "semanticPurpose": "Circulate debris around the ring plane."
+    },
+    {
+      "id": "saturn-ring-shimmer",
+      "category": "lighting",
+      "compatibleKinds": [
+        "saturn"
+      ],
+      "loopMode": "procedural",
+      "defaultDurationFrames": 90,
+      "semanticPurpose": "Vary reflected highlights along the rings."
+    },
+    {
+      "id": "asteroid-tumble",
+      "category": "celestial",
+      "compatibleKinds": [
+        "asteroid"
+      ],
+      "loopMode": "continuous",
+      "defaultDurationFrames": 200,
+      "semanticPurpose": "Turn an irregular rock through space."
+    },
+    {
+      "id": "comet-tail-stream",
+      "category": "energy",
+      "compatibleKinds": [
+        "comet"
+      ],
+      "loopMode": "continuous",
+      "defaultDurationFrames": 75,
+      "semanticPurpose": "Stream dust and ions away from the nucleus."
+    },
+    {
+      "id": "nebula-drift",
+      "category": "environmental",
+      "compatibleKinds": [
+        "nebula-flow"
+      ],
+      "loopMode": "procedural",
+      "defaultDurationFrames": 360,
+      "semanticPurpose": "Drift illuminated gas and dust at separate depths."
+    },
+    {
+      "id": "diagram-draw-on",
+      "category": "diagram",
+      "compatibleKinds": [
+        "diagram-graph"
+      ],
+      "loopMode": "one-shot",
+      "defaultDurationFrames": 45,
+      "semanticPurpose": "Reveal a graph trace progressively."
+    },
+    {
+      "id": "wave-pulse-propagate",
+      "category": "diagram",
+      "compatibleKinds": [
+        "diagram-graph",
+        "gravity-wave-ring"
+      ],
+      "loopMode": "continuous",
+      "defaultDurationFrames": 90,
+      "semanticPurpose": "Move a crest or pulse through a diagram."
+    },
+    {
+      "id": "vector-flow-pulse",
+      "category": "diagram",
+      "compatibleKinds": [
+        "diagram-graph",
+        "tangent-arrow"
+      ],
+      "loopMode": "continuous",
+      "defaultDurationFrames": 90,
+      "semanticPurpose": "Send a highlight along a vector direction."
+    },
+    {
+      "id": "metric-bar-grow",
+      "category": "diagram",
+      "compatibleKinds": [
+        "diagram-graph"
+      ],
+      "loopMode": "one-shot",
+      "defaultDurationFrames": 42,
+      "semanticPurpose": "Grow columns from their common baseline."
+    },
+    {
+      "id": "gentle-float",
+      "category": "secondary",
+      "compatibleKinds": [
+        "*"
+      ],
+      "loopMode": "continuous",
+      "defaultDurationFrames": 90,
+      "semanticPurpose": "Add low-amplitude zero-gravity drift."
+    },
+    {
+      "id": "breathe-scale",
+      "category": "character",
+      "compatibleKinds": [
+        "*"
+      ],
+      "loopMode": "continuous",
+      "defaultDurationFrames": 90,
+      "semanticPurpose": "Give a subject a gentle breathing rhythm."
+    },
+    {
+      "id": "orbit-follow",
+      "category": "orbital",
+      "compatibleKinds": [
+        "*"
+      ],
+      "loopMode": "track-following",
+      "defaultDurationFrames": 90,
+      "semanticPurpose": "Add an elliptical offset around an authored center."
+    },
+    {
+      "id": "squash-pop",
+      "category": "interaction",
+      "compatibleKinds": [
+        "*"
+      ],
+      "loopMode": "event-triggered",
+      "defaultDurationFrames": 22,
+      "semanticPurpose": "Compress and rebound on contact or reveal."
+    },
+    {
+      "id": "pendulum-sway",
+      "category": "secondary",
+      "compatibleKinds": [
+        "*"
+      ],
+      "loopMode": "ping-pong",
+      "defaultDurationFrames": 90,
+      "semanticPurpose": "Add a slow weight shift around the pivot."
+    },
+    {
+      "id": "discovery-anticipation",
+      "category": "character",
+      "compatibleKinds": [
+        "tomhung-cosmic-v1",
+        "guide-probe-v1"
+      ],
+      "loopMode": "one-shot",
+      "defaultDurationFrames": 46,
+      "semanticPurpose": "Coil, rise, and settle during a discovery beat."
+    }
+  ]
+}

@@ -172,6 +172,7 @@ export function runPhase11cMotionQaSuite(root = process.cwd()): MotionNegativePo
       build: () => {
         const b = baseMotionBrief('n04-bg-only');
         b.shots[0].dialogueText = 'Vùng không gian lạnh lẽo quanh các hành tinh.';
+        b.shots[0].camera = 'static';
         b.shots[0].motionScene!.cameraTrack = [];
         b.shots[0].motionScene!.objects = [
           {
@@ -431,6 +432,7 @@ export function runPhase11cMotionQaSuite(root = process.cwd()): MotionNegativePo
         const b = baseMotionBrief('n15-static-dwell');
         b.shots[0].durationFrames = 120;
         b.shots[0].dialogueText = 'Một khung cảnh tĩnh.';
+        b.shots[0].camera = 'static';
         b.shots[0].motionScene!.cameraTrack = [];
         b.shots[0].motionScene!.objects = [
           {
@@ -466,10 +468,21 @@ export function runPhase11cMotionQaSuite(root = process.cwd()): MotionNegativePo
       description: 'Justified camera-hold for schematic ocean-cutaway comprehension.',
       build: () => {
         const b = baseMotionBrief('p02-justified-hold');
+        b.shots[0].camera = 'static';
         b.shots[0].dialogueText = 'Tầng nước sâu được giữ ấm nhờ lớp băng phủ bên trên.';
         b.shots[0].motionScene = {
           compositionFamily: 'scientific-cutaway',
           intentionalHoldReason: 'Camera holds steady so viewer inspects layered hydrothermal vent diagram cleanly.',
+          cameraDirector: {
+            preset: 'camera-hold',
+            intent: 'compare',
+            amplitude: 1,
+            easing: 'linear',
+            settleRatio: 0,
+            startRatio: 0,
+            endRatio: 1,
+            justification: 'Camera holds steady so viewer inspects layered hydrothermal vent diagram cleanly.',
+          },
           cameraTrack: [],
           objects: [
             {
