@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0",
+  "cleanVisualRuleVerbatim": "Video TomHưng phải có hình ảnh sạch, chuyên nghiệp. Không hiển thị nguồn tham khảo, chú thích kỹ thuật hoặc debug text trực tiếp trên video theo mặc định. Nguồn khoa học được lưu trong metadata và publishing package.",
+  "visibilityDefaults": {
+    "showSourceAttribution": false,
+    "showTechnicalAnnotations": false,
+    "showDebugOverlay": false,
+    "showSubtitles": true,
+    "showScientificLabels": true,
+    "showEducationalCallouts": true,
+    "showScaleDisclaimerWhenRequired": true
+  },
+  "typographyHierarchy": {
+    "level1Primary": [
+      "Curiosity hook question or surprise discovery headline (1-6 concise words)",
+      "Core numerical data-value or metric counter (e.g., '1.670 km/h', '109×', '08:20')",
+      "Focused educational callout directly advancing the beat"
+    ],
+    "level2Supporting": [
+      "Essential scientific planet/body labels and physical units",
+      "Diagram component names inside cutaways/vectors",
+      "Short viewer-necessary scale disclaimers ('Không theo tỉ lệ thật') when objects are unscaled"
+    ],
+    "level3Subtitle": [
+      "Forced-aligned Vietnamese karaoke/phrase subtitles synced with VieNeu-TTS audio within mobile 9:16 safe zone"
+    ]
+  },
+  "productionLessons": [
+    { "id": "L01", "sourcePhase": "10C-10D", "rule": "Hook goes directly into a concrete curiosity question or counterintuitive visual phenomenon inside the first 3 seconds." },
+    { "id": "L02", "sourcePhase": "10C-10D", "rule": "Never leave dead air after VO finishes without an explicit intentionalHoldReason." },
+    { "id": "L03", "sourcePhase": "10D", "rule": "Every semantic beat must supply matching on-screen visual evidence (requiredVisualKinds), not merely text describing it." },
+    { "id": "L04", "sourcePhase": "10C-10D", "rule": "Never replace scientific explanation diagrams with TomHưng standing passively beside a generic sphere." },
+    { "id": "L05", "sourcePhase": "10B-10D", "rule": "Motivate every camera pan, push, or pullback to clarify scale, path, or cause-and-effect." },
+    { "id": "L06", "sourcePhase": "10D", "rule": "Move TomHưng offscreen (hostPresence: 'offscreen') whenever full-screen diagrams or split-screen comparisons need clarity." },
+    { "id": "L07", "sourcePhase": "10D", "rule": "All rendered scientific labels must stay >= 24px equivalent in screen space and never overlap each other or subtitles." },
+    { "id": "L08", "sourcePhase": "10B-10C", "rule": "Text entrances must use anticipation/easing and hold >= 3.5 words/sec + 0.55s effective readable dwell." },
+    { "id": "L09", "sourcePhase": "10C-10D", "rule": "Motion and characters must never occlude hero data or diagram evidence." },
+    { "id": "L10", "sourcePhase": "10C-10D", "rule": "Never pad pauses or shots merely to hit a duration target; cut dynamically to VO timing." },
+    { "id": "L11", "sourcePhase": "10D", "rule": "The final shot must deliver a visual payoff answering the opening hook on an active scientific scene (no empty backdrop)." },
+    { "id": "L12", "sourcePhase": "10B-10D", "rule": "Never fabricate citations, URLs, or quantitative statistics; report source gaps explicitly." },
+    { "id": "L13", "sourcePhase": "10C-10D", "rule": "Never pass a simplified non-proportional schematic off as true-to-scale simulation; label simplified models truthfully." },
+    { "id": "L14", "sourcePhase": "10C-10D", "rule": "Never equate automated QA numbers with human creative approval." },
+    { "id": "L15", "sourcePhase": "10C-10D", "rule": "Reuse verified runtime primitives, registries, and cached audio before inventing custom code." },
+    { "id": "L16", "sourcePhase": "10B-10D", "rule": "Prefer action, deformation, vectors, and visual state change over long verbose narration." },
+    { "id": "L17", "sourcePhase": "10D", "rule": "Trim distracting secondary numbers when a single clean ratio or speed makes the physics immediately understandable." },
+    { "id": "L18", "sourcePhase": "10C-10D", "rule": "Avoid mandatory artificial zoom or wiggle when a composed hold increases comprehension." }
+  ]
+}

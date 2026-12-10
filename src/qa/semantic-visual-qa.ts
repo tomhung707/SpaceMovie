@@ -2,6 +2,12 @@ import type { VoManifest } from '../../contracts/audio.schema.ts';
 import type { Brief } from '../../contracts/brief.schema.ts';
 import type { MotionObjectSpec, VisualExplanationBeat } from '../../contracts/motion.schema.ts';
 import type { CompiledShot, CompiledTimeline } from '../../contracts/timeline.schema.ts';
+import {
+  classifyScaleNote,
+  classifyTextCueLayer,
+  DEFAULT_PRODUCTION_VISIBILITY_POLICY,
+  isTextCueVisible,
+} from '../../contracts/visibility.ts';
 import { evaluateMotionScene } from '../visual/motion-engine/scene-graph.ts';
 import { worldToScreen } from '../visual/motion-engine/camera.ts';
 import { QA_ERROR_CODES, type UnifiedQaStatus } from './unified-qa.ts';
@@ -16,6 +22,7 @@ export const SEMANTIC_QA_ERROR_CODES = {
   LABEL_TOO_SMALL_OR_OVERLAP: 'FAULT_LABEL_TOO_SMALL_OR_OVERLAP',
   EMPTY_PAYOFF: 'FAULT_EMPTY_PAYOFF',
   COMPOSITION_MONOTONY: 'FAULT_COMPOSITION_MONOTONY',
+  CLEAN_VISUAL_VIOLATION: 'FAULT_CLEAN_VISUAL_POLLUTION',
 } as const;
 
 export type SemanticVisualIssue = {
@@ -125,6 +132,11 @@ export function runSemanticVisualQa(input: {
   const maxDeadAirSec = input.unexplainedDeadAirSec ?? 1.5;
   const minFont = input.minLabelFontPx ?? 24;
   const explanationBeats = timeline.motionTimeline?.visualExplanationPlan?.beats ?? [];
+  const visibilityPolicy =
+    timeline.visibilityPolicy ??
+    timeline.motionTimeline?.visibilityPolicy ??
+    brief.visibilityPolicy ??
+    DEFAULT_PRODUCTION_VISIBILITY_POLICY;
 
   const fail = (
     code: string,
@@ -140,6 +152,19 @@ export function runSemanticVisualQa(input: {
   let coveredBeats = 0;
   const compositions: string[] = [];
   let hostBesidePlanetCount = 0;
+
+  if (
+    visibilityPolicy.showSourceAttribution ||
+    visibilityPolicy.showTechnicalAnnotations ||
+    visibilityPolicy.showDebugOverlay
+  ) {
+    fail(
+      SEMANTIC_QA_ERROR_CODES.CLEAN_VISUAL_VIOLATION,
+      'P1',
+      'clean-visual-standard',
+      'Production visibilityPolicy must keep showSourceAttribution, showTechnicalAnnotations, and showDebugOverlay disabled by default.',
+    );
+  }
 
   for (const [shotIdx, shot] of timeline.shots.entries()) {
     const ms = shot.motionScene;
@@ -252,10 +277,23 @@ export function runSemanticVisualQa(input: {
       }
     }
 
-    // 5 & 9: Label font size >= 24px + label-to-label / TomHưng overlap
+    // 5 & 9: Label font size >= 24px + label-to-label overlap + Clean Visual gate
     if (ms) {
-      for (const cue of ms.textCues) {
-        if (cue.fontSize < minFont && cue.role !== 'scale-note') {
+      const visibleCues = ms.textCues.filter((cue) => isTextCueVisible(cue, visibilityPolicy));
+      for (const cue of visibleCues) {
+        if (
+          !cue.licenseAttributionRequired &&
+          ['source-attribution', 'technical-annotation', 'debug-overlay'].includes(classifyTextCueLayer(cue))
+        ) {
+          fail(
+            SEMANTIC_QA_ERROR_CODES.CLEAN_VISUAL_VIOLATION,
+            'P1',
+            'clean-visual-standard',
+            `Visible text cue "${cue.id}" in "${shot.id}" leaks source/technical/debug metadata onto rendered video frames.`,
+            { shotId: shot.id, beatId: beat?.beatId },
+          );
+        }
+        if (cue.fontSize < minFont && cue.role !== 'scale-note' && cue.role !== 'scale-disclaimer') {
           fail(
             SEMANTIC_QA_ERROR_CODES.LABEL_TOO_SMALL_OR_OVERLAP,
             'P1',
@@ -265,10 +303,19 @@ export function runSemanticVisualQa(input: {
           );
         }
       }
-      for (let i = 0; i < ms.textCues.length; i++) {
-        for (let j = i + 1; j < ms.textCues.length; j++) {
-          const a = ms.textCues[i];
-          const b = ms.textCues[j];
+      if (ms.notToScaleLabel && ['technical-annotation', 'debug-overlay'].includes(classifyScaleNote(ms.notToScaleLabel))) {
+        fail(
+          SEMANTIC_QA_ERROR_CODES.CLEAN_VISUAL_VIOLATION,
+          'P1',
+          'clean-visual-standard',
+          `notToScaleLabel in "${shot.id}" contains technical/debug text instead of a viewer-relevant scale disclaimer.`,
+          { shotId: shot.id, beatId: beat?.beatId },
+        );
+      }
+      for (let i = 0; i < visibleCues.length; i++) {
+        for (let j = i + 1; j < visibleCues.length; j++) {
+          const a = visibleCues[i];
+          const b = visibleCues[j];
           if (a.space !== 'screen' || b.space !== 'screen') continue;
           if (a.endFrame <= b.startFrame || b.endFrame <= a.startFrame) continue;
           const aH = a.fontSize * (a.subtext ? 2.1 : 1.25);
@@ -490,6 +537,7 @@ export function runSemanticVisualQa(input: {
     ['subtitle-label-readability', '9. Scientific Label Size (>=24px) & Zero Overlap'],
     ['pacing-dead-air', '10. Pacing & Unexplained Dead Air (<=1.5s)'],
     ['payoff-visualization', '11. Closing Visual Payoff'],
+    ['clean-visual-standard', '12. Clean Visual Standard (Zero On-Screen Source/Tech/Debug Clutter)'],
   ];
 
   const criteria = criteriaLabels.map(([id, label]) => {

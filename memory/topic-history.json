@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "1.0",
+  "topics": [
+    {
+      "projectId": "cosmic-d1-earth-marble",
+      "topic": "Nếu Trái Đất thu nhỏ bằng viên bi 1,6 cm thì Mặt Trời lớn cỡ nào?",
+      "normalizedTopic": "nếu trái đất thu nhỏ bằng viên bi 1 6 cm thì mặt trời lớn cỡ nào",
+      "angle": "Quy đổi đường kính 109x và khoảng cách 1 AU ≈ 188 m qua bóng người 1,70 m",
+      "status": "awaiting-approval",
+      "createdAt": "2026-12-10T03:00:00Z"
+    },
+    {
+      "projectId": "cosmic-d2-sun-vanish",
+      "topic": "Nếu Mặt Trời đột ngột biến mất ngay bây giờ thì sao?",
+      "normalizedTopic": "nếu mặt trời đột ngột biến mất ngay bây giờ thì sao",
+      "angle": "8 phút 20 giây ánh sáng & hấp dẫn tốc độ c, thoát tiếp tuyến, băng cách nhiệt, miệng phun thủy nhiệt",
+      "status": "awaiting-approval",
+      "createdAt": "2026-12-10T03:00:00Z"
+    },
+    {
+      "projectId": "cosmic-d3-moon-tidal-lock",
+      "topic": "Vì sao chúng ta luôn nhìn thấy gần như cùng một mặt của Mặt Trăng?",
+      "normalizedTopic": "vì sao chúng ta luôn nhìn thấy gần như cùng một mặt của mặt trăng",
+      "angle": "So sánh không tự quay vs quay đồng bộ 27,32 ngày, khóa thủy triều và hiệu ứng lắc 6,68°",
+      "status": "awaiting-approval",
+      "createdAt": "2026-12-10T03:00:00Z"
+    },
+    {
+      "projectId": "cosmic-ep02-black-hole",
+      "topic": "Nếu bạn rơi vào hố đen thì sao?",
+      "normalizedTopic": "nếu bạn rơi vào hố đen thì sao",
+      "angle": "Chân trời sự kiện một chiều, giãn nở thời gian, lực thủy triều",
+      "status": "baseline",
+      "createdAt": "2026-12-08T12:00:00Z"
+    },
+    {
+      "projectId": "cosmic-ep03-saturn-rings",
+      "topic": "Tại sao Sao Thổ lại có vành đai?",
+      "normalizedTopic": "tại sao sao thổ lại có vành đai",
+      "angle": "Giới hạn Roche, hạt băng quanh quỹ đạo và nguồn vật chất Enceladus",
+      "status": "baseline",
+      "createdAt": "2026-12-08T12:00:00Z"
+    },
+    {
+      "projectId": "cosmic-ep04-venus-heat",
+      "topic": "Tại sao Sao Kim nóng hơn Sao Thủy?",
+      "normalizedTopic": "tại sao sao kim nóng hơn sao thủy",
+      "angle": "Hiệu ứng nhà kính khí quyển CO2 dày đặc giữ bức xạ nhiệt",
+      "status": "baseline",
+      "createdAt": "2026-12-08T12:00:00Z"
+    }
+  ]
+}

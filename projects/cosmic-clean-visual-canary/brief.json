@@ -1,0 +1,163 @@
+{
+  "schemaVersion": "2.0",
+  "id": "cosmic-clean-visual-canary",
+  "title": "Clean Visual Canary 6s",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "seed": 1101,
+  "style": "cosmic-motion-v1",
+  "timingSource": "aligned-vo",
+  "captionMode": "karaoke",
+  "showProgressBar": true,
+  "showTitleBanner": false,
+  "caption": {
+    "fontFamily": "Segoe UI, Arial, sans-serif",
+    "fontSize": 52,
+    "color": "#FFF6E8",
+    "highlight": "#FFD42A",
+    "outline": "#061821",
+    "outlineWidth": 8,
+    "lineSpacing": 1.24,
+    "maxLines": 2,
+    "safeZone": "mobile-9x16"
+  },
+  "motionTimeline": {
+    "runtimeVersion": "cosmic-motion-1.2.0",
+    "visualExplanationPlan": {
+      "schemaVersion": "1.0",
+      "briefId": "cosmic-clean-visual-canary",
+      "centralQuestion": "Trái Đất trông ra sao trên màn hình sạch không nguồn trích dẫn?",
+      "beats": [
+        {
+          "beatId": "cv_b1",
+          "shotId": "s01_canary",
+          "narration": "Đây là Trái Đất của chúng ta với bán kính 6.371 km.",
+          "scientificClaim": "Trái Đất có bán kính trung bình ~6.371 km.",
+          "viewerQuestion": "Hành tinh xanh trông sạch đẹp ra sao?",
+          "visualEvidence": "Trái Đất cùng số liệu 6.371 km và nhãn khoa học sạch.",
+          "subject": "earth-cv",
+          "subjectAction": "Trái Đất xoay nhẹ giữa khung hình sạch.",
+          "hostAction": "TomHưng giới thiệu.",
+          "hostPresence": "secondary",
+          "cameraIntent": "Đẩy nhẹ vào hành tinh.",
+          "compositionFamily": "character-led-opening",
+          "transitionMotivation": "Chuyển sang thước đo sạch.",
+          "expectedViewerTakeaway": "Màn hình chỉ hiện tiêu đề, số liệu và phụ đề sạch.",
+          "sourceReference": "NASA Science Earth Facts",
+          "requiredVisualKinds": ["earth"]
+        },
+        {
+          "beatId": "cv_b2",
+          "shotId": "s02_canary",
+          "narration": "Sơ đồ tỉ lệ sạch không hiện chữ nguồn hay debug.",
+          "scientificClaim": "Bán kính Trái Đất 6.371 km được gắn nhãn khoa học rõ ràng.",
+          "viewerQuestion": "Lưu ý tỉ lệ có hiện khi cần không?",
+          "visualEvidence": "Trái Đất + thước đo + lưu ý Không theo tỉ lệ thật.",
+          "subject": "ruler-cv",
+          "subjectAction": "Thước đo hiện bán kính 6.371 km.",
+          "hostAction": "TomHưng vẫy tay kết thúc.",
+          "hostPresence": "secondary",
+          "cameraIntent": "Giữ khung sạch rõ ràng.",
+          "compositionFamily": "extreme-scale-comparison",
+          "transitionMotivation": "Kết thúc canary 6 giây.",
+          "expectedViewerTakeaway": "Nguồn NASA và NOAA ẩn khỏi hình, vẫn giữ nhãn khoa học.",
+          "sourceReference": "NASA Science Earth Facts",
+          "requiredVisualKinds": ["earth", "scale-ruler"]
+        }
+      ]
+    },
+    "layers": [
+      { "id": "stars", "depth": 0.16, "opacity": 1 },
+      { "id": "nebula", "depth": 0.42, "opacity": 0.9 },
+      { "id": "world", "depth": 1, "opacity": 1 }
+    ],
+    "sharedObjects": []
+  },
+  "shots": [
+    {
+      "id": "s01_canary",
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "orbit",
+      "expression": "happy",
+      "camera": "push",
+      "transitionIn": { "type": "cut", "overlapFrames": 0 },
+      "role": "narrator",
+      "voiceId": "narrator-vi-explainer",
+      "dialogueText": "Đây là Trái Đất của chúng ta với bán kính 6.371 km.",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [{ "id": "cosmic-whoosh", "frame": 2, "volume": 0.54 }]
+      },
+      "motionScene": {
+        "sceneGroupId": "cv-s01",
+        "compositionFamily": "character-led-opening",
+        "colorMood": "discovery",
+        "notToScaleLabel": "Sơ đồ hóa tổng hợp đáy biển NOAA",
+        "claimIds": ["CL-CV-01"],
+        "objects": [
+          { "id": "earth-cv", "kind": "earth", "isHero": true, "position": { "x": 650, "y": 760 }, "baseRadius": 175 },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "position": { "x": 265, "y": 1030 },
+            "baseRadius": 108,
+            "tomhungStates": [
+              { "frame": 0, "facing": "three-quarter-right", "emotion": "explaining", "motion": "point-right", "gestureTargetObjectId": "earth-cv", "lookAtObjectId": "earth-cv", "motionBlendFrames": 0 }
+            ]
+          }
+        ],
+        "cameraTrack": [{ "frame": 0, "x": 540, "y": 820, "zoom": 0.96, "zoomSpace": "log" }],
+        "textCues": [
+          { "id": "cv-title-1", "role": "title", "text": "HÀNH TINH XANH", "subtext": "6.371 km", "x": 540, "y": 235, "fontSize": 54, "startFrame": 2, "endFrame": 85 },
+          { "id": "cv-hidden-src", "role": "source-attribution", "text": "Nguồn NASA", "x": 540, "y": 1240, "fontSize": 30, "startFrame": 2, "endFrame": 85 },
+          { "id": "cv-hidden-tech", "role": "technical-annotation", "text": "Claim CL-CV-01", "x": 540, "y": 1290, "fontSize": 26, "startFrame": 2, "endFrame": 85 },
+          { "id": "cv-hidden-dbg", "role": "debug-overlay", "text": "DEBUG frame=0", "x": 540, "y": 1330, "fontSize": 24, "startFrame": 2, "endFrame": 85 }
+        ]
+      }
+    },
+    {
+      "id": "s02_canary",
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "orbit",
+      "expression": "happy",
+      "camera": "static",
+      "transitionIn": { "type": "cut", "overlapFrames": 0 },
+      "role": "narrator",
+      "voiceId": "narrator-vi-explainer",
+      "dialogueText": "Màn hình sạch chỉ giữ lại thông tin cần thiết.",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [{ "id": "cosmic-pop", "frame": 6, "volume": 0.54 }]
+      },
+      "motionScene": {
+        "sceneGroupId": "cv-s02",
+        "compositionFamily": "extreme-scale-comparison",
+        "colorMood": "light",
+        "notToScaleLabel": "Không theo tỉ lệ thật",
+        "claimIds": ["CL-CV-01"],
+        "objects": [
+          { "id": "earth-cv-2", "kind": "earth", "isHero": true, "position": { "x": 620, "y": 700 }, "baseRadius": 165 },
+          { "id": "ruler-cv", "kind": "scale-ruler", "isHero": true, "position": { "x": 620, "y": 985 }, "baseRadius": 175, "color": "#FFD42A", "metadata": { "rulerLabel": "Bán kính 6.371 km", "rulerLengthPx": 380, "rulerTicks": 7 } },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "position": { "x": 225, "y": 1100 },
+            "baseRadius": 100,
+            "tomhungStates": [
+              { "frame": 0, "facing": "front", "emotion": "proud", "motion": "brand-signature", "motionBlendFrames": 0 }
+            ]
+          }
+        ],
+        "cameraTrack": [{ "frame": 0, "x": 540, "y": 820, "zoom": 0.96, "zoomSpace": "log" }],
+        "textCues": [
+          { "id": "cv-sci-2", "role": "scientific-label", "text": "Đường kính 12.742 km", "x": 540, "y": 240, "fontSize": 46, "startFrame": 2, "endFrame": 85 }
+        ]
+      }
+    }
+  ]
+}

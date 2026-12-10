@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0",
+  "feedback": [
+    {
+      "id": "FB-10C-01",
+      "phase": "Phase 10C",
+      "summary": "Lock TomHưng cosmic host white silhouette, black T, and gold two-peak crown without face clutter.",
+      "enforcedRule": "Preserve tomhung-cosmic-v1 candidate silhouette verbatim across all episodes.",
+      "status": "pending-approval"
+    },
+    {
+      "id": "FB-10D-01",
+      "phase": "Phase 10D",
+      "summary": "Avoid passive host-beside-planet slides; prove each claim visually (pullback distance, ocean cutaway, tidal split).",
+      "enforcedRule": "Semantic Visual QA requires requiredVisualKinds and geometric fidelity on every beat.",
+      "status": "enforced"
+    },
+    {
+      "id": "FB-11A-01",
+      "phase": "Phase 11A",
+      "summary": "Remove NOAA/NASA/ESA source citations, claim notes, technical annotations, and debug overlays from rendered video frames.",
+      "enforcedRule": "Default showSourceAttribution=false, showTechnicalAnnotations=false, showDebugOverlay=false; put citations into publish-package/source-credits.md and ledgers.",
+      "status": "enforced"
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { Brief } from '../../contracts/brief.schema.ts';
@@ -32,6 +33,11 @@ export interface ReadyToPublishMetadata {
     subtitlesSrt: string;
     descriptionTxt: string;
     creditsMd: string;
+    sourceCreditsMd: string;
+    titlesJson: string;
+    hashtagsTxt: string;
+    productionReportJson: string;
+    thumbnailWebp: string | null;
     masterVideo: string | null;
   };
   autoUpload: false;
@@ -135,9 +141,83 @@ export function generatePublishPackage(options: {
   ];
 
   const descFile = path.join(packageDir, 'description.txt');
+  const sourceCreditsFile = path.join(packageDir, 'source-credits.md');
   const creditsFile = path.join(packageDir, 'credits-and-licenses.md');
+  const titlesFile = path.join(packageDir, 'titles.json');
+  const hashtagsFile = path.join(packageDir, 'hashtags.txt');
+  const reportFile = path.join(packageDir, 'production-report.json');
+  const thumbFile = path.join(packageDir, 'thumbnail-9x16.webp');
+
+  const sourceCreditsLines = [
+    `# Scientific Sources & Credits — ${options.brief.title}`,
+    '',
+    `- **Project:** \`${options.brief.id}\``,
+    `- **Clean Visual Note:** Sources and technical attribution are omitted from video frames by default (\`showSourceAttribution: false\`) and recorded here.`,
+    '',
+    '## Verified Scientific Sources',
+    ...sourceLines,
+    '',
+    '## Style, Voice & Audio Credits',
+    `- Visual StylePack: \`${options.brief.style}\` (${styleMeta?.license ?? 'unknown'} · ${styleMeta?.source ?? 'local'})`,
+    `- Voice presets (local VieNeu-TTS V3 Turbo): ${usedVoices.join(', ') || 'narrator-vi-explainer'}`,
+    ...audioAssets.map((a) => `- Audio \`${a.id}\`: ${a.license} (${a.origin})`),
+  ];
+
+  const titleSuggestions = [
+    options.brief.title,
+    `${centralQuestion.replace(/[?.!]+$/, '')}? | TomHưng Vũ Trụ`,
+    `TomHưng giải thích: ${options.brief.title}`,
+  ];
+
+  const previewCandidates = [
+    path.join(options.outDir, 'preview.mp4'),
+    path.join(options.outDir, `${options.brief.id}-preview.mp4`),
+  ];
+  const previewVideo = previewCandidates.find((p) => fs.existsSync(p));
+  let hasThumb = fs.existsSync(thumbFile);
+  if (!hasThumb && previewVideo) {
+    try {
+      execFileSync(
+        'ffmpeg',
+        ['-v', 'error', '-y', '-i', previewVideo, '-vf', 'select=gte(n\\,15)', '-frames:v', '1', '-c:v', 'libwebp', '-quality', '88', thumbFile],
+        { stdio: 'ignore', windowsHide: true },
+      );
+      hasThumb = fs.existsSync(thumbFile);
+    } catch {
+      hasThumb = false;
+    }
+  }
+
   writeFileAtomic(descFile, `${descriptionText}\n`);
+  writeFileAtomic(sourceCreditsFile, `${sourceCreditsLines.join('\n')}\n`);
   writeFileAtomic(creditsFile, `${creditsLines.join('\n')}\n`);
+  writeFileAtomic(titlesFile, `${JSON.stringify({ projectId: options.brief.id, suggestions: titleSuggestions }, null, 2)}\n`);
+  writeFileAtomic(hashtagsFile, `${hashtags.join(' ')}\n`);
+  writeFileAtomic(
+    reportFile,
+    `${JSON.stringify(
+      {
+        schemaVersion: '1.0',
+        projectId: options.brief.id,
+        durationSec: options.durationSec,
+        style: options.brief.style,
+        visibilityPolicy: options.brief.visibilityPolicy ?? {
+          showSourceAttribution: false,
+          showTechnicalAnnotations: false,
+          showDebugOverlay: false,
+          showSubtitles: true,
+          showScientificLabels: true,
+          showEducationalCallouts: true,
+          showScaleDisclaimerWhenRequired: true,
+        },
+        sourcesCount: options.sourceLedger.sources.length,
+        humanApprovalStatus: options.productionState.approval.status,
+        autoUpload: false,
+      },
+      null,
+      2,
+    )}\n`,
+  );
 
   const metadata: ReadyToPublishMetadata = {
     schemaVersion: '1.0',
@@ -170,6 +250,11 @@ export function generatePublishPackage(options: {
       subtitlesSrt: path.relative(options.root, srtDest).replace(/\\/g, '/'),
       descriptionTxt: path.relative(options.root, descFile).replace(/\\/g, '/'),
       creditsMd: path.relative(options.root, creditsFile).replace(/\\/g, '/'),
+      sourceCreditsMd: path.relative(options.root, sourceCreditsFile).replace(/\\/g, '/'),
+      titlesJson: path.relative(options.root, titlesFile).replace(/\\/g, '/'),
+      hashtagsTxt: path.relative(options.root, hashtagsFile).replace(/\\/g, '/'),
+      productionReportJson: path.relative(options.root, reportFile).replace(/\\/g, '/'),
+      thumbnailWebp: hasThumb ? path.relative(options.root, thumbFile).replace(/\\/g, '/') : null,
       masterVideo: fs.existsSync(masterOut)
         ? path.relative(options.root, masterOut).replace(/\\/g, '/')
         : null,

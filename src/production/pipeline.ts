@@ -4,18 +4,23 @@ import path from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { VoManifestSchema } from '../../contracts/audio.schema.ts';
 import { BriefSchema, type Brief } from '../../contracts/brief.schema.ts';
+import type { ProductionMode } from '../../contracts/memory.schema.ts';
 import { MOTION_RUNTIME_VERSION } from '../../contracts/motion.schema.ts';
 import { AudioRegistrySchema, VisualRegistrySchema } from '../../contracts/registry.schema.ts';
+import { DEFAULT_PRODUCTION_VISIBILITY_POLICY } from '../../contracts/visibility.ts';
 import { generateVoManifest } from '../../scripts/audio/manifest.ts';
 import { createReviewBundleZip } from '../../scripts/qa/package-review-bundle.ts';
 import { resolveProjectAssets } from '../brief/asset-resolver.ts';
 import { buildStoryboard } from '../compiler/storyboard-builder.ts';
 import { compileTimeline } from '../compiler/timeline-compiler.ts';
+import { checkTopicDuplication, loadStudioMemory } from '../memory/studio-memory.ts';
+import { runUnifiedTenLevelQa, type ComprehensionQuestion } from '../qa/advanced-qa.ts';
 import {
   ClaimLedgerSchema,
   runSpaceExplainerQa,
   SourceLedgerSchema,
 } from '../qa/space-explainer-qa.ts';
+import type { UnifiedQaStatus } from '../qa/unified-qa.ts';
 import { extractMotionContacts } from '../visual/motions/contacts.ts';
 import {
   canSkipStage,
@@ -41,6 +46,9 @@ export interface ProductionStageOptions {
   concurrency?: number;
   previewScale?: number;
   runtimeVersion?: string;
+  mode?: ProductionMode;
+  previewOnly?: boolean;
+  durationRange?: { min: number; max: number };
 }
 
 export function resolveOutDir(root: string, projectId: string, outOverride?: string): string {
@@ -92,12 +100,35 @@ export function initProject(options: {
   projectDir: string;
   topic: string;
   title?: string;
-}): { projectDir: string; createdFiles: string[] } {
+  mode?: ProductionMode;
+  durationRange?: { min: number; max: number };
+}): {
+  projectDir: string;
+  createdFiles: string[];
+  projectId: string;
+  mode: ProductionMode;
+  duplicationWarning: { duplicate: boolean; exactTopic?: string; relatedTopics: string[] } | null;
+} {
   const root = options.root ?? process.cwd();
   const projectDir = path.resolve(root, options.projectDir);
   const projectId = path.basename(projectDir);
   const title = options.title ?? options.topic;
+  const mode: ProductionMode = options.mode ?? 'quality';
+  const durationRange = options.durationRange ?? { min: 45, max: 60 };
   fs.mkdirSync(projectDir, { recursive: true });
+
+  let duplicationWarning: { duplicate: boolean; exactTopic?: string; relatedTopics: string[] } | null = null;
+  if (fs.existsSync(path.join(root, 'memory', 'brand-memory.json'))) {
+    const memory = loadStudioMemory(root);
+    const dup = checkTopicDuplication(options.topic, memory.topicHistory);
+    if (dup.duplicate || dup.relatedMatches.length > 0) {
+      duplicationWarning = {
+        duplicate: dup.duplicate,
+        exactTopic: dup.exactMatch?.topic,
+        relatedTopics: dup.relatedMatches.map((m) => m.topic),
+      };
+    }
+  }
 
   const createdFiles: string[] = [];
   const ensureFile = (name: string, content: string) => {
@@ -168,17 +199,18 @@ export function initProject(options: {
     height: 1920,
     fps: 30,
     seed: 910,
-    style: 'cosmic-explainer-v1',
+    style: 'cosmic-motion-v1',
     timingSource: 'aligned-vo',
     captionMode: 'karaoke',
     showProgressBar: true,
     showTitleBanner: false,
+    visibilityPolicy: DEFAULT_PRODUCTION_VISIBILITY_POLICY,
     caption: {
       fontFamily: 'Segoe UI, Arial, sans-serif',
       fontSize: 54,
       color: '#FFF6E8',
-      highlight: '#F5A623',
-      outline: '#070B1E',
+      highlight: '#FFD42A',
+      outline: '#061821',
       outlineWidth: 8,
       lineSpacing: 1.24,
       maxLines: 2,
@@ -190,7 +222,7 @@ export function initProject(options: {
         chapterId: 'ch01_hook',
         narrativePurpose: `3-second curiosity hook introducing ${options.topic}`,
         background: 'deep-space',
-        character: 'cosmic-probe',
+        character: 'tomhung-cosmic-v1',
         motion: 'pulse-callout',
         expression: 'surprised',
         camera: 'push',
@@ -216,7 +248,7 @@ export function initProject(options: {
         chapterId: 'ch01_hook',
         narrativePurpose: 'Explain core physical mechanism',
         background: 'gravity-grid',
-        character: 'cosmic-probe',
+        character: 'tomhung-cosmic-v1',
         motion: 'orbit',
         expression: 'focused',
         camera: 'static',
@@ -241,7 +273,7 @@ export function initProject(options: {
         chapterId: 'ch02_payoff',
         narrativePurpose: 'Answer central question concisely',
         background: 'deep-space',
-        character: 'cosmic-probe',
+        character: 'tomhung-cosmic-v1',
         motion: 'orbit',
         expression: 'happy',
         camera: 'pull',
@@ -264,10 +296,41 @@ export function initProject(options: {
   });
 
   ensureFile('brief.json', `${JSON.stringify(briefTemplate, null, 2)}\n`);
+  ensureFile(
+    'comprehension-questions.json',
+    `${JSON.stringify(
+      [
+        {
+          id: 'cq_01_central',
+          question: options.topic,
+          expectedTakeaway: 'Replace with clear takeaway proved visually in the payoff shot.',
+          shotId: 's01_hook',
+          verifiedByChannel: 'multi-channel',
+        },
+      ],
+      null,
+      2,
+    )}\n`,
+  );
   const state = loadOrCreateProductionState(projectDir, projectId);
+  state.topic = options.topic;
+  state.mode = mode;
+  state.targetDurationSec = durationRange;
+  state.pendingStages = [
+    'validate',
+    'asset-plan',
+    'speech',
+    'compile',
+    'mix',
+    'qa',
+    'preview',
+    'contact-sheet',
+    'publish-package',
+  ];
+  state.runtimeLock = { version: MOTION_RUNTIME_VERSION };
   saveProductionState(projectDir, state);
   createdFiles.push(toRel(root, path.join(projectDir, 'production-state.json')));
-  return { projectDir, createdFiles };
+  return { projectDir, createdFiles, projectId, mode, duplicationWarning };
 }
 
 export function validateProject(options: ProductionStageOptions) {
@@ -465,13 +528,17 @@ export function compileAndMixProject(options: ProductionStageOptions) {
 
   const tCompile0 = performance.now();
   const storyboard = buildStoryboard(brief, voManifest);
-  writeFileAtomic(storyboardPath, `${JSON.stringify(storyboard, null, 2)}\n`);
+  const storyboardJson = `${JSON.stringify(storyboard, null, 2)}\n`;
+  writeFileAtomic(storyboardPath, storyboardJson);
+  writeFileAtomic(path.join(outDir, 'storyboard.json'), storyboardJson);
   const timeline = compileTimeline(storyboard, {
     contactExtractor: extractMotionContacts,
     visualRegistry,
     audioRegistry,
   });
-  writeFileAtomic(timelinePath, `${JSON.stringify(timeline, null, 2)}\n`);
+  const timelineJson = `${JSON.stringify(timeline, null, 2)}\n`;
+  writeFileAtomic(timelinePath, timelineJson);
+  writeFileAtomic(path.join(outDir, 'timeline.json'), timelineJson);
   const compileTimeMs = Number((performance.now() - tCompile0).toFixed(2));
   recordStageCompletion(state, 'compile', {
     inputHash,
@@ -481,21 +548,29 @@ export function compileAndMixProject(options: ProductionStageOptions) {
   });
 
   const tMix0 = performance.now();
-  const mixRaw = execFileSync(
+  const repeatMixWav = path.join(outDir, 'master-repeat.wav');
+  execFileSync(
     process.execPath,
-    [
-      path.join(root, 'scripts/audio/mix-cinematic.ts'),
-      timelinePath,
-      audioMasterWav,
-      '--aac',
-      audioMasterM4a,
-      '--stems',
-      path.join(outDir, 'stems'),
-      '--subtitles',
-      path.join(outDir, 'subtitles'),
-    ],
-    { encoding: 'utf8' },
+    [path.join(root, 'scripts/audio/mix-cinematic.ts'), timelinePath, repeatMixWav],
+    { encoding: 'utf8', windowsHide: true },
   );
+  const mixArgs = [
+    path.join(root, 'scripts/audio/mix-cinematic.ts'),
+    timelinePath,
+    audioMasterWav,
+    '--aac',
+    audioMasterM4a,
+    '--stems',
+    path.join(outDir, 'stems'),
+    '--subtitles',
+    path.join(outDir, 'subtitles'),
+    '--repeat-mix',
+    repeatMixWav,
+  ];
+  if (fs.existsSync(voManifestPath)) {
+    mixArgs.push('--manifest', voManifestPath);
+  }
+  const mixRaw = execFileSync(process.execPath, mixArgs, { encoding: 'utf8', windowsHide: true });
   const mixWallMs = Math.round(performance.now() - tMix0);
   writeFileAtomic(mixReportPath, mixRaw);
   writeFileAtomic(
@@ -509,6 +584,7 @@ export function compileAndMixProject(options: ProductionStageOptions) {
     outputs: [
       toRel(root, audioMasterWav),
       toRel(root, audioMasterM4a),
+      toRel(root, repeatMixWav),
       toRel(root, mixReportPath),
       toRel(root, propsPath),
       toRel(root, srtPath),
@@ -725,6 +801,7 @@ export function buildProjectPublishPackage(options: ProductionStageOptions) {
 export async function runFullProduction(options: ProductionStageOptions) {
   const root = options.root ?? process.cwd();
   const projectDir = path.resolve(root, options.projectDir);
+  const mode: ProductionMode = options.mode ?? 'quality';
   const tAll0 = performance.now();
 
   const valRes = validateProject(options);
@@ -740,9 +817,88 @@ export async function runFullProduction(options: ProductionStageOptions) {
   const prevRes = renderProjectPreview(options);
   const pubRes = buildProjectPublishPackage(options);
 
-  const state = loadOrCreateProductionState(projectDir, valRes.brief.id);
+  const outDir = resolveOutDir(root, valRes.brief.id, options.outDir);
   const voManifest = VoManifestSchema.parse(readJson(path.join(projectDir, 'vo.manifest.json')));
   const timeline = readJson(path.join(projectDir, 'timeline.json')) as ReturnType<typeof compileTimeline>;
+
+  if (valRes.brief.style === 'cosmic-motion-v1' || timeline.motionTimeline) {
+    const timelinePath = path.join(projectDir, 'timeline.json');
+    const advChromeOut = path.join(outDir, 'rendered-visual-qa.json');
+    let renderedVisualQa: { status: UnifiedQaStatus; details: string[] };
+    let renderedEvidence = null;
+    if (mode === 'fast') {
+      renderedVisualQa = {
+        status: 'PASS_WITH_WARNINGS',
+        details: ['Fast preview mode skipped headless Chrome multi-viewport inspection.'],
+      };
+    } else {
+      try {
+        execFileSync(
+          process.execPath,
+          [
+            path.join(root, 'scripts/qa/run-advanced-visual-qa.mjs'),
+            timelinePath,
+            advChromeOut,
+            '--step-frames=3',
+            '--no-fail-exit',
+          ],
+          { encoding: 'utf8', windowsHide: true },
+        );
+        const chromeJson = JSON.parse(fs.readFileSync(advChromeOut, 'utf8'));
+        renderedVisualQa = {
+          status: chromeJson.passed ? 'PASS' : 'FAIL',
+          details: chromeJson.passed
+            ? [
+                `Chrome L2/L3 QA PASS across 540x960 (${chromeJson.viewports.preview540.samplingCoveragePct}% coverage) & 720x1280 (${chromeJson.viewports.preview720.samplingCoveragePct}% coverage).`,
+              ]
+            : [`Chrome QA FAIL: ${(chromeJson.errorCodes ?? []).join(', ')}`],
+        };
+        renderedEvidence = chromeJson.viewports?.preview540 ?? null;
+      } catch (err) {
+        renderedVisualQa = {
+          status: 'FAIL',
+          details: [err instanceof Error ? err.message : String(err)],
+        };
+      }
+    }
+
+    const questionsPath = path.join(projectDir, 'comprehension-questions.json');
+    const comprehensionQuestions: ComprehensionQuestion[] | undefined = fs.existsSync(questionsPath)
+      ? (() => {
+          const parsedQ = readJson(questionsPath);
+          return Array.isArray(parsedQ) ? parsedQ : (parsedQ as { questions?: ComprehensionQuestion[] }).questions;
+        })()
+      : undefined;
+
+    const unifiedQa = await runUnifiedTenLevelQa({
+      brief: valRes.brief,
+      storyboard: buildStoryboard(valRes.brief, voManifest),
+      timeline,
+      visualRegistry: valRes.visualRegistry,
+      audioRegistry: valRes.audioRegistry,
+      sourceLedger: valRes.sourceLedger,
+      claimLedger: valRes.claimLedger,
+      voManifest,
+      renderedVisualQa,
+      renderedEvidence,
+      audioMasterPath: path.join(root, 'public/audio', valRes.brief.id, 'master.wav'),
+      audioStemsDir: path.join(outDir, 'stems'),
+      repeatMixPath: path.join(outDir, 'master-repeat.wav'),
+      comprehensionQuestions,
+      requireHumanApproval: true,
+    });
+    writeFileAtomic(path.join(outDir, 'unified-qa-report.json'), `${JSON.stringify(unifiedQa, null, 2)}\n`);
+    writeFileAtomic(
+      path.join(outDir, 'semantic-visual-qa.json'),
+      `${JSON.stringify(unifiedQa.semanticVisual, null, 2)}\n`,
+    );
+    writeFileAtomic(path.join(outDir, 'audio-qa-report.json'), `${JSON.stringify(unifiedQa.level6, null, 2)}\n`);
+  }
+
+  const state = loadOrCreateProductionState(projectDir, valRes.brief.id);
+  state.mode = mode;
+  state.pendingStages = options.previewOnly ? ['human-approval'] : state.pendingStages;
+  saveProductionState(projectDir, state);
   const previewSec = Number((prevRes.previewWallMs / 1000).toFixed(2));
   const benchmark = {
     schemaVersion: '2.0',

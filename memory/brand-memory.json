@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1.0",
+  "brand": "TomHưng",
+  "seriesName": "TomHưng — Khám phá Vũ trụ",
+  "hostCharacter": {
+    "id": "tomhung-cosmic-v1",
+    "status": "candidate",
+    "visualConstraints": [
+      "Asymmetric rounded white body silhouette (#FFFFFF) with crisp charcoal outline (#101219)",
+      "Minimalist hand-drawn black 'T' emblem on front and three-quarter views only",
+      "Gold two-peak crown (#FFD42A) tilted with gradient highlight",
+      "Compact black-sleeved limbs and floating cyan aura/drop shadow"
+    ],
+    "forbiddenDesignMutations": [
+      "Never add eyes, mouth, pupils, eyebrows, or hair to tomhung-cosmic-v1",
+      "Never replace the two-peak gold crown or remove the black T emblem",
+      "Never stretch silhouette asymmetrically outside squash-and-stretch bounds",
+      "Never upgrade status from candidate to locked without explicit user approval"
+    ]
+  },
+  "voiceLock": {
+    "narratorVoiceId": "narrator-vi-explainer",
+    "hostVoiceId": "voice-tomhung",
+    "ttsEngine": "VieNeu-TTS V3 Turbo (local .venv-audio)",
+    "status": "candidate"
+  },
+  "permanentRules": [
+    "Video TomHưng phải có hình ảnh sạch, chuyên nghiệp. Không hiển thị nguồn tham khảo, chú thích kỹ thuật hoặc debug text trực tiếp trên video theo mặc định. Nguồn khoa học được lưu trong metadata và publishing package.",
+    "Never lock brand, character silhouette, voice identity, or render 1080p master without explicit HUMAN_REVIEW approval.",
+    "Always preserve legacy styles (Stickman, Flat Cartoon, Paper Cutout, HD-2D) without regression."
+  ],
+  "canonicalRefs": [
+    "docs/CHARACTER_BIBLE_TOMHUNG_COSMIC.md",
+    "docs/CREATIVE_DIRECTION_BIBLE.md",
+    "docs/VISUAL_COMPOSITION_BIBLE.md",
+    "docs/SPACE_EXPLAINER_BIBLE.md",
+    "docs/references/tomhung-cosmic/tomhung-logo-original.webp",
+    "docs/references/tomhung-cosmic/tomhung-cosmic-design-sheet.jpg"
+  ]
+}

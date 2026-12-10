@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0",
+  "brand": "TomHưng",
+  "niche": "kiến thức vũ trụ",
+  "language": "vi",
+  "format": "youtube-shorts-9x16",
+  "targetDurationSec": {
+    "min": 20,
+    "max": 60,
+    "defaultMin": 45,
+    "defaultMax": 60
+  },
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "previewScale": 0.5,
+  "style": "cosmic-motion-v1",
+  "hostCharacterId": "tomhung-cosmic-v1",
+  "narratorVoiceId": "narrator-vi-explainer",
+  "hostVoiceId": "voice-tomhung",
+  "ttsNote": "Local VieNeu-TTS V3 Turbo candidate preset in .venv-audio; pending formal user voice lock.",
+  "runtimeVersion": "cosmic-motion-1.2.0",
+  "defaultMode": "quality",
+  "visibilityPolicy": {
+    "showSourceAttribution": false,
+    "showTechnicalAnnotations": false,
+    "showDebugOverlay": false,
+    "showSubtitles": true,
+    "showScientificLabels": true,
+    "showEducationalCallouts": true,
+    "showScaleDisclaimerWhenRequired": true
+  },
+  "commercialLicenseRequired": true,
+  "paidApiDefaultAllowed": false,
+  "autoPublishDefaultAllowed": false,
+  "masterRenderRequiresApproval": true,
+  "approvedAssets": {
+    "visualPrimitivesVersion": "cosmic-motion-1.2.0",
+    "audioBedRecommended": "cosmic-curiosity-bed",
+    "ambienceRecommended": "deep-space-bed"
+  }
+}

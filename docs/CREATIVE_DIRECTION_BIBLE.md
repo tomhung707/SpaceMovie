@@ -44,3 +44,25 @@ Every visual beat must answer four creative questions before rendering:
 ## 3. Shape Language & Host Integration
 - **TomHưng (`tomhung-cosmic-v1`)** embodies playful curiosity: soft asymmetric `#FFFFFF` curve + crisp `#101219` ink + minimalist `T` + radiant two-peak gold crown (`#FFD42A`).
 - TomHưng is a **scene actor**, not a corner sticker: he enters from the cosmos, inspects probes/planets, holds scaled props (Earth marble), points the camera toward evidence, reacts visibly when light vanishes or scale dwarfs him, and clears center stage whenever an immersive full-screen simulation needs 100% of the canvas.
+
+
+---
+
+## 4. Clean Visual Standard & 3-Level Typography Hierarchy (Phase 11A Permanent Rule)
+
+> **User Rule:** "Video TomHưng phải có hình ảnh sạch, chuyên nghiệp. Không hiển thị nguồn tham khảo, chú thích kỹ thuật hoặc debug text trực tiếp trên video theo mặc định. Nguồn khoa học được lưu trong metadata và publishing package."
+
+- **Default Visibility Policy (`contracts/visibility.ts`):**
+  - `showSourceAttribution: false`
+  - `showTechnicalAnnotations: false`
+  - `showDebugOverlay: false`
+  - `showSubtitles: true`
+  - `showScientificLabels: true`
+  - `showEducationalCallouts: true`
+  - `showScaleDisclaimerWhenRequired: true`
+- **Exceptions:** Attribution required by asset license (`licenseAttributionRequired: true`) must still comply or select an attribution-free commercial asset. Style Explorer & QA views may enable `sourceAttribution`, `technicalAnnotations`, and `debugOverlay` toggles during engineering inspection.
+- **Typography Hierarchy:**
+  1. **Level 1 — Primary:** Hook question, core data-value/metric, and key educational discovery callout.
+  2. **Level 2 — Supporting:** Essential planet/diagram names, measurement units, and viewer-necessary scale disclaimers (`"Không theo tỉ lệ thật"`).
+  3. **Level 3 — Subtitle:** Forced-aligned spoken captions inside mobile-safe margins.
+- **Keep Sources Off-Frame:** Route all scientific agency credits (`NASA`, `ESA`, `NOAA`, `NSIDC`, `LIGO`) to `source-ledger.json`, `claim-ledger.json`, `publish-package/description.txt`, and `publish-package/source-credits.md`.

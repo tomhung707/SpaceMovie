@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { z } from 'zod';
+import { ProductionModeSchema } from '../../contracts/memory.schema.ts';
 
 export const ProductionStageNameSchema = z.enum([
   'validate',
@@ -54,11 +55,29 @@ export const ProductionApprovalSchema = z.object({
 export const ProductionStateSchema = z.object({
   schemaVersion: z.literal('1.0'),
   projectId: z.string().min(1),
+  topic: z.string().min(1).optional(),
+  mode: ProductionModeSchema.optional(),
+  targetDurationSec: z
+    .object({
+      min: z.number().int().positive(),
+      max: z.number().int().positive(),
+    })
+    .optional(),
   status: BatchItemStatusSchema,
   updatedAt: z.string().min(1),
   heartbeatAt: z.string().min(1),
   lastError: z.string().nullable(),
   stages: z.record(z.string(), StageCheckpointSchema),
+  pendingStages: z.array(z.string()).optional(),
+  failedStages: z.array(z.string()).optional(),
+  runtimeLock: z
+    .object({
+      sha: z.string().optional(),
+      version: z.string().min(1),
+    })
+    .optional(),
+  cacheMetadata: z.record(z.string(), z.unknown()).optional(),
+  tokenTelemetry: z.record(z.string(), z.unknown()).optional(),
   approval: ProductionApprovalSchema,
 });
 export type ProductionState = z.infer<typeof ProductionStateSchema>;
@@ -67,7 +86,25 @@ export function writeFileAtomic(targetPath: string, content: string): void {
   fs.mkdirSync(path.dirname(targetPath), { recursive: true });
   const tmpPath = `${targetPath}.${crypto.randomBytes(5).toString('hex')}.tmp`;
   fs.writeFileSync(tmpPath, content, 'utf8');
-  fs.renameSync(tmpPath, targetPath);
+  let lastErr: unknown;
+  for (let attempt = 0; attempt < 6; attempt++) {
+    try {
+      fs.renameSync(tmpPath, targetPath);
+      return;
+    } catch (err) {
+      lastErr = err;
+      const code = (err as NodeJS.ErrnoException)?.code;
+      if (code !== 'EPERM' && code !== 'EBUSY' && code !== 'EACCES') break;
+      const waitBuf = new Int32Array(new SharedArrayBuffer(4));
+      Atomics.wait(waitBuf, 0, 0, 15 * (attempt + 1));
+    }
+  }
+  try {
+    fs.rmSync(tmpPath, { force: true });
+  } catch {
+    // Ignore cleanup error before rethrowing original rename failure.
+  }
+  throw lastErr;
 }
 
 export function stableHash(value: unknown): string {
@@ -163,4 +200,34 @@ export function recordStageCompletion(
     cacheStatus: data.cacheStatus,
     outputs: data.outputs,
   };
+  if (state.pendingStages) {
+    state.pendingStages = state.pendingStages.filter((s) => s !== stage);
+  }
+  if (state.failedStages) {
+    state.failedStages = state.failedStages.filter((s) => s !== stage);
+  }
+}
+
+export function recordStageFailure(
+  state: ProductionState,
+  stage: ProductionStageName,
+  errorMessage: string,
+  inputHash = 'error',
+): void {
+  const prev = state.stages[stage];
+  state.stages[stage] = {
+    status: 'failed',
+    inputHash: prev?.inputHash ?? inputHash,
+    completedAt: prev?.completedAt ?? null,
+    wallMs: prev?.wallMs ?? 0,
+    cacheStatus: prev?.cacheStatus ?? 'miss',
+    outputs: prev?.outputs ?? [],
+    error: errorMessage,
+  };
+  state.lastError = errorMessage;
+  state.status = 'failed';
+  const failed = new Set(state.failedStages ?? []);
+  failed.add(stage);
+  state.failedStages = Array.from(failed);
+  state.updatedAt = new Date().toISOString();
 }

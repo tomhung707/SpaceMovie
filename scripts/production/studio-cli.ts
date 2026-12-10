@@ -1,10 +1,17 @@
+import fs from 'node:fs';
 import path from 'node:path';
+import { ProductionModeSchema, type ProductionMode } from '../../contracts/memory.schema.ts';
 import {
   enqueueProject,
   loadOrCreateQueue,
   processBatchQueue,
 } from '../../src/production/batch-queue.ts';
-import type { BatchItemStatus } from '../../src/production/checkpoint.ts';
+import {
+  loadOrCreateProductionState,
+  productionStatePath,
+  type BatchItemStatus,
+} from '../../src/production/checkpoint.ts';
+import { checkTopicDuplication, loadStudioMemory } from '../../src/memory/studio-memory.ts';
 import {
   approveProjectPreview,
   buildProjectPublishPackage,
@@ -32,22 +39,214 @@ function positionalArgs(): string[] {
   return process.argv.slice(2).filter((a) => !a.startsWith('--'));
 }
 
+function slugifyTopic(topic: string): string {
+  const ascii = topic
+    .replace(/đ/g, 'd')
+    .replace(/Đ/g, 'D')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 40)
+    .replace(/-+$/g, '');
+  return `cosmic-${ascii || 'topic'}`;
+}
+
+function parseDurationRange(raw: string | undefined): { min: number; max: number } | undefined {
+  if (!raw) return undefined;
+  const parts = raw.split('-').map((s) => Number(s.trim()));
+  if (parts.length === 2 && Number.isFinite(parts[0]) && Number.isFinite(parts[1]) && parts[0] > 0 && parts[1] >= parts[0]) {
+    return { min: Math.round(parts[0]), max: Math.round(parts[1]) };
+  }
+  const single = Number(raw.trim());
+  if (Number.isFinite(single) && single > 0) {
+    return { min: Math.max(15, Math.round(single - 5)), max: Math.round(single + 5) };
+  }
+  return undefined;
+}
+
 async function main() {
   const root = process.cwd();
   const [cmd, arg1, arg2] = positionalArgs();
   const force = hasFlag('--force');
+  const resumeFlag = hasFlag('--resume');
+  const dryRun = hasFlag('--dry-run');
+  const initOnly = hasFlag('--init-only');
+  const previewOnly = hasFlag('--preview-only');
+  const statusFlag = hasFlag('--status');
+  const topicFlag = getFlag('--topic=');
+  const projectFlag = getFlag('--project=');
+  const modeRaw = getFlag('--mode=') ?? 'quality';
+  const mode: ProductionMode = ProductionModeSchema.parse(modeRaw);
+  const durationRange = parseDurationRange(getFlag('--duration='));
   const outDir = getFlag('--out=');
   const concurrency = Number(getFlag('--concurrency=') ?? '1');
   const scaleRaw = getFlag('--scale=');
-  const previewScale = scaleRaw ? Number(scaleRaw) : undefined;
+  const previewScale = scaleRaw ? Number(scaleRaw) : mode === 'premium' ? 0.67 : 0.5;
+
+  // Standalone flag-driven invocations (no positional subcommand)
+  if (!cmd && (topicFlag || projectFlag || statusFlag || dryRun || initOnly || previewOnly)) {
+    const resolvedProjectDir =
+      projectFlag ?? (topicFlag ? path.posix.join('projects', slugifyTopic(topicFlag)) : undefined);
+    if (!resolvedProjectDir) {
+      throw new Error('Standalone CLI requires --project=<dir> or --topic="<topic>".');
+    }
+
+    if (statusFlag) {
+      const absProjectDir = path.resolve(root, resolvedProjectDir);
+      const stateFile = productionStatePath(absProjectDir);
+      if (!fs.existsSync(stateFile)) {
+        console.log(
+          JSON.stringify(
+            {
+              projectDir: resolvedProjectDir,
+              initialized: false,
+              status: 'not-initialized',
+              completedStages: [],
+              pendingStages: ['validate', 'asset-plan', 'speech', 'compile', 'mix', 'qa', 'preview', 'contact-sheet', 'publish-package'],
+              failedStages: [],
+              approvalStatus: 'pending',
+            },
+            null,
+            2,
+          ),
+        );
+        return;
+      }
+      const state = loadOrCreateProductionState(absProjectDir, path.basename(absProjectDir));
+      const completedStages = Object.entries(state.stages)
+        .filter(([, rec]) => rec.status === 'completed')
+        .map(([name]) => name);
+      const failedStages = Object.entries(state.stages)
+        .filter(([, rec]) => rec.status === 'failed')
+        .map(([name]) => name);
+      console.log(
+        JSON.stringify(
+          {
+            projectDir: resolvedProjectDir,
+            initialized: true,
+            projectId: state.projectId,
+            topic: state.topic ?? null,
+            mode: state.mode ?? null,
+            status: state.status,
+            approvalStatus: state.approval.status,
+            completedStages,
+            pendingStages: state.pendingStages ?? [],
+            failedStages: Array.from(new Set([...(state.failedStages ?? []), ...failedStages])),
+            runtimeLock: state.runtimeLock ?? null,
+            lastError: state.lastError,
+            updatedAt: state.updatedAt,
+          },
+          null,
+          2,
+        ),
+      );
+      return;
+    }
+
+    if (dryRun) {
+      const absProjectDir = path.resolve(root, resolvedProjectDir);
+      const hasMemory = fs.existsSync(path.join(root, 'memory', 'brand-memory.json'));
+      const dupCheck =
+        hasMemory && topicFlag
+          ? checkTopicDuplication(topicFlag, loadStudioMemory(root).topicHistory)
+          : { duplicate: false, exactMatch: undefined, relatedMatches: [] };
+      const existingBrief = fs.existsSync(path.join(absProjectDir, 'brief.json'));
+      console.log(
+        JSON.stringify(
+          {
+            dryRun: true,
+            projectDir: resolvedProjectDir,
+            topic: topicFlag ?? null,
+            mode,
+            durationRange: durationRange ?? { min: 45, max: 60 },
+            previewScale,
+            existingProject: existingBrief,
+            duplicationWarning:
+              dupCheck.duplicate || dupCheck.relatedMatches.length > 0
+                ? {
+                    duplicate: dupCheck.duplicate,
+                    exactTopic: dupCheck.exactMatch?.topic ?? null,
+                    relatedTopics: dupCheck.relatedMatches.map((m) => m.topic),
+                  }
+                : null,
+            plannedStages: [
+              'P01:init-only',
+              'P02:research(source-ledger,claim-ledger)',
+              'P03:script(script.md,comprehension-questions)',
+              'P04:storyboard(brief.json)',
+              'P05:validate+asset-plan',
+              'P06:speech(VieNeu-TTS+alignment)',
+              'P07:compile+mix',
+              'P08:qa+preview+publish-package',
+              'GATE:HUMAN_REVIEW_PENDING(no-1080p-master)',
+            ],
+            masterRenderAllowed: false,
+          },
+          null,
+          2,
+        ),
+      );
+      return;
+    }
+
+    if (initOnly) {
+      const topic = topicFlag ?? 'Chủ đề khoa học vũ trụ mới';
+      const title = getFlag('--title=');
+      const res = initProject({ root, projectDir: resolvedProjectDir, topic, title, mode, durationRange });
+      console.log(
+        JSON.stringify(
+          {
+            ...res,
+            nextStepWarning:
+              'Skeleton initialized only (P01). Author creative research, script.md, source-ledger.json, claim-ledger.json, comprehension-questions.json, and brief.json (P02-P04) before running --preview-only.',
+          },
+          null,
+          2,
+        ),
+      );
+      return;
+    }
+
+    if (previewOnly || topicFlag) {
+      if (topicFlag && !fs.existsSync(path.resolve(root, resolvedProjectDir, 'brief.json'))) {
+        initProject({ root, projectDir: resolvedProjectDir, topic: topicFlag, mode, durationRange });
+      }
+      const res = await runFullProduction({
+        root,
+        projectDir: resolvedProjectDir,
+        outDir,
+        force: force ? true : !resumeFlag,
+        concurrency,
+        previewScale,
+        mode,
+        previewOnly: true,
+        durationRange,
+      });
+      console.log(
+        JSON.stringify(
+          {
+            mode,
+            previewOnly: true,
+            humanApprovalStatus: res.state.approval.status,
+            masterRenderSkipped: true,
+            benchmark: res.benchmark,
+          },
+          null,
+          2,
+        ),
+      );
+      return;
+    }
+  }
 
   switch (cmd) {
     case 'init': {
-      const projectDir = arg1 ?? getFlag('--project=');
       const topic = getFlag('--topic=') ?? 'Chủ đề khoa học vũ trụ mới';
+      const projectDir = arg1 ?? getFlag('--project=') ?? path.posix.join('projects', slugifyTopic(topic));
       const title = getFlag('--title=');
-      if (!projectDir) throw new Error('Usage: studio-cli init <projectDir> --topic="..."');
-      console.log(JSON.stringify(initProject({ root, projectDir, topic, title }), null, 2));
+      console.log(JSON.stringify(initProject({ root, projectDir, topic, title, mode, durationRange }), null, 2));
       return;
     }
     case 'validate': {
@@ -88,13 +287,25 @@ async function main() {
     case 'run': {
       const projectDir = arg1 ?? getFlag('--project=');
       if (!projectDir) throw new Error('Usage: studio-cli run <projectDir>');
-      console.log(JSON.stringify(await runFullProduction({ root, projectDir, outDir, force: true, concurrency, previewScale }), null, 2));
+      console.log(
+        JSON.stringify(
+          await runFullProduction({ root, projectDir, outDir, force: true, concurrency, previewScale, mode, previewOnly, durationRange }),
+          null,
+          2,
+        ),
+      );
       return;
     }
     case 'resume': {
       const projectDir = arg1 ?? getFlag('--project=');
       if (!projectDir) throw new Error('Usage: studio-cli resume <projectDir>');
-      console.log(JSON.stringify(await runFullProduction({ root, projectDir, outDir, force: false, concurrency, previewScale }), null, 2));
+      console.log(
+        JSON.stringify(
+          await runFullProduction({ root, projectDir, outDir, force: false, concurrency, previewScale, mode, previewOnly, durationRange }),
+          null,
+          2,
+        ),
+      );
       return;
     }
     case 'approve': {
