@@ -144,7 +144,7 @@ function buildContinuousSpans(
   const flush = () => {
     if (!activeId) return;
     const defaultVol = rhythmicUnderscore
-      ? (track === 'ambience' ? 0.025 : 0.055)
+      ? (track === 'ambience' ? 0.016 : 0.038)
       : (track === 'ambience' ? 0.35 : 0.42);
     spans.push({
       id: `${track}-${spans.length + 1}-${activeId}`,
