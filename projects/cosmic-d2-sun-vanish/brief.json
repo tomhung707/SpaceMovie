@@ -1,0 +1,1058 @@
+{
+  "schemaVersion": "2.0",
+  "id": "cosmic-d2-sun-vanish",
+  "title": "Nếu Mặt Trời biến mất ngay bây giờ? — TomHưng Giải Thích Trực Quan",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "seed": 1201,
+  "style": "cosmic-motion-v1",
+  "timingSource": "aligned-vo",
+  "captionMode": "karaoke",
+  "showProgressBar": true,
+  "showTitleBanner": false,
+  "caption": {
+    "fontFamily": "Segoe UI, Arial, sans-serif",
+    "fontSize": 52,
+    "color": "#FFF6E8",
+    "highlight": "#FFD42A",
+    "outline": "#061821",
+    "outlineWidth": 8,
+    "lineSpacing": 1.24,
+    "maxLines": 2,
+    "safeZone": "mobile-9x16"
+  },
+  "motionTimeline": {
+    "runtimeVersion": "cosmic-motion-1.2.0",
+    "visualExplanationPlan": {
+      "schemaVersion": "1.0",
+      "briefId": "cosmic-d2-sun-vanish",
+      "centralQuestion": "Nếu Mặt Trời đột ngột biến mất ngay bây giờ, Trái Đất sẽ trải qua chuỗi sự kiện gì?",
+      "beats": [
+        {
+          "beatId": "d2_b1_hook",
+          "shotId": "s01_hook",
+          "narration": "Trong một thí nghiệm tưởng tượng, giả sử Mặt Trời đột ngột biến mất ngay bây giờ. Bầu trời Trái Đất vẫn chưa tối sầm ngay lập tức.",
+          "scientificClaim": "Mặt Trời biến mất tức thời chỉ là giả định tưởng tượng; bầu trời Trái Đất không tối ngay trong 8 phút 20 giây đầu.",
+          "viewerQuestion": "Vì sao Mặt Trời tắt mà Trái Đất vẫn còn nắng?",
+          "visualEvidence": "Mặt Trời co tắt thành vòng bóng mờ trong khi Trái Đất vẫn sáng rực.",
+          "subject": "earth",
+          "subjectAction": "Mặt Trời mờ tắt còn Trái Đất vẫn giữ ánh sáng.",
+          "hostAction": "TomHưng xuất hiện bên góc trái chỉ về Trái Đất vẫn sáng.",
+          "hostPresence": "secondary",
+          "cameraIntent": "Khung lập cảnh rõ hai thiên thể và trạng thái ánh sáng đối nghịch.",
+          "compositionFamily": "character-led-opening",
+          "transitionMotivation": "Tia nắng cuối cùng bắt đầu hành trình 8 phút 20 giây.",
+          "expectedViewerTakeaway": "Mặt Trời biến mất là giả định mô phỏng và Trái Đất chưa tối ngay.",
+          "sourceReference": "NASA Sun Fact Sheet (https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html)",
+          "requiredVisualKinds": ["sun", "earth"]
+        },
+        {
+          "beatId": "d2_b2_light_delay",
+          "shotId": "s02_light_journey",
+          "narration": "Từ khoảng cách trung bình 149,6 triệu km, ánh nắng cần khoảng 8 phút 20 giây mới tới được Trái Đất.",
+          "scientificClaim": "Khoảng cách trung bình 1 AU ≈ 149,6 triệu km khiến ánh sáng mất ~8 phút 20 giây mới tới Trái Đất.",
+          "viewerQuestion": "Tia nắng cuối cùng mất chính xác bao lâu để đi hết quãng đường 1 AU?",
+          "visualEvidence": "Dòng photon rời vị trí Mặt Trời tiến tới Trái Đất cùng đồng hồ 08:20.",
+          "subject": "photons",
+          "subjectAction": "Dòng hạt photon chạy dần tới Trái Đất khớp đồng hồ 08:20.",
+          "hostAction": "TomHưng cầm que chỉ thuyết minh hướng bay của tia nắng cuối.",
+          "hostPresence": "secondary",
+          "cameraIntent": "Đẩy nhẹ theo dòng ánh sáng chạm Trái Đất.",
+          "compositionFamily": "journey-follow-path",
+          "transitionMotivation": "Khi photon đang chạy, lực hấp dẫn cũng truyền đi ở chính tốc độ này.",
+          "expectedViewerTakeaway": "Ánh sáng mất trung bình khoảng 8 phút 20 giây cho quãng đường 149,6 triệu km.",
+          "sourceReference": "NASA Earth Fact Sheet / 1 AU Light Travel Time",
+          "requiredVisualKinds": ["photon-stream", "earth"]
+        },
+        {
+          "beatId": "d2_b3_gravity_wave",
+          "shotId": "s03_gravity_wave",
+          "narration": "Ngay cả thay đổi của trường hấp dẫn cũng không truyền đi tức thời, mà lan tỏa với vận tốc bằng đúng tốc độ ánh sáng.",
+          "scientificClaim": "Thay đổi của trường hấp dẫn truyền đi với tốc độ ánh sáng c (theo thuyết tương đối rộng và quan sát LIGO).",
+          "viewerQuestion": "Lực hấp dẫn có mất ngay lập tức không, hay cũng có độ trễ giống ánh sáng?",
+          "visualEvidence": "Mặt sóng hấp dẫn lan tỏa ở tốc độ c qua lưới không-thời gian tới Trái Đất.",
+          "subject": "gravity-wave",
+          "subjectAction": "Các vòng sóng hấp dẫn lan rộng dần chạm tới Trái Đất trên lưới hấp dẫn.",
+          "hostAction": "TomHưng rời khung hình để nhường toàn màn hình cho sơ đồ sóng hấp dẫn.",
+          "hostPresence": "offscreen",
+          "cameraIntent": "Toàn cảnh 9:16 mở rộng vòng sóng từ tâm ra tới Trái Đất.",
+          "compositionFamily": "fullscreen-science-viz",
+          "transitionMotivation": "Ngay khi sóng chạm tới mốc 8:20, quỹ đạo tròn biến mất.",
+          "expectedViewerTakeaway": "Biến thiên hấp dẫn lan truyền với tốc độ ánh sáng c, không tức thời.",
+          "sourceReference": "LIGO Scientific Collaboration (https://www.ligo.caltech.edu/page/what-are-gw)",
+          "requiredVisualKinds": ["gravity-wave-ring", "gravity-grid", "earth"]
+        },
+        {
+          "beatId": "d2_b4_tangent",
+          "shotId": "s04_tangent_escape",
+          "narration": "Sau 8 phút 20 giây, Trái Đất lao thẳng theo đường tiếp tuyến gần 30 km/s, còn Mặt Trăng cũng tối sầm vì hết ánh nắng phản xạ.",
+          "scientificClaim": "Khi lực hướng tâm biến mất, Trái Đất bay theo tiếp tuyến ~29,78 km/s; Mặt Trăng tối vì không còn ánh nắng phản xạ.",
+          "viewerQuestion": "Trái Đất sẽ văng đi theo hướng nào và Mặt Trăng biến đi đâu?",
+          "visualEvidence": "Quỹ đạo cũ đứt đoạn, mũi tên tiếp tuyến ~29,78 km/s phóng thẳng kèm Mặt Trăng tối dần.",
+          "subject": "tangent-vec",
+          "subjectAction": "Mũi tên tiếp tuyến chỉ hướng bay thẳng của Trái Đất trong khi Mặt Trăng tối dần.",
+          "hostAction": "TomHưng thu gọn góc dưới trái quan sát sự kiện thoát quỹ đạo.",
+          "hostPresence": "secondary",
+          "cameraIntent": "Bắt trọn quỹ đạo tròn cũ, mũi tên tiếp tuyến và Mặt Trăng tắt nắng.",
+          "compositionFamily": "top-down-diagram",
+          "transitionMotivation": "Ngoài vũ trụ lạnh giá, bề mặt đại dương trên Trái Đất bắt đầu đóng băng.",
+          "expectedViewerTakeaway": "Trái Đất rời quỹ đạo theo tiếp tuyến; Mặt Trăng không biến mất mà chỉ tắt sáng.",
+          "sourceReference": "NASA Earth & Moon Fact Sheets",
+          "requiredVisualKinds": ["orbit-ring", "tangent-arrow", "earth", "moon"]
+        },
+        {
+          "beatId": "d2_b5_ocean_ice",
+          "shotId": "s05_ocean_insulation",
+          "narration": "Khi mặt đại dương đóng băng, chính lớp băng trên cùng lại đóng vai trò như tấm áo cách nhiệt, làm chậm quá trình mất nhiệt của tầng nước sâu bên dưới.",
+          "scientificClaim": "Băng biển có hệ số dẫn nhiệt thấp hơn nước mở, đóng vai trò cách nhiệt giúp tầng nước sâu mất nhiệt chậm hơn.",
+          "viewerQuestion": "Nếu ngoài trời đóng băng, nước sâu dưới đại dương trông như thế nào?",
+          "visualEvidence": "Mặt cắt đại dương trực quan tách rõ lớp băng bề mặt cách nhiệt bên trên và tầng nước lỏng sâu bên dưới.",
+          "subject": "ocean-cutaway-diagram",
+          "subjectAction": "Mặt cắt băng dày lên ở trên mặt, giữ lại lớp nước lỏng xanh thẫm phía dưới.",
+          "hostAction": "TomHưng tạm rời khung để toàn bộ màn hình hiển thị mặt cắt đại dương rõ ràng.",
+          "hostPresence": "offscreen",
+          "cameraIntent": "Cận cảnh mặt cắt 2 lớp băng/nước và mũi tên giữ nhiệt.",
+          "compositionFamily": "scientific-cutaway",
+          "transitionMotivation": "Lặn xuống sâu hơn tới đáy biển nơi sinh vật vẫn tồn tại không cần nắng.",
+          "expectedViewerTakeaway": "Lớp băng trên bề mặt giúp cách nhiệt và làm chậm quá trình mất nhiệt dưới đáy biển.",
+          "sourceReference": "NSIDC Sea Ice Thermodynamics",
+          "requiredVisualKinds": ["ocean-cutaway"]
+        },
+        {
+          "beatId": "d2_b6_hydrothermal",
+          "shotId": "s06_vents_chemo",
+          "narration": "Dưới đáy biển sâu, vi khuẩn quanh miệng phun thủy nhiệt vẫn sống nhờ phản ứng hóa học khoáng chất, không cần tới ánh nắng.",
+          "scientificClaim": "Hệ sinh thái miệng phun thủy nhiệt dựa vào hóa tổng hợp từ phản ứng hóa học khoáng chất, độc lập với quang hợp.",
+          "viewerQuestion": "Không có ánh nắng thì sự sống dưới đáy biển lấy năng lượng từ đâu?",
+          "visualEvidence": "Ống khói miệng phun thủy nhiệt phun luồng khoáng nóng cùng cụm vi khuẩn hóa tổng hợp xung quanh.",
+          "subject": "vent-diagram",
+          "subjectAction": "Luồng khoáng nóng bốc lên từ miệng phun thủy nhiệt nuôi dưỡng vi khuẩn hóa tổng hợp.",
+          "hostAction": "TomHưng cầm kính lúp góc dưới trái quan sát hệ sinh thái hóa tổng hợp.",
+          "hostPresence": "secondary",
+          "cameraIntent": "Zoom cận cảnh miệng phun đáy biển sâu và quần thể vi sinh.",
+          "compositionFamily": "macro-insert",
+          "transitionMotivation": "Trở lại mặt đất khép lại câu hỏi ban đầu về ánh sáng đến từ quá khứ.",
+          "expectedViewerTakeaway": "Quần thể đáy biển sống nhờ hóa tổng hợp khoáng chất, không phụ thuộc ánh nắng.",
+          "sourceReference": "NOAA Ocean Exploration Hydrothermal Vents",
+          "requiredVisualKinds": ["hydrothermal-vent"]
+        },
+        {
+          "beatId": "d2_b7_payoff",
+          "shotId": "s07_cosmic_payoff",
+          "narration": "Còn trên mặt đất, mọi tia nắng ấm áp và ánh trăng ta nhìn thấy đều là tín hiệu đến từ quá khứ hơn 8 phút 20 giây trước!",
+          "scientificClaim": "Mọi tia nắng hay ánh trăng nhìn thấy từ Trái Đất đều truyền tới từ hơn 8 phút 20 giây trước.",
+          "viewerQuestion": "Bài học cốt lõi cho câu hỏi mở đầu về ánh sáng Mặt Trời là gì?",
+          "visualEvidence": "Mặt Trời chiếu dòng photon sáng qua Trái Đất và Mặt Trăng khép lại vòng kết nối 8:20 cùng TomHưng.",
+          "subject": "payoff-sun",
+          "subjectAction": "Mặt Trời rực sáng truyền luồng ánh sáng tới Trái Đất và Mặt Trăng.",
+          "hostAction": "TomHưng vẫy tay brand-signature chốt trọn vẹn câu trả lời.",
+          "hostPresence": "secondary",
+          "cameraIntent": "Lùi nhẹ mở toàn cảnh bộ ba Mặt Trời – Photon – Trái Đất & Mặt Trăng.",
+          "compositionFamily": "character-reaction-closeup",
+          "transitionMotivation": "Khép lại video với thông điệp thị giác trọn vẹn.",
+          "expectedViewerTakeaway": "Mọi tia nắng ta đang ngắm đều là tín hiệu vượt qua 1 AU từ hơn 8 phút trước.",
+          "sourceReference": "NASA Sun-Earth Connection",
+          "requiredVisualKinds": ["sun", "photon-stream", "earth", "moon"]
+        }
+      ]
+    },
+    "creativeDirectionPlan": {
+      "schemaVersion": "1.0",
+      "briefId": "cosmic-d2-sun-vanish",
+      "archetype": "cause-and-effect",
+      "centralQuestion": "Nếu Mặt Trời đột ngột biến mất ngay bây giờ, Trái Đất sẽ trải qua chuỗi sự kiện gì?",
+      "hookPromise": "8 phút 20 giây đầu vẫn sáng trước khi sóng hấp dẫn, tiếp tuyến, đại dương đóng băng và hóa tổng hợp diễn ra",
+      "closingTakeaway": "Mọi tia nắng và ánh trăng ta nhìn thấy đều đến từ quá khứ hơn 8 phút trước",
+      "beats": [
+        {
+          "beatId": "sv_b1_hook",
+          "narrativePurpose": "Mở đầu giả định Mặt Trời tắt nhưng Trái Đất còn sáng",
+          "scienceClaimIds": ["CL-01", "CL-02"],
+          "expectedTakeaway": "Thí nghiệm tưởng tượng, chưa tối ngay",
+          "heroObject": "earth",
+          "focalTarget": "earth",
+          "compositionFamily": "character-led-opening",
+          "characterId": "tomhung-cosmic-v1",
+          "facing": "three-quarter-right",
+          "emotion": "surprised",
+          "motion": "point-right",
+          "gestureTarget": "earth",
+          "cameraAction": "establish disappearing Sun & sunlit Earth",
+          "transitionIntent": "cut",
+          "colorAndLighting": "mystery",
+          "expectedVisualPayoff": "Mặt Trời tắt mà Trái Đất vẫn rực sáng"
+        },
+        {
+          "beatId": "sv_b2_light_delay",
+          "narrativePurpose": "Hành trình ánh sáng 8 phút 20 giây",
+          "scienceClaimIds": ["CL-02"],
+          "expectedTakeaway": "Đồng hồ mô phỏng đếm tới 08:20",
+          "heroObject": "photons",
+          "focalTarget": "earth",
+          "compositionFamily": "journey-follow-path",
+          "characterId": "tomhung-cosmic-v1",
+          "facing": "three-quarter-right",
+          "emotion": "explaining",
+          "motion": "present",
+          "cameraAction": "follow photon stream toward Earth",
+          "transitionIntent": "camera-zoom",
+          "colorAndLighting": "light",
+          "expectedVisualPayoff": "Tia sáng cuối cùng chạm Trái Đất đúng 08:20"
+        },
+        {
+          "beatId": "sv_b3_gravity",
+          "narrativePurpose": "Sóng hấp dẫn truyền ở tốc độ c",
+          "scienceClaimIds": ["CL-03"],
+          "expectedTakeaway": "Hấp dẫn truyền ở tốc độ c, không tức thời",
+          "heroObject": "gravity-wave",
+          "focalTarget": "earth",
+          "compositionFamily": "fullscreen-science-viz",
+          "characterId": "tomhung-cosmic-v1",
+          "facing": "three-quarter-left",
+          "emotion": "thinking",
+          "motion": "think",
+          "cameraAction": "expanding gravity-wave-ring across spacetime mesh",
+          "transitionIntent": "match-cut",
+          "colorAndLighting": "mystery",
+          "expectedVisualPayoff": "Vòng sóng tốc độ c lan tới Trái Đất"
+        },
+        {
+          "beatId": "sv_b4_tangent_moon",
+          "narrativePurpose": "Tiếp tuyến 29,78 km/s & Mặt Trăng tắt sáng",
+          "scienceClaimIds": ["CL-04", "CL-05"],
+          "expectedTakeaway": "Bay thẳng tiếp tuyến, Mặt Trăng tối dần",
+          "heroObject": "tangent-vec",
+          "focalTarget": "earth",
+          "compositionFamily": "top-down-diagram",
+          "characterId": "tomhung-cosmic-v1",
+          "facing": "front",
+          "emotion": "surprised",
+          "motion": "surprise",
+          "cameraAction": "top-down circular orbit with tangent-arrow departure",
+          "transitionIntent": "scale-handoff",
+          "colorAndLighting": "danger",
+          "expectedVisualPayoff": "Mũi tên tiếp tuyến và Mặt Trăng tắt nắng rõ ràng"
+        },
+        {
+          "beatId": "sv_b5_ice_insulation",
+          "narrativePurpose": "Mặt cắt lớp băng cách nhiệt giữ nhiệt nước sâu",
+          "scienceClaimIds": ["CL-06"],
+          "expectedTakeaway": "Lớp băng mặt biển cách nhiệt cho nước sâu",
+          "heroObject": "ocean-cutaway-diagram",
+          "focalTarget": "ocean-cutaway-diagram",
+          "compositionFamily": "scientific-cutaway",
+          "characterId": "tomhung-cosmic-v1",
+          "facing": "three-quarter-right",
+          "emotion": "explaining",
+          "motion": "point-right",
+          "cameraAction": "full ocean cross-section showing ice and deep water",
+          "transitionIntent": "camera-zoom",
+          "colorAndLighting": "temperature",
+          "expectedVisualPayoff": "Mặt cắt đại dương rõ lớp băng và tầng nước lỏng"
+        },
+        {
+          "beatId": "sv_b6_vents",
+          "narrativePurpose": "Miệng phun thủy nhiệt và sinh vật hóa tổng hợp",
+          "scienceClaimIds": ["CL-07"],
+          "expectedTakeaway": "Sinh vật đáy biển dùng hóa tổng hợp",
+          "heroObject": "vent-diagram",
+          "focalTarget": "vent-diagram",
+          "compositionFamily": "macro-insert",
+          "characterId": "tomhung-cosmic-v1",
+          "facing": "three-quarter-right",
+          "emotion": "curious",
+          "motion": "talk-gesture",
+          "cameraAction": "macro close-up on hydrothermal chimney and organisms",
+          "transitionIntent": "camera-zoom",
+          "colorAndLighting": "temperature",
+          "expectedVisualPayoff": "Miệng phun thủy nhiệt & sinh vật phát sáng"
+        },
+        {
+          "beatId": "sv_b7_payoff",
+          "narrativePurpose": "Khép lại hành trình ánh sáng Mặt Trời -> Trái Đất & Mặt Trăng",
+          "scienceClaimIds": ["CL-08", "CL-01", "CL-02"],
+          "expectedTakeaway": "Ánh nắng là tín hiệu từ hơn 8 phút 20 giây trước",
+          "heroObject": "payoff-sun",
+          "focalTarget": "earth-glow",
+          "compositionFamily": "character-reaction-closeup",
+          "characterId": "tomhung-cosmic-v1",
+          "facing": "front",
+          "emotion": "proud",
+          "motion": "brand-signature",
+          "cameraAction": "frame Sun -> photon stream -> Earth & Moon + TomHưng",
+          "transitionIntent": "iris-portal",
+          "colorAndLighting": "discovery",
+          "expectedVisualPayoff": "Cảnh kết trực quan nối Mặt Trời tới Trái Đất & Mặt Trăng"
+        }
+      ]
+    },
+    "layers": [
+      { "id": "stars", "depth": 0.16, "opacity": 1 },
+      { "id": "nebula", "depth": 0.42, "opacity": 0.9 },
+      { "id": "world", "depth": 1, "opacity": 1 },
+      { "id": "foreground", "depth": 1.25, "opacity": 0.9 }
+    ],
+    "sharedObjects": []
+  },
+  "shots": [
+    {
+      "id": "s01_hook",
+      "chapterId": "ch01_hook",
+      "narrativePurpose": "Mở đầu bằng thí nghiệm tưởng tượng: Mặt Trời tắt nhưng Trái Đất chưa tối ngay",
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "orbit",
+      "expression": "surprised",
+      "camera": "wide",
+      "transitionIn": { "type": "cut", "overlapFrames": 0 },
+      "role": "narrator",
+      "voiceId": "narrator-vi-explainer",
+      "dialogueText": "Trong một thí nghiệm tưởng tượng, giả sử Mặt Trời đột ngột biến mất ngay bây giờ. Bầu trời Trái Đất vẫn chưa tối sầm ngay lập tức.",
+      "editing": { "trimVoSilence": true, "leadInMs": 70, "tailOutMs": 120, "cameraMotif": "establish" },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [{ "id": "cosmic-whoosh", "frame": 14, "volume": 0.22 }]
+      },
+      "motionScene": {
+        "sceneGroupId": "d2-s01",
+        "compositionFamily": "character-led-opening",
+        "colorMood": "mystery",
+        "notToScaleLabel": "Thí nghiệm tưởng tượng · Không theo tỉ lệ",
+        "claimIds": ["CL-01", "CL-02"],
+        "objects": [
+          {
+            "id": "sun-ghost",
+            "kind": "sun",
+            "layerId": "world",
+            "position": { "x": 450, "y": 530 },
+            "baseRadius": 175,
+            "tracks": {
+              "scale": [
+                { "frame": 0, "value": 1.0 },
+                { "frame": 34, "value": 1.12, "easing": "ease-out" },
+                { "frame": 56, "value": 0.14, "easing": "ease-in" }
+              ],
+              "opacity": [
+                { "frame": 0, "value": 1 },
+                { "frame": 38, "value": 1 },
+                { "frame": 58, "value": 0.2, "easing": "ease-out" }
+              ]
+            }
+          },
+          {
+            "id": "earth",
+            "kind": "earth",
+            "isHero": true,
+            "label": "Trái Đất vẫn sáng",
+            "layerId": "world",
+            "position": { "x": 760, "y": 980 },
+            "baseRadius": 145
+          },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "world",
+            "baseRadius": 110,
+            "tomhungStates": [
+              { "frame": 0, "facing": "front", "emotion": "surprised", "motion": "enter", "motionBlendFrames": 8 },
+              { "frame": 40, "facing": "three-quarter-right", "emotion": "explaining", "motion": "point-right", "gestureTargetObjectId": "earth", "lookAtObjectId": "earth", "motionBlendFrames": 8 }
+            ],
+            "tracks": {
+              "position": [
+                { "frame": 0, "x": 250, "y": 1030 },
+                { "frame": 45, "x": 285, "y": 1005, "easing": "ease-out" }
+              ]
+            }
+          }
+        ],
+        "cameraTrack": [
+          { "frame": 0, "x": 540, "y": 830, "zoom": 0.95, "zoomSpace": "log", "easing": "ease-in-out" },
+          { "frame": 110, "x": 540, "y": 860, "zoom": 1.02, "zoomSpace": "log", "easing": "ease-out" }
+        ],
+        "textCues": [
+          {
+            "id": "d2-title-1",
+            "text": "GIẢ ĐỊNH TƯỞNG TƯỢNG",
+            "subtext": "Mặt Trời biến mất?",
+            "role": "title",
+            "space": "screen",
+            "x": 540,
+            "y": 230,
+            "fontSize": 52,
+            "startFrame": 4,
+            "endFrame": 160,
+            "animation": "masked-rise",
+            "claimIds": ["CL-01"]
+          },
+          {
+            "id": "d2-scale-1",
+            "text": "Thí nghiệm tưởng tượng · Không theo tỉ lệ",
+            "role": "scale-note",
+            "space": "screen",
+            "x": 540,
+            "y": 1350,
+            "fontSize": 28,
+            "startFrame": 8,
+            "endFrame": 155,
+            "animation": "clip-wipe"
+          }
+        ],
+        "beats": [
+          { "id": "d2b1", "startFrame": 0, "endFrame": 70, "label": "Giả định Mặt Trời tắt", "focusObjectId": "sun-ghost" },
+          { "id": "d2b2", "startFrame": 70, "endFrame": 150, "label": "Trái Đất vẫn sáng nắng", "focusObjectId": "earth" }
+        ],
+        "motionEvents": [
+          { "id": "d2e1", "type": "character-reaction", "characterEvent": "character-appear", "frame": 4, "intensity": 0.7 },
+          { "id": "d2e2", "type": "scientific-interaction", "characterEvent": "character-interact", "frame": 42, "intensity": 0.65 }
+        ]
+      }
+    },
+    {
+      "id": "s02_light_journey",
+      "chapterId": "ch01_hook",
+      "narrativePurpose": "Ánh sáng cần tổng thời gian trung bình 8 phút 20 giây cho quãng đường 149,6 triệu km",
+      "background": "solar-orbit",
+      "character": "tomhung-cosmic-v1",
+      "motion": "trajectory",
+      "expression": "focused",
+      "camera": "push",
+      "transitionIn": { "type": "camera-zoom", "overlapFrames": 8 },
+      "role": "narrator",
+      "voiceId": "narrator-vi-explainer",
+      "dialogueText": "Từ khoảng cách trung bình một trăm bốn mươi chín phẩy sáu triệu ki-lô-mét, ánh nắng cần khoảng tám phút hai mươi giây mới tới được Trái Đất.",
+      "editing": { "trimVoSilence": true, "leadInMs": 60, "tailOutMs": 120, "cameraMotif": "match-cut" },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [{ "id": "cosmic-orbit-chime", "frame": 10, "volume": 0.22 }]
+      },
+      "motionScene": {
+        "sceneGroupId": "d2-s02",
+        "compositionFamily": "journey-follow-path",
+        "colorMood": "light",
+        "notToScaleLabel": "Không theo tỉ lệ khoảng cách thật",
+        "claimIds": ["CL-02"],
+        "objects": [
+          {
+            "id": "sun-remnant",
+            "kind": "orbit-ring",
+            "layerId": "world",
+            "position": { "x": 430, "y": 530 },
+            "baseRadius": 135,
+            "color": "#94A3B8"
+          },
+          {
+            "id": "earth",
+            "kind": "earth",
+            "isHero": true,
+            "layerId": "world",
+            "position": { "x": 755, "y": 1005 },
+            "baseRadius": 145
+          },
+          {
+            "id": "photons",
+            "kind": "photon-stream",
+            "isHero": true,
+            "layerId": "world",
+            "position": { "x": 430, "y": 530 },
+            "baseRadius": 270,
+            "targetObjectId": "earth",
+            "color": "#FFB703",
+            "tracks": {
+              "emitProgress": [
+                { "frame": 0, "value": 0.08 },
+                { "frame": 175, "value": 1.0, "easing": "linear" }
+              ]
+            }
+          },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "world",
+            "baseRadius": 108,
+            "tomhungStates": [
+              { "frame": 0, "facing": "three-quarter-right", "emotion": "explaining", "motion": "present", "handAttachment": { "hand": "right", "propKind": "pointer" }, "lookAtObjectId": "earth", "motionBlendFrames": 8 }
+            ],
+            "tracks": {
+              "position": [
+                { "frame": 0, "x": 270, "y": 1020 },
+                { "frame": 155, "x": 290, "y": 995, "easing": "ease-in-out" }
+              ]
+            }
+          }
+        ],
+        "cameraTrack": [
+          { "frame": 0, "x": 540, "y": 840, "zoom": 0.96, "zoomSpace": "log", "easing": "ease-in-out" },
+          { "frame": 155, "x": 550, "y": 870, "zoom": 1.04, "zoomSpace": "log", "easing": "ease-out" }
+        ],
+        "textCues": [
+          {
+            "id": "d2-title-2",
+            "text": "HÀNH TRÌNH ÁNH SÁNG",
+            "subtext": "149,6 triệu km ≈ 8 phút 20 giây",
+            "role": "title",
+            "space": "screen",
+            "x": 540,
+            "y": 230,
+            "fontSize": 50,
+            "startFrame": 4,
+            "endFrame": 190,
+            "animation": "word-stagger",
+            "claimIds": ["CL-02"]
+          },
+          {
+            "id": "d2-clock-820",
+            "text": "08:20",
+            "subtext": "Tổng thời gian truyền",
+            "role": "metric",
+            "space": "screen",
+            "x": 760,
+            "y": 520,
+            "fontSize": 66,
+            "startFrame": 6,
+            "endFrame": 190,
+            "animation": "metric-counter",
+            "noReadCheck": true,
+            "metric": { "from": 0, "to": 500, "format": "clock-mmss", "decimals": 0 },
+            "claimIds": ["CL-02"]
+          },
+          {
+            "id": "d2-scale-2",
+            "text": "Không theo tỉ lệ khoảng cách thật",
+            "role": "scale-note",
+            "space": "screen",
+            "x": 540,
+            "y": 1365,
+            "fontSize": 28,
+            "startFrame": 8,
+            "endFrame": 185,
+            "animation": "clip-wipe"
+          }
+        ],
+        "beats": [
+          { "id": "d2b3", "startFrame": 0, "endFrame": 175, "label": "Dòng photon vượt 1 AU trong 8:20", "focusObjectId": "photons" }
+        ],
+        "motionEvents": [
+          { "id": "d2e3", "type": "measurement-reveal", "characterEvent": "scientific-reveal", "frame": 140, "intensity": 0.7 }
+        ]
+      }
+    },
+    {
+      "id": "s03_gravity_wave",
+      "chapterId": "ch02_gravity",
+      "narrativePurpose": "Mặt sóng hấp dẫn lan truyền bằng tốc độ ánh sáng c tới Trái Đất trên toàn khung hình",
+      "background": "gravity-grid",
+      "character": "tomhung-cosmic-v1",
+      "motion": "pulse-callout",
+      "expression": "focused",
+      "camera": "wide",
+      "transitionIn": { "type": "match-cut", "overlapFrames": 8 },
+      "role": "narrator",
+      "voiceId": "narrator-vi-explainer",
+      "dialogueText": "Ngay cả thay đổi của trường hấp dẫn cũng không truyền đi tức thời, mà lan tỏa với vận tốc bằng đúng tốc độ ánh sáng.",
+      "editing": { "trimVoSilence": true, "leadInMs": 60, "tailOutMs": 110, "cameraMotif": "clue-insert" },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed"
+      },
+      "motionScene": {
+        "sceneGroupId": "d2-s03",
+        "compositionFamily": "fullscreen-science-viz",
+        "colorMood": "mystery",
+        "notToScaleLabel": "Sơ đồ sóng biến thiên trường hấp dẫn",
+        "claimIds": ["CL-03"],
+        "objects": [
+          {
+            "id": "gravity-mesh",
+            "kind": "gravity-grid",
+            "layerId": "world",
+            "position": { "x": 540, "y": 775 },
+            "baseRadius": 295,
+            "color": "#45D7EF",
+            "tracks": {
+              "scale": [
+                { "frame": 0, "value": 0.94 },
+                { "frame": 150, "value": 1.12, "easing": "ease-out" }
+              ]
+            }
+          },
+          {
+            "id": "gravity-wave",
+            "kind": "gravity-wave-ring",
+            "isHero": true,
+            "layerId": "world",
+            "position": { "x": 540, "y": 775 },
+            "baseRadius": 310,
+            "color": "#38BDF8",
+            "metadata": {
+              "speedLabel": "Tốc độ c"
+            },
+            "tracks": {
+              "emitProgress": [
+                { "frame": 0, "value": 0.08 },
+                { "frame": 155, "value": 1.0, "easing": "linear" }
+              ]
+            }
+          },
+          {
+            "id": "earth",
+            "kind": "earth",
+            "isHero": true,
+            "layerId": "world",
+            "position": { "x": 790, "y": 985 },
+            "baseRadius": 115
+          }
+        ],
+        "cameraTrack": [
+          { "frame": 0, "x": 540, "y": 820, "zoom": 0.96, "zoomSpace": "log", "easing": "ease-in-out" },
+          { "frame": 135, "x": 540, "y": 820, "zoom": 1.04, "zoomSpace": "log", "easing": "ease-out" }
+        ],
+        "textCues": [
+          {
+            "id": "d2-title-3",
+            "text": "HẤP DẪN LAN TRUYỀN = c",
+            "subtext": "Không tác động tức thời",
+            "role": "title",
+            "space": "screen",
+            "x": 540,
+            "y": 230,
+            "fontSize": 50,
+            "startFrame": 4,
+            "endFrame": 175,
+            "animation": "masked-rise",
+            "claimIds": ["CL-03"]
+          },
+          {
+            "id": "d2-scale-3",
+            "text": "Sóng biến thiên trường hấp dẫn · Không theo tỉ lệ",
+            "role": "scale-note",
+            "space": "screen",
+            "x": 540,
+            "y": 1355,
+            "fontSize": 28,
+            "startFrame": 6,
+            "endFrame": 170,
+            "animation": "clip-wipe"
+          }
+        ],
+        "beats": [
+          { "id": "d2b4", "startFrame": 0, "endFrame": 175, "label": "Gợn sóng hấp dẫn lan với vận tốc c", "focusObjectId": "gravity-wave" }
+        ],
+        "motionEvents": [
+          { "id": "d2e4", "type": "object-reveal", "characterEvent": "scientific-reveal", "frame": 18, "intensity": 0.68 }
+        ]
+      }
+    },
+    {
+      "id": "s04_tangent_escape",
+      "chapterId": "ch03_after_820",
+      "narrativePurpose": "Quỹ đạo tròn cũ với mũi tên tiếp tuyến ~29,78 km/s và Mặt Trăng tắt ánh nắng phản xạ",
+      "background": "solar-orbit",
+      "character": "tomhung-cosmic-v1",
+      "motion": "trajectory",
+      "expression": "surprised",
+      "camera": "tracking",
+      "transitionIn": { "type": "scale-handoff", "overlapFrames": 8 },
+      "role": "narrator",
+      "voiceId": "narrator-vi-explainer",
+      "dialogueText": "Sau tám phút hai mươi giây, Trái Đất lao thẳng theo đường tiếp tuyến gần ba mươi ki-lô-mét trên giây, còn Mặt Trăng cũng tối sầm vì hết ánh nắng phản xạ.",
+      "editing": { "trimVoSilence": true, "leadInMs": 60, "tailOutMs": 120, "cameraMotif": "reaction" },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [{ "id": "cosmic-whoosh", "frame": 20, "volume": 0.25 }]
+      },
+      "motionScene": {
+        "sceneGroupId": "d2-s04",
+        "compositionFamily": "top-down-diagram",
+        "colorMood": "danger",
+        "notToScaleLabel": "Mô hình hai vật thể giản lược · Không theo tỉ lệ",
+        "claimIds": ["CL-04", "CL-05"],
+        "objects": [
+          {
+            "id": "old-orbit",
+            "kind": "orbit-ring",
+            "layerId": "world",
+            "position": { "x": 420, "y": 775 },
+            "baseRadius": 220,
+            "color": "#94A3B8",
+            "tracks": {
+              "scaleY": [{ "frame": 0, "value": 2.1739 }]
+            }
+          },
+          {
+            "id": "tangent-vec",
+            "kind": "tangent-arrow",
+            "isHero": true,
+            "layerId": "world",
+            "position": { "x": 644, "y": 578 },
+            "baseRadius": 255,
+            "color": "#FFB703",
+            "metadata": {
+              "angleDeg": 56,
+              "lengthPx": 255,
+              "velocityLabel": "29,78 km/s"
+            }
+          },
+          {
+            "id": "earth",
+            "kind": "earth",
+            "isHero": true,
+            "label": "Trái Đất",
+            "layerId": "world",
+            "position": { "x": 575, "y": 668 },
+            "baseRadius": 68,
+            "tracks": {
+              "position": [
+                { "frame": 0, "x": 575, "y": 668 },
+                { "frame": 165, "x": 718, "y": 882, "easing": "linear" }
+              ]
+            }
+          },
+          {
+            "id": "dark-moon",
+            "kind": "moon",
+            "isHero": true,
+            "label": "Mặt Trăng tối",
+            "layerId": "world",
+            "position": { "x": 850, "y": 985 },
+            "baseRadius": 65,
+            "tracks": {
+              "opacity": [
+                { "frame": 0, "value": 0.92 },
+                { "frame": 110, "value": 0.34, "easing": "ease-out" }
+              ]
+            }
+          },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "world",
+            "baseRadius": 95,
+            "tomhungStates": [
+              { "frame": 0, "facing": "front", "emotion": "surprised", "motion": "surprise", "lookAtObjectId": "earth", "motionBlendFrames": 8 }
+            ],
+            "tracks": {
+              "position": [
+                { "frame": 0, "x": 225, "y": 1125 },
+                { "frame": 135, "x": 245, "y": 1105, "easing": "ease-out" }
+              ]
+            }
+          }
+        ],
+        "cameraTrack": [
+          { "frame": 0, "x": 540, "y": 825, "zoom": 0.96, "zoomSpace": "log", "easing": "ease-in-out" },
+          { "frame": 150, "x": 560, "y": 820, "zoom": 1.0, "zoomSpace": "log", "easing": "ease-out" }
+        ],
+        "textCues": [
+          {
+            "id": "d2-title-4",
+            "text": "BAY THEO TIẾP TUYẾN",
+            "subtext": "~29,78 km/s · Mặt Trăng tắt nắng",
+            "role": "title",
+            "space": "screen",
+            "x": 540,
+            "y": 230,
+            "fontSize": 50,
+            "startFrame": 4,
+            "endFrame": 195,
+            "animation": "masked-rise",
+            "claimIds": ["CL-04", "CL-05"]
+          },
+          {
+            "id": "d2-scale-4",
+            "text": "Mô hình hai vật thể giản lược · Không theo tỉ lệ",
+            "role": "scale-note",
+            "space": "screen",
+            "x": 540,
+            "y": 1355,
+            "fontSize": 28,
+            "startFrame": 6,
+            "endFrame": 190,
+            "animation": "clip-wipe"
+          }
+        ],
+        "beats": [
+          { "id": "d2b5", "startFrame": 0, "endFrame": 175, "label": "Mũi tên tiếp tuyến và Mặt Trăng tối", "focusObjectId": "tangent-vec" }
+        ],
+        "motionEvents": [
+          { "id": "d2e5", "type": "object-reveal", "characterEvent": "character-surprise", "frame": 12, "intensity": 0.74 }
+        ]
+      }
+    },
+    {
+      "id": "s05_ocean_insulation",
+      "chapterId": "ch04_earth_survival",
+      "narrativePurpose": "Mặt cắt lớp băng mặt biển cách nhiệt cho tầng nước lỏng bên dưới theo NSIDC",
+      "background": "planetary-scale",
+      "character": "tomhung-cosmic-v1",
+      "motion": "scale-reveal",
+      "expression": "focused",
+      "camera": "push",
+      "transitionIn": { "type": "camera-zoom", "overlapFrames": 8 },
+      "role": "narrator",
+      "voiceId": "narrator-vi-explainer",
+      "dialogueText": "Khi mặt đại dương đóng băng, chính lớp băng trên cùng lại đóng vai trò như tấm áo cách nhiệt, làm chậm quá trình mất nhiệt của tầng nước sâu bên dưới.",
+      "editing": { "trimVoSilence": true, "leadInMs": 60, "tailOutMs": 110, "cameraMotif": "reveal-closeup" },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed"
+      },
+      "motionScene": {
+        "sceneGroupId": "d2-s05",
+        "compositionFamily": "scientific-cutaway",
+        "colorMood": "temperature",
+        "notToScaleLabel": "Mặt cắt lớp băng cách nhiệt (minh họa)",
+        "claimIds": ["CL-06"],
+        "objects": [
+          {
+            "id": "ocean-cutaway-diagram",
+            "kind": "ocean-cutaway",
+            "isHero": true,
+            "label": "Băng bề mặt cách nhiệt",
+            "layerId": "world",
+            "position": { "x": 540, "y": 790 },
+            "baseRadius": 295,
+            "metadata": {
+              "freezeProgress": 0.95,
+              "iceLabel": "Băng bề mặt cách nhiệt",
+              "waterLabel": "Nước lỏng giữ nhiệt"
+            }
+          }
+        ],
+        "cameraTrack": [
+          { "frame": 0, "x": 540, "y": 820, "zoom": 0.96, "zoomSpace": "log", "easing": "ease-in-out" },
+          { "frame": 135, "x": 540, "y": 805, "zoom": 1.05, "zoomSpace": "log", "easing": "ease-out" }
+        ],
+        "textCues": [
+          {
+            "id": "d2-title-5",
+            "text": "ÁO BĂNG CÁCH NHIỆT",
+            "subtext": "Giữ nhiệt cho tầng đại dương sâu",
+            "role": "title",
+            "space": "screen",
+            "x": 540,
+            "y": 230,
+            "fontSize": 50,
+            "startFrame": 4,
+            "endFrame": 190,
+            "animation": "word-stagger",
+            "claimIds": ["CL-06"]
+          },
+          {
+            "id": "d2-scale-5",
+            "text": "Minh họa mặt cắt giữ nhiệt NSIDC",
+            "role": "scale-note",
+            "space": "screen",
+            "x": 540,
+            "y": 1355,
+            "fontSize": 28,
+            "startFrame": 6,
+            "endFrame": 185,
+            "animation": "clip-wipe"
+          }
+        ],
+        "beats": [
+          { "id": "d2b6", "startFrame": 0, "endFrame": 185, "label": "Mặt cắt lớp băng cách nhiệt cho nước sâu", "focusObjectId": "ocean-cutaway-diagram" }
+        ],
+        "motionEvents": [
+          { "id": "d2e6", "type": "scientific-interaction", "characterEvent": "scientific-reveal", "frame": 20, "intensity": 0.65 }
+        ]
+      }
+    },
+    {
+      "id": "s06_vents_chemo",
+      "chapterId": "ch05_payoff",
+      "narrativePurpose": "Miệng phun thủy nhiệt vận hành bằng hóa tổng hợp khoáng chất theo NOAA",
+      "background": "planetary-scale",
+      "character": "tomhung-cosmic-v1",
+      "motion": "pulse-callout",
+      "expression": "focused",
+      "camera": "push",
+      "transitionIn": { "type": "camera-zoom", "overlapFrames": 8 },
+      "role": "narrator",
+      "voiceId": "narrator-vi-explainer",
+      "dialogueText": "Dưới đáy biển sâu, vi khuẩn quanh miệng phun thủy nhiệt vẫn sống nhờ phản ứng hóa học khoáng chất, không cần tới ánh nắng.",
+      "editing": { "trimVoSilence": true, "leadInMs": 60, "tailOutMs": 120, "cameraMotif": "clue-insert" },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed"
+      },
+      "motionScene": {
+        "sceneGroupId": "d2-s06",
+        "compositionFamily": "macro-insert",
+        "colorMood": "temperature",
+        "notToScaleLabel": "Sơ đồ hóa tổng hợp đáy biển NOAA",
+        "claimIds": ["CL-07"],
+        "objects": [
+          {
+            "id": "vent-diagram",
+            "kind": "hydrothermal-vent",
+            "isHero": true,
+            "label": "Miệng phun thủy nhiệt",
+            "layerId": "world",
+            "position": { "x": 605, "y": 780 },
+            "baseRadius": 275,
+            "metadata": {
+              "plumeIntensity": 0.92,
+              "showOrganisms": true
+            }
+          },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "world",
+            "baseRadius": 95,
+            "tomhungStates": [
+              { "frame": 0, "facing": "three-quarter-right", "emotion": "curious", "motion": "talk-gesture", "handAttachment": { "hand": "left", "propKind": "notebook" }, "lookAtObjectId": "vent-diagram", "motionBlendFrames": 8 }
+            ],
+            "tracks": {
+              "position": [
+                { "frame": 0, "x": 185, "y": 1150 },
+                { "frame": 115, "x": 195, "y": 1135, "easing": "ease-in-out" }
+              ]
+            }
+          }
+        ],
+        "cameraTrack": [
+          { "frame": 0, "x": 540, "y": 825, "zoom": 0.96, "zoomSpace": "log", "easing": "ease-in-out" },
+          { "frame": 135, "x": 550, "y": 815, "zoom": 1.05, "zoomSpace": "log", "easing": "ease-out" }
+        ],
+        "textCues": [
+          {
+            "id": "d2-title-6",
+            "text": "HÓA TỔNG HỢP",
+            "subtext": "Năng lượng hóa học khoáng chất",
+            "role": "title",
+            "space": "screen",
+            "x": 540,
+            "y": 230,
+            "fontSize": 52,
+            "startFrame": 4,
+            "endFrame": 170,
+            "animation": "masked-rise",
+            "claimIds": ["CL-07"]
+          }
+        ],
+        "beats": [
+          { "id": "d2b7", "startFrame": 0, "endFrame": 170, "label": "Miệng phun thủy nhiệt và sinh vật đáy biển", "focusObjectId": "vent-diagram" }
+        ],
+        "motionEvents": [
+          { "id": "d2e7", "type": "object-reveal", "characterEvent": "scientific-reveal", "frame": 18, "intensity": 0.7 }
+        ]
+      }
+    },
+    {
+      "id": "s07_cosmic_payoff",
+      "chapterId": "ch05_payoff",
+      "narrativePurpose": "Đúc kết trực quan Mặt Trời truyền tia sáng qua Trái Đất và Mặt Trăng hơn 8 phút 20 giây trước",
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "pulse-callout",
+      "expression": "happy",
+      "camera": "pull",
+      "transitionIn": { "type": "iris-portal", "overlapFrames": 8 },
+      "role": "narrator",
+      "voiceId": "narrator-vi-explainer",
+      "dialogueText": "Còn trên mặt đất, mọi tia nắng ấm áp và ánh trăng ta nhìn thấy đều là tín hiệu đến từ quá khứ hơn tám phút hai mươi giây trước!",
+      "editing": { "trimVoSilence": true, "leadInMs": 60, "tailOutMs": 160, "cameraMotif": "reaction" },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "revelation-outro-score"
+      },
+      "motionScene": {
+        "sceneGroupId": "d2-s07",
+        "compositionFamily": "character-reaction-closeup",
+        "colorMood": "discovery",
+        "claimIds": ["CL-08", "CL-01", "CL-02"],
+        "objects": [
+          {
+            "id": "payoff-sun",
+            "kind": "sun",
+            "isHero": true,
+            "layerId": "world",
+            "position": { "x": 240, "y": 565 },
+            "baseRadius": 110
+          },
+          {
+            "id": "earth-glow",
+            "kind": "earth",
+            "isHero": true,
+            "layerId": "world",
+            "position": { "x": 765, "y": 765 },
+            "baseRadius": 120
+          },
+          {
+            "id": "payoff-moon",
+            "kind": "moon",
+            "isHero": true,
+            "layerId": "world",
+            "position": { "x": 865, "y": 600 },
+            "baseRadius": 50
+          },
+          {
+            "id": "payoff-photons",
+            "kind": "photon-stream",
+            "isHero": true,
+            "layerId": "world",
+            "position": { "x": 240, "y": 565 },
+            "baseRadius": 250,
+            "targetObjectId": "earth-glow",
+            "color": "#FFB703",
+            "tracks": {
+              "emitProgress": [
+                { "frame": 0, "value": 0.1 },
+                { "frame": 165, "value": 1.0, "easing": "linear" }
+              ]
+            }
+          },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "isHero": true,
+            "layerId": "world",
+            "baseRadius": 110,
+            "tomhungStates": [
+              { "frame": 0, "facing": "three-quarter-right", "emotion": "explaining", "motion": "present", "lookAtObjectId": "earth-glow", "motionBlendFrames": 8 },
+              { "frame": 95, "facing": "front", "emotion": "proud", "motion": "brand-signature", "brandSignatureVariant": "fly-wave", "motionBlendFrames": 8 }
+            ],
+            "tracks": {
+              "position": [
+                { "frame": 0, "x": 360, "y": 1085 },
+                { "frame": 110, "x": 455, "y": 1065, "easing": "ease-in-out" }
+              ]
+            }
+          }
+        ],
+        "cameraTrack": [
+          { "frame": 0, "x": 540, "y": 825, "zoom": 0.96, "zoomSpace": "log", "easing": "ease-in-out" },
+          { "frame": 135, "x": 540, "y": 845, "zoom": 0.92, "zoomSpace": "log", "easing": "ease-out" }
+        ],
+        "textCues": [
+          {
+            "id": "d2-title-7",
+            "text": "QUÁ KHỨ 8 PHÚT 20 GIÂY",
+            "subtext": "Tín hiệu từ Mặt Trời tới Trái Đất & Mặt Trăng",
+            "role": "callout",
+            "space": "screen",
+            "x": 540,
+            "y": 230,
+            "fontSize": 48,
+            "startFrame": 4,
+            "endFrame": 185,
+            "animation": "masked-rise",
+            "claimIds": ["CL-08"]
+          }
+        ],
+        "beats": [
+          { "id": "d2b8", "startFrame": 0, "endFrame": 185, "label": "Tia nắng từ Mặt Trời tới Trái Đất & Mặt Trăng", "focusObjectId": "payoff-sun" }
+        ],
+        "motionEvents": [
+          { "id": "d2e8", "type": "character-reaction", "characterEvent": "brand-signature", "frame": 100, "intensity": 0.75 }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0",
+  "briefId": "cosmic-earth-marble-host",
+  "questions": [
+    {
+      "id": "em_q1",
+      "question": "Trong mô hình quy đổi của TomHưng, Trái Đất đường kính ~12.742 km được thu nhỏ thành vật gì và kích thước bao nhiêu?",
+      "expectedAnswer": "Một viên bi đường kính 1,6 cm",
+      "requiredChannels": ["narration", "visual"],
+      "evidenceShotId": "s01_marble_hook",
+      "humanCheckStatus": "pending"
+    },
+    {
+      "id": "em_q2",
+      "question": "Đường kính Mặt Trời lớn gấp khoảng bao nhiêu lần đường kính Trái Đất?",
+      "expectedAnswer": "Khoảng 109 lần (1.391.400 km so với 12.742 km)",
+      "requiredChannels": ["narration", "visual"],
+      "evidenceShotId": "s02_ratio_109x",
+      "humanCheckStatus": "pending"
+    },
+    {
+      "id": "em_q3",
+      "question": "Nếu Trái Đất là viên bi 1,6 cm, quả cầu Mặt Trời theo đúng tỉ lệ đường kính sẽ cao khoảng bao nhiêu và tương đương vật đối chiếu nào trên màn hình?",
+      "expectedAnswer": "Khoảng 1,74 m — tương đương chiều cao một người trưởng thành (~1,70 m)",
+      "requiredChannels": ["narration", "visual"],
+      "evidenceShotId": "s03_human_height_reveal",
+      "humanCheckStatus": "pending"
+    },
+    {
+      "id": "em_q4",
+      "question": "Vì sao phải có nhãn lưu ý tỉ lệ khoảng cách 1 AU chưa thể hiện đúng trên cùng khung hình?",
+      "expectedAnswer": "Vì ở tỉ lệ viên bi 1,6 cm, khoảng cách 1 AU thật (~149,6 triệu km) sẽ xa khoảng ~188 m, vượt xa khung hình",
+      "requiredChannels": ["narration", "visual"],
+      "evidenceShotId": "s04_cosmic_payoff",
+      "humanCheckStatus": "pending"
+    }
+  ]
+}

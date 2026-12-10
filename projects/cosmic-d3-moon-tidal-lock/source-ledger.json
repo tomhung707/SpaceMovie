@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-moon-tidal-lock-10c",
+  "verifiedAt": "2026-12-10",
+  "sources": [
+    {
+      "id": "SRC-NASA-MOON-FACTS",
+      "publisher": "NASA Science",
+      "title": "Moon Facts",
+      "url": "https://science.nasa.gov/moon/facts/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "The Earth and Moon are tidally locked in synchronous rotation so the same lunar hemisphere faces Earth.",
+        "Humans did not see the Moon's far side until Soviet spacecraft Luna 3 photographed it in 1959."
+      ]
+    },
+    {
+      "id": "SRC-NASA-TIDAL-LOCKING",
+      "publisher": "NASA Science",
+      "title": "Tidal Locking",
+      "url": "https://science.nasa.gov/moon/tidal-locking/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "The Moon actually rotates on its axis, taking precisely as long to spin once as it takes to orbit Earth once (synchronous tidal locking)."
+      ]
+    },
+    {
+      "id": "SRC-NASA-MOONFACT",
+      "publisher": "NASA NSSDC",
+      "title": "Moon Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Moon revolution period: 27.3217 days; sidereal rotation period: 655.720 hours (~27.3217 days).",
+        "Moon orbit eccentricity: 0.0549 (orbital speed varies 0.970 to 1.082 km/s) and axial obliquity to orbit: 6.68 degrees."
+      ]
+    }
+  ]
+}
