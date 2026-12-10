@@ -193,7 +193,9 @@ test('cinematic mixer follows contact frames, crossfades beds and keeps score ph
   const masterGraph = buildDuckedMasterGraph(cinematicTracks.map((track) => track + '.wav'), 'duck.f32').graph;
   assert.match(masterGraph, /\[effects\]\[envelope\]amultiply\[ducked\]/u);
   assert.match(masterGraph, /\[2:a\]\[contactEnvelope\]amultiply\[contacts\]/u);
-  assert.match(masterGraph, /\[0:a\]\[1:a\]\[ducked\]\[contacts\]amix/u);
+  assert.match(masterGraph, /\[0:a\]\[1:a\]amix=[^\n]+\[voice\]/u);
+  assert.match(masterGraph, /\[ducked\]\[contacts\]amix=[^\n]+\[bed\]/u);
+  assert.match(masterGraph, /\[voice\]\[bed\]amix=[^\n]+\[mix\]/u);
   const gains = duckingKeyframes(data);
   assert.ok(gains[0] > gains[1] && gains[1] > gains[2] && gains[2] > gains[3]);
   assert.ok(gains[33] < gains[36] && gains[36] < gains[39]);
