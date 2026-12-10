@@ -133,6 +133,7 @@ function buildContinuousSpans(
   shots: CompiledShot[],
   track: 'ambience' | 'score',
   assets: Map<string, { id: string }>,
+  rhythmicUnderscore = false,
 ): ContinuousAudioSpan[] {
   const spans: ContinuousAudioSpan[] = [];
   let activeId: string | null = null;
@@ -142,6 +143,9 @@ function buildContinuousSpans(
 
   const flush = () => {
     if (!activeId) return;
+    const defaultVol = rhythmicUnderscore
+      ? (track === 'ambience' ? 0.025 : 0.055)
+      : (track === 'ambience' ? 0.35 : 0.42);
     spans.push({
       id: `${track}-${spans.length + 1}-${activeId}`,
       assetId: activeId,
@@ -149,7 +153,7 @@ function buildContinuousSpans(
       ...(activeChapter ? { chapterId: activeChapter } : {}),
       globalStartFrame: activeStart,
       globalEndFrame: activeEnd,
-      volume: track === 'ambience' ? 0.35 : 0.42,
+      volume: defaultVol,
       fadeInFrames: 15,
       fadeOutFrames: 15,
     });
@@ -520,8 +524,9 @@ export function compileTimeline(
       : {}),
   }));
 
-  const ambienceSpans = buildContinuousSpans(compiledShots, 'ambience', ambienceMap);
-  const scoreSpans = buildContinuousSpans(compiledShots, 'score', bgmMap);
+  const hasRhythmic = Boolean(sb.rhythmicAudio);
+  const ambienceSpans = buildContinuousSpans(compiledShots, 'ambience', ambienceMap, hasRhythmic);
+  const scoreSpans = buildContinuousSpans(compiledShots, 'score', bgmMap, hasRhythmic);
 
   return CompiledTimelineSchema.parse({
     schemaVersion: '2.0',

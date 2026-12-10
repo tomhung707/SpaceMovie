@@ -164,6 +164,7 @@ test('detectVoDeadAir flags unjustified trailing silence and honors intentionalH
         expression: 'focused',
         camera: 'static',
         transitionIn: { type: 'cut', overlapFrames: 0 },
+        audioCues: { ambience: 'deep-space-bed', scoreMood: 'cosmic-curiosity-bed' },
       },
       {
         id: 's02_ok',
@@ -183,6 +184,8 @@ test('detectVoDeadAir flags unjustified trailing silence and honors intentionalH
     visualRegistry,
     audioRegistry,
   });
+  assert.equal(tl.ambienceSpans?.[0].volume, 0.35);
+  assert.equal(tl.scoreSpans?.[0].volume, 0.42);
   const deadAir = detectVoDeadAir(tl, {
     utterances: [
       { shotId: 's01_bad', words: [{ endMs: 2100 }] },
