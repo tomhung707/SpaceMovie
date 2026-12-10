@@ -22,7 +22,7 @@ export {
   type VisibilityDebugFlags,
 } from './visibility.ts';
 
-export const MOTION_RUNTIME_VERSION = 'cosmic-motion-1.3.0';
+export const MOTION_RUNTIME_VERSION = 'cosmic-motion-1.4.0';
 
 const nonNegInt = z.number().int().nonnegative();
 const posInt = z.number().int().positive();
@@ -78,13 +78,15 @@ export const CameraKeyframeSchema = z.object({
   progress: z.number().min(0).max(1).optional(),
   x: z.number().optional(),
   y: z.number().optional(),
-  zoom: z.number().min(0.05).max(100).default(1),
+  zoom: z.number().min(1e-16).max(1e6).default(1),
   zoomSpace: z.enum(['log', 'linear']).default('log'),
   rotationDeg: z.number().min(-360).max(360).default(0),
   targetObjectId: z.string().min(1).optional(),
   targetOffset: MotionVec2Schema.optional(),
   easing: MotionEasingSchema.default('ease-in-out'),
   spring: SpringParamsSchema.optional(),
+  settleOvershoot: z.number().min(0).max(0.5).optional(),
+  intentionalHoldReason: z.string().max(200).optional(),
 });
 export type CameraKeyframe = z.infer<typeof CameraKeyframeSchema>;
 
@@ -160,6 +162,17 @@ export const MotionObjectKindSchema = z.enum([
   'nebula-flow',
   'diagram-graph',
   'custom-shape',
+  'optical-inset',
+  'spacetime-grid',
+  'density-cutaway',
+  'water-tank',
+  'spacecraft',
+  'neutron-star',
+  'white-dwarf',
+  'red-giant',
+  'elliptical-galaxy',
+  'star-cluster',
+  'clock-dial',
 ]);
 export type MotionObjectKind = z.infer<typeof MotionObjectKindSchema>;
 
@@ -210,6 +223,12 @@ export const TomHungMotionSchema = z.enum([
   'push',
   'pull',
   'dodge',
+  'point-down',
+  'compare-two',
+  'orbit-companion',
+  'celebrate',
+  'hesitate',
+  'follow-object',
 ]);
 export type TomHungMotion = z.infer<typeof TomHungMotionSchema>;
 
@@ -258,6 +277,7 @@ export const TomHungStateKeyframeSchema = z.object({
   fxKind: TomHungFxKindSchema.optional(),
   anticipationFrames: z.number().int().min(0).max(15).optional(),
   followThroughFrames: z.number().int().min(0).max(18).optional(),
+  safeMarginPx: z.number().min(0).max(300).optional(),
 });
 export type TomHungStateKeyframe = z.infer<typeof TomHungStateKeyframeSchema>;
 
@@ -500,6 +520,11 @@ export const KineticTextCueSchema = z.object({
   narrationAnchorWord: z.string().min(1).optional(),
   claimIds: z.array(z.string().min(1)).optional(),
   noReadCheck: z.boolean().optional(),
+  layoutPreset: z.enum(['editorial-metric', 'rolling-counter', 'anchored-label', 'hero-question', 'subtitle-safe']).optional(),
+  eyebrow: z.string().max(80).optional(),
+  unitText: z.string().max(48).optional(),
+  staggerFrames: z.number().int().min(0).max(30).optional(),
+  nonOverlappingGroup: z.string().min(1).optional(),
 });
 export type KineticTextCue = z.infer<typeof KineticTextCueSchema>;
 
@@ -515,6 +540,7 @@ export const ContinuousTransitionTypeSchema = z.enum([
   'zoom-through',
   'match-position',
   'focus-shift',
+  'aperture-clip',
 ]);
 export type ContinuousTransitionType = z.infer<typeof ContinuousTransitionTypeSchema>;
 
@@ -673,6 +699,8 @@ export const MotionSceneSpecSchema = z.object({
   claimIds: z.array(z.string().min(1)).optional(),
   notToScaleLabel: z.string().min(1).max(60).optional(),
   intentionalHoldReason: z.string().min(1).max(200).optional(),
+  recipeId: z.string().min(1).optional(),
+  recipeParams: z.record(z.string(), z.unknown()).optional(),
 });
 export type MotionSceneSpec = z.infer<typeof MotionSceneSpecSchema>;
 
@@ -721,5 +749,19 @@ export const MotionTimelineSpecSchema = z.object({
   sharedObjects: z.array(MotionObjectSpecSchema).default([]),
   cameraTrack: z.array(CameraKeyframeSchema).default([]),
   globalEvents: z.array(MotionEventMarkerSchema).default([]),
+  fovRibbon: z
+    .object({
+      enabled: z.boolean().default(false),
+      label: z.string().max(40).optional(),
+      stops: z
+        .array(
+          z.object({
+            width: z.number().positive(),
+            label: z.string().max(40),
+          }),
+        )
+        .optional(),
+    })
+    .optional(),
 });
 export type MotionTimelineSpec = z.infer<typeof MotionTimelineSpecSchema>;
