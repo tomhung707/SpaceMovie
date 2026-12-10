@@ -1,11 +1,18 @@
 import { z } from 'zod';
 import { HexColorSchema } from './registry.schema.ts';
 import {
+  CameraDirectorSpecSchema,
+  MotionDirectionBeatSchema,
+  MotionDirectionPlanSchema,
+  ObjectMotionLayerSchema,
+} from './motion-library.schema.ts';
+import {
   DEFAULT_PRODUCTION_VISIBILITY_POLICY,
   ProductionVisibilityPolicySchema,
   TextLayerCategorySchema,
 } from './visibility.ts';
 
+export * from './motion-library.schema.ts';
 export {
   DEFAULT_PRODUCTION_VISIBILITY_POLICY,
   ProductionVisibilityPolicySchema,
@@ -15,7 +22,7 @@ export {
   type VisibilityDebugFlags,
 } from './visibility.ts';
 
-export const MOTION_RUNTIME_VERSION = 'cosmic-motion-1.2.0';
+export const MOTION_RUNTIME_VERSION = 'cosmic-motion-1.3.0';
 
 const nonNegInt = z.number().int().nonnegative();
 const posInt = z.number().int().positive();
@@ -68,6 +75,7 @@ export type Vec2Keyframe = z.infer<typeof Vec2KeyframeSchema>;
 
 export const CameraKeyframeSchema = z.object({
   frame: nonNegInt,
+  progress: z.number().min(0).max(1).optional(),
   x: z.number().optional(),
   y: z.number().optional(),
   zoom: z.number().min(0.05).max(100).default(1),
@@ -147,6 +155,10 @@ export const MotionObjectKindSchema = z.enum([
   'observer-viewpoint',
   'surface-marker',
   'split-panel',
+  'galaxy',
+  'comet',
+  'nebula-flow',
+  'diagram-graph',
   'custom-shape',
 ]);
 export type MotionObjectKind = z.infer<typeof MotionObjectKindSchema>;
@@ -360,6 +372,8 @@ export const MotionObjectSpecSchema = z.object({
   entrance: ObjectChoreographySchema.optional(),
   exit: ObjectChoreographySchema.optional(),
   tracks: MotionObjectTracksSchema.optional(),
+  motionLayers: z.array(ObjectMotionLayerSchema).optional(),
+  persistMotionPhase: z.boolean().optional(),
   metadata: z
     .object({
       scaleLabel: z.string().max(48).optional(),
@@ -393,6 +407,17 @@ export const MotionObjectSpecSchema = z.object({
       surfaceMarkerColor: HexColorSchema.optional(),
       surfaceMarkerAngleDeg: z.number().min(-360).max(360).optional(),
       humanLabelCompact: z.string().max(32).optional(),
+      axialRotationDegPerSec: z.number().min(-720).max(720).optional(),
+      cloudDriftSpeed: z.number().min(-20).max(20).optional(),
+      dayNightTerminatorDeg: z.number().min(-360).max(360).optional(),
+      showCityLights: z.boolean().optional(),
+      spiralArms: z.number().int().min(1).max(8).optional(),
+      diskSpinSpeed: z.number().min(-20).max(20).optional(),
+      tailAngleDeg: z.number().min(-360).max(360).optional(),
+      diagramKind: z.enum(['line-graph', 'bar-chart', 'wave-pulse', 'vector-flow', 'orbit-diagram']).optional(),
+      diagramValues: z.array(z.number()).max(24).optional(),
+      drawOnDurationFrames: posInt.optional(),
+      starTwinkleIntensity: z.number().min(0).max(1).optional(),
     })
     .optional(),
 });
@@ -434,8 +459,26 @@ export const KineticTextCueSchema = z.object({
   color: HexColorSchema.optional(),
   accentColor: HexColorSchema.optional(),
   animation: z
-    .enum(['masked-rise', 'clip-wipe', 'word-stagger', 'line-stagger', 'metric-counter', 'emphasis-pop'])
+    .enum([
+      'masked-rise',
+      'masked-reveal',
+      'clip-wipe',
+      'highlight-wipe',
+      'word-stagger',
+      'line-stagger',
+      'metric-counter',
+      'number-count-up',
+      'emphasis-pop',
+      'characterless-kinetic-title',
+      'scale-emphasis',
+      'data-reveal',
+      'label-tracking',
+      'text-to-text-transition',
+      'coordinated-exit',
+    ])
     .default('masked-rise'),
+  exitAnimation: z.enum(['none', 'fade-out', 'wipe-out', 'coordinated-exit']).optional(),
+  exitDurationFrames: posInt.optional(),
   metric: z
     .object({
       from: z.number(),
@@ -467,6 +510,10 @@ export const ContinuousTransitionTypeSchema = z.enum([
   'iris-portal',
   'morph',
   'layer-occlusion',
+  'foreground-wipe',
+  'zoom-through',
+  'match-position',
+  'focus-shift',
 ]);
 export type ContinuousTransitionType = z.infer<typeof ContinuousTransitionTypeSchema>;
 
@@ -490,6 +537,18 @@ export const MotionEventTypeSchema = z.enum([
 ]);
 export type MotionEventType = z.infer<typeof MotionEventTypeSchema>;
 
+export const MotionSemanticEventCategorySchema = z.enum([
+  'camera-travel',
+  'scale-reveal',
+  'object-transformation',
+  'space-flyby',
+  'discovery',
+  'energy-pulse',
+  'portal',
+  'physical-interaction',
+]);
+export type MotionSemanticEventCategory = z.infer<typeof MotionSemanticEventCategorySchema>;
+
 export const CharacterSfxEventTypeSchema = z.enum([
   'character-float',
   'character-jump',
@@ -508,6 +567,7 @@ export type CharacterSfxEventType = z.infer<typeof CharacterSfxEventTypeSchema>;
 export const MotionEventMarkerSchema = z.object({
   id: z.string().min(1).optional(),
   type: MotionEventTypeSchema,
+  motionCategory: MotionSemanticEventCategorySchema.optional(),
   characterEvent: CharacterSfxEventTypeSchema.optional(),
   frame: nonNegInt,
   objectId: z.string().min(1).optional(),
@@ -602,6 +662,8 @@ export const MotionSceneSpecSchema = z.object({
   layers: z.array(ParallaxLayerSchema).optional(),
   objects: z.array(MotionObjectSpecSchema).default([]),
   cameraTrack: z.array(CameraKeyframeSchema).default([]),
+  cameraDirector: CameraDirectorSpecSchema.optional(),
+  motionDirectionBeat: MotionDirectionBeatSchema.optional(),
   textCues: z.array(KineticTextCueSchema).default([]),
   beats: z.array(MotionBeatSchema).default([]),
   creativeBeats: z.array(CreativeBeatPlanSchema).optional(),
@@ -647,6 +709,7 @@ export const MotionTimelineSpecSchema = z.object({
   theme: MotionThemeSchema.optional(),
   creativeDirectionPlan: CreativeDirectionPlanSchema.optional(),
   visualExplanationPlan: VisualExplanationPlanSchema.optional(),
+  motionDirectionPlan: MotionDirectionPlanSchema.optional(),
   visibilityPolicy: ProductionVisibilityPolicySchema.optional(),
   layers: z.array(ParallaxLayerSchema).default([
     { id: 'stars', depth: 0.16, opacity: 1 },
