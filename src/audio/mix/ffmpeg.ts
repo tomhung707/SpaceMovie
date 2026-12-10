@@ -1,4 +1,5 @@
 import { spawnSync } from 'node:child_process';
+import type { MasteringPreset } from '../../../contracts/audio.schema.ts';
 
 export function ffmpeg(args: string[], cwd?: string) {
   const result = spawnSync('ffmpeg', ['-hide_banner', '-nostats', ...args], {
@@ -10,20 +11,50 @@ export function ffmpeg(args: string[], cwd?: string) {
 }
 
 export const loudnessTarget = { integrated: -16, truePeak: -1, tolerance: 1 };
+const shortsTarget = { integrated: -14, truePeak: -1.5, tolerance: 1 };
 
-export function measureLoudness(input: string) {
-  const log = ffmpeg(['-i', input, '-vn', '-af', 'loudnorm=I=-16:TP=-1:LRA=11:print_format=json', '-f', 'null', '-']);
+export function loudnessPreset(preset?: MasteringPreset) {
+  return preset === 'shorts-14lufs' ? { target: shortsTarget, lra: 7 } : { target: loudnessTarget, lra: 11 };
+}
+
+function loudnormFilter(integrated: number, truePeak: number, lra: number) {
+  return 'loudnorm=I=' + integrated + ':TP=' + truePeak + ':LRA=' + lra;
+}
+
+export function measureLoudnorm(input: string, preset?: MasteringPreset) {
+  const { target, lra } = loudnessPreset(preset);
+  const filter = loudnormFilter(target.integrated, target.truePeak, lra);
+  const log = ffmpeg(['-i', input, '-vn', '-af', filter + ':print_format=json', '-f', 'null', '-']);
   const reportText = log.match(/\{[^{}]*"input_i"[^{}]*\}/s)?.[0];
   if (!reportText) throw new Error('FFmpeg did not report loudness');
   const report = JSON.parse(reportText);
-  const integratedLufs = report.input_i === '-inf' ? -Infinity : Number(report.input_i);
-  const truePeakDbtp = report.input_tp === '-inf' ? -Infinity : Number(report.input_tp);
+  const number = (value: string) => value === '-inf' ? -Infinity : Number(value);
+  return {
+    integratedLufs: number(report.input_i), truePeakDbtp: number(report.input_tp),
+    lra: number(report.input_lra), threshold: number(report.input_thresh), offset: number(report.target_offset),
+  };
+}
+
+export function buildLoudnormSecondPass(
+  measured: ReturnType<typeof measureLoudnorm>, preset: MasteringPreset, integrated: number, ceiling: number,
+) {
+  return [
+    loudnormFilter(integrated, ceiling, loudnessPreset(preset).lra),
+    'measured_I=' + measured.integratedLufs, 'measured_TP=' + measured.truePeakDbtp,
+    'measured_LRA=' + measured.lra, 'measured_thresh=' + measured.threshold,
+    'offset=' + measured.offset, 'linear=true',
+  ].join(':');
+}
+
+export function measureLoudness(input: string, preset?: MasteringPreset) {
+  const { integratedLufs, truePeakDbtp } = measureLoudnorm(input, preset);
   return { integratedLufs, truePeakDbtp };
 }
 
-export function verifyLoudness(input: string) {
-  const measured = measureLoudness(input);
-  const pass = Math.abs(measured.integratedLufs - loudnessTarget.integrated) <= loudnessTarget.tolerance &&
-    Number.isFinite(measured.truePeakDbtp) && measured.truePeakDbtp <= loudnessTarget.truePeak;
-  return { ...measured, target: loudnessTarget, pass };
+export function verifyLoudness(input: string, preset?: MasteringPreset) {
+  const measured = measureLoudness(input, preset);
+  const { target } = loudnessPreset(preset);
+  const pass = Math.abs(measured.integratedLufs - target.integrated) <= target.tolerance &&
+    Number.isFinite(measured.truePeakDbtp) && measured.truePeakDbtp <= target.truePeak;
+  return { ...measured, target, pass };
 }

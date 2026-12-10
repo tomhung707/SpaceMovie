@@ -1,13 +1,16 @@
-import path from 'node:path';
 import { createHash } from 'node:crypto';
 import type { AudioTrackName, SpatialHint } from '../../../contracts/audio.schema.ts';
 import type { CompiledTimeline, ContinuousAudioSpan } from '../../../contracts/timeline.schema.ts';
 import { computeDuckingGain } from './ducking.ts';
-import { reverbPresets, resolveReverbPreset, type CinematicAudioRegistry, type ReverbPreset } from './sound-library.ts';
+import { breathPocketFilter, buildRhythmicAudioAdjustments, type BreathPocket } from './rhythmic-schedule.ts';
+import {
+  masterSampleRate, publicAudioPath, reverbPresets, resolveReverbPreset, type CinematicAudioRegistry, type ReverbPreset,
+} from './sound-library.ts';
+
+export { masterSampleRate, publicAudioPath } from './sound-library.ts';
 
 export const cinematicTracks = ['narration', 'dialogue', 'foley', 'ambience', 'score', 'cinematicSfx'] as const;
 export const voiceTracks = new Set<AudioTrackName>(['narration', 'dialogue']);
-export const masterSampleRate = 48_000;
 
 export type MixClip = {
   filename: string;
@@ -18,18 +21,12 @@ export type MixClip = {
   loop?: boolean;
   fadeIn?: number;
   fadeOut?: number;
+  reverse?: boolean;
+  lowpassHz?: number;
+  trimStart?: number;
   spatial?: Pick<SpatialHint, 'pan' | 'distance'>;
   reverb?: { preset: ReverbPreset; dryLength: number };
 };
-
-export function publicAudioPath(publicDir: string, relative: string) {
-  const filename = path.resolve(publicDir, relative);
-  const inside = path.relative(publicDir, filename);
-  if (!inside || path.isAbsolute(inside) || inside === '..' || inside.startsWith(`..${path.sep}`)) {
-    throw new Error(`Audio path must be inside public/: ${relative}`);
-  }
-  return filename;
-}
 
 function continuity(spans: ContinuousAudioSpan[]) {
   const merged: ContinuousAudioSpan[] = [];
@@ -53,6 +50,7 @@ export function buildCinematicPlan(timeline: CompiledTimeline, registry: Cinemat
     throw new Error(`Timeline fps must divide the ${masterSampleRate} Hz sample rate: ${timeline.fps}`);
   }
   const totalSamples = timeline.totalFrames * samplesPerFrame;
+  const rhythmic = buildRhythmicAudioAdjustments(timeline, registry, publicDir);
   const samples = (frames: number) => frames * samplesPerFrame;
   const tracks: Record<AudioTrackName, MixClip[]> = {
     narration: [], dialogue: [], foley: [], ambience: [], score: [], cinematicSfx: [],
@@ -122,6 +120,11 @@ export function buildCinematicPlan(timeline: CompiledTimeline, registry: Cinemat
     });
   }
 
+  for (const cue of rhythmic?.semanticCues ?? []) {
+    tracks.cinematicSfx.push(cue.clip);
+    sfxTakes.push({ cueId: cue.id, assetId: cue.assetId, track: 'cinematicSfx' });
+  }
+
   for (const track of ['ambience', 'score'] as const) {
     const assets = new Map((track === 'ambience' ? registry.ambience : registry.bgm).map((asset) => [asset.id, asset]));
     const spans = continuity((track === 'ambience' ? timeline.ambienceSpans : timeline.scoreSpans) ?? []);
@@ -169,7 +172,7 @@ export function buildCinematicPlan(timeline: CompiledTimeline, registry: Cinemat
     }
   }
 
-  return { tracks, loops: [...loops], totalSamples, samplesPerFrame, sfxTakes };
+  return { tracks, loops: [...loops], totalSamples, samplesPerFrame, sfxTakes, rhythmic };
 }
 
 export function buildTrackGraph(clips: MixClip[], start: number, end: number) {
@@ -180,13 +183,16 @@ export function buildTrackGraph(clips: MixClip[], start: number, end: number) {
     if (clip.loop) inputs.push('-stream_loop', '-1');
     inputs.push('-i', clip.filename);
     const length = clip.end - clip.start;
-    const dryLength = clip.reverb?.dryLength ?? length;
+    const trimStart = clip.trimStart ?? 0;
+    const dryLength = clip.reverb?.dryLength ?? length + trimStart;
     const sourceStart = clip.sourceStart ?? 0;
     const chain = [
       `aformat=sample_fmts=fltp:sample_rates=${masterSampleRate}:channel_layouts=stereo`,
       `atrim=start_sample=${sourceStart}:end_sample=${sourceStart + dryLength}`,
       'asetpts=PTS-STARTPTS',
     ];
+    if (clip.reverse) chain.push('areverse', 'asetpts=PTS-STARTPTS');
+    if (clip.lowpassHz !== undefined) chain.push('lowpass=f=' + clip.lowpassHz);
     let gain = clip.gain;
     if (clip.spatial) {
       const { pan, distance } = clip.spatial;
@@ -199,6 +205,7 @@ export function buildTrackGraph(clips: MixClip[], start: number, end: number) {
     if (gain !== 1) chain.push(`volume=${gain}`);
     if (clip.fadeIn) chain.push(`afade=t=in:ss=0:ns=${clip.fadeIn}:curve=qsin`);
     if (clip.fadeOut) chain.push(`afade=t=out:ss=${dryLength - clip.fadeOut}:ns=${clip.fadeOut}:curve=qsin`);
+    if (trimStart) chain.push('atrim=start_sample=' + trimStart, 'asetpts=PTS-STARTPTS');
     if (clip.reverb) {
       const { delays, decay } = reverbPresets[clip.reverb.preset];
       chain.push(`aecho=1:1:${delays.join('|')}:${decay.join('|')}`, `atrim=end_sample=${length}`);
@@ -227,14 +234,18 @@ export function duckingKeyframes(timeline: Pick<CompiledTimeline, 'totalFrames' 
   return gains;
 }
 
-export function buildDuckedMasterGraph(orderedStems: string[], envelope: string, exportStems = false) {
+export function buildDuckedMasterGraph(
+  orderedStems: string[], envelope: string, exportStems = false, pockets?: readonly BreathPocket[],
+) {
   const inputs = orderedStems.flatMap((filename) => ['-i', filename]);
   inputs.push('-f', 'f32le', '-ar', String(masterSampleRate), '-ac', '1', '-i', envelope);
   const voice = cinematicTracks.flatMap((track, i) => voiceTracks.has(track) ? [`[${i}:a]`] : []);
   const foley = cinematicTracks.indexOf('foley');
   const sfx = cinematicTracks.indexOf('cinematicSfx');
   const effects = (['ambience', 'score'] as const).map((track) => `[${cinematicTracks.indexOf(track)}:a]`);
-  effects.push(exportStems ? '[sfxDry]' : `[${sfx}:a]`);
+  const sfxInput = exportStems ? '[sfxDry]' : '[' + sfx + ':a]';
+  const foleyInput = exportStems ? '[foleyDry]' : '[' + foley + ':a]';
+  if (!pockets) effects.push(sfxInput);
   const sum = (labels: string[]) => `${labels.join('')}amix=inputs=${labels.length}:duration=first:normalize=0:dropout_transition=0`;
   return {
     inputs,
@@ -244,16 +255,23 @@ export function buildDuckedMasterGraph(orderedStems: string[], envelope: string,
         `[${sfx}:a]asplit=2[sfxDry][sfxStem]`,
         `${sum(['[foleyStem]', '[sfxStem]'])}[sfx]`,
       ] : []),
-      `[${orderedStems.length}:a]asplit=2[bedGain][foleyGain]`,
-      '[bedGain]aeval=0.70*val(0),pan=stereo|c0=c0|c1=c0[envelope]',
+      '[' + orderedStems.length + ':a]asplit=2[bedGain][foleyGain]',
+      '[bedGain]aeval=0.70*val(0),pan=stereo|c0=c0|c1=c0' +
+        (pockets ? ',asplit=2[envelope][sfxEnvelope]' : '[envelope]'),
       // Half the attenuation in dB preserves contact transients under VO. The fixed
       // trim leaves headroom when dialogue drops away, and an authored zero still mutes.
       '[foleyGain]aeval=0.58*sqrt(val(0)),pan=stereo|c0=c0|c1=c0[contactEnvelope]',
-      `${exportStems ? '[foleyDry]' : `[${foley}:a]`}[contactEnvelope]amultiply[contacts]`,
-      `${sum(effects)}[effects]`,
+      foleyInput + '[contactEnvelope]amultiply[contacts]',
+      sum(effects) + (pockets?.length ? ',' + breathPocketFilter(pockets) : '') + '[effects]',
       '[effects][envelope]amultiply[ducked]',
       `${sum(voice)}${exportStems ? ',asplit=2[voice][dialogue]' : '[voice]'}`,
-      `${sum(['[ducked]', '[contacts]'])}${exportStems ? ',asplit=2[bed][background]' : '[bed]'}`,
+      ...(pockets ? [
+        sfxInput + '[sfxEnvelope]amultiply[cinematicFx]',
+        sum(['[contacts]', '[cinematicFx]']) + (exportStems ? ',asplit=2[fx][sfxPostDuck]' : '[fx]'),
+        ...(exportStems ? ['[ducked]asplit=2[underscoreMix][underscore]'] : []),
+      ] : []),
+      sum(pockets ? [exportStems ? '[underscoreMix]' : '[ducked]', '[fx]'] : ['[ducked]', '[contacts]']) +
+        (exportStems ? ',asplit=2[bed][background]' : '[bed]'),
       `${sum(['[voice]', '[bed]'])}[mix]`,
     ].join(';\n'),
   };

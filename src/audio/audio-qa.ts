@@ -1,12 +1,14 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import type { RemotionCaption, SfxCue, VoManifest } from '../../contracts/audio.schema.ts';
+import type { RemotionCaption, RhythmicAudioPlan, SfxCue, VoManifest } from '../../contracts/audio.schema.ts';
 import type { CharacterSfxEventType } from '../../contracts/motion.schema.ts';
 import type { AudioRegistry } from '../../contracts/registry.schema.ts';
 import type { CompiledTimeline } from '../../contracts/timeline.schema.ts';
 import { extractManifestEmphasis } from './emphasis-cues.ts';
-import { hash, normalizeText } from './local-runtime.ts';
-import { ffmpeg, measureLoudness } from './mix/ffmpeg.ts';
+import { normalizeText } from './local-runtime.ts';
+import { decodeWav, type DecodedWav } from './mix/wav.ts';
+import { ffmpeg, loudnessPreset, measureLoudness } from './mix/ffmpeg.ts';
+import { headroomStemPaths, measureVoHeadroom } from './mix/master-qc.ts';
 import {
   CHARACTER_SFX, CHARACTER_SFX_MAX_GAIN, CHARACTER_SFX_MIN_GAP_MS, characterSfxEventForAsset, mapMotionEventMarkersToSfx,
 } from './motion-sfx-mapper.ts';
@@ -23,83 +25,6 @@ export const LEVEL_6_AUDIO_TARGETS = {
 
 const toDb = (amplitude: number) => amplitude > 0 ? 20 * Math.log10(amplitude) : -Infinity;
 const quantize = (value: number) => Number.isFinite(value) ? Number(value.toFixed(3)) : null;
-
-function decodeWav(wav: Buffer) {
-  const invalid = () => new Error('Invalid or unsupported RIFF/WAVE PCM');
-  if (wav.length < 12 || wav.toString('ascii', 0, 4) !== 'RIFF' ||
-      wav.toString('ascii', 8, 12) !== 'WAVE' || wav.readUInt32LE(4) !== wav.length - 8) throw invalid();
-
-  let format: Buffer | undefined;
-  let pcm: Buffer | undefined;
-  for (let offset = 12; offset < wav.length;) {
-    if (offset + 8 > wav.length) throw invalid();
-    const name = wav.toString('ascii', offset, offset + 4);
-    const size = wav.readUInt32LE(offset + 4);
-    const start = offset + 8;
-    const end = start + size;
-    offset = end + (size % 2);
-    if (offset > wav.length) throw invalid();
-    if (name === 'fmt ') {
-      if (format) throw invalid();
-      format = wav.subarray(start, end);
-    }
-    if (name === 'data') {
-      if (pcm) throw invalid();
-      pcm = wav.subarray(start, end);
-    }
-  }
-  if (!format || format.length < 16 || !pcm?.length) throw invalid();
-  const channels = format.readUInt16LE(2);
-  const sampleRate = format.readUInt32LE(4);
-  const frameBytes = format.readUInt16LE(12);
-  const bitsPerSample = format.readUInt16LE(14);
-  let codec = format.readUInt16LE(0);
-  let validBits = bitsPerSample;
-  let channelMask = channels === 1 ? 4 : 3;
-  if (codec === 0xfffe) {
-    if (format.length < 40 || format.readUInt16LE(16) < 22 ||
-        format.toString('hex', 28, 40) !== '00001000800000aa00389b71') throw invalid();
-    validBits = format.readUInt16LE(18);
-    channelMask = format.readUInt32LE(20) || channelMask;
-    codec = format.readUInt32LE(24);
-  }
-  const float = codec === 3 && bitsPerSample === 32 && validBits === 32;
-  const integer = codec === 1 && [16, 24, 32].includes(bitsPerSample);
-  if ((!float && !integer) || (channels !== 1 && channels !== 2) || sampleRate < 1 ||
-    validBits < 1 || validBits > bitsPerSample || frameBytes !== bitsPerSample / 8 * channels ||
-    format.readUInt32LE(8) !== frameBytes * sampleRate || pcm.length % frameBytes !== 0) throw invalid();
-
-  const bytes = bitsPerSample / 8;
-  const integerScale = 2 ** (bitsPerSample - 1);
-  const positiveRail = integer ? 1 - 2 ** (1 - validBits) : 1;
-  const frames = pcm.length / frameBytes;
-  const data = pcm;
-  const sample = float
-    ? (offset: number) => data.readFloatLE(offset)
-    : (offset: number) => data.readIntLE(offset, bytes) / integerScale;
-  let peak = 0;
-  let clippedSamples = 0;
-  for (let offset = 0; offset < data.length; offset += bytes) {
-    const value = sample(offset);
-    if (!Number.isFinite(value)) throw new Error('Non-finite float WAV sample');
-    peak = Math.max(peak, Math.abs(value));
-    if (value >= positiveRail || value <= -1) clippedSamples++;
-  }
-
-  const signature = hash(Buffer.concat([
-    Buffer.from([codec, channels, bitsPerSample, validBits]),
-    Buffer.from(sampleRate + ':' + channelMask + ':', 'ascii'), data,
-  ]));
-  return {
-    stats: { channels, sampleRate, bitsPerSample, validBits, frames, durationMs: frames * 1000 / sampleRate,
-      samplePeakDbfs: peak === 0 ? null : toDb(peak), clippedSamples, silent: peak === 0, signature },
-    rms(start: number, end: number) {
-      let sum = 0;
-      for (let offset = start * frameBytes; offset < end * frameBytes; offset += bytes) sum += sample(offset) ** 2;
-      return Math.sqrt(sum / ((end - start) * channels));
-    },
-  };
-}
 
 export async function inspectWav(filename: string) {
   return decodeWav(await fs.readFile(filename)).stats;
@@ -147,6 +72,11 @@ type Level6Input = {
   /** Combined VO and summed non-VO stems, respectively, at the master timeline origin. */
   voiceStemPath?: string;
   backgroundStemPath?: string;
+  rhythmic?: Pick<RhythmicAudioPlan, 'masteringPreset' | 'minVoHeadroomDb'> & {
+    expectVoice: boolean;
+    underscoreStemPath?: string;
+    sfxStemPath?: string;
+  };
   manifest?: VoManifest;
   publicDir?: string;
   emphasisByShot?: Readonly<Partial<Record<string, readonly string[]>>>;
@@ -164,7 +94,7 @@ type Level6Input = {
   ffmpeg?: boolean;
 };
 
-type Level6BuildOptions = Omit<Level6Input, 'voiceStemPath' | 'backgroundStemPath' | 'motion' | 'pronunciationFixtures'> & {
+type Level6BuildOptions = Omit<Level6Input, 'voiceStemPath' | 'backgroundStemPath' | 'rhythmic' | 'motion' | 'pronunciationFixtures'> & {
   stemsDir?: string;
   timeline?: CompiledTimeline;
   registry?: AudioRegistry;
@@ -192,6 +122,8 @@ function buildMotionAudit(timeline: CompiledTimeline, registry?: AudioRegistry):
 
 /** Build a Level 6 audit from published mix stems and the original timeline and VO evidence. */
 export function buildLevel6AudioAuditInput({ stemsDir, timeline, registry, ...input }: Level6BuildOptions): Level6Input {
+  const paths = stemsDir && headroomStemPaths(stemsDir);
+  const rhythmic = timeline?.rhythmicAudio;
   const pronunciationFixtures: PronunciationFixture[] | undefined = input.manifest?.utterances.map((utterance) => {
     const { shotId, text: written, normalizedText, captions, voiceId, pronunciationMap: overrides } = utterance;
     // Existing manifests store normalized written text and record the synthesis dictionary separately.
@@ -202,14 +134,19 @@ export function buildLevel6AudioAuditInput({ stemsDir, timeline, registry, ...in
   });
   return {
     ...input,
-    voiceStemPath: stemsDir ? path.join(stemsDir, 'dialogue.wav') : undefined,
-    backgroundStemPath: stemsDir ? path.join(stemsDir, 'background.wav') : undefined,
+    voiceStemPath: paths ? paths.voice : undefined,
+    backgroundStemPath: paths ? paths.background : undefined,
+    rhythmic: rhythmic && {
+      masteringPreset: rhythmic.masteringPreset, minVoHeadroomDb: rhythmic.minVoHeadroomDb,
+      expectVoice: timeline.voSpans.length > 0,
+      underscoreStemPath: paths ? paths.underscore : undefined,
+      sfxStemPath: paths ? paths.sfx : undefined,
+    },
     pronunciationFixtures,
     motion: timeline && buildMotionAudit(timeline, registry),
   };
 }
 
-type DecodedWav = ReturnType<typeof decodeWav>;
 const QUIET_SPEECH = 10 ** (-50 / 20);
 const windowFrames = (rate: number, ms: number) => Math.max(1, Math.round(rate * ms / 1000));
 
@@ -324,26 +261,30 @@ export async function auditLevel6Audio(input: Level6Input) {
   }
 
   let loudness: ReturnType<typeof measureEbuR128> | null = null;
+  const target = input.rhythmic ? loudnessPreset(input.rhythmic.masteringPreset).target : {
+    integrated: LEVEL_6_AUDIO_TARGETS.integratedLufs, truePeak: LEVEL_6_AUDIO_TARGETS.truePeakDbtp,
+    tolerance: LEVEL_6_AUDIO_TARGETS.loudnessTolerance,
+  };
   if (master) {
     checkSignal(master, input.masterPath);
     if (master.stats.channels !== 2 || master.stats.sampleRate !== 48_000) {
       report('MASTER_FORMAT', input.masterPath, 'Expected stereo 48 kHz WAV');
     }
-    if ((master.stats.samplePeakDbfs ?? -Infinity) > LEVEL_6_AUDIO_TARGETS.truePeakDbtp) {
-      report('SAMPLE_PEAK', input.masterPath, 'Sample peak exceeds the -1 dB ceiling');
+    if ((master.stats.samplePeakDbfs ?? -Infinity) > target.truePeak) {
+      report('SAMPLE_PEAK', input.masterPath, 'Sample peak exceeds the ' + target.truePeak + ' dB ceiling');
     }
     if (input.ffmpeg !== false) {
       try {
-        loudness = measureEbuR128(input.masterPath);
+        loudness = input.rhythmic ? measureLoudness(input.masterPath, input.rhythmic.masteringPreset) : measureEbuR128(input.masterPath);
       } catch (error) {
         const cause = error as NodeJS.ErrnoException;
         report('LOUDNESS_UNVERIFIED', input.masterPath, cause.code === 'ENOENT' ? 'FFmpeg unavailable' : cause.message, 'unverified');
       }
       if (loudness) {
-        if (Math.abs(loudness.integratedLufs - LEVEL_6_AUDIO_TARGETS.integratedLufs) > LEVEL_6_AUDIO_TARGETS.loudnessTolerance) {
+        if (Math.abs(loudness.integratedLufs - target.integrated) > target.tolerance) {
           report('INTEGRATED_LOUDNESS', input.masterPath, 'Measured ' + loudness.integratedLufs + ' LUFS');
         }
-        if (loudness.truePeakDbtp === null || !Number.isFinite(loudness.truePeakDbtp) || loudness.truePeakDbtp > LEVEL_6_AUDIO_TARGETS.truePeakDbtp) {
+        if (loudness.truePeakDbtp === null || !Number.isFinite(loudness.truePeakDbtp) || loudness.truePeakDbtp > target.truePeak) {
           report('TRUE_PEAK', input.masterPath, 'Measured ' + loudness.truePeakDbtp + ' dBTP');
         }
       }
@@ -424,7 +365,33 @@ export async function auditLevel6Audio(input: Level6Input) {
   }
 
   let minimumHeadroomDb: number | null = null;
-  if (input.voiceStemPath && input.backgroundStemPath) {
+  if (input.rhythmic) {
+    const { expectVoice, minVoHeadroomDb, underscoreStemPath, sfxStemPath } = input.rhythmic;
+    const { voiceStemPath, backgroundStemPath } = input;
+    if (expectVoice) {
+      if (master && voiceStemPath && backgroundStemPath && underscoreStemPath && sfxStemPath) {
+        const [voice, background, underscore, sfx] = await Promise.all(
+          [voiceStemPath, backgroundStemPath, underscoreStemPath, sfxStemPath].map(load),
+        );
+        if (voice && background && underscore && sfx) {
+          checkSignal(voice, voiceStemPath);
+          checkSignal(background, backgroundStemPath, true);
+          checkSignal(underscore, underscoreStemPath, true);
+          checkSignal(sfx, sfxStemPath, true);
+          const result = measureVoHeadroom({ voice, background, underscore, sfx }, minVoHeadroomDb, master.stats.frames);
+          minimumHeadroomDb = result.minimumDb === null ? null : quantize(result.minimumDb);
+          if (!result.formatPass || voice.stats.sampleRate !== master.stats.sampleRate || voice.stats.channels !== master.stats.channels) {
+            report('STEM_FORMAT', 'masking', 'Expected coextensive voice, background, underscore and SFX stems in the master format');
+          } else if (!result.activeWindows) {
+            report('NARRATION_INAUDIBLE', 'masking', 'The voice stem has no active speech windows');
+          } else if (!result.pass) {
+            report('NARRATION_MASKING', 'masking', 'Voice headroom over ' + result.limitingStem + ' falls to ' +
+              minimumHeadroomDb + ' dB at ' + result.worstWindowStartMs + ' ms, below ' + minVoHeadroomDb + ' dB');
+          }
+        } else report('MASKING_UNVERIFIED', 'masking', 'The rhythmic mix stems could not be decoded', 'unverified');
+      } else report('MASKING_UNVERIFIED', 'masking', 'Supply the master and common-origin voice, background, underscore and post-duck SFX stems', 'unverified');
+    }
+  } else if (input.voiceStemPath && input.backgroundStemPath) {
     const voice = await load(input.voiceStemPath);
     const background = await load(input.backgroundStemPath);
     if (voice && background && master) {

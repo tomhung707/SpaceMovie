@@ -1,7 +1,10 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs/promises';
-import { ffmpeg, loudnessTarget, measureLoudness } from './ffmpeg.ts';
-import { masterSampleRate } from './cinematic.ts';
+import path from 'node:path';
+import type { MasteringPreset } from '../../../contracts/audio.schema.ts';
+import { ffmpeg, loudnessPreset, verifyLoudness } from './ffmpeg.ts';
+import { masterSampleRate } from './sound-library.ts';
+import { decodeWav, type DecodedWav } from './wav.ts';
 
 type ProbeStream = {
   codec_type: string;
@@ -36,16 +39,80 @@ function samplePeak(input: string) {
   return peak === '-inf' ? -Infinity : Number(peak);
 }
 
-function signalQc(input: string, allowSilence: boolean) {
-  const level = measureLoudness(input);
+function signalQc(input: string, allowSilence: boolean, preset?: MasteringPreset) {
+  const { target: _target, pass: loudnessPass, ...level } = verifyLoudness(input, preset);
   const samplePeakDbfs = samplePeak(input);
   const silent = samplePeakDbfs === -Infinity;
   // astats prints six decimal places. This cutoff covers both full-scale PCM24 rails.
   const noClipping = samplePeakDbfs < -0.000001;
-  const pass = noClipping && (silent && allowSilence ||
-    Math.abs(level.integratedLufs - loudnessTarget.integrated) <= loudnessTarget.tolerance &&
-    Number.isFinite(level.truePeakDbtp) && level.truePeakDbtp <= loudnessTarget.truePeak);
+  const pass = noClipping && (silent && allowSilence || loudnessPass);
   return { ...level, samplePeakDbfs, silent, noClipping, pass };
+}
+
+type VoHeadroomStems<T> = { voice: T; background: T; underscore: T; sfx: T };
+type HeadroomSignal = Pick<DecodedWav, 'rms' | 'peak'> & {
+  stats: Pick<DecodedWav['stats'], 'frames' | 'sampleRate' | 'channels'>;
+};
+
+export function headroomStemPaths(directory: string): VoHeadroomStems<string> {
+  return {
+    voice: path.join(directory, 'dialogue.wav'), background: path.join(directory, 'background.wav'),
+    underscore: path.join(directory, 'underscore.wav'), sfx: path.join(directory, 'sfx-post-duck.wav'),
+  };
+}
+
+export function measureVoHeadroom(
+  { voice, background, underscore, sfx }: VoHeadroomStems<HeadroomSignal>,
+  minimumRequiredDb: number,
+  expectedFrames = voice.stats.frames,
+) {
+  const { frames, sampleRate, channels } = voice.stats;
+  const backing = { background, underscore, sfx };
+  const formatPass = frames === expectedFrames && Object.values(backing).every(({ stats }) =>
+    stats.frames === frames && stats.sampleRate === sampleRate && stats.channels === channels);
+  // Match the benchmark's 400 ms windows and 100 ms hop, comparing VO RMS to actual backing peaks.
+  const scan = (gateDbfs: number) => {
+    const step = Math.max(1, Math.round(sampleRate / 10));
+    const window = 4 * step;
+    const gate = 10 ** (gateDbfs / 20);
+    let activeWindows = 0;
+    let minimumDb = Infinity;
+    let worstWindowStartMs: number | null = null;
+    let limitingStem: keyof typeof backing | null = null;
+    for (let start = 0; start < frames; start += step) {
+      const end = Math.min(start + window, frames);
+      const speech = voice.rms(start, end);
+      if (speech < gate) continue;
+      activeWindows++;
+      for (const name of ['background', 'underscore', 'sfx'] as const) {
+        const headroom = 20 * Math.log10(speech / backing[name].peak(start, end));
+        if (headroom >= minimumDb) continue;
+        minimumDb = headroom;
+        worstWindowStartMs = start * 1_000 / sampleRate;
+        limitingStem = name;
+      }
+    }
+    return { activeWindows, minimumDb, worstWindowStartMs, limitingStem };
+  };
+  const empty = { activeWindows: 0, minimumDb: Infinity, worstWindowStartMs: null, limitingStem: null };
+  const normal = formatPass ? scan(-28) : empty;
+  const result = formatPass && !normal.activeWindows ? scan(-50) : normal;
+  return {
+    ...result,
+    minimumDb: Number.isFinite(result.minimumDb) ? result.minimumDb : null,
+    formatPass, minimumRequiredDb,
+    pass: formatPass && result.activeWindows > 0 && result.minimumDb >= minimumRequiredDb,
+  };
+}
+
+export async function verifyVoHeadroom(
+  paths: VoHeadroomStems<string>, minimumRequiredDb: number, expectedFrames: number,
+) {
+  const load = async (filename: string) => decodeWav(await fs.readFile(filename));
+  const [voice, background, underscore, sfx] = await Promise.all(
+    [paths.voice, paths.background, paths.underscore, paths.sfx].map(load),
+  );
+  return measureVoHeadroom({ voice, background, underscore, sfx }, minimumRequiredDb, expectedFrames);
 }
 
 export async function measureLoopSeam(filename: string) {
@@ -82,8 +149,9 @@ export async function measureLoopSeam(filename: string) {
 
 export function verifyMasterQc(input: {
   master: string; encoded: string; totalFrames: number; fps: number; allowSilence?: boolean; expectVideo?: boolean;
+  masteringPreset?: MasteringPreset;
 }) {
-  const { master, encoded, totalFrames, fps, allowSilence = false, expectVideo = false } = input;
+  const { master, encoded, totalFrames, fps, allowSilence = false, expectVideo = false, masteringPreset } = input;
   const masterStream = probe(master).find((stream) => stream.codec_type === 'audio');
   const encodedStreams = probe(encoded);
   const audio = encodedStreams.find((stream) => stream.codec_type === 'audio');
@@ -105,8 +173,9 @@ export function verifyMasterQc(input: {
   const syncPass = Math.abs(pcmTime.duration - expectedSeconds) <= 1 / masterSampleRate &&
     Math.abs(pcmTime.start) <= 1 / masterSampleRate &&
     withinFrame(aacTime.start, 0) && withinFrame(aacTime.end, expectedSeconds) && avPass;
-  const pcm = signalQc(master, allowSilence);
-  const aac = signalQc(encoded, allowSilence);
+  const pcm = signalQc(master, allowSilence, masteringPreset);
+  const aac = signalQc(encoded, allowSilence, masteringPreset);
+  const { target: loudnessTarget } = loudnessPreset(masteringPreset);
   const formatPass = masterStream.codec_name === 'pcm_s24le' && audio.codec_name === 'aac' &&
     stereo48k(masterStream) && stereo48k(audio);
 
