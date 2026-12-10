@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { TimingSourceSchema } from './audio.schema.ts';
+import { RhythmicAudioPlanSchema, TimingSourceSchema } from './audio.schema.ts';
 import { MotionSceneSpecSchema, MotionTimelineSpecSchema } from './motion.schema.ts';
 import { HexColorSchema } from './registry.schema.ts';
 import { ProductionVisibilityPolicySchema } from './visibility.ts';
@@ -380,6 +380,7 @@ export const BriefSchema = z
     showTitleBanner: z.boolean().optional(),
     visibilityPolicy: ProductionVisibilityPolicySchema.optional(),
     motionTimeline: MotionTimelineSpecSchema.optional(),
+    rhythmicAudio: RhythmicAudioPlanSchema.optional(),
     shots: z.array(BriefShotSchema).min(1),
   })
   .superRefine((brief, ctx) => {

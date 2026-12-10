@@ -1,0 +1,2411 @@
+{
+  "schemaVersion": "2.0",
+  "id": "cosmic-phase12-a-studio",
+  "title": "Phase 12A Studio Baseline: Vũ trụ lớn đến mức nào?",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "seed": 910,
+  "style": "cosmic-motion-v1",
+  "timingSource": "aligned-vo",
+  "caption": {
+    "fontFamily": "Segoe UI, Arial, sans-serif",
+    "fontSize": 54,
+    "color": "#FFF6E8",
+    "highlight": "#FFD42A",
+    "outline": "#061821",
+    "outlineWidth": 8,
+    "lineSpacing": 1.24,
+    "maxLines": 2,
+    "safeZone": "mobile-9x16"
+  },
+  "captionMode": "karaoke",
+  "showProgressBar": true,
+  "showTitleBanner": false,
+  "visibilityPolicy": {
+    "showSourceAttribution": false,
+    "showTechnicalAnnotations": false,
+    "showDebugOverlay": false,
+    "showSubtitles": true,
+    "showScientificLabels": true,
+    "showEducationalCallouts": true,
+    "showScaleDisclaimerWhenRequired": false
+  },
+  "motionTimeline": {
+    "runtimeVersion": "cosmic-motion-1.3.0",
+    "visualExplanationPlan": {
+      "schemaVersion": "1.0",
+      "briefId": "cosmic-m4-universe-scale-cinematic",
+      "centralQuestion": "Vũ trụ lớn đến mức nào?",
+      "beats": [
+        {
+          "beatId": "b1",
+          "shotId": "s01_hook",
+          "narration": "Vũ trụ mới mười ba phẩy tám tỷ năm tuổi. Sao phần ta thấy lại rộng tới chín mươi ba tỷ năm ánh sáng?",
+          "scientificClaim": "Vũ trụ khoảng 13,8 tỷ năm tuổi. Do không gian giãn nở trong lúc ánh sáng lan truyền, khoảng cách hiện tại có thể lớn hơn quãng đường suy từ thời gian ánh sáng truyền nhân với tốc độ ánh sáng. Vũ trụ quan sát được có đường kính hiện tại khoảng 93 tỷ năm ánh sáng.",
+          "viewerQuestion": "Vì sao đường kính quan sát tính bằng năm ánh sáng lớn hơn con số tuổi?",
+          "visualEvidence": "Vòng quan sát hiện quanh Trái Đất và các cụm sao; cảnh tiến nhẹ đến vùng sáng.",
+          "subject": "horizon",
+          "subjectAction": "Vòng quan sát hiện quanh Trái Đất và các cụm sao; cảnh tiến nhẹ đến vùng sáng.",
+          "hostAction": "TomHưng giật mình và hướng về vùng quan sát.",
+          "hostPresence": "hero",
+          "cameraIntent": "Đẩy sát vào vòng quan sát để mở câu hỏi về kích thước.",
+          "compositionFamily": "character-led-opening",
+          "transitionMotivation": "Mở bằng câu hỏi tuổi vũ trụ và đường kính.",
+          "expectedViewerTakeaway": "Tuổi 13,8 tỷ năm khơi ra câu hỏi được giải ở cảnh giãn nở.",
+          "sourceReference": "https://assets.cambridge.org/97811088/38078/excerpt/9781108838078_excerpt.pdf#page=2 | https://www.nasa.gov/science-research/astrophysics/how-big-is-space-we-asked-a-nasa-expert-episode-61/",
+          "requiredVisualKinds": [
+            "orbit-ring",
+            "earth"
+          ]
+        },
+        {
+          "beatId": "b2",
+          "shotId": "s02_sunlight",
+          "narration": "Thử bắt đầu từ Trái Đất. Ánh sáng Mặt Trời mất khoảng tám phút hai mươi giây để tới đây. Quãng đường ánh sáng đi trong một năm gọi là một năm ánh sáng.",
+          "scientificClaim": "Ánh sáng mất khoảng 8 phút 20 giây từ Mặt Trời tới Trái Đất. Một năm ánh sáng là quãng đường ánh sáng truyền trong chân không trong một năm.",
+          "viewerQuestion": "Năm ánh sáng đo gì?",
+          "visualEvidence": "Tia vàng đi từ rìa Mặt Trời tới Trái Đất trên đường đo.",
+          "subject": "sun-earth-path",
+          "subjectAction": "Tia vàng đi từ rìa Mặt Trời tới Trái Đất trên đường đo.",
+          "hostAction": "TomHưng chỉ theo tia sáng để dẫn mắt tới Trái Đất.",
+          "hostPresence": "secondary",
+          "cameraIntent": "Giữ cả hai đầu đường đi trong khung để chiều truyền rõ ràng.",
+          "compositionFamily": "journey-follow-path",
+          "transitionMotivation": "Mở rộng thước đo thêm một cấp.",
+          "expectedViewerTakeaway": "Tia sáng đi một quãng đường, mất thời gian để đến nơi.",
+          "sourceReference": "NASA Science (SRC-VOYAGER, SRC-MILKY-WAY)",
+          "requiredVisualKinds": [
+            "sun",
+            "earth",
+            "distance-track"
+          ]
+        },
+        {
+          "beatId": "b3",
+          "shotId": "s03_nearest_star",
+          "narration": "Rời Hệ Mặt Trời, tới ngôi sao gần nhất cũng đã hơn bốn năm ánh sáng. Nghĩa là ánh sáng bạn nhận hôm nay đã rời ngôi sao ấy hơn bốn năm trước.",
+          "scientificClaim": "Một năm ánh sáng là quãng đường ánh sáng truyền trong chân không trong một năm. Proxima Centauri, ngôi sao gần Mặt Trời nhất, cách khoảng 4,24 năm ánh sáng.",
+          "viewerQuestion": "Ta thấy Proxima Centauri của thời điểm nào?",
+          "visualEvidence": "Một xung sáng vượt đường đo từ Proxima Centauri đến Trái Đất.",
+          "subject": "nearest-star",
+          "subjectAction": "Một xung sáng vượt đường đo từ Proxima Centauri đến Trái Đất.",
+          "hostAction": "Cả khung dành cho đường truyền liên sao.",
+          "hostPresence": "offscreen",
+          "cameraIntent": "Lùi nhẹ để mở khoảng trống giữa hai đầu tia.",
+          "compositionFamily": "fullscreen-science-viz",
+          "transitionMotivation": "Mở rộng thước đo thêm một cấp.",
+          "expectedViewerTakeaway": "Ánh sáng từ Proxima Centauri ta nhận hôm nay đã đi hơn bốn năm.",
+          "sourceReference": "NASA Science (SRC-VOYAGER, SRC-MILKY-WAY)",
+          "requiredVisualKinds": [
+            "sun",
+            "earth",
+            "distance-track"
+          ]
+        },
+        {
+          "beatId": "b4",
+          "shotId": "s04_milky_way",
+          "narration": "Lùi thêm một bước, cả vùng sao lân cận chỉ là một chấm nhỏ. Đĩa sao của Ngân Hà rộng khoảng một trăm nghìn năm ánh sáng.",
+          "scientificClaim": "Đĩa sao Ngân Hà rộng khoảng 100.000 năm ánh sáng.",
+          "viewerQuestion": "Vùng lân cận Hệ Mặt Trời lớn cỡ nào so với Ngân Hà?",
+          "visualEvidence": "Máy quay lùi để lộ các cánh xoắn, trong đó vị trí lân cận Mặt Trời được khoanh bằng vòng lam.",
+          "subject": "galaxy-core",
+          "subjectAction": "Máy quay lùi để lộ các cánh xoắn, trong đó vị trí lân cận Mặt Trời được khoanh bằng vòng lam.",
+          "hostAction": "Cả khung dành cho sơ đồ nhìn từ trên xuống.",
+          "hostPresence": "offscreen",
+          "cameraIntent": "Cho thấy vị trí tương đối của Mặt Trời trong đĩa sao.",
+          "compositionFamily": "top-down-diagram",
+          "transitionMotivation": "Mở rộng thước đo thêm một cấp.",
+          "expectedViewerTakeaway": "Khoảng cách đến sao gần nhất rất nhỏ so với bề ngang đĩa sao Ngân Hà.",
+          "sourceReference": "https://science.nasa.gov/universe/stories/quick-reads/how-big-is-our-galaxy-the-milky-way/ | https://assets.cambridge.org/97811088/38078/excerpt/9781108838078_excerpt.pdf#page=2",
+          "requiredVisualKinds": [
+            "sun",
+            "orbit-ring",
+            "distance-track"
+          ]
+        },
+        {
+          "beatId": "b5",
+          "shotId": "s05_expansion",
+          "narration": "Giờ tưởng tượng một tia sáng đang bay về phía ta, trong khi các khoảng cách trong không gian giãn ra. Vì thế, nơi phát ra ánh sáng có thể ở xa hơn nhiều vào lúc ta nhận được nó.",
+          "scientificClaim": "Vũ trụ khoảng 13,8 tỷ năm tuổi. Do không gian giãn nở trong lúc ánh sáng lan truyền, khoảng cách hiện tại có thể lớn hơn quãng đường suy từ thời gian ánh sáng truyền nhân với tốc độ ánh sáng.",
+          "viewerQuestion": "Vì sao không thể lấy tuổi vũ trụ nhân tốc độ ánh sáng để tìm bán kính quan sát?",
+          "visualEvidence": "Trong lúc tia vàng đi sang trái, lưới và các mốc không gian giãn theo trục ngang. Hai đầu chuyển động đối xứng quanh trung điểm sơ đồ.",
+          "subject": "space-grid",
+          "subjectAction": "Trong lúc tia vàng đi sang trái, lưới và các mốc không gian giãn theo trục ngang. Hai đầu chuyển động đối xứng quanh trung điểm sơ đồ.",
+          "hostAction": "Cả khung dành cho hai chuyển động đồng thời.",
+          "hostPresence": "offscreen",
+          "cameraIntent": "Định khung ổn định để thấy khoảng cách giữa các mốc tăng trong lúc tia sáng chạy.",
+          "compositionFamily": "scientific-cutaway",
+          "transitionMotivation": "Chuyển từ các khoảng cách lân cận sang lý do khoảng cách vũ trụ học tăng.",
+          "expectedViewerTakeaway": "Khoảng cách hiện tại đã tăng trong thời gian ánh sáng truyền.",
+          "sourceReference": "https://assets.cambridge.org/97811088/38078/excerpt/9781108838078_excerpt.pdf#page=2 | https://www.nasa.gov/science-research/astrophysics/how-big-is-space-we-asked-a-nasa-expert-episode-61/",
+          "requiredVisualKinds": [
+            "gravity-grid",
+            "marble",
+            "earth",
+            "sun"
+          ]
+        },
+        {
+          "beatId": "b6",
+          "shotId": "s06_payoff",
+          "narration": "Con số chín mươi ba tỷ năm ánh sáng là bề ngang của vùng ta quan sát được hôm nay. Còn toàn bộ vũ trụ lớn đến đâu, chúng ta vẫn chưa biết.",
+          "scientificClaim": "Vũ trụ quan sát được có đường kính hiện tại khoảng 93 tỷ năm ánh sáng. Chưa biết kích thước toàn bộ vũ trụ, kể cả vũ trụ hữu hạn hay vô hạn.",
+          "viewerQuestion": "Chín mươi ba tỷ năm ánh sáng là đường kính của vùng nào?",
+          "visualEvidence": "Vòng sáng bao lấy trường cụm sao; thước cắt ngang vòng qua vị trí người quan sát. Nền sao tiếp tục bên ngoài vòng.",
+          "subject": "observable-horizon",
+          "subjectAction": "Vòng sáng bao lấy trường cụm sao; thước cắt ngang vòng qua vị trí người quan sát. Nền sao tiếp tục bên ngoài vòng.",
+          "hostAction": "TomHưng nhún vương miện bên cạnh kết quả.",
+          "hostPresence": "secondary",
+          "cameraIntent": "Khung đủ rộng để thấy cả vòng quan sát và nền sao bên ngoài.",
+          "compositionFamily": "cause-effect-transformation",
+          "transitionMotivation": "Chuyển từ sơ đồ giãn nở một chiều sang vòng quan sát mọi hướng.",
+          "expectedViewerTakeaway": "Con số chỉ kích thước phần quan sát được hiện nay; kích thước toàn vũ trụ chưa rõ.",
+          "sourceReference": "https://assets.cambridge.org/97811088/38078/excerpt/9781108838078_excerpt.pdf#page=2 | https://www.nasa.gov/science-research/astrophysics/how-big-is-space-we-asked-a-nasa-expert-episode-61/",
+          "requiredVisualKinds": [
+            "orbit-ring",
+            "distance-track",
+            "earth",
+            "galaxy"
+          ]
+        }
+      ]
+    },
+    "sharedObjects": [],
+    "motionDirectionPlan": {
+      "schemaVersion": "1.0",
+      "briefId": "cosmic-m4-universe-scale-cinematic",
+      "beats": [
+        {
+          "shotId": "s01_hook",
+          "primarySubject": "horizon",
+          "primaryMotionPreset": "gentle-float",
+          "secondaryMotionPresets": [],
+          "cameraPreset": "pullback-reveal",
+          "cameraIntent": "establish",
+          "transitionType": "none",
+          "tomHungAction": "surprise",
+          "motionEventSfx": []
+        },
+        {
+          "shotId": "s02_sunlight",
+          "primarySubject": "sun",
+          "primaryMotionPreset": "solar-corona-pulse",
+          "secondaryMotionPresets": [
+            "solar-plasma-shimmer"
+          ],
+          "cameraPreset": "horizontal-pan",
+          "cameraIntent": "follow",
+          "transitionType": "zoom-through",
+          "tomHungAction": "point-right",
+          "motionEventSfx": []
+        },
+        {
+          "shotId": "s03_nearest_star",
+          "primarySubject": "nearest-star",
+          "primaryMotionPreset": "gentle-float",
+          "secondaryMotionPresets": [],
+          "cameraPreset": "focus-shift",
+          "cameraIntent": "compare",
+          "transitionType": "foreground-wipe",
+          "tomHungAction": "offscreen",
+          "motionEventSfx": []
+        },
+        {
+          "shotId": "s04_milky_way",
+          "primarySubject": "s04_milky_way-galaxy",
+          "primaryMotionPreset": "galaxy-spiral-rotation",
+          "secondaryMotionPresets": [],
+          "cameraPreset": "extreme-scale-pullback",
+          "cameraIntent": "reveal",
+          "transitionType": "scale-handoff",
+          "tomHungAction": "offscreen",
+          "motionEventSfx": []
+        },
+        {
+          "shotId": "s05_expansion",
+          "primarySubject": "space-grid",
+          "primaryMotionPreset": "gentle-float",
+          "secondaryMotionPresets": [],
+          "cameraPreset": "parallax-drift",
+          "cameraIntent": "discover",
+          "transitionType": "camera-zoom",
+          "tomHungAction": "offscreen",
+          "motionEventSfx": []
+        },
+        {
+          "shotId": "s06_payoff",
+          "primarySubject": "observable-horizon",
+          "primaryMotionPreset": "gentle-float",
+          "secondaryMotionPresets": [],
+          "cameraPreset": "camera-settle",
+          "cameraIntent": "resolve",
+          "transitionType": "match-position",
+          "tomHungAction": "brand-signature",
+          "motionEventSfx": []
+        }
+      ]
+    }
+  },
+  "shots": [
+    {
+      "id": "s01_hook",
+      "chapterId": "ch01_scale",
+      "narrativePurpose": "Tuổi 13,8 tỷ năm khơi ra câu hỏi được giải ở cảnh giãn nở.",
+      "padStartFrames": 0,
+      "padEndFrames": 0,
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "pulse-callout",
+      "expression": "focused",
+      "dialogueText": "Vũ trụ mới mười ba phẩy tám tỷ năm tuổi. Sao phần ta thấy lại rộng tới chín mươi ba tỷ năm ánh sáng?",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "cinematicSfx": [
+          {
+            "id": "cosmic-pop",
+            "frame": 10,
+            "volume": 0.1
+          }
+        ]
+      },
+      "camera": "pull",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "editing": {
+        "leadInMs": 80,
+        "tailOutMs": 150,
+        "trimVoSilence": true
+      },
+      "caption": [],
+      "events": [],
+      "motionScene": {
+        "sceneGroupId": "s01_hook",
+        "compositionFamily": "character-led-opening",
+        "colorMood": "mystery",
+        "objects": [
+          {
+            "id": "s01_hook-nebula",
+            "kind": "nebula-flow",
+            "layerId": "nebula",
+            "position": {
+              "x": 540,
+              "y": 780
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 430,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 0.9,
+            "motionLayers": [
+              {
+                "presetId": "nebula-drift",
+                "slot": "environmental",
+                "enabled": true,
+                "weight": 1,
+                "speed": 1.15,
+                "amplitude": 1,
+                "phaseOffset": 0,
+                "loopMode": "procedural",
+                "blendInFrames": 0,
+                "blendOutFrames": 0
+              }
+            ],
+            "persistMotionPhase": true
+          },
+          {
+            "id": "s01_hook-galaxy",
+            "kind": "galaxy",
+            "isHero": false,
+            "layerId": "nebula",
+            "position": {
+              "x": 540,
+              "y": 760
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 235,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 0.92,
+            "metadata": {
+              "spiralArms": 4
+            },
+            "motionLayers": [
+              {
+                "presetId": "galaxy-spiral-rotation",
+                "slot": "primary",
+                "enabled": true,
+                "weight": 1,
+                "speed": 1.35,
+                "amplitude": 1,
+                "phaseOffset": 0,
+                "loopMode": "continuous",
+                "blendInFrames": 0,
+                "blendOutFrames": 0
+              }
+            ],
+            "persistMotionPhase": true
+          },
+          {
+            "id": "horizon",
+            "kind": "orbit-ring",
+            "layerId": "world",
+            "position": {
+              "x": 570,
+              "y": 790
+            },
+            "baseRadius": 230,
+            "color": "#9B9BEF",
+            "opacity": 0.75,
+            "isHero": true,
+            "tracks": {
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 2.08
+                }
+              ]
+            },
+            "persistMotionPhase": true
+          },
+          {
+            "id": "home",
+            "kind": "earth",
+            "layerId": "world",
+            "position": {
+              "x": 570,
+              "y": 790
+            },
+            "baseRadius": 54,
+            "opacity": 0.94,
+            "persistMotionPhase": true,
+            "metadata": {
+              "axialRotationDegPerSec": 24,
+              "cloudDriftSpeed": 2.2
+            },
+            "motionLayers": [
+              {
+                "presetId": "earth-axial-spin",
+                "slot": "primary",
+                "enabled": true,
+                "weight": 1,
+                "speed": 1.15,
+                "amplitude": 1,
+                "phaseOffset": 0,
+                "blendInFrames": 0,
+                "blendOutFrames": 0,
+                "loopMode": "continuous"
+              },
+              {
+                "presetId": "cloud-band-drift",
+                "slot": "secondary",
+                "enabled": true,
+                "weight": 1,
+                "speed": 1.1,
+                "amplitude": 1,
+                "phaseOffset": 0,
+                "blendInFrames": 0,
+                "blendOutFrames": 0,
+                "loopMode": "continuous"
+              }
+            ]
+          },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "world",
+            "position": {
+              "x": 235,
+              "y": 990
+            },
+            "baseRadius": 119,
+            "tomhungStates": [
+              {
+                "frame": 0,
+                "facing": "three-quarter-right",
+                "emotion": "surprised",
+                "motion": "surprise",
+                "lookAtObjectId": "horizon",
+                "gestureTargetObjectId": "horizon"
+              }
+            ],
+            "persistMotionPhase": true,
+            "motionLayers": [
+              {
+                "presetId": "gentle-float",
+                "slot": "secondary",
+                "enabled": true,
+                "weight": 1,
+                "speed": 1.05,
+                "amplitude": 0.9,
+                "phaseOffset": 0,
+                "blendInFrames": 0,
+                "blendOutFrames": 0,
+                "loopMode": "continuous"
+              },
+              {
+                "presetId": "breathe-scale",
+                "slot": "secondary",
+                "enabled": true,
+                "weight": 1,
+                "speed": 1,
+                "amplitude": 0.9,
+                "phaseOffset": 0,
+                "blendInFrames": 0,
+                "blendOutFrames": 0,
+                "loopMode": "continuous"
+              }
+            ]
+          }
+        ],
+        "cameraTrack": [],
+        "textCues": [
+          {
+            "id": "hook",
+            "text": "VŨ TRỤ LỚN CỠ NÀO?",
+            "role": "title",
+            "space": "screen",
+            "x": 490,
+            "y": 258,
+            "fontSize": 56,
+            "startFrame": 0,
+            "endFrame": 164,
+            "animation": "characterless-kinetic-title"
+          },
+          {
+            "id": "age",
+            "text": "TUỔI VŨ TRỤ",
+            "role": "scientific-label",
+            "space": "screen",
+            "x": 490,
+            "y": 392,
+            "fontSize": 37,
+            "startFrame": 0,
+            "endFrame": 164,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "age-number",
+            "text": "13,8 tỷ năm",
+            "role": "data-value",
+            "space": "screen",
+            "x": 490,
+            "y": 489,
+            "fontSize": 80,
+            "startFrame": 5,
+            "endFrame": 164,
+            "animation": "emphasis-pop"
+          },
+          {
+            "id": "scale-note",
+            "text": "Minh họa không theo tỉ lệ",
+            "role": "scale-disclaimer",
+            "space": "screen",
+            "x": 490,
+            "y": 1282,
+            "fontSize": 31,
+            "startFrame": 0,
+            "endFrame": 164,
+            "animation": "masked-rise"
+          }
+        ],
+        "claimIds": [
+          "CL-01",
+          "CL-06",
+          "CL-07"
+        ],
+        "cameraDirector": {
+          "preset": "pullback-reveal",
+          "intent": "establish",
+          "targetObjectId": "home",
+          "fromZoom": 1.32,
+          "toZoom": 0.96,
+          "amplitude": 1,
+          "easing": "ease-in-out",
+          "settleRatio": 0.12,
+          "startRatio": 0,
+          "endRatio": 1
+        },
+        "motionDirectionBeat": {
+          "shotId": "s01_hook",
+          "primarySubject": "horizon",
+          "primaryMotionPreset": "gentle-float",
+          "secondaryMotionPresets": [],
+          "cameraPreset": "pullback-reveal",
+          "cameraIntent": "establish",
+          "transitionType": "none",
+          "tomHungAction": "surprise",
+          "motionEventSfx": []
+        }
+      }
+    },
+    {
+      "id": "s02_sunlight",
+      "chapterId": "ch01_scale",
+      "narrativePurpose": "Tia sáng đi một quãng đường, mất thời gian để đến nơi.",
+      "padStartFrames": 0,
+      "padEndFrames": 0,
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "pulse-callout",
+      "expression": "focused",
+      "dialogueText": "Thử bắt đầu từ Trái Đất. Ánh sáng Mặt Trời mất khoảng tám phút hai mươi giây để tới đây. Quãng đường ánh sáng đi trong một năm gọi là một năm ánh sáng.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "cinematicSfx": [
+          {
+            "id": "cosmic-orbit-chime",
+            "frame": 129,
+            "volume": 0.1
+          }
+        ]
+      },
+      "camera": "push",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "editing": {
+        "leadInMs": 80,
+        "tailOutMs": 150,
+        "trimVoSilence": true
+      },
+      "caption": [],
+      "events": [],
+      "motionScene": {
+        "sceneGroupId": "s02_sunlight",
+        "compositionFamily": "journey-follow-path",
+        "colorMood": "light",
+        "objects": [
+          {
+            "id": "sun",
+            "kind": "sun",
+            "layerId": "world",
+            "position": {
+              "x": 238,
+              "y": 760
+            },
+            "baseRadius": 119,
+            "isHero": true,
+            "persistMotionPhase": true,
+            "motionLayers": [
+              {
+                "presetId": "solar-corona-pulse",
+                "slot": "primary",
+                "enabled": true,
+                "weight": 1,
+                "speed": 1.2,
+                "amplitude": 1,
+                "phaseOffset": 0,
+                "blendInFrames": 0,
+                "blendOutFrames": 0,
+                "loopMode": "continuous"
+              },
+              {
+                "presetId": "solar-plasma-shimmer",
+                "slot": "lighting",
+                "enabled": true,
+                "weight": 1,
+                "speed": 1.1,
+                "amplitude": 1,
+                "phaseOffset": 0,
+                "blendInFrames": 0,
+                "blendOutFrames": 0,
+                "loopMode": "procedural"
+              }
+            ]
+          },
+          {
+            "id": "earth",
+            "kind": "earth",
+            "layerId": "world",
+            "position": {
+              "x": 761,
+              "y": 760
+            },
+            "baseRadius": 79,
+            "persistMotionPhase": true,
+            "metadata": {
+              "axialRotationDegPerSec": 24,
+              "cloudDriftSpeed": 2.2
+            },
+            "motionLayers": [
+              {
+                "presetId": "earth-axial-spin",
+                "slot": "primary",
+                "enabled": true,
+                "weight": 1,
+                "speed": 1.15,
+                "amplitude": 1,
+                "phaseOffset": 0,
+                "blendInFrames": 0,
+                "blendOutFrames": 0,
+                "loopMode": "continuous"
+              },
+              {
+                "presetId": "cloud-band-drift",
+                "slot": "secondary",
+                "enabled": true,
+                "weight": 1,
+                "speed": 1.1,
+                "amplitude": 1,
+                "phaseOffset": 0,
+                "blendInFrames": 0,
+                "blendOutFrames": 0,
+                "loopMode": "continuous"
+              }
+            ]
+          },
+          {
+            "id": "sun-earth-path",
+            "kind": "distance-track",
+            "layerId": "world",
+            "position": {
+              "x": 518,
+              "y": 760
+            },
+            "baseRadius": 139,
+            "color": "#6D9DC7",
+            "opacity": 0.72,
+            "persistMotionPhase": true,
+            "motionLayers": [
+              {
+                "presetId": "vector-flow-pulse",
+                "slot": "secondary",
+                "enabled": true,
+                "weight": 1,
+                "speed": 1.3,
+                "amplitude": 1,
+                "phaseOffset": 0,
+                "blendInFrames": 0,
+                "blendOutFrames": 0,
+                "loopMode": "continuous"
+              }
+            ]
+          },
+          {
+            "id": "photon",
+            "kind": "sun",
+            "layerId": "world",
+            "position": {
+              "x": 355,
+              "y": 760
+            },
+            "baseRadius": 13,
+            "color": "#FFDB81",
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 355,
+                  "y": 760
+                },
+                {
+                  "frame": 55,
+                  "x": 355,
+                  "y": 760
+                },
+                {
+                  "frame": 129,
+                  "x": 684,
+                  "y": 760
+                }
+              ]
+            },
+            "persistMotionPhase": true,
+            "motionLayers": [
+              {
+                "presetId": "solar-corona-pulse",
+                "slot": "primary",
+                "enabled": true,
+                "weight": 1,
+                "speed": 1.2,
+                "amplitude": 1,
+                "phaseOffset": 0,
+                "blendInFrames": 0,
+                "blendOutFrames": 0,
+                "loopMode": "continuous"
+              },
+              {
+                "presetId": "solar-plasma-shimmer",
+                "slot": "lighting",
+                "enabled": true,
+                "weight": 1,
+                "speed": 1.1,
+                "amplitude": 1,
+                "phaseOffset": 0,
+                "blendInFrames": 0,
+                "blendOutFrames": 0,
+                "loopMode": "procedural"
+              }
+            ]
+          },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "world",
+            "position": {
+              "x": 240,
+              "y": 1005
+            },
+            "baseRadius": 82,
+            "tomhungStates": [
+              {
+                "frame": 0,
+                "facing": "three-quarter-right",
+                "emotion": "explaining",
+                "motion": "point-right",
+                "lookAtObjectId": "sun-earth-path",
+                "gestureTargetObjectId": "sun-earth-path"
+              }
+            ],
+            "persistMotionPhase": true,
+            "motionLayers": [
+              {
+                "presetId": "gentle-float",
+                "slot": "secondary",
+                "enabled": true,
+                "weight": 1,
+                "speed": 1.05,
+                "amplitude": 0.9,
+                "phaseOffset": 0,
+                "blendInFrames": 0,
+                "blendOutFrames": 0,
+                "loopMode": "continuous"
+              },
+              {
+                "presetId": "breathe-scale",
+                "slot": "secondary",
+                "enabled": true,
+                "weight": 1,
+                "speed": 1,
+                "amplitude": 0.9,
+                "phaseOffset": 0,
+                "blendInFrames": 0,
+                "blendOutFrames": 0,
+                "loopMode": "continuous"
+              }
+            ]
+          }
+        ],
+        "cameraTrack": [],
+        "textCues": [
+          {
+            "id": "route",
+            "text": "MẶT TRỜI → TRÁI ĐẤT",
+            "role": "title",
+            "space": "screen",
+            "x": 490,
+            "y": 258,
+            "fontSize": 56,
+            "startFrame": 0,
+            "endFrame": 249,
+            "animation": "characterless-kinetic-title"
+          },
+          {
+            "id": "sun-time",
+            "text": "8 phút 20 giây",
+            "role": "data-value",
+            "space": "screen",
+            "x": 490,
+            "y": 474,
+            "fontSize": 76,
+            "startFrame": 80,
+            "endFrame": 145,
+            "animation": "emphasis-pop"
+          },
+          {
+            "id": "light-year",
+            "text": "Một năm ánh sáng là",
+            "role": "scientific-label",
+            "space": "screen",
+            "x": 490,
+            "y": 1137,
+            "fontSize": 42,
+            "startFrame": 145,
+            "endFrame": 249,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "light-year-more",
+            "text": "quãng đường ánh sáng đi trong một năm",
+            "role": "scientific-label",
+            "space": "screen",
+            "x": 490,
+            "y": 1193,
+            "fontSize": 37,
+            "startFrame": 145,
+            "endFrame": 249,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "scale-note",
+            "text": "Minh họa không theo tỉ lệ",
+            "role": "scale-disclaimer",
+            "space": "screen",
+            "x": 490,
+            "y": 1282,
+            "fontSize": 31,
+            "startFrame": 0,
+            "endFrame": 249,
+            "animation": "masked-rise"
+          }
+        ],
+        "claimIds": [
+          "CL-02",
+          "CL-03"
+        ],
+        "cameraDirector": {
+          "preset": "horizontal-pan",
+          "intent": "follow",
+          "panX": 75,
+          "fromZoom": 1,
+          "toZoom": 1.1,
+          "amplitude": 0.9,
+          "easing": "smoothstep",
+          "settleRatio": 0.1,
+          "startRatio": 0,
+          "endRatio": 1
+        },
+        "transition": {
+          "type": "zoom-through",
+          "overlapFrames": 10
+        },
+        "motionDirectionBeat": {
+          "shotId": "s02_sunlight",
+          "primarySubject": "sun",
+          "primaryMotionPreset": "solar-corona-pulse",
+          "secondaryMotionPresets": [
+            "solar-plasma-shimmer"
+          ],
+          "cameraPreset": "horizontal-pan",
+          "cameraIntent": "follow",
+          "transitionType": "zoom-through",
+          "tomHungAction": "point-right",
+          "motionEventSfx": []
+        }
+      }
+    },
+    {
+      "id": "s03_nearest_star",
+      "chapterId": "ch01_scale",
+      "narrativePurpose": "Ánh sáng từ Proxima Centauri ta nhận hôm nay đã đi hơn bốn năm.",
+      "padStartFrames": 0,
+      "padEndFrames": 0,
+      "background": "deep-space",
+      "character": "guide-probe-v1",
+      "motion": "pulse-callout",
+      "expression": "focused",
+      "dialogueText": "Rời Hệ Mặt Trời, tới ngôi sao gần nhất cũng đã hơn bốn năm ánh sáng. Nghĩa là ánh sáng bạn nhận hôm nay đã rời ngôi sao ấy hơn bốn năm trước.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "audioCues": {
+        "ambience": "deep-space-bed"
+      },
+      "camera": "push",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "editing": {
+        "leadInMs": 80,
+        "tailOutMs": 150,
+        "trimVoSilence": true
+      },
+      "caption": [],
+      "events": [],
+      "motionScene": {
+        "sceneGroupId": "s03_nearest_star",
+        "compositionFamily": "fullscreen-science-viz",
+        "colorMood": "darkness",
+        "objects": [
+          {
+            "id": "nearest-star",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 265,
+              "y": 795
+            },
+            "baseRadius": 75,
+            "color": "#F7664F",
+            "isHero": true,
+            "persistMotionPhase": true
+          },
+          {
+            "id": "home",
+            "kind": "earth",
+            "layerId": "world",
+            "position": {
+              "x": 752,
+              "y": 795
+            },
+            "baseRadius": 65,
+            "persistMotionPhase": true,
+            "metadata": {
+              "axialRotationDegPerSec": 24,
+              "cloudDriftSpeed": 2.2
+            },
+            "motionLayers": [
+              {
+                "presetId": "earth-axial-spin",
+                "slot": "primary",
+                "enabled": true,
+                "weight": 1,
+                "speed": 1.15,
+                "amplitude": 1,
+                "phaseOffset": 0,
+                "blendInFrames": 0,
+                "blendOutFrames": 0,
+                "loopMode": "continuous"
+              },
+              {
+                "presetId": "cloud-band-drift",
+                "slot": "secondary",
+                "enabled": true,
+                "weight": 1,
+                "speed": 1.1,
+                "amplitude": 1,
+                "phaseOffset": 0,
+                "blendInFrames": 0,
+                "blendOutFrames": 0,
+                "loopMode": "continuous"
+              }
+            ]
+          },
+          {
+            "id": "interstellar-path",
+            "kind": "distance-track",
+            "layerId": "world",
+            "position": {
+              "x": 526,
+              "y": 795
+            },
+            "baseRadius": 135,
+            "color": "#7090C9",
+            "opacity": 0.62,
+            "persistMotionPhase": true,
+            "motionLayers": [
+              {
+                "presetId": "vector-flow-pulse",
+                "slot": "secondary",
+                "enabled": true,
+                "weight": 1,
+                "speed": 1.3,
+                "amplitude": 1,
+                "phaseOffset": 0,
+                "blendInFrames": 0,
+                "blendOutFrames": 0,
+                "loopMode": "continuous"
+              }
+            ]
+          },
+          {
+            "id": "photon",
+            "kind": "sun",
+            "layerId": "world",
+            "position": {
+              "x": 340,
+              "y": 795
+            },
+            "baseRadius": 13,
+            "color": "#FFDB81",
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 340,
+                  "y": 795
+                },
+                {
+                  "frame": 135,
+                  "x": 340,
+                  "y": 795
+                },
+                {
+                  "frame": 217,
+                  "x": 686,
+                  "y": 795
+                }
+              ]
+            },
+            "persistMotionPhase": true,
+            "motionLayers": [
+              {
+                "presetId": "solar-corona-pulse",
+                "slot": "primary",
+                "enabled": true,
+                "weight": 1,
+                "speed": 1.2,
+                "amplitude": 1,
+                "phaseOffset": 0,
+                "blendInFrames": 0,
+                "blendOutFrames": 0,
+                "loopMode": "continuous"
+              },
+              {
+                "presetId": "solar-plasma-shimmer",
+                "slot": "lighting",
+                "enabled": true,
+                "weight": 1,
+                "speed": 1.1,
+                "amplitude": 1,
+                "phaseOffset": 0,
+                "blendInFrames": 0,
+                "blendOutFrames": 0,
+                "loopMode": "procedural"
+              }
+            ]
+          }
+        ],
+        "cameraTrack": [],
+        "textCues": [
+          {
+            "id": "nearest",
+            "text": "NGÔI SAO GẦN NHẤT",
+            "role": "title",
+            "space": "screen",
+            "x": 490,
+            "y": 258,
+            "fontSize": 56,
+            "startFrame": 0,
+            "endFrame": 245,
+            "animation": "characterless-kinetic-title"
+          },
+          {
+            "id": "proxima",
+            "text": "Proxima Centauri",
+            "role": "scientific-label",
+            "space": "screen",
+            "x": 267,
+            "y": 1005,
+            "fontSize": 40,
+            "startFrame": 12,
+            "endFrame": 245,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "home-label",
+            "text": "Trái Đất",
+            "role": "scientific-label",
+            "space": "screen",
+            "x": 750,
+            "y": 1005,
+            "fontSize": 40,
+            "startFrame": 12,
+            "endFrame": 245,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "star-distance",
+            "text": "4,24",
+            "role": "data-value",
+            "space": "screen",
+            "x": 490,
+            "y": 471,
+            "fontSize": 109,
+            "startFrame": 75,
+            "endFrame": 245,
+            "animation": "emphasis-pop"
+          },
+          {
+            "id": "distance-unit",
+            "text": "năm ánh sáng",
+            "role": "scientific-label",
+            "space": "screen",
+            "x": 490,
+            "y": 577,
+            "fontSize": 42,
+            "startFrame": 76,
+            "endFrame": 245,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "scale-note",
+            "text": "Minh họa không theo tỉ lệ",
+            "role": "scale-disclaimer",
+            "space": "screen",
+            "x": 490,
+            "y": 1282,
+            "fontSize": 31,
+            "startFrame": 0,
+            "endFrame": 245,
+            "animation": "masked-rise"
+          }
+        ],
+        "claimIds": [
+          "CL-03",
+          "CL-04"
+        ],
+        "cameraDirector": {
+          "preset": "focus-shift",
+          "intent": "compare",
+          "targetObjectId": "home",
+          "secondaryTargetObjectId": "nearest-star",
+          "fromZoom": 1.08,
+          "toZoom": 0.98,
+          "amplitude": 0.9,
+          "easing": "ease-in-out",
+          "settleRatio": 0.12,
+          "startRatio": 0,
+          "endRatio": 1
+        },
+        "transition": {
+          "type": "foreground-wipe",
+          "overlapFrames": 10
+        },
+        "motionDirectionBeat": {
+          "shotId": "s03_nearest_star",
+          "primarySubject": "nearest-star",
+          "primaryMotionPreset": "gentle-float",
+          "secondaryMotionPresets": [],
+          "cameraPreset": "focus-shift",
+          "cameraIntent": "compare",
+          "transitionType": "foreground-wipe",
+          "tomHungAction": "offscreen",
+          "motionEventSfx": []
+        }
+      }
+    },
+    {
+      "id": "s04_milky_way",
+      "chapterId": "ch01_scale",
+      "narrativePurpose": "Khoảng cách đến sao gần nhất rất nhỏ so với bề ngang đĩa sao Ngân Hà.",
+      "padStartFrames": 0,
+      "padEndFrames": 0,
+      "background": "deep-space",
+      "character": "guide-probe-v1",
+      "motion": "pulse-callout",
+      "expression": "focused",
+      "dialogueText": "Lùi thêm một bước, cả vùng sao lân cận chỉ là một chấm nhỏ. Đĩa sao của Ngân Hà rộng khoảng một trăm nghìn năm ánh sáng.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "audioCues": {
+        "ambience": "deep-space-bed"
+      },
+      "camera": "pull",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "editing": {
+        "leadInMs": 80,
+        "tailOutMs": 150,
+        "trimVoSilence": true
+      },
+      "caption": [],
+      "events": [],
+      "motionScene": {
+        "sceneGroupId": "s04_milky_way",
+        "compositionFamily": "top-down-diagram",
+        "colorMood": "discovery",
+        "objects": [
+          {
+            "id": "s04_milky_way-nebula",
+            "kind": "nebula-flow",
+            "layerId": "nebula",
+            "position": {
+              "x": 540,
+              "y": 780
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 430,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 0.9,
+            "motionLayers": [
+              {
+                "presetId": "nebula-drift",
+                "slot": "environmental",
+                "enabled": true,
+                "weight": 1,
+                "speed": 1.15,
+                "amplitude": 1,
+                "phaseOffset": 0,
+                "loopMode": "procedural",
+                "blendInFrames": 0,
+                "blendOutFrames": 0
+              }
+            ],
+            "persistMotionPhase": true
+          },
+          {
+            "id": "s04_milky_way-galaxy",
+            "kind": "galaxy",
+            "isHero": true,
+            "layerId": "nebula",
+            "position": {
+              "x": 540,
+              "y": 760
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 275,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 0.92,
+            "metadata": {
+              "spiralArms": 4
+            },
+            "motionLayers": [
+              {
+                "presetId": "galaxy-spiral-rotation",
+                "slot": "primary",
+                "enabled": true,
+                "weight": 1,
+                "speed": 1.35,
+                "amplitude": 1,
+                "phaseOffset": 0,
+                "loopMode": "continuous",
+                "blendInFrames": 0,
+                "blendOutFrames": 0
+              }
+            ],
+            "persistMotionPhase": true
+          },
+          {
+            "id": "galaxy-core",
+            "kind": "sun",
+            "layerId": "world",
+            "position": {
+              "x": 512,
+              "y": 840
+            },
+            "baseRadius": 22,
+            "color": "#FBD6A6",
+            "opacity": 0.78,
+            "isHero": true,
+            "persistMotionPhase": true,
+            "motionLayers": [
+              {
+                "presetId": "solar-corona-pulse",
+                "slot": "primary",
+                "enabled": true,
+                "weight": 1,
+                "speed": 1.2,
+                "amplitude": 1,
+                "phaseOffset": 0,
+                "blendInFrames": 0,
+                "blendOutFrames": 0,
+                "loopMode": "continuous"
+              },
+              {
+                "presetId": "solar-plasma-shimmer",
+                "slot": "lighting",
+                "enabled": true,
+                "weight": 1,
+                "speed": 1.1,
+                "amplitude": 1,
+                "phaseOffset": 0,
+                "blendInFrames": 0,
+                "blendOutFrames": 0,
+                "loopMode": "procedural"
+              }
+            ]
+          },
+          {
+            "id": "local-marker",
+            "kind": "orbit-ring",
+            "layerId": "world",
+            "position": {
+              "x": 681,
+              "y": 861
+            },
+            "baseRadius": 22,
+            "color": "#98FAEF",
+            "opacity": 0.95,
+            "persistMotionPhase": true
+          },
+          {
+            "id": "local-dot",
+            "kind": "earth",
+            "layerId": "world",
+            "position": {
+              "x": 681,
+              "y": 861
+            },
+            "baseRadius": 9,
+            "persistMotionPhase": true,
+            "metadata": {
+              "axialRotationDegPerSec": 24,
+              "cloudDriftSpeed": 2.2
+            },
+            "motionLayers": [
+              {
+                "presetId": "earth-axial-spin",
+                "slot": "primary",
+                "enabled": true,
+                "weight": 1,
+                "speed": 1.15,
+                "amplitude": 1,
+                "phaseOffset": 0,
+                "blendInFrames": 0,
+                "blendOutFrames": 0,
+                "loopMode": "continuous"
+              },
+              {
+                "presetId": "cloud-band-drift",
+                "slot": "secondary",
+                "enabled": true,
+                "weight": 1,
+                "speed": 1.1,
+                "amplitude": 1,
+                "phaseOffset": 0,
+                "blendInFrames": 0,
+                "blendOutFrames": 0,
+                "loopMode": "continuous"
+              }
+            ]
+          },
+          {
+            "id": "galaxy-span",
+            "kind": "distance-track",
+            "layerId": "world",
+            "position": {
+              "x": 505,
+              "y": 1090
+            },
+            "baseRadius": 183,
+            "color": "#8BB5E0",
+            "opacity": 0.7,
+            "persistMotionPhase": true,
+            "motionLayers": [
+              {
+                "presetId": "vector-flow-pulse",
+                "slot": "secondary",
+                "enabled": true,
+                "weight": 1,
+                "speed": 1.3,
+                "amplitude": 1,
+                "phaseOffset": 0,
+                "blendInFrames": 0,
+                "blendOutFrames": 0,
+                "loopMode": "continuous"
+              }
+            ]
+          }
+        ],
+        "cameraTrack": [],
+        "textCues": [
+          {
+            "id": "galaxy",
+            "text": "ĐĨA SAO NGÂN HÀ",
+            "role": "title",
+            "space": "screen",
+            "x": 490,
+            "y": 258,
+            "fontSize": 56,
+            "startFrame": 0,
+            "endFrame": 193,
+            "animation": "characterless-kinetic-title"
+          },
+          {
+            "id": "galaxy-span-number",
+            "text": "100.000",
+            "role": "data-value",
+            "space": "screen",
+            "x": 490,
+            "y": 461,
+            "fontSize": 107,
+            "startFrame": 110,
+            "endFrame": 193,
+            "animation": "emphasis-pop"
+          },
+          {
+            "id": "galaxy-span-unit",
+            "text": "năm ánh sáng",
+            "role": "scientific-label",
+            "space": "screen",
+            "x": 490,
+            "y": 557,
+            "fontSize": 43,
+            "startFrame": 111,
+            "endFrame": 193,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "local",
+            "text": "Gần Mặt Trời",
+            "role": "scientific-label",
+            "space": "screen",
+            "x": 695,
+            "y": 965,
+            "fontSize": 34,
+            "startFrame": 23,
+            "endFrame": 193,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "scale-note",
+            "text": "Minh họa không theo tỉ lệ",
+            "role": "scale-disclaimer",
+            "space": "screen",
+            "x": 490,
+            "y": 1282,
+            "fontSize": 31,
+            "startFrame": 0,
+            "endFrame": 193,
+            "animation": "masked-rise"
+          }
+        ],
+        "claimIds": [
+          "CL-05"
+        ],
+        "cameraDirector": {
+          "preset": "extreme-scale-pullback",
+          "intent": "reveal",
+          "targetObjectId": "s04_milky_way-galaxy",
+          "fromZoom": 2.1,
+          "toZoom": 0.95,
+          "amplitude": 1,
+          "easing": "ease-in-out",
+          "settleRatio": 0.14,
+          "startRatio": 0,
+          "endRatio": 1
+        },
+        "transition": {
+          "type": "scale-handoff",
+          "overlapFrames": 10
+        },
+        "motionDirectionBeat": {
+          "shotId": "s04_milky_way",
+          "primarySubject": "s04_milky_way-galaxy",
+          "primaryMotionPreset": "galaxy-spiral-rotation",
+          "secondaryMotionPresets": [],
+          "cameraPreset": "extreme-scale-pullback",
+          "cameraIntent": "reveal",
+          "transitionType": "scale-handoff",
+          "tomHungAction": "offscreen",
+          "motionEventSfx": []
+        }
+      }
+    },
+    {
+      "id": "s05_expansion",
+      "chapterId": "ch02_horizon",
+      "narrativePurpose": "Khoảng cách hiện tại đã tăng trong thời gian ánh sáng truyền.",
+      "padStartFrames": 0,
+      "padEndFrames": 0,
+      "background": "deep-space",
+      "character": "guide-probe-v1",
+      "motion": "pulse-callout",
+      "expression": "focused",
+      "dialogueText": "Giờ tưởng tượng một tia sáng đang bay về phía ta, trong khi các khoảng cách trong không gian giãn ra. Vì thế, nơi phát ra ánh sáng có thể ở xa hơn nhiều vào lúc ta nhận được nó.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "cinematicSfx": [
+          {
+            "id": "cosmic-whoosh",
+            "frame": 30,
+            "volume": 0.1
+          }
+        ]
+      },
+      "camera": "push",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "editing": {
+        "leadInMs": 80,
+        "tailOutMs": 150,
+        "trimVoSilence": true
+      },
+      "caption": [],
+      "events": [],
+      "motionScene": {
+        "sceneGroupId": "s05_expansion",
+        "compositionFamily": "scientific-cutaway",
+        "colorMood": "mystery",
+        "objects": [
+          {
+            "id": "space-grid",
+            "kind": "gravity-grid",
+            "layerId": "world",
+            "position": {
+              "x": 515,
+              "y": 803
+            },
+            "baseRadius": 221,
+            "color": "#6B8DCF",
+            "opacity": 0.7,
+            "isHero": true,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 0.62
+                },
+                {
+                  "frame": 78,
+                  "value": 0.62
+                },
+                {
+                  "frame": 249,
+                  "value": 1.18
+                }
+              ]
+            },
+            "persistMotionPhase": true
+          },
+          {
+            "id": "space-marker-0",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 382,
+              "y": 800
+            },
+            "baseRadius": 10,
+            "color": "#A8C9F5",
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 382,
+                  "y": 800
+                },
+                {
+                  "frame": 78,
+                  "x": 382,
+                  "y": 800
+                },
+                {
+                  "frame": 249,
+                  "x": 224,
+                  "y": 800
+                }
+              ]
+            },
+            "persistMotionPhase": true
+          },
+          {
+            "id": "space-marker-1",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 648,
+              "y": 800
+            },
+            "baseRadius": 10,
+            "color": "#A8C9F5",
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 648,
+                  "y": 800
+                },
+                {
+                  "frame": 78,
+                  "x": 648,
+                  "y": 800
+                },
+                {
+                  "frame": 249,
+                  "x": 806,
+                  "y": 800
+                }
+              ]
+            },
+            "persistMotionPhase": true
+          },
+          {
+            "id": "space-marker-2",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 382,
+              "y": 682
+            },
+            "baseRadius": 10,
+            "color": "#A8C9F5",
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 382,
+                  "y": 682
+                },
+                {
+                  "frame": 78,
+                  "x": 382,
+                  "y": 682
+                },
+                {
+                  "frame": 249,
+                  "x": 224,
+                  "y": 682
+                }
+              ]
+            },
+            "persistMotionPhase": true
+          },
+          {
+            "id": "space-marker-3",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 648,
+              "y": 682
+            },
+            "baseRadius": 10,
+            "color": "#A8C9F5",
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 648,
+                  "y": 682
+                },
+                {
+                  "frame": 78,
+                  "x": 648,
+                  "y": 682
+                },
+                {
+                  "frame": 249,
+                  "x": 806,
+                  "y": 682
+                }
+              ]
+            },
+            "persistMotionPhase": true
+          },
+          {
+            "id": "space-marker-4",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 382,
+              "y": 918
+            },
+            "baseRadius": 10,
+            "color": "#A8C9F5",
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 382,
+                  "y": 918
+                },
+                {
+                  "frame": 78,
+                  "x": 382,
+                  "y": 918
+                },
+                {
+                  "frame": 249,
+                  "x": 224,
+                  "y": 918
+                }
+              ]
+            },
+            "persistMotionPhase": true
+          },
+          {
+            "id": "space-marker-5",
+            "kind": "marble",
+            "layerId": "world",
+            "position": {
+              "x": 648,
+              "y": 918
+            },
+            "baseRadius": 10,
+            "color": "#A8C9F5",
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 648,
+                  "y": 918
+                },
+                {
+                  "frame": 78,
+                  "x": 648,
+                  "y": 918
+                },
+                {
+                  "frame": 249,
+                  "x": 806,
+                  "y": 918
+                }
+              ]
+            },
+            "persistMotionPhase": true
+          },
+          {
+            "id": "observer",
+            "kind": "earth",
+            "layerId": "world",
+            "position": {
+              "x": 224,
+              "y": 800
+            },
+            "baseRadius": 46,
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 382,
+                  "y": 800
+                },
+                {
+                  "frame": 78,
+                  "x": 382,
+                  "y": 800
+                },
+                {
+                  "frame": 249,
+                  "x": 224,
+                  "y": 800
+                }
+              ]
+            },
+            "persistMotionPhase": true,
+            "metadata": {
+              "axialRotationDegPerSec": 24,
+              "cloudDriftSpeed": 2.2
+            },
+            "motionLayers": [
+              {
+                "presetId": "earth-axial-spin",
+                "slot": "primary",
+                "enabled": true,
+                "weight": 1,
+                "speed": 1.15,
+                "amplitude": 1,
+                "phaseOffset": 0,
+                "blendInFrames": 0,
+                "blendOutFrames": 0,
+                "loopMode": "continuous"
+              },
+              {
+                "presetId": "cloud-band-drift",
+                "slot": "secondary",
+                "enabled": true,
+                "weight": 1,
+                "speed": 1.1,
+                "amplitude": 1,
+                "phaseOffset": 0,
+                "blendInFrames": 0,
+                "blendOutFrames": 0,
+                "loopMode": "continuous"
+              }
+            ]
+          },
+          {
+            "id": "emitter",
+            "kind": "sun",
+            "layerId": "world",
+            "position": {
+              "x": 648,
+              "y": 800
+            },
+            "baseRadius": 30,
+            "color": "#B5D5FF",
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 648,
+                  "y": 800
+                },
+                {
+                  "frame": 78,
+                  "x": 648,
+                  "y": 800
+                },
+                {
+                  "frame": 249,
+                  "x": 806,
+                  "y": 800
+                }
+              ]
+            },
+            "persistMotionPhase": true,
+            "motionLayers": [
+              {
+                "presetId": "solar-corona-pulse",
+                "slot": "primary",
+                "enabled": true,
+                "weight": 1,
+                "speed": 1.2,
+                "amplitude": 1,
+                "phaseOffset": 0,
+                "blendInFrames": 0,
+                "blendOutFrames": 0,
+                "loopMode": "continuous"
+              },
+              {
+                "presetId": "solar-plasma-shimmer",
+                "slot": "lighting",
+                "enabled": true,
+                "weight": 1,
+                "speed": 1.1,
+                "amplitude": 1,
+                "phaseOffset": 0,
+                "blendInFrames": 0,
+                "blendOutFrames": 0,
+                "loopMode": "procedural"
+              }
+            ]
+          },
+          {
+            "id": "photon",
+            "kind": "sun",
+            "layerId": "world",
+            "position": {
+              "x": 648,
+              "y": 800
+            },
+            "baseRadius": 13,
+            "color": "#FFDB81",
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 648,
+                  "y": 800
+                },
+                {
+                  "frame": 29,
+                  "x": 648,
+                  "y": 800
+                },
+                {
+                  "frame": 249,
+                  "x": 224,
+                  "y": 800
+                }
+              ]
+            },
+            "persistMotionPhase": true,
+            "motionLayers": [
+              {
+                "presetId": "solar-corona-pulse",
+                "slot": "primary",
+                "enabled": true,
+                "weight": 1,
+                "speed": 1.2,
+                "amplitude": 1,
+                "phaseOffset": 0,
+                "blendInFrames": 0,
+                "blendOutFrames": 0,
+                "loopMode": "continuous"
+              },
+              {
+                "presetId": "solar-plasma-shimmer",
+                "slot": "lighting",
+                "enabled": true,
+                "weight": 1,
+                "speed": 1.1,
+                "amplitude": 1,
+                "phaseOffset": 0,
+                "blendInFrames": 0,
+                "blendOutFrames": 0,
+                "loopMode": "procedural"
+              }
+            ]
+          }
+        ],
+        "cameraTrack": [],
+        "textCues": [
+          {
+            "id": "expansion",
+            "text": "KHÔNG GIAN GIÃN NỞ",
+            "role": "title",
+            "space": "screen",
+            "x": 490,
+            "y": 258,
+            "fontSize": 56,
+            "startFrame": 0,
+            "endFrame": 282,
+            "animation": "characterless-kinetic-title"
+          },
+          {
+            "id": "spacing",
+            "text": "Các mốc xa nhau dần",
+            "role": "scientific-label",
+            "space": "screen",
+            "x": 490,
+            "y": 460,
+            "fontSize": 47,
+            "startFrame": 80,
+            "endFrame": 282,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "light-in-transit",
+            "text": "Tia sáng đang truyền",
+            "role": "scientific-label",
+            "space": "screen",
+            "x": 490,
+            "y": 1074,
+            "fontSize": 43,
+            "startFrame": 24,
+            "endFrame": 157,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "scale-note",
+            "text": "Minh họa không theo tỉ lệ",
+            "role": "scale-disclaimer",
+            "space": "screen",
+            "x": 490,
+            "y": 1282,
+            "fontSize": 31,
+            "startFrame": 0,
+            "endFrame": 282,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "emitter-recedes",
+            "text": "Nguồn phát xa hơn",
+            "role": "scientific-label",
+            "space": "screen",
+            "x": 490,
+            "y": 1074,
+            "fontSize": 43,
+            "startFrame": 157,
+            "endFrame": 282,
+            "animation": "masked-rise"
+          }
+        ],
+        "claimIds": [
+          "CL-01",
+          "CL-06"
+        ],
+        "cameraDirector": {
+          "preset": "parallax-drift",
+          "intent": "discover",
+          "targetObjectId": "space-grid",
+          "panX": 55,
+          "panY": -25,
+          "fromZoom": 0.98,
+          "toZoom": 1.14,
+          "amplitude": 1,
+          "easing": "smoothstep",
+          "settleRatio": 0.12,
+          "startRatio": 0,
+          "endRatio": 1
+        },
+        "transition": {
+          "type": "camera-zoom",
+          "overlapFrames": 10
+        },
+        "motionDirectionBeat": {
+          "shotId": "s05_expansion",
+          "primarySubject": "space-grid",
+          "primaryMotionPreset": "gentle-float",
+          "secondaryMotionPresets": [],
+          "cameraPreset": "parallax-drift",
+          "cameraIntent": "discover",
+          "transitionType": "camera-zoom",
+          "tomHungAction": "offscreen",
+          "motionEventSfx": []
+        }
+      }
+    },
+    {
+      "id": "s06_payoff",
+      "chapterId": "ch02_horizon",
+      "narrativePurpose": "Con số chỉ kích thước phần quan sát được hiện nay; kích thước toàn vũ trụ chưa rõ.",
+      "padStartFrames": 0,
+      "padEndFrames": 0,
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "pulse-callout",
+      "expression": "focused",
+      "dialogueText": "Con số chín mươi ba tỷ năm ánh sáng là bề ngang của vùng ta quan sát được hôm nay. Còn toàn bộ vũ trụ lớn đến đâu, chúng ta vẫn chưa biết.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "cinematicSfx": [
+          {
+            "id": "cosmic-scale-ping",
+            "frame": 11,
+            "volume": 0.1
+          }
+        ]
+      },
+      "camera": "pull",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "editing": {
+        "leadInMs": 80,
+        "tailOutMs": 380,
+        "trimVoSilence": true
+      },
+      "caption": [],
+      "events": [],
+      "motionScene": {
+        "sceneGroupId": "s06_payoff",
+        "compositionFamily": "cause-effect-transformation",
+        "colorMood": "discovery",
+        "objects": [
+          {
+            "id": "s06_payoff-nebula",
+            "kind": "nebula-flow",
+            "layerId": "nebula",
+            "position": {
+              "x": 540,
+              "y": 780
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 430,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 0.9,
+            "motionLayers": [
+              {
+                "presetId": "nebula-drift",
+                "slot": "environmental",
+                "enabled": true,
+                "weight": 1,
+                "speed": 1.15,
+                "amplitude": 1,
+                "phaseOffset": 0,
+                "loopMode": "procedural",
+                "blendInFrames": 0,
+                "blendOutFrames": 0
+              }
+            ],
+            "persistMotionPhase": true
+          },
+          {
+            "id": "s06_payoff-galaxy",
+            "kind": "galaxy",
+            "isHero": false,
+            "layerId": "nebula",
+            "position": {
+              "x": 540,
+              "y": 760
+            },
+            "pivot": {
+              "x": 0,
+              "y": 0
+            },
+            "anchor": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 235,
+            "rotationDeg": 0,
+            "scale": 1,
+            "opacity": 0.92,
+            "metadata": {
+              "spiralArms": 4
+            },
+            "motionLayers": [
+              {
+                "presetId": "galaxy-spiral-rotation",
+                "slot": "primary",
+                "enabled": true,
+                "weight": 1,
+                "speed": 1.35,
+                "amplitude": 1,
+                "phaseOffset": 0,
+                "loopMode": "continuous",
+                "blendInFrames": 0,
+                "blendOutFrames": 0
+              }
+            ],
+            "persistMotionPhase": true
+          },
+          {
+            "id": "observable-horizon",
+            "kind": "orbit-ring",
+            "layerId": "world",
+            "position": {
+              "x": 520,
+              "y": 799
+            },
+            "baseRadius": 267,
+            "color": "#A6BFFF",
+            "opacity": 0.9,
+            "isHero": true,
+            "tracks": {
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 2.08
+                }
+              ]
+            },
+            "persistMotionPhase": true
+          },
+          {
+            "id": "observer",
+            "kind": "earth",
+            "layerId": "world",
+            "position": {
+              "x": 520,
+              "y": 799
+            },
+            "baseRadius": 28,
+            "persistMotionPhase": true,
+            "metadata": {
+              "axialRotationDegPerSec": 24,
+              "cloudDriftSpeed": 2.2
+            },
+            "motionLayers": [
+              {
+                "presetId": "earth-axial-spin",
+                "slot": "primary",
+                "enabled": true,
+                "weight": 1,
+                "speed": 1.15,
+                "amplitude": 1,
+                "phaseOffset": 0,
+                "blendInFrames": 0,
+                "blendOutFrames": 0,
+                "loopMode": "continuous"
+              },
+              {
+                "presetId": "cloud-band-drift",
+                "slot": "secondary",
+                "enabled": true,
+                "weight": 1,
+                "speed": 1.1,
+                "amplitude": 1,
+                "phaseOffset": 0,
+                "blendInFrames": 0,
+                "blendOutFrames": 0,
+                "loopMode": "continuous"
+              }
+            ]
+          },
+          {
+            "id": "diameter",
+            "kind": "distance-track",
+            "layerId": "world",
+            "position": {
+              "x": 520,
+              "y": 799
+            },
+            "baseRadius": 229,
+            "color": "#C2D8FF",
+            "opacity": 0.76,
+            "persistMotionPhase": true,
+            "motionLayers": [
+              {
+                "presetId": "vector-flow-pulse",
+                "slot": "secondary",
+                "enabled": true,
+                "weight": 1,
+                "speed": 1.3,
+                "amplitude": 1,
+                "phaseOffset": 0,
+                "blendInFrames": 0,
+                "blendOutFrames": 0,
+                "loopMode": "continuous"
+              }
+            ]
+          },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "world",
+            "position": {
+              "x": 195,
+              "y": 1005
+            },
+            "baseRadius": 84,
+            "tomhungStates": [
+              {
+                "frame": 0,
+                "facing": "three-quarter-right",
+                "emotion": "proud",
+                "motion": "brand-signature",
+                "lookAtObjectId": "observable-horizon",
+                "gestureTargetObjectId": "observable-horizon",
+                "brandSignatureVariant": "crown-bounce"
+              }
+            ],
+            "persistMotionPhase": true,
+            "motionLayers": [
+              {
+                "presetId": "gentle-float",
+                "slot": "secondary",
+                "enabled": true,
+                "weight": 1,
+                "speed": 1.05,
+                "amplitude": 0.9,
+                "phaseOffset": 0,
+                "blendInFrames": 0,
+                "blendOutFrames": 0,
+                "loopMode": "continuous"
+              },
+              {
+                "presetId": "breathe-scale",
+                "slot": "secondary",
+                "enabled": true,
+                "weight": 1,
+                "speed": 1,
+                "amplitude": 0.9,
+                "phaseOffset": 0,
+                "blendInFrames": 0,
+                "blendOutFrames": 0,
+                "loopMode": "continuous"
+              }
+            ]
+          }
+        ],
+        "cameraTrack": [],
+        "textCues": [
+          {
+            "id": "observable",
+            "text": "VŨ TRỤ QUAN SÁT ĐƯỢC",
+            "role": "title",
+            "space": "screen",
+            "x": 490,
+            "y": 258,
+            "fontSize": 56,
+            "startFrame": 0,
+            "endFrame": 240,
+            "animation": "characterless-kinetic-title"
+          },
+          {
+            "id": "diameter-number",
+            "text": "93 tỷ",
+            "role": "data-value",
+            "space": "screen",
+            "x": 490,
+            "y": 469,
+            "fontSize": 120,
+            "startFrame": 0,
+            "endFrame": 240,
+            "animation": "emphasis-pop"
+          },
+          {
+            "id": "diameter-unit",
+            "text": "năm ánh sáng",
+            "role": "scientific-label",
+            "space": "screen",
+            "x": 490,
+            "y": 561,
+            "fontSize": 48,
+            "startFrame": 0,
+            "endFrame": 240,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "diameter-label",
+            "text": "Đường kính vùng quan sát",
+            "role": "scientific-label",
+            "space": "screen",
+            "x": 586,
+            "y": 1127,
+            "fontSize": 39,
+            "startFrame": 10,
+            "endFrame": 240,
+            "animation": "masked-rise"
+          },
+          {
+            "id": "total-size",
+            "text": "Còn toàn vũ trụ? Chưa rõ.",
+            "role": "educational-callout",
+            "space": "screen",
+            "x": 532,
+            "y": 1232,
+            "fontSize": 44,
+            "startFrame": 137,
+            "endFrame": 240,
+            "animation": "highlight-wipe"
+          },
+          {
+            "id": "scale-note",
+            "text": "Minh họa không theo tỉ lệ",
+            "role": "scale-disclaimer",
+            "space": "screen",
+            "x": 490,
+            "y": 1310,
+            "fontSize": 31,
+            "startFrame": 0,
+            "endFrame": 240,
+            "animation": "masked-rise"
+          }
+        ],
+        "claimIds": [
+          "CL-07",
+          "CL-08"
+        ],
+        "cameraDirector": {
+          "preset": "camera-settle",
+          "intent": "resolve",
+          "targetObjectId": "observer",
+          "fromZoom": 1.24,
+          "toZoom": 0.96,
+          "amplitude": 1,
+          "easing": "ease-out",
+          "settleRatio": 0.2,
+          "startRatio": 0,
+          "endRatio": 1
+        },
+        "transition": {
+          "type": "match-position",
+          "overlapFrames": 10
+        },
+        "motionDirectionBeat": {
+          "shotId": "s06_payoff",
+          "primarySubject": "observable-horizon",
+          "primaryMotionPreset": "gentle-float",
+          "secondaryMotionPresets": [],
+          "cameraPreset": "camera-settle",
+          "cameraIntent": "resolve",
+          "transitionType": "match-position",
+          "tomHungAction": "brand-signature",
+          "motionEventSfx": []
+        }
+      }
+    }
+  ]
+}

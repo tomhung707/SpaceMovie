@@ -89,6 +89,11 @@ export const MotionPresetMetadataSchema = z.object({
   semanticPurpose: z.string().min(1).max(200),
   resourceCost: MotionResourceCostSchema.default('low'),
   scientificFidelity: ScientificFidelitySchema.default('stylized-accurate'),
+  registryStatus: z.enum(['experimental', 'candidate', 'validated', 'deprecated']).optional(),
+  provenance: z.string().optional(),
+  cameraCompatible: z.boolean().optional(),
+  accessibilityNotes: z.string().max(200).optional(),
+  usageExample: z.string().max(240).optional(),
 });
 export type MotionPresetMetadata = z.infer<typeof MotionPresetMetadataSchema>;
 
@@ -146,6 +151,15 @@ export const CameraDirectorPresetSchema = z.enum([
 ]);
 export type CameraDirectorPreset = z.infer<typeof CameraDirectorPresetSchema>;
 
+export const CameraDirectorModeSchema = z.enum([
+  'standard',
+  'log-scale-journey',
+  'dolly-in',
+  'dolly-out',
+  'controlled-overshoot-settle',
+]);
+export type CameraDirectorMode = z.infer<typeof CameraDirectorModeSchema>;
+
 export const CameraIntentSchema = z.enum([
   'establish',
   'discover',
@@ -161,11 +175,13 @@ export type CameraIntent = z.infer<typeof CameraIntentSchema>;
 export const CameraDirectorSpecSchema = z
   .object({
     preset: CameraDirectorPresetSchema,
+    directorMode: CameraDirectorModeSchema.optional(),
+    settleOvershoot: z.number().min(0).max(0.5).optional(),
     intent: CameraIntentSchema.default('establish'),
     targetObjectId: z.string().min(1).optional(),
     secondaryTargetObjectId: z.string().min(1).optional(),
-    fromZoom: z.number().min(0.05).max(100).optional(),
-    toZoom: z.number().min(0.05).max(100).optional(),
+    fromZoom: z.number().min(1e-16).max(1e6).optional(),
+    toZoom: z.number().min(1e-16).max(1e6).optional(),
     panX: z.number().min(-3000).max(3000).optional(),
     panY: z.number().min(-3000).max(3000).optional(),
     rotationDeg: z.number().min(-45).max(45).optional(),
