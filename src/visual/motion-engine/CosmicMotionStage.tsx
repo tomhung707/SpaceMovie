@@ -1,9 +1,9 @@
 // ORIGINAL-INTERNAL deterministic SVG renderer for Cosmic Motion.
 import React, { createContext, useContext, useId } from 'react';
-import type { ContinuousTransition, ExplorerDebugOverlay, MotionObjectKind, MotionTheme, MotionVec2 } from '../../../contracts/motion.schema.ts';
+import type { ContinuousTransition, ExplorerDebugOverlay, KineticTextCue, MotionObjectKind, MotionTheme, MotionTimelineSpec, MotionVec2 } from '../../../contracts/motion.schema.ts';
 import type { VisualStageProps } from '../../../contracts/visual.types.ts';
 import {
-  DEFAULT_PRODUCTION_VISIBILITY_POLICY, classifyTextCueLayer, isTextCueVisible,
+  DEFAULT_PRODUCTION_VISIBILITY_POLICY, classifyTextCueLayer,
   resolveTypographyHierarchyLevel, shouldRenderNotToScaleLabel, type ProductionVisibilityPolicy,
 } from '../../../contracts/visibility.ts';
 import { artworkSeed, earthSpinPhase, earthSurfaceMarker, MorphArtwork, OriginalAssetSpecimenSvg, tomHungCanHold } from './artwork.tsx';
@@ -12,8 +12,9 @@ import { motionSafeArea } from './compositions.ts';
 import { legacyMotionScene } from './legacy.ts';
 import { clamp, lerp, mulberry32, segmentProgress } from './math.ts';
 import { activeProbeState, activeTomHungAttachment, evaluateMotionScene, worldToObject, type EvaluatedMotionScene, type EvaluatedObject } from './scene-graph.ts';
+import { materializeMotionShot } from './scene-recipes.ts';
 import { MotionTransition, transitionSceneState } from './transitions.tsx';
-import { KineticText } from './typography.tsx';
+import { isolateKineticTextGroups, KineticText, visibleKineticText } from './typography.tsx';
 import { tomHungStateInterval } from './tomhung-rig.ts';
 
 // Film stays shared with production. Explorer provides inspection flags around its Player.
@@ -22,11 +23,13 @@ export const MotionExplorerDebugContext = createContext<ExplorerDebugOverlay | u
 export { OriginalAssetSpecimenSvg };
 
 type SceneObject = EvaluatedObject & { next?: EvaluatedObject; transitionMix?: number };
-type StageProps = VisualStageProps & { width: number; height: number };
+type StageProps = Omit<VisualStageProps, 'visualRegistry'> & { width: number; height: number; visualRegistry?: VisualStageProps['visualRegistry'] };
 type FrameScene = { shot: StageProps['shot']; local: number; state: EvaluatedMotionScene };
-const massKinds = new Set<MotionObjectKind>(['earth', 'sun', 'saturn', 'venus', 'mercury', 'black-hole', 'moon', 'marble', 'asteroid', 'galaxy', 'comet']);
+const massKinds = new Set<MotionObjectKind>(['earth', 'sun', 'saturn', 'venus', 'mercury', 'black-hole', 'moon', 'marble', 'asteroid', 'galaxy', 'comet',
+  'neutron-star', 'white-dwarf', 'red-giant', 'elliptical-galaxy', 'star-cluster']);
 const phaseDrivenKinds = new Set<MotionObjectKind>([
   'earth', 'sun', 'saturn', 'black-hole', 'moon', 'asteroid', 'galaxy', 'comet', 'nebula-flow', 'diagram-graph',
+  'neutron-star', 'white-dwarf', 'red-giant', 'elliptical-galaxy', 'star-cluster',
 ]);
 
 function resolveTheme(state: EvaluatedMotionScene, style: StageProps['stylePack']): MotionTheme {
@@ -121,6 +124,7 @@ function ObjectDrawing({ object, state, id, fps, opacity = 1, debugRig }: {
   const targetPoint = (target: EvaluatedObject, offset: MotionVec2 = { x: 0, y: 0 }) =>
     toArt(worldToScreen(state.camera, applyAffine(target.matrix, offset), target.depth, width, height));
   const poseSpace = spec.kind === 'tomhung-cosmic-v1' || next?.spec.kind === 'tomhung-cosmic-v1' ? {
+    viewportWidth: width,
     resolveObject: (objectId: string) => {
       const resolved = state.objectsMap.get(objectId);
       return resolved && targetPoint(resolved);
@@ -139,13 +143,15 @@ function ObjectDrawing({ object, state, id, fps, opacity = 1, debugRig }: {
   const probe = activeProbeState(spec, object.frame);
   const targetId = probe?.lookAtObjectId ?? spec.targetObjectId;
   const target = targetId ? state.objectsMap.get(targetId) : undefined;
-  const masses = spec.kind === 'gravity-grid' ? Array.from(state.objectsMap.values()).filter(({ spec }) => massKinds.has(spec.kind))
+  const masses = spec.kind === 'gravity-grid' || spec.kind === 'spacetime-grid'
+    ? Array.from(state.objectsMap.values()).filter((mass) => massKinds.has(mass.spec.kind) && (!target || mass === target))
     .map((mass) => ({
       center: targetPoint(mass),
       radius: mass.spec.baseRadius * Math.hypot(mass.matrix[0], mass.matrix[1]) * state.camera.zoom ** mass.depth
         / Math.max(.001, artScale * Math.hypot(matrix[0], matrix[1]) * state.camera.zoom ** depth),
     })) : undefined;
   const nextMix = object.transitionMix ?? 0;
+  const halo = clamp(object.visualChannels.halo ?? 0);
   const crossKind = next && next.spec.kind !== spec.kind;
   // The same object ID seeds geometry across all shots and renderer instances.
   const seed = artworkSeed(spec.id);
@@ -177,6 +183,7 @@ function ObjectDrawing({ object, state, id, fps, opacity = 1, debugRig }: {
     frame: object.frame, fps, seed, objectMatrix: matrix, surfaceRadius: limbRadius, surfaceMarker,
     motionFrame: object.motionFrame, visualChannels: object.visualChannels, travelAngleDeg: object.travelAngleDeg,
     emitProgress: object.emitProgress, masses, poseSpace, heldObject, debugRig, target: target ? targetPoint(target, probe?.lookOffset) : undefined,
+    insetObject: spec.kind === 'optical-inset' ? target : undefined,
   };
   const artChanged = next && (next.spec.color !== spec.color || next.spec.secondaryColor !== spec.secondaryColor
     || next.spec.accentColor !== spec.accentColor || next.spec.variant !== spec.variant
@@ -199,6 +206,14 @@ function ObjectDrawing({ object, state, id, fps, opacity = 1, debugRig }: {
       strokeLinecap="round" />)}
     <g transform={svgMatrix(matrix)}>
       <g transform={`scale(${artScale})`}>
+        {halo > 0 && <g aria-hidden="true">
+          <defs><radialGradient id={`${id}-halo`}>
+            <stop offset=".46" stopColor={spec.accentColor ?? '#86E8F1'} stopOpacity=".5" />
+            <stop offset=".73" stopColor={spec.accentColor ?? '#86E8F1'} stopOpacity=".22" />
+            <stop offset="1" stopColor={spec.accentColor ?? '#86E8F1'} stopOpacity="0" />
+          </radialGradient></defs>
+          <circle r={150 + 14 * halo} fill={`url(#${id}-halo)`} opacity={halo} />
+        </g>}
         {crossKind
           ? <MorphArtwork id={id} {...attrs} targetKind={next.spec.kind} targetSpec={next.spec} progress={nextMix}
               targetSurfaceRadius={surfaceRadiusFor(next.spec)} />
@@ -223,14 +238,13 @@ function ObjectDrawing({ object, state, id, fps, opacity = 1, debugRig }: {
 
 function sceneLayers(
   frameScene: FrameScene, stylePack: StageProps['stylePack'], id: string, fps: number, seed: number,
-  visibilityPolicy: ProductionVisibilityPolicy, debug?: ExplorerDebugOverlay,
+  visibilityPolicy: ProductionVisibilityPolicy, textCues: readonly KineticTextCue[], debug?: ExplorerDebugOverlay,
 ) {
   const { state, shot, local } = frameScene;
   const theme = resolveTheme(state, stylePack);
   const { width, height } = state.viewport;
   const scaleLabel = shot.motionScene?.notToScaleLabel;
   const scaleDisclaimer = { role: 'scale-disclaimer' };
-  const textCues = (shot.motionScene?.textCues ?? []).filter((cue) => isTextCueVisible(cue, visibilityPolicy, debug));
   return {
     background: <Atmosphere state={state} theme={theme} id={id} seed={seed} />,
     world: state.objectsOrdered.map((object, i) => <ObjectDrawing key={object.spec.id} object={object} state={state} id={`${id}-object-${i}`} fps={fps} debugRig={debug?.rig} />),
@@ -238,7 +252,7 @@ function sceneLayers(
       {textCues.map((cue, i) => <KineticText key={cue.id} id={`${id}-text-${i}`}
         cue={cue.role === 'title' && cue.space === 'screen' && cue.x === 0 && cue.y === 0 && state.composition
           ? { ...cue, ...state.composition.title } : cue} frame={local} fps={fps} scene={state} color={theme.ink} accent={theme.accent}
-        fontFamily={stylePack.captionDefaults.fontFamily}
+        fontFamily={stylePack.captionDefaults.fontFamily} visibilityPolicy={visibilityPolicy} debug={debug}
         outline={{ color: stylePack.captionDefaults.outline, width: stylePack.captionDefaults.outlineWidth }} />)}
       {shouldRenderNotToScaleLabel(scaleLabel, visibilityPolicy, debug) && <text
         data-text-layer={classifyTextCueLayer(scaleDisclaimer)} data-hierarchy-level={String(resolveTypographyHierarchyLevel(scaleDisclaimer))}
@@ -247,6 +261,47 @@ function sceneLayers(
         fontFamily={stylePack.captionDefaults.fontFamily} fontSize={Math.min(width, height) * .022}>{scaleLabel}</text>}
     </g>,
   };
+}
+
+function FovRibbon({ ribbon, state, theme }: {
+  ribbon: NonNullable<MotionTimelineSpec['fovRibbon']>;
+  state: EvaluatedMotionScene;
+  theme: MotionTheme;
+}) {
+  const { width, height } = state.viewport;
+  const safe = motionSafeArea(width, height);
+  const unit = Math.min(width, height);
+  const x = safe.left + unit * .013;
+  const y = safe.bottom - unit * .064;
+  const span = safe.right - safe.left - unit * .026;
+  const visibleWidth = width / state.camera.zoom;
+  const stops = [...(ribbon.stops ?? [])].sort((a, b) => b.width - a.width);
+  const high = Math.log(stops[0]?.width ?? width / 1e-16);
+  const low = Math.log(stops.at(-1)?.width ?? width / 1e6);
+  const place = (worldWidth: number) => x + span * (high === low ? .5 : clamp((high - Math.log(worldWidth)) / (high - low)));
+  const marker = place(visibleWidth);
+  const readout = `×${Number(state.camera.zoom.toPrecision(3))}`;
+  return <g data-motion-fov-ribbon="1" pointerEvents="none" fill={theme.ink} fontFamily="Segoe UI, Arial, sans-serif" fontSize={unit * .017}>
+    <rect x={safe.left} y={y - unit * .041} width={safe.right - safe.left} height={unit * .097}
+      rx={unit * .011} fill={theme.backgroundTop} opacity=".9" />
+    {ribbon.label && <text x={x} y={y - unit * .016} textLength={ribbon.label.length > 24 ? span * .62 : undefined}
+      lengthAdjust={ribbon.label.length > 24 ? 'spacingAndGlyphs' : undefined}>{ribbon.label.normalize('NFC')}</text>}
+    <text x={x + span} y={y - unit * .016} textAnchor="end" style={{ fontVariantNumeric: 'tabular-nums' }}>{readout}</text>
+    <path d={`M${x} ${y}h${span}`} stroke={theme.muted} opacity=".7" />
+    {stops.map((stop, index) => {
+      const at = place(stop.width);
+      const anchor = at < x + span * .2 ? 'start' : at > x + span * .8 ? 'end' : 'middle';
+      const neighborGap = Math.min(index ? at - place(stops[index - 1].width) : span,
+        index < stops.length - 1 ? place(stops[index + 1].width) - at : span);
+      return <g key={index}>
+        <path d={`M${at} ${y - 4}v8`} stroke={theme.muted} />
+        {neighborGap >= unit * .052 && <text x={at} y={y + unit * .032} textAnchor={anchor}
+          textLength={stop.label.length * unit * .011 > neighborGap * .85 ? neighborGap * .85 : undefined}
+          lengthAdjust="spacingAndGlyphs">{stop.label.normalize('NFC')}</text>}
+      </g>;
+    })}
+    <circle cx={marker} cy={y} r={unit * .006} fill={theme.accent} />
+  </g>;
 }
 
 function InspectionOverlay({ state, flags }: { state: EvaluatedMotionScene; flags: ExplorerDebugOverlay }) {
@@ -286,7 +341,8 @@ export function CosmicMotionStage(props: StageProps) {
     : undefined);
   const id = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const globalFrame = props.globalFrame ?? shot.globalStartFrame + localFrame;
-  const adapted = (source: StageProps['shot']) => source.motionScene ? source
+  const expand = (source: StageProps['shot']) => materializeMotionShot(source, { fps, width, height, durationFrames: source.localDurationFrames });
+  const adapted = (source: StageProps['shot']) => source.motionScene ? expand(source)
     : { ...source, motionScene: legacyMotionScene(source, width, height) };
   const incomingShot = adapted(shot);
   const previous = props.prevShot ?? timeline?.shots[shot.index - 1];
@@ -296,20 +352,39 @@ export function CosmicMotionStage(props: StageProps) {
     : transitionType === 'slide' || transitionType === 'wipe' ? 'layer-occlusion' : transitionType;
   const transition: ContinuousTransition = authored ?? { type, overlapFrames: shot.transitionIn.overlapFrames };
   const available = previous ? Math.max(0, previous.globalEndFrame - shot.globalStartFrame) : 0;
-  const overlap = Math.min(available || transition.overlapFrames, transition.overlapFrames || available);
-  const external = props.prevShot && props.transitionProgress !== undefined;
+  const overlap = Math.min(available, transition.overlapFrames);
+  const external = props.prevShot && props.transitionProgress !== undefined
+    && (!shot.transitionIn.overlapFrames || shot.transitionIn.overlapFrames === overlap);
   const progress = external ? props.transitionProgress! : overlap > 0 ? segmentProgress(localFrame + 1, 0, overlap + 1) : 1;
-  const isOverlap = !!previous && transition.type !== 'none' && progress < 1 && (external || (localFrame >= 0 && localFrame < overlap));
+  const isOverlap = !!previous && transition.type !== 'none' && progress < 1 && globalFrame < previous.globalEndFrame
+    && localFrame >= 0 && localFrame < overlap;
   const frameScene = (source: StageProps['shot'], local: number): FrameScene => ({
     shot: source, local,
     state: evaluateMotionScene(timeline, source, local, globalFrame, fps, width, height, { blendCameraOverlap: false }),
   });
   const incoming = frameScene(incomingShot, localFrame);
+  const cueScenes = new Map((timeline?.shots ?? []).map((source) => [source.id, expand(source)]));
+  if (previous) cueScenes.set(previous.id, adapted(previous));
+  cueScenes.set(incomingShot.id, incomingShot);
+  const cueEntries = [...cueScenes.values()].sort((a, b) => a.globalStartFrame - b.globalStartFrame).flatMap((source) =>
+    (source.motionScene?.textCues ?? []).filter((cue) => visibleKineticText(cue, visibilityPolicy, effectiveDebug))
+      .map((cue) => ({ cue, offset: source.globalStartFrame, shotId: source.id })));
+  const cuesByShot = new Map<string, KineticTextCue[]>();
+  for (const { cue, shotId } of isolateKineticTextGroups(cueEntries)) {
+    const cues = cuesByShot.get(shotId);
+    if (cues) cues.push(cue);
+    else cuesByShot.set(shotId, [cue]);
+  }
   const backgroundSeed = artworkSeed(timeline?.briefId ?? 'cosmic-motion');
   const renderLayers = (scene: FrameScene, layerId = id) =>
-    sceneLayers(scene, stylePack, layerId, fps, backgroundSeed, visibilityPolicy, effectiveDebug);
-  const overlay = (state: EvaluatedMotionScene) => effectiveDebug && (effectiveDebug.safeZones || effectiveDebug.collision || effectiveDebug.focalTarget)
-    ? <InspectionOverlay state={state} flags={effectiveDebug} /> : null;
+    sceneLayers(scene, stylePack, layerId, fps, backgroundSeed, visibilityPolicy,
+      cuesByShot.get(scene.shot.id) ?? [], effectiveDebug);
+  const ribbon = timeline?.motionTimeline?.fovRibbon;
+  const overlay = (state: EvaluatedMotionScene) => <>
+    {ribbon?.enabled === true && <FovRibbon ribbon={ribbon} state={state} theme={resolveTheme(state, stylePack)} />}
+    {effectiveDebug && (effectiveDebug.safeZones || effectiveDebug.collision || effectiveDebug.focalTarget)
+      && <InspectionOverlay state={state} flags={effectiveDebug} />}
+  </>;
   const stageAttrs = (state: EvaluatedMotionScene) => ({
     'data-cosmic-motion': '1', 'data-composition-family': state.composition?.family, 'data-color-mood': state.colorMood,
   });
@@ -344,7 +419,8 @@ export function CosmicMotionStage(props: StageProps) {
   return <g {...stageAttrs(incoming.state)}>
     <MotionTransition id={id} type={transition.type} progress={mixed.progress} width={width} height={height} center={center}
       color={transition.occluderColor ?? resolveTheme(incoming.state, stylePack).accent}
-      outgoing={outgoingLayers} incoming={incomingLayers} blendedWorld={blendedWorld} />
+      outgoing={outgoingLayers} incoming={incomingLayers} blendedWorld={blendedWorld}
+      persistentWorld={blendedWorld.filter((_, index) => world[index].group === 'persistent')} />
     {overlay(incoming.state)}
   </g>;
 }

@@ -1,7 +1,7 @@
 // ORIGINAL-INTERNAL SVG artwork for scientific explanations.
 import React from 'react';
 import type { Affine } from './camera.ts';
-import { clamp, mulberry32, segmentProgress } from './math.ts';
+import { clamp, lerp, mulberry32, segmentProgress } from './math.ts';
 import type { PrimitiveProps } from './primitives.tsx';
 
 const radians = Math.PI / 180;
@@ -14,6 +14,124 @@ function DiagramLabel({ children, x = 0, y, color = '#F1FBFF', anchor = 'middle'
   return <text x={x} y={y} textAnchor={anchor} fill={color} stroke={ink} strokeWidth="4" strokeLinejoin="round"
     paintOrder="stroke" fontFamily="Segoe UI, Arial, sans-serif" fontSize="23" fontWeight="650"
     textLength={fit ? maxWidth : undefined} lengthAdjust={fit ? 'spacingAndGlyphs' : undefined}>{children}</text>;
+}
+
+export function OpticalInset({ id, spec, target, children }: PrimitiveProps & { children?: React.ReactNode }) {
+  const radius = 82;
+  const clip = `${id}-optical-field`;
+  const accent = spec.accentColor ?? '#79EADB';
+  const field = spec.metadata?.fovDeg ?? 42;
+  const zoom = clamp(42 / field, .44, 2.4);
+  const detail = spec.metadata?.viewLabel;
+  const distance = target ? Math.hypot(target.x, target.y) : 0;
+  return <g data-visual-evidence="optical-inset">
+    <defs><clipPath id={clip}><circle r={radius} /></clipPath></defs>
+    {target && distance > radius && <path d={`M${target.x * radius / distance} ${target.y * radius / distance}L${target.x} ${target.y}`}
+      fill="none" stroke={accent} strokeWidth="2" strokeDasharray="4 7" opacity=".62" />}
+    <g clipPath={`url(#${clip})`}>
+      <circle r={radius} fill={spec.secondaryColor ?? ink} />
+      {children ? <g transform={`scale(${.7 * zoom})`}>{children}</g>
+        : <g fill="none" stroke={spec.color ?? accent} opacity=".65">
+          <circle r={29 * zoom} /><path d="M-51 0H51M0 -51V51" strokeDasharray="3 5" />
+        </g>}
+      <path d="M-102 23L34 -84h35L-92 53Z" fill={accent} opacity=".12" />
+    </g>
+    <circle r={radius} fill="none" stroke={accent} strokeWidth="5" />
+    <circle r={radius + 7} fill="none" stroke={accent} strokeWidth="1" strokeDasharray="3 8" />
+    {detail && <DiagramLabel y={117} maxWidth={215}>{detail.normalize('NFC')}</DiagramLabel>}
+  </g>;
+}
+
+export function SpacetimeGrid({ spec, target, masses, visualChannels }: PrimitiveProps) {
+  const divisions = spec.metadata?.rulerTicks ?? 11;
+  const points = Array.from({ length: divisions }, (_, i) => lerp(-106, 106, i / (divisions - 1)));
+  const attractors = masses?.length ? masses : [{ center: target ?? { x: 0, y: 0 }, radius: 38 }];
+  const strength = clamp((spec.metadata?.diagramValues?.[0] ?? .72) + (visualChannels?.bendStrength ?? 0) * .1);
+  const gridLine = (axis: 'x' | 'y', fixed: number) => Array.from({ length: 41 }, (_, i) => {
+    const along = lerp(-106, 106, i / 40);
+    const x = axis === 'x' ? fixed : along;
+    const y = axis === 'x' ? along : fixed;
+    const depression = attractors.reduce((total, { center, radius }) => {
+      const spread = clamp(radius, 12, 95);
+      const distance = (x - center.x) ** 2 + (y - center.y) ** 2;
+      return total + Math.exp(-distance / (2 * spread ** 2)) * spread;
+    }, 0);
+    return `${i === 0 ? 'M' : 'L'}${x} ${y * .62 + Math.min(94, depression) * strength}`;
+  }).join('');
+  return <g data-visual-evidence="spacetime-grid" fill="none" stroke={spec.color ?? '#72DAF5'} strokeWidth="1.25">
+    {points.map((fixed, i) => <g key={i} opacity={i % 2 ? .39 : .7}>
+      <path d={gridLine('x', fixed)} /><path d={gridLine('y', fixed)} />
+    </g>)}
+  </g>;
+}
+
+export function DensityCutaway({ id, spec }: PrimitiveProps) {
+  const cut = `${id}-cut`;
+  const radii = [...(spec.metadata?.diagramValues?.length ? spec.metadata.diagramValues : [.81, .58, .34])]
+    .map((value) => clamp(value, .07, .97)).sort((a, b) => b - a);
+  const colors = [spec.color ?? '#568BDE', spec.secondaryColor ?? '#EAA46C', spec.accentColor ?? '#FDE2A0'];
+  const angle = spec.metadata?.angleDeg ?? 0;
+  return <g data-visual-evidence="density-cutaway" transform={`rotate(${angle})`}>
+    <defs>
+      <radialGradient id={`${id}-shell`} cx=".34" cy=".29"><stop stopColor={colors[0]} /><stop offset="1" stopColor={ink} /></radialGradient>
+      <clipPath id={cut}><path d="M0 0L0 -107A107 107 0 0 1 107 0Z" /></clipPath>
+    </defs>
+    <circle r={100} fill={`url(#${id}-shell)`} stroke={colors[0]} strokeWidth="2" />
+    <g clipPath={`url(#${cut})`}>
+      <circle r={100} fill={colors[0]} />
+      {radii.map((fraction, index) => <circle key={index} r={fraction * 100}
+        fill={colors[(index + 1) % colors.length]} stroke={ink} strokeWidth="2.3" />)}
+    </g>
+    <path d="M0 -100V0H100" fill="none" stroke={colors[2]} strokeWidth="1.7" />
+  </g>;
+}
+
+export function WaterTank({ id, spec, seconds }: PrimitiveProps) {
+  const [fill = .62, density = .72] = spec.metadata?.diagramValues ?? [];
+  const waterline = lerp(78, -78, clamp(fill));
+  const color = spec.color ?? '#3BBFE4';
+  const glass = spec.accentColor ?? '#A9EDF7';
+  const clip = `${id}-tank`;
+  const wave = 3 * Math.sin(seconds * 2.3);
+  const surface = `M-105 ${waterline}Q-52 ${waterline + wave} 0 ${waterline}T105 ${waterline}`;
+  const sampleY = density >= 1 ? 58 : clamp(waterline + (clamp(density) - .5) * 34 + wave * .5, -69, 61);
+  return <g data-visual-evidence="water-tank">
+    <defs>
+      <clipPath id={clip}><rect x="-105" y="-80" width="210" height="160" rx="9" /></clipPath>
+      <linearGradient id={`${id}-liquid`} x2="0" y2="1"><stop stopColor={color} stopOpacity=".32" />
+        <stop offset="1" stopColor={color} stopOpacity=".65" /></linearGradient>
+    </defs>
+    <rect x="-105" y="-80" width="210" height="160" rx="9" fill={ink} opacity=".7" />
+    <g clipPath={`url(#${clip})`}>
+      <path d={`${surface}V80H-105Z`} fill={`url(#${id}-liquid)`} />
+      <path d={surface} fill="none" stroke={color} strokeWidth="2.2" />
+      {spec.variant !== 'empty' && <rect x="-22" y={sampleY - 17} width="44" height="34" rx="6"
+        fill={spec.secondaryColor ?? '#FFBA73'} stroke={glass} strokeWidth="1.5" />}
+      <path d="M-95 -72V71M95 -72V71" stroke={glass} opacity=".38" />
+    </g>
+    <rect x="-105" y="-80" width="210" height="160" rx="9" fill="none" stroke={glass} strokeWidth="2.6" />
+    {[-53, -27, 0, 27, 53].map((tick) => <path key={tick} d={`M84 ${tick}h13`} stroke={glass} opacity=".69" />)}
+  </g>;
+}
+
+export function ClockDial({ spec, seconds, visualChannels }: PrimitiveProps) {
+  const ticks = spec.metadata?.rulerTicks ?? 12;
+  const offset = spec.metadata?.angleOffsetDeg ?? 0;
+  const rate = spec.metadata?.axialRotationDegPerSec ?? (spec.metadata?.angleDeg === undefined ? 30 : 0);
+  const angle = offset + (visualChannels?.counterProgress === undefined
+    ? (spec.metadata?.angleDeg ?? 0) + seconds * rate
+    : visualChannels.counterProgress * (spec.metadata?.angleDeg ?? 360));
+  const frame = spec.color ?? '#BCD9F3';
+  const accent = spec.accentColor ?? '#FFD27E';
+  return <g data-visual-evidence="clock-dial" data-dial-angle={angle}>
+    <circle r="94" fill={spec.secondaryColor ?? ink} stroke={frame} strokeWidth="3.5" />
+    <circle r="75" fill="none" stroke={frame} strokeOpacity=".22" />
+    {Array.from({ length: ticks }, (_, index) => <path key={index}
+      d={`M0 -85v${index * 4 % ticks === 0 ? 14 : 7}`} transform={`rotate(${index * 360 / ticks})`}
+      stroke={frame} strokeWidth="2.6" strokeLinecap="round" />)}
+    <path d="M0 17V-66" transform={`rotate(${angle})`} stroke={accent} strokeWidth="5" strokeLinecap="round" />
+    <circle r="6" fill={accent} />
+  </g>;
 }
 
 export function OceanCutaway({ id, spec, seconds }: PrimitiveProps) {

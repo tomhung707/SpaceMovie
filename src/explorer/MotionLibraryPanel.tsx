@@ -34,9 +34,15 @@ function MotionPreview({ shot, width, height, visualRegistry }: { shot: Compiled
   </svg>;
 }
 
-export function MotionLibraryPanel({ visualRegistry }: { visualRegistry: VisualRegistry }) {
-  const [kind, setKind] = useState<MotionLibraryKind>('earth');
-  const [layers, setLayers] = useState(() => defaultLibraryLayers('earth'));
+export function MotionLibraryPanel({ visualRegistry, initialAsset, initialPreset }: {
+  visualRegistry: VisualRegistry; initialAsset?: string | null; initialPreset?: string | null;
+}) {
+  const [kind, setKind] = useState<MotionLibraryKind>(() => motionLibraryKinds.find((asset) => asset === initialAsset) ?? 'earth');
+  const [layers, setLayers] = useState(() => {
+    const defaults = defaultLibraryLayers(kind);
+    return initialPreset && listMotionPresets({ kind }).some(({ id }) => id === initialPreset)
+      ? [ObjectMotionLayerSchema.parse({ presetId: initialPreset }), undefined, undefined] : defaults;
+  });
   const [camera, setCamera] = useState<CameraDirectorPreset>('slow-push-in');
   const [portrait, setPortrait] = useState(false);
   const [status, setStatus] = useState('');

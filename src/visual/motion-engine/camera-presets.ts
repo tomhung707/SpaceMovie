@@ -1,7 +1,7 @@
 import type { CameraDirectorPreset, CameraDirectorSpec, MotionVec2 } from '../../../contracts/motion.schema.ts';
 import type { CameraPreset } from '../../../contracts/brief.schema.ts';
 import type { CameraState } from './camera.ts';
-import { clamp, easingProgress, lerp, logSpaceLerp, segmentProgress } from './math.ts';
+import { clamp, clampCameraZoom, easingProgress, lerp, logSpaceLerp, overshootSettle, segmentProgress, smootherstep } from './math.ts';
 
 // Pan vectors are world-space offsets from the selected framing target.
 const framing: Record<CameraDirectorPreset, {
@@ -29,7 +29,7 @@ export function evaluateCameraDirector(
   spec: CameraDirectorSpec, frame: number, durationFrames: number, origin: MotionVec2,
   resolveTarget: (id: string, sampleFrame: number) => MotionVec2 | undefined = () => undefined,
 ): CameraState {
-  const { preset, amplitude } = spec;
+  const { preset, amplitude, directorMode = 'standard' } = spec;
   const hold = preset === 'camera-hold';
   const recipe = framing[preset];
   const span = Math.max(1, durationFrames - 1);
@@ -39,7 +39,10 @@ export function evaluateCameraDirector(
   const tail = settle > 0 ? segmentProgress(time, 1 - settle, 1) : 0;
   // The Hermite tail preserves the incoming velocity and eases it to zero.
   const travel = tail > 0 ? 1 - settle + settle * (tail + tail ** 2 - tail ** 3) : time;
-  const eased = easingProgress(travel, spec.easing === 'monotone' ? 'smoothstep' : spec.easing);
+  const overshoot = spec.settleOvershoot ?? (directorMode === 'controlled-overshoot-settle' ? .12 : 0);
+  const eased = overshoot > 0 && !hold ? overshootSettle(time, overshoot, settle || .24)
+    : directorMode === 'log-scale-journey' ? smootherstep(travel)
+      : easingProgress(travel, spec.easing === 'monotone' ? 'smoothstep' : spec.easing);
   const first = (spec.targetObjectId && resolveTarget(spec.targetObjectId, hold ? spec.startRatio * span : activeFrame)) || origin;
   const second = spec.secondaryTargetObjectId && resolveTarget(spec.secondaryTargetObjectId, activeFrame);
   const shift = !hold && (preset === 'focus-shift' || preset === 'match-position') && second;
@@ -51,12 +54,16 @@ export function evaluateCameraDirector(
   const orbit = preset === 'parallax-orbit-2d';
   const orbitAngle = (eased - .5) * Math.PI;
   const rotation = (spec.rotationDeg ?? recipe.rotation ?? 0) * amplitude;
-  const zoomFrom = spec.fromZoom ?? recipe.zoom[0];
-  const zoomTo = spec.toZoom ?? zoomFrom * (recipe.zoom[1] / recipe.zoom[0]) ** amplitude;
+  const dolly = directorMode === 'dolly-in' || directorMode === 'dolly-out';
+  const dollyRatio = Math.max(1.18, recipe.zoom[1] / recipe.zoom[0], recipe.zoom[0] / recipe.zoom[1]) ** amplitude;
+  const zoomRatio = dolly ? directorMode === 'dolly-in' ? dollyRatio : 1 / dollyRatio
+    : (recipe.zoom[1] / recipe.zoom[0]) ** amplitude;
+  const zoomFrom = clampCameraZoom(spec.fromZoom ?? (dolly && spec.toZoom !== undefined ? spec.toZoom / zoomRatio : recipe.zoom[0]), 'log');
+  const zoomTo = clampCameraZoom(spec.toZoom ?? zoomFrom * zoomRatio, 'log');
   return {
     x: target.x + panX * (hold ? 1 : orbit ? Math.sin(orbitAngle) : phase),
     y: target.y + panY * (hold ? 1 : orbit ? Math.cos(orbitAngle) : phase),
-    zoom: clamp(hold ? spec.fromZoom ?? spec.toZoom ?? 1 : logSpaceLerp(zoomFrom, zoomTo, eased), .05, 100),
+    zoom: clampCameraZoom(hold ? spec.fromZoom ?? spec.toZoom ?? 1 : logSpaceLerp(zoomFrom, zoomTo, eased), 'log'),
     rotationDeg: rotation * (hold ? 1 : preset === 'camera-settle' ? 1 - eased : orbit ? Math.sin(orbitAngle) : eased),
   };
 }

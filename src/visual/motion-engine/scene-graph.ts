@@ -10,6 +10,7 @@ import { clamp, easingProgress, evaluatePathTrack, evaluateScalarTrack, orderedK
 import { COLOR_MOOD_THEMES, compositionDefaults, resolveComposition } from './compositions.ts';
 import { tomHungReleaseProgress, tomHungStateInterval } from './tomhung-rig.ts';
 import { composeMotionLayers, type MotionVisualChannels } from './motion-library.ts';
+import { materializeMotionShot } from './scene-recipes.ts';
 
 export const defaultLayers: readonly ParallaxLayer[] = [
   { id: 'stars', depth: .16, opacity: 1 },
@@ -236,7 +237,7 @@ function objectEvaluator(
     const motionFrame = preservePhase ? absoluteFrame : frame;
     const trackedId = spec.targetObjectId ?? orbit?.centerObjectId;
     const tracksTarget = spec.motionLayers?.some(({ presetId, enabled }) => enabled
-      && (presetId === 'orbit-follow' || presetId === 'moon-tidal-lock'));
+      && (presetId === 'orbit-follow' || presetId === 'orbit-companion-track' || presetId === 'moon-tidal-lock'));
     const tracked = tracksTarget && trackedId ? resolve(trackedId, frame)?.position : undefined;
     const center = tracked ? worldToObject(parentMatrix, tracked) : orbit && (orbit.center ?? position);
     const localEvents = shot.motionScene?.motionEvents ?? [];
@@ -271,7 +272,7 @@ function objectEvaluator(
     const object: EvaluatedObject = {
       spec, matrix, layer, depth: layer.depth, position: applyAffine(matrix, zero),
       opacity: clamp(scalar('opacity', spec.opacity) * movement.opacity * motion.opacityMul) * (parent?.opacity ?? 1),
-      morphProgress: clamp(scalar('morphProgress', movement.morph)),
+      morphProgress: clamp(scalar('morphProgress', Math.max(movement.morph, motion.visualChannels.morphProgress ?? 0))),
       emitProgress: clamp(scalar('emitProgress', 1)),
       frame: effectFrame(spec.kind === 'tomhung-cosmic-v1' ? 'tomhungStates' : 'probeStates'), seconds: absoluteFrame / fps,
       motionFrame, visualChannels: motion.visualChannels, trail: [],
@@ -312,6 +313,11 @@ export function evaluateMotionScene(
   timeline: CompiledTimeline | undefined, shot: CompiledShot, localFrame: number, globalFrame: number,
   fps: number, width: number, height: number, options: { blendCameraOverlap?: boolean } = {},
 ) {
+  const expand = (source: CompiledShot) => materializeMotionShot(source, { fps, width, height, durationFrames: source.localDurationFrames });
+  shot = expand(shot);
+  if (timeline?.shots.some((source) => source.motionScene?.recipeId)) timeline = {
+    ...timeline, shots: timeline.shots.map(expand),
+  };
   const graph = objectEvaluator(timeline?.motionTimeline, shot, localFrame, globalFrame, fps, width, height);
   const evaluators = new Map<string, ReturnType<typeof objectEvaluator>>([[shot.id, graph]]);
   const origin = { x: width / 2, y: height / 2 };

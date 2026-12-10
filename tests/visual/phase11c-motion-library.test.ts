@@ -115,7 +115,7 @@ test('camera respects normalized keys, global tracks, fallback motion, framing t
 
 test('motion layers combine transforms, channels and event timing without replacing same-channel contributions', () => {
   const registry = Object.values(MOTION_PRESET_REGISTRY);
-  assert.equal(registry.length, 29);
+  assert.equal(registry.length, 37);
   registry.forEach((metadata) => assert.deepEqual(MotionPresetMetadataSchema.parse(metadata), getMotionPreset(metadata.id)));
   assert.deepEqual(new Set(registry.map(({ category }) => category)), new Set(MotionLibraryCategorySchema.options));
   assert.deepEqual(new Set(registry.map(({ loopMode }) => loopMode)), new Set(MotionLoopModeSchema.options));

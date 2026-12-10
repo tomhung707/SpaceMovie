@@ -37,6 +37,7 @@ export const TOMHUNG_MOTION_LIBRARY_MANIFEST = {
     'idle-float', 'idle-breathe', 'talk-gesture', 'present', 'look-at', 'point-left', 'point-right',
     'point-up', 'curious', 'think', 'surprise', 'hold-object', 'release-object', 'fly', 'enter', 'exit', 'brand-signature',
   ] as const satisfies readonly TomHungMotion[],
+  performance: ['point-down', 'compare-two', 'orbit-companion', 'celebrate', 'hesitate', 'follow-object'] as const satisfies readonly TomHungMotion[],
   brandSignatures: { 'fly-wave': .95, 'crown-bounce': .8, 'portal-reveal': 1.25 } satisfies Record<BrandSignatureVariant, number>,
 } as const;
 
@@ -173,6 +174,36 @@ function choreograph(state: TomHungStateKeyframe, frame: number, fps: number, ph
     case 'point-left': hands = { ...rest, left: point(-133, -2) }; lean -= 6 * lift; break;
     case 'point-right': hands = { ...rest, right: point(132, -2) }; lean += 6 * lift; break;
     case 'point-up': hands = { ...rest, right: point(101, -34) }; lean -= 5 * lift; break;
+    case 'point-down': hands = { left: point(-92, 53), right: point(104, 81) }; lean += 11 * lift; break;
+    case 'compare-two':
+      hands = { left: point(-127, 11 + 7 * wave), right: point(131, 11 - 7 * wave) };
+      lean += 6 * wave * lift;
+      break;
+    case 'orbit-companion':
+      hands = { left: point(-111, 39 + 8 * wave), right: point(127, 31 - 8 * wave) };
+      lean += 9 * Math.cos(ambientTime * 1.8 + phase) * lift;
+      foot -= 12 * lift;
+      break;
+    case 'celebrate': {
+      const hop = Math.sin(Math.PI * segmentProgress(ageFrames, anticipation, arrive + follow));
+      hands = { left: point(-96, -36 + 8 * wave), right: point(98, -39 - 8 * wave) };
+      offset.y -= 27 * hop;
+      squash += .08 * windup - .075 * hop;
+      crownKick += 12 * settle;
+      fx = 'sparks';
+      break;
+    }
+    case 'hesitate':
+      hands = { left: point(-87, 59), right: point(76, 35 + 8 * wave) };
+      offset.x -= 17 * lift;
+      lean -= 8 * lift + 3 * windup;
+      squash += .045 * windup;
+      break;
+    case 'follow-object':
+      hands = { left: point(-103, 51), right: point(120, 15) };
+      offset.y -= 6 * lift;
+      lean += 8 * lift;
+      break;
     case 'curious': hands = { left: point(-109, 48), right: point(63, 43) }; lean -= 14 * lift; fx = 'question'; break;
     case 'think': hands = { left: point(-83, 63), right: point(40, 55) }; lean += 7 * lift; fx = 'question'; break;
     case 'surprise': {
@@ -246,8 +277,13 @@ function choreograph(state: TomHungStateKeyframe, frame: number, fps: number, ph
     default: break;
   }
   const expressiveLean = { neutral: 0, curious: -5, excited: 2, thinking: 4, surprised: -3, explaining: 2, proud: -3, worried: -2 };
+  const followArm = (hand: Hand) => {
+    const direction = hand === 'left' ? -1 : 1;
+    const followThrough = settle * (hand === 'left' ? .74 : 1);
+    return add(mix(rest[hand], hands[hand], lift), point(direction * 5 * followThrough, 9 * followThrough));
+  };
   return {
-    offset, hands: { left: mix(rest.left, hands.left, lift), right: mix(rest.right, hands.right, lift) },
+    offset, hands: { left: followArm('left'), right: followArm('right') },
     lean: lean + expressiveLean[state.emotion] * (state.motion === 'curious' ? .35 : 1),
     squash: clamp(squash + (state.squash ?? 0), -.24, .24), scale,
     crownKick: crownKick + (state.crownBounce ?? 0) * 26 * decayingWobble(age, 23, 6) + 4 * settle,
@@ -265,10 +301,41 @@ export type TomHungPoseInput = {
   resolveObject?: (id: string) => MotionVec2 | undefined;
   worldToArt?: (point: MotionVec2) => MotionVec2;
   artToScreen?: (point: MotionVec2) => MotionVec2;
+  viewportWidth?: number;
 };
 
+function fitTomHungHorizontally(body: Body & { scale: number }, viewportWidth: number, margin: number,
+  project: (p: MotionVec2) => MotionVec2, attachment?: TomHungAttachment) {
+  const center = project(body.offset).x;
+  const ux = project(add(body.offset, point(1, 0))).x - center;
+  const uy = project(add(body.offset, point(0, 1))).x - center;
+  const screenScale = Math.hypot(ux, uy);
+  if (screenScale === 0) return body;
+  const x = project(tomHungBodyPoint(body, point(1, 0))).x - center;
+  const y = project(tomHungBodyPoint(body, point(0, 1))).x - center;
+  // Contain the two-peak crown through its full rotation range, the torso and
+  // feet, and the maximum limb reach including mittens.
+  const box = (halfWidth: number, top: number, bottom: number) => [
+    -halfWidth * Math.abs(x) + Math.min(top * y, bottom * y),
+    halfWidth * Math.abs(x) + Math.max(top * y, bottom * y),
+  ];
+  const reach = TOMHUNG_RIG_SPEC.arm.upper + TOMHUNG_RIG_SPEC.arm.lower + (attachment ? 110 * (attachment.scale ?? 1) : 21);
+  const hand = box(76, 16, 31);
+  const cushion = reach * Math.hypot(x, y);
+  const [crownLeft, crownRight] = box(110, -166, -26);
+  const [bodyLeft, bodyRight] = box(94, -74, 99);
+  const left = Math.min(crownLeft, bodyLeft, hand[0] - cushion);
+  const right = Math.max(crownRight, bodyRight, hand[1] + cushion);
+  const fit = Math.min(1, (viewportWidth - 2 * margin) / Math.max(Number.EPSILON, right - left));
+  const shift = clamp(center, margin - left * fit, viewportWidth - margin - right * fit) - center;
+  return {
+    ...body, scale: body.scale * fit,
+    offset: add(body.offset, point(shift / screenScale * (ux / screenScale), shift / screenScale * (uy / screenScale))),
+  };
+}
+
 export function evaluateTomHungPose({ frame, fps, seed = 0, states, ambientFrame = frame, fallbackTarget,
-  resolveObject, worldToArt, artToScreen }: TomHungPoseInput) {
+  resolveObject, worldToArt, artToScreen, viewportWidth }: TomHungPoseInput) {
   const { state, previous } = tomHungStateInterval(states, frame);
   const phase = (seed >>> 0) / 0x100000000 * 2 * Math.PI;
   const now = choreograph(state, frame, fps, phase, ambientFrame);
@@ -279,20 +346,29 @@ export function evaluateTomHungPose({ frame, fps, seed = 0, states, ambientFrame
   const previousLook = target(previous?.lookAtObjectId, previous?.lookAtPoint) ?? fallbackTarget;
   const gaze = (p?: MotionVec2) => p
     ? clamp(p.x / 24 + degrees(Math.atan2(p.y, Math.abs(p.x) + 35)) * .12, -11, 11) : 0;
-  const body = {
+  const attachment = state.handAttachment ?? (state.motion === 'release-object' ? previous?.handAttachment : undefined);
+  const normalBody = {
     offset: mix(before.offset, now.offset, blend),
     lean: lerp(before.lean + gaze(previousLook), now.lean + gaze(look), blend),
     squash: lerp(before.squash, now.squash, blend),
     scale: lerp(before.scale, now.scale, blend),
   };
+  const defaultMargin = (viewportWidth ?? 1080) * 96 / 1080;
+  const margin = lerp(previous?.safeMarginPx ?? defaultMargin, state.safeMarginPx ?? defaultMargin, previous ? blend : 1);
+  const body = viewportWidth && artToScreen
+    ? fitTomHungHorizontally(normalBody, viewportWidth, Math.min(margin, viewportWidth * .47), artToScreen, attachment)
+    : normalBody;
   const view = TOMHUNG_VIEWS[state.facing];
   const lastView = TOMHUNG_VIEWS[previous?.facing ?? state.facing];
-  const gesture = target(state.gestureTargetObjectId, state.gestureTargetPoint) ?? (state.motion === 'present' ? fallbackTarget : undefined);
-  const prevGesture = target(previous?.gestureTargetObjectId, previous?.gestureTargetPoint);
+  const gestureFor = (key: TomHungStateKeyframe | undefined, lookAt?: MotionVec2) =>
+    target(key?.gestureTargetObjectId, key?.gestureTargetPoint)
+    ?? (key?.motion === 'follow-object' || key?.motion === 'orbit-companion' ? lookAt : undefined)
+    ?? (key?.motion === 'present' ? fallbackTarget : undefined);
+  const gesture = gestureFor(state, look);
+  const prevGesture = gestureFor(previous, previousLook);
   const pointingHand = (key: TomHungStateKeyframe | undefined, p?: MotionVec2) =>
     key?.motion === 'point-left' ? 'left' : key?.motion === 'point-right' || key?.motion === 'point-up' ? 'right' : (p?.x ?? 0) < 0 ? 'left' : 'right';
   const handName = pointingHand(state, gesture);
-  const attachment = state.handAttachment ?? (state.motion === 'release-object' ? previous?.handAttachment : undefined);
   const twoHandGrip = (spec: TomHungAttachment | undefined, p: MotionVec2 | undefined, release: number) =>
     spec?.hand === 'both' && !p ? 1 - release : 0;
   const gripNow = twoHandGrip(attachment, gesture, now.release);
@@ -300,9 +376,16 @@ export function evaluateTomHungPose({ frame, fps, seed = 0, states, ambientFrame
   const gripWeight = lerp(gripBefore, gripNow, blend);
   const profileGoal = (hand: Hand, goal: MotionVec2, facing: TomHungFacing) =>
     facing === 'side' ? point(hand === 'left' ? -37 : -64, goal.y) : goal;
+  const handTarget = (hand: Hand, key: TomHungStateKeyframe | undefined, aimed?: MotionVec2, other?: MotionVec2) => {
+    if (key?.motion === 'compare-two' && aimed && other) {
+      const ordered = aimed.x < other.x ? [aimed, other] : [other, aimed];
+      return ordered[hand === 'left' ? 0 : 1];
+    }
+    return pointingHand(key, aimed) === hand ? aimed : undefined;
+  };
   const gestures = (hand: Hand, shoulder: MotionVec2) => {
-    const p = handName === hand ? gesture : undefined;
-    const last = pointingHand(previous, prevGesture) === hand ? prevGesture : undefined;
+    const p = handTarget(hand, state, gesture, look);
+    const last = handTarget(hand, previous, prevGesture, previousLook);
     const desired = p && last ? mix(last, p, blend) : p ?? last;
     const weight = p ? last ? 1 : blend : last ? 1 - blend : 0;
     const defaultGoal = mix(profileGoal(hand, before.hands[hand], previous?.facing ?? state.facing),
@@ -321,10 +404,12 @@ export function evaluateTomHungPose({ frame, fps, seed = 0, states, ambientFrame
     right: gestures('right', mix(lastView.right, view.right, blend)),
   };
   const pivot = TOMHUNG_RIG_SPEC.crown.pivot;
+  const crownInertia = 4 * decayingWobble((frame - state.frame - (state.anticipationFrames ?? Math.round(fps * .13))) / fps, 19, 6)
+    * (1 - smoothstep(segmentProgress(frame - state.frame, 0, (state.followThroughFrames ?? Math.round(fps * .32)) + fps * .24)));
   const crown = {
     pivot,
-    rotation: clamp(lerp(before.crownKick, now.crownKick, blend) - body.lean * .33, -12, 12),
-    lift: clamp(lerp(before.crownKick, now.crownKick, blend) * -.32, -3, 6),
+    rotation: clamp(lerp(before.crownKick, now.crownKick, blend) + crownInertia * blend - body.lean * .33, -12, 12),
+    lift: clamp((lerp(before.crownKick, now.crownKick, blend) + crownInertia * blend) * -.32, -3, 6),
   };
   const handPoints = {
     left: tomHungBodyPoint(body, arms.left.hand),

@@ -4,7 +4,8 @@ import type {
 import { clamp, easingProgress, seededValueNoise, smoothstep } from './math.ts';
 
 export type MotionVisualChannels = Partial<Record<
-  'spinPhase' | 'cloudPhase' | 'pulse' | 'glow' | 'flare' | 'bendStrength' | 'stretch' | 'drawProgress' | 'trailEmit', number
+  'spinPhase' | 'cloudPhase' | 'pulse' | 'glow' | 'flare' | 'bendStrength' | 'stretch' | 'drawProgress' | 'trailEmit'
+  | 'counterProgress' | 'halo' | 'morphProgress', number
 >>;
 
 export type MotionLayerContext = {
@@ -43,6 +44,7 @@ function preset(
 }
 
 const anyKind = ['*'];
+const originalCandidate = { registryStatus: 'candidate', provenance: 'ORIGINAL-INTERNAL', cameraCompatible: true } as const;
 const entries = [
   preset('earth-axial-spin', 'celestial', ['earth'], 'continuous', 'Carry continents and surface markers around Earth.',
     ({ phase, param }) => channel('spinPhase', phase * param('direction')), { defaultDurationFrames: 240, defaultParams: { direction: 1 } }),
@@ -115,6 +117,48 @@ const entries = [
       const bounce = Math.sin(progress * revolution) * (1 - progress);
       return { dy: 20 * bounce, scaleY: 1 - .13 * bounce, scaleX: 1 + .1 * bounce, opacityMul: .86 + .14 * smoothstep(progress) };
     }, { defaultDurationFrames: 46, easing: 'smoothstep' }),
+  preset('elastic-settle', 'secondary', anyKind, 'one-shot', 'Settle a soft arrival with a decaying elastic rebound.',
+    ({ progress, param }) => {
+      const stretch = Math.sin(progress * revolution * 2) * (1 - progress) ** 3 * param('stretch');
+      return { scaleX: 1 + stretch, scaleY: 1 - stretch, dy: -stretch * param('liftPx') };
+    }, { ...originalCandidate, defaultDurationFrames: 32, defaultParams: { stretch: .25, liftPx: 30 },
+      usageExample: 'Start on the frame a diagram object arrives.' }),
+  preset('glow-breathing', 'lighting', anyKind, 'continuous', 'Raise and lower an emphasis halo around a subject.',
+    ({ pulse, param }) => channel('halo', (.25 + .75 * pulse) * param('intensity')),
+    { ...originalCandidate, defaultDurationFrames: 100, defaultParams: { intensity: .8 },
+      usageExample: 'Add a low-weight secondary layer to a newly revealed subject.' }),
+  preset('orbit-companion-track', 'orbital', anyKind, 'track-following', 'Track a subject at a configurable elliptical offset.',
+    ({ phase, wave, param, targetOffset }) => ({
+      dx: (targetOffset?.x ?? 0) + Math.cos(phase * revolution) * param('radiusX'),
+      dy: (targetOffset?.y ?? 0) + wave * param('radiusY'),
+    }), { ...originalCandidate, defaultDurationFrames: 160, defaultParams: { radiusX: 155, radiusY: 74 },
+      usageExample: 'Set targetObjectId to the object that the companion should follow.' }),
+  preset('scale-morph', 'interaction', anyKind, 'one-shot', 'Change a subject’s apparent size by a configurable ratio.',
+    ({ progress, param }) => {
+      const scale = clamp(param('ratio'), .05, 20) ** progress;
+      return { scaleX: scale, scaleY: scale, visualChannels: { morphProgress: progress } };
+    }, { ...originalCandidate, defaultDurationFrames: 60, defaultParams: { ratio: 1.75 }, easing: 'smoothstep',
+      usageExample: 'Use ratio below one for shrinkage, or above one for growth.' }),
+  preset('object-assemble', 'interaction', anyKind, 'one-shot', 'Bring diagram parts in from independent offsets.',
+    ({ progress, param }) => ({
+      dx: (1 - progress) * param('fromX'), dy: (1 - progress) * param('fromY'),
+      rotationDeg: (1 - progress) * param('fromRotation'), opacityMul: progress,
+    }), { ...originalCandidate, defaultDurationFrames: 35, defaultParams: { fromX: -105, fromY: 70, fromRotation: -14 },
+      easing: 'smoothstep', usageExample: 'Stagger startFrame on adjacent parts and give each part its own fromX and fromY.' }),
+  preset('comparison-shift', 'diagram', anyKind, 'one-shot', 'Move a comparison subject into its result position.',
+    ({ progress, param }) => ({ dx: progress * param('distanceX'), dy: progress * param('distanceY') }),
+    { ...originalCandidate, defaultDurationFrames: 45, defaultParams: { distanceX: 100, distanceY: 0 }, easing: 'smoothstep',
+      usageExample: 'Move two objects in opposite directions using signed distanceX values.' }),
+  preset('density-buoyancy-bob', 'secondary', anyKind, 'continuous', 'Show a floating sample settling around a waterline.',
+    ({ phase, wave, param }) => ({ dy: wave * param('heightPx'), rotationDeg: Math.cos(phase * revolution) * param('tiltDeg') }),
+    { ...originalCandidate, defaultDurationFrames: 92, defaultParams: { heightPx: 10, tiltDeg: 3 },
+      usageExample: 'Place the sample at its resting waterline and layer in a subtle bob.' }),
+  preset('counter-tick', 'diagram', ['clock-dial'], 'one-shot', 'Step a clock hand through discrete divisions and hold the endpoint.',
+    ({ progress, param }) => {
+      const steps = Math.max(1, Math.round(param('steps')));
+      return channel('counterProgress', Math.floor(progress * steps) / steps);
+    }, { ...originalCandidate, defaultDurationFrames: 72, defaultParams: { steps: 12 },
+      usageExample: 'Add to clock-dial, set steps to match the face, and author the sweep in metadata.angleDeg.' }),
 ];
 
 const presets = new Map(entries.map((entry) => [entry.metadata.id, entry]));

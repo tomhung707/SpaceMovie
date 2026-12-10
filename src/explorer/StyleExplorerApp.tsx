@@ -26,6 +26,7 @@ import { cosmicLayoutLabels, cosmicRig, cosmicSampleShots, cosmicShotLabels, cos
 import { explanationKindLabels, explanationKinds, explanationPreviewShot, explanationToolkitShotId, type ExplanationKind } from './explanationSamples.ts';
 import { PlaybackControls } from './PlaybackControls.tsx';
 import { MotionLibraryPanel } from './MotionLibraryPanel.tsx';
+import { PerformanceReelPanel } from './PerformanceReelPanel.tsx';
 import { KeyframeStrip, SelectField } from './SceneControls.tsx';
 import './explorer.css';
 
@@ -160,6 +161,7 @@ const debugLabels = {
   scaleDisclaimer: 'Lưu ý tỉ lệ',
 } satisfies Record<keyof ExplorerDebugOverlay, string>;
 const attachmentKinds = Object.keys(TOMHUNG_PROP_KINDS) as (keyof typeof TOMHUNG_PROP_KINDS)[];
+const tomHungMotions = [...TOMHUNG_MOTION_LIBRARY_MANIFEST.tier1, ...TOMHUNG_MOTION_LIBRARY_MANIFEST.performance];
 
 function TomHungControls({ config, change, debug, setDebug }: {
   config: TomHungPreviewConfig; change: (patch: Partial<TomHungPreviewConfig>) => void;
@@ -168,7 +170,7 @@ function TomHungControls({ config, change, debug, setDebug }: {
   return <section aria-labelledby="cosmic-host-heading">
     <h2 id="cosmic-host-heading">TomHưng · Cosmic Host</h2>
     <div className="fields host-fields">
-      <SelectField label="Chuyển động" value={config.motion} options={options(TOMHUNG_MOTION_LIBRARY_MANIFEST.tier1)}
+      <SelectField label="Chuyển động" value={config.motion} options={options(tomHungMotions)}
         change={(motion) => change({ motion })} />
       <SelectField label="Cảm xúc" value={config.emotion} options={options(TOMHUNG_RIG_SPEC.emotions)} change={(emotion) => change({ emotion })} />
       {config.motion === 'brand-signature' && <SelectField label="Dấu ấn" value={config.brand} options={options(BrandSignatureVariantSchema.options)}
@@ -206,7 +208,8 @@ function TomHungControls({ config, change, debug, setDebug }: {
 
 export const StyleExplorerApp: React.FC = () => {
   const [query] = useState(() => new URLSearchParams(window.location.search));
-  const [motionLibrary, setMotionLibrary] = useState(false);
+  const [mode, setMode] = useState<'styles' | 'motions' | 'reel'>(() =>
+    query.get('tab') === 'performance-reel' ? 'reel' : query.get('tab') === 'motion-library' ? 'motions' : 'styles');
   const [filter, setFilter] = useState<'all' | StyleDimension>('all');
   const [styleId, setStyleId] = useState(() => getStylePack(query.get('style') ?? '').id);
   const [shot, setShot] = useState(() => initialShot(query, styleId));
@@ -222,7 +225,9 @@ export const StyleExplorerApp: React.FC = () => {
   const [hostConfig, setHostConfig] = useState<TomHungPreviewConfig>(() => {
     const asset = query.get('asset');
     const prop = attachmentKinds.find((kind) => TOMHUNG_PROP_KINDS[kind] === asset);
-    return prop ? { ...defaultTomHungPreview, attachment: prop, motion: 'hold-object' } : defaultTomHungPreview;
+    const motion = tomHungMotions.find((value) => value === query.get('motion'));
+    return prop ? { ...defaultTomHungPreview, attachment: prop, motion: motion ?? 'hold-object' }
+      : { ...defaultTomHungPreview, motion: motion ?? defaultTomHungPreview.motion };
   });
   const [explanationKind, setExplanationKind] = useState<ExplanationKind>(() =>
     explanationKinds.find((kind) => kind === query.get('asset')) ?? explanationKinds[0]);
@@ -347,18 +352,20 @@ export const StyleExplorerApp: React.FC = () => {
     <div className="explorer">
       <header className="explorer-header">
         <h1>Style Explorer</h1>
-        {!motionLibrary && <div className="actions">
+        {mode === 'styles' && <div className="actions">
           <button type="button" onClick={() => save(false)}>Lưu cục bộ</button>
           <button type="button" className="primary" onClick={() => save(true)}>{isTomHung ? 'Xuất cấu hình JSON' : 'Tải JSON'}</button>
         </div>}
-        {!motionLibrary && <p className="status" role="status">{status}</p>}
+        {mode === 'styles' && <p className="status" role="status">{status}</p>}
       </header>
 
       <nav className="explorer-modes" aria-label="Explorer mode">
-        <button type="button" aria-pressed={!motionLibrary} onClick={() => setMotionLibrary(false)}>Styles</button>
-        <button type="button" aria-pressed={motionLibrary} onClick={() => setMotionLibrary(true)}>Motion Library</button>
+        <button type="button" aria-pressed={mode === 'styles'} onClick={() => setMode('styles')}>Styles</button>
+        <button type="button" aria-pressed={mode === 'motions'} onClick={() => setMode('motions')}>Motion Library</button>
+        <button type="button" aria-pressed={mode === 'reel'} onClick={() => setMode('reel')}>TomHưng Reel</button>
       </nav>
-      {motionLibrary ? <MotionLibraryPanel visualRegistry={visualRegistry} /> : <div className="workbench">
+      {mode === 'motions' ? <MotionLibraryPanel visualRegistry={visualRegistry} initialAsset={query.get('asset')} initialPreset={query.get('preset')} />
+        : mode === 'reel' ? <PerformanceReelPanel /> : <div className="workbench">
         <main className="preview" aria-label="Xem trước">
           <div className="preview-toolbar">
             <label className="shot-picker">

@@ -169,9 +169,9 @@ test('compact human badge fits inside the silhouette art and clears the baseline
   }
 });
 
-test('all 12 layouts resolve distinctly in each aspect and the eight registered presets render with TomHưng', () => {
+test('all 12 layouts resolve distinctly in each aspect and registered explanation primitives render with TomHưng', () => {
   assert.equal(CompositionFamilySchema.options.length, 12);
-  assert.equal(explanationKinds.length, 8);
+  assert.equal(explanationKinds.length, 19);
   for (const [width, height] of [[1080, 1920], [1920, 1080]]) {
     const safe = motionSafeArea(width, height);
     const distinct = new Set();
@@ -202,7 +202,7 @@ test('all 12 layouts resolve distinctly in each aspect and the eight registered 
     assert.equal(asset.kind, kind);
     assert.equal(asset.license, 'ORIGINAL-INTERNAL');
     assert.equal(asset.version, '1.0.0');
-    assert.equal(asset.source, 'animation-studio-original:phase10d');
+    assert.match(asset.source, /^animation-studio-original:phase(10d|12c)$/);
     assert.deepEqual(asset.compatibleRigs, ['cosmic-motion-v1']);
     const preview = new URL(asset.preview, 'https://explorer.invalid/');
     assert.equal(preview.searchParams.get('shot'), explanationToolkitShotId);
