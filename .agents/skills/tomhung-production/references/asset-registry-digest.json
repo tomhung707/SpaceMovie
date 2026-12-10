@@ -138,6 +138,10 @@
     "observer-viewpoint",
     "surface-marker",
     "split-panel",
+    "galaxy",
+    "comet",
+    "nebula-flow",
+    "diagram-graph",
     "custom-shape"
   ],
   "tomhung": {

@@ -6,10 +6,12 @@
    - `memory/brand-memory.json`, `memory/production-defaults.json`, `memory/creative-preferences.json`, `memory/topic-history.json`
 2. Design & Authoring (only needed references):
    - `.agents/skills/tomhung-production/references/asset-registry-digest.json` (instead of scanning `assets/*.json` or `contracts/*.ts`!)
+   - `.agents/skills/tomhung-production/references/motion-registry-digest.json` & `camera-preset-catalog.md` (motion layers & 16 camera presets)
    - `.agents/skills/tomhung-production/references/scene-recipe-library.md`
    - `.agents/skills/tomhung-production/references/clean-visual-standard.md`
    - `.agents/skills/tomhung-production/references/cli-and-brief-recipe.md`
 3. Lazy Stage Sub-Skills (read ONLY if stuck on a specialized stage):
+   - Motion Direction: `skills/motion-director/SKILL.md`
    - Research: `skills/science-research/SKILL.md`
    - Script/Critic: `skills/science-explainer-script/SKILL.md`, `skills/script-critic/SKILL.md`
    - Storyboard/Acting: `skills/storyboard/SKILL.md`, `skills/character-acting/SKILL.md`

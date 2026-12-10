@@ -15,6 +15,7 @@ import { buildStoryboard } from '../compiler/storyboard-builder.ts';
 import { compileTimeline } from '../compiler/timeline-compiler.ts';
 import { checkTopicDuplication, loadStudioMemory } from '../memory/studio-memory.ts';
 import { runUnifiedTenLevelQa, type ComprehensionQuestion } from '../qa/advanced-qa.ts';
+import { runRenderedMotionQa } from '../qa/rendered-motion-qa.ts';
 import {
   ClaimLedgerSchema,
   runSpaceExplainerQa,
@@ -1059,6 +1060,33 @@ export async function runFullProduction(options: ProductionStageOptions) {
         })()
       : undefined;
 
+    let renderedMotionQa: { status: UnifiedQaStatus; details: string[] } | undefined;
+    if (mode !== 'fast' && fs.existsSync(prevRes.previewPath)) {
+      try {
+        const motionRes = runRenderedMotionQa({
+          timeline,
+          videoPath: prevRes.previewPath,
+          outDir,
+          rootDir: root,
+          sampleFps: 6,
+        });
+        renderedMotionQa = {
+          status: motionRes.report.status,
+          details:
+            motionRes.report.issues.length > 0
+              ? motionRes.report.issues.map((i) => `[${i.code}] ${i.message}`)
+              : [
+                  `Rendered motion PASS: camCoverage=${motionRes.report.metrics.cameraMotionCoveragePct}%, maxDwell=${motionRes.report.metrics.maxUnintendedStaticDwellSec}s, subjFlow=${motionRes.report.metrics.meanSubjectFlowPx ?? 'n/a'}px.`,
+                ],
+        };
+      } catch (err) {
+        renderedMotionQa = {
+          status: 'FAIL',
+          details: [err instanceof Error ? err.message : String(err)],
+        };
+      }
+    }
+
     const unifiedQa = await runUnifiedTenLevelQa({
       brief: valRes.brief,
       storyboard: buildStoryboard(valRes.brief, voManifest),
@@ -1069,6 +1097,7 @@ export async function runFullProduction(options: ProductionStageOptions) {
       claimLedger: valRes.claimLedger,
       voManifest,
       renderedVisualQa,
+      renderedMotionQa,
       renderedEvidence,
       audioMasterPath: path.join(root, 'public/audio', valRes.brief.id, 'master.wav'),
       audioStemsDir: path.join(outDir, 'stems'),

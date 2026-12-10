@@ -45,6 +45,8 @@
     { "id": "L17", "sourcePhase": "10D", "rule": "Trim distracting secondary numbers when a single clean ratio or speed makes the physics immediately understandable." },
     { "id": "L18", "sourcePhase": "10C-10D", "rule": "Avoid mandatory artificial zoom or wiggle when a composed hold increases comprehension." },
     { "id": "L19", "sourcePhase": "11B", "rule": "Keep TomHưng active as a curious science explorer across hook, interactive demonstration/reaction beats, and payoff (>= 3 host shots on 5-7 shot Shorts) without acting like a corner sticker." },
-    { "id": "L20", "sourcePhase": "11B", "rule": "Use --preflight before TTS/render and --preview-only --bundle directly instead of writing ad-hoc helper scripts." }
+    { "id": "L20", "sourcePhase": "11B", "rule": "Use --preflight before TTS/render and --preview-only --bundle directly instead of writing ad-hoc helper scripts." },
+    { "id": "L21", "sourcePhase": "11C", "rule": "Never leave multi-shot cameras static or freeze cameraTrack after frame ~44: always use motionScene.cameraDirector (full-duration preset) or progress: 0..1 normalized keyframes unless camera-hold has explicit justification." },
+    { "id": "L22", "sourcePhase": "11C", "rule": "Animate cosmic subjects natively via motionLayers (earth-axial-spin + cloud-band-drift, accretion-disk-spin + infall-particle-spiral, galaxy-spiral-rotation, saturn-ring-rotation, diagram-draw-on) and persistMotionPhase: true across continuous cuts." }
   ]
 }

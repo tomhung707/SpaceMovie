@@ -3,7 +3,7 @@
 Copy and adapt these 5 verified declarative `motionScene` patterns to save turns and guarantee Clean Visual + TomHưng Brand Acting compliance.
 
 ## 1. Character-Led Opening Hook (`character-led-opening`)
-- Hero object at `(610, 740)` + `tomhung-host` at `(250, 990)` facing `three-quarter-right`, switching from `curious` (`look-at` / `hold-object`) to `surprised` (`surprise` / `point-right`) around frame `24` (stay `< 40` for camera keyframes).
+- Hero object (`motionLayers`: e.g. `earth-axial-spin` + `cloud-band-drift` or `accretion-disk-spin`, `persistMotionPhase: true`) at `(610, 740)` + `tomhung-host` at `(250, 990)` facing `three-quarter-right`, switching from `curious` (`look-at` / `hold-object`) to `surprised` (`surprise` / `point-right`) around frame `24`, with `cameraDirector: { preset: "slow-push-in", intent: "establish" }`.
 - Level 1 concise hook `title` (`<= 4` words, `y: 230..255`). No source/tech/debug cues.
 
 ## 2. Character-Interactive Science Beat (`side-by-side-comparison` or `journey-follow-path`)
@@ -11,7 +11,7 @@ Copy and adapt these 5 verified declarative `motionScene` patterns to save turns
 - Never leave TomHưng `idle-float` beside an inactive sphere.
 
 ## 3. Fullscreen Science Diagram / Cutaway (`scientific-cutaway` / `split-screen-comparison` / `fullscreen-science-viz`)
-- Omit `tomhung-host` (`hostPresence: "offscreen"`) so `ocean-cutaway`, `split-panel`, `cutaway-disc`, `gravity-grid`, or `photon-stream` fills the middle safe zone (`x: 540, y: 740`, `baseRadius: 210..260`) cleanly.
+- Omit `tomhung-host` (`hostPresence: "offscreen"`) so `ocean-cutaway`, `diagram-graph`, `split-panel`, `cutaway-disc`, `gravity-grid`, or `photon-stream` fills the middle safe zone (`x: 540, y: 740`, `baseRadius: 210..260`) cleanly with `cameraDirector: { preset: "camera-hold", intent: "compare", justification: "Hold steady so viewer reads layered diagram clearly" }` OR gentle `slow-push-in`.
 - Use `scale-disclaimer` only where needed (`notToScaleLabel: "Không theo tỉ lệ thật"`).
 
 ## 4. Extreme Scale / Distance Pullback (`extreme-scale-comparison`)

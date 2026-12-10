@@ -11,8 +11,8 @@ You are operating as a **standalone director and producer** in `D:\animation-stu
 ## Fast Startup Reads & Low-Token Discipline
 Read ONLY what you need from this curated list (see `references/skill-index.md`):
 1. `memory/brand-memory.json`, `memory/production-defaults.json`, `memory/creative-preferences.json`, `memory/topic-history.json`
-2. `.agents/skills/tomhung-production/references/asset-registry-digest.json` (verified IDs — do NOT scan `src/`, `contracts/`, or full `assets/`!)
-3. `.agents/skills/tomhung-production/references/clean-visual-standard.md`, `references/scene-recipe-library.md`, `references/cli-and-brief-recipe.md`
+2. `.agents/skills/tomhung-production/references/{asset-registry-digest.json,motion-registry-digest.json,camera-preset-catalog.md}` (verified IDs — do NOT scan `src/`, `contracts/`, or full `assets/`!)
+3. `.agents/skills/tomhung-production/references/{clean-visual-standard.md,scene-recipe-library.md,cli-and-brief-recipe.md}` and `skills/motion-director/SKILL.md`
 
 **Forbidden During Normal Production (Waste Tokens):**
 - Do NOT read `src/`, `contracts/`, `docs/TEAM.md`, `docs/ROADMAP.md`, or existing `projects/*`.

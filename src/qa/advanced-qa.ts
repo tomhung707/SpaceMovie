@@ -121,6 +121,15 @@ export function validateTomHungRigIntegrity(input: {
   };
 }
 
+export type ShotCameraSummary = {
+  shotId: string;
+  panSpanPx: number;
+  zoomSpan: number;
+  activeSpanPct: number;
+  trailingFrozenSec: number;
+  status: 'moving' | 'early-freeze' | 'imperceptible-zoom' | 'static-unmotivated' | 'justified-hold';
+};
+
 export type Level3MotionTrajectoryReport = {
   status: UnifiedQaStatus;
   errorCodes: string[];
@@ -129,6 +138,14 @@ export type Level3MotionTrajectoryReport = {
     sampledFrames: number;
     maxObjectStepPx: number;
     maxCameraStepPx: number;
+    maxCameraZoomStep: number;
+    maxCameraZoomRange: number;
+    movingCameraShots: number;
+    staticCameraShots: number;
+    justifiedHoldShots: number;
+    cameraMotionCoveragePct: number;
+    frozenAfterEarlyMoveShots: string[];
+    shotCameraSummaries: ShotCameraSummary[];
     maxGestureErrorPx: number;
     rigChecks: number;
     heroOffscreenFrames: number;
@@ -141,6 +158,7 @@ export function runLevel3MotionTrajectoryQa(input: {
   maxTeleportStepPx?: number;
   maxCameraSnapPx?: number;
   maxGestureErrorPx?: number;
+  requireActiveCamera?: boolean;
 }): Level3MotionTrajectoryReport {
   const { timeline } = input;
   const fps = input.fps ?? timeline.fps;
@@ -153,9 +171,12 @@ export function runLevel3MotionTrajectoryQa(input: {
   let sampledFrames = 0;
   let maxObjectStepPx = 0;
   let maxCameraStepPx = 0;
+  let maxCameraZoomStep = 0;
+  let maxCameraZoomRange = 0;
   let maxGestureSeen = 0;
   let rigChecks = 0;
   let heroOffscreenFrames = 0;
+  const shotCameraSummaries: ShotCameraSummary[] = [];
 
   let prevCamPos: { x: number; y: number } | null = null;
   let prevShotId: string | null = null;
@@ -172,10 +193,40 @@ export function runLevel3MotionTrajectoryQa(input: {
     if (!ms) continue;
     const isCutFromPrev = prevShotId !== null && shot.transitionIn.type === 'cut';
 
+    let minX = Infinity;
+    let maxX = -Infinity;
+    let minY = Infinity;
+    let maxY = -Infinity;
+    let minZoom = Infinity;
+    let maxZoom = -Infinity;
+    let activeFrames = 0;
+    let firstActiveFrame = -1;
+    let lastActiveFrame = -1;
+    let shotPrevCam: { x: number; y: number; zoom: number } | null = null;
+
     for (let f = 0; f < shot.localDurationFrames; f++) {
       const globalFrame = shot.globalStartFrame + f;
       const evaluated = evaluateMotionScene(timeline, shot, f, globalFrame, fps, timeline.width, timeline.height);
       sampledFrames++;
+
+      minX = Math.min(minX, evaluated.camera.x);
+      maxX = Math.max(maxX, evaluated.camera.x);
+      minY = Math.min(minY, evaluated.camera.y);
+      maxY = Math.max(maxY, evaluated.camera.y);
+      minZoom = Math.min(minZoom, evaluated.camera.zoom);
+      maxZoom = Math.max(maxZoom, evaluated.camera.zoom);
+
+      if (shotPrevCam) {
+        const dx = Math.hypot(evaluated.camera.x - shotPrevCam.x, evaluated.camera.y - shotPrevCam.y);
+        const dz = Math.abs(evaluated.camera.zoom - shotPrevCam.zoom);
+        maxCameraZoomStep = Math.max(maxCameraZoomStep, dz);
+        if (dx >= 0.08 || dz >= 0.0005) {
+          activeFrames++;
+          if (firstActiveFrame === -1) firstActiveFrame = f;
+          lastActiveFrame = f;
+        }
+      }
+      shotPrevCam = { x: evaluated.camera.x, y: evaluated.camera.y, zoom: evaluated.camera.zoom };
 
       if (prevCamPos && f > 0) {
         const camDist = Math.hypot(evaluated.camera.x - prevCamPos.x, evaluated.camera.y - prevCamPos.y);
@@ -352,7 +403,91 @@ export function runLevel3MotionTrajectoryQa(input: {
       }
       prevShotId = shot.id;
     }
+
+    const panSpanPx = Number(Math.hypot(maxX - minX, maxY - minY).toFixed(2));
+    const zoomSpan = Number((maxZoom - minZoom).toFixed(4));
+    maxCameraZoomRange = Math.max(maxCameraZoomRange, zoomSpan);
+    const totalStepFrames = Math.max(1, shot.localDurationFrames - 1);
+    const activeSpanPct = Number(((activeFrames / totalStepFrames) * 100).toFixed(1));
+    const trailingFrozenFrames = lastActiveFrame >= 0 ? Math.max(0, shot.localDurationFrames - 1 - lastActiveFrame) : shot.localDurationFrames;
+    const trailingFrozenSec = Number((trailingFrozenFrames / fps).toFixed(2));
+    const isJustifiedHold = Boolean(
+      (ms.cameraDirector?.preset === 'camera-hold' && ms.cameraDirector.justification?.trim())
+      || ms.intentionalHoldReason?.trim(),
+    );
+    let camStatus: ShotCameraSummary['status'] = 'moving';
+    if (isJustifiedHold && panSpanPx < 6 && zoomSpan < 0.02) {
+      camStatus = 'justified-hold';
+    } else if (panSpanPx < 4 && zoomSpan < 0.015) {
+      camStatus = 'static-unmotivated';
+    } else if (panSpanPx < 6 && zoomSpan < 0.05) {
+      camStatus = 'imperceptible-zoom';
+    } else if (
+      shot.localDurationFrames >= Math.round(fps * 3)
+      && trailingFrozenSec >= 2.5
+      && lastActiveFrame < shot.localDurationFrames * 0.45
+    ) {
+      camStatus = 'early-freeze';
+    }
+    shotCameraSummaries.push({
+      shotId: shot.id,
+      panSpanPx,
+      zoomSpan,
+      activeSpanPct,
+      trailingFrozenSec,
+      status: camStatus,
+    });
+
+    if (input.requireActiveCamera) {
+      if (camStatus === 'static-unmotivated') {
+        errorCodes.add(QA_ERROR_CODES.CAMERA_STATIC_UNMOTIVATED);
+        issues.push({
+          code: QA_ERROR_CODES.CAMERA_STATIC_UNMOTIVATED,
+          severity: 'P1',
+          level: 3,
+          shotId: shot.id,
+          timestampSec: Number((shot.globalStartFrame / fps).toFixed(2)),
+          message: `Shot "${shot.id}" has a static camera without justification (pan=${panSpanPx}px, zoomSpan=${zoomSpan}).`,
+          remediation: 'Assign a motivated CameraDirector preset or full-shot cameraTrack spanning shot duration.',
+        });
+      } else if (camStatus === 'imperceptible-zoom') {
+        errorCodes.add(QA_ERROR_CODES.CAMERA_IMPERCEPTIBLE_ZOOM);
+        issues.push({
+          code: QA_ERROR_CODES.CAMERA_IMPERCEPTIBLE_ZOOM,
+          severity: 'P1',
+          level: 3,
+          shotId: shot.id,
+          timestampSec: Number((shot.globalStartFrame / fps).toFixed(2)),
+          message: `Shot "${shot.id}" only zooms ${Math.round(zoomSpan * 100)}% with negligible pan (${panSpanPx}px).`,
+          remediation: 'Use noticeable scale delta (>= 8%) or combine pan/target tracking.',
+        });
+      } else if (camStatus === 'early-freeze') {
+        errorCodes.add(QA_ERROR_CODES.CAMERA_EARLY_FREEZE);
+        issues.push({
+          code: QA_ERROR_CODES.CAMERA_EARLY_FREEZE,
+          severity: 'P1',
+          level: 3,
+          shotId: shot.id,
+          timestampSec: Number((shot.globalStartFrame / fps).toFixed(2)),
+          message: `Shot "${shot.id}" camera stopped early and stayed frozen for ${trailingFrozenSec}s.`,
+          remediation: 'Remove early frame cap (< 45 frames) and use full-duration CameraDirector preset or normalized progress keyframes.',
+        });
+      }
+    }
   }
+
+  const movingCameraShots = shotCameraSummaries.filter((s) => s.status === 'moving').length;
+  const justifiedHoldShots = shotCameraSummaries.filter((s) => s.status === 'justified-hold').length;
+  const staticCameraShots = shotCameraSummaries.filter(
+    (s) => s.status === 'static-unmotivated' || s.status === 'imperceptible-zoom',
+  ).length;
+  const frozenAfterEarlyMoveShots = shotCameraSummaries
+    .filter((s) => s.status === 'early-freeze')
+    .map((s) => s.shotId);
+  const effectiveCameraTotal = Math.max(1, shotCameraSummaries.length - justifiedHoldShots);
+  const cameraMotionCoveragePct = shotCameraSummaries.length
+    ? Number(((movingCameraShots / effectiveCameraTotal) * 100).toFixed(1))
+    : 0;
 
   // Deduplicate repetitive per-frame spam while keeping distinct shot+code errors
   const seenKey = new Set<string>();
@@ -377,6 +512,14 @@ export function runLevel3MotionTrajectoryQa(input: {
       sampledFrames,
       maxObjectStepPx: Number(maxObjectStepPx.toFixed(2)),
       maxCameraStepPx: Number(maxCameraStepPx.toFixed(2)),
+      maxCameraZoomStep: Number(maxCameraZoomStep.toFixed(5)),
+      maxCameraZoomRange: Number(maxCameraZoomRange.toFixed(4)),
+      movingCameraShots,
+      staticCameraShots,
+      justifiedHoldShots,
+      cameraMotionCoveragePct,
+      frozenAfterEarlyMoveShots,
+      shotCameraSummaries,
       maxGestureErrorPx: Number(maxGestureSeen.toFixed(2)),
       rigChecks,
       heroOffscreenFrames,
@@ -800,11 +943,31 @@ export function runLevel7CreativeQaRubric(input: {
       id: 'camera-transitions',
       category: 'Camera & Continuous Transitions',
       maxScore: 10,
-      score: input.level3.metrics.heroOffscreenFrames > 0 ? 5 : 9,
-      severity: input.level3.metrics.heroOffscreenFrames > 0 ? 'P1' : 'OK',
+      score: (() => {
+        const m = input.level3.metrics;
+        const summaries = m.shotCameraSummaries;
+        if (m.heroOffscreenFrames > 0 || input.level3.errorCodes.includes(QA_ERROR_CODES.OBJECT_TELEPORT)) return 3;
+        if (summaries.length > 0 && m.movingCameraShots === 0 && m.justifiedHoldShots === 0) return 2;
+        if (m.cameraMotionCoveragePct < 50 || m.frozenAfterEarlyMoveShots.length > 0) return 4;
+        if (m.cameraMotionCoveragePct < 75 || m.staticCameraShots > 0) return 6;
+        return m.cameraMotionCoveragePct >= 95 && m.maxCameraZoomRange >= 0.06 ? 10 : 9;
+      })(),
+      severity: (() => {
+        const m = input.level3.metrics;
+        if (m.heroOffscreenFrames > 0) return 'P1';
+        if (m.shotCameraSummaries.length > 0 && m.movingCameraShots === 0 && m.justifiedHoldShots === 0) return 'P1';
+        if (m.cameraMotionCoveragePct < 50 || m.frozenAfterEarlyMoveShots.length > 0) return 'P1';
+        if (m.cameraMotionCoveragePct < 75 || m.staticCameraShots > 0) return 'P2';
+        return 'OK';
+      })(),
       timestampSec: 3.0,
-      evidence: `Max camera step ${input.level3.metrics.maxCameraStepPx}px; hero offscreen frames=${input.level3.metrics.heroOffscreenFrames}.`,
-      recommendation: 'Ensure every camera arrival lands comfortably inside safe bounds.',
+      evidence: `Camera moving ${input.level3.metrics.movingCameraShots}/${input.level3.metrics.shotCameraSummaries.length} shots (${input.level3.metrics.cameraMotionCoveragePct}%), maxStep=${input.level3.metrics.maxCameraStepPx}px, maxZoomRange=${input.level3.metrics.maxCameraZoomRange}, earlyFreeze=${input.level3.metrics.frozenAfterEarlyMoveShots.length}, heroOffscreen=${input.level3.metrics.heroOffscreenFrames}.`,
+      recommendation:
+        input.level3.metrics.movingCameraShots === 0 && input.level3.metrics.justifiedHoldShots === 0
+          ? 'Replace static shots with motivated CameraDirector presets spanning full shot duration.'
+          : input.level3.metrics.frozenAfterEarlyMoveShots.length > 0
+            ? 'Extend camera motion across entire shot duration without early frame-45 freeze.'
+            : 'Ensure every camera arrival lands comfortably inside safe bounds.',
     },
     {
       id: 'pacing',
@@ -881,6 +1044,7 @@ export async function runUnifiedTenLevelQa(input: {
   claimLedger?: ClaimLedger;
   voManifest?: VoManifest;
   renderedVisualQa?: { status: UnifiedQaStatus; details: string[] };
+  renderedMotionQa?: { status: UnifiedQaStatus; details: string[] };
   renderedEvidence?: RenderedEvidenceSnapshot | null;
   audioMasterPath?: string;
   audioStemsDir?: string;
@@ -978,7 +1142,8 @@ export async function runUnifiedTenLevelQa(input: {
     l4.status === 'FAIL' ||
     l5.status === 'FAIL' ||
     l6Status === 'FAIL' ||
-    semanticVisual.status === 'FAIL';
+    semanticVisual.status === 'FAIL' ||
+    input.renderedMotionQa?.status === 'FAIL';
 
   const l7 = runLevel7CreativeQaRubric({
     timeline: input.timeline,
@@ -1082,6 +1247,17 @@ export async function runUnifiedTenLevelQa(input: {
           ? semanticVisual.issues.map((i) => `[${i.code}] ${i.message}`)
           : [`Verified ${semanticVisual.metrics.beatsAudited} semantic beats (${semanticVisual.metrics.claimToVisualCoveragePct}% coverage, ${semanticVisual.metrics.uniqueCompositions} compositions).`],
     },
+    ...(input.renderedMotionQa
+      ? [
+          {
+            id: 'L12-rendered-motion',
+            label: 'Level 12 — Rendered Motion, Optical Flow, ROI & Static Dwell QA',
+            hardGate: true,
+            status: input.renderedMotionQa.status,
+            details: input.renderedMotionQa.details,
+          } satisfies GateSummaryInput,
+        ]
+      : []),
   ];
 
   const rollup = rollupUnifiedQaStatus(gates, {

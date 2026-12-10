@@ -19,7 +19,7 @@
   "narratorVoiceId": "narrator-vi-explainer",
   "hostVoiceId": "voice-tomhung",
   "ttsNote": "Local VieNeu-TTS V3 Turbo candidate preset in .venv-audio; pending formal user voice lock.",
-  "runtimeVersion": "cosmic-motion-1.2.0",
+  "runtimeVersion": "cosmic-motion-1.3.0",
   "defaultMode": "quality",
   "visibilityPolicy": {
     "showSourceAttribution": false,
@@ -35,7 +35,7 @@
   "autoPublishDefaultAllowed": false,
   "masterRenderRequiresApproval": true,
   "approvedAssets": {
-    "visualPrimitivesVersion": "cosmic-motion-1.2.0",
+    "visualPrimitivesVersion": "cosmic-motion-1.3.0",
     "audioBedRecommended": "cosmic-curiosity-bed",
     "ambienceRecommended": "deep-space-bed"
   }
