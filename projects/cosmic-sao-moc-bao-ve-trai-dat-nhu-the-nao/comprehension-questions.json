@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0",
+  "briefId": "cosmic-sao-moc-bao-ve-trai-dat-nhu-the-nao",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Vì sao Shoemaker–Levy 9 vỡ khi bay sát Sao Mộc?",
+      "expectedAnswer": "Phần gần Sao Mộc chịu lực hút mạnh hơn phần xa, xé sao chổi thành các mảnh.",
+      "requiredChannels": [
+        "narration",
+        "visual"
+      ],
+      "evidenceShotId": "s02_tides",
+      "humanCheckStatus": "pending"
+    },
+    {
+      "id": "q2",
+      "question": "Các mảnh va vào Sao Mộc ngay khi vỡ hay ở lần quay lại?",
+      "expectedAnswer": "Chúng va vào khí quyển Sao Mộc ở lần quay lại, hai năm sau.",
+      "requiredChannels": [
+        "narration",
+        "visual"
+      ],
+      "evidenceShotId": "s03_impact",
+      "humanCheckStatus": "pending"
+    },
+    {
+      "id": "q3",
+      "question": "Sao Mộc có thể làm gì để một sao chổi không quay lại?",
+      "expectedAnswer": "Truyền cho sao chổi đủ năng lượng để thoát khỏi Hệ Mặt Trời.",
+      "requiredChannels": [
+        "narration",
+        "visual"
+      ],
+      "evidenceShotId": "s04_escape",
+      "humanCheckStatus": "pending"
+    },
+    {
+      "id": "q4",
+      "question": "Vì sao cùng một hành tinh còn có thể làm tăng nguy cơ từ một số sao chổi?",
+      "expectedAnswer": "Nó có thể làm lệch đường bay vào trong, cắt qua quỹ đạo Trái Đất.",
+      "requiredChannels": [
+        "narration",
+        "visual"
+      ],
+      "evidenceShotId": "s05_inward",
+      "humanCheckStatus": "pending"
+    },
+    {
+      "id": "q5",
+      "question": "Khi sao chổi cắt quỹ đạo Trái Đất, điều kiện nào mới dẫn đến va chạm?",
+      "expectedAnswer": "Sao chổi và Trái Đất phải đến cùng điểm giao vào cùng thời điểm.",
+      "requiredChannels": [
+        "narration",
+        "visual"
+      ],
+      "evidenceShotId": "s05_inward",
+      "humanCheckStatus": "pending"
+    }
+  ]
+}

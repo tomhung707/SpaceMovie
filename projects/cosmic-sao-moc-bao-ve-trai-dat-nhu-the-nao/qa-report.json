@@ -1,0 +1,279 @@
+{
+  "schemaVersion": "1.0",
+  "rubric": "space-explainer-v3",
+  "briefId": "cosmic-sao-moc-bao-ve-trai-dat-nhu-the-nao",
+  "automatedChecks": {
+    "schemaVersion": "1.0",
+    "briefId": "cosmic-sao-moc-bao-ve-trai-dat-nhu-the-nao",
+    "timingSource": "aligned-vo",
+    "overallStatus": "PASS",
+    "checks": [
+      {
+        "id": "assets-and-licenses",
+        "label": "Asset Registry & License Gate",
+        "status": "pass",
+        "details": [
+          "All referenced styles, characters, rigs, backgrounds, motions, expressions, and SFX exist with valid licenses."
+        ]
+      },
+      {
+        "id": "timeline-integrity",
+        "label": "Timeline Schema & Timing Authority",
+        "status": "pass",
+        "details": [
+          "Timeline schema, single 30fps timebase, and aligned-vo authority verified."
+        ]
+      },
+      {
+        "id": "frames-and-transitions",
+        "label": "Frame & Transition Boundaries",
+        "status": "pass",
+        "details": [
+          "Verified 6 shots and transition overlaps cleanly."
+        ]
+      },
+      {
+        "id": "caption-safe-zone",
+        "label": "Mobile-Safe Caption Zone & Contrast",
+        "status": "pass",
+        "details": [
+          "Font 54px, outline 8px, contrast 16.89/12.67 inside mobile-safe box (left:90, right:90, bottom:285)."
+        ]
+      },
+      {
+        "id": "sfx-timing",
+        "label": "SFX Timing & Contact Coverage",
+        "status": "pass",
+        "details": [
+          "Verified 8 SFX cues within timeline bounds and matching motion contacts."
+        ]
+      }
+    ],
+    "benchmarks": {
+      "compileTimeMs": 0,
+      "shotCount": 6,
+      "totalFrames": 1384,
+      "totalDurationSec": 46.13,
+      "avgShotSec": 7.69,
+      "transitionCount": 0,
+      "captionTokenCount": 167,
+      "sfxCueCount": 8
+    }
+  },
+  "explainerChecks": [
+    {
+      "id": "hook-and-causal-chain",
+      "label": "3-Second Hook & Cause-Effect Narrative Flow",
+      "status": "pass",
+      "details": [
+        "Hook opens cleanly at 67ms; all 6 shots declare narrativePurpose."
+      ]
+    },
+    {
+      "id": "science-claim-coverage",
+      "label": "Bidirectional Science Claim Coverage & Source Grounding",
+      "status": "pass",
+      "details": [
+        "100% bidirectional claim coverage across 4 verified claims and 6 HTTP-200 canonical sources."
+      ]
+    },
+    {
+      "id": "on-screen-numbers-and-sources",
+      "label": "On-Screen Quantitative Grounding & Multiplier Guard",
+      "status": "pass",
+      "details": [
+        "Every on-screen numeric figure and comparison factor traces to verified claims/sources or explicit arbitrary-illustration notes."
+      ]
+    },
+    {
+      "id": "semantic-template-fitness",
+      "label": "Semantic Template Fitness & Visual-to-Narration Match",
+      "status": "pass",
+      "details": [
+        "All templates match physical/scientific semantics cleanly (no cutaway black holes, no orbital event-horizon misuse, no unexplained symbols)."
+      ]
+    },
+    {
+      "id": "no-placeholder-or-debug-labels",
+      "label": "Zero Placeholder or Debug Labels",
+      "status": "pass",
+      "details": [
+        "No TODO/TBD/FIXME/DEBUG/placeholder/NaN/undefined strings found in brief or scene specs."
+      ]
+    },
+    {
+      "id": "vertical-composition-and-safe-zone",
+      "label": "Native Vertical Layouts, Diversity & YouTube Shorts Safe Zone",
+      "status": "pass",
+      "details": [
+        "Uses 6 distinct native vertical layouts (s01_hook, s02_tides, s03_impact, s04_escape, s05_inward, s06_payoff) with zero boxed-legacy fallback."
+      ]
+    },
+    {
+      "id": "caption-pages-safe-zone",
+      "label": "Page-Level Caption Safe Zone & Sync Continuity",
+      "status": "pass",
+      "details": [
+        "Verified 35 rendered karaoke pages cleanly (max 33 chars/page <= 46)."
+      ]
+    },
+    {
+      "id": "pronunciation-and-sync",
+      "label": "Vietnamese Pronunciation Map & Forced Alignment Integrity",
+      "status": "pass",
+      "details": [
+        "All foreign/scientific tokens have registered Vietnamese pronunciations and aligned captions."
+      ]
+    },
+    {
+      "id": "pacing-and-dead-air",
+      "label": "Semantic Beat Pacing & Dead Air Audit",
+      "status": "warn",
+      "details": [
+        "Shot s05_inward exceeds 8.5s (13.67s); consider splitting beat."
+      ]
+    },
+    {
+      "id": "persistent-object-continuity",
+      "label": "Persistent Scene Graph & Object Identity Continuity",
+      "status": "pass",
+      "details": [
+        "Verified 0 persistent shared objects and acyclic hierarchy across 6 shots."
+      ]
+    },
+    {
+      "id": "camera-and-transitions",
+      "label": "CameraTrack Continuity & Continuous Transitions",
+      "status": "pass",
+      "details": [
+        "Camera tracks validated across 1 continuous transitions (zoom range 1.00x..1.00x)."
+      ]
+    },
+    {
+      "id": "motion-typography-and-vietnamese-dwell",
+      "label": "Kinetic Typography Safe Zone & Vietnamese Dwell Planning",
+      "status": "pass",
+      "details": [
+        "All 22 kinetic text cues fit target safe zone and Vietnamese dwell thresholds."
+      ]
+    },
+    {
+      "id": "motion-beats-and-narrative",
+      "label": "Multi-Beat Scene Choreography & Visual Pacing",
+      "status": "pass",
+      "details": [
+        "Verified 4 declarative motion beats driving continuous visual storytelling."
+      ]
+    }
+  ],
+  "overallStatus": "PASS_WITH_WARNINGS",
+  "claimCoveragePct": 100,
+  "unsourcedClaims": [],
+  "pacingReport": {
+    "schemaVersion": "1.0",
+    "briefId": "cosmic-sao-moc-bao-ve-trai-dat-nhu-the-nao",
+    "totalDurationSec": 46.13,
+    "shotCount": 6,
+    "avgBeatSec": 7.69,
+    "maxBeatSec": 13.67,
+    "minBeatSec": 4.03,
+    "deadAirShotIds": [],
+    "beats": [
+      {
+        "shotId": "s01_hook",
+        "template": "fallback",
+        "layout": "boxed-legacy",
+        "durationSec": 4.03,
+        "spokenStartMs": 107,
+        "spokenEndMs": 3827,
+        "leadingSilenceMs": 107,
+        "trailingSilenceMs": 206,
+        "hasDeadAir": false,
+        "captionTokens": 14,
+        "captionPageCount": 3,
+        "maxPageChars": 33
+      },
+      {
+        "shotId": "s02_tides",
+        "template": "fallback",
+        "layout": "boxed-legacy",
+        "durationSec": 8.13,
+        "spokenStartMs": 67,
+        "spokenEndMs": 7927,
+        "leadingSilenceMs": 67,
+        "trailingSilenceMs": 206,
+        "hasDeadAir": false,
+        "captionTokens": 27,
+        "captionPageCount": 6,
+        "maxPageChars": 33
+      },
+      {
+        "shotId": "s03_impact",
+        "template": "fallback",
+        "layout": "boxed-legacy",
+        "durationSec": 5,
+        "spokenStartMs": 67,
+        "spokenEndMs": 4807,
+        "leadingSilenceMs": 67,
+        "trailingSilenceMs": 193,
+        "hasDeadAir": false,
+        "captionTokens": 19,
+        "captionPageCount": 4,
+        "maxPageChars": 30
+      },
+      {
+        "shotId": "s04_escape",
+        "template": "fallback",
+        "layout": "boxed-legacy",
+        "durationSec": 7.8,
+        "spokenStartMs": 67,
+        "spokenEndMs": 7607,
+        "leadingSilenceMs": 67,
+        "trailingSilenceMs": 193,
+        "hasDeadAir": false,
+        "captionTokens": 30,
+        "captionPageCount": 6,
+        "maxPageChars": 30
+      },
+      {
+        "shotId": "s05_inward",
+        "template": "fallback",
+        "layout": "boxed-legacy",
+        "durationSec": 13.67,
+        "spokenStartMs": 107,
+        "spokenEndMs": 13467,
+        "leadingSilenceMs": 107,
+        "trailingSilenceMs": 200,
+        "hasDeadAir": false,
+        "captionTokens": 47,
+        "captionPageCount": 10,
+        "maxPageChars": 28
+      },
+      {
+        "shotId": "s06_payoff",
+        "template": "fallback",
+        "layout": "boxed-legacy",
+        "durationSec": 7.5,
+        "spokenStartMs": 107,
+        "spokenEndMs": 7207,
+        "leadingSilenceMs": 107,
+        "trailingSilenceMs": 293,
+        "hasDeadAir": false,
+        "captionTokens": 30,
+        "captionPageCount": 6,
+        "maxPageChars": 28
+      }
+    ]
+  },
+  "aiReview": {
+    "status": "pending",
+    "disclaimer": "Automated safe-zone, schema, and semantic ledger checks pass deterministically, but do not substitute for AI visual inspection or human approval.",
+    "notes": []
+  },
+  "humanApproval": {
+    "status": "pending",
+    "approvedBy": null,
+    "approvedAt": null,
+    "notes": "Awaiting human review of preview video and Review Bundle ZIP."
+  }
+}

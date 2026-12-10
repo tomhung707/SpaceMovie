@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-sao-moc-bao-ve-trai-dat-nhu-the-nao",
+  "claims": [
+    {
+      "id": "CL-01",
+      "statement": "Shoemaker–Levy 9 vỡ thành một chuỗi mảnh do chênh lệch lực hấp dẫn khi đi sát Sao Mộc năm 1992.",
+      "category": "scientific-fact",
+      "sourceIds": [
+        "SRC-NASA-NSSDCA"
+      ],
+      "sourceUrls": [
+        "https://nssdc.gsfc.nasa.gov/planetary/comet_body.html"
+      ],
+      "applicabilityConditions": "Sơ đồ minh họa lực thủy triều. Độ dài mũi tên chỉ biểu thị đầu gần chịu lực lớn hơn.",
+      "confidence": "high",
+      "shotIds": [
+        "s01_hook",
+        "s02_tides"
+      ]
+    },
+    {
+      "id": "CL-02",
+      "statement": "Các mảnh Shoemaker–Levy 9 lao vào khí quyển Sao Mộc tháng 7 năm 1994 và để lại các vết tối.",
+      "category": "scientific-fact",
+      "sourceIds": [
+        "SRC-NASA-NSSDCA",
+        "SRC-NASA-IMPACTS"
+      ],
+      "sourceUrls": [
+        "https://nssdc.gsfc.nasa.gov/planetary/comet_body.html",
+        "https://science.nasa.gov/science-research/planetary-science/the-lasting-impacts-comet-shoemaker-levy-9/"
+      ],
+      "applicabilityConditions": "Cảnh dùng ba mảnh đại diện. Các va chạm thật diễn ra trong nhiều ngày.",
+      "confidence": "high",
+      "shotIds": [
+        "s03_impact"
+      ]
+    },
+    {
+      "id": "CL-03",
+      "statement": "Một cuộc gặp hấp dẫn mạnh với Sao Mộc có thể đổi vận tốc đủ để tống một số sao chổi ra khỏi Hệ Mặt Trời.",
+      "category": "scientific-fact",
+      "sourceIds": [
+        "SRC-OORT",
+        "SRC-ORBITS"
+      ],
+      "sourceUrls": [
+        "https://articles.adsabs.harvard.edu/pdf/2010IJAsB...9....1H",
+        "https://academic.oup.com/astrogeo/article/51/6/6.16/216768"
+      ],
+      "applicabilityConditions": "Nói về động lực học và những sao chổi thích hợp, đặc biệt là sao chổi chu kỳ dài trong mô hình. Quỹ đạo và tốc độ trên hình là minh họa định tính.",
+      "confidence": "high",
+      "shotIds": [
+        "s04_escape",
+        "s06_payoff"
+      ]
+    },
+    {
+      "id": "CL-04",
+      "statement": "Nhiễu loạn hấp dẫn có thể đưa một số sao chổi vào vùng trong Hệ Mặt Trời và lên quỹ đạo cắt quỹ đạo Trái Đất.",
+      "category": "scientific-fact",
+      "sourceIds": [
+        "SRC-CENTAURS",
+        "SRC-ORBITS"
+      ],
+      "sourceUrls": [
+        "https://arxiv.org/abs/0903.3305",
+        "https://academic.oup.com/astrogeo/article/51/6/6.16/216768"
+      ],
+      "applicabilityConditions": "Việc cắt quỹ đạo không đồng nghĩa với va chạm. Đường bay chỉ thể hiện một trường hợp có thể xảy ra, không phải quỹ đạo tái dựng của Shoemaker–Levy 9.",
+      "confidence": "high",
+      "shotIds": [
+        "s01_hook",
+        "s05_inward",
+        "s06_payoff"
+      ]
+    }
+  ]
+}

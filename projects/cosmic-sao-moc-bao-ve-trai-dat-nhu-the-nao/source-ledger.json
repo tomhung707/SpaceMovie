@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-sao-moc-bao-ve-trai-dat-nhu-the-nao",
+  "verifiedAt": "2026-12-10",
+  "sources": [
+    {
+      "id": "SRC-NASA-NSSDCA",
+      "publisher": "NASA Goddard / NSSDCA",
+      "title": "Shoemaker-Levy 9 Collision with Jupiter: The Comet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/comet_body.html",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Lần áp sát năm 1992 làm sao chổi vỡ do lực thủy triều rồi các mảnh tiếp tục quay quanh Sao Mộc.",
+        "Các mảnh va vào Sao Mộc trong tháng 7 năm 1994, ở lần quay trở lại."
+      ]
+    },
+    {
+      "id": "SRC-NASA-IMPACTS",
+      "publisher": "NASA Science",
+      "title": "The Lasting Impacts of Comet Shoemaker-Levy 9",
+      "url": "https://science.nasa.gov/science-research/planetary-science/the-lasting-impacts-comet-shoemaker-levy-9/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Các mảnh Shoemaker–Levy 9 lao vào khí quyển Sao Mộc trong nhiều ngày của tháng 7 năm 1994.",
+        "Các cú va chạm để lại những đám mây mảnh vụn tối màu trong khí quyển."
+      ]
+    },
+    {
+      "id": "SRC-OORT",
+      "publisher": "Horner, Jones và Chambers · International Journal of Astrobiology",
+      "title": "Jupiter – friend or foe? III: The Oort cloud comets",
+      "url": "https://articles.adsabs.harvard.edu/pdf/2010IJAsB...9....1H",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Trong mô hình, Sao Mộc giúp tống sao chổi chu kỳ dài ra khỏi Hệ Mặt Trời và giảm số lần chúng quay lại đe dọa Trái Đất."
+      ]
+    },
+    {
+      "id": "SRC-CENTAURS",
+      "publisher": "Horner và Jones · International Journal of Astrobiology",
+      "title": "Jupiter – friend or foe? II: The Centaurs",
+      "url": "https://arxiv.org/abs/0903.3305",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Tương tác với các hành tinh khổng lồ đưa một phần các vật thể Centaur vào vùng trong Hệ Mặt Trời, nơi chúng xuất hiện dưới dạng sao chổi chu kỳ ngắn."
+      ]
+    },
+    {
+      "id": "SRC-ORBITS",
+      "publisher": "Jones và Horner · Astronomy & Geophysics",
+      "title": "Jupiter: friend or foe? An answer",
+      "url": "https://academic.oup.com/astrogeo/article/51/6/6.16/216768",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Hấp dẫn có thể đưa sao chổi vào quỹ đạo cắt quỹ đạo Trái Đất hoặc loại chúng khỏi quần thể có nguy cơ, tùy quỹ đạo ban đầu và tương tác."
+      ]
+    },
+    {
+      "id": "SRC-NASA-JUPITER",
+      "publisher": "NASA Science",
+      "title": "Jupiter Facts",
+      "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Các dải mây và Vết Đỏ Lớn là những đặc điểm nhận diện của Sao Mộc."
+      ]
+    }
+  ]
+}

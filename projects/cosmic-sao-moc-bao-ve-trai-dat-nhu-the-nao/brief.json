@@ -1,0 +1,5820 @@
+{
+  "schemaVersion": "2.0",
+  "id": "cosmic-sao-moc-bao-ve-trai-dat-nhu-the-nao",
+  "title": "Sao Mộc bảo vệ Trái Đất như thế nào?",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "seed": 910,
+  "style": "cosmic-motion-v1",
+  "timingSource": "aligned-vo",
+  "caption": {
+    "fontFamily": "Segoe UI, Arial, sans-serif",
+    "fontSize": 54,
+    "color": "#FFF6E8",
+    "highlight": "#FFD42A",
+    "outline": "#061821",
+    "outlineWidth": 8,
+    "lineSpacing": 1.24,
+    "maxLines": 2,
+    "safeZone": "mobile-9x16"
+  },
+  "captionMode": "karaoke",
+  "showProgressBar": true,
+  "showTitleBanner": false,
+  "visibilityPolicy": {
+    "showSourceAttribution": false,
+    "showTechnicalAnnotations": false,
+    "showDebugOverlay": false,
+    "showSubtitles": true,
+    "showScientificLabels": true,
+    "showEducationalCallouts": true,
+    "showScaleDisclaimerWhenRequired": true
+  },
+  "motionTimeline": {
+    "runtimeVersion": "cosmic-motion-1.3.0",
+    "theme": {
+      "backgroundTop": "#080F22",
+      "backgroundBottom": "#101C36",
+      "nebulaTint": "#263C67",
+      "primary": "#73DDFB",
+      "accent": "#FFD698",
+      "coral": "#FF9787",
+      "mint": "#72E6D0",
+      "ink": "#FFF4E2",
+      "muted": "#A5B7D1"
+    },
+    "sharedObjects": [],
+    "visualExplanationPlan": {
+      "schemaVersion": "1.0",
+      "briefId": "cosmic-sao-moc-bao-ve-trai-dat-nhu-the-nao",
+      "centralQuestion": "Sao Mộc bảo vệ Trái Đất như thế nào?",
+      "beats": [
+        {
+          "beatId": "b_s01_hook",
+          "shotId": "s01_hook",
+          "narration": "Sao Mộc từng xé nát một sao chổi. Vậy nó có thật sự bảo vệ Trái Đất?",
+          "scientificClaim": "Shoemaker–Levy 9 vỡ thành một chuỗi mảnh do chênh lệch lực hấp dẫn khi đi sát Sao Mộc năm 1992. Nhiễu loạn hấp dẫn có thể đưa một số sao chổi vào vùng trong Hệ Mặt Trời và lên quỹ đạo cắt quỹ đạo Trái Đất.",
+          "viewerQuestion": "Sao Mộc có thật sự che chở Trái Đất?",
+          "visualEvidence": "TomHưng ngoái nhìn một sao chổi vụt ngang trước Sao Mộc có những dải mây và Vết Đỏ Lớn.",
+          "subject": "jupiter",
+          "subjectAction": "Sao chổi lướt chéo ngang hành tinh, vệt khí và bụi chuyển động.",
+          "hostAction": "TomHưng hướng mắt theo sao chổi rồi bật ngạc nhiên.",
+          "hostPresence": "hero",
+          "cameraIntent": "Camera slow-push-in để mở bằng một vụ sao chổi có thật và đặt câu hỏi về lá chắn.",
+          "compositionFamily": "character-led-opening",
+          "transitionMotivation": "Từ sao chổi đang bay, cắt vào lần áp sát năm 1992.",
+          "expectedViewerTakeaway": "Hấp dẫn của Sao Mộc đã từng xé vỡ một sao chổi.",
+          "sourceReference": "https://nssdc.gsfc.nasa.gov/planetary/comet_body.html | https://arxiv.org/abs/0903.3305 | https://academic.oup.com/astrogeo/article/51/6/6.16/216768",
+          "requiredVisualKinds": [
+            "comet",
+            "tomhung-cosmic-v1"
+          ]
+        },
+        {
+          "beatId": "b_s02_tides",
+          "shotId": "s02_tides",
+          "narration": "Năm một nghìn chín trăm chín mươi hai, sao chổi ấy bay sát Sao Mộc. Phần gần hành tinh bị kéo mạnh hơn phần xa, khiến nó vỡ thành một chuỗi mảnh.",
+          "scientificClaim": "Shoemaker–Levy 9 vỡ thành một chuỗi mảnh do chênh lệch lực hấp dẫn khi đi sát Sao Mộc năm 1992.",
+          "viewerQuestion": "Vì sao sao chổi vỡ khi sượt qua?",
+          "visualEvidence": "Hai mũi tên cùng chỉ về Sao Mộc, mũi ở đầu gần dài hơn. Sau khi lướt sát, một nhân sao chổi tách thành chuỗi mảnh.",
+          "subject": "nucleus",
+          "subjectAction": "Nhân đi qua mép Sao Mộc, hai vectơ hiện ra rồi chuỗi mảnh kéo dài theo đường bay.",
+          "hostAction": "Để trọn khung cho sơ đồ lực và chuỗi mảnh.",
+          "hostPresence": "offscreen",
+          "cameraIntent": "Camera horizontal-pan để cho thấy lực thủy triều tạo ra chuỗi mảnh.",
+          "compositionFamily": "fullscreen-science-viz",
+          "transitionMotivation": "Cắt từ các mảnh sau khi tách sang lần quay lại sau hai năm.",
+          "expectedViewerTakeaway": "Chênh lệch lực kéo dọc theo vật thể gây vỡ.",
+          "sourceReference": "https://nssdc.gsfc.nasa.gov/planetary/comet_body.html",
+          "requiredVisualKinds": [
+            "comet",
+            "tangent-arrow"
+          ]
+        },
+        {
+          "beatId": "b_s03_impact",
+          "shotId": "s03_impact",
+          "narration": "Hai năm sau, các mảnh lần lượt đâm vào khí quyển Sao Mộc, để lại những vết tối trên tầng mây.",
+          "scientificClaim": "Các mảnh Shoemaker–Levy 9 lao vào khí quyển Sao Mộc tháng 7 năm 1994 và để lại các vết tối.",
+          "viewerQuestion": "Chuyện gì xảy ra với các mảnh?",
+          "visualEvidence": "Chuỗi mảnh rơi xuống các đám mây. Những điểm lóe lần lượt để lại vết tối.",
+          "subject": "fragment-0",
+          "subjectAction": "Ba mảnh đại diện đi vào khí quyển lệch nhịp; vết tối xuất hiện sau mỗi cú va.",
+          "hostAction": "Để trọn khung cho đường lao xuống và các vết tối.",
+          "hostPresence": "offscreen",
+          "cameraIntent": "Camera macro-reveal để phân biệt lần xé vỡ năm 1992 và lần va chạm năm 1994.",
+          "compositionFamily": "macro-insert",
+          "transitionMotivation": "Từ chỗ va chạm, chuyển sang một lần sượt qua có thể đổi đường bay mà không va.",
+          "expectedViewerTakeaway": "Các mảnh va vào Sao Mộc ở lần quay lại, hai năm sau khi bị xé vỡ.",
+          "sourceReference": "https://nssdc.gsfc.nasa.gov/planetary/comet_body.html | https://science.nasa.gov/science-research/planetary-science/the-lasting-impacts-comet-shoemaker-levy-9/",
+          "requiredVisualKinds": [
+            "comet"
+          ]
+        },
+        {
+          "beatId": "b_s04_escape",
+          "shotId": "s04_escape",
+          "narration": "Khi sao chổi lướt qua, hấp dẫn của Sao Mộc có thể đổi cả hướng lẫn tốc độ của nó. Có sao chổi được tăng tốc đủ để thoát khỏi Hệ Mặt Trời.",
+          "scientificClaim": "Một cuộc gặp hấp dẫn mạnh với Sao Mộc có thể đổi vận tốc đủ để tống một số sao chổi ra khỏi Hệ Mặt Trời.",
+          "viewerQuestion": "Sao Mộc làm một số sao chổi rời đi bằng cách nào?",
+          "visualEvidence": "Một đường bay cong qua Sao Mộc. Sao chổi di chuyển nhanh hơn ở nhánh rời đi, cùng mũi tên xanh kéo ra xa.",
+          "subject": "escape-body",
+          "subjectAction": "Sao chổi đổi hướng qua cung tiếp cận rồi tăng quãng đường đi trên mỗi nhịp.",
+          "hostAction": "TomHưng chỉ theo sao chổi vào nhánh bay ra ngoài.",
+          "hostPresence": "secondary",
+          "cameraIntent": "Camera parallax-drift để giải thích cơ chế giảm nguy cơ từ một số sao chổi.",
+          "compositionFamily": "journey-follow-path",
+          "transitionMotivation": "Giữ vị trí Sao Mộc, đổi phía tiếp cận để so sánh đường bay thứ hai.",
+          "expectedViewerTakeaway": "Một lần đi gần Sao Mộc có thể truyền đủ năng lượng để một sao chổi thoát.",
+          "sourceReference": "https://articles.adsabs.harvard.edu/pdf/2010IJAsB...9....1H | https://academic.oup.com/astrogeo/article/51/6/6.16/216768",
+          "requiredVisualKinds": [
+            "comet",
+            "tangent-arrow",
+            "tomhung-cosmic-v1"
+          ]
+        },
+        {
+          "beatId": "b_s05_inward",
+          "shotId": "s05_inward",
+          "narration": "Có lần, hấp dẫn của Sao Mộc lại bẻ đường bay vào phía trong. Một số sao chổi vì thế có thể cắt qua quỹ đạo Trái Đất. Cắt quỹ đạo chỉ có nghĩa là hai đường bay giao nhau. Muốn va chạm, cả hai phải đến đúng điểm đó, cùng lúc.",
+          "scientificClaim": "Nhiễu loạn hấp dẫn có thể đưa một số sao chổi vào vùng trong Hệ Mặt Trời và lên quỹ đạo cắt quỹ đạo Trái Đất.",
+          "viewerQuestion": "Sao Mộc có thể đưa sao chổi đến vùng quỹ đạo Trái Đất không?",
+          "visualEvidence": "Đường sao chổi màu san hô cắt vòng quỹ đạo xanh; Trái Đất đi qua một phần khác của vòng xanh.",
+          "subject": "inward-body",
+          "subjectAction": "Sao chổi vòng qua Sao Mộc rồi cắt vòng xanh; Trái Đất ở lệch điểm giao.",
+          "hostAction": "Để trọn khung cho bản đồ quỹ đạo.",
+          "hostPresence": "offscreen",
+          "cameraIntent": "Camera slow-push-in để trình bày mặt còn lại của cùng cơ chế.",
+          "compositionFamily": "top-down-diagram",
+          "transitionMotivation": "Đặt hai hướng đổi đường bay cùng khung để chốt câu trả lời.",
+          "expectedViewerTakeaway": "Hai đường bay có thể giao nhau, còn va chạm chỉ xảy ra khi cả hai đến điểm giao cùng lúc.",
+          "sourceReference": "https://arxiv.org/abs/0903.3305 | https://academic.oup.com/astrogeo/article/51/6/6.16/216768",
+          "requiredVisualKinds": [
+            "comet",
+            "earth",
+            "sun",
+            "orbit-ring"
+          ]
+        },
+        {
+          "beatId": "b_s06_payoff",
+          "shotId": "s06_payoff",
+          "narration": "Sao Mộc bảo vệ Trái Đất bằng cách đưa một số sao chổi ra xa. Cũng chính lực hấp dẫn ấy có thể đưa những vật thể khác đến gần chúng ta hơn.",
+          "scientificClaim": "Một cuộc gặp hấp dẫn mạnh với Sao Mộc có thể đổi vận tốc đủ để tống một số sao chổi ra khỏi Hệ Mặt Trời. Nhiễu loạn hấp dẫn có thể đưa một số sao chổi vào vùng trong Hệ Mặt Trời và lên quỹ đạo cắt quỹ đạo Trái Đất.",
+          "viewerQuestion": "Sao Mộc ảnh hưởng đến nguy cơ va chạm ra sao?",
+          "visualEvidence": "TomHưng đứng bên Sao Mộc và hai hướng bay được tô riêng, xanh ra xa và san hô vào vùng Trái Đất.",
+          "subject": "jupiter",
+          "subjectAction": "Hai đường bay cong tách nhánh, các mũi tên đánh dấu hướng ra xa và hướng vào trong.",
+          "hostAction": "TomHưng nhìn hai nhánh rồi kết bằng động tác vương miện nảy.",
+          "hostPresence": "secondary",
+          "cameraIntent": "Camera camera-settle để trả lời câu hỏi mở bằng cả hai kết quả có thể xảy ra.",
+          "compositionFamily": "cause-effect-transformation",
+          "transitionMotivation": "Kết trong khung đối chiếu hai hướng bay.",
+          "expectedViewerTakeaway": "Tác động phụ thuộc vào đường bay và nhóm vật thể.",
+          "sourceReference": "https://articles.adsabs.harvard.edu/pdf/2010IJAsB...9....1H | https://academic.oup.com/astrogeo/article/51/6/6.16/216768 | https://arxiv.org/abs/0903.3305",
+          "requiredVisualKinds": [
+            "earth",
+            "tangent-arrow",
+            "tomhung-cosmic-v1"
+          ]
+        }
+      ]
+    },
+    "motionDirectionPlan": {
+      "schemaVersion": "1.0",
+      "briefId": "cosmic-sao-moc-bao-ve-trai-dat-nhu-the-nao",
+      "beats": [
+        {
+          "shotId": "s01_hook",
+          "beatId": "b_s01_hook",
+          "primarySubject": "jupiter",
+          "primaryMotionPreset": "comet-tail-stream",
+          "secondaryMotionPresets": [
+            "nebula-drift",
+            "earth-axial-spin",
+            "cloud-band-drift"
+          ],
+          "cameraPreset": "slow-push-in",
+          "cameraIntent": "establish",
+          "transitionType": "none",
+          "tomHungAction": "TomHưng hướng mắt theo sao chổi rồi bật ngạc nhiên.",
+          "motionEventSfx": [
+            "space-flyby"
+          ]
+        },
+        {
+          "shotId": "s02_tides",
+          "beatId": "b_s02_tides",
+          "primarySubject": "nucleus",
+          "primaryMotionPreset": "comet-tail-stream",
+          "secondaryMotionPresets": [
+            "nebula-drift"
+          ],
+          "cameraPreset": "horizontal-pan",
+          "cameraIntent": "follow",
+          "transitionType": "none",
+          "tomHungAction": "Để trọn khung cho sơ đồ lực và chuỗi mảnh.",
+          "motionEventSfx": [
+            "object-transformation"
+          ]
+        },
+        {
+          "shotId": "s03_impact",
+          "beatId": "b_s03_impact",
+          "primarySubject": "fragment-0",
+          "primaryMotionPreset": "comet-tail-stream",
+          "secondaryMotionPresets": [
+            "nebula-drift"
+          ],
+          "cameraPreset": "macro-reveal",
+          "cameraIntent": "reveal",
+          "transitionType": "none",
+          "tomHungAction": "Để trọn khung cho đường lao xuống và các vết tối.",
+          "motionEventSfx": [
+            "physical-interaction",
+            "physical-interaction",
+            "physical-interaction"
+          ]
+        },
+        {
+          "shotId": "s04_escape",
+          "beatId": "b_s04_escape",
+          "primarySubject": "escape-body",
+          "primaryMotionPreset": "comet-tail-stream",
+          "secondaryMotionPresets": [
+            "nebula-drift",
+            "earth-axial-spin",
+            "cloud-band-drift"
+          ],
+          "cameraPreset": "parallax-drift",
+          "cameraIntent": "follow",
+          "transitionType": "none",
+          "tomHungAction": "TomHưng chỉ theo sao chổi vào nhánh bay ra ngoài.",
+          "motionEventSfx": [
+            "space-flyby"
+          ]
+        },
+        {
+          "shotId": "s05_inward",
+          "beatId": "b_s05_inward",
+          "primarySubject": "inward-body",
+          "primaryMotionPreset": "comet-tail-stream",
+          "secondaryMotionPresets": [
+            "nebula-drift",
+            "earth-axial-spin",
+            "cloud-band-drift"
+          ],
+          "cameraPreset": "slow-push-in",
+          "cameraIntent": "compare",
+          "transitionType": "match-position",
+          "tomHungAction": "Để trọn khung cho bản đồ quỹ đạo.",
+          "motionEventSfx": [
+            "discovery"
+          ]
+        },
+        {
+          "shotId": "s06_payoff",
+          "beatId": "b_s06_payoff",
+          "primarySubject": "jupiter",
+          "primaryMotionPreset": "vector-flow-pulse",
+          "secondaryMotionPresets": [
+            "nebula-drift",
+            "earth-axial-spin",
+            "cloud-band-drift"
+          ],
+          "cameraPreset": "camera-settle",
+          "cameraIntent": "resolve",
+          "transitionType": "none",
+          "tomHungAction": "TomHưng nhìn hai nhánh rồi kết bằng động tác vương miện nảy.",
+          "motionEventSfx": [
+            "discovery"
+          ]
+        }
+      ]
+    }
+  },
+  "shots": [
+    {
+      "id": "s01_hook",
+      "chapterId": "ch01_encounter",
+      "narrativePurpose": "Mở bằng một vụ sao chổi có thật và đặt câu hỏi về lá chắn.",
+      "padStartFrames": 0,
+      "padEndFrames": 0,
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "orbit",
+      "expression": "happy",
+      "camera": "push",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "dialogueText": "Sao Mộc từng xé nát một sao chổi. Vậy nó có thật sự bảo vệ Trái Đất?",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "editing": {
+        "leadInMs": 80,
+        "tailOutMs": 135,
+        "trimVoSilence": true
+      },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed"
+      },
+      "caption": [],
+      "events": [],
+      "motionScene": {
+        "sceneGroupId": "s01_hook",
+        "compositionFamily": "character-led-opening",
+        "colorMood": "mystery",
+        "objects": [
+          {
+            "id": "haze",
+            "kind": "nebula-flow",
+            "position": {
+              "x": 550,
+              "y": 775
+            },
+            "baseRadius": 550,
+            "opacity": 0.24,
+            "layerId": "nebula",
+            "color": "#4576AB",
+            "secondaryColor": "#263765",
+            "motionLayers": [
+              {
+                "presetId": "nebula-drift",
+                "slot": "environmental",
+                "speed": 0.56,
+                "amplitude": 1
+              }
+            ]
+          },
+          {
+            "id": "jupiter",
+            "kind": "venus",
+            "position": {
+              "x": 660,
+              "y": 646
+            },
+            "baseRadius": 229,
+            "color": "#CB9472",
+            "secondaryColor": "#EDD1A6",
+            "rotationDeg": -11,
+            "isHero": true,
+            "persistMotionPhase": true
+          },
+          {
+            "id": "jupiter-red-spot-rim",
+            "kind": "custom-shape",
+            "position": {
+              "x": 737.86,
+              "y": 723.86
+            },
+            "baseRadius": 57.25,
+            "color": "#BE634B",
+            "secondaryColor": "#BE634B",
+            "opacity": 0.94,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1.1
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 0.46
+                }
+              ]
+            }
+          },
+          {
+            "id": "jupiter-red-spot",
+            "kind": "custom-shape",
+            "position": {
+              "x": 740.15,
+              "y": 723.86
+            },
+            "baseRadius": 38.93,
+            "color": "#A74C42",
+            "secondaryColor": "#A74C42",
+            "opacity": 0.93,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1.1
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 0.48
+                }
+              ]
+            }
+          },
+          {
+            "id": "earth",
+            "kind": "earth",
+            "position": {
+              "x": 756,
+              "y": 995
+            },
+            "baseRadius": 68,
+            "motionLayers": [
+              {
+                "presetId": "earth-axial-spin",
+                "slot": "primary",
+                "speed": 0.8,
+                "amplitude": 1
+              },
+              {
+                "presetId": "cloud-band-drift",
+                "slot": "secondary",
+                "speed": 0.7,
+                "amplitude": 1
+              }
+            ],
+            "persistMotionPhase": true
+          },
+          {
+            "id": "hook-comet",
+            "kind": "comet",
+            "position": {
+              "x": 905,
+              "y": 391
+            },
+            "baseRadius": 41,
+            "color": "#ABCFF1",
+            "secondaryColor": "#F1C895",
+            "metadata": {
+              "tailAngleDeg": -40
+            },
+            "motionLayers": [
+              {
+                "presetId": "comet-tail-stream",
+                "slot": "primary",
+                "speed": 1.12,
+                "amplitude": 1
+              }
+            ],
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 905,
+                  "y": 391,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 27,
+                  "x": 782,
+                  "y": 435,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 63,
+                  "x": 527,
+                  "y": 514,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 104,
+                  "x": 302,
+                  "y": 604,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 142,
+                  "x": 195,
+                  "y": 666,
+                  "easing": "linear"
+                }
+              ]
+            }
+          },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "position": {
+              "x": 242,
+              "y": 975
+            },
+            "baseRadius": 132,
+            "tomhungStates": [
+              {
+                "frame": 0,
+                "motion": "look-at",
+                "emotion": "curious",
+                "facing": "three-quarter-right",
+                "lookAtObjectId": "hook-comet"
+              },
+              {
+                "frame": 32,
+                "motion": "surprise",
+                "emotion": "surprised",
+                "facing": "three-quarter-right",
+                "lookAtObjectId": "hook-comet"
+              },
+              {
+                "frame": 82,
+                "motion": "present",
+                "emotion": "curious",
+                "facing": "front"
+              }
+            ],
+            "motionLayers": [
+              {
+                "presetId": "gentle-float",
+                "slot": "secondary",
+                "speed": 0.65,
+                "amplitude": 0.65
+              },
+              {
+                "presetId": "breathe-scale",
+                "slot": "secondary",
+                "speed": 0.75,
+                "amplitude": 0.42
+              }
+            ]
+          }
+        ],
+        "textCues": [
+          {
+            "id": "hook",
+            "text": "Lá chắn Trái Đất?",
+            "x": 532,
+            "y": 281,
+            "startFrame": 8,
+            "endFrame": 150,
+            "role": "title",
+            "fontSize": 72,
+            "color": "#FFF3DC",
+            "space": "screen",
+            "animation": "characterless-kinetic-title"
+          },
+          {
+            "id": "jupiter",
+            "text": "Sao Mộc",
+            "x": 664,
+            "y": 906,
+            "startFrame": 12,
+            "endFrame": 150,
+            "role": "scientific-label",
+            "fontSize": 38,
+            "color": "#FFF3DC",
+            "space": "screen",
+            "animation": "masked-reveal"
+          },
+          {
+            "id": "scale",
+            "text": "Không theo tỉ lệ thật",
+            "x": 540,
+            "y": 1285,
+            "startFrame": 0,
+            "endFrame": 150,
+            "role": "scale-disclaimer",
+            "fontSize": 32,
+            "color": "#9EB1C7",
+            "space": "screen",
+            "animation": "masked-reveal"
+          }
+        ],
+        "claimIds": [
+          "CL-01",
+          "CL-04"
+        ],
+        "cameraDirector": {
+          "preset": "slow-push-in",
+          "intent": "establish",
+          "fromZoom": 1,
+          "toZoom": 1.12,
+          "panX": 0,
+          "panY": -15,
+          "easing": "smoothstep"
+        },
+        "motionDirectionBeat": {
+          "shotId": "s01_hook",
+          "beatId": "b_s01_hook",
+          "primarySubject": "jupiter",
+          "primaryMotionPreset": "comet-tail-stream",
+          "secondaryMotionPresets": [
+            "nebula-drift",
+            "earth-axial-spin",
+            "cloud-band-drift"
+          ],
+          "cameraPreset": "slow-push-in",
+          "cameraIntent": "establish",
+          "transitionType": "none",
+          "tomHungAction": "TomHưng hướng mắt theo sao chổi rồi bật ngạc nhiên.",
+          "motionEventSfx": [
+            "space-flyby"
+          ]
+        },
+        "motionEvents": [
+          {
+            "id": "opening-flyby",
+            "type": "object-reveal",
+            "frame": 20,
+            "intensity": 0.3,
+            "motionCategory": "space-flyby",
+            "sfxAssetId": "cosmic-whoosh"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s02_tides",
+      "chapterId": "ch01_encounter",
+      "narrativePurpose": "Cho thấy lực thủy triều tạo ra chuỗi mảnh.",
+      "padStartFrames": 0,
+      "padEndFrames": 0,
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "orbit",
+      "expression": "happy",
+      "camera": "push",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "dialogueText": "Năm một nghìn chín trăm chín mươi hai, sao chổi ấy bay sát Sao Mộc. Phần gần hành tinh bị kéo mạnh hơn phần xa, khiến nó vỡ thành một chuỗi mảnh.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "editing": {
+        "leadInMs": 80,
+        "tailOutMs": 135,
+        "trimVoSilence": true
+      },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed"
+      },
+      "caption": [],
+      "events": [],
+      "motionScene": {
+        "sceneGroupId": "s02_tides",
+        "compositionFamily": "fullscreen-science-viz",
+        "colorMood": "discovery",
+        "objects": [
+          {
+            "id": "haze",
+            "kind": "nebula-flow",
+            "position": {
+              "x": 550,
+              "y": 775
+            },
+            "baseRadius": 550,
+            "opacity": 0.18,
+            "layerId": "nebula",
+            "color": "#4576AB",
+            "secondaryColor": "#263765",
+            "motionLayers": [
+              {
+                "presetId": "nebula-drift",
+                "slot": "environmental",
+                "speed": 0.56,
+                "amplitude": 1
+              }
+            ]
+          },
+          {
+            "id": "jupiter",
+            "kind": "venus",
+            "position": {
+              "x": 814,
+              "y": 735
+            },
+            "baseRadius": 205,
+            "color": "#CB9472",
+            "secondaryColor": "#EDD1A6",
+            "rotationDeg": -11,
+            "isHero": true,
+            "persistMotionPhase": true
+          },
+          {
+            "id": "jupiter-red-spot-rim",
+            "kind": "custom-shape",
+            "position": {
+              "x": 883.7,
+              "y": 804.7
+            },
+            "baseRadius": 51.25,
+            "color": "#BE634B",
+            "secondaryColor": "#BE634B",
+            "opacity": 0.94,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1.1
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 0.46
+                }
+              ]
+            }
+          },
+          {
+            "id": "jupiter-red-spot",
+            "kind": "custom-shape",
+            "position": {
+              "x": 885.75,
+              "y": 804.7
+            },
+            "baseRadius": 34.85,
+            "color": "#A74C42",
+            "secondaryColor": "#A74C42",
+            "opacity": 0.93,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1.1
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 0.48
+                }
+              ]
+            }
+          },
+          {
+            "id": "nucleus",
+            "kind": "comet",
+            "position": {
+              "x": 429,
+              "y": 435
+            },
+            "baseRadius": 37,
+            "color": "#ABCFF1",
+            "secondaryColor": "#F1C895",
+            "metadata": {
+              "tailAngleDeg": -53
+            },
+            "motionLayers": [
+              {
+                "presetId": "comet-tail-stream",
+                "slot": "primary",
+                "speed": 1.12,
+                "amplitude": 1
+              }
+            ],
+            "isHero": true,
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 429,
+                  "y": 435,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 40,
+                  "x": 493,
+                  "y": 501,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 78,
+                  "x": 537,
+                  "y": 598,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 111,
+                  "x": 549,
+                  "y": 712,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 147,
+                  "x": 534,
+                  "y": 807,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 185,
+                  "x": 508,
+                  "y": 912,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 220,
+                  "x": 466,
+                  "y": 1046,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 267,
+                  "x": 405,
+                  "y": 1155,
+                  "easing": "linear"
+                }
+              ],
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 1
+                },
+                {
+                  "frame": 178,
+                  "value": 1
+                },
+                {
+                  "frame": 191,
+                  "value": 0,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "near-pull",
+            "kind": "tangent-arrow",
+            "position": {
+              "x": 561,
+              "y": 740
+            },
+            "baseRadius": 100,
+            "color": "#FFCC83",
+            "metadata": {
+              "lengthPx": 137,
+              "angleDeg": -3
+            },
+            "opacity": 1,
+            "motionLayers": [
+              {
+                "presetId": "vector-flow-pulse",
+                "slot": "secondary",
+                "speed": 0.85,
+                "amplitude": 0.75
+              }
+            ],
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 107,
+                  "value": 0
+                },
+                {
+                  "frame": 122,
+                  "value": 1,
+                  "easing": "smoothstep"
+                },
+                {
+                  "frame": 160,
+                  "value": 1
+                },
+                {
+                  "frame": 177,
+                  "value": 0,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "far-pull",
+            "kind": "tangent-arrow",
+            "position": {
+              "x": 492,
+              "y": 746
+            },
+            "baseRadius": 100,
+            "color": "#9DCEF4",
+            "metadata": {
+              "lengthPx": 52,
+              "angleDeg": -3
+            },
+            "opacity": 1,
+            "motionLayers": [
+              {
+                "presetId": "vector-flow-pulse",
+                "slot": "secondary",
+                "speed": 0.85,
+                "amplitude": 0.75
+              }
+            ],
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 107,
+                  "value": 0
+                },
+                {
+                  "frame": 122,
+                  "value": 1,
+                  "easing": "smoothstep"
+                },
+                {
+                  "frame": 160,
+                  "value": 1
+                },
+                {
+                  "frame": 177,
+                  "value": 0,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "tide-fragment-0",
+            "kind": "comet",
+            "position": {
+              "x": 520,
+              "y": 887
+            },
+            "baseRadius": 13,
+            "color": "#ABCFF1",
+            "secondaryColor": "#F1C895",
+            "metadata": {
+              "tailAngleDeg": -57
+            },
+            "motionLayers": [
+              {
+                "presetId": "comet-tail-stream",
+                "slot": "primary",
+                "speed": 1.12,
+                "amplitude": 1
+              }
+            ],
+            "tracks": {
+              "position": [
+                {
+                  "frame": 174,
+                  "x": 520,
+                  "y": 887,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 199,
+                  "x": 497,
+                  "y": 977,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 239,
+                  "x": 423,
+                  "y": 1145,
+                  "easing": "linear"
+                }
+              ],
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 174,
+                  "value": 0
+                },
+                {
+                  "frame": 183,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "tide-fragment-1",
+            "kind": "comet",
+            "position": {
+              "x": 522,
+              "y": 891
+            },
+            "baseRadius": 11.5,
+            "color": "#ABCFF1",
+            "secondaryColor": "#F1C895",
+            "metadata": {
+              "tailAngleDeg": -57
+            },
+            "motionLayers": [
+              {
+                "presetId": "comet-tail-stream",
+                "slot": "primary",
+                "speed": 1.12,
+                "amplitude": 1
+              }
+            ],
+            "tracks": {
+              "position": [
+                {
+                  "frame": 177,
+                  "x": 522,
+                  "y": 891,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 199,
+                  "x": 503,
+                  "y": 969,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 239,
+                  "x": 438,
+                  "y": 1122,
+                  "easing": "linear"
+                }
+              ],
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 177,
+                  "value": 0
+                },
+                {
+                  "frame": 186,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "tide-fragment-2",
+            "kind": "comet",
+            "position": {
+              "x": 524,
+              "y": 895
+            },
+            "baseRadius": 10,
+            "color": "#ABCFF1",
+            "secondaryColor": "#F1C895",
+            "metadata": {
+              "tailAngleDeg": -57
+            },
+            "motionLayers": [
+              {
+                "presetId": "comet-tail-stream",
+                "slot": "primary",
+                "speed": 1.12,
+                "amplitude": 1
+              }
+            ],
+            "tracks": {
+              "position": [
+                {
+                  "frame": 180,
+                  "x": 524,
+                  "y": 895,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 199,
+                  "x": 509,
+                  "y": 961,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 239,
+                  "x": 453,
+                  "y": 1099,
+                  "easing": "linear"
+                }
+              ],
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 180,
+                  "value": 0
+                },
+                {
+                  "frame": 189,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "tide-fragment-3",
+            "kind": "comet",
+            "position": {
+              "x": 526,
+              "y": 899
+            },
+            "baseRadius": 8.5,
+            "color": "#ABCFF1",
+            "secondaryColor": "#F1C895",
+            "metadata": {
+              "tailAngleDeg": -57
+            },
+            "motionLayers": [
+              {
+                "presetId": "comet-tail-stream",
+                "slot": "primary",
+                "speed": 1.12,
+                "amplitude": 1
+              }
+            ],
+            "tracks": {
+              "position": [
+                {
+                  "frame": 183,
+                  "x": 526,
+                  "y": 899,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 199,
+                  "x": 515,
+                  "y": 953,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 239,
+                  "x": 468,
+                  "y": 1076,
+                  "easing": "linear"
+                }
+              ],
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 183,
+                  "value": 0
+                },
+                {
+                  "frame": 192,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "tide-fragment-4",
+            "kind": "comet",
+            "position": {
+              "x": 528,
+              "y": 903
+            },
+            "baseRadius": 7,
+            "color": "#ABCFF1",
+            "secondaryColor": "#F1C895",
+            "metadata": {
+              "tailAngleDeg": -57
+            },
+            "motionLayers": [
+              {
+                "presetId": "comet-tail-stream",
+                "slot": "primary",
+                "speed": 1.12,
+                "amplitude": 1
+              }
+            ],
+            "tracks": {
+              "position": [
+                {
+                  "frame": 186,
+                  "x": 528,
+                  "y": 903,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 199,
+                  "x": 521,
+                  "y": 945,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 239,
+                  "x": 483,
+                  "y": 1053,
+                  "easing": "linear"
+                }
+              ],
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 186,
+                  "value": 0
+                },
+                {
+                  "frame": 195,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          }
+        ],
+        "textCues": [
+          {
+            "id": "name",
+            "text": "Shoemaker–Levy 9",
+            "x": 510,
+            "y": 294,
+            "startFrame": 0,
+            "endFrame": 275,
+            "role": "title",
+            "fontSize": 58,
+            "color": "#FFF3DC",
+            "space": "screen",
+            "animation": "characterless-kinetic-title"
+          },
+          {
+            "id": "year",
+            "text": "1992",
+            "x": 510,
+            "y": 369,
+            "startFrame": 0,
+            "endFrame": 275,
+            "role": "data-value",
+            "fontSize": 46,
+            "color": "#FFCF91",
+            "space": "screen",
+            "animation": "masked-reveal"
+          },
+          {
+            "id": "near",
+            "text": "Lực kéo ở đầu gần",
+            "x": 686,
+            "y": 1055,
+            "startFrame": 105,
+            "endFrame": 275,
+            "role": "educational-callout",
+            "fontSize": 41,
+            "color": "#FFCC83",
+            "space": "screen",
+            "animation": "masked-reveal"
+          },
+          {
+            "id": "scale",
+            "text": "Không theo tỉ lệ thật",
+            "x": 540,
+            "y": 1285,
+            "startFrame": 0,
+            "endFrame": 275,
+            "role": "scale-disclaimer",
+            "fontSize": 32,
+            "color": "#9EB1C7",
+            "space": "screen",
+            "animation": "masked-reveal"
+          }
+        ],
+        "claimIds": [
+          "CL-01"
+        ],
+        "cameraDirector": {
+          "preset": "horizontal-pan",
+          "intent": "follow",
+          "fromZoom": 1,
+          "toZoom": 1.09,
+          "panX": 48,
+          "panY": -10,
+          "easing": "smoothstep"
+        },
+        "motionDirectionBeat": {
+          "shotId": "s02_tides",
+          "beatId": "b_s02_tides",
+          "primarySubject": "nucleus",
+          "primaryMotionPreset": "comet-tail-stream",
+          "secondaryMotionPresets": [
+            "nebula-drift"
+          ],
+          "cameraPreset": "horizontal-pan",
+          "cameraIntent": "follow",
+          "transitionType": "none",
+          "tomHungAction": "Để trọn khung cho sơ đồ lực và chuỗi mảnh.",
+          "motionEventSfx": [
+            "object-transformation"
+          ]
+        },
+        "motionEvents": [
+          {
+            "id": "breakup",
+            "type": "scientific-interaction",
+            "frame": 180,
+            "intensity": 0.3,
+            "motionCategory": "object-transformation",
+            "sfxAssetId": "cosmic-pop"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s03_impact",
+      "chapterId": "ch01_encounter",
+      "narrativePurpose": "Phân biệt lần xé vỡ năm 1992 và lần va chạm năm 1994.",
+      "padStartFrames": 0,
+      "padEndFrames": 0,
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "orbit",
+      "expression": "focused",
+      "camera": "push",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "dialogueText": "Hai năm sau, các mảnh lần lượt đâm vào khí quyển Sao Mộc, để lại những vết tối trên tầng mây.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "editing": {
+        "leadInMs": 80,
+        "tailOutMs": 135,
+        "trimVoSilence": true
+      },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed"
+      },
+      "caption": [],
+      "events": [],
+      "motionScene": {
+        "sceneGroupId": "s03_impact",
+        "compositionFamily": "macro-insert",
+        "colorMood": "danger",
+        "objects": [
+          {
+            "id": "haze",
+            "kind": "nebula-flow",
+            "position": {
+              "x": 550,
+              "y": 775
+            },
+            "baseRadius": 550,
+            "opacity": 0.17,
+            "layerId": "nebula",
+            "color": "#4576AB",
+            "secondaryColor": "#263765",
+            "motionLayers": [
+              {
+                "presetId": "nebula-drift",
+                "slot": "environmental",
+                "speed": 0.56,
+                "amplitude": 1
+              }
+            ]
+          },
+          {
+            "id": "jupiter",
+            "kind": "venus",
+            "position": {
+              "x": 555,
+              "y": 923
+            },
+            "baseRadius": 312,
+            "color": "#CB9472",
+            "secondaryColor": "#EDD1A6",
+            "rotationDeg": -11,
+            "isHero": true,
+            "persistMotionPhase": true
+          },
+          {
+            "id": "jupiter-red-spot-rim",
+            "kind": "custom-shape",
+            "position": {
+              "x": 661.08,
+              "y": 1029.08
+            },
+            "baseRadius": 78,
+            "color": "#BE634B",
+            "secondaryColor": "#BE634B",
+            "opacity": 0.94,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1.1
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 0.46
+                }
+              ]
+            }
+          },
+          {
+            "id": "jupiter-red-spot",
+            "kind": "custom-shape",
+            "position": {
+              "x": 664.2,
+              "y": 1029.08
+            },
+            "baseRadius": 53.040000000000006,
+            "color": "#A74C42",
+            "secondaryColor": "#A74C42",
+            "opacity": 0.93,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1.1
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 0.48
+                }
+              ]
+            }
+          },
+          {
+            "id": "impact-mark-0",
+            "kind": "custom-shape",
+            "position": {
+              "x": 403,
+              "y": 664
+            },
+            "baseRadius": 44,
+            "color": "#513342",
+            "secondaryColor": "#513342",
+            "opacity": 0.86,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1.18
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 0.4
+                }
+              ],
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 70,
+                  "value": 0
+                },
+                {
+                  "frame": 78,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "impact-flash-0",
+            "kind": "custom-shape",
+            "position": {
+              "x": 403,
+              "y": 655
+            },
+            "baseRadius": 40,
+            "color": "#FFE5AE",
+            "secondaryColor": "#FFE5AE",
+            "opacity": 0.93,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 0.84
+                }
+              ],
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 61,
+                  "value": 0
+                },
+                {
+                  "frame": 63,
+                  "value": 1,
+                  "easing": "smoothstep"
+                },
+                {
+                  "frame": 64,
+                  "value": 1
+                },
+                {
+                  "frame": 72,
+                  "value": 0,
+                  "easing": "smoothstep"
+                }
+              ],
+              "scale": [
+                {
+                  "frame": 61,
+                  "value": 0.2
+                },
+                {
+                  "frame": 67,
+                  "value": 1.42,
+                  "easing": "ease-out"
+                },
+                {
+                  "frame": 72,
+                  "value": 1.8
+                }
+              ]
+            }
+          },
+          {
+            "id": "fragment-0",
+            "kind": "comet",
+            "position": {
+              "x": 553,
+              "y": 414
+            },
+            "baseRadius": 22,
+            "color": "#ABCFF1",
+            "secondaryColor": "#F1C895",
+            "metadata": {
+              "tailAngleDeg": -58
+            },
+            "motionLayers": [
+              {
+                "presetId": "comet-tail-stream",
+                "slot": "primary",
+                "speed": 1.12,
+                "amplitude": 1
+              }
+            ],
+            "isHero": false,
+            "tracks": {
+              "position": [
+                {
+                  "frame": 14,
+                  "x": 553,
+                  "y": 414,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 32,
+                  "x": 505,
+                  "y": 475,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 50,
+                  "x": 449,
+                  "y": 574,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 62,
+                  "x": 403,
+                  "y": 655,
+                  "easing": "linear"
+                }
+              ],
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 13,
+                  "value": 0
+                },
+                {
+                  "frame": 18,
+                  "value": 1,
+                  "easing": "smoothstep"
+                },
+                {
+                  "frame": 60,
+                  "value": 1
+                },
+                {
+                  "frame": 64,
+                  "value": 0,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "impact-mark-1",
+            "kind": "custom-shape",
+            "position": {
+              "x": 519,
+              "y": 679
+            },
+            "baseRadius": 44,
+            "color": "#513342",
+            "secondaryColor": "#513342",
+            "opacity": 0.86,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1.18
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 0.4
+                }
+              ],
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 89,
+                  "value": 0
+                },
+                {
+                  "frame": 98,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "impact-flash-1",
+            "kind": "custom-shape",
+            "position": {
+              "x": 519,
+              "y": 670
+            },
+            "baseRadius": 40,
+            "color": "#FFE5AE",
+            "secondaryColor": "#FFE5AE",
+            "opacity": 0.93,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 0.84
+                }
+              ],
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 80,
+                  "value": 0
+                },
+                {
+                  "frame": 82,
+                  "value": 1,
+                  "easing": "smoothstep"
+                },
+                {
+                  "frame": 84,
+                  "value": 1
+                },
+                {
+                  "frame": 92,
+                  "value": 0,
+                  "easing": "smoothstep"
+                }
+              ],
+              "scale": [
+                {
+                  "frame": 80,
+                  "value": 0.2
+                },
+                {
+                  "frame": 86,
+                  "value": 1.42,
+                  "easing": "ease-out"
+                },
+                {
+                  "frame": 92,
+                  "value": 1.8
+                }
+              ]
+            }
+          },
+          {
+            "id": "fragment-1",
+            "kind": "comet",
+            "position": {
+              "x": 669,
+              "y": 396
+            },
+            "baseRadius": 20,
+            "color": "#ABCFF1",
+            "secondaryColor": "#F1C895",
+            "metadata": {
+              "tailAngleDeg": -58
+            },
+            "motionLayers": [
+              {
+                "presetId": "comet-tail-stream",
+                "slot": "primary",
+                "speed": 1.12,
+                "amplitude": 1
+              }
+            ],
+            "isHero": true,
+            "tracks": {
+              "position": [
+                {
+                  "frame": 34,
+                  "x": 669,
+                  "y": 396,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 52,
+                  "x": 621,
+                  "y": 465,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 69,
+                  "x": 565,
+                  "y": 574,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 81,
+                  "x": 519,
+                  "y": 670,
+                  "easing": "linear"
+                }
+              ],
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 32,
+                  "value": 0
+                },
+                {
+                  "frame": 38,
+                  "value": 1,
+                  "easing": "smoothstep"
+                },
+                {
+                  "frame": 80,
+                  "value": 1
+                },
+                {
+                  "frame": 83,
+                  "value": 0,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "impact-mark-2",
+            "kind": "custom-shape",
+            "position": {
+              "x": 655,
+              "y": 701
+            },
+            "baseRadius": 44,
+            "color": "#513342",
+            "secondaryColor": "#513342",
+            "opacity": 0.86,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1.18
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 0.4
+                }
+              ],
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 109,
+                  "value": 0
+                },
+                {
+                  "frame": 117,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "impact-flash-2",
+            "kind": "custom-shape",
+            "position": {
+              "x": 655,
+              "y": 692
+            },
+            "baseRadius": 40,
+            "color": "#FFE5AE",
+            "secondaryColor": "#FFE5AE",
+            "opacity": 0.93,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 0.84
+                }
+              ],
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 100,
+                  "value": 0
+                },
+                {
+                  "frame": 102,
+                  "value": 1,
+                  "easing": "smoothstep"
+                },
+                {
+                  "frame": 103,
+                  "value": 1
+                },
+                {
+                  "frame": 111,
+                  "value": 0,
+                  "easing": "smoothstep"
+                }
+              ],
+              "scale": [
+                {
+                  "frame": 100,
+                  "value": 0.2
+                },
+                {
+                  "frame": 106,
+                  "value": 1.42,
+                  "easing": "ease-out"
+                },
+                {
+                  "frame": 111,
+                  "value": 1.8
+                }
+              ]
+            }
+          },
+          {
+            "id": "fragment-2",
+            "kind": "comet",
+            "position": {
+              "x": 805,
+              "y": 378
+            },
+            "baseRadius": 18,
+            "color": "#ABCFF1",
+            "secondaryColor": "#F1C895",
+            "metadata": {
+              "tailAngleDeg": -58
+            },
+            "motionLayers": [
+              {
+                "presetId": "comet-tail-stream",
+                "slot": "primary",
+                "speed": 1.12,
+                "amplitude": 1
+              }
+            ],
+            "isHero": false,
+            "tracks": {
+              "position": [
+                {
+                  "frame": 53,
+                  "x": 805,
+                  "y": 378,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 71,
+                  "x": 757,
+                  "y": 455,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 88,
+                  "x": 701,
+                  "y": 574,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 101,
+                  "x": 655,
+                  "y": 692,
+                  "easing": "linear"
+                }
+              ],
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 52,
+                  "value": 0
+                },
+                {
+                  "frame": 57,
+                  "value": 1,
+                  "easing": "smoothstep"
+                },
+                {
+                  "frame": 99,
+                  "value": 1
+                },
+                {
+                  "frame": 103,
+                  "value": 0,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          }
+        ],
+        "textCues": [
+          {
+            "id": "year",
+            "text": "Tháng 7 năm 1994",
+            "x": 530,
+            "y": 280,
+            "startFrame": 3,
+            "endFrame": 147,
+            "role": "title",
+            "fontSize": 60,
+            "color": "#FFF3DC",
+            "space": "screen",
+            "animation": "characterless-kinetic-title"
+          },
+          {
+            "id": "impact",
+            "text": "Vết va chạm",
+            "x": 528,
+            "y": 1120,
+            "startFrame": 97,
+            "endFrame": 147,
+            "role": "educational-callout",
+            "fontSize": 46,
+            "color": "#FFE2AF",
+            "space": "screen",
+            "animation": "masked-reveal"
+          },
+          {
+            "id": "scale",
+            "text": "Không theo tỉ lệ thật",
+            "x": 540,
+            "y": 1285,
+            "startFrame": 0,
+            "endFrame": 147,
+            "role": "scale-disclaimer",
+            "fontSize": 32,
+            "color": "#9EB1C7",
+            "space": "screen",
+            "animation": "masked-reveal"
+          }
+        ],
+        "claimIds": [
+          "CL-02"
+        ],
+        "cameraDirector": {
+          "preset": "macro-reveal",
+          "intent": "reveal",
+          "fromZoom": 1.12,
+          "toZoom": 0.97,
+          "panX": 0,
+          "panY": -25,
+          "easing": "smoothstep"
+        },
+        "motionDirectionBeat": {
+          "shotId": "s03_impact",
+          "beatId": "b_s03_impact",
+          "primarySubject": "fragment-0",
+          "primaryMotionPreset": "comet-tail-stream",
+          "secondaryMotionPresets": [
+            "nebula-drift"
+          ],
+          "cameraPreset": "macro-reveal",
+          "cameraIntent": "reveal",
+          "transitionType": "none",
+          "tomHungAction": "Để trọn khung cho đường lao xuống và các vết tối.",
+          "motionEventSfx": [
+            "physical-interaction",
+            "physical-interaction",
+            "physical-interaction"
+          ]
+        },
+        "motionEvents": [
+          {
+            "id": "impact-0",
+            "type": "scientific-interaction",
+            "frame": 62,
+            "intensity": 0.31,
+            "sfxAssetId": "cosmic-impact-soft",
+            "motionCategory": "physical-interaction"
+          },
+          {
+            "id": "impact-1",
+            "type": "scientific-interaction",
+            "frame": 81,
+            "intensity": 0.31,
+            "sfxAssetId": "cosmic-impact-soft",
+            "motionCategory": "physical-interaction"
+          },
+          {
+            "id": "impact-2",
+            "type": "scientific-interaction",
+            "frame": 101,
+            "intensity": 0.31,
+            "sfxAssetId": "cosmic-impact-soft",
+            "motionCategory": "physical-interaction"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s04_escape",
+      "chapterId": "ch02_routes",
+      "narrativePurpose": "Giải thích cơ chế giảm nguy cơ từ một số sao chổi.",
+      "padStartFrames": 0,
+      "padEndFrames": 0,
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "orbit",
+      "expression": "happy",
+      "camera": "push",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "dialogueText": "Khi sao chổi lướt qua, hấp dẫn của Sao Mộc có thể đổi cả hướng lẫn tốc độ của nó. Có sao chổi được tăng tốc đủ để thoát khỏi Hệ Mặt Trời.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "editing": {
+        "leadInMs": 80,
+        "tailOutMs": 135,
+        "trimVoSilence": true
+      },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed"
+      },
+      "caption": [],
+      "events": [],
+      "motionScene": {
+        "sceneGroupId": "s04_escape",
+        "compositionFamily": "journey-follow-path",
+        "colorMood": "discovery",
+        "objects": [
+          {
+            "id": "haze",
+            "kind": "nebula-flow",
+            "position": {
+              "x": 550,
+              "y": 775
+            },
+            "baseRadius": 550,
+            "opacity": 0.24,
+            "layerId": "nebula",
+            "color": "#4576AB",
+            "secondaryColor": "#263765",
+            "motionLayers": [
+              {
+                "presetId": "nebula-drift",
+                "slot": "environmental",
+                "speed": 0.56,
+                "amplitude": 1
+              }
+            ]
+          },
+          {
+            "id": "jupiter",
+            "kind": "venus",
+            "position": {
+              "x": 563,
+              "y": 733
+            },
+            "baseRadius": 166,
+            "color": "#CB9472",
+            "secondaryColor": "#EDD1A6",
+            "rotationDeg": -11,
+            "isHero": true,
+            "persistMotionPhase": true
+          },
+          {
+            "id": "jupiter-red-spot-rim",
+            "kind": "custom-shape",
+            "position": {
+              "x": 619.44,
+              "y": 789.44
+            },
+            "baseRadius": 41.5,
+            "color": "#BE634B",
+            "secondaryColor": "#BE634B",
+            "opacity": 0.94,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1.1
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 0.46
+                }
+              ]
+            }
+          },
+          {
+            "id": "jupiter-red-spot",
+            "kind": "custom-shape",
+            "position": {
+              "x": 621.1,
+              "y": 789.44
+            },
+            "baseRadius": 28.220000000000002,
+            "color": "#A74C42",
+            "secondaryColor": "#A74C42",
+            "opacity": 0.93,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1.1
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 0.48
+                }
+              ]
+            }
+          },
+          {
+            "id": "earth",
+            "kind": "earth",
+            "position": {
+              "x": 738,
+              "y": 1031
+            },
+            "baseRadius": 68,
+            "motionLayers": [
+              {
+                "presetId": "earth-axial-spin",
+                "slot": "primary",
+                "speed": 0.8,
+                "amplitude": 1
+              },
+              {
+                "presetId": "cloud-band-drift",
+                "slot": "secondary",
+                "speed": 0.7,
+                "amplitude": 1
+              }
+            ],
+            "persistMotionPhase": true
+          },
+          {
+            "id": "escape-path-0",
+            "kind": "custom-shape",
+            "position": {
+              "x": 192,
+              "y": 445
+            },
+            "baseRadius": 6,
+            "color": "#72E6D0",
+            "secondaryColor": "#72E6D0",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 30,
+                  "value": 0
+                },
+                {
+                  "frame": 40,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "escape-path-1",
+            "kind": "custom-shape",
+            "position": {
+              "x": 239,
+              "y": 444
+            },
+            "baseRadius": 6,
+            "color": "#72E6D0",
+            "secondaryColor": "#72E6D0",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 32,
+                  "value": 0
+                },
+                {
+                  "frame": 42,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "escape-path-2",
+            "kind": "custom-shape",
+            "position": {
+              "x": 283,
+              "y": 444
+            },
+            "baseRadius": 6,
+            "color": "#72E6D0",
+            "secondaryColor": "#72E6D0",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 34,
+                  "value": 0
+                },
+                {
+                  "frame": 44,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "escape-path-3",
+            "kind": "custom-shape",
+            "position": {
+              "x": 325,
+              "y": 446
+            },
+            "baseRadius": 6,
+            "color": "#72E6D0",
+            "secondaryColor": "#72E6D0",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 36,
+                  "value": 0
+                },
+                {
+                  "frame": 46,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "escape-path-4",
+            "kind": "custom-shape",
+            "position": {
+              "x": 365,
+              "y": 448
+            },
+            "baseRadius": 6,
+            "color": "#72E6D0",
+            "secondaryColor": "#72E6D0",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 38,
+                  "value": 0
+                },
+                {
+                  "frame": 48,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "escape-path-5",
+            "kind": "custom-shape",
+            "position": {
+              "x": 402,
+              "y": 453
+            },
+            "baseRadius": 6,
+            "color": "#72E6D0",
+            "secondaryColor": "#72E6D0",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 40,
+                  "value": 0
+                },
+                {
+                  "frame": 50,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "escape-path-6",
+            "kind": "custom-shape",
+            "position": {
+              "x": 437,
+              "y": 458
+            },
+            "baseRadius": 6,
+            "color": "#72E6D0",
+            "secondaryColor": "#72E6D0",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 42,
+                  "value": 0
+                },
+                {
+                  "frame": 52,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "escape-path-7",
+            "kind": "custom-shape",
+            "position": {
+              "x": 469,
+              "y": 465
+            },
+            "baseRadius": 6,
+            "color": "#72E6D0",
+            "secondaryColor": "#72E6D0",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 44,
+                  "value": 0
+                },
+                {
+                  "frame": 54,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "escape-path-8",
+            "kind": "custom-shape",
+            "position": {
+              "x": 500,
+              "y": 473
+            },
+            "baseRadius": 6,
+            "color": "#72E6D0",
+            "secondaryColor": "#72E6D0",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 46,
+                  "value": 0
+                },
+                {
+                  "frame": 56,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "escape-path-9",
+            "kind": "custom-shape",
+            "position": {
+              "x": 528,
+              "y": 483
+            },
+            "baseRadius": 6,
+            "color": "#72E6D0",
+            "secondaryColor": "#72E6D0",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 48,
+                  "value": 0
+                },
+                {
+                  "frame": 58,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "escape-path-10",
+            "kind": "custom-shape",
+            "position": {
+              "x": 554,
+              "y": 494
+            },
+            "baseRadius": 6,
+            "color": "#72E6D0",
+            "secondaryColor": "#72E6D0",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 50,
+                  "value": 0
+                },
+                {
+                  "frame": 60,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "escape-path-11",
+            "kind": "custom-shape",
+            "position": {
+              "x": 581,
+              "y": 506
+            },
+            "baseRadius": 6,
+            "color": "#72E6D0",
+            "secondaryColor": "#72E6D0",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 52,
+                  "value": 0
+                },
+                {
+                  "frame": 62,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "escape-path-12",
+            "kind": "custom-shape",
+            "position": {
+              "x": 608,
+              "y": 518
+            },
+            "baseRadius": 6,
+            "color": "#72E6D0",
+            "secondaryColor": "#72E6D0",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 54,
+                  "value": 0
+                },
+                {
+                  "frame": 64,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "escape-path-13",
+            "kind": "custom-shape",
+            "position": {
+              "x": 635,
+              "y": 531
+            },
+            "baseRadius": 6,
+            "color": "#72E6D0",
+            "secondaryColor": "#72E6D0",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 56,
+                  "value": 0
+                },
+                {
+                  "frame": 66,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "escape-path-14",
+            "kind": "custom-shape",
+            "position": {
+              "x": 662,
+              "y": 544
+            },
+            "baseRadius": 6,
+            "color": "#72E6D0",
+            "secondaryColor": "#72E6D0",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 58,
+                  "value": 0
+                },
+                {
+                  "frame": 68,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "escape-path-15",
+            "kind": "custom-shape",
+            "position": {
+              "x": 690,
+              "y": 559
+            },
+            "baseRadius": 6,
+            "color": "#72E6D0",
+            "secondaryColor": "#72E6D0",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 60,
+                  "value": 0
+                },
+                {
+                  "frame": 70,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "escape-path-16",
+            "kind": "custom-shape",
+            "position": {
+              "x": 718,
+              "y": 574
+            },
+            "baseRadius": 6,
+            "color": "#72E6D0",
+            "secondaryColor": "#72E6D0",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 62,
+                  "value": 0
+                },
+                {
+                  "frame": 72,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "escape-path-17",
+            "kind": "custom-shape",
+            "position": {
+              "x": 746,
+              "y": 590
+            },
+            "baseRadius": 6,
+            "color": "#72E6D0",
+            "secondaryColor": "#72E6D0",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 64,
+                  "value": 0
+                },
+                {
+                  "frame": 74,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "escape-path-18",
+            "kind": "custom-shape",
+            "position": {
+              "x": 774,
+              "y": 608
+            },
+            "baseRadius": 6,
+            "color": "#72E6D0",
+            "secondaryColor": "#72E6D0",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 66,
+                  "value": 0
+                },
+                {
+                  "frame": 76,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "escape-path-19",
+            "kind": "custom-shape",
+            "position": {
+              "x": 801,
+              "y": 627
+            },
+            "baseRadius": 6,
+            "color": "#72E6D0",
+            "secondaryColor": "#72E6D0",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 68,
+                  "value": 0
+                },
+                {
+                  "frame": 78,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "escape-path-20",
+            "kind": "custom-shape",
+            "position": {
+              "x": 829,
+              "y": 648
+            },
+            "baseRadius": 6,
+            "color": "#72E6D0",
+            "secondaryColor": "#72E6D0",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 70,
+                  "value": 0
+                },
+                {
+                  "frame": 80,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "escape-body",
+            "kind": "comet",
+            "position": {
+              "x": 192,
+              "y": 445
+            },
+            "baseRadius": 26,
+            "color": "#ABCFF1",
+            "secondaryColor": "#F1C895",
+            "metadata": {
+              "tailAngleDeg": -40
+            },
+            "motionLayers": [
+              {
+                "presetId": "comet-tail-stream",
+                "slot": "primary",
+                "speed": 1.12,
+                "amplitude": 1
+              }
+            ],
+            "isHero": true,
+            "tracks": {
+              "position": [
+                {
+                  "frame": 25,
+                  "x": 192,
+                  "y": 445,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 45,
+                  "x": 283,
+                  "y": 444,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 65,
+                  "x": 365,
+                  "y": 448,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 86,
+                  "x": 437,
+                  "y": 458,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 106,
+                  "x": 500,
+                  "y": 473,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 126,
+                  "x": 554,
+                  "y": 494,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 137,
+                  "x": 608,
+                  "y": 518,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 147,
+                  "x": 662,
+                  "y": 544,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 158,
+                  "x": 718,
+                  "y": 574,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 168,
+                  "x": 774,
+                  "y": 608,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 179,
+                  "x": 829,
+                  "y": 648,
+                  "easing": "linear"
+                }
+              ],
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 1
+                },
+                {
+                  "frame": 197,
+                  "value": 1
+                },
+                {
+                  "frame": 215,
+                  "value": 0,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "outbound",
+            "kind": "tangent-arrow",
+            "position": {
+              "x": 771,
+              "y": 603
+            },
+            "baseRadius": 100,
+            "color": "#72E6D0",
+            "metadata": {
+              "lengthPx": 83,
+              "angleDeg": 36
+            },
+            "opacity": 1,
+            "motionLayers": [
+              {
+                "presetId": "vector-flow-pulse",
+                "slot": "secondary",
+                "speed": 0.85,
+                "amplitude": 0.75
+              }
+            ],
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 157,
+                  "value": 0
+                },
+                {
+                  "frame": 172,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "position": {
+              "x": 237,
+              "y": 966
+            },
+            "baseRadius": 108,
+            "tomhungStates": [
+              {
+                "frame": 0,
+                "motion": "look-at",
+                "emotion": "curious",
+                "facing": "three-quarter-right",
+                "lookAtPoint": {
+                  "x": 455,
+                  "y": 580
+                }
+              },
+              {
+                "frame": 76,
+                "motion": "point-right",
+                "emotion": "explaining",
+                "facing": "three-quarter-right",
+                "gestureTargetPoint": {
+                  "x": 467,
+                  "y": 846
+                },
+                "lookAtPoint": {
+                  "x": 565,
+                  "y": 742
+                }
+              },
+              {
+                "frame": 175,
+                "motion": "present",
+                "emotion": "excited",
+                "facing": "three-quarter-right",
+                "lookAtPoint": {
+                  "x": 791,
+                  "y": 449
+                }
+              }
+            ],
+            "motionLayers": [
+              {
+                "presetId": "gentle-float",
+                "slot": "secondary",
+                "speed": 0.65,
+                "amplitude": 0.65
+              },
+              {
+                "presetId": "breathe-scale",
+                "slot": "secondary",
+                "speed": 0.75,
+                "amplitude": 0.42
+              }
+            ]
+          }
+        ],
+        "textCues": [
+          {
+            "id": "escape",
+            "text": "Thoát Hệ Mặt Trời",
+            "x": 518,
+            "y": 278,
+            "startFrame": 163,
+            "endFrame": 233,
+            "role": "educational-callout",
+            "fontSize": 62,
+            "color": "#72E6D0",
+            "space": "screen",
+            "animation": "masked-reveal"
+          },
+          {
+            "id": "jupiter",
+            "text": "Sao Mộc",
+            "x": 565,
+            "y": 937,
+            "startFrame": 3,
+            "endFrame": 233,
+            "role": "scientific-label",
+            "fontSize": 38,
+            "color": "#FFF3DC",
+            "space": "screen",
+            "animation": "masked-reveal"
+          },
+          {
+            "id": "scale",
+            "text": "Không theo tỉ lệ thật",
+            "x": 540,
+            "y": 1285,
+            "startFrame": 0,
+            "endFrame": 233,
+            "role": "scale-disclaimer",
+            "fontSize": 32,
+            "color": "#9EB1C7",
+            "space": "screen",
+            "animation": "masked-reveal"
+          }
+        ],
+        "claimIds": [
+          "CL-03"
+        ],
+        "cameraDirector": {
+          "preset": "parallax-drift",
+          "intent": "follow",
+          "fromZoom": 0.96,
+          "toZoom": 1.08,
+          "panX": 48,
+          "panY": -35,
+          "easing": "smoothstep"
+        },
+        "motionDirectionBeat": {
+          "shotId": "s04_escape",
+          "beatId": "b_s04_escape",
+          "primarySubject": "escape-body",
+          "primaryMotionPreset": "comet-tail-stream",
+          "secondaryMotionPresets": [
+            "nebula-drift",
+            "earth-axial-spin",
+            "cloud-band-drift"
+          ],
+          "cameraPreset": "parallax-drift",
+          "cameraIntent": "follow",
+          "transitionType": "none",
+          "tomHungAction": "TomHưng chỉ theo sao chổi vào nhánh bay ra ngoài.",
+          "motionEventSfx": [
+            "space-flyby"
+          ]
+        },
+        "motionEvents": [
+          {
+            "id": "exit-ping",
+            "type": "object-reveal",
+            "frame": 163,
+            "intensity": 0.31,
+            "motionCategory": "space-flyby",
+            "sfxAssetId": "cosmic-whoosh"
+          }
+        ],
+        "beats": [
+          {
+            "id": "deflect",
+            "startFrame": 0,
+            "endFrame": 147,
+            "label": "Sao chổi lướt qua Sao Mộc và đổi hướng"
+          },
+          {
+            "id": "escape",
+            "startFrame": 147,
+            "endFrame": 234,
+            "label": "Sao chổi tăng tốc và thoát ra ngoài"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s05_inward",
+      "chapterId": "ch02_routes",
+      "narrativePurpose": "Trình bày mặt còn lại của cùng cơ chế.",
+      "padStartFrames": 0,
+      "padEndFrames": 0,
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "orbit",
+      "expression": "focused",
+      "camera": "push",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "dialogueText": "Có lần, hấp dẫn của Sao Mộc lại bẻ đường bay vào phía trong. Một số sao chổi vì thế có thể cắt qua quỹ đạo Trái Đất. Cắt quỹ đạo chỉ có nghĩa là hai đường bay giao nhau. Muốn va chạm, cả hai phải đến đúng điểm đó, cùng lúc.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "editing": {
+        "leadInMs": 80,
+        "tailOutMs": 135,
+        "trimVoSilence": true
+      },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed"
+      },
+      "caption": [],
+      "events": [],
+      "motionScene": {
+        "sceneGroupId": "s05_inward",
+        "compositionFamily": "top-down-diagram",
+        "colorMood": "danger",
+        "objects": [
+          {
+            "id": "haze",
+            "kind": "nebula-flow",
+            "position": {
+              "x": 550,
+              "y": 775
+            },
+            "baseRadius": 550,
+            "opacity": 0.16,
+            "layerId": "nebula",
+            "color": "#4576AB",
+            "secondaryColor": "#263765",
+            "motionLayers": [
+              {
+                "presetId": "nebula-drift",
+                "slot": "environmental",
+                "speed": 0.56,
+                "amplitude": 1
+              }
+            ]
+          },
+          {
+            "id": "earth-orbit",
+            "kind": "orbit-ring",
+            "position": {
+              "x": 463,
+              "y": 940
+            },
+            "baseRadius": 243,
+            "color": "#72E6D0",
+            "rotationDeg": -13,
+            "opacity": 0.85
+          },
+          {
+            "id": "sun",
+            "kind": "sun",
+            "position": {
+              "x": 464,
+              "y": 935
+            },
+            "baseRadius": 72,
+            "motionLayers": [
+              {
+                "presetId": "solar-corona-pulse",
+                "slot": "primary",
+                "speed": 0.7,
+                "amplitude": 1
+              },
+              {
+                "presetId": "solar-plasma-shimmer",
+                "slot": "lighting",
+                "speed": 0.5,
+                "amplitude": 1
+              }
+            ],
+            "persistMotionPhase": true
+          },
+          {
+            "id": "earth",
+            "kind": "earth",
+            "position": {
+              "x": 669,
+              "y": 846
+            },
+            "baseRadius": 50,
+            "motionLayers": [
+              {
+                "presetId": "earth-axial-spin",
+                "slot": "primary",
+                "speed": 0.8,
+                "amplitude": 1
+              },
+              {
+                "presetId": "cloud-band-drift",
+                "slot": "secondary",
+                "speed": 0.7,
+                "amplitude": 1
+              }
+            ],
+            "persistMotionPhase": true,
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 669,
+                  "y": 846,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 53,
+                  "x": 682,
+                  "y": 856,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 106,
+                  "x": 692,
+                  "y": 867,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 159,
+                  "x": 698,
+                  "y": 880,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 212,
+                  "x": 701,
+                  "y": 893,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 265,
+                  "x": 700,
+                  "y": 907,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 318,
+                  "x": 696,
+                  "y": 922,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 371,
+                  "x": 688,
+                  "y": 936,
+                  "easing": "linear"
+                }
+              ]
+            }
+          },
+          {
+            "id": "jupiter",
+            "kind": "venus",
+            "position": {
+              "x": 563,
+              "y": 487
+            },
+            "baseRadius": 109,
+            "color": "#CB9472",
+            "secondaryColor": "#EDD1A6",
+            "rotationDeg": -11,
+            "isHero": true,
+            "persistMotionPhase": true
+          },
+          {
+            "id": "jupiter-red-spot-rim",
+            "kind": "custom-shape",
+            "position": {
+              "x": 600.06,
+              "y": 524.06
+            },
+            "baseRadius": 27.25,
+            "color": "#BE634B",
+            "secondaryColor": "#BE634B",
+            "opacity": 0.94,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1.1
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 0.46
+                }
+              ]
+            }
+          },
+          {
+            "id": "jupiter-red-spot",
+            "kind": "custom-shape",
+            "position": {
+              "x": 601.15,
+              "y": 524.06
+            },
+            "baseRadius": 18.53,
+            "color": "#A74C42",
+            "secondaryColor": "#A74C42",
+            "opacity": 0.93,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1.1
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 0.48
+                }
+              ]
+            }
+          },
+          {
+            "id": "inward-path-0",
+            "kind": "custom-shape",
+            "position": {
+              "x": 818,
+              "y": 390
+            },
+            "baseRadius": 6,
+            "color": "#FF9787",
+            "secondaryColor": "#FF9787",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 38,
+                  "value": 0
+                },
+                {
+                  "frame": 48,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "inward-path-1",
+            "kind": "custom-shape",
+            "position": {
+              "x": 787,
+              "y": 399
+            },
+            "baseRadius": 6,
+            "color": "#FF9787",
+            "secondaryColor": "#FF9787",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 40,
+                  "value": 0
+                },
+                {
+                  "frame": 50,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "inward-path-2",
+            "kind": "custom-shape",
+            "position": {
+              "x": 760,
+              "y": 412
+            },
+            "baseRadius": 6,
+            "color": "#FF9787",
+            "secondaryColor": "#FF9787",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 42,
+                  "value": 0
+                },
+                {
+                  "frame": 52,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "inward-path-3",
+            "kind": "custom-shape",
+            "position": {
+              "x": 738,
+              "y": 427
+            },
+            "baseRadius": 6,
+            "color": "#FF9787",
+            "secondaryColor": "#FF9787",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 44,
+                  "value": 0
+                },
+                {
+                  "frame": 54,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "inward-path-4",
+            "kind": "custom-shape",
+            "position": {
+              "x": 718,
+              "y": 446
+            },
+            "baseRadius": 6,
+            "color": "#FF9787",
+            "secondaryColor": "#FF9787",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 46,
+                  "value": 0
+                },
+                {
+                  "frame": 56,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "inward-path-5",
+            "kind": "custom-shape",
+            "position": {
+              "x": 701,
+              "y": 467
+            },
+            "baseRadius": 6,
+            "color": "#FF9787",
+            "secondaryColor": "#FF9787",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 48,
+                  "value": 0
+                },
+                {
+                  "frame": 58,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "inward-path-6",
+            "kind": "custom-shape",
+            "position": {
+              "x": 684,
+              "y": 491
+            },
+            "baseRadius": 6,
+            "color": "#FF9787",
+            "secondaryColor": "#FF9787",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 50,
+                  "value": 0
+                },
+                {
+                  "frame": 60,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "inward-path-7",
+            "kind": "custom-shape",
+            "position": {
+              "x": 668,
+              "y": 517
+            },
+            "baseRadius": 6,
+            "color": "#FF9787",
+            "secondaryColor": "#FF9787",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 52,
+                  "value": 0
+                },
+                {
+                  "frame": 62,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "inward-path-8",
+            "kind": "custom-shape",
+            "position": {
+              "x": 650,
+              "y": 545
+            },
+            "baseRadius": 6,
+            "color": "#FF9787",
+            "secondaryColor": "#FF9787",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 54,
+                  "value": 0
+                },
+                {
+                  "frame": 64,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "inward-path-9",
+            "kind": "custom-shape",
+            "position": {
+              "x": 631,
+              "y": 575
+            },
+            "baseRadius": 6,
+            "color": "#FF9787",
+            "secondaryColor": "#FF9787",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 56,
+                  "value": 0
+                },
+                {
+                  "frame": 66,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "inward-path-10",
+            "kind": "custom-shape",
+            "position": {
+              "x": 610,
+              "y": 606
+            },
+            "baseRadius": 6,
+            "color": "#FF9787",
+            "secondaryColor": "#FF9787",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 58,
+                  "value": 0
+                },
+                {
+                  "frame": 68,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "inward-path-11",
+            "kind": "custom-shape",
+            "position": {
+              "x": 585,
+              "y": 637
+            },
+            "baseRadius": 6,
+            "color": "#FF9787",
+            "secondaryColor": "#FF9787",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 60,
+                  "value": 0
+                },
+                {
+                  "frame": 70,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "inward-path-12",
+            "kind": "custom-shape",
+            "position": {
+              "x": 562,
+              "y": 673
+            },
+            "baseRadius": 6,
+            "color": "#FF9787",
+            "secondaryColor": "#FF9787",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 62,
+                  "value": 0
+                },
+                {
+                  "frame": 72,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "inward-path-13",
+            "kind": "custom-shape",
+            "position": {
+              "x": 538,
+              "y": 711
+            },
+            "baseRadius": 6,
+            "color": "#FF9787",
+            "secondaryColor": "#FF9787",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 64,
+                  "value": 0
+                },
+                {
+                  "frame": 74,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "inward-path-14",
+            "kind": "custom-shape",
+            "position": {
+              "x": 511,
+              "y": 752
+            },
+            "baseRadius": 6,
+            "color": "#FF9787",
+            "secondaryColor": "#FF9787",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 66,
+                  "value": 0
+                },
+                {
+                  "frame": 76,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "inward-path-15",
+            "kind": "custom-shape",
+            "position": {
+              "x": 479,
+              "y": 795
+            },
+            "baseRadius": 6,
+            "color": "#FF9787",
+            "secondaryColor": "#FF9787",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 68,
+                  "value": 0
+                },
+                {
+                  "frame": 78,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "inward-path-16",
+            "kind": "custom-shape",
+            "position": {
+              "x": 440,
+              "y": 839
+            },
+            "baseRadius": 6,
+            "color": "#FF9787",
+            "secondaryColor": "#FF9787",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 70,
+                  "value": 0
+                },
+                {
+                  "frame": 80,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "inward-path-17",
+            "kind": "custom-shape",
+            "position": {
+              "x": 391,
+              "y": 884
+            },
+            "baseRadius": 6,
+            "color": "#FF9787",
+            "secondaryColor": "#FF9787",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 72,
+                  "value": 0
+                },
+                {
+                  "frame": 82,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "inward-path-18",
+            "kind": "custom-shape",
+            "position": {
+              "x": 331,
+              "y": 930
+            },
+            "baseRadius": 6,
+            "color": "#FF9787",
+            "secondaryColor": "#FF9787",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 74,
+                  "value": 0
+                },
+                {
+                  "frame": 84,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "inward-path-19",
+            "kind": "custom-shape",
+            "position": {
+              "x": 257,
+              "y": 975
+            },
+            "baseRadius": 6,
+            "color": "#FF9787",
+            "secondaryColor": "#FF9787",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 76,
+                  "value": 0
+                },
+                {
+                  "frame": 86,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "inward-path-20",
+            "kind": "custom-shape",
+            "position": {
+              "x": 166,
+              "y": 1020
+            },
+            "baseRadius": 6,
+            "color": "#FF9787",
+            "secondaryColor": "#FF9787",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 78,
+                  "value": 0
+                },
+                {
+                  "frame": 88,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "inward-body",
+            "kind": "comet",
+            "position": {
+              "x": 818,
+              "y": 390
+            },
+            "baseRadius": 26,
+            "color": "#ABCFF1",
+            "secondaryColor": "#F1C895",
+            "metadata": {
+              "tailAngleDeg": 4
+            },
+            "motionLayers": [
+              {
+                "presetId": "comet-tail-stream",
+                "slot": "primary",
+                "speed": 1.12,
+                "amplitude": 1
+              }
+            ],
+            "isHero": true,
+            "tracks": {
+              "position": [
+                {
+                  "frame": 32,
+                  "x": 818,
+                  "y": 390,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 49,
+                  "x": 760,
+                  "y": 412,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 66,
+                  "x": 718,
+                  "y": 446,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 82,
+                  "x": 684,
+                  "y": 491,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 99,
+                  "x": 650,
+                  "y": 545,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 116,
+                  "x": 610,
+                  "y": 606,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 128,
+                  "x": 562,
+                  "y": 673,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 140,
+                  "x": 511,
+                  "y": 752,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 151,
+                  "x": 440,
+                  "y": 839,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 163,
+                  "x": 331,
+                  "y": 930,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 175,
+                  "x": 166,
+                  "y": 1020,
+                  "easing": "linear"
+                }
+              ],
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 1
+                },
+                {
+                  "frame": 228,
+                  "value": 1
+                },
+                {
+                  "frame": 249,
+                  "value": 0,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          }
+        ],
+        "textCues": [
+          {
+            "id": "jupiter",
+            "text": "Sao Mộc",
+            "x": 481,
+            "y": 391,
+            "startFrame": 3,
+            "endFrame": 395,
+            "role": "scientific-label",
+            "fontSize": 38,
+            "color": "#FFF3DC",
+            "space": "screen",
+            "animation": "masked-reveal"
+          },
+          {
+            "id": "earth",
+            "text": "Trái Đất",
+            "x": 771,
+            "y": 1025,
+            "startFrame": 10,
+            "endFrame": 395,
+            "role": "scientific-label",
+            "fontSize": 38,
+            "color": "#FFF3DC",
+            "space": "screen",
+            "animation": "masked-reveal"
+          },
+          {
+            "id": "inward",
+            "text": "Cắt qua quỹ đạo",
+            "x": 540,
+            "y": 330,
+            "startFrame": 137,
+            "endFrame": 235,
+            "role": "educational-callout",
+            "fontSize": 52,
+            "color": "#FF9787",
+            "space": "screen",
+            "animation": "masked-reveal"
+          },
+          {
+            "id": "scale",
+            "text": "Không theo tỉ lệ thật",
+            "x": 540,
+            "y": 1285,
+            "startFrame": 0,
+            "endFrame": 395,
+            "role": "scale-disclaimer",
+            "fontSize": 32,
+            "color": "#9EB1C7",
+            "space": "screen",
+            "animation": "masked-reveal"
+          },
+          {
+            "id": "collision-condition",
+            "text": "Cùng chỗ, cùng lúc",
+            "role": "educational-callout",
+            "x": 530,
+            "y": 325,
+            "space": "screen",
+            "fontSize": 52,
+            "color": "#FFE2B3",
+            "startFrame": 306,
+            "endFrame": 395,
+            "animation": "masked-reveal"
+          }
+        ],
+        "claimIds": [
+          "CL-04"
+        ],
+        "cameraDirector": {
+          "preset": "slow-push-in",
+          "intent": "compare",
+          "fromZoom": 0.95,
+          "toZoom": 1.1,
+          "panX": -18,
+          "panY": -55,
+          "easing": "smoothstep"
+        },
+        "motionDirectionBeat": {
+          "shotId": "s05_inward",
+          "beatId": "b_s05_inward",
+          "primarySubject": "inward-body",
+          "primaryMotionPreset": "comet-tail-stream",
+          "secondaryMotionPresets": [
+            "nebula-drift",
+            "earth-axial-spin",
+            "cloud-band-drift"
+          ],
+          "cameraPreset": "slow-push-in",
+          "cameraIntent": "compare",
+          "transitionType": "match-position",
+          "tomHungAction": "Để trọn khung cho bản đồ quỹ đạo.",
+          "motionEventSfx": [
+            "discovery"
+          ]
+        },
+        "motionEvents": [
+          {
+            "id": "cross-orbit",
+            "type": "scientific-interaction",
+            "frame": 143,
+            "intensity": 0.3,
+            "motionCategory": "discovery",
+            "sfxAssetId": "cosmic-orbit-chime"
+          }
+        ],
+        "transition": {
+          "type": "match-position",
+          "overlapFrames": 6
+        },
+        "beats": [
+          {
+            "id": "cross",
+            "startFrame": 0,
+            "endFrame": 222,
+            "label": "Sao chổi đi vào vùng quỹ đạo Trái Đất"
+          },
+          {
+            "id": "separate",
+            "startFrame": 222,
+            "endFrame": 410,
+            "label": "Trái Đất ở một vị trí khác trên quỹ đạo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s06_payoff",
+      "chapterId": "ch02_routes",
+      "narrativePurpose": "Trả lời câu hỏi mở bằng cả hai kết quả có thể xảy ra.",
+      "padStartFrames": 0,
+      "padEndFrames": 0,
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "orbit",
+      "expression": "happy",
+      "camera": "push",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "dialogueText": "Sao Mộc bảo vệ Trái Đất bằng cách đưa một số sao chổi ra xa. Cũng chính lực hấp dẫn ấy có thể đưa những vật thể khác đến gần chúng ta hơn.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "editing": {
+        "leadInMs": 80,
+        "tailOutMs": 230,
+        "trimVoSilence": true
+      },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed"
+      },
+      "caption": [],
+      "events": [],
+      "motionScene": {
+        "sceneGroupId": "s06_payoff",
+        "compositionFamily": "cause-effect-transformation",
+        "colorMood": "discovery",
+        "objects": [
+          {
+            "id": "haze",
+            "kind": "nebula-flow",
+            "position": {
+              "x": 550,
+              "y": 775
+            },
+            "baseRadius": 550,
+            "opacity": 0.24,
+            "layerId": "nebula",
+            "color": "#4576AB",
+            "secondaryColor": "#263765",
+            "motionLayers": [
+              {
+                "presetId": "nebula-drift",
+                "slot": "environmental",
+                "speed": 0.56,
+                "amplitude": 1
+              }
+            ]
+          },
+          {
+            "id": "jupiter",
+            "kind": "venus",
+            "position": {
+              "x": 505,
+              "y": 730
+            },
+            "baseRadius": 137,
+            "color": "#CB9472",
+            "secondaryColor": "#EDD1A6",
+            "rotationDeg": -11,
+            "isHero": true,
+            "persistMotionPhase": true
+          },
+          {
+            "id": "jupiter-red-spot-rim",
+            "kind": "custom-shape",
+            "position": {
+              "x": 551.58,
+              "y": 776.58
+            },
+            "baseRadius": 34.25,
+            "color": "#BE634B",
+            "secondaryColor": "#BE634B",
+            "opacity": 0.94,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1.1
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 0.46
+                }
+              ]
+            }
+          },
+          {
+            "id": "jupiter-red-spot",
+            "kind": "custom-shape",
+            "position": {
+              "x": 552.95,
+              "y": 776.58
+            },
+            "baseRadius": 23.290000000000003,
+            "color": "#A74C42",
+            "secondaryColor": "#A74C42",
+            "opacity": 0.93,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1.1
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 0.48
+                }
+              ]
+            }
+          },
+          {
+            "id": "earth",
+            "kind": "earth",
+            "position": {
+              "x": 704,
+              "y": 1005
+            },
+            "baseRadius": 72,
+            "motionLayers": [
+              {
+                "presetId": "earth-axial-spin",
+                "slot": "primary",
+                "speed": 0.8,
+                "amplitude": 1
+              },
+              {
+                "presetId": "cloud-band-drift",
+                "slot": "secondary",
+                "speed": 0.7,
+                "amplitude": 1
+              }
+            ],
+            "persistMotionPhase": true
+          },
+          {
+            "id": "final-out-0",
+            "kind": "custom-shape",
+            "position": {
+              "x": 324,
+              "y": 444
+            },
+            "baseRadius": 6,
+            "color": "#72E6D0",
+            "secondaryColor": "#72E6D0",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 9,
+                  "value": 0
+                },
+                {
+                  "frame": 19,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "final-out-1",
+            "kind": "custom-shape",
+            "position": {
+              "x": 361,
+              "y": 442
+            },
+            "baseRadius": 6,
+            "color": "#72E6D0",
+            "secondaryColor": "#72E6D0",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 11,
+                  "value": 0
+                },
+                {
+                  "frame": 21,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "final-out-2",
+            "kind": "custom-shape",
+            "position": {
+              "x": 395,
+              "y": 441
+            },
+            "baseRadius": 6,
+            "color": "#72E6D0",
+            "secondaryColor": "#72E6D0",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 13,
+                  "value": 0
+                },
+                {
+                  "frame": 23,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "final-out-3",
+            "kind": "custom-shape",
+            "position": {
+              "x": 426,
+              "y": 442
+            },
+            "baseRadius": 6,
+            "color": "#72E6D0",
+            "secondaryColor": "#72E6D0",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 15,
+                  "value": 0
+                },
+                {
+                  "frame": 25,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "final-out-4",
+            "kind": "custom-shape",
+            "position": {
+              "x": 455,
+              "y": 444
+            },
+            "baseRadius": 6,
+            "color": "#72E6D0",
+            "secondaryColor": "#72E6D0",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 17,
+                  "value": 0
+                },
+                {
+                  "frame": 27,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "final-out-5",
+            "kind": "custom-shape",
+            "position": {
+              "x": 481,
+              "y": 447
+            },
+            "baseRadius": 6,
+            "color": "#72E6D0",
+            "secondaryColor": "#72E6D0",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 19,
+                  "value": 0
+                },
+                {
+                  "frame": 29,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "final-out-6",
+            "kind": "custom-shape",
+            "position": {
+              "x": 506,
+              "y": 452
+            },
+            "baseRadius": 6,
+            "color": "#72E6D0",
+            "secondaryColor": "#72E6D0",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 21,
+                  "value": 0
+                },
+                {
+                  "frame": 31,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "final-out-7",
+            "kind": "custom-shape",
+            "position": {
+              "x": 530,
+              "y": 457
+            },
+            "baseRadius": 6,
+            "color": "#72E6D0",
+            "secondaryColor": "#72E6D0",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 23,
+                  "value": 0
+                },
+                {
+                  "frame": 33,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "final-out-8",
+            "kind": "custom-shape",
+            "position": {
+              "x": 552,
+              "y": 463
+            },
+            "baseRadius": 6,
+            "color": "#72E6D0",
+            "secondaryColor": "#72E6D0",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 25,
+                  "value": 0
+                },
+                {
+                  "frame": 35,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "final-out-9",
+            "kind": "custom-shape",
+            "position": {
+              "x": 574,
+              "y": 470
+            },
+            "baseRadius": 6,
+            "color": "#72E6D0",
+            "secondaryColor": "#72E6D0",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 27,
+                  "value": 0
+                },
+                {
+                  "frame": 37,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "final-out-10",
+            "kind": "custom-shape",
+            "position": {
+              "x": 596,
+              "y": 477
+            },
+            "baseRadius": 6,
+            "color": "#72E6D0",
+            "secondaryColor": "#72E6D0",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 29,
+                  "value": 0
+                },
+                {
+                  "frame": 39,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "final-out-11",
+            "kind": "custom-shape",
+            "position": {
+              "x": 627,
+              "y": 488
+            },
+            "baseRadius": 6,
+            "color": "#72E6D0",
+            "secondaryColor": "#72E6D0",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 31,
+                  "value": 0
+                },
+                {
+                  "frame": 41,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "final-out-12",
+            "kind": "custom-shape",
+            "position": {
+              "x": 657,
+              "y": 501
+            },
+            "baseRadius": 6,
+            "color": "#72E6D0",
+            "secondaryColor": "#72E6D0",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 33,
+                  "value": 0
+                },
+                {
+                  "frame": 43,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "final-out-13",
+            "kind": "custom-shape",
+            "position": {
+              "x": 686,
+              "y": 514
+            },
+            "baseRadius": 6,
+            "color": "#72E6D0",
+            "secondaryColor": "#72E6D0",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 35,
+                  "value": 0
+                },
+                {
+                  "frame": 45,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "final-out-14",
+            "kind": "custom-shape",
+            "position": {
+              "x": 713,
+              "y": 528
+            },
+            "baseRadius": 6,
+            "color": "#72E6D0",
+            "secondaryColor": "#72E6D0",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 37,
+                  "value": 0
+                },
+                {
+                  "frame": 47,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "final-out-15",
+            "kind": "custom-shape",
+            "position": {
+              "x": 740,
+              "y": 542
+            },
+            "baseRadius": 6,
+            "color": "#72E6D0",
+            "secondaryColor": "#72E6D0",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 39,
+                  "value": 0
+                },
+                {
+                  "frame": 49,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "final-out-16",
+            "kind": "custom-shape",
+            "position": {
+              "x": 764,
+              "y": 558
+            },
+            "baseRadius": 6,
+            "color": "#72E6D0",
+            "secondaryColor": "#72E6D0",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 41,
+                  "value": 0
+                },
+                {
+                  "frame": 51,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "final-out-17",
+            "kind": "custom-shape",
+            "position": {
+              "x": 787,
+              "y": 574
+            },
+            "baseRadius": 6,
+            "color": "#72E6D0",
+            "secondaryColor": "#72E6D0",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 43,
+                  "value": 0
+                },
+                {
+                  "frame": 53,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "final-out-18",
+            "kind": "custom-shape",
+            "position": {
+              "x": 808,
+              "y": 591
+            },
+            "baseRadius": 6,
+            "color": "#72E6D0",
+            "secondaryColor": "#72E6D0",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 45,
+                  "value": 0
+                },
+                {
+                  "frame": 55,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "final-out-19",
+            "kind": "custom-shape",
+            "position": {
+              "x": 827,
+              "y": 609
+            },
+            "baseRadius": 6,
+            "color": "#72E6D0",
+            "secondaryColor": "#72E6D0",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 47,
+                  "value": 0
+                },
+                {
+                  "frame": 57,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "final-out-20",
+            "kind": "custom-shape",
+            "position": {
+              "x": 844,
+              "y": 628
+            },
+            "baseRadius": 6,
+            "color": "#72E6D0",
+            "secondaryColor": "#72E6D0",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 49,
+                  "value": 0
+                },
+                {
+                  "frame": 59,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "final-in-0",
+            "kind": "custom-shape",
+            "position": {
+              "x": 371,
+              "y": 538
+            },
+            "baseRadius": 6,
+            "color": "#FF9787",
+            "secondaryColor": "#FF9787",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 74,
+                  "value": 0
+                },
+                {
+                  "frame": 84,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "final-in-1",
+            "kind": "custom-shape",
+            "position": {
+              "x": 412,
+              "y": 523
+            },
+            "baseRadius": 6,
+            "color": "#FF9787",
+            "secondaryColor": "#FF9787",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 76,
+                  "value": 0
+                },
+                {
+                  "frame": 86,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "final-in-2",
+            "kind": "custom-shape",
+            "position": {
+              "x": 450,
+              "y": 516
+            },
+            "baseRadius": 6,
+            "color": "#FF9787",
+            "secondaryColor": "#FF9787",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 78,
+                  "value": 0
+                },
+                {
+                  "frame": 88,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "final-in-3",
+            "kind": "custom-shape",
+            "position": {
+              "x": 486,
+              "y": 514
+            },
+            "baseRadius": 6,
+            "color": "#FF9787",
+            "secondaryColor": "#FF9787",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 80,
+                  "value": 0
+                },
+                {
+                  "frame": 90,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "final-in-4",
+            "kind": "custom-shape",
+            "position": {
+              "x": 520,
+              "y": 518
+            },
+            "baseRadius": 6,
+            "color": "#FF9787",
+            "secondaryColor": "#FF9787",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 82,
+                  "value": 0
+                },
+                {
+                  "frame": 92,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "final-in-5",
+            "kind": "custom-shape",
+            "position": {
+              "x": 551,
+              "y": 527
+            },
+            "baseRadius": 6,
+            "color": "#FF9787",
+            "secondaryColor": "#FF9787",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 84,
+                  "value": 0
+                },
+                {
+                  "frame": 94,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "final-in-6",
+            "kind": "custom-shape",
+            "position": {
+              "x": 579,
+              "y": 540
+            },
+            "baseRadius": 6,
+            "color": "#FF9787",
+            "secondaryColor": "#FF9787",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 86,
+                  "value": 0
+                },
+                {
+                  "frame": 96,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "final-in-7",
+            "kind": "custom-shape",
+            "position": {
+              "x": 604,
+              "y": 557
+            },
+            "baseRadius": 6,
+            "color": "#FF9787",
+            "secondaryColor": "#FF9787",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 88,
+                  "value": 0
+                },
+                {
+                  "frame": 98,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "final-in-8",
+            "kind": "custom-shape",
+            "position": {
+              "x": 626,
+              "y": 576
+            },
+            "baseRadius": 6,
+            "color": "#FF9787",
+            "secondaryColor": "#FF9787",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 90,
+                  "value": 0
+                },
+                {
+                  "frame": 100,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "final-in-9",
+            "kind": "custom-shape",
+            "position": {
+              "x": 645,
+              "y": 598
+            },
+            "baseRadius": 6,
+            "color": "#FF9787",
+            "secondaryColor": "#FF9787",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 92,
+                  "value": 0
+                },
+                {
+                  "frame": 102,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "final-in-10",
+            "kind": "custom-shape",
+            "position": {
+              "x": 660,
+              "y": 621
+            },
+            "baseRadius": 6,
+            "color": "#FF9787",
+            "secondaryColor": "#FF9787",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 94,
+                  "value": 0
+                },
+                {
+                  "frame": 104,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "final-in-11",
+            "kind": "custom-shape",
+            "position": {
+              "x": 676,
+              "y": 650
+            },
+            "baseRadius": 6,
+            "color": "#FF9787",
+            "secondaryColor": "#FF9787",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 96,
+                  "value": 0
+                },
+                {
+                  "frame": 106,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "final-in-12",
+            "kind": "custom-shape",
+            "position": {
+              "x": 686,
+              "y": 680
+            },
+            "baseRadius": 6,
+            "color": "#FF9787",
+            "secondaryColor": "#FF9787",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 98,
+                  "value": 0
+                },
+                {
+                  "frame": 108,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "final-in-13",
+            "kind": "custom-shape",
+            "position": {
+              "x": 691,
+              "y": 709
+            },
+            "baseRadius": 6,
+            "color": "#FF9787",
+            "secondaryColor": "#FF9787",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 100,
+                  "value": 0
+                },
+                {
+                  "frame": 110,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "final-in-14",
+            "kind": "custom-shape",
+            "position": {
+              "x": 691,
+              "y": 739
+            },
+            "baseRadius": 6,
+            "color": "#FF9787",
+            "secondaryColor": "#FF9787",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 102,
+                  "value": 0
+                },
+                {
+                  "frame": 112,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "final-in-15",
+            "kind": "custom-shape",
+            "position": {
+              "x": 687,
+              "y": 769
+            },
+            "baseRadius": 6,
+            "color": "#FF9787",
+            "secondaryColor": "#FF9787",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 104,
+                  "value": 0
+                },
+                {
+                  "frame": 114,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "final-in-16",
+            "kind": "custom-shape",
+            "position": {
+              "x": 680,
+              "y": 798
+            },
+            "baseRadius": 6,
+            "color": "#FF9787",
+            "secondaryColor": "#FF9787",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 106,
+                  "value": 0
+                },
+                {
+                  "frame": 116,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "final-in-17",
+            "kind": "custom-shape",
+            "position": {
+              "x": 669,
+              "y": 828
+            },
+            "baseRadius": 6,
+            "color": "#FF9787",
+            "secondaryColor": "#FF9787",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 108,
+                  "value": 0
+                },
+                {
+                  "frame": 118,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "final-in-18",
+            "kind": "custom-shape",
+            "position": {
+              "x": 656,
+              "y": 859
+            },
+            "baseRadius": 6,
+            "color": "#FF9787",
+            "secondaryColor": "#FF9787",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 110,
+                  "value": 0
+                },
+                {
+                  "frame": 120,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "final-in-19",
+            "kind": "custom-shape",
+            "position": {
+              "x": 641,
+              "y": 889
+            },
+            "baseRadius": 6,
+            "color": "#FF9787",
+            "secondaryColor": "#FF9787",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 112,
+                  "value": 0
+                },
+                {
+                  "frame": 122,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "final-in-20",
+            "kind": "custom-shape",
+            "position": {
+              "x": 624,
+              "y": 919
+            },
+            "baseRadius": 6,
+            "color": "#FF9787",
+            "secondaryColor": "#FF9787",
+            "opacity": 0.95,
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 114,
+                  "value": 0
+                },
+                {
+                  "frame": 124,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "final-out-arrow",
+            "kind": "tangent-arrow",
+            "position": {
+              "x": 788,
+              "y": 568
+            },
+            "baseRadius": 100,
+            "color": "#72E6D0",
+            "metadata": {
+              "lengthPx": 74,
+              "angleDeg": 47
+            },
+            "opacity": 1,
+            "motionLayers": [
+              {
+                "presetId": "vector-flow-pulse",
+                "slot": "secondary",
+                "speed": 0.85,
+                "amplitude": 0.75
+              }
+            ],
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 68,
+                  "value": 0
+                },
+                {
+                  "frame": 83,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "final-in-arrow",
+            "kind": "tangent-arrow",
+            "position": {
+              "x": 663,
+              "y": 856
+            },
+            "baseRadius": 100,
+            "color": "#FF9787",
+            "metadata": {
+              "lengthPx": 69,
+              "angleDeg": 124
+            },
+            "opacity": 1,
+            "motionLayers": [
+              {
+                "presetId": "vector-flow-pulse",
+                "slot": "secondary",
+                "speed": 0.85,
+                "amplitude": 0.75
+              }
+            ],
+            "tracks": {
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0
+                },
+                {
+                  "frame": 136,
+                  "value": 0
+                },
+                {
+                  "frame": 151,
+                  "value": 1,
+                  "easing": "smoothstep"
+                }
+              ]
+            }
+          },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "position": {
+              "x": 240,
+              "y": 956
+            },
+            "baseRadius": 112,
+            "tomhungStates": [
+              {
+                "frame": 0,
+                "motion": "present",
+                "emotion": "explaining",
+                "facing": "three-quarter-right",
+                "lookAtObjectId": "jupiter"
+              },
+              {
+                "frame": 84,
+                "motion": "point-right",
+                "emotion": "explaining",
+                "facing": "three-quarter-right",
+                "gestureTargetPoint": {
+                  "x": 467,
+                  "y": 836
+                }
+              },
+              {
+                "frame": 172,
+                "motion": "brand-signature",
+                "emotion": "proud",
+                "facing": "front",
+                "brandSignatureVariant": "crown-bounce"
+              }
+            ],
+            "motionLayers": [
+              {
+                "presetId": "gentle-float",
+                "slot": "secondary",
+                "speed": 0.65,
+                "amplitude": 0.65
+              },
+              {
+                "presetId": "breathe-scale",
+                "slot": "secondary",
+                "speed": 0.75,
+                "amplitude": 0.42
+              }
+            ]
+          }
+        ],
+        "textCues": [
+          {
+            "id": "out",
+            "text": "Ra xa",
+            "x": 728,
+            "y": 411,
+            "startFrame": 66,
+            "endFrame": 270,
+            "role": "educational-callout",
+            "fontSize": 53,
+            "color": "#72E6D0",
+            "space": "screen",
+            "animation": "masked-reveal"
+          },
+          {
+            "id": "in",
+            "text": "Vào gần",
+            "x": 715,
+            "y": 777,
+            "startFrame": 140,
+            "endFrame": 270,
+            "role": "educational-callout",
+            "fontSize": 50,
+            "color": "#FF9787",
+            "space": "screen",
+            "animation": "masked-reveal"
+          },
+          {
+            "id": "close",
+            "text": "Hấp dẫn đổi đường bay",
+            "x": 510,
+            "y": 1181,
+            "startFrame": 153,
+            "endFrame": 270,
+            "role": "title",
+            "fontSize": 56,
+            "color": "#FFF3DC",
+            "space": "screen",
+            "animation": "characterless-kinetic-title"
+          },
+          {
+            "id": "scale",
+            "text": "Không theo tỉ lệ thật",
+            "x": 540,
+            "y": 1285,
+            "startFrame": 0,
+            "endFrame": 270,
+            "role": "scale-disclaimer",
+            "fontSize": 32,
+            "color": "#9EB1C7",
+            "space": "screen",
+            "animation": "masked-reveal"
+          }
+        ],
+        "claimIds": [
+          "CL-03",
+          "CL-04"
+        ],
+        "cameraDirector": {
+          "preset": "camera-settle",
+          "intent": "resolve",
+          "fromZoom": 1.12,
+          "toZoom": 0.98,
+          "panX": 0,
+          "panY": -25,
+          "easing": "smoothstep"
+        },
+        "motionDirectionBeat": {
+          "shotId": "s06_payoff",
+          "beatId": "b_s06_payoff",
+          "primarySubject": "jupiter",
+          "primaryMotionPreset": "vector-flow-pulse",
+          "secondaryMotionPresets": [
+            "nebula-drift",
+            "earth-axial-spin",
+            "cloud-band-drift"
+          ],
+          "cameraPreset": "camera-settle",
+          "cameraIntent": "resolve",
+          "transitionType": "none",
+          "tomHungAction": "TomHưng nhìn hai nhánh rồi kết bằng động tác vương miện nảy.",
+          "motionEventSfx": [
+            "discovery"
+          ]
+        },
+        "motionEvents": [
+          {
+            "id": "payoff",
+            "type": "measurement-reveal",
+            "frame": 144,
+            "intensity": 0.26,
+            "motionCategory": "discovery",
+            "sfxAssetId": "cosmic-scale-ping"
+          }
+        ]
+      }
+    }
+  ]
+}

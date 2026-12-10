@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-sao-moc-bao-ve-trai-dat-nhu-the-nao",
+  "title": "Sao Mộc bảo vệ Trái Đất như thế nào?",
+  "language": "vi",
+  "format": "youtube-shorts-9x16",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationSec": 46.13,
+  "hashtags": [
+    "#SaoMoc",
+    "#SaoChoi",
+    "#TraiDat",
+    "#KienThucVuTru",
+    "#Shorts"
+  ],
+  "description": "Năm 1994, các mảnh sao chổi Shoemaker–Levy 9 lao vào khí quyển Sao Mộc. TomHưng kể lại vụ va chạm và minh họa hai cách hấp dẫn của Sao Mộc làm đổi đường bay của sao chổi.\n\nMột số sao chổi có thể bị đẩy ra khỏi Hệ Mặt Trời. Số khác có thể đi vào vùng quỹ đạo Trái Đất. Hai đường bay giao nhau chỉ dẫn đến va chạm khi cả hai vật thể tới cùng điểm vào cùng lúc.\n\nNguồn tham khảo khoa học:\n- NASA Goddard / NSSDCA — Shoemaker-Levy 9 Collision with Jupiter: The Comet: https://nssdc.gsfc.nasa.gov/planetary/comet_body.html\n- NASA Science — The Lasting Impacts of Comet Shoemaker-Levy 9: https://science.nasa.gov/science-research/planetary-science/the-lasting-impacts-comet-shoemaker-levy-9/\n- Horner, Jones và Chambers · International Journal of Astrobiology — Jupiter – friend or foe? III: The Oort cloud comets: https://articles.adsabs.harvard.edu/pdf/2010IJAsB...9....1H\n- Horner và Jones · International Journal of Astrobiology — Jupiter – friend or foe? II: The Centaurs: https://arxiv.org/abs/0903.3305\n- Jones và Horner · Astronomy & Geophysics — Jupiter: friend or foe? An answer: https://academic.oup.com/astrogeo/article/51/6/6.16/216768\n- NASA Science — Jupiter Facts: https://science.nasa.gov/jupiter/jupiter-facts/\n\n#SaoMoc #SaoChoi #TraiDat #KienThucVuTru #Shorts",
+  "sources": [
+    {
+      "id": "SRC-NASA-NSSDCA",
+      "publisher": "NASA Goddard / NSSDCA",
+      "title": "Shoemaker-Levy 9 Collision with Jupiter: The Comet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/comet_body.html"
+    },
+    {
+      "id": "SRC-NASA-IMPACTS",
+      "publisher": "NASA Science",
+      "title": "The Lasting Impacts of Comet Shoemaker-Levy 9",
+      "url": "https://science.nasa.gov/science-research/planetary-science/the-lasting-impacts-comet-shoemaker-levy-9/"
+    },
+    {
+      "id": "SRC-OORT",
+      "publisher": "Horner, Jones và Chambers · International Journal of Astrobiology",
+      "title": "Jupiter – friend or foe? III: The Oort cloud comets",
+      "url": "https://articles.adsabs.harvard.edu/pdf/2010IJAsB...9....1H"
+    },
+    {
+      "id": "SRC-CENTAURS",
+      "publisher": "Horner và Jones · International Journal of Astrobiology",
+      "title": "Jupiter – friend or foe? II: The Centaurs",
+      "url": "https://arxiv.org/abs/0903.3305"
+    },
+    {
+      "id": "SRC-ORBITS",
+      "publisher": "Jones và Horner · Astronomy & Geophysics",
+      "title": "Jupiter: friend or foe? An answer",
+      "url": "https://academic.oup.com/astrogeo/article/51/6/6.16/216768"
+    },
+    {
+      "id": "SRC-NASA-JUPITER",
+      "publisher": "NASA Science",
+      "title": "Jupiter Facts",
+      "url": "https://science.nasa.gov/jupiter/jupiter-facts/"
+    }
+  ],
+  "creditsAndLicenses": {
+    "stylePack": {
+      "id": "cosmic-motion-v1",
+      "license": "ORIGINAL-INTERNAL",
+      "source": "animation-studio-original:phase10b"
+    },
+    "voice": [
+      "narrator-vi-explainer"
+    ],
+    "audioAssets": [
+      {
+        "id": "deep-space-bed",
+        "license": "ORIGINAL-INTERNAL",
+        "origin": "scripts/audio/make_cosmic_assets.py"
+      },
+      {
+        "id": "cosmic-curiosity-bed",
+        "license": "ORIGINAL-INTERNAL",
+        "origin": "scripts/audio/make_cosmic_assets.py"
+      }
+    ]
+  },
+  "files": {
+    "subtitlesSrt": "projects/cosmic-sao-moc-bao-ve-trai-dat-nhu-the-nao/publish-package/subtitles.srt",
+    "descriptionTxt": "projects/cosmic-sao-moc-bao-ve-trai-dat-nhu-the-nao/publish-package/description.txt",
+    "creditsMd": "projects/cosmic-sao-moc-bao-ve-trai-dat-nhu-the-nao/publish-package/credits-and-licenses.md",
+    "sourceCreditsMd": "projects/cosmic-sao-moc-bao-ve-trai-dat-nhu-the-nao/publish-package/source-credits.md",
+    "titlesJson": "projects/cosmic-sao-moc-bao-ve-trai-dat-nhu-the-nao/publish-package/titles.json",
+    "hashtagsTxt": "projects/cosmic-sao-moc-bao-ve-trai-dat-nhu-the-nao/publish-package/hashtags.txt",
+    "productionReportJson": "projects/cosmic-sao-moc-bao-ve-trai-dat-nhu-the-nao/publish-package/production-report.json",
+    "thumbnailWebp": "projects/cosmic-sao-moc-bao-ve-trai-dat-nhu-the-nao/publish-package/thumbnail-9x16.webp",
+    "masterVideo": null
+  },
+  "autoUpload": false,
+  "humanApprovalStatus": "pending",
+  "masterRenderApproved": false
+}
