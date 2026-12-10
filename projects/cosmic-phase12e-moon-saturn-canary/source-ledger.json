@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-phase12e-moon-saturn-canary",
+  "verifiedAt": "2026-12-10",
+  "sources": [
+    {
+      "id": "SRC-NASA-MOON-FACTS",
+      "publisher": "NASA Science",
+      "title": "Moon: Facts",
+      "url": "https://science.nasa.gov/moon/facts/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Chu kỳ tự quay và chu kỳ quỹ đạo của Mặt Trăng trùng khớp (~27,3 ngày, đồng bộ 1:1)."
+      ]
+    },
+    {
+      "id": "SRC-NASA-SATURN-FACTS",
+      "publisher": "NASA Science",
+      "title": "Saturn: Facts",
+      "url": "https://science.nasa.gov/saturn/facts/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Mật độ trung bình của Sao Thổ khoảng 0,687 g/cm³, nhỏ hơn nước lỏng (~1,00 g/cm³)."
+      ]
+    },
+    {
+      "id": "SRC-NASA-EARTH-FACTS",
+      "publisher": "NASA Science",
+      "title": "Earth: Facts",
+      "url": "https://science.nasa.gov/earth/facts/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Mật độ trung bình của Trái Đất khoảng 5,51 g/cm³."
+      ]
+    }
+  ]
+}

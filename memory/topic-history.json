@@ -72,6 +72,22 @@
       "angle": "Khối lượng ~95x nhưng thể tích ~763x, cấu tạo hyđrô/heli cho mật độ ~0,687 g/cm³ (mô hình so sánh lý thuyết)",
       "status": "awaiting-approval",
       "createdAt": "2026-12-10T19:30:00Z"
+    },
+    {
+      "projectId": "cosmic-phase12e-universe-recovery",
+      "topic": "Nếu vũ trụ 13,8 tỷ năm tuổi, sao vùng quan sát được lại rộng tới 93 tỷ năm ánh sáng?",
+      "normalizedTopic": "nếu vũ trụ 13 8 tỷ năm tuổi sao vùng quan sát được lại rộng tới 93 tỷ năm ánh sáng",
+      "angle": "Phase 12E creative recovery trong kiến trúc declarative cosmic-motion-1.5.0: horizon-sphere, beamStyle ray, nền không gian tối độ tương phản cao",
+      "status": "awaiting-approval",
+      "createdAt": "2026-12-11T03:00:00Z"
+    },
+    {
+      "projectId": "cosmic-phase12e-moon-saturn-canary",
+      "topic": "Tích hợp kiểm chứng Mặt Trăng khóa thủy triều & Sao Thổ nhẹ hơn nước",
+      "normalizedTopic": "tích hợp kiểm chứng mặt trăng khóa thủy triều và sao thổ nhẹ hơn nước",
+      "angle": "Canary xác minh KI-01 bar chart mật độ, KI-02 góc quay & near/far markers Mặt Trăng, viewport clamp clock-dial và rhythmicAudio -14 LUFS",
+      "status": "awaiting-approval",
+      "createdAt": "2026-12-11T03:15:00Z"
     }
   ]
 }

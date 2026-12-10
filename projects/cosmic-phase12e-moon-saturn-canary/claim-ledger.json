@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-phase12e-moon-saturn-canary",
+  "claims": [
+    {
+      "id": "CL-CAN-MOON-01",
+      "statement": "Nếu Mặt Trăng không tự quay quanh trục, mặt khuất sẽ quay về phía Trái Đất sau nửa vòng quỹ đạo.",
+      "category": "thought-experiment-premise",
+      "sourceIds": ["SRC-NASA-MOON-FACTS"],
+      "sourceUrls": ["https://science.nasa.gov/moon/facts/"],
+      "applicabilityConditions": "Mô hình hình học so sánh đối chứng.",
+      "confidence": "high",
+      "shotIds": ["s01_moon_nonrot"]
+    },
+    {
+      "id": "CL-CAN-MOON-02",
+      "statement": "Khóa thủy triều 1:1 với chu kỳ khoảng 27,3 ngày giúp Mặt Trăng tự quay 1 vòng mỗi quỹ đạo và luôn hướng mặt gần về Trái Đất.",
+      "category": "scientific-fact",
+      "sourceIds": ["SRC-NASA-MOON-FACTS"],
+      "sourceUrls": ["https://science.nasa.gov/moon/facts/"],
+      "applicabilityConditions": "Chu kỳ theo hệ quy chiếu sao.",
+      "confidence": "high",
+      "shotIds": ["s02_moon_locked"]
+    },
+    {
+      "id": "CL-CAN-SAT-01",
+      "statement": "Mật độ trung bình Sao Thổ khoảng 0,687 g/cm³, thấp hơn nước lỏng (~1,00 g/cm³ ở điều kiện chuẩn) và thấp hơn nhiều so với Trái Đất (~5,51 g/cm³).",
+      "category": "scientific-fact",
+      "sourceIds": ["SRC-NASA-SATURN-FACTS", "SRC-NASA-EARTH-FACTS"],
+      "sourceUrls": [
+        "https://science.nasa.gov/saturn/facts/",
+        "https://science.nasa.gov/earth/facts/"
+      ],
+      "applicabilityConditions": "Giá trị mật độ khối trung bình toàn hành tinh.",
+      "confidence": "high",
+      "shotIds": ["s03_saturn_bars"]
+    },
+    {
+      "id": "CL-CAN-SAT-02",
+      "statement": "Hình ảnh Sao Thổ nổi trên nước chỉ là mô hình so sánh mật độ lý thuyết, không phải thí nghiệm vật lý có thể thực hiện.",
+      "category": "simplified-model",
+      "sourceIds": ["SRC-NASA-SATURN-FACTS"],
+      "sourceUrls": ["https://science.nasa.gov/saturn/facts/"],
+      "applicabilityConditions": "Diễn giải lý thuyết cho hành tinh khí khổng lồ.",
+      "confidence": "high",
+      "shotIds": ["s04_saturn_conceptual"]
+    }
+  ]
+}

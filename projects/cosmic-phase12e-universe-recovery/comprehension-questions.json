@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0",
+  "briefId": "cosmic-phase12e-universe-recovery",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Vũ trụ khoảng bao nhiêu tỷ năm tuổi theo mô hình chuẩn?",
+      "expectedAnswer": "Khoảng 13,8 tỷ năm tuổi.",
+      "requiredChannels": ["narration", "visual"],
+      "evidenceShotId": "s01_hook"
+    },
+    {
+      "id": "q2",
+      "question": "Ánh sáng từ Mặt Trời đến Trái Đất mất khoảng bao lâu?",
+      "expectedAnswer": "Khoảng 8 phút 20 giây.",
+      "requiredChannels": ["narration", "visual"],
+      "evidenceShotId": "s02_sunlight"
+    },
+    {
+      "id": "q3",
+      "question": "Đường kính vùng vũ trụ quan sát được hiện nay rộng khoảng bao nhiêu?",
+      "expectedAnswer": "Khoảng 93 tỷ năm ánh sáng.",
+      "requiredChannels": ["narration", "visual"],
+      "evidenceShotId": "s03_payoff"
+    }
+  ]
+}

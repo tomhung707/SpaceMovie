@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-phase12e-universe-recovery",
+  "claims": [
+    {
+      "id": "CL-01",
+      "statement": "Vũ trụ khoảng 13,8 tỷ năm tuổi.",
+      "category": "scientific-fact",
+      "sourceIds": ["SRC-BAUMANN"],
+      "sourceUrls": ["https://assets.cambridge.org/97811088/38078/excerpt/9781108838078_excerpt.pdf#page=2"],
+      "applicabilityConditions": "Tuổi trong mô hình vũ trụ học chuẩn.",
+      "confidence": "high",
+      "shotIds": ["s01_hook"]
+    },
+    {
+      "id": "CL-02",
+      "statement": "Ánh sáng mất khoảng 8 phút 20 giây (08:20) từ Mặt Trời tới Trái Đất.",
+      "category": "scientific-fact",
+      "sourceIds": ["SRC-VOYAGER"],
+      "sourceUrls": ["https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/"],
+      "applicabilityConditions": "Khoảng cách trung bình Mặt Trời – Trái Đất.",
+      "confidence": "high",
+      "shotIds": ["s02_sunlight"]
+    },
+    {
+      "id": "CL-03",
+      "statement": "Một năm ánh sáng là quãng đường ánh sáng truyền trong chân không trong một năm.",
+      "category": "scientific-fact",
+      "sourceIds": ["SRC-MILKY-WAY"],
+      "sourceUrls": ["https://science.nasa.gov/universe/stories/quick-reads/how-big-is-our-galaxy-the-milky-way/"],
+      "applicabilityConditions": "Đơn vị đo khoảng cách.",
+      "confidence": "high",
+      "shotIds": ["s02_sunlight"]
+    },
+    {
+      "id": "CL-07",
+      "statement": "Vũ trụ quan sát được có đường kính khoảng 93 tỷ năm ánh sáng; kích thước toàn bộ vũ trụ vẫn chưa xác định.",
+      "category": "scientific-fact",
+      "sourceIds": ["SRC-BAUMANN", "SRC-NASA-SPACE"],
+      "sourceUrls": [
+        "https://assets.cambridge.org/97811088/38078/excerpt/9781108838078_excerpt.pdf#page=2",
+        "https://www.nasa.gov/science-research/astrophysics/how-big-is-space-we-asked-a-nasa-expert-episode-61/"
+      ],
+      "applicabilityConditions": "Bề ngang vùng quan sát từ Trái Đất hôm nay.",
+      "confidence": "high",
+      "shotIds": ["s01_hook", "s03_payoff"]
+    }
+  ]
+}

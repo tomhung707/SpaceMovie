@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "1.0",
+  "briefId": "cosmic-phase12e-moon-saturn-canary",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Sự khác biệt chính giữa Mặt Trăng không tự quay và khóa thủy triều 1:1 là gì?",
+      "expectedAnswer": "Không tự quay khiến mặt xa lộ ra mỗi vòng quỹ đạo, còn khóa thủy triều 1:1 tự quay cùng chiều để giữ mặt gần hướng về Trái Đất.",
+      "evidenceShotId": "s02_moon_locked"
+    },
+    {
+      "id": "q2",
+      "question": "Trên biểu đồ mật độ, cột của Sao Thổ, nước và Trái Đất lần lượt mang giá trị nào?",
+      "expectedAnswer": "Sao Thổ 0,687 g/cm³, nước 1,00 g/cm³ và Trái Đất 5,51 g/cm³.",
+      "evidenceShotId": "s03_saturn_bars"
+    }
+  ]
+}

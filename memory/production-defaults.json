@@ -19,12 +19,13 @@
   "narratorVoiceId": "narrator-vi-explainer",
   "hostVoiceId": "voice-tomhung",
   "ttsNote": "Local VieNeu-TTS V3 Turbo candidate preset in .venv-audio; pending formal user voice lock.",
-  "runtimeVersion": "cosmic-motion-1.4.0",
+  "runtimeVersion": "cosmic-motion-1.5.0",
   "defaultMode": "quality",
   "rhythmicAudioDefault": {
     "masteringPreset": "shorts-14lufs",
-    "underscoreAmbienceGain": 0.025,
-    "underscoreScoreGain": 0.055
+    "minVoHeadroomDb": 14,
+    "underscoreAmbienceGain": 0.016,
+    "underscoreScoreGain": 0.038
   },
   "renderRecommendations": {
     "previewScale": 0.5,

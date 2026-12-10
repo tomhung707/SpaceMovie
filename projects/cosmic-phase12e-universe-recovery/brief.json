@@ -1,0 +1,394 @@
+{
+  "schemaVersion": "2.0",
+  "id": "cosmic-phase12e-universe-recovery",
+  "title": "Khôi phục chất lượng sáng tạo Vũ trụ (Phase 12E Declarative C)",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "seed": 42,
+  "style": "cosmic-motion-v1",
+  "timingSource": "aligned-vo",
+  "visibilityPolicy": {
+    "showSourceAttribution": false,
+    "showTechnicalAnnotations": false,
+    "showDebugOverlay": false,
+    "showSubtitles": true,
+    "showScientificLabels": true,
+    "showEducationalCallouts": true,
+    "showScaleDisclaimerWhenRequired": false
+  },
+  "caption": {
+    "fontFamily": "Segoe UI, Arial, sans-serif",
+    "fontSize": 54,
+    "color": "#FFF4DB",
+    "highlight": "#FFD42A",
+    "outline": "#061821",
+    "outlineWidth": 8
+  },
+  "rhythmicAudio": {
+    "masteringPreset": "shorts-14lufs",
+    "maxSfxGainDb": -24,
+    "minVoHeadroomDb": 16,
+    "breathPockets": [
+      { "id": "pocket-s03", "beforeShotId": "s03_payoff", "durationMs": 620, "depthDb": -24, "attackMs": 120, "releaseMs": 280 }
+    ],
+    "semanticCues": [
+      { "id": "j-cut-s02", "shotId": "s02_sunlight", "assetId": "cosmic-whoosh", "offsetMs": -220, "durationMs": 360, "gainDb": -27, "edit": "J-cut" },
+      { "id": "l-cut-s03", "shotId": "s03_payoff", "assetId": "cosmic-orbit-chime", "offsetMs": 140, "durationMs": 420, "gainDb": -26, "edit": "L-cut" }
+    ]
+  },
+  "shots": [
+    {
+      "id": "s01_hook",
+      "chapterId": "ch01_scale",
+      "narrativePurpose": "Đặt nghịch lý tuổi 13,8 tỷ năm vs đường kính quan sát 93 tỷ năm ánh sáng trên nền Trái Đất cận cảnh tối tương phản cao.",
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "pulse-callout",
+      "expression": "focused",
+      "dialogueText": "Vũ trụ mới mười ba phẩy tám tỷ năm tuổi. Sao phần ta thấy lại rộng tới chín mươi ba tỷ năm ánh sáng?",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "audioCues": { "ambience": "deep-space-bed", "scoreMood": "cosmic-curiosity-bed" },
+      "camera": "pull",
+      "transitionIn": { "type": "cut", "overlapFrames": 0 },
+      "editing": { "leadInMs": 70, "tailOutMs": 140, "trimVoSilence": true },
+      "motionScene": {
+        "sceneGroupId": "universe-recovery",
+        "recipeId": "scientific-scale-journey",
+        "compositionFamily": "character-led-opening",
+        "colorMood": "mystery",
+        "theme": {
+          "backgroundTop": "#050A13",
+          "backgroundBottom": "#12283A",
+          "nebulaTint": "#12283A",
+          "primary": "#6DE3F1",
+          "accent": "#FFD42A",
+          "ink": "#FFF4DB",
+          "muted": "#AED3DB",
+          "edgeShadeOpacity": 0.85,
+          "nebulaOpacity": 0.22
+        },
+        "claimIds": ["CL-01", "CL-07"],
+        "cameraDirector": {
+          "preset": "pullback-reveal",
+          "directorMode": "controlled-overshoot-settle",
+          "settleOvershoot": 0.06,
+          "intent": "establish",
+          "targetObjectId": "hook-earth-bleed",
+          "fromZoom": 1.18,
+          "toZoom": 0.94,
+          "panX": -60,
+          "panY": -36,
+          "easing": "smoothstep"
+        },
+        "objects": [
+          {
+            "id": "hook-horizon-halo",
+            "kind": "orbit-ring",
+            "variant": "horizon-sphere",
+            "layerId": "world",
+            "position": { "x": 790, "y": 1240 },
+            "baseRadius": 450,
+            "color": "#6DE3F1",
+            "opacity": 0.55,
+            "motionLayers": [
+              { "presetId": "glow-breathing", "slot": "lighting", "enabled": true, "weight": 0.8, "speed": 1.1, "amplitude": 1 }
+            ]
+          },
+          {
+            "id": "hook-earth-bleed",
+            "kind": "earth",
+            "layerId": "world",
+            "position": { "x": 790, "y": 1240 },
+            "baseRadius": 390,
+            "isHero": true,
+            "motionLayers": [
+              { "presetId": "earth-axial-spin", "slot": "primary", "enabled": true, "weight": 1, "speed": 1.3, "amplitude": 1 },
+              { "presetId": "cloud-band-drift", "slot": "environmental", "enabled": true, "weight": 0.9, "speed": 1.2, "amplitude": 1 }
+            ]
+          },
+          {
+            "id": "tomhung-rec-01",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "foreground",
+            "position": { "x": 245, "y": 1060 },
+            "baseRadius": 128,
+            "motionLayers": [
+              { "presetId": "gentle-float", "slot": "secondary", "enabled": true, "weight": 0.65, "speed": 1, "amplitude": 0.8 }
+            ],
+            "tomhungStates": [
+              { "frame": 0, "facing": "three-quarter-right", "emotion": "curious", "motion": "enter", "safeMarginPx": 96, "lookAtObjectId": "hook-earth-bleed" },
+              { "frame": 34, "facing": "three-quarter-right", "emotion": "surprised", "motion": "surprise", "safeMarginPx": 96, "lookAtObjectId": "hook-horizon-halo" },
+              { "frame": 86, "facing": "three-quarter-right", "emotion": "explaining", "motion": "point-right", "safeMarginPx": 96, "gestureTargetObjectId": "hook-horizon-halo" }
+            ]
+          }
+        ],
+        "textCues": [
+          {
+            "id": "rec-s01-age",
+            "role": "data-value",
+            "layoutPreset": "editorial-metric",
+            "eyebrow": "TUỔI VŨ TRỤ",
+            "text": "13,8",
+            "unitText": "TỶ NĂM TUỔI",
+            "nonOverlappingGroup": "hero-headline",
+            "color": "#FFF4DB",
+            "accentColor": "#FFD42A",
+            "x": 96,
+            "y": 245,
+            "align": "start",
+            "fontSize": 110,
+            "startFrame": 0,
+            "endFrame": 60,
+            "exitDurationFrames": 4,
+            "animation": "masked-reveal",
+            "claimIds": ["CL-01"]
+          },
+          {
+            "id": "rec-s01-horizon",
+            "role": "data-value",
+            "layoutPreset": "editorial-metric",
+            "eyebrow": "VÙNG TA QUAN SÁT",
+            "text": "93",
+            "unitText": "TỶ NĂM ÁNH SÁNG?",
+            "nonOverlappingGroup": "hero-headline",
+            "color": "#FFD42A",
+            "accentColor": "#6DE3F1",
+            "x": 96,
+            "y": 245,
+            "align": "start",
+            "fontSize": 110,
+            "startFrame": 63,
+            "endFrame": 162,
+            "exitDurationFrames": 4,
+            "animation": "masked-reveal",
+            "claimIds": ["CL-07"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s02_sunlight",
+      "chapterId": "ch01_scale",
+      "narrativePurpose": "Minh họa tia sáng thẳng từ Mặt Trời đến Trái Đất trong 8 phút 20 giây với TomHưng bay dẫn hướng dọc tia sáng.",
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "pulse-callout",
+      "expression": "focused",
+      "dialogueText": "Thử bắt đầu từ Trái Đất. Ánh sáng Mặt Trời mất khoảng tám phút hai mươi giây để tới đây. Quãng đường ánh sáng đi trong một năm gọi là một năm ánh sáng.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "audioCues": { "ambience": "deep-space-bed", "scoreMood": "cosmic-curiosity-bed" },
+      "camera": "pan-right",
+      "transitionIn": { "type": "camera-zoom", "overlapFrames": 10 },
+      "editing": { "leadInMs": 70, "tailOutMs": 140, "trimVoSilence": true },
+      "motionScene": {
+        "sceneGroupId": "universe-recovery",
+        "recipeId": "light-travel-comparison",
+        "compositionFamily": "journey-follow-path",
+        "colorMood": "light",
+        "theme": {
+          "backgroundTop": "#050A13",
+          "backgroundBottom": "#12283A",
+          "nebulaTint": "#12283A",
+          "primary": "#6DE3F1",
+          "accent": "#FFD42A",
+          "ink": "#FFF4DB",
+          "muted": "#AED3DB",
+          "edgeShadeOpacity": 0.85,
+          "nebulaOpacity": 0.22
+        },
+        "claimIds": ["CL-02", "CL-03"],
+        "transition": { "type": "camera-zoom", "overlapFrames": 10 },
+        "cameraDirector": {
+          "preset": "slow-push-in",
+          "directorMode": "dolly-in",
+          "intent": "follow",
+          "targetObjectId": "tomhung-rec-02",
+          "fromZoom": 0.94,
+          "toZoom": 1.06,
+          "easing": "ease-in-out"
+        },
+        "objects": [
+          {
+            "id": "sun-rec-02",
+            "kind": "sun",
+            "layerId": "world",
+            "position": { "x": 225, "y": 870 },
+            "baseRadius": 118,
+            "isHero": true,
+            "motionLayers": [
+              { "presetId": "solar-corona-pulse", "slot": "lighting", "enabled": true, "weight": 0.9, "speed": 1.1, "amplitude": 1 }
+            ]
+          },
+          {
+            "id": "sunbeam-rec-02",
+            "kind": "photon-stream",
+            "layerId": "world",
+            "position": { "x": 315, "y": 870 },
+            "baseRadius": 240,
+            "targetObjectId": "earth-rec-02",
+            "color": "#FFD42A",
+            "metadata": { "beamStyle": "ray" }
+          },
+          {
+            "id": "earth-rec-02",
+            "kind": "earth",
+            "layerId": "world",
+            "position": { "x": 850, "y": 870 },
+            "baseRadius": 96,
+            "isHero": true,
+            "motionLayers": [
+              { "presetId": "earth-axial-spin", "slot": "primary", "enabled": true, "weight": 1, "speed": 1.2, "amplitude": 1 }
+            ]
+          },
+          {
+            "id": "tomhung-rec-02",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "foreground",
+            "position": { "x": 540, "y": 1030 },
+            "baseRadius": 112,
+            "tomhungStates": [
+              { "frame": 0, "facing": "three-quarter-right", "emotion": "curious", "motion": "follow-object", "safeMarginPx": 96, "lookAtObjectId": "earth-rec-02", "gestureTargetObjectId": "earth-rec-02" }
+            ]
+          }
+        ],
+        "textCues": [
+          {
+            "id": "rec-s02-clock",
+            "role": "data-value",
+            "layoutPreset": "editorial-metric",
+            "eyebrow": "MẶT TRỜI ĐẾN TRÁI ĐẤT",
+            "text": "08:20",
+            "unitText": "PHÚT",
+            "nonOverlappingGroup": "hero-headline",
+            "color": "#FFD42A",
+            "accentColor": "#FFF4DB",
+            "x": 96,
+            "y": 245,
+            "align": "start",
+            "fontSize": 108,
+            "startFrame": 10,
+            "endFrame": 244,
+            "exitDurationFrames": 5,
+            "animation": "metric-counter",
+            "metric": { "from": 0, "to": 500, "format": "clock-mmss", "decimals": 0 },
+            "claimIds": ["CL-02"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s03_payoff",
+      "chapterId": "ch01_scale",
+      "narrativePurpose": "Khôi phục quả cầu kính vũ trụ quan sát được 93 tỷ năm ánh sáng với TomHưng ăn mừng ở tiền cảnh.",
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "pulse-callout",
+      "expression": "focused",
+      "dialogueText": "Con số chín mươi ba tỷ năm ánh sáng là bề ngang của vùng ta quan sát được hôm nay. Còn toàn bộ vũ trụ lớn đến đâu, chúng ta vẫn chưa biết.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "audioCues": { "ambience": "deep-space-bed", "scoreMood": "cosmic-curiosity-bed" },
+      "camera": "pull",
+      "transitionIn": { "type": "camera-zoom", "overlapFrames": 12 },
+      "editing": { "leadInMs": 70, "tailOutMs": 180, "trimVoSilence": true },
+      "motionScene": {
+        "sceneGroupId": "universe-recovery",
+        "recipeId": "scientific-scale-journey",
+        "compositionFamily": "extreme-scale-comparison",
+        "colorMood": "discovery",
+        "theme": {
+          "backgroundTop": "#050A13",
+          "backgroundBottom": "#12283A",
+          "nebulaTint": "#12283A",
+          "primary": "#6DE3F1",
+          "accent": "#FFD42A",
+          "ink": "#FFF4DB",
+          "muted": "#AED3DB",
+          "edgeShadeOpacity": 0.85,
+          "nebulaOpacity": 0.22
+        },
+        "claimIds": ["CL-07"],
+        "transition": { "type": "camera-zoom", "overlapFrames": 12 },
+        "cameraDirector": {
+          "preset": "pullback-reveal",
+          "directorMode": "controlled-overshoot-settle",
+          "settleOvershoot": 0.06,
+          "intent": "resolve",
+          "targetObjectId": "horizon-glass-rec",
+          "fromZoom": 1.14,
+          "toZoom": 0.96,
+          "easing": "smoothstep"
+        },
+        "objects": [
+          {
+            "id": "horizon-clusters-rec",
+            "kind": "star-cluster",
+            "layerId": "world",
+            "position": { "x": 540, "y": 900 },
+            "baseRadius": 310,
+            "opacity": 0.9
+          },
+          {
+            "id": "horizon-glass-rec",
+            "kind": "orbit-ring",
+            "variant": "horizon-sphere",
+            "layerId": "world",
+            "position": { "x": 540, "y": 900 },
+            "baseRadius": 375,
+            "color": "#6DE3F1",
+            "isHero": true,
+            "motionLayers": [
+              { "presetId": "glow-breathing", "slot": "lighting", "enabled": true, "weight": 0.9, "speed": 1.1, "amplitude": 1 }
+            ]
+          },
+          {
+            "id": "horizon-earth-core",
+            "kind": "earth",
+            "layerId": "world",
+            "position": { "x": 540, "y": 900 },
+            "baseRadius": 22,
+            "motionLayers": [
+              { "presetId": "earth-axial-spin", "slot": "primary", "enabled": true, "weight": 1, "speed": 1.2, "amplitude": 1 }
+            ]
+          },
+          {
+            "id": "tomhung-rec-03",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "foreground",
+            "position": { "x": 815, "y": 1150 },
+            "baseRadius": 118,
+            "tomhungStates": [
+              { "frame": 0, "facing": "three-quarter-left", "emotion": "proud", "motion": "celebrate", "safeMarginPx": 96, "lookAtObjectId": "horizon-glass-rec" },
+              { "frame": 110, "facing": "front", "emotion": "excited", "motion": "brand-signature", "brandSignatureVariant": "crown-bounce", "safeMarginPx": 96 }
+            ]
+          }
+        ],
+        "textCues": [
+          {
+            "id": "rec-s03-horizon",
+            "role": "data-value",
+            "layoutPreset": "editorial-metric",
+            "eyebrow": "BỀ NGANG VÙNG QUAN SÁT",
+            "text": "93",
+            "unitText": "TỶ NĂM ÁNH SÁNG",
+            "nonOverlappingGroup": "hero-headline",
+            "color": "#FFD42A",
+            "accentColor": "#6DE3F1",
+            "x": 96,
+            "y": 245,
+            "align": "start",
+            "fontSize": 110,
+            "startFrame": 12,
+            "endFrame": 236,
+            "exitDurationFrames": 4,
+            "animation": "masked-reveal",
+            "claimIds": ["CL-07"]
+          }
+        ]
+      }
+    }
+  ]
+}

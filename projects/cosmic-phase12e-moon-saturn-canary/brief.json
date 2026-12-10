@@ -1,0 +1,469 @@
+{
+  "schemaVersion": "2.0",
+  "id": "cosmic-phase12e-moon-saturn-canary",
+  "title": "Canary Sửa Lỗi Moon Orbital & Saturn Bar Chart (Phase 12E)",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "seed": 77,
+  "style": "cosmic-motion-v1",
+  "timingSource": "aligned-vo",
+  "visibilityPolicy": {
+    "showSourceAttribution": false,
+    "showTechnicalAnnotations": false,
+    "showDebugOverlay": false,
+    "showSubtitles": true,
+    "showScientificLabels": true,
+    "showEducationalCallouts": true,
+    "showScaleDisclaimerWhenRequired": false
+  },
+  "caption": {
+    "fontFamily": "Segoe UI, Arial, sans-serif",
+    "fontSize": 54,
+    "color": "#FFF4DB",
+    "highlight": "#FFD42A",
+    "outline": "#061821",
+    "outlineWidth": 8
+  },
+  "rhythmicAudio": {
+    "masteringPreset": "shorts-14lufs",
+    "maxSfxGainDb": -24,
+    "minVoHeadroomDb": 14,
+    "breathPockets": [
+      { "id": "p4", "beforeShotId": "s04_saturn_conceptual", "durationMs": 550, "depthDb": -24, "attackMs": 100, "releaseMs": 260 }
+    ],
+    "semanticCues": [
+      { "id": "cue-locked", "shotId": "s02_moon_locked", "assetId": "cosmic-orbit-chime", "offsetMs": -200, "durationMs": 380, "gainDb": -26, "edit": "J-cut" },
+      { "id": "cue-bars", "shotId": "s03_saturn_bars", "assetId": "cosmic-scale-ping", "offsetMs": -180, "durationMs": 340, "gainDb": -26, "edit": "J-cut" }
+    ]
+  },
+  "shots": [
+    {
+      "id": "s01_moon_nonrot",
+      "chapterId": "ch01_moon_fix",
+      "narrativePurpose": "Cho thấy Mặt Trăng không tự quay thì mặt xa sẽ lộ thẳng về Trái Đất.",
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "pulse-callout",
+      "expression": "focused",
+      "dialogueText": "Nếu Mặt Trăng không tự quay, mũi tên hướng chuẩn cho thấy chỉ nửa vòng quỹ đạo sau là mặt xa đã lộ thẳng về Trái Đất.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "audioCues": { "ambience": "deep-space-bed", "scoreMood": "cosmic-curiosity-bed" },
+      "camera": "push",
+      "transitionIn": { "type": "cut", "overlapFrames": 0 },
+      "editing": { "leadInMs": 70, "tailOutMs": 140, "trimVoSilence": true },
+      "motionScene": {
+        "sceneGroupId": "moon-saturn-canary",
+        "recipeId": "planet-orbit-explanation",
+        "compositionFamily": "cause-effect-transformation",
+        "colorMood": "danger",
+        "theme": {
+          "backgroundTop": "#050A13",
+          "backgroundBottom": "#1A162F",
+          "nebulaTint": "#4B223D",
+          "primary": "#6DE3F1",
+          "accent": "#FFD42A",
+          "ink": "#FFF4DB",
+          "muted": "#D8C6D6",
+          "edgeShadeOpacity": 0.82,
+          "nebulaOpacity": 0.28
+        },
+        "claimIds": ["CL-CAN-MOON-01"],
+        "cameraDirector": {
+          "preset": "slow-push-in",
+          "directorMode": "dolly-in",
+          "intent": "compare",
+          "targetObjectId": "can-earth-01",
+          "fromZoom": 0.96,
+          "toZoom": 1.08,
+          "easing": "smoothstep"
+        },
+        "objects": [
+          {
+            "id": "can-ring-01",
+            "kind": "orbit-ring",
+            "layerId": "world",
+            "position": { "x": 540, "y": 900 },
+            "baseRadius": 270,
+            "color": "#FF7A59",
+            "metadata": { "orbitalDirection": "ccw" }
+          },
+          {
+            "id": "can-earth-01",
+            "kind": "earth",
+            "layerId": "world",
+            "position": { "x": 540, "y": 900 },
+            "baseRadius": 96,
+            "isHero": true,
+            "motionLayers": [
+              { "presetId": "earth-axial-spin", "slot": "primary", "enabled": true, "weight": 1, "speed": 1.2, "amplitude": 1 }
+            ]
+          },
+          {
+            "id": "can-moon-01",
+            "kind": "moon",
+            "layerId": "world",
+            "position": { "x": 540, "y": 900 },
+            "baseRadius": 74,
+            "isHero": true,
+            "orbit": { "centerObjectId": "can-earth-01", "radiusX": 270, "radiusY": 160, "startDeg": 0, "angularSpeedDegPerSec": 52, "trailLength": 14 },
+            "metadata": {
+              "showNearFarMarkers": true,
+              "nearSideLabel": "Mặt gần",
+              "farSideLabel": "Mặt xa",
+              "showSelfRotationArc": true,
+              "selfRotationDirection": "none",
+              "referenceAxisDeg": 0
+            }
+          },
+          {
+            "id": "tomhung-can-01",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "foreground",
+            "position": { "x": 815, "y": 1185 },
+            "baseRadius": 106,
+            "tomhungStates": [
+              { "frame": 0, "facing": "three-quarter-left", "emotion": "surprised", "motion": "point-left", "safeMarginPx": 96, "gestureTargetObjectId": "can-earth-01", "lookAtObjectId": "can-earth-01" }
+            ]
+          }
+        ],
+        "textCues": [
+          {
+            "id": "can-t01",
+            "role": "title",
+            "layoutPreset": "editorial-metric",
+            "eyebrow": "KHÔNG TỰ QUAY",
+            "text": "LỘ MẶT XA",
+            "nonOverlappingGroup": "hero-headline",
+            "x": 96,
+            "y": 245,
+            "align": "start",
+            "fontSize": 78,
+            "startFrame": 0,
+            "endFrame": 210,
+            "exitDurationFrames": 5,
+            "animation": "masked-reveal",
+            "claimIds": ["CL-CAN-MOON-01"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s02_moon_locked",
+      "chapterId": "ch01_moon_fix",
+      "narrativePurpose": "Minh họa rõ tự quay đồng bộ 1:1 với chiều quỹ đạo, chu kỳ 27,3 ngày và đồng hồ an toàn trong khung.",
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "pulse-callout",
+      "expression": "focused",
+      "dialogueText": "Thực tế khóa thủy triều một một khiến Mặt Trăng tự quay cùng chiều quỹ đạo hết hai mươi bảy phẩy ba ngày, giữ nguyên mặt gần hướng vào ta.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "audioCues": { "ambience": "deep-space-bed", "scoreMood": "cosmic-curiosity-bed" },
+      "camera": "close-up",
+      "transitionIn": { "type": "camera-zoom", "overlapFrames": 10 },
+      "editing": { "leadInMs": 70, "tailOutMs": 140, "trimVoSilence": true },
+      "motionScene": {
+        "sceneGroupId": "moon-saturn-canary",
+        "recipeId": "planet-orbit-explanation",
+        "compositionFamily": "macro-insert",
+        "colorMood": "discovery",
+        "theme": {
+          "backgroundTop": "#050A13",
+          "backgroundBottom": "#12283A",
+          "nebulaTint": "#12283A",
+          "primary": "#6DE3F1",
+          "accent": "#FFD42A",
+          "ink": "#FFF4DB",
+          "muted": "#AED3DB",
+          "edgeShadeOpacity": 0.85,
+          "nebulaOpacity": 0.22
+        },
+        "claimIds": ["CL-CAN-MOON-02"],
+        "transition": { "type": "camera-zoom", "overlapFrames": 10 },
+        "cameraDirector": {
+          "preset": "macro-reveal",
+          "directorMode": "dolly-in",
+          "intent": "emphasize",
+          "targetObjectId": "can-moon-02",
+          "fromZoom": 0.96,
+          "toZoom": 1.14,
+          "easing": "smoothstep"
+        },
+        "objects": [
+          {
+            "id": "can-ring-02",
+            "kind": "orbit-ring",
+            "layerId": "world",
+            "position": { "x": 540, "y": 900 },
+            "baseRadius": 270,
+            "color": "#5CD8FF",
+            "metadata": { "orbitalDirection": "ccw" }
+          },
+          {
+            "id": "can-earth-02",
+            "kind": "earth",
+            "layerId": "world",
+            "position": { "x": 540, "y": 900 },
+            "baseRadius": 96,
+            "isHero": true,
+            "motionLayers": [
+              { "presetId": "earth-axial-spin", "slot": "primary", "enabled": true, "weight": 1, "speed": 1.2, "amplitude": 1 }
+            ]
+          },
+          {
+            "id": "can-moon-02",
+            "kind": "moon",
+            "layerId": "world",
+            "position": { "x": 540, "y": 900 },
+            "baseRadius": 76,
+            "isHero": true,
+            "orbit": { "centerObjectId": "can-earth-02", "radiusX": 270, "radiusY": 160, "startDeg": -45, "angularSpeedDegPerSec": 50, "trailLength": 14 },
+            "metadata": {
+              "showNearFarMarkers": true,
+              "nearSideLabel": "Mặt gần",
+              "farSideLabel": "Mặt xa",
+              "showSelfRotationArc": true,
+              "selfRotationDirection": "ccw",
+              "referenceAxisDeg": -45
+            },
+            "motionLayers": [
+              { "presetId": "moon-tidal-lock", "slot": "primary", "enabled": true, "weight": 1, "speed": 1, "amplitude": 1 }
+            ]
+          },
+          {
+            "id": "can-clock-02",
+            "kind": "clock-dial",
+            "layerId": "world",
+            "position": { "x": 850, "y": 620 },
+            "baseRadius": 58,
+            "safeViewportMarginPx": 96,
+            "color": "#FFD42A"
+          },
+          {
+            "id": "tomhung-can-02",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "foreground",
+            "position": { "x": 215, "y": 1245 },
+            "baseRadius": 98,
+            "tomhungStates": [
+              { "frame": 0, "facing": "three-quarter-right", "emotion": "curious", "motion": "follow-object", "safeMarginPx": 96, "gestureTargetObjectId": "can-earth-02", "lookAtObjectId": "can-earth-02" }
+            ]
+          }
+        ],
+        "textCues": [
+          {
+            "id": "can-t02",
+            "role": "data-value",
+            "layoutPreset": "editorial-metric",
+            "eyebrow": "KHÓA THỦY TRIỀU 1:1",
+            "text": "27,3",
+            "unitText": "NGÀY ĐỒNG BỘ",
+            "nonOverlappingGroup": "hero-headline",
+            "color": "#FFD42A",
+            "accentColor": "#6DE3F1",
+            "x": 96,
+            "y": 245,
+            "align": "start",
+            "fontSize": 100,
+            "startFrame": 10,
+            "endFrame": 225,
+            "exitDurationFrames": 5,
+            "animation": "masked-reveal",
+            "claimIds": ["CL-CAN-MOON-02"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s03_saturn_bars",
+      "chapterId": "ch02_saturn_fix",
+      "narrativePurpose": "Hiển thị đúng biểu đồ cột tỷ lệ chuẩn mật độ Sao Thổ (0,687), Nước (1,00) và Trái Đất (5,51).",
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "pulse-callout",
+      "expression": "focused",
+      "dialogueText": "Trên cùng thước đo gam trên xen ti mét khối, cột mật độ Sao Thổ chỉ đạt không phẩy sáu tám bảy, thấp hơn nước một phẩy không và Trái Đất năm phẩy năm một.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "audioCues": { "ambience": "deep-space-bed", "scoreMood": "cosmic-curiosity-bed" },
+      "camera": "wide",
+      "transitionIn": { "type": "camera-zoom", "overlapFrames": 10 },
+      "editing": { "leadInMs": 70, "tailOutMs": 140, "trimVoSilence": true },
+      "motionScene": {
+        "sceneGroupId": "moon-saturn-canary",
+        "recipeId": "time-evolution",
+        "compositionFamily": "fullscreen-science-viz",
+        "colorMood": "discovery",
+        "theme": {
+          "backgroundTop": "#050A13",
+          "backgroundBottom": "#12283A",
+          "nebulaTint": "#12283A",
+          "primary": "#6DE3F1",
+          "accent": "#FFD42A",
+          "ink": "#FFF4DB",
+          "muted": "#AED3DB",
+          "edgeShadeOpacity": 0.85,
+          "nebulaOpacity": 0.22
+        },
+        "claimIds": ["CL-CAN-SAT-01"],
+        "transition": { "type": "camera-zoom", "overlapFrames": 10 },
+        "cameraDirector": {
+          "preset": "slow-push-in",
+          "directorMode": "dolly-in",
+          "intent": "compare",
+          "targetObjectId": "saturn-bar-chart",
+          "fromZoom": 0.96,
+          "toZoom": 1.04,
+          "easing": "smoothstep"
+        },
+        "objects": [
+          {
+            "id": "saturn-bar-chart",
+            "kind": "diagram-graph",
+            "layerId": "world",
+            "position": { "x": 540, "y": 900 },
+            "baseRadius": 325,
+            "isHero": true,
+            "color": "#5CD8FF",
+            "accentColor": "#FFD42A",
+            "metadata": {
+              "diagramKind": "bar-chart",
+              "chartUnit": "g/cm³",
+              "bars": [
+                { "label": "Sao Thổ", "value": 0.687, "display": "0,687", "color": "#FFD42A" },
+                { "label": "Nước", "value": 1.0, "display": "1,00", "color": "#5CD8FF" },
+                { "label": "Trái Đất", "value": 5.51, "display": "5,51", "color": "#FF8659" }
+              ]
+            },
+            "motionLayers": [
+              { "presetId": "metric-bar-grow", "slot": "primary", "enabled": true, "weight": 1, "speed": 1.1, "amplitude": 1 }
+            ]
+          }
+        ],
+        "textCues": [
+          {
+            "id": "can-t03",
+            "role": "data-value",
+            "layoutPreset": "editorial-metric",
+            "eyebrow": "SO SÁNH MẬT ĐỘ",
+            "text": "0,687",
+            "unitText": "g/cm³ (NHẸ HƠN NƯỚC 1,00)",
+            "nonOverlappingGroup": "hero-headline",
+            "color": "#FFD42A",
+            "accentColor": "#6DE3F1",
+            "x": 96,
+            "y": 245,
+            "align": "start",
+            "fontSize": 98,
+            "startFrame": 10,
+            "endFrame": 250,
+            "exitDurationFrames": 5,
+            "animation": "masked-reveal",
+            "claimIds": ["CL-CAN-SAT-01"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s04_saturn_conceptual",
+      "chapterId": "ch02_saturn_fix",
+      "narrativePurpose": "Minh họa bể nước kèm nhãn mô hình lý thuyết để không gây hiểu nhầm thành thí nghiệm thật.",
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "pulse-callout",
+      "expression": "focused",
+      "dialogueText": "Hình ảnh Sao Thổ nổi trên nước là phép so sánh mật độ lý thuyết, không phải thí nghiệm thật vì hành tinh khí không có vỏ rắn.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "audioCues": { "ambience": "deep-space-bed", "scoreMood": "cosmic-curiosity-bed" },
+      "camera": "pull",
+      "transitionIn": { "type": "camera-zoom", "overlapFrames": 10 },
+      "editing": { "leadInMs": 70, "tailOutMs": 160, "trimVoSilence": true },
+      "motionScene": {
+        "sceneGroupId": "moon-saturn-canary",
+        "recipeId": "hypothetical-scenario",
+        "compositionFamily": "character-led-opening",
+        "colorMood": "light",
+        "theme": {
+          "backgroundTop": "#050A13",
+          "backgroundBottom": "#12283A",
+          "nebulaTint": "#12283A",
+          "primary": "#6DE3F1",
+          "accent": "#FFD42A",
+          "ink": "#FFF4DB",
+          "muted": "#AED3DB",
+          "edgeShadeOpacity": 0.85,
+          "nebulaOpacity": 0.22
+        },
+        "claimIds": ["CL-CAN-SAT-02"],
+        "transition": { "type": "camera-zoom", "overlapFrames": 10 },
+        "cameraDirector": {
+          "preset": "pullback-reveal",
+          "directorMode": "controlled-overshoot-settle",
+          "settleOvershoot": 0.06,
+          "intent": "resolve",
+          "targetObjectId": "can-tank-04",
+          "fromZoom": 1.08,
+          "toZoom": 0.96,
+          "easing": "smoothstep"
+        },
+        "objects": [
+          {
+            "id": "can-tank-04",
+            "kind": "water-tank",
+            "variant": "conceptual",
+            "layerId": "world",
+            "position": { "x": 540, "y": 910 },
+            "baseRadius": 295,
+            "color": "#5CD8FF",
+            "isHero": true,
+            "metadata": { "conceptualLabel": "So sánh mật độ lý thuyết" }
+          },
+          {
+            "id": "can-saturn-04",
+            "kind": "saturn",
+            "layerId": "world",
+            "position": { "x": 540, "y": 785 },
+            "baseRadius": 165,
+            "isHero": true,
+            "motionLayers": [
+              { "presetId": "density-buoyancy-bob", "slot": "primary", "enabled": true, "weight": 1, "speed": 1.2, "amplitude": 1 },
+              { "presetId": "saturn-ring-rotation", "slot": "secondary", "enabled": true, "weight": 0.8, "speed": 1, "amplitude": 1 }
+            ]
+          },
+          {
+            "id": "tomhung-can-04",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "foreground",
+            "position": { "x": 240, "y": 1165 },
+            "baseRadius": 108,
+            "tomhungStates": [
+              { "frame": 0, "facing": "three-quarter-right", "emotion": "explaining", "motion": "compare-two", "safeMarginPx": 96, "gestureTargetObjectId": "can-saturn-04", "lookAtObjectId": "can-saturn-04" }
+            ]
+          }
+        ],
+        "textCues": [
+          {
+            "id": "can-t04",
+            "role": "title",
+            "layoutPreset": "editorial-metric",
+            "eyebrow": "MÔ HÌNH LÝ THUYẾT",
+            "text": "KHÔNG PHẢI VỎ RẮN",
+            "nonOverlappingGroup": "hero-headline",
+            "x": 96,
+            "y": 245,
+            "align": "start",
+            "fontSize": 66,
+            "startFrame": 10,
+            "endFrame": 225,
+            "exitDurationFrames": 5,
+            "animation": "masked-reveal",
+            "claimIds": ["CL-CAN-SAT-02"]
+          }
+        ]
+      }
+    }
+  ]
+}
