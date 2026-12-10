@@ -169,9 +169,16 @@ export function KineticText({ cue, frame, fps, scene, id, color, accent, fontFam
     ...minorRows(unit, .43, 'unit'),
     ...minorRows(!morph ? subtext : undefined, .56, 'subtext'),
   ];
+  // Keep adjacent row baselines separated enough for mixed-scale pairs (e.g. small eyebrow -> huge metric).
+  const stepBetween = (currentSize: number, nextSize?: number) =>
+    nextSize === undefined ? currentSize * 1.32 : Math.max(currentSize * 1.32, currentSize * 0.28 + nextSize * 1.08);
   // Fit exceptional multiline cues within the safe region while reserving tone-mark space.
-  const unscaledHeight = lines.reduce((sum, line) => sum + line.size * 1.32, 0);
-  const fit = Math.min(1, (safe.bottom - safe.top - 15) / (unscaledHeight + size * .35));
+  const firstSize = lines[0]?.size ?? size;
+  const unscaledHeight = lines.reduce(
+    (sum, line, i) => sum + stepBetween(line.size, lines[i + 1]?.size),
+    0,
+  );
+  const fit = Math.min(1, (safe.bottom - safe.top - 15) / (unscaledHeight + firstSize * .35));
   const mainSize = size * fit;
   const textWidth = Math.min(maxWidth, Math.max(
     (singleLineMetric || morph ? Math.max(metricWidth, morph ? fitParagraph(morph) : 0) * size / cue.fontSize : 0) * fit,
@@ -179,7 +186,7 @@ export function KineticText({ cue, frame, fps, scene, id, color, accent, fontFam
   ));
   const span = cue.align === 'middle' ? textWidth / 2 : cue.align === 'end' ? textWidth : 0;
   const x = clamp(desired.x, safe.left + span + 8, safe.right - (textWidth - span) - 8);
-  const y = clamp(desired.y, safe.top + mainSize * 1.18, safe.bottom - (unscaledHeight * fit - mainSize * .78) - 7);
+  const y = clamp(desired.y, safe.top + firstSize * fit * 1.18, safe.bottom - (unscaledHeight * fit - firstSize * fit * 1.18) - 7);
   const left = x - span;
   const baseColor = cue.color ?? color;
   const stroke = outline?.color ?? '#061821';
@@ -209,7 +216,7 @@ export function KineticText({ cue, frame, fps, scene, id, color, accent, fontFam
         const lineSize = rawSize * fit;
         const row = baseline;
         const clip = `${id}-line-${index}`;
-        baseline += lineSize * 1.32;
+        baseline += stepBetween(rawSize, lines[index + 1]?.size) * fit;
         const rowDelay = Math.min(duration * .58, index * (cue.staggerFrames ?? (editorial ? 4 : 3.5)));
         const stagger = easeOutCubic(segmentProgress(age, rowDelay, Math.min(duration, rowDelay + revealFrames)));
         const staggered = cue.staggerFrames !== undefined || editorial || cue.animation === 'line-stagger' || cue.animation === 'data-reveal';
