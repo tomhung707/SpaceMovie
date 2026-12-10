@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "1.0",
+  "briefId": "cosmic-m5-earth-rotation-cinematic",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Mặt đất ở đâu chuyển động với tốc độ gần 1.670 km/h?",
+      "expectedAnswer": "Ở xích đạo, do Trái Đất tự quay.",
+      "requiredChannels": [
+        "narration",
+        "visual"
+      ],
+      "evidenceShotId": "s01_hook",
+      "humanCheckStatus": "pending"
+    },
+    {
+      "id": "q2",
+      "question": "Những gì đang cùng quay với bạn?",
+      "expectedAnswer": "Mặt đất, cây cối, nhà cửa và phần lớn không khí quanh bạn.",
+      "requiredChannels": [
+        "narration",
+        "visual"
+      ],
+      "evidenceShotId": "s02_corotation",
+      "humanCheckStatus": "pending"
+    },
+    {
+      "id": "q3",
+      "question": "Vì sao bạn đáp gần chỗ cũ khi nhảy thẳng lên?",
+      "expectedAnswer": "Khi rời đất, bạn vẫn có vận tốc ngang mà mình đã có cùng mặt đất.",
+      "requiredChannels": [
+        "narration",
+        "visual"
+      ],
+      "evidenceShotId": "s03_jump",
+      "humanCheckStatus": "pending"
+    },
+    {
+      "id": "q4",
+      "question": "Tại sao bạn dễ cảm nhận xe phanh gấp?",
+      "expectedAnswer": "Vận tốc thay đổi nhanh và cơ thể có xu hướng giữ đà.",
+      "requiredChannels": [
+        "narration",
+        "visual"
+      ],
+      "evidenceShotId": "s04_brake",
+      "humanCheckStatus": "pending"
+    },
+    {
+      "id": "q5",
+      "question": "Trái Đất tự quay có làm hướng chuyển động của bạn đổi không?",
+      "expectedAnswer": "Có. Hướng đổi rất từ từ và gia tốc hướng tâm rất nhỏ so với gia tốc trọng trường.",
+      "requiredChannels": [
+        "narration",
+        "visual"
+      ],
+      "evidenceShotId": "s05_curvature",
+      "humanCheckStatus": "pending"
+    },
+    {
+      "id": "q6",
+      "question": "Bạn có thể thấy dấu hiệu nào của sự tự quay mỗi ngày?",
+      "expectedAnswer": "Mặt Trời mọc khi nơi ta đứng quay về phía sáng.",
+      "requiredChannels": [
+        "narration",
+        "visual"
+      ],
+      "evidenceShotId": "s06_payoff",
+      "humanCheckStatus": "pending"
+    }
+  ]
+}

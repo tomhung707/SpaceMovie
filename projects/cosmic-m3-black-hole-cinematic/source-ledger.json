@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-m3-black-hole-cinematic",
+  "verifiedAt": "2026-12-10",
+  "sources": [
+    {
+      "id": "SRC-NASA-PLUNGE",
+      "publisher": "NASA Goddard Space Flight Center",
+      "title": "New NASA Black Hole Visualization Takes Viewers Beyond the Brink",
+      "url": "https://science.nasa.gov/universe/black-holes/new-nasa-black-hole-visualization-takes-viewers-beyond-the-brink/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Hố đen khối lượng sao có thể xé vật thể từ bên ngoài chân trời. Máy quay trong mô phỏng hố đen siêu khối lượng vượt chân trời trước khi bị phá hủy."
+      ]
+    },
+    {
+      "id": "SRC-NASA-FAQ",
+      "publisher": "NASA Astronomy Picture of the Day",
+      "title": "Frequently Asked Questions (FAQs) on Black Holes",
+      "url": "https://science.nasa.gov/apod/frequently-asked-questions-faqs-on-black-holes/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Thời gian riêng để tới chân trời là hữu hạn. Người ở xa nhận hình ảnh chậm, dịch đỏ và mờ dần. Ánh sáng từ bên trong không thể thoát ra."
+      ]
+    },
+    {
+      "id": "SRC-NASA-TIDES",
+      "publisher": "NASA Jet Propulsion Laboratory",
+      "title": "What Happens When Something Gets ‘Too Close’ to a Black Hole?",
+      "url": "https://science.nasa.gov/universe/black-holes/what-happens-when-something-gets-too-close-to-a-black-hole/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Phần vật thể gần hố đen bị kéo mạnh hơn. Chân trời sự kiện là điểm không thể quay về."
+      ]
+    }
+  ]
+}

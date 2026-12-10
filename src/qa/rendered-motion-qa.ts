@@ -5,6 +5,7 @@ import type { MotionObjectSpec } from '../../contracts/motion.schema.ts';
 import type { CompiledShot, CompiledTimeline } from '../../contracts/timeline.schema.ts';
 import { worldToScreen } from '../visual/motion-engine/camera.ts';
 import { motionSafeArea } from '../visual/motion-engine/compositions.ts';
+import { getMotionPreset } from '../visual/motion-engine/motion-library.ts';
 import { evaluateMotionScene } from '../visual/motion-engine/scene-graph.ts';
 import { runLevel3MotionTrajectoryQa } from './advanced-qa.ts';
 import { QA_ERROR_CODES, type QaIssueRecord, type UnifiedQaStatus } from './unified-qa.ts';
@@ -167,18 +168,26 @@ export function extractMotionAnalysisManifest(
   for (const shot of timeline.shots) {
     const ms = shot.motionScene;
     if (!ms) continue;
-    for (const obj of ms.objects) {
-      for (const layer of obj.motionLayers ?? []) {
-        if (!layer.enabled) continue;
-        if (layer.loopMode === 'continuous' && shot.localDurationFrames >= fps * 2) {
-          const periodSec = Math.max(0.5, Number(((90 / Math.max(0.1, layer.speed)) / fps).toFixed(2)));
-          if (shot.localDurationFrames / fps >= periodSec * 1.8) {
-            loopChecks.push({
-              id: `${shot.id}:${obj.id}:${layer.presetId}`,
-              periodSec,
-              startSec: Number((shot.globalStartFrame / fps).toFixed(2)),
-              endSec: Number((shot.globalEndFrame / fps).toFixed(2)),
-            });
+    const isHoldShot = Boolean(
+      (ms.cameraDirector?.preset === 'camera-hold' && ms.cameraDirector.justification?.trim())
+      || ms.intentionalHoldReason?.trim(),
+    );
+    if (isHoldShot) {
+      for (const obj of ms.objects) {
+        for (const layer of obj.motionLayers ?? []) {
+          if (!layer.enabled) continue;
+          if (layer.loopMode === 'continuous' && shot.localDurationFrames >= fps * 2) {
+            const preset = getMotionPreset(layer.presetId);
+            const baseFrames = preset?.defaultDurationFrames ?? 90;
+            const periodSec = Math.max(0.5, Number(((baseFrames / Math.max(0.1, layer.speed)) / fps).toFixed(2)));
+            if (shot.localDurationFrames / fps >= periodSec * 1.8) {
+              loopChecks.push({
+                id: `${shot.id}:${obj.id}:${layer.presetId}`,
+                periodSec,
+                startSec: Number((shot.globalStartFrame / fps).toFixed(2)),
+                endSec: Number((shot.globalEndFrame / fps).toFixed(2)),
+              });
+            }
           }
         }
       }

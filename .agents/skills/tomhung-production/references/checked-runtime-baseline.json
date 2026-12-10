@@ -1,18 +1,21 @@
 {
   "schemaVersion": "1.0",
-  "verifiedAt": "2026-12-10T06:17:40Z",
+  "verifiedAt": "2026-12-10T10:52:00Z",
   "note": "Do NOT run npm test, typecheck, or explorer:build inside normal standalone topic sessions; runtime is pre-verified.",
+  "runtimeVersion": "cosmic-motion-1.3.0",
   "lockedStyle": "cosmic-motion-v1",
   "hostCharacterCandidate": "tomhung-cosmic-v1",
   "cleanVisualDefault": true,
   "brandActingRequiredForShotsAtLeast": 4,
+  "motionPresetsCount": 29,
+  "cameraPresetsCount": 16,
   "verifiedChecks": {
     "typecheckPassed": true,
-    "testsPassed": 221,
+    "testsPassed": 239,
     "testsFailed": 0,
     "testsSkipped": 1,
-    "negativeTestsPassed": "8/8",
+    "negativeTestsPassed": "15/15 negative + 5/5 positive controls",
     "explorerBuildPassed": true,
-    "fhdCanaryVerified": true
+    "m1m5BenchmarksVerified": true
   }
 }

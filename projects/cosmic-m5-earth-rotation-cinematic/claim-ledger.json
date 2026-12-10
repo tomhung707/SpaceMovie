@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-m5-earth-rotation-cinematic",
+  "claims": [
+    {
+      "id": "CL-01",
+      "statement": "Tại xích đạo, tốc độ bề mặt do Trái Đất tự quay xấp xỉ 1.670 km/h.",
+      "category": "scientific-fact",
+      "sourceIds": [
+        "SRC-NASA"
+      ],
+      "sourceUrls": [
+        "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+      ],
+      "applicabilityConditions": "Tốc độ tiếp tuyến so với trục quay, gần mực biển, làm tròn từ 2π × 6.378,137 km / 23,9345 giờ.",
+      "confidence": "high",
+      "shotIds": [
+        "s01_hook"
+      ]
+    },
+    {
+      "id": "CL-02",
+      "statement": "Người tại chỗ và môi trường xung quanh phần lớn cùng chuyển động với mặt đất.",
+      "category": "scientific-fact",
+      "sourceIds": [
+        "SRC-CALTECH",
+        "SRC-UTA"
+      ],
+      "sourceUrls": [
+        "https://coolcosmos.ipac.caltech.edu/ask/60-Why-don-t-we-feel-Earth-move",
+        "https://www.uta.edu/news/news-releases/2025/09/22/why-cant-we-feel-the-earth-moving"
+      ],
+      "applicabilityConditions": "So sánh chuyển động chung do tự quay. Không khí vẫn chuyển động tương đối với mặt đất do gió; sơ đồ minh họa xu hướng chuyển động chung.",
+      "confidence": "high",
+      "shotIds": [
+        "s02_corotation"
+      ]
+    },
+    {
+      "id": "CL-03",
+      "statement": "Khi nhảy thẳng lên, người giữ gần như nguyên vận tốc ngang ban đầu và đáp gần điểm xuất phát so với mặt đất.",
+      "category": "scientific-fact",
+      "sourceIds": [
+        "SRC-ILLINOIS"
+      ],
+      "sourceUrls": [
+        "https://van.physics.illinois.edu/ask/listing/13825"
+      ],
+      "applicabilityConditions": "Cú nhảy ngắn với lực cản gió và chênh lệch rất nhỏ do hệ quay được bỏ qua trong minh họa.",
+      "confidence": "high",
+      "shotIds": [
+        "s03_jump"
+      ]
+    },
+    {
+      "id": "CL-04",
+      "statement": "Cơ thể dễ cảm nhận gia tốc, chẳng hạn lực và sự thay đổi vận tốc khi xe phanh gấp.",
+      "category": "scientific-fact",
+      "sourceIds": [
+        "SRC-CALTECH"
+      ],
+      "sourceUrls": [
+        "https://coolcosmos.ipac.caltech.edu/ask/60-Why-don-t-we-feel-Earth-move"
+      ],
+      "applicabilityConditions": "Hai làn là mô hình tối giản trên đường thẳng, với xe chạy đều hoặc giảm tốc nhanh. Điểm người giữ đà trong khoảnh khắc phanh.",
+      "confidence": "high",
+      "shotIds": [
+        "s04_brake"
+      ]
+    },
+    {
+      "id": "CL-05",
+      "statement": "Tại xích đạo, gia tốc hướng tâm do Trái Đất tự quay xấp xỉ 0,034 m/s², bằng khoảng 0,35% gia tốc trọng trường tại chỗ.",
+      "category": "scientific-fact",
+      "sourceIds": [
+        "SRC-NASA",
+        "SRC-PENN",
+        "SRC-CALTECH"
+      ],
+      "sourceUrls": [
+        "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+        "https://courses.ems.psu.edu/meteo300/node/709",
+        "https://coolcosmos.ipac.caltech.edu/ask/60-Why-don-t-we-feel-Earth-move"
+      ],
+      "applicabilityConditions": "ω²r cho r = 6.378,137 km, T = 23,9345 h; tỉ lệ dùng khoảng 9,8 m/s². Ở vĩ độ cao hơn, khoảng cách đến trục nhỏ hơn.",
+      "confidence": "high",
+      "shotIds": [
+        "s05_curvature"
+      ]
+    },
+    {
+      "id": "CL-06",
+      "statement": "Ta thấy môi trường gần như ổn định vì đang quay cùng nó. Mặt Trời mọc khi nơi người quan sát quay dần về phía được chiếu sáng.",
+      "category": "scientific-fact",
+      "sourceIds": [
+        "SRC-CALTECH",
+        "SRC-NASA-DAY"
+      ],
+      "sourceUrls": [
+        "https://coolcosmos.ipac.caltech.edu/ask/60-Why-don-t-we-feel-Earth-move",
+        "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-earth/"
+      ],
+      "applicabilityConditions": "Áp dụng khi có mặt trời mọc tại địa điểm xét. Tia sáng tới được vẽ song song và điểm đánh dấu được làm lớn để dễ thấy.",
+      "confidence": "high",
+      "shotIds": [
+        "s06_payoff"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,426 @@
+{
+  "schemaVersion": "2.0",
+  "id": "cosmic-m2-object-motion-reel",
+  "title": "M2 Cosmic Object Motion Reel",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "seed": 1102,
+  "style": "cosmic-motion-v1",
+  "timingSource": "synthetic",
+  "captionMode": "off",
+  "showProgressBar": true,
+  "showTitleBanner": false,
+  "visibilityPolicy": {
+    "showSourceAttribution": false,
+    "showTechnicalAnnotations": false,
+    "showDebugOverlay": false,
+    "showSubtitles": true,
+    "showScientificLabels": true,
+    "showEducationalCallouts": true,
+    "showScaleDisclaimerWhenRequired": true
+  },
+  "caption": {
+    "fontFamily": "Segoe UI, Arial, sans-serif",
+    "fontSize": 48,
+    "color": "#FFF6E8",
+    "highlight": "#FFD42A",
+    "outline": "#061821",
+    "outlineWidth": 7,
+    "lineSpacing": 1.2,
+    "maxLines": 2,
+    "safeZone": "mobile-9x16"
+  },
+  "motionTimeline": {
+    "runtimeVersion": "cosmic-motion-1.3.0"
+  },
+  "shots": [
+    {
+      "id": "m2_s01_earth_moon",
+      "silent": true,
+      "durationFrames": 100,
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "orbit",
+      "expression": "neutral",
+      "camera": "push",
+      "audioCues": { "ambience": "deep-space-bed", "scoreMood": "cosmic-curiosity-bed" },
+      "motionScene": {
+        "sceneGroupId": "m2-01",
+        "compositionFamily": "character-led-opening",
+        "colorMood": "discovery",
+        "cameraDirector": { "preset": "slow-push-in", "intent": "establish", "targetObjectId": "earth-reel", "fromZoom": 0.96, "toZoom": 1.18 },
+        "objects": [
+          {
+            "id": "earth-reel",
+            "kind": "earth",
+            "isHero": true,
+            "layerId": "world",
+            "position": { "x": 540, "y": 730 },
+            "baseRadius": 170,
+            "metadata": { "axialRotationDegPerSec": 28, "cloudDriftSpeed": 2.4, "showCityLights": true },
+            "motionLayers": [
+              { "presetId": "earth-axial-spin", "slot": "primary", "loopMode": "continuous", "speed": 1.2, "amplitude": 1 },
+              { "presetId": "cloud-band-drift", "slot": "secondary", "loopMode": "continuous", "speed": 1.1, "amplitude": 1 },
+              { "presetId": "day-night-terminator-sweep", "slot": "lighting", "loopMode": "ping-pong", "speed": 0.9, "amplitude": 1 }
+            ]
+          },
+          {
+            "id": "moon-reel",
+            "kind": "moon",
+            "layerId": "world",
+            "position": { "x": 540, "y": 730 },
+            "baseRadius": 54,
+            "orbit": { "centerObjectId": "earth-reel", "radiusX": 255, "radiusY": 110, "startDeg": -20, "angularSpeedDegPerSec": 52, "trailLength": 14 },
+            "motionLayers": [
+              { "presetId": "moon-tidal-lock", "slot": "primary", "loopMode": "track-following", "speed": 1, "amplitude": 1 },
+              { "presetId": "moon-phase-sweep", "slot": "lighting", "loopMode": "continuous", "speed": 1.1, "amplitude": 1 }
+            ]
+          },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "isHero": true,
+            "layerId": "world",
+            "position": { "x": 260, "y": 870 },
+            "baseRadius": 90,
+            "motionLayers": [
+              { "presetId": "gentle-float", "slot": "secondary", "loopMode": "continuous", "speed": 1, "amplitude": 1 }
+            ],
+            "tomhungStates": [
+              { "frame": 0, "facing": "three-quarter-right", "emotion": "curious", "motion": "look-at", "lookAtObjectId": "earth-reel" },
+              { "frame": 36, "facing": "three-quarter-right", "emotion": "explaining", "motion": "point-right", "gestureTargetObjectId": "earth-reel" }
+            ]
+          }
+        ],
+        "textCues": [
+          { "id": "m2-c1", "text": "Trái Đất & Mặt Trăng", "role": "title", "startFrame": 6, "endFrame": 94, "space": "screen", "x": 540, "y": 240, "align": "middle", "fontSize": 56, "animation": "masked-reveal" }
+        ]
+      }
+    },
+    {
+      "id": "m2_s02_sun_corona",
+      "silent": true,
+      "durationFrames": 90,
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "orbit",
+      "expression": "happy",
+      "camera": "wide",
+      "transitionIn": { "type": "camera-zoom", "overlapFrames": 10 },
+      "audioCues": { "ambience": "deep-space-bed", "scoreMood": "cosmic-curiosity-bed" },
+      "motionScene": {
+        "sceneGroupId": "m2-02",
+        "compositionFamily": "macro-insert",
+        "colorMood": "temperature",
+        "transition": { "type": "camera-zoom", "overlapFrames": 10 },
+        "cameraDirector": { "preset": "parallax-orbit-2d", "intent": "discover", "targetObjectId": "sun-reel", "amplitude": 0.9 },
+        "objects": [
+          {
+            "id": "sun-reel",
+            "kind": "sun",
+            "isHero": true,
+            "layerId": "world",
+            "position": { "x": 540, "y": 780 },
+            "baseRadius": 225,
+            "motionLayers": [
+              { "presetId": "solar-corona-pulse", "slot": "primary", "loopMode": "continuous", "speed": 1.3, "amplitude": 1.1 },
+              { "presetId": "solar-plasma-shimmer", "slot": "lighting", "loopMode": "procedural", "speed": 1.2, "amplitude": 1 }
+            ]
+          }
+        ],
+        "textCues": [
+          { "id": "m2-c2", "text": "Nhật hoa Mặt Trời", "role": "scientific-label", "startFrame": 8, "endFrame": 84, "space": "screen", "x": 540, "y": 240, "align": "middle", "fontSize": 56, "animation": "highlight-wipe" }
+        ]
+      }
+    },
+    {
+      "id": "m2_s03_black_hole",
+      "silent": true,
+      "durationFrames": 100,
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "orbit",
+      "expression": "surprised",
+      "camera": "push",
+      "transitionIn": { "type": "camera-zoom", "overlapFrames": 10 },
+      "audioCues": { "ambience": "deep-space-bed", "scoreMood": "cosmic-curiosity-bed" },
+      "motionScene": {
+        "sceneGroupId": "m2-03",
+        "compositionFamily": "cause-effect-transformation",
+        "colorMood": "danger",
+        "transition": { "type": "zoom-through", "overlapFrames": 10, "portalObjectId": "bh-reel" },
+        "cameraDirector": { "preset": "dramatic-push-in", "intent": "emphasize", "targetObjectId": "bh-reel", "fromZoom": 0.95, "toZoom": 1.34 },
+        "objects": [
+          {
+            "id": "bh-reel",
+            "kind": "black-hole",
+            "isHero": true,
+            "layerId": "world",
+            "position": { "x": 540, "y": 760 },
+            "baseRadius": 195,
+            "metadata": { "diskSpinSpeed": 2.8 },
+            "motionLayers": [
+              { "presetId": "accretion-disk-spin", "slot": "primary", "loopMode": "continuous", "speed": 1.5, "amplitude": 1 },
+              { "presetId": "infall-particle-spiral", "slot": "secondary", "loopMode": "continuous", "speed": 1.6, "amplitude": 1.1 },
+              { "presetId": "gravitational-lensing-shimmer", "slot": "lighting", "loopMode": "procedural", "speed": 1.2, "amplitude": 1 }
+            ]
+          },
+          {
+            "id": "stretched-probe",
+            "kind": "asteroid",
+            "layerId": "world",
+            "position": { "x": 540, "y": 1120 },
+            "baseRadius": 54,
+            "motionLayers": [
+              { "presetId": "tidal-stretch", "slot": "interaction", "loopMode": "one-shot", "speed": 1, "amplitude": 1.1 }
+            ]
+          }
+        ],
+        "textCues": [
+          { "id": "m2-c3", "text": "Đĩa bồi tụ Hố Đen", "role": "scientific-label", "startFrame": 10, "endFrame": 94, "space": "screen", "x": 540, "y": 240, "align": "middle", "fontSize": 56, "animation": "masked-rise" }
+        ]
+      }
+    },
+    {
+      "id": "m2_s04_galaxy_nebula",
+      "silent": true,
+      "durationFrames": 95,
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "orbit",
+      "expression": "neutral",
+      "camera": "pull",
+      "transitionIn": { "type": "wipe", "overlapFrames": 10 },
+      "audioCues": { "ambience": "deep-space-bed", "scoreMood": "cosmic-curiosity-bed" },
+      "motionScene": {
+        "sceneGroupId": "m2-04",
+        "compositionFamily": "extreme-scale-comparison",
+        "colorMood": "mystery",
+        "transition": { "type": "foreground-wipe", "overlapFrames": 10 },
+        "cameraDirector": { "preset": "extreme-scale-pullback", "intent": "reveal", "targetObjectId": "galaxy-reel", "fromZoom": 2.4, "toZoom": 0.94 },
+        "objects": [
+          {
+            "id": "nebula-reel",
+            "kind": "nebula-flow",
+            "layerId": "nebula",
+            "position": { "x": 540, "y": 820 },
+            "baseRadius": 450,
+            "motionLayers": [
+              { "presetId": "nebula-drift", "slot": "environmental", "loopMode": "procedural", "speed": 1.2, "amplitude": 1 }
+            ]
+          },
+          {
+            "id": "galaxy-reel",
+            "kind": "galaxy",
+            "isHero": true,
+            "layerId": "world",
+            "position": { "x": 540, "y": 780 },
+            "baseRadius": 250,
+            "metadata": { "spiralArms": 4 },
+            "motionLayers": [
+              { "presetId": "galaxy-spiral-rotation", "slot": "primary", "loopMode": "continuous", "speed": 1.5, "amplitude": 1 }
+            ]
+          }
+        ],
+        "textCues": [
+          { "id": "m2-c4", "text": "Thiên hà xoắn ốc", "role": "title", "startFrame": 10, "endFrame": 88, "space": "screen", "x": 540, "y": 240, "align": "middle", "fontSize": 56, "animation": "word-stagger" }
+        ]
+      }
+    },
+    {
+      "id": "m2_s05_saturn_rings",
+      "silent": true,
+      "durationFrames": 95,
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "orbit",
+      "expression": "happy",
+      "camera": "push",
+      "transitionIn": { "type": "camera-zoom", "overlapFrames": 10 },
+      "audioCues": { "ambience": "deep-space-bed", "scoreMood": "cosmic-curiosity-bed" },
+      "motionScene": {
+        "sceneGroupId": "m2-05",
+        "compositionFamily": "side-by-side-comparison",
+        "colorMood": "light",
+        "transition": { "type": "focus-shift", "overlapFrames": 10 },
+        "cameraDirector": { "preset": "focus-shift", "intent": "compare", "targetObjectId": "tomhung-host", "secondaryTargetObjectId": "saturn-reel" },
+        "objects": [
+          {
+            "id": "saturn-reel",
+            "kind": "saturn",
+            "isHero": true,
+            "layerId": "world",
+            "position": { "x": 640, "y": 720 },
+            "baseRadius": 175,
+            "motionLayers": [
+              { "presetId": "saturn-ring-rotation", "slot": "primary", "loopMode": "continuous", "speed": 1.4, "amplitude": 1 },
+              { "presetId": "saturn-ring-shimmer", "slot": "lighting", "loopMode": "procedural", "speed": 1.2, "amplitude": 1 }
+            ]
+          },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "isHero": true,
+            "layerId": "world",
+            "position": { "x": 250, "y": 1040 },
+            "baseRadius": 94,
+            "motionLayers": [
+              { "presetId": "gentle-float", "slot": "secondary", "loopMode": "continuous", "speed": 1.1, "amplitude": 1 }
+            ],
+            "tomhungStates": [
+              { "frame": 0, "facing": "three-quarter-right", "emotion": "excited", "motion": "hold-object", "handAttachment": { "hand": "right", "propKind": "telescope" }, "lookAtObjectId": "saturn-reel" },
+              { "frame": 42, "facing": "three-quarter-right", "emotion": "curious", "motion": "point-right", "gestureTargetObjectId": "saturn-reel" }
+            ]
+          }
+        ],
+        "textCues": [
+          { "id": "m2-c5", "text": "Vành đai Sao Thổ", "role": "scientific-label", "startFrame": 10, "endFrame": 88, "space": "screen", "x": 540, "y": 240, "align": "middle", "fontSize": 56, "animation": "masked-reveal" }
+        ]
+      }
+    },
+    {
+      "id": "m2_s06_comet_asteroid",
+      "silent": true,
+      "durationFrames": 95,
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "orbit",
+      "expression": "surprised",
+      "camera": "wide",
+      "transitionIn": { "type": "camera-zoom", "overlapFrames": 10 },
+      "audioCues": { "ambience": "deep-space-bed", "scoreMood": "cosmic-curiosity-bed" },
+      "motionScene": {
+        "sceneGroupId": "m2-06",
+        "compositionFamily": "journey-follow-path",
+        "colorMood": "discovery",
+        "transition": { "type": "camera-zoom", "overlapFrames": 10 },
+        "cameraDirector": { "preset": "object-follow", "intent": "follow", "targetObjectId": "comet-reel" },
+        "objects": [
+          {
+            "id": "comet-reel",
+            "kind": "comet",
+            "isHero": true,
+            "layerId": "world",
+            "position": { "x": 300, "y": 640 },
+            "baseRadius": 120,
+            "metadata": { "tailAngleDeg": -150 },
+            "tracks": {
+              "position": [
+                { "frame": 0, "x": 280, "y": 640, "easing": "ease-in-out" },
+                { "frame": 94, "x": 760, "y": 820, "easing": "ease-in-out" }
+              ]
+            },
+            "motionLayers": [
+              { "presetId": "comet-tail-stream", "slot": "primary", "loopMode": "continuous", "speed": 1.6, "amplitude": 1.2 }
+            ]
+          },
+          {
+            "id": "asteroid-reel",
+            "kind": "asteroid",
+            "layerId": "world",
+            "position": { "x": 730, "y": 1060 },
+            "baseRadius": 95,
+            "motionLayers": [
+              { "presetId": "asteroid-tumble", "slot": "primary", "loopMode": "continuous", "speed": 1.4, "amplitude": 1 }
+            ]
+          }
+        ],
+        "textCues": [
+          { "id": "m2-c6", "text": "Sao chổi & Tiểu hành tinh", "role": "scientific-label", "startFrame": 8, "endFrame": 88, "space": "screen", "x": 540, "y": 240, "align": "middle", "fontSize": 52, "animation": "highlight-wipe" }
+        ]
+      }
+    },
+    {
+      "id": "m2_s07_diagram_waves",
+      "silent": true,
+      "durationFrames": 95,
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "orbit",
+      "expression": "focused",
+      "camera": "static",
+      "transitionIn": { "type": "wipe", "overlapFrames": 10 },
+      "audioCues": { "ambience": "deep-space-bed", "scoreMood": "cosmic-curiosity-bed" },
+      "motionScene": {
+        "sceneGroupId": "m2-07",
+        "compositionFamily": "top-down-diagram",
+        "colorMood": "discovery",
+        "intentionalHoldReason": "Camera holds steady so viewer inspects animated wave propagation and draw-on telemetry.",
+        "cameraDirector": {
+          "preset": "camera-hold",
+          "intent": "compare",
+          "justification": "Camera holds steady so viewer inspects animated wave propagation and draw-on telemetry."
+        },
+        "objects": [
+          {
+            "id": "diagram-reel",
+            "kind": "diagram-graph",
+            "isHero": true,
+            "layerId": "world",
+            "position": { "x": 540, "y": 780 },
+            "baseRadius": 230,
+            "metadata": { "diagramKind": "wave-pulse", "diagramValues": [12, 28, 46, 70, 92], "drawOnDurationFrames": 42 },
+            "motionLayers": [
+              { "presetId": "diagram-draw-on", "slot": "primary", "loopMode": "one-shot", "speed": 1, "amplitude": 1 },
+              { "presetId": "wave-pulse-propagate", "slot": "secondary", "loopMode": "continuous", "speed": 1.3, "amplitude": 1 }
+            ]
+          },
+          {
+            "id": "vector-reel",
+            "kind": "tangent-arrow",
+            "layerId": "world",
+            "position": { "x": 540, "y": 1140 },
+            "baseRadius": 120,
+            "metadata": { "angleDeg": -15, "lengthPx": 220, "velocityLabel": "Vector v" },
+            "motionLayers": [
+              { "presetId": "vector-flow-pulse", "slot": "secondary", "loopMode": "continuous", "speed": 1.4, "amplitude": 1 }
+            ]
+          }
+        ],
+        "textCues": [
+          { "id": "m2-c7", "text": "Sơ đồ sóng & Vector", "role": "educational-callout", "startFrame": 10, "endFrame": 88, "space": "screen", "x": 540, "y": 240, "align": "middle", "fontSize": 54, "animation": "data-reveal" }
+        ]
+      }
+    },
+    {
+      "id": "m2_s08_tomhung_finale",
+      "silent": true,
+      "durationFrames": 90,
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "celebrate",
+      "expression": "happy",
+      "camera": "pull",
+      "transitionIn": { "type": "camera-zoom", "overlapFrames": 10 },
+      "audioCues": { "ambience": "deep-space-bed", "scoreMood": "cosmic-curiosity-bed" },
+      "motionScene": {
+        "sceneGroupId": "m2-08",
+        "compositionFamily": "character-reaction-closeup",
+        "colorMood": "light",
+        "cameraDirector": { "preset": "camera-settle", "intent": "resolve", "targetObjectId": "tomhung-host", "fromZoom": 1.24, "toZoom": 1.0 },
+        "objects": [
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "isHero": true,
+            "layerId": "world",
+            "position": { "x": 540, "y": 860 },
+            "baseRadius": 128,
+            "motionLayers": [
+              { "presetId": "gentle-float", "slot": "secondary", "loopMode": "continuous", "speed": 1, "amplitude": 1 },
+              { "presetId": "pendulum-sway", "slot": "secondary", "loopMode": "ping-pong", "speed": 0.9, "amplitude": 0.8 }
+            ],
+            "tomhungStates": [
+              { "frame": 0, "facing": "front", "emotion": "excited", "motion": "zero-gravity" },
+              { "frame": 32, "facing": "front", "emotion": "proud", "motion": "brand-signature", "brandSignatureVariant": "fly-wave", "fxKind": "sparks" }
+            ]
+          }
+        ],
+        "textCues": [
+          { "id": "m2-c8", "text": "Thư viện Chuyển động 1.3", "role": "title", "startFrame": 10, "endFrame": 84, "space": "screen", "x": 540, "y": 240, "align": "middle", "fontSize": 52, "animation": "characterless-kinetic-title" }
+        ]
+      }
+    }
+  ]
+}

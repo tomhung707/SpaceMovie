@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-m5-earth-rotation-cinematic",
+  "verifiedAt": "2026-12-10",
+  "sources": [
+    {
+      "id": "SRC-NASA",
+      "publisher": "NASA NSSDC",
+      "title": "Earth Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+      "factsSupported": [
+        "Bán kính xích đạo 6.378,137 km và chu kỳ tự quay theo sao 23,9345 giờ cho tốc độ tại xích đạo xấp xỉ 1.674 km/h.",
+        "Gia tốc hiệu dụng tại xích đạo khoảng 9,780 m/s²."
+      ],
+      "httpStatus": 200
+    },
+    {
+      "id": "SRC-CALTECH",
+      "publisher": "Caltech/IPAC Cool Cosmos",
+      "title": "Why don't we feel Earth move?",
+      "url": "https://coolcosmos.ipac.caltech.edu/ask/60-Why-don-t-we-feel-Earth-move",
+      "factsSupported": [
+        "Cơ thể không dễ nhận thấy tác động của chuyển động chung đều đặn với môi trường.",
+        "Gia tốc do sự tự quay ở xích đạo khoảng 0,03 m/s². Phanh xe hay rẽ gấp là ví dụ gia tốc dễ nhận thấy."
+      ],
+      "httpStatus": 200
+    },
+    {
+      "id": "SRC-PENN",
+      "publisher": "Penn State, Department of Meteorology and Atmospheric Science",
+      "title": "10.3 Effects of Earth’s Rotation: Apparent Forces",
+      "url": "https://courses.ems.psu.edu/meteo300/node/709",
+      "factsSupported": [
+        "Điểm trên bề mặt có gia tốc hướng về trục quay, độ lớn ω²r với r là khoảng cách tới trục.",
+        "Tại xích đạo, công thức cho khoảng 0,034 m/s²."
+      ],
+      "httpStatus": 200
+    },
+    {
+      "id": "SRC-ILLINOIS",
+      "publisher": "University of Illinois, Department of Physics",
+      "title": "Spinning Earth Transport?",
+      "url": "https://van.physics.illinois.edu/ask/listing/13825",
+      "factsSupported": [
+        "Quán tính duy trì chuyển động theo phương ngang sẵn có khi người nhảy rời khỏi mặt đất."
+      ],
+      "httpStatus": 200
+    },
+    {
+      "id": "SRC-UTA",
+      "publisher": "University of Texas at Arlington",
+      "title": "Why can’t we feel the Earth moving?",
+      "url": "https://www.uta.edu/news/news-releases/2025/09/22/why-cant-we-feel-the-earth-moving",
+      "factsSupported": [
+        "Người và môi trường gần đó cùng chuyển động; ví dụ chuyến bay hành trình và tốc độ gần như đều."
+      ],
+      "httpStatus": 200
+    },
+    {
+      "id": "SRC-NASA-DAY",
+      "publisher": "NASA",
+      "title": "What Is Earth?",
+      "url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-earth/",
+      "factsSupported": [
+        "Vùng hướng về Mặt Trời được chiếu sáng; sự tự quay tạo chu kỳ ngày đêm tại hầu hết các nơi."
+      ],
+      "httpStatus": 200
+    }
+  ]
+}
