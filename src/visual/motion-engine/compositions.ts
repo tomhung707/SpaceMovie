@@ -44,6 +44,22 @@ export const COMPOSITION_PRESETS = {
     '9:16': { host: [.24, .426, .111], hero: [.63, .49, .192], support: [.50, .333, .076], title: [.46, .182, 'middle'] },
     '16:9': { host: [.22, .57, .127], hero: [.73, .51, .221], support: [.436, .51, .106], title: [.5, .19, 'middle'] },
   },
+  'split-screen-comparison': {
+    '9:16': { host: [.20, .63, .08], hero: [.50, .44, .28], support: [.74, .63, .11], title: [.50, .14, 'middle'], showHost: false },
+    '16:9': { host: [.18, .68, .09], hero: [.50, .50, .28], support: [.76, .64, .11], title: [.50, .15, 'middle'], showHost: false },
+  },
+  'top-down-diagram': {
+    '9:16': { host: [.22, .62, .085], hero: [.52, .45, .24], support: [.76, .52, .11], title: [.50, .14, 'middle'], showHost: false },
+    '16:9': { host: [.18, .66, .09], hero: [.52, .50, .26], support: [.78, .50, .12], title: [.50, .14, 'middle'], showHost: false },
+  },
+  'macro-insert': {
+    '9:16': { host: [.28, .58, .12], hero: [.64, .47, .22], support: [.38, .66, .09], title: [.50, .14, 'middle'] },
+    '16:9': { host: [.24, .58, .13], hero: [.66, .50, .24], support: [.36, .68, .10], title: [.50, .15, 'middle'] },
+  },
+  'pov-observer': {
+    '9:16': { host: [.26, .60, .11], hero: [.58, .42, .18], support: [.74, .62, .11], title: [.50, .14, 'middle'] },
+    '16:9': { host: [.22, .62, .12], hero: [.62, .46, .20], support: [.76, .64, .12], title: [.50, .15, 'middle'] },
+  },
 } as const satisfies Record<CompositionFamily, Record<MotionAspect, CompositionLayout>>;
 
 export const COLOR_MOOD_THEMES = {

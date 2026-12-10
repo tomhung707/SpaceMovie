@@ -222,7 +222,7 @@ test('all composition presets and moods resolve for portrait and landscape, whil
         else assert.equal(host, undefined);
       }
     }
-    assert.equal(slots.size, 8);
+    assert.equal(slots.size, CompositionFamilySchema.options.length);
     const authored = shotOf(MotionSceneSpecSchema.parse({
       compositionFamily: 'fullscreen-science-viz', colorMood: 'danger', theme: { primary: '#FFFFFF' },
       objects: [{ id: 'host', kind: RIG }, { id: 'active-host', kind: RIG, tracks: { position: [{ frame: 0, x: 27, y: 90 }] } }],
