@@ -1,32 +1,37 @@
-# Task Queue — Codex A (`worker/visual`, `D:\studio-visual`) — Phase 10C: TomHưng Cosmic Host, Compositions & Explorer
+# Task Queue — Codex Visual (`worker/visual`, `D:\studio-visual`) — Phase 10D: Visual Explanation Toolkit
 
 ## Owned Directories (ONLY Edit These)
-`src/visual/`, `src/explorer/`, `explorer.html`, `vite.explorer.config.ts`, `assets/visual.registry.json`, `tests/visual/`
+`src/visual/`, `src/explorer/`, `assets/visual.registry.json`, `tests/visual/`
 
 ## Strict Boundaries
-- Inspect `docs/references/tomhung-cosmic/tomhung-logo-original.webp`, `docs/references/tomhung-cosmic/tomhung-cosmic-design-sheet.jpg`, `contracts/motion.schema.ts`, `contracts/visual.types.ts`, and `src/visual/motion-engine/*`.
+- Read `contracts/motion.schema.ts`, `docs/PHASE10D_VISUAL_AUDIT.md`, `src/visual/motion-engine/primitives.tsx`, `src/visual/motion-engine/artwork.tsx`, `src/visual/motion-engine/compositions.ts`, `src/visual/motion-engine/tomhung-cosmic.tsx`, and `src/visual/motion-engine/tomhung-rig.ts`.
 - **DO NOT** edit `contracts/`, `src/compiler/`, `src/composition/`, `src/audio/`, `src/render/`, `src/qa/`, `projects/`, `docs/`, `skills/`, or `assets/audio.registry.json`.
-- Keep HD-2D `tomhung-v1`, `guide-probe-v1`, and all legacy StylePacks intact.
+- **DO NOT redesign `tomhung-cosmic-v1`**: preserve `#FFFFFF` asymmetric body, black `T` emblem (front/3-4 only, ZERO eyes/mouth/hair), `#FFD42A` two-peak crown, small limbs, and `candidate` status. Preserve HD-2D `tomhung-v1` and `guide-probe-v1`.
 
 ## Tasks
-1. **TomHưng Cosmic Procedural SVG Rig (`src/visual/motion-engine/tomhung-rig.ts` + `src/visual/motion-engine/tomhung-cosmic.tsx`):**
-   - Implement `tomhung-cosmic-v1` (status `'candidate'`, NEVER `'LOCKED'`) faithful to both reference images:
-     - Asymmetric rounded white body (`#FFFFFF`), consistent crisp ink stroke (`#101219`), minimalist black `T` emblem on front/three-quarter views (ZERO eyes/mouth/hair; NEVER morph `T` into a face), clean white back on `back` view, contoured side profile on `side`.
-     - Golden two-peak pointed crown (`#FFD42A` shaded gradient + concave center dip) atop head with independent damped-spring secondary-motion pivot.
-     - Small dark-lined flexible arms with white mitten hands + small white feet + cyan (`#45D7EF`) floating shadow + expression FX (`?`, golden/cyan sparks, shock lines, orbital holo).
-     - Analytical 2-bone arm IK solver + FK/IK blending + anticipation/follow-through/arcs + 5 views (`front`, `three-quarter-left`, `three-quarter-right`, `side`, `back`).
-     - Export `TOMHUNG_RIG_SPEC`, `TOMHUNG_MOTION_LIBRARY_MANIFEST`, `evaluateTomHungPose()`, and all **15 Tier 1 motions** (`idle-float`, `idle-breathe`, `talk-gesture`, `present`, `look-at`, `point-left`, `point-right`, `point-up`, `curious`, `think`, `surprise`, `hold-object`, `release-object`, `fly`, `enter`, `exit`, `brand-signature` with 3 variants `fly-wave`, `crown-bounce`, `portal-reveal` lasting 0.5–1.5s).
-     - Support held props (`prop-pointer`, `prop-magnifying-glass`, `prop-ruler`, `prop-telescope`, `prop-notebook`, `marble`, `earth`) + render `human-silhouette` scale reference (`~1.70m`) cleanly.
-   - Emit DOM QA attributes on TomHưng root SVG `<g>`: `data-tomhung-rig="tomhung-cosmic-v1"`, `data-tomhung-facing`, `data-tomhung-motion`, `data-tomhung-t-emblem="visible|hidden"`, `data-tomhung-crown-valid="1"`, `data-tomhung-hand-left`, `data-tomhung-hand-right`, `data-tomhung-gesture-error-px`, `data-tomhung-ik-reachable="1|0"`, and `data-hero-object="1"` when `spec.isHero`.
-   - Export SVG specimen components for model sheet, pose sheet (5 views), expression sheet, and 3 brand-signature strips so Lead QA can render & inspect them.
-2. **Typography QA Instrumentation Fix (`src/visual/motion-engine/typography.tsx`):**
-   - Emit `data-motion-full-text` as combined `${cue.text}${cue.subtext ? ' ' + cue.subtext : ''}`, plus `data-motion-main-text={cue.text}`, `data-motion-subtext={cue.subtext ?? ''}`, and `data-motion-effective-opacity` (numeric product `fade * revealOpacity`, `0..1`).
-3. **Composition Presets & Color Moods (`src/visual/motion-engine/compositions.ts` + wire into `artwork.tsx`, `scene-graph.ts`, `CosmicMotionStage.tsx`):**
-   - Implement all 8 `CompositionFamily` layout presets cleanly for BOTH `9:16` and `16:9` plus all 6 `ColorMood` themes (`light`, `darkness`, `temperature`, `danger`, `mystery`, `discovery`).
-   - Support optional `debugOverlay` prop (`safeZones`, `rig`, `focalTarget`, `collision`) strictly for Style Explorer inspection (never rendered when omitted).
-   - Register `tomhung-cosmic-v1` (`status: 'candidate'`, `license: 'ORIGINAL-INTERNAL'`), `human-silhouette`, and TomHưng props in `assets/visual.registry.json`.
-4. **Upgrade Style Explorer (`src/explorer/StyleExplorerApp.tsx`, `cosmicSamples.ts`, `explorer.css`):**
-   - Add TomHưng pose gallery, motion preview & selection (all Tier 1 + 3 brand signatures), emotion, facing, motion blending frames, gesture target X/Y or object, held-object attachment, camera presets, 8 composition presets, 9:16 & 16:9 switcher, timeline scrubbing, debug overlay toggles, and Export JSON config button.
-5. **Tests & Verification (`tests/visual/tomhung-cosmic.test.ts`):**
-   - Cover rig invariants (`T` front/back visibility, zero eyes/mouth, crown bounds), IK reachability/clamping, seeded property tests, camera/worldToScreen inverse round-trip, typography DOM attributes, composition presets 9:16 + 16:9, zero regression on existing visual tests.
-   - Run `npm.cmd run typecheck`, `npm.cmd test`, and `npm.cmd run explorer:build` in `D:\studio-visual`, then commit cleanly on `worker/visual`.
+1. **Visual Explanation Toolkit (`src/visual/motion-engine/explanation-primitives.tsx` + wire into `primitives.tsx` / `artwork.tsx`):**
+   Implement the 8 newly locked `MotionObjectKind` primitives purely as deterministic SVG functions of frame/seconds/seed, controlled entirely via `MotionObjectSpec` + `metadata`:
+   - `ocean-cutaway`: Layered oceanic cross-section (`metadata.freezeProgress` `0..1`, crystalline surface ice cap, insulating boundary glow, deep liquid-water currents, and heat-retention directional arrows). Emit `data-visual-evidence="ocean-cutaway"` and `data-cutaway-layers="ice,liquid"`.
+   - `hydrothermal-vent`: Seafloor basalt chimney, warm mineral plume (`metadata.plumeIntensity`), twilight-deep ocean gradient, and stylized glowing chemosynthesis microbes (`metadata.showOrganisms !== false`). Emit `data-visual-evidence="hydrothermal-vent"` and `data-vent-organisms="1"`.
+   - `tangent-arrow`: Crisp high-contrast tangential velocity vector (`metadata.angleDeg`, `metadata.lengthPx`, `metadata.velocityLabel`) with glowing arrowhead & dashed inertial continuation. Emit `data-visual-evidence="tangent-arrow"`.
+   - `gravity-wave-ring`: Expanding ripples & relativistic speed marker (`metadata.speedLabel`) synchronized with `emitProgress` (`0..1`). Emit `data-visual-evidence="gravity-wave-ring"`.
+   - `distance-track`: Explicit cosmic distance ruler / pullback gauge (`metadata.distanceLabel`, `metadata.startLabel`, `metadata.endLabel`, `emitProgress` `0..1`). Emit `data-visual-evidence="distance-track"` and `data-ruler-visible="1"`.
+   - `observer-viewpoint`: Translucent observer line-of-sight FOV cone (`metadata.fovDeg`, `metadata.angleDeg`, `metadata.viewLabel`) showing what an Earth observer sees on screen. Emit `data-visual-evidence="observer-viewpoint"`.
+   - `surface-marker`: High-contrast radial surface beacon / flag (`metadata.markerColor`, `metadata.markerLabel`, `metadata.angleOffsetDeg`) anchored cleanly on rotating/non-rotating celestial bodies (`parentId` or standalone). Emit `data-visual-evidence="surface-marker"` and `data-surface-marker-angle={String(...)}`.
+   - `split-panel`: Clean dual-pane vertical or side-by-side schematic divider (`metadata.leftTitle`, `metadata.rightTitle`, `metadata.orientation`) for direct hypothesis comparison. Emit `data-visual-evidence="split-panel"`.
+   - Also emit `data-visual-evidence={kind}` on existing scientific objects (`earth`, `sun`, `moon`, `marble`, `photon-stream`, `gravity-grid`, `orbit-ring`, `scale-ruler`, `human-silhouette`) and `data-ruler-visible="1"` on `scale-ruler`.
+   - Add optional limb beacon rendering directly inside `Moon` (`Rock`) when `spec.metadata?.surfaceMarkerColor` is set, emitting `data-surface-marker-angle`.
+
+2. **Human Reference Label & Rig Interaction Polish (`tomhung-cosmic.tsx`, `tomhung-rig.ts`):**
+   - Fix `HumanSilhouette` height label sizing & placement (use compact pill badge at top-left or crisp `fontSize="16"` centered well within bounds using `metadata.humanLabelCompact ?? metadata.silhouetteLabel ?? 'Người 1,70 m'`) so it never overlaps `scale-note` cues on `720x1280` or `540x960`.
+   - Ensure `scale-ruler`, `distance-track`, `tangent-arrow`, and cutaways render clean legible labels (`>= 18px` inside art viewBox so screen size stays legible on mobile).
+
+3. **New Composition Presets & Asset Registry (`compositions.ts`, `assets/visual.registry.json`, `src/explorer/`):**
+   - Tune and refine the 4 new `CompositionFamily` presets seeded on `main` in `compositions.ts` (`split-screen-comparison`, `top-down-diagram`, `macro-insert`, `pov-observer` in both `9:16` and `16:9`) as needed while keeping all `CompositionFamilySchema.options` presets distinct.
+   - Register all 8 new object kinds in `assets/visual.registry.json` (`license: "ORIGINAL-INTERNAL"`, version `"1.0.0"`, `compatibleRigs: ["cosmic-motion-v1"]`).
+   - Add an **Explanation Toolkit** preview gallery / preset mode in Style Explorer (`src/explorer/`) so reviewers can inspect all 8 new primitives live alongside TomHưng.
+
+4. **Tests & Verification (`tests/visual/explanation-primitives.test.ts`):**
+   - Test rendering & DOM attributes for all 8 new primitives, Moon surface marker angle reactivity, compact `HumanSilhouette` bounds, all 12 `CompositionFamily` presets in `9:16` + `16:9`, and visual registry entries.
+   - Run `npm.cmd run typecheck`, `npm.cmd test`, and `npm.cmd run explorer:build` in `D:\studio-visual`.
+   - Commit cleanly on `worker/visual` (do not commit caches, `out/`, or `node_modules`).

@@ -1,0 +1,397 @@
+{
+  "schemaVersion": "2.0",
+  "id": "cosmic-sun-vanish-ab-10c",
+  "title": "Nếu Mặt Trời biến mất (Phase 10C A/B Comparison)",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "seed": 1088,
+  "style": "cosmic-motion-v1",
+  "timingSource": "aligned-vo",
+  "captionMode": "karaoke",
+  "showProgressBar": true,
+  "showTitleBanner": false,
+  "caption": {
+    "fontFamily": "Segoe UI, Arial, sans-serif",
+    "fontSize": 52,
+    "color": "#FFF6E8",
+    "highlight": "#FFD42A",
+    "outline": "#061821",
+    "outlineWidth": 8,
+    "lineSpacing": 1.24,
+    "maxLines": 2,
+    "safeZone": "mobile-9x16"
+  },
+  "motionTimeline": {
+    "runtimeVersion": "cosmic-motion-1.1.0",
+    "creativeDirectionPlan": {
+      "schemaVersion": "1.0",
+      "briefId": "cosmic-sun-vanish-ab-10c",
+      "archetype": "cause-and-effect",
+      "centralQuestion": "Nếu Mặt Trời đột ngột biến mất, vì sao Trái Đất không tối ngay lập tức?",
+      "hookPromise": "TomHưng dẫn camera từ khoảnh khắc Mặt Trời biến mất tới hành trình tia nắng 8 phút 20 giây",
+      "closingTakeaway": "Ánh sáng cần trung bình 8 phút 20 giây để vượt 149,6 triệu km tới Trái Đất",
+      "beats": [
+        {
+          "beatId": "ab10c_b1_hook",
+          "startFrame": 0,
+          "endFrame": 152,
+          "narrativePurpose": "Mặt Trời biến mất trong giả định nhưng Trái Đất vẫn sáng nắng",
+          "scienceClaimIds": ["CL-01", "CL-02"],
+          "expectedTakeaway": "Trái Đất chưa tối ngay lập tức khi Mặt Trời tắt",
+          "heroObject": "earth",
+          "focalTarget": "earth",
+          "compositionFamily": "character-led-opening",
+          "characterId": "tomhung-cosmic-v1",
+          "facing": "three-quarter-right",
+          "emotion": "surprised",
+          "motion": "point-right",
+          "gestureTarget": "earth",
+          "emphasisWord": "biến",
+          "cameraAction": "establish sun ghost ring and track to sunlit earth with TomHưng",
+          "transitionIntent": "camera-zoom",
+          "colorAndLighting": "mystery",
+          "expectedVisualPayoff": "TomHưng chỉ hướng Trái Đất vẫn đang rực sáng"
+        },
+        {
+          "beatId": "ab10c_b2_journey",
+          "startFrame": 0,
+          "endFrame": 215,
+          "narrativePurpose": "Dòng photon vượt 149,6 triệu km khi đồng hồ đếm tiến tới 08:20",
+          "scienceClaimIds": ["CL-02"],
+          "expectedTakeaway": "Tổng thời gian truyền ánh sáng trung bình khoảng 8 phút 20 giây",
+          "heroObject": "earth",
+          "focalTarget": "earth",
+          "compositionFamily": "journey-follow-path",
+          "characterId": "tomhung-cosmic-v1",
+          "facing": "front",
+          "emotion": "explaining",
+          "motion": "present",
+          "lookAtTarget": "earth",
+          "emphasisWord": "tám",
+          "cameraAction": "follow photon journey and push gently into final arrival",
+          "transitionIntent": "camera-zoom",
+          "colorAndLighting": "light",
+          "expectedVisualPayoff": "Đồng hồ mô phỏng chạm 08:20 đúng lúc photon cuối tới Trái Đất"
+        }
+      ]
+    },
+    "layers": [
+      { "id": "stars", "depth": 0.16, "opacity": 1 },
+      { "id": "nebula", "depth": 0.44, "opacity": 0.92 },
+      { "id": "world", "depth": 1, "opacity": 1 },
+      { "id": "foreground", "depth": 1.28, "opacity": 0.92 }
+    ],
+    "sharedObjects": [
+      {
+        "id": "sun",
+        "kind": "sun",
+        "label": "Mặt Trời",
+        "layerId": "world",
+        "position": { "x": 460, "y": 540 },
+        "baseRadius": 175
+      },
+      {
+        "id": "sun-ghost-ring",
+        "kind": "orbit-ring",
+        "label": "Vị trí Mặt Trời cũ",
+        "layerId": "world",
+        "position": { "x": 460, "y": 540 },
+        "baseRadius": 180,
+        "opacity": 0
+      },
+      {
+        "id": "earth",
+        "kind": "earth",
+        "label": "Trái Đất",
+        "layerId": "world",
+        "position": { "x": 740, "y": 1030 },
+        "baseRadius": 150
+      },
+      {
+        "id": "tomhung-host",
+        "kind": "tomhung-cosmic-v1",
+        "label": "TomHưng",
+        "layerId": "world",
+        "position": { "x": 280, "y": 1020 },
+        "baseRadius": 120
+      }
+    ]
+  },
+  "shots": [
+    {
+      "id": "s01_hook",
+      "chapterId": "ch01_hook",
+      "narrativePurpose": "Show thought-experiment assumption as Sun fades out while sunlight already en route keeps Earth illuminated",
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "orbit",
+      "expression": "surprised",
+      "camera": "tracking",
+      "transitionIn": { "type": "cut", "overlapFrames": 0 },
+      "role": "narrator",
+      "voiceId": "narrator-vi-explainer",
+      "dialogueText": "Giả sử ngay lúc này Mặt Trời đột ngột biến mất. Bầu trời trên Trái Đất vẫn chưa tối ngay đâu.",
+      "editing": { "trimVoSilence": true, "leadInMs": 80, "tailOutMs": 120 },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [{ "id": "cosmic-whoosh", "frame": 16, "volume": 0.65 }]
+      },
+      "motionScene": {
+        "sceneGroupId": "ab10c-s01",
+        "compositionFamily": "character-led-opening",
+        "colorMood": "mystery",
+        "claimIds": ["CL-01", "CL-02"],
+        "notToScaleLabel": "Giả định tưởng tượng · Không theo tỉ lệ",
+        "objects": [
+          {
+            "id": "sun",
+            "kind": "sun",
+            "layerId": "world",
+            "tracks": {
+              "scale": [
+                { "frame": 0, "value": 1 },
+                { "frame": 28, "value": 1.15, "easing": "ease-out" },
+                { "frame": 46, "value": 0.06, "easing": "ease-in" }
+              ],
+              "opacity": [
+                { "frame": 0, "value": 1 },
+                { "frame": 34, "value": 1 },
+                { "frame": 50, "value": 0.14, "easing": "ease-out" }
+              ]
+            }
+          },
+          {
+            "id": "sun-ghost-ring",
+            "kind": "orbit-ring",
+            "layerId": "world",
+            "color": "#94A3B8",
+            "tracks": {
+              "opacity": [
+                { "frame": 32, "value": 0 },
+                { "frame": 54, "value": 0.85, "easing": "ease-out" }
+              ],
+              "scale": [
+                { "frame": 32, "value": 0.9 },
+                { "frame": 65, "value": 1.0, "easing": "ease-out" }
+              ]
+            }
+          },
+          {
+            "id": "earth",
+            "kind": "earth",
+            "isHero": true,
+            "layerId": "world",
+            "tracks": {
+              "position": [{ "frame": 0, "x": 760, "y": 1000 }],
+              "scale": [{ "frame": 0, "value": 1.02 }]
+            }
+          },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "world",
+            "tomhungStates": [
+              { "frame": 0, "facing": "front", "emotion": "surprised", "motion": "surprise", "lookAtObjectId": "sun", "motionBlendFrames": 8 },
+              { "frame": 52, "facing": "three-quarter-right", "emotion": "explaining", "motion": "point-right", "gestureTargetObjectId": "earth", "lookAtObjectId": "earth", "motionBlendFrames": 8 }
+            ],
+            "tracks": {
+              "position": [
+                { "frame": 0, "x": 270, "y": 1040 },
+                { "frame": 58, "x": 310, "y": 1020, "easing": "ease-in-out" }
+              ]
+            }
+          }
+        ],
+        "cameraTrack": [
+          { "frame": 0, "x": 540, "y": 820, "zoom": 0.94, "zoomSpace": "log", "easing": "ease-in-out" },
+          { "frame": 88, "x": 540, "y": 860, "zoom": 1.02, "zoomSpace": "log", "easing": "ease-in-out" }
+        ],
+        "textCues": [
+          {
+            "id": "ab10c-hook-title",
+            "text": "MẶT TRỜI BIẾN MẤT?",
+            "subtext": "Giả định — Trái Đất chưa tối ngay",
+            "role": "title",
+            "space": "screen",
+            "x": 540,
+            "y": 230,
+            "fontSize": 56,
+            "startFrame": 4,
+            "endFrame": 144,
+            "animation": "masked-rise",
+            "claimIds": ["CL-01", "CL-02"]
+          },
+          {
+            "id": "ab10c-earth-lit",
+            "text": "Vẫn còn nắng",
+            "role": "callout",
+            "space": "world-anchored",
+            "anchorObjectId": "earth",
+            "x": -210,
+            "y": -200,
+            "align": "start",
+            "fontSize": 34,
+            "startFrame": 48,
+            "endFrame": 146,
+            "animation": "clip-wipe",
+            "leaderLine": { "enabled": true, "style": "solid-elbow", "targetOffset": { "x": -65, "y": -55 } },
+            "claimIds": ["CL-02"]
+          }
+        ],
+        "beats": [
+          { "id": "ab10c-b1-sun", "startFrame": 0, "endFrame": 56, "label": "Sun flashes out and TomHưng reacts", "focusObjectId": "sun" },
+          { "id": "ab10c-b2-earth", "startFrame": 56, "endFrame": 152, "label": "TomHưng points to sunlit Earth still receiving photons", "focusObjectId": "earth" }
+        ],
+        "motionEvents": [
+          { "id": "ab10c-e1", "type": "character-reaction", "characterEvent": "character-surprise", "frame": 6, "intensity": 0.72 },
+          { "id": "ab10c-e2", "type": "scientific-interaction", "characterEvent": "character-interact", "frame": 56, "intensity": 0.65 }
+        ]
+      }
+    },
+    {
+      "id": "s02_light_delay",
+      "chapterId": "ch01_hook",
+      "narrativePurpose": "Show elapsed simulation time advancing to total 8:20 average sunlight travel time across 149.6M km",
+      "background": "solar-orbit",
+      "character": "tomhung-cosmic-v1",
+      "motion": "trajectory",
+      "expression": "focused",
+      "camera": "static",
+      "transitionIn": { "type": "camera-zoom", "overlapFrames": 6 },
+      "role": "narrator",
+      "voiceId": "narrator-vi-explainer",
+      "dialogueText": "Vì từ khoảng cách trung bình một trăm bốn mươi chín phẩy sáu triệu cây số, ánh nắng cần tổng thời gian trung bình tám phút hai mươi giây mới tới nơi.",
+      "editing": { "trimVoSilence": true, "leadInMs": 80, "tailOutMs": 140 },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed",
+        "cinematicSfx": [{ "id": "cosmic-orbit-chime", "frame": 8, "volume": 0.55 }]
+      },
+      "motionScene": {
+        "sceneGroupId": "ab10c-s02",
+        "compositionFamily": "journey-follow-path",
+        "colorMood": "light",
+        "claimIds": ["CL-02"],
+        "notToScaleLabel": "Khoảng cách 149,6 triệu km · Không theo tỉ lệ",
+        "transition": {
+          "type": "camera-zoom",
+          "overlapFrames": 6,
+          "persistObjectIds": ["sun-ghost-ring", "earth", "tomhung-host"]
+        },
+        "objects": [
+          {
+            "id": "sun",
+            "kind": "sun",
+            "layerId": "world",
+            "tracks": {
+              "scale": [{ "frame": 0, "value": 0.08 }],
+              "opacity": [{ "frame": 0, "value": 0.14 }]
+            }
+          },
+          {
+            "id": "sun-ghost-ring",
+            "kind": "orbit-ring",
+            "layerId": "world",
+            "color": "#94A3B8",
+            "tracks": {
+              "opacity": [{ "frame": 0, "value": 0.9 }],
+              "scale": [{ "frame": 0, "value": 0.85 }]
+            }
+          },
+          {
+            "id": "earth",
+            "kind": "earth",
+            "isHero": true,
+            "layerId": "world",
+            "tracks": {
+              "position": [{ "frame": 0, "x": 750, "y": 1030 }],
+              "scale": [{ "frame": 0, "value": 1.06 }],
+              "opacity": [
+                { "frame": 0, "value": 1 },
+                { "frame": 165, "value": 1 },
+                { "frame": 205, "value": 0.45, "easing": "ease-out" }
+              ]
+            }
+          },
+          {
+            "id": "photons",
+            "kind": "photon-stream",
+            "layerId": "world",
+            "position": { "x": 460, "y": 540 },
+            "anchor": { "x": 0, "y": 0 },
+            "baseRadius": 280,
+            "targetObjectId": "earth",
+            "color": "#FFB703",
+            "tracks": {
+              "emitProgress": [
+                { "frame": 0, "value": 0.06 },
+                { "frame": 165, "value": 1.0, "easing": "linear" }
+              ]
+            }
+          },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "world",
+            "tomhungStates": [
+              { "frame": 0, "facing": "three-quarter-right", "emotion": "explaining", "motion": "present", "handAttachment": { "hand": "right", "propKind": "pointer" }, "lookAtObjectId": "earth", "motionBlendFrames": 8 },
+              { "frame": 150, "facing": "front", "emotion": "surprised", "motion": "surprise", "lookAtObjectId": "earth", "motionBlendFrames": 8 }
+            ],
+            "tracks": {
+              "position": [
+                { "frame": 0, "x": 300, "y": 1020 },
+                { "frame": 140, "x": 320, "y": 990, "easing": "ease-in-out" }
+              ]
+            }
+          }
+        ],
+        "cameraTrack": [
+          { "frame": 0, "x": 540, "y": 850, "zoom": 0.96, "zoomSpace": "log", "easing": "ease-in-out" },
+          { "frame": 115, "x": 550, "y": 860, "zoom": 1.02, "zoomSpace": "log", "easing": "ease-in-out" },
+          { "frame": 185, "targetObjectId": "earth", "targetOffset": { "x": -110, "y": -90 }, "zoom": 1.12, "zoomSpace": "log", "easing": "ease-out" }
+        ],
+        "textCues": [
+          {
+            "id": "ab10c-delay-title",
+            "text": "ĐỒNG HỒ ÁNH SÁNG",
+            "subtext": "149,6 triệu km",
+            "role": "title",
+            "space": "screen",
+            "x": 540,
+            "y": 230,
+            "fontSize": 52,
+            "startFrame": 4,
+            "endFrame": 205,
+            "animation": "word-stagger",
+            "claimIds": ["CL-02"]
+          },
+          {
+            "id": "ab10c-clock-820",
+            "text": "08:20",
+            "subtext": "Mô phỏng · 8:20 TB",
+            "role": "metric",
+            "space": "screen",
+            "x": 270,
+            "y": 1270,
+            "fontSize": 72,
+            "startFrame": 6,
+            "endFrame": 205,
+            "animation": "metric-counter",
+            "noReadCheck": true,
+            "metric": { "from": 0, "to": 500, "format": "clock-mmss", "decimals": 0 },
+            "claimIds": ["CL-02"]
+          }
+        ],
+        "beats": [
+          { "id": "ab10c-b3-travel", "startFrame": 0, "endFrame": 165, "label": "Photon wave crosses 149,6M km gap as clock ticks 00:00 -> 08:20", "focusObjectId": "photons" },
+          { "id": "ab10c-b4-arrival", "startFrame": 165, "endFrame": 215, "label": "Final wave reaches Earth; daylight fades", "focusObjectId": "earth" }
+        ],
+        "motionEvents": [
+          { "id": "ab10c-e3", "type": "measurement-reveal", "characterEvent": "scientific-reveal", "frame": 160, "intensity": 0.72 }
+        ]
+      }
+    }
+  ]
+}

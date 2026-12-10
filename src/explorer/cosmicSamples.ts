@@ -366,6 +366,10 @@ const compositionCopy = {
   'fullscreen-science-viz': ['Trường hấp dẫn', 'Hình dung quanh Trái Đất'],
   'character-reaction-closeup': ['TomHưng bất ngờ', 'Phản ứng cận cảnh'],
   'cause-effect-transformation': ['Từ bi đến hành tinh', 'Đổi thang quan sát'],
+  'split-screen-comparison': ['Đối chiếu hai mô hình', 'So sánh song song'],
+  'top-down-diagram': ['Sơ đồ từ trên xuống', 'Quỹ đạo và góc quay'],
+  'macro-insert': ['Cận cảnh khoa học', 'Phóng đại chi tiết'],
+  'pov-observer': ['Góc nhìn người quan sát', 'Từ mặt đất nhìn lên'],
 } satisfies Record<CompositionFamily, [string, string]>;
 
 export function tomHungPreviewShot(width = 1080, height = 1920, config: TomHungPreviewConfig = defaultTomHungPreview) {

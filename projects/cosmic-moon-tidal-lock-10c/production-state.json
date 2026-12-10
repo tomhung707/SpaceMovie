@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-moon-tidal-lock-10c",
+  "status": "draft",
+  "updatedAt": "2026-12-09T21:02:17.615Z",
+  "heartbeatAt": "2026-12-09T21:02:17.615Z",
+  "lastError": null,
+  "stages": {
+    "speech": {
+      "status": "completed",
+      "inputHash": "de156e3d186b101ad2afc8043c8c97de0835619a8d425406c7c60cf5191b6115",
+      "completedAt": "2026-12-09T21:02:17.615Z",
+      "wallMs": 27566,
+      "cacheStatus": "miss",
+      "outputs": [
+        "projects/cosmic-moon-tidal-lock-10c/vo.manifest.json"
+      ]
+    }
+  },
+  "approval": {
+    "status": "pending",
+    "approvedBy": null,
+    "approvedAt": null,
+    "previewHash": null,
+    "briefHash": null,
+    "runtimeVersion": null,
+    "notes": "Awaiting human review of preview video."
+  }
+}

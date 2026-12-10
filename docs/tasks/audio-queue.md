@@ -1,25 +1,29 @@
-# Task Queue — Codex B (`worker/audio`, `D:\studio-audio`) — Phase 10C: Science Speech Direction, Character SFX & Audio QA
+# Task Queue — Codex Audio (`worker/audio`, `D:\studio-audio`) — Phase 10D: Audio Verification & Common-Origin Stems
 
 ## Owned Directories (ONLY Edit These)
-`src/audio/`, `scripts/audio/`, `assets/audio.registry.json`, `public/sfx/`, `public/ambience/`, `public/bgm/`, `tests/audio/`
+`src/audio/`, `scripts/audio/`, `assets/audio.registry.json`, `tests/audio/`
 
 ## Strict Boundaries
-- Read `contracts/motion.schema.ts`, `src/audio/tts/voices.ts`, `src/audio/motion-sfx-mapper.ts`, and `assets/audio.registry.json`.
+- Read `contracts/motion.schema.ts`, `docs/PHASE10D_VISUAL_AUDIT.md`, `src/audio/audio-qa.ts`, `src/audio/mix/render-cinematic.ts`, and `scripts/audio/mix-cinematic.ts`.
 - **DO NOT** edit `contracts/`, `src/compiler/`, `src/composition/`, `src/visual/`, `src/render/`, `src/qa/`, `projects/`, `docs/`, or `assets/visual.registry.json`.
-- Keep `voice-tomhung` (`tomhung-v1`) locked identity & `narrator-vi-explainer` preset untouched (zero voice drift; no paid APIs).
+- **DO NOT** change `voice-tomhung` or `narrator-vi-explainer` voice identities or generate bulk new SFX assets; reuse the existing registered library cleanly.
 
 ## Tasks
-1. **Scientific Vietnamese Speech Direction & Emphasis Cues (`src/audio/tts/voices.ts` + `src/audio/emphasis-cues.ts`):**
-   - Expand `COSMIC_PRONUNCIATION_MAP` & add scientific unit/symbol pronunciation helpers (`cm`, `m`, `m/s`, `km/s`, `ESA`, `NSIDC`, `tỉ lệ`, astronomical/tidal terms) preserving caption restoration round-trip.
-   - Create `src/audio/emphasis-cues.ts`: deterministically extract aligned word/phrase emphasis timestamps, pause spans, confidence diagnostics, and phrase-level fallback spans from `VoManifest` / captions so Visual beats can align to spoken emphasis words.
-2. **TomHưng Character SFX & Original Brand Sound Motif (`scripts/audio/make_tomhung_sfx.py` + `assets/audio.registry.json` + `src/audio/motion-sfx-mapper.ts`):**
-   - Reuse existing Phase 6B 43-asset library first; synthesize clean, subtle `ORIGINAL-INTERNAL` 48 kHz stereo PCM16 WAVs into `public/sfx/` only for uncovered character/brand cues:
-     - `tomhung-float.wav`, `tomhung-jump.wav`, `tomhung-land.wav`, `tomhung-flyby.wav`, `tomhung-appear.wav`, `tomhung-surprise.wav`, `tomhung-interact.wav`, `tomhung-contact.wav`, `tomhung-crown-bounce.wav`, `tomhung-science-reveal.wav`, plus crisp ~0.9s original `tomhung-brand-signature.wav` motif.
-   - Register each in `assets/audio.registry.json` (`license: "ORIGINAL-INTERNAL"`, version `1.0.0`, `compatibleRigs: ["cosmic-motion-v1"]`, source script).
-   - Update `src/audio/motion-sfx-mapper.ts` to inspect `marker.characterEvent` (mapping all 11 `CharacterSfxEventType` values cleanly to registered SFX with strict cooldowns and restrained gains so VO stays clear).
-3. **Level 6 Audio QA Module (`src/audio/audio-qa.ts`):**
-   - Audit WAV files cleanly (deterministic header/PCM checks + optional `ffmpeg` ebur128 stats when available): missing audio, sample clipping / true peak `<= -1.0 dBTP`, integrated loudness target `-16 LUFS ± 1.5`, narration masking headroom, dead-air speech pauses, pronunciation fixtures, forced alignment confidence/fallback, gesture/SFX sync tolerance, cooldown compliance, and deterministic mix signature.
-4. **Tests & Verification (`tests/audio/tomhung-audio.test.ts`):**
-   - Verify voice lock integrity, new scientific pronunciation round-trip, `emphasis-cues.ts` extraction, `motion-sfx-mapper.ts` characterEvent mapping & cooldowns, all new WAV durations/48kHz stereo headroom, and Level 6 Audio QA (including negative failing cases!).
-   - Run `npm.cmd run typecheck` and `node --test tests/audio/tomhung-audio.test.ts tests/audio/motion-sfx-mapper.test.ts tests/audio/cosmic-audio.test.ts` (note honestly if existing Windows sandbox blocks reading `public/audio/phase6b/footstep-dirt-02.wav`).
-   - Commit cleanly on `worker/audio` (never stage `.venv*`, `.cache/`, `out/`).
+1. **Common-Origin Non-VO Stem (`src/audio/mix/render-cinematic.ts`):**
+   - In `mixCinematic()` when `stemsDir` is specified, in addition to writing individual `dialogue.wav`, `sfx.wav`, `ambience.wav`, `bgm.wav`, also mix and publish `background.wav` (exact summed + ducked `ambience + bgm + sfx` bed at the exact same sample rate `masterSampleRate`, origin frame `0`, and `plan.totalSamples` length as `dialogue.wav`).
+   - Ensure repeat invocations of `mixCinematic()` produce deterministic PCM output (clean float graph, deterministic dithering/resampling if applicable — verify via repeat-mix SHA-256 test).
+
+2. **Real Level 6 Verification Inputs & CLI Support (`src/audio/audio-qa.ts`, `scripts/audio/mix-cinematic.ts`):**
+   - Export a clean helper `buildLevel6AudioAuditInput(...)` (or extend `auditLevel6Audio`) in `src/audio/audio-qa.ts` that can:
+     - Read common-origin `dialogue.wav` and `background.wav` from `stemsDir` so `MASKING_UNVERIFIED` becomes real measured narration-to-background headroom verification (`>= 12 dB`).
+     - Compare `masterPath` against `repeatMixPath` (or compute mix signature verification) so `MIX_REPRODUCIBILITY_UNVERIFIED` becomes real pass/fail verification.
+     - Automatically construct `PronunciationFixture[]` from `VoManifest.utterances` (comparing `text` -> `prepareScientificPronunciation` vs `normalizedText` / `captions` restoration) so `PRONUNCIATION_UNVERIFIED` is genuinely audited.
+     - Build `motion` check inputs (`actual` SFX cues from `timeline.sfxCues` + `expected` from significant contact/motion events after suppression rules) so `SFX_SYNC_UNVERIFIED` is genuinely audited while honoring restraint (never penalizing intentional whoosh/riser cooldown suppression).
+     - Return structured speech timing diagnostics per shot (`speechOnsetMs`, `speechEndMs`, `trailingSilenceMs`, `lowConfidenceTokens`) plus an explicit `unverifiedChecks: string[]` list so nothing unverified is hidden.
+   - Optionally accept `--repeat-mix <path>` in `scripts/audio/mix-cinematic.ts` or write clean metadata cleanly without breaking existing `mix-cinematic.ts` CLI behavior.
+
+3. **Tests & Verification (`tests/audio/phase10d-audio-verification.test.ts`):**
+   - Test `mixCinematic()` writing `dialogue.wav` + `background.wav` with matching lengths/origins and verifying repeat-mix SHA-256 reproducibility.
+   - Test `auditLevel6Audio` + `buildLevel6AudioAuditInput` resolving all checks when stems + repeat-mix + pronunciation fixtures + motion cues are provided, AND catching masking violation, repeat-mix mismatch, pronunciation corruption, and SFX desync.
+   - Run `npm.cmd run typecheck` and `node --test tests/audio/*.test.ts` (note honestly if sandbox blocks `footstep-dirt-02.wav` EPERM in worker sandbox).
+   - Commit cleanly on `worker/audio`.

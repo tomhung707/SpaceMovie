@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-earth-marble-host",
+  "claims": [
+    {
+      "id": "CL-EM-01",
+      "statement": "Trái Đất có đường kính trung bình theo thể tích khoảng 12.742 km; trong mô hình giả định, TomHưng quy đổi Trái Đất thành viên bi đường kính 1,6 cm.",
+      "category": "thought-experiment-premise",
+      "sourceIds": ["SRC-NASA-EARTHFACT"],
+      "sourceUrls": ["https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"],
+      "applicabilityConditions": "Viên bi 1,6 cm là vật quy đổi minh họa; 12.742 km là số liệu trung bình từ NASA NSSDC.",
+      "confidence": "high",
+      "shotIds": ["s01_marble_hook"]
+    },
+    {
+      "id": "CL-EM-02",
+      "statement": "Mặt Trời có đường kính trung bình khoảng 1.391.400 km, gấp khoảng 109 lần đường kính Trái Đất.",
+      "category": "scientific-fact",
+      "sourceIds": ["SRC-NASA-SUNFACT", "SRC-NASA-EARTHFACT", "SRC-NASA-SUN-PORTAL"],
+      "sourceUrls": [
+        "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html",
+        "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+        "https://science.nasa.gov/sun/facts/"
+      ],
+      "applicabilityConditions": "Tỉ lệ đường kính tuyến tính ~109x (khác với tỉ lệ thể tích ~1,3 triệu lần).",
+      "confidence": "high",
+      "shotIds": ["s02_ratio_109x"]
+    },
+    {
+      "id": "CL-EM-03",
+      "statement": "Theo tỉ lệ đường kính ~109 lần, nếu Trái Đất là viên bi 1,6 cm thì Mặt Trời có đường kính 1,6 cm × 109 ≈ 1,74 m — tương đương chiều cao một người trưởng thành (~1,70 m).",
+      "category": "simplified-model",
+      "sourceIds": ["SRC-NASA-SUNFACT", "SRC-NASA-EARTHFACT"],
+      "sourceUrls": [
+        "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html",
+        "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+      ],
+      "applicabilityConditions": "Hình so sánh đường kính theo đúng tỉ lệ viên bi 1,6 cm vs quả cầu 1,74 m và hình bóng người trưởng thành 1,70 m; khoảng cách trong khung thu hẹp (không theo 1 AU).",
+      "confidence": "high",
+      "shotIds": ["s03_human_height_reveal", "s04_cosmic_payoff"]
+    }
+  ]
+}

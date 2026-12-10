@@ -9,7 +9,9 @@ import profile from './tomhung-voice-profile.json' with { type: 'json' };
 const pause = z.number().int().min(0).max(5_000);
 const phrase = z.string().trim().min(1).regex(/^[\p{L}\p{M}]+(?:[ '-][\p{L}\p{M}]+)*$/u);
 // Written terms can contain digits or a unit slash, while spoken forms use words.
-const pronunciationKey = z.string().trim().regex(/^[\p{L}\p{M}\p{Nd}]+(?:(?:[ '-][\p{L}\p{M}\p{Nd}]+)*|\/[\p{L}\p{M}\p{Nd}]+)$/u);
+const pronunciationKey = z.string().trim().regex(
+  /^(?:[%×]|°[CF]|[\p{L}\p{M}\p{N}]+(?:(?:[ '-][\p{L}\p{M}\p{N}]+)*|\/[\p{L}\p{M}\p{N}]+))$/u,
+);
 const pausesSchema = z.strictObject({
   commaMs: pause.optional(),
   sentenceMs: pause.optional(),
@@ -27,15 +29,39 @@ export const speechOptionsSchema = z.strictObject({
 });
 export type SpeechOptions = z.infer<typeof speechOptionsSchema>;
 
+export const SCIENTIFIC_UNIT_READINGS = {
+  mm: 'mi li mét',
+  cm: 'xen ti mét',
+  m: 'mét',
+  km: 'ki lô mét',
+  'm/s': 'mét trên giây',
+  'km/s': 'ki lô mét trên giây',
+  'km/h': 'ki lô mét trên giờ',
+  'm²': 'mét vuông',
+  'm³': 'mét khối',
+  '°C': 'độ xê',
+  '°F': 'độ ép',
+  '%': 'phần trăm',
+  '×': 'lần',
+} as const;
+
 export const COSMIC_PRONUNCIATION_MAP = {
+  ...SCIENTIFIC_UNIT_READINGS,
   CO2: 'xê ô hai',
+  'CO₂': 'xê ô hai',
   AU: 'đơn vị thiên văn',
   NASA: 'Na-sa',
   NOAA: 'Nô-a',
   LIGO: 'Lai-gô',
   ISS: 'Trạm Vũ trụ Quốc tế',
-  km: 'ki lô mét',
-  'km/s': 'ki lô mét trên giây',
+  ESA: 'ê ét a',
+  NSIDC: 'en ét i đê xê',
+  'tỉ lệ': 'tỉ lệ',
+  'tỷ lệ': 'tỉ lệ',
+  'chân trời sự kiện': 'chân trời sự kiện',
+  'lực thủy triều': 'lực thủy triều',
+  Roche: 'Rô-sơ',
+  spaghettification: 'sự kéo giãn do lực thủy triều',
 } as const;
 
 export const TOMHUNG_VOICE_ID = 'voice-tomhung';
@@ -72,30 +98,63 @@ export async function loadAudioRegistry(root: string) {
 
 const audibleCharacters = (text: string) => text.normalize('NFC').replace(/[^\p{L}\p{M}\p{N}]/gu, '').length;
 
+type PronunciationReplacement = {
+  name: string;
+  start: number;
+  end: number;
+  spaceBefore?: boolean;
+  spaceAfter?: boolean;
+};
+
 export function preparePronunciation(text: string, dictionary: Record<string, string> = {}) {
   const normalized = normalizeText(text);
   const entries = new Map(Object.entries(dictionary).map(([name, value]) => [normalizeText(name).toLowerCase(), normalizeText(value)]));
   const names = [...entries.keys()].sort((a, b) => b.length - a.length);
-  if (!names.length) return { spoken: normalized, replacements: [] };
-  const escaped = names.map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-  const matches = normalized.matchAll(new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])(?:${escaped.join('|')})(?![\\p{L}\\p{M}\\p{N}])`, 'giu'));
+  if (!names.length) return { spoken: normalized, replacements: [] as PronunciationReplacement[] };
+
+  const scientificUnits = new Set(Object.keys(SCIENTIFIC_UNIT_READINGS).map((name) => name.toLowerCase()));
+  const symbols = new Set(['%', '×', '°c', '°f']);
+  const word = String.raw`[\p{L}\p{M}\p{N}]`;
+  const alternatives = names.map((name) => {
+    const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    if (symbols.has(name)) return name.startsWith('°') ? `${escaped}(?!${word})` : escaped;
+    // A unit may follow a digit directly, but never match part of a word or unit fraction.
+    if (scientificUnits.has(name)) return String.raw`(?<![\p{L}\p{M}/])${escaped}(?![\p{L}\p{M}\p{N}/])`;
+    return `(?<!${word})${escaped}(?!${word})`;
+  });
 
   let cursor = 0;
   let spoken = '';
   let count = 0;
-  const replacements = [];
-  for (const match of matches) {
-    const opening = normalized.slice(cursor, match.index);
+  const replacements: PronunciationReplacement[] = [];
+  for (const match of normalized.matchAll(new RegExp(alternatives.join('|'), 'giu'))) {
     const name = match[0];
-    const reading = entries.get(name.toLowerCase())!;
+    const key = name.toLowerCase();
+    const after = match.index + name.length;
+    const reading = name === '×' && /^\s*\p{Nd}/u.test(normalized.slice(after))
+      && entries.get(key) === SCIENTIFIC_UNIT_READINGS['×'] ? 'nhân' : entries.get(key)!;
+    if (reading.toLowerCase() === key) continue; // Preserve word-level timing for already spoken Vietnamese terms.
+    const opening = normalized.slice(cursor, match.index);
+    const spaceBefore = (scientificUnits.has(key) && /[\p{L}\p{M}\p{N}]$/u.test(normalized.slice(0, match.index)));
+    const spaceAfter = symbols.has(key) && /^[\p{L}\p{M}\p{N}]/u.test(normalized.slice(after));
     count += audibleCharacters(opening);
     const end = count + audibleCharacters(reading);
-    replacements.push({ name, start: count, end });
-    spoken += opening + reading;
-    cursor = match.index + name.length;
+    replacements.push({ name, start: count, end, ...(spaceBefore && { spaceBefore }), ...(spaceAfter && { spaceAfter }) });
+    spoken += opening + (spaceBefore && !(spoken + opening).endsWith(' ') ? ' ' : '') + reading + (spaceAfter ? ' ' : '');
+    cursor = after;
     count = end;
   }
   return { spoken: spoken + normalized.slice(cursor), replacements };
+}
+
+function scientificReadings(overrides: Record<string, string>) {
+  const authored = new Set(Object.keys(overrides).map((name) => normalizeText(name).toLowerCase()));
+  const defaults = Object.entries(COSMIC_PRONUNCIATION_MAP).filter(([name]) => !authored.has(name.toLowerCase()));
+  return { ...Object.fromEntries(defaults), ...overrides };
+}
+
+export function prepareScientificPronunciation(text: string, overrides: Record<string, string> = {}) {
+  return preparePronunciation(text, scientificReadings(overrides));
 }
 
 export function restorePronunciation(captions: RemotionCaption[], replacements: ReturnType<typeof preparePronunciation>['replacements']) {
@@ -103,27 +162,39 @@ export function restorePronunciation(captions: RemotionCaption[], replacements: 
   const output: RemotionCaption[] = [];
   let offset = 0;
   let cursor = 0;
+  let trimNextSpace = false;
+  const takeCaption = () => {
+    const caption = captions[cursor++];
+    if (!trimNextSpace) return caption;
+    trimNextSpace = false;
+    return { ...caption, text: caption.text.replace(/^ /u, '') };
+  };
   for (const replacement of replacements) {
     while (cursor < captions.length && offset < replacement.start) {
-      const caption = captions[cursor++];
+      const caption = takeCaption();
       output.push(caption);
       offset += audibleCharacters(caption.text);
     }
     if (offset !== replacement.start || cursor === captions.length) throw new Error('Pronunciation start does not match alignment');
-    const first = captions[cursor];
+    const first = trimNextSpace ? { ...captions[cursor], text: captions[cursor].text.replace(/^ /u, '') } : captions[cursor];
     let last = first;
     let confidence = first.confidence;
     while (cursor < captions.length && offset < replacement.end) {
-      last = captions[cursor++];
+      last = takeCaption();
       offset += audibleCharacters(last.text);
       confidence = confidence === null || last.confidence === null ? null : Math.min(confidence, last.confidence);
     }
     if (offset !== replacement.end) throw new Error('Pronunciation end does not match alignment');
     const prefix = first.text.match(/^[^\p{L}\p{M}\p{N}]*/u)![0];
     const suffix = last.text.match(/[^\p{L}\p{M}\p{N}]*$/u)![0];
-    output.push({ ...first, text: prefix + replacement.name + suffix, endMs: last.endMs, confidence });
+    output.push({
+      ...first, text: (replacement.spaceBefore ? prefix.replace(/ $/u, '') : prefix) + replacement.name + suffix,
+      endMs: last.endMs, confidence,
+    });
+    trimNextSpace = replacement.spaceAfter ?? false;
   }
-  return [...output, ...captions.slice(cursor)];
+  while (cursor < captions.length) output.push(takeCaption());
+  return output;
 }
 
 export function speechTimingOptions(options: SpeechOptions) {
@@ -155,11 +226,7 @@ export function resolveVoice(registry: SpeechRegistry, voiceId: string, text: st
     defaults = { ...tomhungVoiceProfile.emotions[emotion], pronunciationMap: tomhungVoiceProfile.pronunciationMap };
   }
   let pronunciationMap = { ...defaults?.pronunciationMap, ...overrides.pronunciationMap };
-  if (voiceId === EXPLAINER_VOICE_ID) {
-    const authoredKeys = new Set(Object.keys(pronunciationMap).map((name) => normalizeText(name).toLowerCase()));
-    const cosmicDefaults = Object.entries(COSMIC_PRONUNCIATION_MAP).filter(([name]) => !authoredKeys.has(name.toLowerCase()));
-    pronunciationMap = { ...Object.fromEntries(cosmicDefaults), ...pronunciationMap };
-  }
+  if (voiceId === EXPLAINER_VOICE_ID) pronunciationMap = scientificReadings(pronunciationMap);
   const options = speechOptionsSchema.parse({
     speed: overrides.speed ?? defaults?.speed,
     pauseAfterMs: overrides.pauseAfterMs ?? defaults?.pauseAfterMs,

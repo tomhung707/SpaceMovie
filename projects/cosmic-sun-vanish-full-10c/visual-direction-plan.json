@@ -1,0 +1,149 @@
+{
+  "schemaVersion": "1.0",
+  "briefId": "cosmic-sun-vanish-full-10c",
+  "archetype": "cause-and-effect",
+  "centralQuestion": "Nếu Mặt Trời đột ngột biến mất ngay bây giờ, Trái Đất sẽ trải qua chuỗi sự kiện gì?",
+  "hookPromise": "8 phút 20 giây đầu bầu trời vẫn sáng rực trước khi bóng tối, sóng hấp dẫn và kỷ nguyên băng giá ập tới",
+  "closingTakeaway": "Mọi tia nắng hay ánh trăng ta nhìn thấy đều là tín hiệu đến từ quá khứ hơn 8 phút trước",
+  "beats": [
+    {
+      "beatId": "sv_b1_hook",
+      "narrativePurpose": "Mở đầu bằng thí nghiệm tưởng tượng trong 3 giây đầu với TomHưng",
+      "scienceClaimIds": [
+        "CL-01",
+        "CL-02"
+      ],
+      "expectedTakeaway": "Mặt Trời biến mất chỉ là giả định mô phỏng; Trái Đất chưa tối ngay",
+      "heroObject": "earth",
+      "focalTarget": "earth",
+      "compositionFamily": "character-led-opening",
+      "characterId": "tomhung-cosmic-v1",
+      "facing": "three-quarter-right",
+      "emotion": "surprised",
+      "motion": "point-right",
+      "gestureTarget": "earth",
+      "cameraAction": "establish Sun extinguishing to ghost ring while Earth stays illuminated",
+      "transitionIntent": "cut",
+      "colorAndLighting": "mystery",
+      "expectedVisualPayoff": "Mặt Trời tắt nhưng Trái Đất vẫn rực sáng dưới tay chỉ của TomHưng"
+    },
+    {
+      "beatId": "sv_b2_light_delay",
+      "narrativePurpose": "Giải thích khoảng cách 149,6 triệu km và thời gian truyền ánh sáng trung bình 8 phút 20 giây",
+      "scienceClaimIds": [
+        "CL-02"
+      ],
+      "expectedTakeaway": "Đồng hồ mô phỏng đếm tới mốc 08:20 tổng thời gian truyền nắng",
+      "heroObject": "earth",
+      "focalTarget": "earth",
+      "compositionFamily": "journey-follow-path",
+      "characterId": "tomhung-cosmic-v1",
+      "facing": "three-quarter-right",
+      "emotion": "explaining",
+      "motion": "present",
+      "cameraAction": "follow photon stream toward Earth as 00:00 -> 08:20 ticks",
+      "transitionIntent": "camera-zoom",
+      "colorAndLighting": "light",
+      "expectedVisualPayoff": "Tia sáng cuối cùng chạm Trái Đất đúng mốc 08:20"
+    },
+    {
+      "beatId": "sv_b3_gravity",
+      "narrativePurpose": "Minh họa biến thiên trường hấp dẫn truyền với tốc độ ánh sáng c theo LIGO",
+      "scienceClaimIds": [
+        "CL-03"
+      ],
+      "expectedTakeaway": "Hấp dẫn cũng mất ~8 phút 20 giây mới truyền tới quỹ đạo Trái Đất",
+      "heroObject": "gravity-mesh",
+      "focalTarget": "earth",
+      "compositionFamily": "fullscreen-science-viz",
+      "characterId": "tomhung-cosmic-v1",
+      "facing": "three-quarter-left",
+      "emotion": "thinking",
+      "motion": "think",
+      "cameraAction": "observe expanding spacetime ripple across full vertical frame",
+      "transitionIntent": "match-cut",
+      "colorAndLighting": "mystery",
+      "expectedVisualPayoff": "Vòng sóng hấp dẫn lan tới Trái Đất khớp nhịp c"
+    },
+    {
+      "beatId": "sv_b4_tangent_moon",
+      "narrativePurpose": "Trái Đất rời quỹ đạo bay theo tiếp tuyến ~29,78 km/s và Mặt Trăng tối sầm vì hết ánh nắng phản xạ",
+      "scienceClaimIds": [
+        "CL-04",
+        "CL-05"
+      ],
+      "expectedTakeaway": "Trái Đất bay thẳng theo tiếp tuyến; Mặt Trăng không biến mất mà chỉ tắt nắng",
+      "heroObject": "earth",
+      "focalTarget": "earth",
+      "compositionFamily": "cause-effect-transformation",
+      "characterId": "tomhung-cosmic-v1",
+      "facing": "front",
+      "emotion": "surprised",
+      "motion": "surprise",
+      "cameraAction": "follow Earth departing circular ring along tangent vector past darkened Moon",
+      "transitionIntent": "scale-handoff",
+      "colorAndLighting": "danger",
+      "expectedVisualPayoff": "Mũi tên tiếp tuyến và Mặt Trăng tối hình ảnh rõ rệt"
+    },
+    {
+      "beatId": "sv_b5_ice_insulation",
+      "narrativePurpose": "Lớp băng mặt biển đóng vai trò cách nhiệt cho đại dương sâu theo NSIDC",
+      "scienceClaimIds": [
+        "CL-06"
+      ],
+      "expectedTakeaway": "Lớp băng bề mặt giữ nhiệt cho nước sâu bên dưới",
+      "heroObject": "ocean-cutaway",
+      "focalTarget": "ocean-cutaway",
+      "compositionFamily": "scientific-cutaway",
+      "characterId": "tomhung-cosmic-v1",
+      "facing": "three-quarter-right",
+      "emotion": "explaining",
+      "motion": "point-right",
+      "gestureTarget": "ocean-cutaway",
+      "cameraAction": "push slightly into stratified ice cap and deep liquid water layer",
+      "transitionIntent": "camera-zoom",
+      "colorAndLighting": "temperature",
+      "expectedVisualPayoff": "Mặt cắt băng cách nhiệt nổi bật trên tầng nước sâu"
+    },
+    {
+      "beatId": "sv_b6_vents",
+      "narrativePurpose": "Sinh vật đáy biển hóa tổng hợp nhờ năng lượng phản ứng hóa học khoáng chất theo NOAA",
+      "scienceClaimIds": [
+        "CL-07"
+      ],
+      "expectedTakeaway": "Vi khuẩn hóa tổng hợp dùng năng lượng hóa học quanh miệng phun thủy nhiệt",
+      "heroObject": "chemo-particles",
+      "focalTarget": "chemo-particles",
+      "compositionFamily": "fullscreen-science-viz",
+      "characterId": "tomhung-cosmic-v1",
+      "facing": "three-quarter-right",
+      "emotion": "curious",
+      "motion": "talk-gesture",
+      "cameraAction": "inspect mineral plume particles around hydrothermal vents",
+      "transitionIntent": "camera-zoom",
+      "colorAndLighting": "temperature",
+      "expectedVisualPayoff": "Luồng hạt khoáng chất rực sáng nơi đáy biển sâu"
+    },
+    {
+      "beatId": "sv_b7_payoff",
+      "narrativePurpose": "Đúc kết thông điệp mọi tia nắng hay ánh trăng đều đến từ quá khứ hơn 8 phút 20 giây trước",
+      "scienceClaimIds": [
+        "CL-08",
+        "CL-01",
+        "CL-02"
+      ],
+      "expectedTakeaway": "Ánh sáng Mặt Trời và ánh trăng luôn mang thông điệp từ hơn 8 phút trước",
+      "heroObject": "tomhung-host",
+      "focalTarget": "tomhung-host",
+      "compositionFamily": "character-reaction-closeup",
+      "characterId": "tomhung-cosmic-v1",
+      "facing": "front",
+      "emotion": "proud",
+      "motion": "brand-signature",
+      "cameraAction": "warm close hero shot of TomHưng waving beside radiant starfield payoff",
+      "transitionIntent": "iris-portal",
+      "colorAndLighting": "discovery",
+      "expectedVisualPayoff": "TomHưng vẫy chào trọn vẹn câu trả lời cho hook mở đầu"
+    }
+  ]
+}
