@@ -49,12 +49,12 @@ export type TextCueLike = {
 };
 
 const SOURCE_ATTRIBUTION_RE =
-  /(^|\s)(nguồn(\s+tham\s+khảo|\s+khoa\s+học|\s*(nasa|esa|noaa|nsidc|ligo))?\s*:?|source\s*:|credit\s*:|attribution\s*:)|\b(NASA|ESA|NOAA|NSIDC|LIGO)\b/iu;
+  /(^|\s)(nguồn(\s+tham\s+khảo|\s+khoa\s+học|\s*(nasa|esa|noaa|nsidc|ligo|usgs|jaxa))?\s*:?|source\s*:|credit\s*:|attribution\s*:)|\b(NASA|ESA|NOAA|NSIDC|LIGO|JAXA)\b/iu;
 const TECHNICAL_ANNOTATION_RE =
   /(technical evidence|internal annotation|claim[-\s]*(id|ledger)|chú thích kỹ thuật|chú giải kỹ thuật|evidence note|telemetry|\bCL-[A-Z0-9-]+\b|\bSRC-[A-Z0-9-]+\b)/iu;
 const DEBUG_OVERLAY_RE =
-  /(\[debug\]|\bdebug\b\s*:|frame\s*=\s*\d|sceneGroupId|safe[-\s]*zone\s*overlay)/iu;
-const SCALE_DISCLAIMER_RE = /(không\s*(vẽ\s*)?theo\s*t[ỉỷ]\s*lệ|not\s*to\s*scale|thu\s*hẹp)/iu;
+  /(\[debug\]|\bdebug\b\s*:|\bQA\b\s*:|frame\s*=\s*\d|sceneGroupId|safe[-\s]*zone\s*overlay)/iu;
+const SCALE_DISCLAIMER_RE = /(sơ\s*đồ\s*(minh\s*họa\s*)?(không|ko)\s*(vẽ\s*)?theo\s*t[ỉỷ]\s*lệ|không\s*(vẽ\s*)?theo\s*t[ỉỷ]\s*lệ|not\s*to\s*scale|thu\s*hẹp)/iu;
 
 export function classifyScaleNote(
   text?: string,

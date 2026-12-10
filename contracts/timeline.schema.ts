@@ -3,6 +3,7 @@ import {
   AudioTrackNameSchema,
   DuckingConfigSchema,
   RemotionCaptionSchema,
+  RhythmicAudioPlanSchema,
   SfxCueSchema,
   TimingSourceSchema,
 } from './audio.schema.ts';
@@ -127,6 +128,7 @@ export const CompiledTimelineSchema = z
     showTitleBanner: z.boolean().optional(),
     visibilityPolicy: ProductionVisibilityPolicySchema.optional(),
     motionTimeline: MotionTimelineSpecSchema.optional(),
+    rhythmicAudio: RhythmicAudioPlanSchema.optional(),
     shots: z.array(CompiledShotSchema).min(1),
     voSpans: z.array(VoSpanSchema),
     sfxCues: z.array(SfxCueSchema),

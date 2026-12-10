@@ -96,3 +96,40 @@ export const SfxCueSchema = z.object({
 });
 
 export type SfxCue = z.infer<typeof SfxCueSchema>;
+
+export const MasteringPresetSchema = z.enum(['cinematic-16lufs', 'shorts-14lufs']);
+export type MasteringPreset = z.infer<typeof MasteringPresetSchema>;
+
+export const RhythmicBreathPocketSchema = z.object({
+  id: z.string().min(1),
+  beforeShotId: z.string().min(1),
+  durationMs: z.number().int().min(150).max(2500),
+  depthDb: z.number().min(-48).max(-6).default(-24),
+  attackMs: z.number().int().min(20).max(800).default(150),
+  releaseMs: z.number().int().min(40).max(1200).default(300),
+});
+export type RhythmicBreathPocket = z.infer<typeof RhythmicBreathPocketSchema>;
+
+export const RhythmicSemanticCueSchema = z.object({
+  id: z.string().min(1),
+  shotId: z.string().min(1),
+  assetId: z.string().min(1),
+  offsetMs: z.number().min(-2000).max(30000),
+  durationMs: z.number().int().min(40).max(5000),
+  gainDb: z.number().min(-60).max(-12),
+  fadeInMs: z.number().int().min(0).max(2000).optional(),
+  fadeOutMs: z.number().int().min(0).max(2000).optional(),
+  lowpassHz: z.number().min(80).max(20000).optional(),
+  reverse: z.boolean().optional(),
+  edit: z.enum(['J-cut', 'L-cut']).optional(),
+});
+export type RhythmicSemanticCue = z.infer<typeof RhythmicSemanticCueSchema>;
+
+export const RhythmicAudioPlanSchema = z.object({
+  masteringPreset: MasteringPresetSchema.default('cinematic-16lufs'),
+  maxSfxGainDb: z.number().min(-40).max(-12).default(-24),
+  minVoHeadroomDb: z.number().min(8).max(30).default(14),
+  breathPockets: z.array(RhythmicBreathPocketSchema).default([]),
+  semanticCues: z.array(RhythmicSemanticCueSchema).default([]),
+});
+export type RhythmicAudioPlan = z.infer<typeof RhythmicAudioPlanSchema>;
