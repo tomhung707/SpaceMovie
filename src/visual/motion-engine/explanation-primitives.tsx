@@ -1,7 +1,7 @@
 // ORIGINAL-INTERNAL SVG artwork for scientific explanations.
 import React from 'react';
 import type { Affine } from './camera.ts';
-import { clamp, mulberry32 } from './math.ts';
+import { clamp, mulberry32, segmentProgress } from './math.ts';
 import type { PrimitiveProps } from './primitives.tsx';
 
 const radians = Math.PI / 180;
@@ -108,7 +108,7 @@ export function HydrothermalVent({ id, spec, seconds, seed }: PrimitiveProps) {
   </g>;
 }
 
-export function TangentArrow({ spec }: PrimitiveProps) {
+export function TangentArrow({ spec, visualChannels }: PrimitiveProps) {
   const angle = spec.metadata?.angleDeg ?? 0;
   const length = spec.metadata?.lengthPx === undefined ? 126 : spec.metadata.lengthPx * 100 / spec.baseRadius;
   const head = Math.min(20, length * .42);
@@ -120,6 +120,9 @@ export function TangentArrow({ spec }: PrimitiveProps) {
         stroke={color} strokeWidth="3" strokeDasharray="8 8" opacity=".72" />
       <path d={`M0 0H${length - head / 2}`} stroke={ink} strokeWidth="13" />
       <path d={`M0 0H${length - head / 2}`} stroke={color} strokeWidth="6" />
+      {visualChannels?.trailEmit !== undefined && <path d={`M0 0H${length - head / 2}`} pathLength={1}
+        stroke="#FFFBDF" strokeWidth="3" strokeDasharray=".2 .8" strokeDashoffset={-visualChannels.trailEmit}
+        opacity={.45 + .5 * clamp(visualChannels.pulse ?? .5)} />}
       <circle cx={length - head / 2} r={head * .86} fill={color} opacity=".23" />
       <path d={`M${length} 0l${-head} ${head * .63}v${-head * 1.26}Z`} fill={color}
         stroke="#FFF2C6" strokeWidth="1.6" strokeLinejoin="round" />
@@ -130,7 +133,7 @@ export function TangentArrow({ spec }: PrimitiveProps) {
   </g>;
 }
 
-export function GravityWaveRing({ spec, emitProgress = 1 }: PrimitiveProps) {
+export function GravityWaveRing({ spec, emitProgress = 1, visualChannels }: PrimitiveProps) {
   const progress = clamp(emitProgress);
   const color = spec.color ?? '#7DDBFF';
   const radius = 110 * progress;
@@ -139,6 +142,8 @@ export function GravityWaveRing({ spec, emitProgress = 1 }: PrimitiveProps) {
     {[.59, .79, 1].map((fraction, i) => <circle key={fraction} r={radius * fraction} stroke={color}
       strokeWidth={i === 2 ? 4 : 2} opacity={Math.min(1, progress * 10) * (.27 + i * .28)} />)}
     <circle r={radius} stroke={color} strokeWidth="13" opacity={.17 * progress} />
+    {visualChannels?.spinPhase !== undefined && <circle r={radius * (visualChannels.spinPhase - Math.floor(visualChannels.spinPhase))}
+      stroke={color} strokeWidth="3" opacity={clamp(visualChannels.pulse ?? .5) * progress} />}
     <g transform={`translate(${radius * Math.SQRT1_2} ${-radius * Math.SQRT1_2})`} opacity={Math.min(1, progress * 8)}>
       <circle r="5" fill="#F1FBFF" stroke={ink} strokeWidth="2" />
       <DiagramLabel y={-11} maxWidth={190}>{label}</DiagramLabel>
@@ -215,10 +220,76 @@ export function LimbBeacon({ angle, color, radius, matrix, label }: {
   </g>;
 }
 
-export function SurfaceMarker({ spec, objectMatrix, surfaceRadius }: PrimitiveProps) {
+export function SurfaceMarker({ spec, objectMatrix, surfaceRadius, surfaceMarker }: PrimitiveProps) {
   const { angleOffsetDeg = 0, markerColor = spec.color ?? '#FFD65E', markerLabel = spec.label } = spec.metadata ?? {};
-  return <g data-visual-evidence="surface-marker">
-    <LimbBeacon angle={angleOffsetDeg} color={markerColor} radius={surfaceRadius ?? 100} matrix={objectMatrix} label={markerLabel} />
+  return <g data-visual-evidence="surface-marker" opacity={surfaceMarker?.opacity}>
+    <LimbBeacon angle={surfaceMarker?.angle ?? angleOffsetDeg} color={markerColor}
+      radius={surfaceMarker?.radius ?? surfaceRadius ?? 100} matrix={objectMatrix} label={markerLabel} />
+  </g>;
+}
+
+export function DiagramGraph({ id, spec, seconds, motionFrame, visualChannels }: PrimitiveProps) {
+  const metadata = spec.metadata;
+  const kind = metadata?.diagramKind ?? 'line-graph';
+  const values = metadata?.diagramValues?.length ? metadata.diagramValues : [2, 4, 3, 7, 6, 9];
+  const range = Math.max(1, ...values.map(Math.abs));
+  const normalized = values.map((value) => value / range);
+  const low = Math.min(0, ...normalized);
+  const high = Math.max(0, ...normalized);
+  const yAt = (value: number) => 63 - (value - low) / Math.max(.001, high - low) * 120;
+  const baseline = yAt(0);
+  const progress = clamp(visualChannels?.drawProgress ?? segmentProgress(motionFrame ?? seconds * 30, 0, metadata?.drawOnDurationFrames ?? 60));
+  const phase = visualChannels?.spinPhase ?? seconds * .55;
+  const travel = visualChannels?.trailEmit ?? seconds * .7;
+  const pulse = clamp(visualChannels?.pulse ?? .6);
+  const color = spec.color ?? '#79DFFA';
+  const accent = spec.accentColor ?? '#FFD98B';
+  const graphPath = kind === 'wave-pulse' ? Array.from({ length: 65 }, (_, i) => {
+    const x = i / 64;
+    const y = -Math.sin((x * 2.5 - phase) * Math.PI * 2) * (34 + 15 * Math.cos((x - phase) * Math.PI * 2));
+    return `${i ? 'L' : 'M'}${-116 + x * 232} ${y}`;
+  }).join('') : normalized.map((value, i) =>
+    `${i ? 'L' : 'M'}${normalized.length < 2 ? 0 : -116 + i * 232 / (normalized.length - 1)} ${yAt(value)}`).join('');
+  return <g data-visual-evidence="diagram-graph" data-diagram-kind={kind}>
+    <defs><marker id={`${id}-vector-tip`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+      <path d="M0 0L10 5L0 10L2.5 5Z" fill={accent} />
+    </marker></defs>
+    {kind !== 'orbit-diagram' && <g fill="none" stroke={color}>
+      {[0, 1, 2, 3, 4].map((index) => <path key={index} d={`M-116 ${-57 + index * 30}H116`} opacity=".24" />)}
+      <path d={`M-116 -63V63M-116 ${kind === 'wave-pulse' ? 0 : baseline}H116`} opacity=".55" strokeWidth="1.4" />
+    </g>}
+    {(kind === 'line-graph' || kind === 'wave-pulse') && <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+      <path d={graphPath} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - progress} stroke={color} strokeWidth="12" opacity={.12 + pulse * .12} />
+      <path d={graphPath} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - progress} stroke={accent} strokeWidth="3.5" />
+      {kind === 'line-graph' && normalized.map((value, i) => {
+        const step = normalized.length < 2 ? .5 : i / (normalized.length - 1);
+        return <circle key={i} cx={normalized.length < 2 ? 0 : -116 + step * 232} cy={yAt(value)} r="3.8" fill={accent}
+          opacity={clamp((progress - Math.max(0, step - .03)) * 33.34)} />;
+      })}
+    </g>}
+    {kind === 'bar-chart' && normalized.map((value, i) => {
+      const width = 232 / normalized.length;
+      const t = segmentProgress(progress, .28 * i / normalized.length, 1);
+      const end = baseline + (yAt(value) - baseline) * t;
+      return <rect key={i} x={-116 + (i + .13) * width} y={Math.min(baseline, end)}
+        width={width * .74} height={Math.abs(end - baseline)} rx={Math.min(3, width * .12)} fill={i % 2 ? color : accent} />;
+    })}
+    {kind === 'vector-flow' && [-40, 0, 40].map((y, i) => {
+      const x = -104 + progress * (190 - i * 22);
+      const d = `M-104 ${y}Q-20 ${y + 18} ${x} ${y - 14 * progress}`;
+      return <g key={y} fill="none" strokeLinecap="round" opacity={clamp(progress * 6)}>
+        <path d={d} stroke={color} strokeWidth="11" opacity={.12 + pulse * .22} />
+        <path d={d} stroke={color} strokeWidth="3" markerEnd={`url(#${id}-vector-tip)`} />
+        <path d={d} pathLength={1} strokeDasharray=".15 .85" strokeDashoffset={-travel - i * .2}
+          stroke={accent} strokeWidth="3.5" />
+      </g>;
+    })}
+    {kind === 'orbit-diagram' && <g transform="rotate(-20)">
+      <ellipse rx="103" ry="50" fill="none" stroke={color} strokeWidth="2" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - progress} />
+      <circle r="15" fill={accent} />
+      <circle cx={103 * Math.cos(phase * Math.PI * 2)} cy={50 * Math.sin(phase * Math.PI * 2)}
+        r="6" fill={color} opacity={progress} />
+    </g>}
   </g>;
 }
 

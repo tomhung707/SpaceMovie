@@ -6,7 +6,7 @@ import {
   DEFAULT_PRODUCTION_VISIBILITY_POLICY, classifyTextCueLayer, isTextCueVisible,
   resolveTypographyHierarchyLevel, shouldRenderNotToScaleLabel, type ProductionVisibilityPolicy,
 } from '../../../contracts/visibility.ts';
-import { artworkSeed, MorphArtwork, OriginalAssetSpecimenSvg, tomHungCanHold } from './artwork.tsx';
+import { artworkSeed, earthSpinPhase, earthSurfaceMarker, MorphArtwork, OriginalAssetSpecimenSvg, tomHungCanHold } from './artwork.tsx';
 import { applyAffine, layerTransform, svgMatrix, worldToScreen } from './camera.ts';
 import { motionSafeArea } from './compositions.ts';
 import { legacyMotionScene } from './legacy.ts';
@@ -24,7 +24,10 @@ export { OriginalAssetSpecimenSvg };
 type SceneObject = EvaluatedObject & { next?: EvaluatedObject; transitionMix?: number };
 type StageProps = VisualStageProps & { width: number; height: number };
 type FrameScene = { shot: StageProps['shot']; local: number; state: EvaluatedMotionScene };
-const massKinds = new Set<MotionObjectKind>(['earth', 'sun', 'saturn', 'venus', 'mercury', 'black-hole', 'moon', 'marble', 'asteroid']);
+const massKinds = new Set<MotionObjectKind>(['earth', 'sun', 'saturn', 'venus', 'mercury', 'black-hole', 'moon', 'marble', 'asteroid', 'galaxy', 'comet']);
+const phaseDrivenKinds = new Set<MotionObjectKind>([
+  'earth', 'sun', 'saturn', 'black-hole', 'moon', 'asteroid', 'galaxy', 'comet', 'nebula-flow', 'diagram-graph',
+]);
 
 function resolveTheme(state: EvaluatedMotionScene, style: StageProps['stylePack']): MotionTheme {
   const { ink, paper, ground, secondary, accent, muted } = style.palette;
@@ -41,6 +44,12 @@ function Atmosphere({ state, theme, id, seed }: { state: EvaluatedMotionScene; t
   const nebulaLayer = state.layers.find(({ id }) => id === 'nebula');
   const random = mulberry32(seed);
   const href = (suffix: string) => `url(#${id}-${suffix})`;
+  const twinkleIntensity = state.objectsOrdered.find(({ spec }) => spec.metadata?.starTwinkleIntensity !== undefined)
+    ?.spec.metadata?.starTwinkleIntensity ?? .42;
+  const twinkleLayer = state.objectsOrdered.find(({ spec }) => spec.motionLayers?.some(({ presetId, enabled }) =>
+    enabled && presetId === 'starfield-twinkle'));
+  const twinkle = (twinkleLayer?.visualChannels.glow ?? .5) * twinkleIntensity;
+  const drift = state.seconds * .16;
   return <g aria-hidden="true">
     <defs>
       <linearGradient id={`${id}-sky`} x1="0" x2=".87" y1="0" y2="1">
@@ -63,11 +72,14 @@ function Atmosphere({ state, theme, id, seed }: { state: EvaluatedMotionScene; t
     <rect width={width} height={height} fill={href('sky')} />
     <g transform={svgMatrix(layerTransform(state.camera, nebulaLayer?.depth ?? .42, width, height))} opacity={nebulaLayer?.opacity ?? .9}
       style={{ mixBlendMode: nebulaLayer?.blendMode === 'lighter' ? 'plus-lighter' : nebulaLayer?.blendMode }}>
-      <ellipse cx={width * .57} cy={height * .49} rx={width * .88} ry={height * .49} fill={href('haze')}
-        transform={`rotate(-28 ${width * .57} ${height * .49})`} />
-      <ellipse cx={width * .22} cy={height * .39} rx={width * .60} ry={height * .53} fill={href('dusk')} />
+      <g transform={`translate(${Math.sin(drift) * width * .075} ${Math.sin(drift * .63) * height * .039})`}>
+        <ellipse cx={width * .57} cy={height * .49} rx={width * .88} ry={height * .49} fill={href('haze')}
+          transform={`rotate(-28 ${width * .57} ${height * .49})`} />
+        <ellipse cx={width * .22} cy={height * .39} rx={width * .60} ry={height * .53} fill={href('dusk')} />
+      </g>
       {[0, 1, 2, 3, 4].map((index) => <path key={index} fill="none" stroke={theme.primary} strokeWidth={height * (.009 + index * .006)}
         opacity={.035 - index * .004}
+        transform={`translate(${Math.cos(drift * .8 + index) * width * .045} ${Math.sin(drift + index) * height * .035})`}
         d={`M${-width * .3} ${height * (.82 - index * .026)}C${width * .29} ${height * (.44 - index * .03)} ${width * .56} ${height * (.73 - index * .04)} ${width * 1.27} ${height * (.21 - index * .05)}`} />)}
     </g>
     <g transform={svgMatrix(layerTransform(state.camera, starLayer?.depth ?? .16, width, height))} opacity={starLayer?.opacity ?? 1}
@@ -78,7 +90,8 @@ function Atmosphere({ state, theme, id, seed }: { state: EvaluatedMotionScene; t
         const radius = .65 + random() * 1.65;
         const light = i % 17 === 0;
         const color = i % 7 === 0 ? theme.accent : i % 4 === 0 ? theme.primary : theme.ink;
-        const opacity = .18 + random() * .54;
+        const baseOpacity = .18 + random() * .54;
+        const opacity = clamp(baseOpacity * (1 + twinkle * Math.sin(state.seconds * (.95 + i % 11 * .31) + i * 2.399)));
         return light ? <g key={i} transform={`translate(${x} ${y})`} stroke={color} fill={color} opacity={opacity}>
           <path d="M-7 0H7M0 -7V7" strokeWidth=".8" /><circle r={radius * 1.26} />
         </g> : <circle key={i} cx={x} cy={y} r={radius} fill={color} opacity={opacity} />;
@@ -149,9 +162,20 @@ function ObjectDrawing({ object, state, id, fps, opacity = 1, debugRig }: {
     const step = worldToObject(parent.matrix, radialStep);
     return parent.spec.baseRadius / Math.max(1e-6, Math.hypot(step.x - center.x, step.y - center.y));
   };
+  const surfaceParent = spec.kind === 'surface-marker' && spec.parentId ? state.objectsMap.get(spec.parentId) : undefined;
+  const limbRadius = surfaceRadiusFor(spec);
+  const surfaceMarker = surfaceParent?.spec.kind === 'earth' && limbRadius ? (() => {
+    const phase = earthSpinPhase(surfaceParent.spec, surfaceParent.motionFrame / fps, surfaceParent.visualChannels.spinPhase);
+    const marker = earthSurfaceMarker(spec.metadata?.angleOffsetDeg ?? 0, phase);
+    const angle = marker.angle * Math.PI / 180;
+    const radius = marker.radius * surfaceParent.spec.baseRadius / 100;
+    const local = worldToObject(matrix, applyAffine(surfaceParent.matrix, { x: radius * Math.cos(angle), y: radius * Math.sin(angle) }));
+    return { angle: Math.atan2(local.y, local.x) * 180 / Math.PI, radius: Math.hypot(local.x, local.y) / artScale, opacity: marker.opacity };
+  })() : undefined;
   const attrs = {
-    kind: spec.kind, spec, seconds: object.seconds, frame: object.frame, fps, seed, objectMatrix: matrix,
-    surfaceRadius: surfaceRadiusFor(spec),
+    kind: spec.kind, spec, seconds: phaseDrivenKinds.has(spec.kind) ? object.motionFrame / fps : object.seconds,
+    frame: object.frame, fps, seed, objectMatrix: matrix, surfaceRadius: limbRadius, surfaceMarker,
+    motionFrame: object.motionFrame, visualChannels: object.visualChannels, travelAngleDeg: object.travelAngleDeg,
     emitProgress: object.emitProgress, masses, poseSpace, heldObject, debugRig, target: target ? targetPoint(target, probe?.lookOffset) : undefined,
   };
   const artChanged = next && (next.spec.color !== spec.color || next.spec.secondaryColor !== spec.secondaryColor
@@ -185,7 +209,9 @@ function ObjectDrawing({ object, state, id, fps, opacity = 1, debugRig }: {
             </g>
             {artChanged && <g opacity={nextMix}>
               <MorphArtwork id={`${id}-new`} {...attrs} spec={next.spec} frame={next.frame}
-                seconds={next.seconds} emitProgress={next.emitProgress} surfaceRadius={surfaceRadiusFor(next.spec)}
+                seconds={phaseDrivenKinds.has(next.spec.kind) ? next.motionFrame / fps : next.seconds}
+                motionFrame={next.motionFrame} visualChannels={next.visualChannels} travelAngleDeg={next.travelAngleDeg}
+                emitProgress={next.emitProgress} surfaceRadius={surfaceRadiusFor(next.spec)}
                 targetKind={next.spec.morphTargetKind} progress={next.morphProgress}
                 targetSurfaceRadius={surfaceRadiusFor(next.spec, next.spec.morphTargetKind)} />
             </g>}

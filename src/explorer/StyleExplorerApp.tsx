@@ -25,6 +25,7 @@ import { cosmicLayoutLabels, cosmicRig, cosmicSampleShots, cosmicShotLabels, cos
 } from './cosmicSamples.ts';
 import { explanationKindLabels, explanationKinds, explanationPreviewShot, explanationToolkitShotId, type ExplanationKind } from './explanationSamples.ts';
 import { PlaybackControls } from './PlaybackControls.tsx';
+import { MotionLibraryPanel } from './MotionLibraryPanel.tsx';
 import { KeyframeStrip, SelectField } from './SceneControls.tsx';
 import './explorer.css';
 
@@ -204,6 +205,7 @@ function TomHungControls({ config, change, debug, setDebug }: {
 
 export const StyleExplorerApp: React.FC = () => {
   const [query] = useState(() => new URLSearchParams(window.location.search));
+  const [motionLibrary, setMotionLibrary] = useState(false);
   const [filter, setFilter] = useState<'all' | StyleDimension>('all');
   const [styleId, setStyleId] = useState(() => getStylePack(query.get('style') ?? '').id);
   const [shot, setShot] = useState(() => initialShot(query, styleId));
@@ -344,14 +346,18 @@ export const StyleExplorerApp: React.FC = () => {
     <div className="explorer">
       <header className="explorer-header">
         <h1>Style Explorer</h1>
-        <div className="actions">
+        {!motionLibrary && <div className="actions">
           <button type="button" onClick={() => save(false)}>Lưu cục bộ</button>
           <button type="button" className="primary" onClick={() => save(true)}>{isTomHung ? 'Xuất cấu hình JSON' : 'Tải JSON'}</button>
-        </div>
-        <p className="status" role="status">{status}</p>
+        </div>}
+        {!motionLibrary && <p className="status" role="status">{status}</p>}
       </header>
 
-      <div className="workbench">
+      <nav className="explorer-modes" aria-label="Explorer mode">
+        <button type="button" aria-pressed={!motionLibrary} onClick={() => setMotionLibrary(false)}>Styles</button>
+        <button type="button" aria-pressed={motionLibrary} onClick={() => setMotionLibrary(true)}>Motion Library</button>
+      </nav>
+      {motionLibrary ? <MotionLibraryPanel visualRegistry={visualRegistry} /> : <div className="workbench">
         <main className="preview" aria-label="Xem trước">
           <div className="preview-toolbar">
             <label className="shot-picker">
@@ -566,7 +572,7 @@ export const StyleExplorerApp: React.FC = () => {
             </div>
           </section>
         </aside>
-      </div>
+      </div>}
     </div>
   );
 };

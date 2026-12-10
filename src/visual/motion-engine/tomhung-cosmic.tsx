@@ -92,7 +92,7 @@ export function TomHungCosmic({ id, pose, seed = 0, seconds = 0, isHero, debugRi
   const sx = 1 + pose.squash;
   const pivot = pose.crown.pivot;
   const encode = (p: MotionVec2) => `${p.x.toFixed(3)},${p.y.toFixed(3)}`;
-  const bodyTransform = `translate(${pose.offset.x} ${pose.offset.y}) rotate(${pose.lean}) scale(${sx} ${1 / sx})`;
+  const bodyTransform = `translate(${pose.offset.x} ${pose.offset.y}) rotate(${pose.lean}) scale(${sx * pose.scale} ${pose.scale / sx})`;
   return <g data-tomhung-rig={TOMHUNG_RIG_SPEC.id} data-tomhung-facing={pose.state.facing}
     data-tomhung-motion={pose.state.motion} data-tomhung-t-emblem={pose.tEmblem ? 'visible' : 'hidden'}
     data-tomhung-brand-signature={pose.state.motion === 'brand-signature' ? pose.state.brandSignatureVariant ?? 'fly-wave' : undefined}

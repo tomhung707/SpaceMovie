@@ -18,7 +18,7 @@ type ArtProps = PrimitiveProps & {
   heldObject?: { spec: MotionObjectSpec; center: MotionVec2; scale: number };
   debugRig?: boolean;
 };
-type SurfaceProps = Pick<ArtProps, 'id' | 'seconds' | 'seed' | 'spec'>;
+type SurfaceProps = Pick<ArtProps, 'id' | 'seconds' | 'seed' | 'spec' | 'visualChannels'>;
 const tau = Math.PI * 2;
 const url = (id: string) => `url(#${id})`;
 const sphere = (id: string) => `${id}-sphere`;
@@ -69,6 +69,11 @@ const continents: Pair[][] = [
   [[9,-21],[25,-24],[40,-11],[43,-1],[36,13],[28,17],[25,35],[13,45],[6,30],[-2,3],[-2,-10]],
   [[77,23],[91,17],[101,25],[102,37],[93,50],[79,46],[69,39]],
   [[-83,82],[-57,78],[-36,80],[-12,76],[16,82],[52,75],[80,85],[60,102],[-63,101]],
+  [[79,-53],[103,-61],[126,-63],[151,-53],[159,-41],[143,-36],[128,-45],[119,-28],[105,-22],[103,-10],[91,-22],[98,-38]],
+  [[124,20],[141,13],[154,19],[166,33],[153,43],[137,46],[119,39],[115,30]],
+  [[112,2],[124,1],[131,9],[123,10],[115,7]],
+  [[163,44],[169,39],[174,45],[169,53],[160,55]],
+  [[136,-22],[144,-31],[148,-28],[145,-18],[139,-13],[135,-17]],
 ];
 const cloudBands = [
   'M-108 -57Q-71 -40 -36 -51T47 -51Q68 -45 104 -53',
@@ -79,41 +84,80 @@ const cloudBands = [
   'M-102 70Q-61 61 -26 74T45 78Q73 72 105 77',
 ];
 
-function Earth({ id, seconds, seed, spec }: SurfaceProps) {
-  const shift = 5 * Math.sin(seconds * .23);
+const wrap = (turns: number) => turns - Math.floor(turns);
+const earthStripWidth = 400;
+const earthTilt = -12;
+
+export function earthSpinPhase(spec: MotionObjectSpec, seconds: number, spinPhase?: number) {
+  return spinPhase ?? seconds * (spec.metadata?.axialRotationDegPerSec ?? 24) / 360;
+}
+
+export function earthSurfaceMarker(angle: number, phase: number) {
+  const longitude = (angle - earthTilt) * tau / 360;
+  const latitude = Math.sin(longitude);
+  const initialX = Math.cos(longitude);
+  const x = (wrap(.5 + initialX / 4 + phase) - .5) * 4;
+  const visible = Math.hypot(x, latitude);
+  return { angle: Math.atan2(latitude, x) * 360 / tau + earthTilt, radius: visible * 100, opacity: clamp((1.04 - visible) / .04) };
+}
+
+function Earth({ id, seconds, seed, spec, visualChannels, objectMatrix }: SurfaceProps & Pick<ArtProps, 'objectMatrix'>) {
+  const phase = earthSpinPhase(spec, seconds, visualChannels?.spinPhase);
+  const cloudShift = wrap(visualChannels?.cloudPhase ?? seconds * (spec.metadata?.cloudDriftSpeed ?? 2.2) / 100) * 220;
+  const nightAngle = (spec.metadata?.dayNightTerminatorDeg ?? 0) + (visualChannels?.bendStrength ?? 0) * 35;
   const rng = mulberry32(seed);
+  const terrain = continents.map((outline, i) => {
+    const rough = outline.flatMap((p, j): Pair[] => {
+      const next = outline[(j + 1) % outline.length];
+      return [p, [(p[0] + next[0]) / 2 + (rng() - .5) * 4, (p[1] + next[1]) / 2 + (rng() - .5) * 4]];
+    });
+    return { path: closedContour(rough), color: i === 2 || i === 6 ? '#C3D8D1' : spec.secondaryColor ?? (i % 2 ? '#51886E' : '#639674') };
+  });
+  const lights = spec.metadata?.showCityLights ? terrain.slice(0, 6).flatMap((_, i) =>
+    continents[i].filter((_, index) => index % 2 === 0).map(([x, y]) => [x * .97, y * .96] as const)) : [];
+  const landShift = (wrap(phase + .5) - .5) * earthStripWidth;
+  const tiles = [-1, 0, 1];
+  const markerAngle = spec.metadata?.surfaceMarkerAngleDeg ?? 0;
+  const marker = earthSurfaceMarker(markerAngle, phase);
   return <g data-visual-evidence="earth">
     <SphereDefs id={id} colors={['#319EB6', spec.color ?? '#105C85', '#092B59', '#070F29']} light="#78D9FF" />
+    <defs>
+      <g id={`${id}-terrain`}>
+        {terrain.map(({ path, color }, index) => <g key={index}>
+          <path d={path} stroke="#44BFA9" strokeWidth="7" strokeOpacity=".43" fill="none" />
+          <path d={path} fill={color} stroke="#9AA66E" strokeWidth="2.5" />
+          <path d={path} fill="none" stroke="#EADE9A" strokeWidth=".8" strokeDasharray="7 4 2 7" opacity=".65" />
+        </g>)}
+      </g>
+      {lights.length > 0 && <clipPath id={`${id}-city-night`}><path d={terminator} transform={`rotate(${nightAngle})`} /></clipPath>}
+    </defs>
     <circle r="120" fill={url(`${id}-halo`)} opacity=".85" />
     <g clipPath={url(sphere(id))}>
       <circle r="100" fill={url(`${id}-surface`)} />
-      <g transform={`translate(${shift} 0) rotate(-12)`}>
-        {continents.map((outline, i) => {
-          const rough = outline.flatMap((p, j): Pair[] => {
-            const next = outline[(j + 1) % outline.length];
-            return [p, [(p[0] + next[0]) / 2 + (rng() - .5) * 4, (p[1] + next[1]) / 2 + (rng() - .5) * 4]];
-          });
-          const d = closedContour(rough);
-          return <g key={i}>
-            <path d={d} stroke="#44BFA9" strokeWidth="7" strokeOpacity=".43" fill="none" />
-            <path d={d} fill={i === 2 || i === 6 ? '#C3D8D1' : spec.secondaryColor ?? (i % 2 ? '#51886E' : '#639674')}
-              stroke="#9AA66E" strokeWidth="2.5" />
-            <path d={d} fill="none" stroke="#EADE9A" strokeWidth=".8" strokeDasharray="7 4 2 7" opacity=".65" />
-          </g>;
-        })}
-        <path d="M-73 -47Q-48 -51 -36 -43M-36 14l19 9 -8 16M4 -8l20 -6 10 13 -16 6M25 -39l9 7 25 -5"
-          fill="none" stroke="#D8C384" strokeWidth="5" strokeLinecap="round" opacity=".68" />
+      <g transform={`rotate(${earthTilt})`} data-earth-surface="axial">
+        {tiles.map((tile) => <use key={tile} href={`#${id}-terrain`} x={landShift + tile * earthStripWidth} />)}
       </g>
-      <g transform={`translate(${shift * -.65} 0) rotate(-10)`} fill="none" stroke="#D9F9FF" strokeLinecap="round">
-        {cloudBands.map((d, i) => <g key={d}>
+      <g transform="rotate(-10)" fill="none" stroke="#D9F9FF" strokeLinecap="round" data-earth-clouds="drift">
+        {[-2, -1, 0, 1].map((tile) => <g key={tile} transform={`translate(${cloudShift + tile * 220} 0)`}>
+          {cloudBands.map((d, i) => <g key={d}>
           <path d={d} strokeWidth={7 + i % 3 * 2} strokeOpacity=".20" />
           <path d={d} strokeWidth="2" strokeOpacity=".63" strokeDasharray={`${32 + i * 4} 8 13 7`} />
+          </g>)}
         </g>)}
-        <path d="M-57 18c17 -6 29 2 22 9c-6 6 -19 2 -15 -2 M54 -24q22 4 21 16q-1 9 -11 7" opacity=".66" strokeWidth="2.5" />
       </g>
-      <path d={terminator} fill={url(`${id}-night`)} />
+      <path d={terminator} transform={`rotate(${nightAngle})`} fill={url(`${id}-night`)} />
+      {lights.length > 0 && <g clipPath={url(`${id}-city-night`)} fill="#FFE0A1">
+        <g transform={`rotate(${earthTilt})`}>
+          {tiles.map((tile) => <g key={tile} transform={`translate(${landShift + tile * earthStripWidth} 0)`}>
+            {lights.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={.65 + i % 3 * .27} opacity={.36 + i % 4 * .12} />)}
+          </g>)}
+        </g>
+      </g>}
     </g>
     <circle r="99" fill="none" stroke={url(`${id}-limb`)} strokeWidth="3" />
+    {spec.metadata?.surfaceMarkerColor && <g opacity={marker.opacity}>
+      <LimbBeacon angle={marker.angle} radius={marker.radius} color={spec.metadata.surfaceMarkerColor} matrix={objectMatrix} />
+    </g>}
     {spec.variant === 'cutaway' && <g data-motion-cutaway="earth" transform="rotate(24)">
       <defs><clipPath id={`${id}-cutaway`}><path d="M0 -100A100 100 0 0 1 0 100Z" /></clipPath></defs>
       <g clipPath={url(`${id}-cutaway`)} stroke="#301C37" strokeWidth="1.8">
@@ -125,34 +169,39 @@ function Earth({ id, seconds, seed, spec }: SurfaceProps) {
   </g>;
 }
 
-function Sun({ id, seconds, seed, spec }: SurfaceProps) {
+function Sun({ id, seconds, seed, spec, visualChannels }: SurfaceProps) {
   const rng = mulberry32(seed);
   const primary = spec.color ?? '#FFB044';
+  const pulse = clamp(visualChannels?.pulse ?? (.5 + .5 * Math.sin(seconds * 2.1)));
+  const flare = clamp(visualChannels?.flare ?? pulse ** 2);
+  const plasma = (visualChannels?.cloudPhase ?? seconds * .125) * tau;
+  const glow = clamp(visualChannels?.glow ?? pulse);
   return <g data-visual-evidence="sun">
     <SphereDefs id={id} colors={['#FFF8C1', '#FFD46B', primary, '#EA4D2A', '#9D252A']} light="#FF8E53" />
     <defs><radialGradient id={`${id}-corona`}>
       <stop offset=".46" stopColor="#FF791D" stopOpacity=".92" /><stop offset=".66" stopColor="#FF9B36" stopOpacity=".29" />
       <stop offset="1" stopColor="#FF5340" stopOpacity="0" />
     </radialGradient></defs>
-    <circle r="173" fill={url(`${id}-corona`)} />
-    <g fill="none" transform={`rotate(${seconds * 1.3})`}>
+    <circle r={165 + 13 * pulse} fill={url(`${id}-corona`)} opacity={.76 + glow * .24} />
+    <g fill="none" transform={`rotate(${(visualChannels?.spinPhase ?? seconds / 16) * 360})`}>
       {Array.from({ length: 46 }, (_, i) => {
         const length = 17 + rng() * 48;
-        return <path key={i} transform={`rotate(${i * 360 / 46})`} d={`M95 -4Q${115 + length / 3} ${-10 - rng() * 9} ${100 + length} 1`}
-          stroke={i % 3 ? '#FF9E58' : '#FFE091'} strokeOpacity={.07 + rng() * .30} strokeWidth={.6 + rng() * 2} />;
+        return <path key={i} transform={`rotate(${i * 360 / 46})`} d={`M95 -4Q${115 + length / 3} ${-10 - rng() * 9} ${100 + length * (.8 + pulse * .4)} ${7 * Math.sin(plasma + i)}`}
+          stroke={i % 3 ? '#FF9E58' : '#FFE091'} strokeOpacity={.07 + rng() * .30 * (.7 + glow * .5)} strokeWidth={.6 + rng() * 2} />;
       })}
       {[12, 114, 231, 307].map((angle, i) => <path key={angle} transform={`rotate(${angle + 5 * Math.sin(seconds + i)})`}
-        d="M91 -25C139 -45 143 6 104 18C127 3 124 -23 98 -18" stroke={i % 2 ? '#FF8356' : '#FFDD85'} strokeWidth="2.4" opacity=".8" />)}
+        d={`M91 -25C${139 + 21 * flare} -45 ${143 + 21 * flare} 6 104 18C127 3 124 -23 98 -18`}
+        stroke={i % 2 ? '#FF8356' : '#FFDD85'} strokeWidth={1.8 + flare * 1.8} opacity={.4 + flare * .58} />)}
     </g>
     <g clipPath={url(sphere(id))}>
       <circle r="100" fill={url(`${id}-surface`)} />
       {Array.from({ length: 150 }, (_, i) => {
         const rad = Math.sqrt(rng()) * 98;
-        const a = rng() * tau;
+        const a = rng() * tau + plasma * (.32 + .68 * (1 - rad / 98));
         const r = 2 + rng() * 6.4;
         const color = i % 3 ? '#FFED98' : '#B63825';
         return <g key={i} transform={`translate(${Math.cos(a) * rad} ${Math.sin(a) * rad}) rotate(${a * 55})`}
-          opacity={.14 + .19 * (.5 + .5 * Math.sin(seconds * 2 + i))}>
+          opacity={.14 + .23 * (.5 + .5 * Math.sin(plasma * 2 + i))}>
           <path d={`M${-r} 0q${r * .15} ${-r} ${r * 1.35} ${-r * .66}q${r} ${r * .22} ${r * .54} ${r}q${-r * .73} ${r * .67} ${-r * 1.89} ${-r * .34}Z`}
             stroke="#DC552A" strokeWidth=".8" fill={color} />
         </g>;
@@ -162,20 +211,37 @@ function Sun({ id, seconds, seed, spec }: SurfaceProps) {
   </g>;
 }
 
-function Saturn({ id, seconds, spec }: SurfaceProps) {
+function Saturn({ id, seconds, spec, visualChannels, seed }: SurfaceProps) {
   const rings = [[119, '#BB9A7A', 9, .55], [131, '#E3C193', 13, .87], [147, '#EBD4AB', 16, .95],
     [158, '#5C444B', 3, .87], [171, '#C4AC8D', 18, .84], [183, '#F1DEC1', 2, .72], [198, '#ABC5C1', 8, .28]] as const;
+  const rng = mulberry32(seed);
+  const turns = visualChannels?.spinPhase ?? seconds * .12;
+  const glow = clamp(visualChannels?.glow ?? .5);
+  const debris = Array.from({ length: 100 }, () => {
+    const r = 114 + rng() * 84;
+    const a = (rng() + turns * (150 / r) ** 1.5) * tau;
+    return { x: r * Math.cos(a), y: r * Math.sin(a), size: 1 + rng() * 2.5, a };
+  });
+  const shadowAngle = 7 * Math.sin(seconds * .55);
   const ringHalf = (front: boolean) => <g transform="rotate(-19) scale(1 .34)" fill="none">
     {rings.map(([r, color, w, opacity]) => <path key={r} d={`M${-r} 0A${r} ${r} 0 0 ${front ? 0 : 1} ${r} 0`}
       stroke={color} strokeWidth={w} opacity={opacity} />)}
     {[116, 128, 136, 145, 151, 165, 177, 186, 194].map((r, i) =>
       <path key={r} d={`M${-r} 0A${r} ${r} 0 0 ${front ? 0 : 1} ${r} 0`}
         stroke={i % 2 ? '#FCE6BC' : '#6B5260'} strokeWidth={i % 3 ? .9 : 1.8} opacity=".64" />)}
-    {!front && <path d="M28 -143Q67 -116 85 -67L191 -61L158 -134Z" fill="#150F23" opacity=".59" mask={url(`${id}-ring-shadow`)} />}
+    {debris.map(({ x, y, size, a }, i) => (y >= 0) === front && <path key={i}
+      d={`M${x} ${y}l${-Math.sin(a) * size * 2.6} ${Math.cos(a) * size * 2.6}`}
+      stroke={i % 3 ? '#FFF0CC' : '#87695E'} strokeWidth={size} opacity={.28 + glow * .45} strokeLinecap="round" />)}
+    {!front && <g mask={url(`${id}-ring-shadow`)}>
+      <path d="M-6 -43Q21 -114 107 -245L235 -158Q157 -85 80 -24Z" transform={`rotate(${shadowAngle})`}
+        fill={url(`${id}-shadow-tone`)} />
+    </g>}
   </g>;
-  return <g>
+  return <g data-visual-evidence="saturn">
     <SphereDefs id={id} colors={['#FFF5D0', '#DFC293', spec.color ?? '#BE955F', '#594150']} light="#FFE0A3" />
-    <defs><mask id={`${id}-ring-shadow`} maskUnits="userSpaceOnUse" x="-210" y="-210" width="420" height="420">
+    <defs><linearGradient id={`${id}-shadow-tone`} x2="1" y2=".25">
+      <stop stopColor="#170E22" stopOpacity=".9" /><stop offset="1" stopColor="#170E22" stopOpacity=".62" />
+    </linearGradient><mask id={`${id}-ring-shadow`} maskUnits="userSpaceOnUse" x="-210" y="-210" width="420" height="420">
       {rings.filter(([r]) => r !== 158).map(([r, , width]) =>
         <path key={r} d={`M${-r} 0A${r} ${r} 0 0 1 ${r} 0`} fill="none" stroke="white" strokeWidth={width} />)}
     </mask></defs>
@@ -223,12 +289,19 @@ function Venus({ id, seconds, spec }: SurfaceProps) {
   </g>;
 }
 
-function Rock({ id, seed, spec, kind, objectMatrix }: SurfaceProps & Pick<ArtProps, 'objectMatrix'> & {
+function Rock({ id, seed, spec, kind, objectMatrix, seconds, visualChannels }: SurfaceProps & Pick<ArtProps, 'objectMatrix'> & {
   kind: 'mercury' | 'moon' | 'asteroid';
 }) {
   const rng = mulberry32(seed);
   const moon = kind === 'moon';
   const asteroid = kind === 'asteroid';
+  const hasTumble = spec.motionLayers?.some(({ presetId, enabled }) => enabled && presetId === 'asteroid-tumble');
+  const rockRotation = asteroid && !hasTumble ? seconds * 47 : 0;
+  const libration = (visualChannels?.bendStrength ?? Math.sin(seconds * 1.2)) * 3;
+  const faceRotation = (visualChannels?.spinPhase ?? 0) * 360 + (moon ? libration : 0);
+  const phase = (visualChannels?.cloudPhase ?? seconds / 21) * tau;
+  const phaseWidth = 100 * Math.cos(phase);
+  const nightSide = Math.sin(phase) < 0 ? -1 : 1;
   const outline = closedContour(Array.from({ length: 15 }, (_, i): Pair => {
     const a = i * tau / 15;
     const r = 75 + rng() * 25;
@@ -236,11 +309,12 @@ function Rock({ id, seed, spec, kind, objectMatrix }: SurfaceProps & Pick<ArtPro
   }));
   const colors = moon ? ['#F1E9DA', '#B6B3BD', spec.color ?? '#777D8F', '#30394C']
     : ['#BBC9CA', '#74899C', spec.color ?? '#4D6277', '#222C45'];
-  return <g data-visual-evidence={moon ? kind : undefined}>
+  return <g data-visual-evidence={kind} transform={asteroid ? `rotate(${rockRotation}) scale(${hasTumble ? 1 : 1 - .18 * Math.sin(seconds * 1.25) ** 2} 1)` : undefined}>
     <SphereDefs id={id} colors={colors} light={moon ? '#DCD9F0' : '#BEE2EF'} />
     <defs><clipPath id={`${id}-rock`}><path d={outline} /></clipPath></defs>
     <g clipPath={url(asteroid ? `${id}-rock` : sphere(id))}>
       <circle r="100" fill={url(`${id}-surface`)} />
+      <g transform={moon ? `rotate(${faceRotation})` : undefined}>
       {moon && <path d="M-82 24Q-76 -13 -49 -25Q-44 -33 -27 -28T-6 -42Q13 -62 35 -35L48 -10Q32 -4 26 13T1 33Q-25 44 -34 64T-68 54Z"
         fill="#596577" opacity=".62" />}
       {Array.from({ length: asteroid ? 30 : 55 }, (_, i) => {
@@ -258,18 +332,43 @@ function Rock({ id, seed, spec, kind, objectMatrix }: SurfaceProps & Pick<ArtPro
         </g>;
       })}
       {asteroid && <path d="M-86 -40L-21 -13 6 12 85 32 56 80 -22 69 -45 19Z" fill="#212837" opacity=".55" />}
-      <path d={terminator} fill={url(`${id}-night`)} opacity=".89" />
+      </g>
+      {moon ? <path d={`M0 -100A100 100 0 0 1 0 100A${Math.max(.01, Math.abs(phaseWidth))} 100 0 0 ${phaseWidth < 0 ? 1 : 0} 0 -100Z`}
+        transform={`scale(${nightSide} 1)`} fill="#080F22" opacity=".81" />
+        : <path d={terminator} fill={url(`${id}-night`)} opacity=".89" />}
     </g>
     {asteroid ? <path d={outline} fill="none" stroke={url(`${id}-limb`)} strokeWidth="3" />
       : <circle r="99" fill="none" stroke={url(`${id}-limb`)} strokeWidth="2.2" />}
     {moon && spec.metadata?.surfaceMarkerColor && <LimbBeacon color={spec.metadata.surfaceMarkerColor}
-      angle={spec.metadata.surfaceMarkerAngleDeg ?? 0} radius={100} matrix={objectMatrix} />}
+      angle={(spec.metadata.surfaceMarkerAngleDeg ?? 0) + (visualChannels?.spinPhase ?? 0) * 360} radius={100} matrix={objectMatrix} />}
   </g>;
 }
 
-function BlackHole({ id, seconds, spec }: SurfaceProps) {
+function BlackHole({ id, seconds, spec, seed, visualChannels }: SurfaceProps) {
   const streak = (r: number, bend: number) => `M${-r} 2C${-r * .73} ${-bend} ${r * .67} ${-bend * .88} ${r} 0`;
-  return <g>
+  const spin = visualChannels?.spinPhase ?? seconds * (spec.metadata?.diskSpinSpeed ?? .29);
+  const infall = visualChannels?.trailEmit ?? seconds * .42;
+  const shimmer = clamp(visualChannels?.glow ?? (.5 + .5 * Math.sin(seconds * 3)));
+  const pulse = clamp(visualChannels?.pulse ?? (.5 + .5 * Math.sin(seconds * 2)));
+  const bend = clamp(visualChannels?.bendStrength ?? 0, -1, 1);
+  const stretch = clamp(visualChannels?.stretch ?? 0);
+  const rng = mulberry32(seed);
+  const particles = Array.from({ length: 76 }, (_, i) => {
+    const base = rng();
+    const offset = rng();
+    const progress = wrap(base + infall * (.8 + offset * .45));
+    const r = i < 46 ? 83 + base * 105 : 66 + (1 - progress) ** 1.2 * 145;
+    const a = tau * (offset + spin * (140 / r) ** .8 + (i < 46 ? 0 : progress * .9));
+    const end = a + .08 + offset * .17;
+    return { front: Math.sin(a) >= 0, color: i % 3 ? '#FFB578' : '#FFF1B6',
+      opacity: i < 46 ? .22 + offset * .6 : .8 * Math.sin(Math.PI * progress) ** .7,
+      d: `M${r * Math.cos(a)} ${r * Math.sin(a)}A${r} ${r} 0 0 1 ${r * Math.cos(end)} ${r * Math.sin(end)}` };
+  });
+  const disk = (front: boolean) => <g transform="scale(1 .39)" data-accretion-plane={front ? 'front' : 'back'}>
+    {particles.map((particle, i) => particle.front === front && <path key={i} d={particle.d} stroke={particle.color}
+      strokeWidth={i % 4 === 0 ? 3 : 1.6} opacity={particle.opacity} strokeLinecap="round" />)}
+  </g>;
+  return <g data-visual-evidence="black-hole" transform={`scale(${1 - .12 * stretch} ${1 + .28 * stretch})`}>
     <defs>
       <radialGradient id={`${id}-lens`}>
         <stop offset=".45" stopColor="#160D23" /><stop offset=".62" stopColor="#FF9850" stopOpacity=".44" />
@@ -281,21 +380,23 @@ function BlackHole({ id, seconds, spec }: SurfaceProps) {
         <stop offset="1" stopColor="#FFD18A" stopOpacity=".23" />
       </linearGradient>
     </defs>
-    <circle r="154" fill={url(`${id}-lens`)} />
+    <circle r={150 + 12 * pulse} fill={url(`${id}-lens`)} opacity={.8 + shimmer * .2} />
     <g transform="rotate(-18)" fill="none">
-      <ellipse rx="92" ry="108" stroke="#C36261" strokeWidth="12" opacity=".14" />
+      <ellipse rx={92 + 7 * bend} ry={104 + 7 * pulse} stroke="#C36261" strokeWidth={9 + pulse * 8} opacity={.1 + shimmer * .18} />
       <path d="M-119 15C-83 5 -94 -80 -19 -99C63 -120 79 -34 119 -18" stroke="#FF9963" strokeWidth="14" opacity=".18" />
       <path d="M-119 15C-83 5 -94 -80 -19 -99C63 -120 79 -34 119 -18" stroke={url(`${id}-disk`)} strokeWidth="3" />
       <path d="M-106 27C-74 16 -72 91 -8 92C52 95 87 58 100 19" stroke="#CC7257" strokeWidth="3" opacity=".59" />
       {Array.from({ length: 12 }, (_, i) => <path key={i} d={streak(100 + i * 7, 28 + i * 4)} stroke={url(`${id}-disk`)}
         strokeWidth={i % 3 === 0 ? 3.3 : 1.1} opacity={.31 + .39 * (.5 + .5 * Math.sin(seconds * 2.5 + i))} />)}
+      {disk(false)}
       <circle r="63" fill="#04030A" stroke="#ED8055" strokeWidth="7" strokeOpacity=".39" />
-      <circle r="63" fill="none" stroke="#FFDE9D" strokeWidth="2.1" />
+      <circle r="63" fill="none" stroke="#FFDE9D" strokeWidth={1.5 + shimmer * 1.8} opacity={.65 + .35 * pulse} />
       <path d="M-63 2A63 63 0 0 1 52 -36" stroke="#FFF6D8" strokeWidth="1.2" />
       {Array.from({ length: 13 }, (_, i) => <path key={i} d={streak(105 + i * 6, -25 - i * 3.8)}
         stroke={url(`${id}-disk`)} strokeWidth={i < 2 ? 5 : i % 3 === 0 ? 2.5 : 1.15}
         opacity={.45 + .34 * (.5 + .5 * Math.sin(seconds * 1.9 + i))} />)}
       <path d="M-103 7C-46 41 54 52 143 14" stroke="#FFDF9C" strokeWidth="1.6" opacity=".78" />
+      {disk(true)}
     </g>
   </g>;
 }
@@ -322,6 +423,113 @@ function Marble({ id, seconds, spec }: SurfaceProps) {
     </g>
     <circle r="98" fill="none" stroke={url(`${id}-limb`)} strokeWidth="4" />
     <circle r="92" fill="none" stroke="#8BCDFF" strokeWidth="1" opacity=".43" />
+  </g>;
+}
+
+function Galaxy({ id, spec, seconds, seed, visualChannels }: SurfaceProps) {
+  const arms = spec.metadata?.spiralArms ?? 4;
+  const spin = visualChannels?.spinPhase ?? seconds * .07;
+  const glow = clamp(visualChannels?.glow ?? .6);
+  const primary = spec.color ?? '#9A9DFF';
+  const accent = spec.accentColor ?? '#FFCC9C';
+  const dust = spec.secondaryColor ?? '#211C43';
+  const rng = mulberry32(seed);
+  const angleAt = (arm: number, radius: number) =>
+    arm * tau / arms + Math.log(1 + radius / 21) * 1.72 + spin * tau / (1 + radius / 48);
+  const armPath = (arm: number, offset: number) => Array.from({ length: 32 }, (_, i) => {
+    const r = 9 + i * 3.15;
+    const angle = angleAt(arm, r) + offset;
+    return `${i === 0 ? 'M' : 'L'}${r * Math.cos(angle)} ${r * Math.sin(angle)}`;
+  }).join('');
+  const stars = Array.from({ length: 180 }, (_, i) => {
+    const r = 9 + Math.sqrt(rng()) * 101;
+    const a = angleAt(i % arms, r) + (rng() - .5) * (.34 + r * .003);
+    return { x: r * Math.cos(a), y: r * Math.sin(a), size: .25 + rng() ** 2 * 1.55, opacity: .24 + rng() * .64 };
+  });
+  return <g data-visual-evidence="galaxy">
+    <defs>
+      <radialGradient id={`${id}-galactic-halo`}>
+        <stop stopColor={accent} stopOpacity=".37" /><stop offset=".3" stopColor={primary} stopOpacity=".31" />
+        <stop offset="1" stopColor={primary} stopOpacity="0" />
+      </radialGradient>
+      <radialGradient id={`${id}-galactic-core`}>
+        <stop stopColor="#FFFAE4" /><stop offset=".22" stopColor="#FFF1BD" />
+        <stop offset=".52" stopColor={accent} stopOpacity=".43" /><stop offset="1" stopColor={accent} stopOpacity="0" />
+      </radialGradient>
+    </defs>
+    <g transform="rotate(-22) scale(1 .68)">
+      <circle r="123" fill={url(`${id}-galactic-halo`)} />
+      {Array.from({ length: arms }, (_, arm) => <g key={arm} fill="none" strokeLinecap="round">
+        <path d={armPath(arm, 0)} stroke={primary} strokeWidth="18" opacity=".22" />
+        <path d={armPath(arm, -.1)} stroke={primary} strokeWidth="6" opacity=".31" />
+        <path d={armPath(arm, .18)} stroke={dust} strokeWidth="5" opacity=".72" />
+        <path d={armPath(arm, .27)} stroke={dust} strokeWidth="1.8" strokeDasharray="3 8" opacity=".63" />
+      </g>)}
+      {stars.map(({ x, y, size, opacity }, i) => <circle key={i} cx={x} cy={y} r={size}
+        opacity={opacity} fill={i % 7 === 0 ? accent : i % 3 === 0 ? '#FFFFFF' : primary} />)}
+      <ellipse rx={30 + glow * 4} ry="25" fill={url(`${id}-galactic-core`)} />
+    </g>
+  </g>;
+}
+
+function Comet({ id, spec, seconds, seed, visualChannels, travelAngleDeg }: SurfaceProps & Pick<ArtProps, 'travelAngleDeg'>) {
+  const angle = spec.metadata?.tailAngleDeg ?? (travelAngleDeg !== undefined ? travelAngleDeg + 180 : 155);
+  const phase = visualChannels?.trailEmit ?? seconds * .8;
+  const rng = mulberry32(seed);
+  const ion = spec.accentColor ?? '#74E9FF';
+  const dust = spec.secondaryColor ?? '#FFC798';
+  const outline = closedContour(Array.from({ length: 12 }, (_, i): Pair => {
+    const a = i * tau / 12;
+    const r = 15 + rng() * 8;
+    return [r * Math.cos(a), .8 * r * Math.sin(a)];
+  }));
+  return <g data-visual-evidence="comet">
+    <defs>
+      <linearGradient id={`${id}-ions`}><stop stopColor={ion} stopOpacity=".78" /><stop offset="1" stopColor={ion} stopOpacity="0" /></linearGradient>
+      <linearGradient id={`${id}-dust`}><stop stopColor={dust} stopOpacity=".75" /><stop offset="1" stopColor={dust} stopOpacity="0" /></linearGradient>
+      <radialGradient id={`${id}-coma`}><stop stopColor="#EDFFFF" /><stop offset=".4" stopColor={ion} stopOpacity=".6" />
+        <stop offset="1" stopColor={ion} stopOpacity="0" /></radialGradient>
+    </defs>
+    <g transform={`rotate(${angle})`} data-comet-tail="direction">
+      <path d="M0 -13Q88 -19 235 -31Q136 11 0 16Z" fill={url(`${id}-ions`)} />
+      <path d="M0 -5Q106 1 202 66Q151 57 72 32L0 17Z" fill={url(`${id}-dust`)} />
+      {Array.from({ length: 52 }, (_, i) => {
+        const speed = rng();
+        const width = rng() - .5;
+        const t = wrap(i / 52 + phase * (.58 + speed * .52));
+        const dusty = i % 3 === 0;
+        const x = 12 + t * (dusty ? 182 : 217);
+        const y = dusty ? 49 * t ** 1.65 + width * (7 + 40 * t) : -16 * t + width * (8 + 27 * t);
+        return <path key={i} d={`M${x} ${y}l${3 + speed * 12} ${dusty ? 2 : -1}`}
+          stroke={dusty ? dust : ion} strokeWidth={.7 + speed} strokeLinecap="round" opacity={Math.sin(Math.PI * t) * .81} />;
+      })}
+    </g>
+    <circle r="43" fill={url(`${id}-coma`)} />
+    <path d={outline} transform={`rotate(${seconds * 32})`} fill={spec.color ?? '#4F5669'} stroke="#CDEEF3" strokeWidth="1.3" />
+  </g>;
+}
+
+export function NebulaFlow({ id, spec, seconds, seed, visualChannels }: SurfaceProps) {
+  const drift = (visualChannels?.cloudPhase ?? seconds * .034) * tau;
+  const glow = clamp(visualChannels?.glow ?? .62);
+  const rng = mulberry32(seed);
+  const colors = [spec.color ?? '#7E71D6', spec.secondaryColor ?? '#376EAD', spec.accentColor ?? '#D38CAF'];
+  return <g data-visual-evidence="nebula-flow">
+    <defs>{colors.map((color, i) => <radialGradient key={i} id={`${id}-gas-${i}`}>
+      <stop stopColor={color} stopOpacity=".62" /><stop offset=".5" stopColor={color} stopOpacity=".26" />
+      <stop offset="1" stopColor={color} stopOpacity="0" />
+    </radialGradient>)}</defs>
+    {Array.from({ length: 13 }, (_, i) => {
+      const x = -85 + i * 14 + Math.sin(drift + i * .85) * (9 + i % 3 * 5);
+      const y = 34 * Math.sin(i * .67) + Math.cos(drift * .74 + i) * 13;
+      return <ellipse key={i} cx={x} cy={y} rx={36 + rng() * 43} ry={18 + rng() * 26}
+        transform={`rotate(${-33 + i * 4} ${x} ${y})`} fill={url(`${id}-gas-${i % colors.length}`)} opacity={.6 + glow * .4} />;
+    })}
+    {Array.from({ length: 40 }, (_, i) => {
+      const x = (rng() - .5) * 238 + 13 * Math.sin(drift + i * .27);
+      const y = (rng() - .5) * 130 + 8 * Math.cos(drift * .9 + i * .4);
+      return <circle key={i} cx={x} cy={y} r={.36 + rng() * 1.4} fill={colors[i % colors.length]} opacity={.25 + rng() * .42} />;
+    })}
   </g>;
 }
 
@@ -373,8 +581,9 @@ export function tomHungCanHold(kind: MotionObjectKind) {
   return Object.values(TOMHUNG_PROP_KINDS).some((prop) => prop === kind);
 }
 
-function TomHungArtwork({ id, spec, frame = 0, fps = 30, seed, seconds, poseSpace, heldObject, debugRig }: ArtProps) {
-  const pose = evaluateTomHungPose({ ...poseSpace, frame, fps, seed, states: spec.tomhungStates });
+function TomHungArtwork({ id, spec, frame = 0, fps = 30, seed, seconds, poseSpace, heldObject, debugRig, motionFrame, target }: ArtProps) {
+  const pose = evaluateTomHungPose({ ...poseSpace, frame, fps, seed, states: spec.tomhungStates,
+    ambientFrame: spec.persistMotionPhase ? motionFrame : frame, fallbackTarget: target });
   const grip = pose.attachment;
   const propKind = grip?.spec.propKind && TOMHUNG_PROP_KINDS[grip.spec.propKind];
   const attached = heldObject?.spec ?? (propKind && MotionObjectSpecSchema.parse({
@@ -413,6 +622,9 @@ export function MotionArtwork(props: ArtProps) {
     case 'moon':
     case 'asteroid': return <Rock {...props} kind={kind} />;
     case 'black-hole': return <BlackHole {...props} />;
+    case 'galaxy': return <Galaxy {...props} />;
+    case 'comet': return <Comet {...props} />;
+    case 'nebula-flow': return <NebulaFlow {...props} />;
     case 'marble': return <Marble {...props} />;
     case 'guide-probe-v1': {
       const state = activeProbeState(spec, frame);

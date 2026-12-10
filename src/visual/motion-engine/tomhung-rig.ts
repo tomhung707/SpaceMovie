@@ -84,7 +84,7 @@ export function solveTomHungArmIk(
 type Hand = 'left' | 'right';
 type ArmAngles = readonly [number, number];
 type Arm = { shoulder: MotionVec2; elbow: MotionVec2; hand: MotionVec2 };
-type Body = { offset: MotionVec2; lean: number; squash: number };
+type Body = { offset: MotionVec2; lean: number; squash: number; scale?: number };
 
 function forwardArm(shoulder: MotionVec2, angles: ArmAngles, hand: Hand): Arm {
   const elbow = add(shoulder, polar(TOMHUNG_RIG_SPEC.arm.upper, angles[0]));
@@ -104,13 +104,14 @@ const degrees = (radians: number) => radians * 180 / Math.PI;
 
 export function tomHungBodyPoint(body: Body, p: MotionVec2, inverse = false) {
   const sx = 1 + body.squash;
+  const scale = body.scale ?? 1;
   const radians = body.lean * Math.PI / 180;
   const turn = (v: MotionVec2, a: number) => point(v.x * Math.cos(a) - v.y * Math.sin(a), v.x * Math.sin(a) + v.y * Math.cos(a));
   if (inverse) {
     const local = turn(point(p.x - body.offset.x, p.y - body.offset.y), -radians);
-    return point(local.x / sx, local.y * sx);
+    return point(local.x / (sx * scale), local.y * sx / scale);
   }
-  return add(body.offset, turn(point(p.x * sx, p.y / sx), radians));
+  return add(body.offset, turn(point(p.x * sx * scale, p.y * scale / sx), radians));
 }
 
 const emotionFx: Partial<Record<TomHungStateKeyframe['emotion'], TomHungFxKind>> = {
@@ -129,6 +130,7 @@ type Choreography = {
   offset: MotionVec2;
   lean: number;
   squash: number;
+  scale: number;
   crownKick: number;
   foot: number;
   opacity: number;
@@ -137,7 +139,7 @@ type Choreography = {
   fx: TomHungFxKind;
 };
 
-function choreograph(state: TomHungStateKeyframe, frame: number, fps: number, phase: number): Choreography {
+function choreograph(state: TomHungStateKeyframe, frame: number, fps: number, phase: number, ambientFrame: number): Choreography {
   const ageFrames = Math.max(0, frame - state.frame);
   const age = ageFrames / fps;
   const anticipation = state.anticipationFrames ?? Math.round(fps * .13);
@@ -149,12 +151,14 @@ function choreograph(state: TomHungStateKeyframe, frame: number, fps: number, ph
     ? decayingWobble((ageFrames - arrive) / fps, 22, 7) * (1 - smoothstep(segmentProgress(ageFrames, arrive, arrive + follow))) : 0;
   const lift = smoothstep(segmentProgress(ageFrames, anticipation, arrive)) + settle * .15 - windup * .12;
   const wave = Math.sin(age * 8);
-  const floating = Math.sin(frame / fps * 2.85 + phase);
+  const ambientTime = ambientFrame / fps;
+  const floating = Math.sin(ambientTime * 2.85 + phase);
   const rest = { left: point(-110, 51), right: point(111, 53) };
   let hands = rest;
   let offset = point(0, floating * 5);
   let lean = floating * 1.4;
   let squash = floating * .013;
+  let scale = 1;
   let crownKick = 0;
   let foot = floating * 4;
   let opacity = 1;
@@ -176,6 +180,7 @@ function choreograph(state: TomHungStateKeyframe, frame: number, fps: number, ph
       const recoil = Math.sin(Math.PI * segmentProgress(ageFrames, anticipation, arrive + follow));
       offset.y -= 25 * recoil;
       squash += windup * .07 - recoil * .09;
+      scale += .14 * recoil - .055 * windup;
       foot -= 30 * recoil;
       crownKick = 10 * settle;
       break;
@@ -185,12 +190,29 @@ function choreograph(state: TomHungStateKeyframe, frame: number, fps: number, ph
       release = tomHungReleaseProgress(state, frame, fps);
       hands = { left: point(-113, lerp(0, 28, release)), right: point(113, lerp(0, 28, release)) };
       break;
-    case 'fly': hands = { left: point(-115, 53), right: point(120, 5) }; offset = point(wave * 13, -19 + floating * 9); lean += 17; foot -= 15; break;
+    case 'zero-gravity': {
+      const drift = ambientTime * 1.12 + phase;
+      offset = point(Math.sin(drift * .71) * 13, Math.sin(drift) * 13);
+      lean = Math.sin(drift * .83) * 5;
+      hands = { left: point(-119, 33 + wave * 4), right: point(120, 25 - wave * 4) };
+      break;
+    }
+    case 'fly': {
+      const flyby = smoothstep(segmentProgress(age, 0, 1.2));
+      const arc = Math.sin(flyby * Math.PI);
+      hands = { left: point(-115, 53), right: point(120, 5) };
+      offset = point(lerp(-92, 92, flyby) + wave * 7, -19 - arc * 38 + floating * 7);
+      scale = .86 + .22 * arc;
+      lean += 17;
+      foot -= 15;
+      break;
+    }
     case 'enter':
     case 'exit': {
       const progress = smoothstep(segmentProgress(age, 0, .82));
       const travel = state.motion === 'enter' ? 1 - progress : progress;
       offset = point((state.motion === 'enter' ? -1 : 1) * 285 * travel, -55 * Math.sin(travel * Math.PI / 2));
+      scale = 1 - .24 * travel + .13 * Math.sin(travel * Math.PI);
       opacity = 1 - travel ** 2; lean += 17 * travel; foot -= 20 * travel;
       hands = { left: point(-122, 48), right: point(119, 4) };
       break;
@@ -227,7 +249,7 @@ function choreograph(state: TomHungStateKeyframe, frame: number, fps: number, ph
   return {
     offset, hands: { left: mix(rest.left, hands.left, lift), right: mix(rest.right, hands.right, lift) },
     lean: lean + expressiveLean[state.emotion] * (state.motion === 'curious' ? .35 : 1),
-    squash: clamp(squash + (state.squash ?? 0), -.24, .24),
+    squash: clamp(squash + (state.squash ?? 0), -.24, .24), scale,
     crownKick: crownKick + (state.crownBounce ?? 0) * 26 * decayingWobble(age, 23, 6) + 4 * settle,
     foot, opacity, portal, release, fx: state.fxKind ?? (fx === 'none' ? emotionFx[state.emotion] ?? 'none' : fx),
   };
@@ -237,31 +259,35 @@ export type TomHungPoseInput = {
   frame: number;
   fps: number;
   seed?: number;
+  ambientFrame?: number;
+  fallbackTarget?: MotionVec2;
   states?: readonly TomHungStateKeyframe[];
   resolveObject?: (id: string) => MotionVec2 | undefined;
   worldToArt?: (point: MotionVec2) => MotionVec2;
   artToScreen?: (point: MotionVec2) => MotionVec2;
 };
 
-export function evaluateTomHungPose({ frame, fps, seed = 0, states, resolveObject, worldToArt, artToScreen }: TomHungPoseInput) {
+export function evaluateTomHungPose({ frame, fps, seed = 0, states, ambientFrame = frame, fallbackTarget,
+  resolveObject, worldToArt, artToScreen }: TomHungPoseInput) {
   const { state, previous } = tomHungStateInterval(states, frame);
   const phase = (seed >>> 0) / 0x100000000 * 2 * Math.PI;
-  const now = choreograph(state, frame, fps, phase);
-  const before = previous ? choreograph(previous, frame, fps, phase) : now;
+  const now = choreograph(state, frame, fps, phase, ambientFrame);
+  const before = previous ? choreograph(previous, frame, fps, phase, ambientFrame) : now;
   const blend = previous ? smoothstep(segmentProgress(frame, state.frame, state.frame + state.motionBlendFrames)) : 1;
   const target = (id?: string, position?: MotionVec2) => (id && resolveObject?.(id)) || (position && (worldToArt?.(position) ?? position));
-  const look = target(state.lookAtObjectId, state.lookAtPoint);
-  const previousLook = target(previous?.lookAtObjectId, previous?.lookAtPoint);
+  const look = target(state.lookAtObjectId, state.lookAtPoint) ?? fallbackTarget;
+  const previousLook = target(previous?.lookAtObjectId, previous?.lookAtPoint) ?? fallbackTarget;
   const gaze = (p?: MotionVec2) => p
     ? clamp(p.x / 24 + degrees(Math.atan2(p.y, Math.abs(p.x) + 35)) * .12, -11, 11) : 0;
   const body = {
     offset: mix(before.offset, now.offset, blend),
     lean: lerp(before.lean + gaze(previousLook), now.lean + gaze(look), blend),
     squash: lerp(before.squash, now.squash, blend),
+    scale: lerp(before.scale, now.scale, blend),
   };
   const view = TOMHUNG_VIEWS[state.facing];
   const lastView = TOMHUNG_VIEWS[previous?.facing ?? state.facing];
-  const gesture = target(state.gestureTargetObjectId, state.gestureTargetPoint);
+  const gesture = target(state.gestureTargetObjectId, state.gestureTargetPoint) ?? (state.motion === 'present' ? fallbackTarget : undefined);
   const prevGesture = target(previous?.gestureTargetObjectId, previous?.gestureTargetPoint);
   const pointingHand = (key: TomHungStateKeyframe | undefined, p?: MotionVec2) =>
     key?.motion === 'point-left' ? 'left' : key?.motion === 'point-right' || key?.motion === 'point-up' ? 'right' : (p?.x ?? 0) < 0 ? 'left' : 'right';

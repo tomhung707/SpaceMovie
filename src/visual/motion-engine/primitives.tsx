@@ -2,8 +2,9 @@
 import React from 'react';
 import type { MotionObjectSpec, MotionVec2 } from '../../../contracts/motion.schema.ts';
 import type { Affine } from './camera.ts';
+import type { MotionVisualChannels } from './motion-library.ts';
 import {
-  DistanceTrack, GravityWaveRing, HydrothermalVent, ObserverViewpoint, OceanCutaway, SplitPanel, SurfaceMarker, TangentArrow,
+  DiagramGraph, DistanceTrack, GravityWaveRing, HydrothermalVent, ObserverViewpoint, OceanCutaway, SplitPanel, SurfaceMarker, TangentArrow,
 } from './explanation-primitives.tsx';
 import { clamp, mulberry32, segmentProgress } from './math.ts';
 
@@ -20,6 +21,10 @@ export type PrimitiveProps = {
   emitProgress?: number;
   objectMatrix?: Affine;
   surfaceRadius?: number;
+  motionFrame?: number;
+  visualChannels?: MotionVisualChannels;
+  travelAngleDeg?: number;
+  surfaceMarker?: { angle: number; radius: number; opacity: number };
 };
 
 function PhotonStream({ id, spec, seconds, target, emitProgress = 1 }: PrimitiveProps) {
@@ -126,6 +131,7 @@ export function MotionPrimitive(props: PrimitiveProps & { kind: MotionObjectSpec
     case 'observer-viewpoint': return <ObserverViewpoint {...props} />;
     case 'surface-marker': return <SurfaceMarker {...props} />;
     case 'split-panel': return <SplitPanel {...props} />;
+    case 'diagram-graph': return <DiagramGraph {...props} />;
     case 'photon-stream': return <PhotonStream {...props} />;
     case 'gravity-grid': return <GravityGrid {...props} />;
     case 'particle-field': return <Particles {...props} />;

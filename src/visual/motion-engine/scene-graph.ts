@@ -9,6 +9,7 @@ import { clamp, easingProgress, evaluatePathTrack, evaluateScalarTrack, orderedK
 
 import { COLOR_MOOD_THEMES, compositionDefaults, resolveComposition } from './compositions.ts';
 import { tomHungReleaseProgress, tomHungStateInterval } from './tomhung-rig.ts';
+import { composeMotionLayers, type MotionVisualChannels } from './motion-library.ts';
 
 export const defaultLayers: readonly ParallaxLayer[] = [
   { id: 'stars', depth: .16, opacity: 1 },
@@ -28,6 +29,9 @@ export type EvaluatedObject = {
   emitProgress: number;
   frame: number;
   seconds: number;
+  motionFrame: number;
+  visualChannels: MotionVisualChannels;
+  travelAngleDeg?: number;
   trail: MotionVec2[];
 };
 
@@ -227,18 +231,50 @@ function objectEvaluator(
       const trigger = stretch?.triggerFrame ?? spec.entrance?.startFrame ?? spec.tracks?.position?.[0]?.frame ?? 0;
       y += lag.amplitudePx * decayingWobble((effectFrame('secondaryLag') - trigger) / fps, lag.frequencyHz * 2 * Math.PI, lag.damping);
     }
+    const preservePhase = spec.persistMotionPhase ?? !!entry.shared;
+    const layerFrame = preservePhase ? effectFrame('motionLayers') : frame;
+    const motionFrame = preservePhase ? absoluteFrame : frame;
+    const trackedId = spec.targetObjectId ?? orbit?.centerObjectId;
+    const tracksTarget = spec.motionLayers?.some(({ presetId, enabled }) => enabled
+      && (presetId === 'orbit-follow' || presetId === 'moon-tidal-lock'));
+    const tracked = tracksTarget && trackedId ? resolve(trackedId, frame)?.position : undefined;
+    const center = tracked ? worldToObject(parentMatrix, tracked) : orbit && (orbit.center ?? position);
+    const localEvents = shot.motionScene?.motionEvents ?? [];
+    const globalEvents = timeline?.globalEvents ?? [];
+    const shotStart = absoluteFrame - frame;
+    const motion = composeMotionLayers(spec.motionLayers, {
+      frame: layerFrame, phaseFrame: motionFrame, fps, object: spec,
+      durationFrames: entry.shared && !entry.shot?.motionLayers ? undefined : shot.localDurationFrames,
+      targetOffset: center ? { x: center.x - x, y: center.y - y } : undefined,
+      eventFrame: (event) => {
+        const matches = (marker: typeof localEvents[number]) =>
+          (!marker.objectId || marker.objectId === id) && [marker.id, marker.type, marker.characterEvent, marker.motionCategory].includes(event);
+        const candidates = [
+          ...localEvents.filter(matches).map((marker) => marker.frame + shotStart),
+          ...globalEvents.filter(matches).map((marker) => marker.frame),
+        ].filter((eventFrame) => eventFrame <= absoluteFrame);
+        return candidates.length ? Math.max(...candidates) - (absoluteFrame - layerFrame) : undefined;
+      },
+    });
+    const orbitCenter = spec.kind === 'moon' && orbit?.centerObjectId ? resolve(orbit.centerObjectId, frame)?.position : undefined;
+    const lunarCenter = orbitCenter && worldToObject(parentMatrix, orbitCenter);
+    if (spec.kind === 'moon' && orbit && lunarCenter && !spec.tracks?.rotationDeg?.length && motion.visualChannels.spinPhase === undefined) {
+      motion.visualChannels.spinPhase = Math.atan2(lunarCenter.y - y, lunarCenter.x - x) / (2 * Math.PI);
+    }
     const scale = scalar('scale', spec.scale) * movement.scale * (1 + breath);
-    const sx = scale * scalar('scaleX', 1) * (1 + squash);
-    const sy = scale * scalar('scaleY', 1) / (1 + squash);
-    const matrix = multiply(parentMatrix, objectMatrix({ x, y }, spec, scalar('rotationDeg', spec.rotationDeg), sx, sy));
+    const sx = scale * scalar('scaleX', 1) * (1 + squash) * motion.scaleX;
+    const sy = scale * scalar('scaleY', 1) / (1 + squash) * motion.scaleY;
+    const matrix = multiply(parentMatrix, objectMatrix({ x: x + motion.dx, y: y + motion.dy }, spec,
+      scalar('rotationDeg', spec.rotationDeg) + motion.rotationDeg, sx, sy));
     const layer = (spec.layerId === 'world' ? parent?.layer : undefined) ?? layers.get(spec.layerId)
       ?? { id: spec.layerId, depth: 1, opacity: 1 };
     const object: EvaluatedObject = {
       spec, matrix, layer, depth: layer.depth, position: applyAffine(matrix, zero),
-      opacity: clamp(scalar('opacity', spec.opacity) * movement.opacity) * (parent?.opacity ?? 1),
+      opacity: clamp(scalar('opacity', spec.opacity) * movement.opacity * motion.opacityMul) * (parent?.opacity ?? 1),
       morphProgress: clamp(scalar('morphProgress', movement.morph)),
       emitProgress: clamp(scalar('emitProgress', 1)),
-      frame: effectFrame(spec.kind === 'tomhung-cosmic-v1' ? 'tomhungStates' : 'probeStates'), seconds: absoluteFrame / fps, trail: [],
+      frame: effectFrame(spec.kind === 'tomhung-cosmic-v1' ? 'tomhungStates' : 'probeStates'), seconds: absoluteFrame / fps,
+      motionFrame, visualChannels: motion.visualChannels, trail: [],
     };
     ancestry.delete(id);
     frames.set(frame, object);
@@ -247,15 +283,27 @@ function objectEvaluator(
 
   return {
     resolve, composition, mood, activeCreative,
+    fallbackTargetId: activeCreative?.focalTarget ?? [...entries.values()].find(({ spec }) => spec.isHero)?.spec.id
+      ?? [...entries.values()].find(({ spec }) => spec.layerId === 'world')?.spec.id,
     layers: [...layers.values()],
-    objects: () => [...entries.keys()].map((id) => {
+    objects: (): EvaluatedObject[] => [...entries.keys()].map((id) => {
       const object = resolve(id, localFrame)!;
       const count = object.spec.orbit?.trailLength ?? 0;
       const firstFrame = entries.get(id)?.shared && !entries.get(id)?.shot?.orbit ? localFrame - globalFrame : 0;
       const trail = Array.from({ length: count }, (_, index) => localFrame - index - 1)
         .filter((frame) => frame >= firstFrame)
         .map((frame) => resolve(id, frame)!.position);
-      return { ...object, trail };
+      let travelAngleDeg: number | undefined;
+      if (object.spec.kind === 'comet' && object.spec.metadata?.tailAngleDeg === undefined) {
+        const from = resolve(id, Math.max(firstFrame, localFrame - 1))!;
+        const to = resolve(id, Math.min(shot.localDurationFrames - 1, localFrame + 1))!;
+        const velocity = worldToObject(object.matrix, to.position);
+        const previous = worldToObject(object.matrix, from.position);
+        if (Math.hypot(velocity.x - previous.x, velocity.y - previous.y) > 1e-6) {
+          travelAngleDeg = Math.atan2(velocity.y - previous.y, velocity.x - previous.x) * 180 / Math.PI;
+        }
+      }
+      return { ...object, trail, travelAngleDeg };
     }),
   };
 }
@@ -267,16 +315,20 @@ export function evaluateMotionScene(
   const graph = objectEvaluator(timeline?.motionTimeline, shot, localFrame, globalFrame, fps, width, height);
   const evaluators = new Map<string, ReturnType<typeof objectEvaluator>>([[shot.id, graph]]);
   const origin = { x: width / 2, y: height / 2 };
-  const camera = evaluateCameraAcrossShots(timeline, shot, localFrame, globalFrame, origin, (id, source = shot) => {
+  const camera = evaluateCameraAcrossShots(timeline, shot, localFrame, globalFrame, origin, (id, source = shot, sampleFrame) => {
     let sourceGraph = evaluators.get(source.id);
     const sourceFrame = source.id === shot.id ? localFrame
       : clamp(globalFrame - source.globalStartFrame, 0, source.localDurationFrames - 1);
     if (!sourceGraph) {
-      sourceGraph = objectEvaluator(timeline?.motionTimeline, source, sourceFrame, globalFrame, fps, width, height);
+      sourceGraph = objectEvaluator(timeline?.motionTimeline, source, sourceFrame, source.globalStartFrame + sourceFrame, fps, width, height);
       evaluators.set(source.id, sourceGraph);
     }
+    if (sampleFrame !== undefined && sampleFrame !== sourceFrame) {
+      const sample = objectEvaluator(timeline?.motionTimeline, source, sampleFrame, source.globalStartFrame + sampleFrame, fps, width, height);
+      return sample.resolve(id, sampleFrame)?.position;
+    }
     return sourceGraph.resolve(id, sourceFrame)?.position ?? graph.resolve(id, localFrame)?.position;
-  }, { blendOverlap: options.blendCameraOverlap });
+  }, { blendOverlap: options.blendCameraOverlap, fallbackTargetId: graph.fallbackTargetId });
   const layerOrder = new Map(graph.layers.map(({ id }, index) => [id, index]));
   const objectsOrdered = graph.objects().sort((a, b) =>
     (layerOrder.get(a.layer.id) ?? graph.layers.length) - (layerOrder.get(b.layer.id) ?? graph.layers.length));
@@ -289,7 +341,7 @@ export function evaluateMotionScene(
     [event.id ?? JSON.stringify([event.type, event.objectId, event.sfxAssetId]), event])).values()];
   return {
     camera, viewport: { width, height }, objectsMap: new Map(objectsOrdered.map((object) => [object.spec.id, object])),
-    objectsOrdered, layers: graph.layers, activeBeats, emittedEvents,
+    objectsOrdered, layers: graph.layers, activeBeats, emittedEvents, seconds: globalFrame / fps,
     composition: graph.composition, colorMood: graph.mood, focalTarget: graph.activeCreative?.focalTarget,
     theme: { ...timeline?.motionTimeline?.theme, ...(graph.mood && COLOR_MOOD_THEMES[graph.mood]), ...shot.motionScene?.theme } as Partial<MotionTheme>,
   };
