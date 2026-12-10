@@ -23,6 +23,7 @@ import { cosmicLayoutLabels, cosmicRig, cosmicSampleShots, cosmicShotLabels, cos
   defaultTomHungPreview, motionPrimitiveKinds, motionSampleLabels, motionSampleScenes, motionSampleShots, motionStyleId,
   tomHungCameraPresets, tomHungCosmicShotId, tomHungPreviewShot, tomHungTargetObjects, type TomHungPreviewConfig,
 } from './cosmicSamples.ts';
+import { explanationKindLabels, explanationKinds, explanationPreviewShot, explanationToolkitShotId, type ExplanationKind } from './explanationSamples.ts';
 import { PlaybackControls } from './PlaybackControls.tsx';
 import { KeyframeStrip, SelectField } from './SceneControls.tsx';
 import './explorer.css';
@@ -115,7 +116,8 @@ function initialShot(query: URLSearchParams, styleId: string) {
   const samples = sceneSamples(styleId);
   const hd2d = getStylePack(styleId).dimension === 'hd-2d';
   const defaultShot = hd2d && query.get('character') === tomhungId ? 'tomhung-portrait'
-    : styleId === motionStyleId && motionPrimitiveKinds.some((kind) => kind === query.get('asset')) ? 'motion-primitives'
+    : styleId === motionStyleId && explanationKinds.some((kind) => kind === query.get('asset')) ? explanationToolkitShotId
+      : styleId === motionStyleId && motionPrimitiveKinds.some((kind) => kind === query.get('asset')) ? 'motion-primitives'
       : styleId === motionStyleId && query.get('specimens') === '1' ? 'motion-retarget' : '';
   const sample = query.get('shot') ?? defaultShot;
   const base = samples.find((shot) => shot.id === sample) ?? samples[0];
@@ -216,6 +218,8 @@ export const StyleExplorerApp: React.FC = () => {
     const prop = attachmentKinds.find((kind) => TOMHUNG_PROP_KINDS[kind] === asset);
     return prop ? { ...defaultTomHungPreview, attachment: prop, motion: 'hold-object' } : defaultTomHungPreview;
   });
+  const [explanationKind, setExplanationKind] = useState<ExplanationKind>(() =>
+    explanationKinds.find((kind) => kind === query.get('asset')) ?? explanationKinds[0]);
   const [status, setStatus] = useState('');
   const player = useRef<PlayerRef>(null);
   const [soundId, setSoundId] = useState('');
@@ -231,7 +235,11 @@ export const StyleExplorerApp: React.FC = () => {
   const isTomHung = motion && shot.id === tomHungCosmicShotId;
   const hostShots = useMemo(() => isTomHung
     ? [tomHungPreviewShot(landscape ? 1920 : 1080, landscape ? 1080 : 1920, hostConfig)] : undefined, [isTomHung, landscape, hostConfig]);
-  const motionShots = hostShots ?? motionScenes.find(([first]) => first.id === shot.id);
+  const isExplanationToolkit = motion && shot.id === explanationToolkitShotId;
+  const explanationShots = useMemo(() => isExplanationToolkit
+    ? [explanationPreviewShot(landscape ? 1920 : 1080, landscape ? 1080 : 1920, explanationKind)]
+    : undefined, [isExplanationToolkit, landscape, explanationKind]);
+  const motionShots = hostShots ?? explanationShots ?? motionScenes.find(([first]) => first.id === shot.id);
   const probeStates = motionShots?.[0].motionScene?.objects.find(({ kind }) => kind === 'guide-probe-v1')?.probeStates;
   const samples = sceneSamples(styleId);
   const visibleStyles = listStylePacks(filter);
@@ -356,6 +364,11 @@ export const StyleExplorerApp: React.FC = () => {
                 {samples.map(({ id }) => <option key={id} value={id}>{shotLabels[id] ?? id}</option>)}
               </select>
             </label>
+            {isExplanationToolkit && <div className="shot-picker">
+              <SelectField label="Minh họa khoa học" value={explanationKind}
+                options={explanationKinds.map((kind) => ({ value: kind, label: explanationKindLabels[kind] }))}
+                change={(kind) => { player.current?.seekTo(0); setInitialFrame(0); setExplanationKind(kind); setStatus(''); }} />
+            </div>}
             {(hd2d || cosmic || motion) && <div className="aspect-picker" role="group" aria-label="Tỷ lệ khung hình">
               {(['9:16','16:9'] as const).map((value) => (
                 <button type="button" key={value} aria-pressed={aspect === value} onClick={() => changeAspect(value)}>{value}</button>

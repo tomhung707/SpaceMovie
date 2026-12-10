@@ -7,6 +7,7 @@ import { resolveComposition } from '../visual/motion-engine/compositions.ts';
 import { TOMHUNG_PROP_KINDS, TOMHUNG_RIG_SPEC } from '../visual/motion-engine/tomhung-rig.ts';
 import { cosmicMotionV1 } from '../visual/styles/cosmic-motion-v1/style.ts';
 import { cosmicExplainerV1 } from '../visual/styles/cosmic-explainer-v1/style.ts';
+import { explanationPreviewShot, explanationToolkitShotId } from './explanationSamples.ts';
 
 export const cosmicStyleId = cosmicExplainerV1.id;
 export const cosmicRig = 'cosmic-vector-v1';
@@ -226,6 +227,7 @@ export const motionStyleId = cosmicMotionV1.id;
 export const tomHungCosmicShotId = 'tomhung-cosmic';
 export const motionSampleLabels = {
   [tomHungCosmicShotId]: 'TomHưng · Cosmic Host',
+  [explanationToolkitShotId]: 'Explanation Toolkit',
   'motion-retarget': 'Bám mục tiêu và thị sai',
   'motion-handoff': 'Chuyển tiếp quả cầu và Trái Đất',
   'motion-primitives': 'Ánh sáng, quỹ đạo và hấp dẫn',
@@ -447,4 +449,4 @@ export function tomHungPreviewShot(width = 1080, height = 1920, config: TomHungP
   });
 }
 
-export const motionSampleShots = [tomHungPreviewShot(), ...motionSampleScenes().map(([first]) => first)];
+export const motionSampleShots = [tomHungPreviewShot(), explanationPreviewShot(), ...motionSampleScenes().map(([first]) => first)];

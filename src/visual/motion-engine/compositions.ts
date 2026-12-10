@@ -45,20 +45,20 @@ export const COMPOSITION_PRESETS = {
     '16:9': { host: [.22, .57, .127], hero: [.73, .51, .221], support: [.436, .51, .106], title: [.5, .19, 'middle'] },
   },
   'split-screen-comparison': {
-    '9:16': { host: [.20, .63, .08], hero: [.50, .44, .28], support: [.74, .63, .11], title: [.50, .14, 'middle'], showHost: false },
-    '16:9': { host: [.18, .68, .09], hero: [.50, .50, .28], support: [.76, .64, .11], title: [.50, .15, 'middle'], showHost: false },
+    '9:16': { host: [.17, .63, .08], hero: [.28, .423, .143], support: [.665, .423, .143], title: [.465, .151, 'middle'], showHost: false },
+    '16:9': { host: [.17, .68, .09], hero: [.30, .52, .191], support: [.70, .52, .191], title: [.50, .16, 'middle'], showHost: false },
   },
   'top-down-diagram': {
-    '9:16': { host: [.22, .62, .085], hero: [.52, .45, .24], support: [.76, .52, .11], title: [.50, .14, 'middle'], showHost: false },
-    '16:9': { host: [.18, .66, .09], hero: [.52, .50, .26], support: [.78, .50, .12], title: [.50, .14, 'middle'], showHost: false },
+    '9:16': { host: [.19, .62, .085], hero: [.46, .412, .251], support: [.70, .556, .081], title: [.095, .167, 'start'], showHost: false },
+    '16:9': { host: [.18, .66, .09], hero: [.50, .49, .279], support: [.758, .635, .093], title: [.104, .165, 'start'], showHost: false },
   },
   'macro-insert': {
-    '9:16': { host: [.28, .58, .12], hero: [.64, .47, .22], support: [.38, .66, .09], title: [.50, .14, 'middle'] },
-    '16:9': { host: [.24, .58, .13], hero: [.66, .50, .24], support: [.36, .68, .10], title: [.50, .15, 'middle'] },
+    '9:16': { host: [.23, .585, .094], hero: [.48, .375, .304], support: [.69, .571, .060], title: [.46, .143, 'middle'] },
+    '16:9': { host: [.21, .635, .106], hero: [.64, .476, .314], support: [.37, .638, .073], title: [.10, .237, 'start'] },
   },
   'pov-observer': {
-    '9:16': { host: [.26, .60, .11], hero: [.58, .42, .18], support: [.74, .62, .11], title: [.50, .14, 'middle'] },
-    '16:9': { host: [.22, .62, .12], hero: [.62, .46, .20], support: [.76, .64, .12], title: [.50, .15, 'middle'] },
+    '9:16': { host: [.202, .592, .104], hero: [.665, .33, .138], support: [.42, .498, .084], title: [.465, .155, 'middle'] },
+    '16:9': { host: [.204, .638, .126], hero: [.751, .361, .15], support: [.408, .537, .102], title: [.50, .164, 'middle'] },
   },
 } as const satisfies Record<CompositionFamily, Record<MotionAspect, CompositionLayout>>;
 

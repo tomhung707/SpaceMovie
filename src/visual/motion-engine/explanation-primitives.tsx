@@ -1,0 +1,246 @@
+// ORIGINAL-INTERNAL SVG artwork for scientific explanations.
+import React from 'react';
+import type { Affine } from './camera.ts';
+import { clamp, mulberry32 } from './math.ts';
+import type { PrimitiveProps } from './primitives.tsx';
+
+const radians = Math.PI / 180;
+const ink = '#071527';
+
+function DiagramLabel({ children, x = 0, y, color = '#F1FBFF', anchor = 'middle', maxWidth }: {
+  children: string; x?: number; y: number; color?: string; anchor?: 'start' | 'middle' | 'end'; maxWidth?: number;
+}) {
+  const fit = maxWidth !== undefined && children.length * 13 > maxWidth;
+  return <text x={x} y={y} textAnchor={anchor} fill={color} stroke={ink} strokeWidth="4" strokeLinejoin="round"
+    paintOrder="stroke" fontFamily="Segoe UI, Arial, sans-serif" fontSize="23" fontWeight="650"
+    textLength={fit ? maxWidth : undefined} lengthAdjust={fit ? 'spacingAndGlyphs' : undefined}>{children}</text>;
+}
+
+export function OceanCutaway({ id, spec, seconds }: PrimitiveProps) {
+  const freeze = spec.metadata?.freezeProgress ?? 1;
+  const boundary = -56 + 20 * freeze;
+  const current = spec.color ?? '#69DAEF';
+  const heat = spec.accentColor ?? '#FFC877';
+  const surface = 'M-136 -57L-102 -69 -77 -64 -50 -77 -22 -61 3 -72 31 -64 58 -75 86 -60 108 -68 136 -57';
+  return <g data-visual-evidence="ocean-cutaway" data-cutaway-layers="ice,liquid">
+    <defs>
+      <linearGradient id={`${id}-ocean`} x2="0" y2="1">
+        <stop stopColor="#187995" /><stop offset=".43" stopColor="#104771" /><stop offset="1" stopColor="#091B39" />
+      </linearGradient>
+      <linearGradient id={`${id}-ice`} x2="0" y2="1">
+        <stop stopColor="#E8FDFF" /><stop offset="1" stopColor="#79C8EE" />
+      </linearGradient>
+      <clipPath id={`${id}-basin`}><rect x="-136" y="-78" width="272" height="181" rx="12" /></clipPath>
+    </defs>
+    <rect x="-136" y="-78" width="272" height="181" rx="12" fill="#0B2947" stroke="#4D8FAD" strokeWidth="2" />
+    <g clipPath={`url(#${id}-basin)`}>
+      <rect x="-136" y={boundary} width="272" height={103 - boundary} fill={`url(#${id}-ocean)`} />
+      <g fill="none" stroke={current} strokeLinecap="round">
+        <path d={`M-136 ${boundary}Q-105 ${boundary - 8} -70 ${boundary}T0 ${boundary}T70 ${boundary}T140 ${boundary}`}
+          strokeWidth="2" opacity={1 - freeze} />
+        {[4, 27, 51].map((y, i) =>
+          <path key={y} d={`M-140 ${y + 8}C-100 ${y - 14} -65 ${y + 17} -24 ${y + 3}S58 ${y - 13} 91 ${y + 2}S128 ${y + 13} 144 ${y}`}
+            strokeWidth="2.5" opacity=".48" strokeDasharray="24 9 6 9" strokeDashoffset={(i % 2 ? 1 : -1) * seconds * 19} />)}
+      </g>
+      <g opacity={freeze}>
+        <path d={`${surface}V${boundary}H-136Z`} fill={`url(#${id}-ice)`} />
+        <path d={`M-102 -69L-90 ${boundary} -68 -55 -50 -77M-22 -61L-4 ${boundary} 14 -59 31 -64M58 -75L69 ${boundary} 87 -47 108 -68`}
+          fill="none" stroke="#407BA8" strokeOpacity=".52" strokeWidth="2" />
+        <path d={`M-136 ${boundary}H136`} stroke={heat} strokeOpacity=".25" strokeWidth="14" />
+        <path d={`M-136 ${boundary}H136`} stroke="#D1FCFF" strokeWidth="2.5" />
+      </g>
+      <path d="M-136 77L-91 83 -51 74 -6 80 39 76 82 86 136 73V103H-136Z" fill="#11243C" stroke="#336179" strokeWidth="2" />
+      <g fill="none" stroke={heat} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" opacity={freeze}>
+        {[-103, 103].map((x) => <g key={x} transform={`translate(${x} ${3 * Math.sin(seconds * 2 + x)})`}>
+          <path d="M-12 62V-15Q-12 -24 0 -24Q12 -24 12 -15V17m-6 -7 6 7 6 -7" />
+        </g>)}
+      </g>
+    </g>
+    {freeze >= .6 && <DiagramLabel y={boundary - 6}>Băng biển</DiagramLabel>}
+    <DiagramLabel y={26} maxWidth={178}>Nước lỏng</DiagramLabel>
+  </g>;
+}
+
+export function HydrothermalVent({ id, spec, seconds, seed }: PrimitiveProps) {
+  const intensity = spec.metadata?.plumeIntensity ?? .85;
+  const showOrganisms = spec.metadata?.showOrganisms !== false;
+  const warm = spec.accentColor ?? '#FFAB70';
+  const organism = spec.secondaryColor ?? '#C8F881';
+  const rng = mulberry32(seed);
+  return <g data-visual-evidence="hydrothermal-vent" data-vent-organisms={showOrganisms ? '1' : undefined}>
+    <defs>
+      <linearGradient id={`${id}-deep`} x2="0" y2="1">
+        <stop stopColor="#16415B" /><stop offset=".8" stopColor={spec.color ?? '#091A31'} />
+      </linearGradient>
+      <linearGradient id={`${id}-basalt`}>
+        <stop stopColor="#577083" /><stop offset=".43" stopColor="#344357" /><stop offset="1" stopColor="#131C30" />
+      </linearGradient>
+      <linearGradient id={`${id}-minerals`} x2="0" y2="1">
+        <stop stopColor={warm} stopOpacity="0" /><stop offset=".72" stopColor={warm} stopOpacity=".52" />
+        <stop offset="1" stopColor="#FFF0BE" stopOpacity=".94" />
+      </linearGradient>
+    </defs>
+    <rect x="-136" y="-98" width="272" height="196" rx="12" fill={`url(#${id}-deep)`} stroke="#41677B" strokeWidth="2" />
+    <path d="M-125 68Q-84 51 -56 61T12 62Q44 65 69 58T126 68V86H-125Z" fill="#1C3045" stroke="#3A5062" strokeWidth="2" />
+    <g opacity={intensity}>
+      <path d={`M-14 -24C-14 -43 ${-44 + 11 * Math.sin(seconds)} -61 -31 -84H34C48 -61 4 -41 13 -23Z`}
+        fill={`url(#${id}-minerals)`} />
+      {Array.from({ length: 22 }, (_, i) => {
+        const phase = (rng() + seconds * .46 % 1 + 1) % 1;
+        const spread = rng() - .5;
+        return <circle key={i} cx={spread * (14 + 87 * phase) + 8 * phase * Math.sin(seconds * 2 + i)}
+          cy={-23 - phase * 65} r={1.7 + 1.9 * rng()} fill={warm} opacity={(1 - phase) * .9} />;
+      })}
+    </g>
+    <path d="M-55 72L-34 51 -30 22 -18 6 -21 -18 -12 -26 10 -27 24 -18 22 -1 31 17 30 39 47 61 56 72Z"
+      fill={`url(#${id}-basalt)`} stroke="#6D7B87" strokeWidth="2.5" strokeLinejoin="round" />
+    <path d="M-14 -20Q0 -27 17 -21Q14 -14 -2 -15Z" fill="#101927" stroke={warm} strokeWidth="2" />
+    <path d="M-39 60L-23 45 -18 18 -7 7 -4 -9M21 60L12 39 16 24 8 13" fill="none" stroke="#B19D8D" opacity=".58" strokeWidth="2" />
+    {showOrganisms && <g fill={organism} stroke={organism} strokeLinecap="round">
+      {[-87, -63, -39, 35, 52, 73, 94].map((x, i) => {
+        const y = 54 - (i % 3) * 9 + 2 * Math.sin(seconds * 2 + i);
+        return <g key={x} transform={`translate(${x} ${y}) rotate(${i * 57})`}>
+          <ellipse rx="10" ry="7" stroke="none" opacity=".23" />
+          <path d="M-4 0Q0 -3 4 0" fill="none" strokeWidth="4" />
+        </g>;
+      })}
+    </g>}
+  </g>;
+}
+
+export function TangentArrow({ spec }: PrimitiveProps) {
+  const angle = spec.metadata?.angleDeg ?? 0;
+  const length = spec.metadata?.lengthPx === undefined ? 126 : spec.metadata.lengthPx * 100 / spec.baseRadius;
+  const head = Math.min(20, length * .42);
+  const label = spec.metadata?.velocityLabel ?? spec.label;
+  const color = spec.color ?? '#FFD77E';
+  return <g data-visual-evidence="tangent-arrow">
+    <g transform={`rotate(${angle})`} strokeLinecap="round">
+      <path d={`M${length} 0h${Math.max(31, Math.min(72, length * .42))}`} fill="none"
+        stroke={color} strokeWidth="3" strokeDasharray="8 8" opacity=".72" />
+      <path d={`M0 0H${length - head / 2}`} stroke={ink} strokeWidth="13" />
+      <path d={`M0 0H${length - head / 2}`} stroke={color} strokeWidth="6" />
+      <circle cx={length - head / 2} r={head * .86} fill={color} opacity=".23" />
+      <path d={`M${length} 0l${-head} ${head * .63}v${-head * 1.26}Z`} fill={color}
+        stroke="#FFF2C6" strokeWidth="1.6" strokeLinejoin="round" />
+      <circle r="5" fill="#FFF2C6" stroke={ink} strokeWidth="2" />
+    </g>
+    {label && <DiagramLabel x={Math.cos(angle * radians) * length / 2}
+      y={Math.sin(angle * radians) * length / 2 - 20} maxWidth={240} color={color}>{label}</DiagramLabel>}
+  </g>;
+}
+
+export function GravityWaveRing({ spec, emitProgress = 1 }: PrimitiveProps) {
+  const progress = clamp(emitProgress);
+  const color = spec.color ?? '#7DDBFF';
+  const radius = 110 * progress;
+  const label = spec.metadata?.speedLabel ?? spec.label ?? 'c';
+  return <g data-visual-evidence="gravity-wave-ring" fill="none">
+    {[.59, .79, 1].map((fraction, i) => <circle key={fraction} r={radius * fraction} stroke={color}
+      strokeWidth={i === 2 ? 4 : 2} opacity={Math.min(1, progress * 10) * (.27 + i * .28)} />)}
+    <circle r={radius} stroke={color} strokeWidth="13" opacity={.17 * progress} />
+    <g transform={`translate(${radius * Math.SQRT1_2} ${-radius * Math.SQRT1_2})`} opacity={Math.min(1, progress * 8)}>
+      <circle r="5" fill="#F1FBFF" stroke={ink} strokeWidth="2" />
+      <DiagramLabel y={-11} maxWidth={190}>{label}</DiagramLabel>
+    </g>
+  </g>;
+}
+
+export function DistanceTrack({ spec, emitProgress = 1 }: PrimitiveProps) {
+  const progress = clamp(emitProgress);
+  const half = spec.metadata?.lengthPx === undefined ? 114 : spec.metadata.lengthPx * 50 / spec.baseRadius;
+  const x = -half + 2 * half * progress;
+  const labelHalf = Math.max(half, 86);
+  const color = spec.color ?? '#9DEBFF';
+  const accent = spec.accentColor ?? '#FFD083';
+  const { startLabel, endLabel, distanceLabel = spec.label } = spec.metadata ?? {};
+  return <g data-visual-evidence="distance-track" data-ruler-visible="1">
+    <path d={`M${-half} -13V13M${-half} 0H${half}M${half} -13V13`} fill="none" stroke={color} strokeWidth="3" />
+    {Array.from({ length: 9 }, (_, i) => <path key={i} d={`M${half * ((i + 1) / 5 - 1)} 0v${i === 4 ? 13 : 8}`}
+      stroke={color} strokeWidth="2" />)}
+    <path d={`M${-half} 0H${x}`} stroke={accent} strokeWidth="4" />
+    <circle cx={x} r="6" fill={accent} stroke={ink} strokeWidth="2" />
+    {distanceLabel && <DiagramLabel y={-20} color={accent} maxWidth={240}>{distanceLabel}</DiagramLabel>}
+    {startLabel && <DiagramLabel x={-labelHalf} y={38} anchor="start" maxWidth={labelHalf - 4}>{startLabel}</DiagramLabel>}
+    {endLabel && <DiagramLabel x={labelHalf} y={38} anchor="end" maxWidth={labelHalf - 4}>{endLabel}</DiagramLabel>}
+  </g>;
+}
+
+export function ObserverViewpoint({ id, spec, target }: PrimitiveProps) {
+  const angle = spec.metadata?.angleDeg ?? (target ? Math.atan2(target.y, target.x) / radians : 0);
+  const half = (spec.metadata?.fovDeg ?? 36) * radians / 2;
+  const length = spec.metadata?.lengthPx !== undefined ? spec.metadata.lengthPx * 100 / spec.baseRadius
+    : target ? Math.hypot(target.x, target.y) : 150;
+  const x = length * Math.cos(half);
+  const y = length * Math.sin(half);
+  const color = spec.color ?? '#89DFFB';
+  const label = spec.metadata?.viewLabel ?? spec.label;
+  return <g data-visual-evidence="observer-viewpoint">
+    <defs><linearGradient id={`${id}-fov`}>
+      <stop stopColor={color} stopOpacity=".38" /><stop offset="1" stopColor={color} stopOpacity=".12" />
+    </linearGradient></defs>
+    <g transform={`rotate(${angle})`}>
+      <path d={`M0 0L${x} ${-y}A${length} ${length} 0 0 1 ${x} ${y}Z`} fill={`url(#${id}-fov)`}
+        stroke={color} strokeWidth="2" strokeOpacity=".7" />
+      <path d={`M0 0H${length}`} stroke={color} strokeWidth="1.5" strokeDasharray="6 7" />
+      <path d="M-13 0Q0 -14 13 0Q0 14 -13 0Z" fill={ink} stroke={color} strokeWidth="2.4" />
+      <circle r="3.4" fill={color} />
+    </g>
+    {label && <DiagramLabel x={Math.cos(angle * radians) * length * .55}
+      y={Math.sin(angle * radians) * length * .55 - 14} maxWidth={220}>{label}</DiagramLabel>}
+  </g>;
+}
+
+export function LimbBeacon({ angle, color, radius, matrix, label }: {
+  angle: number; color: string; radius: number; matrix?: Affine; label?: string;
+}) {
+  const dx = Math.cos(angle * radians);
+  const dy = Math.sin(angle * radians);
+  const rotation = matrix ? Math.atan2(matrix[1] * dx + matrix[3] * dy, matrix[0] * dx + matrix[2] * dy) / radians : angle;
+  const rounded = Math.round(rotation * 1e6) / 1e6;
+  const normalized = Number(((rounded % 360 + 360) % 360).toFixed(6));
+  const slant = matrix ? Math.atan2(matrix[1], matrix[0]) / radians : 0;
+  return <g data-surface-marker-angle={String(normalized)} transform={`translate(${radius * dx} ${radius * dy})`}>
+    <g transform={`rotate(${angle})`}>
+      <circle r="12" fill={color} opacity=".24" />
+      <path d="M0 0H29M28 0V-14L14 -9V0Z" fill={color} stroke={ink} strokeWidth="5" strokeLinejoin="round" paintOrder="stroke" />
+      <circle r="5" fill={color} stroke={ink} strokeWidth="2.5" />
+      <circle r="2" fill="#FFFFFF" />
+    </g>
+    {label && <g transform={`rotate(${-slant})`}>
+      <DiagramLabel x={Math.cos(rotation * radians) * 36} y={Math.sin(rotation * radians) * 36 - 11} maxWidth={180}>
+        {label}
+      </DiagramLabel>
+    </g>}
+  </g>;
+}
+
+export function SurfaceMarker({ spec, objectMatrix, surfaceRadius }: PrimitiveProps) {
+  const { angleOffsetDeg = 0, markerColor = spec.color ?? '#FFD65E', markerLabel = spec.label } = spec.metadata ?? {};
+  return <g data-visual-evidence="surface-marker">
+    <LimbBeacon angle={angleOffsetDeg} color={markerColor} radius={surfaceRadius ?? 100} matrix={objectMatrix} label={markerLabel} />
+  </g>;
+}
+
+export function SplitPanel({ spec }: PrimitiveProps) {
+  const { orientation, leftTitle, rightTitle } = spec.metadata ?? {};
+  const stacked = orientation === 'vertical';
+  const x = stacked ? 124 : 140;
+  const y = stacked ? 116 : 84;
+  const pane = (second: boolean, title?: string) => {
+    const left = !stacked && second ? 0 : -x;
+    const top = stacked && second ? 0 : -y;
+    const width = stacked ? x * 2 : x;
+    const height = stacked ? y : y * 2;
+    return <g>
+      <rect x={left} y={top} width={width} height={height} fill={second ? spec.secondaryColor ?? '#E2BBFF' : spec.color ?? '#7ADBF9'} opacity=".11" />
+      {title && <DiagramLabel x={left + width / 2} y={top + 28} maxWidth={width - 12}>{title}</DiagramLabel>}
+    </g>;
+  };
+  return <g data-visual-evidence="split-panel">
+    {pane(false, leftTitle)}
+    {pane(true, rightTitle)}
+    <rect x={-x} y={-y} width={2 * x} height={2 * y} fill="none" stroke="#8FB1C7" strokeWidth="2" rx="4" />
+    <path d={stacked ? `M${-x} 0H${x}` : `M0 ${-y}V${y}`} stroke={spec.accentColor ?? '#D9F1FB'} strokeWidth="2" />
+  </g>;
+}

@@ -1558,6 +1558,94 @@
       "kind": "custom-shape"
     },
     {
+      "id": "ocean-cutaway",
+      "version": "1.0.0",
+      "source": "animation-studio-original:phase10d",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cosmic-motion-v1&shot=explanation-toolkit&asset=ocean-cutaway",
+      "compatibleRigs": [
+        "cosmic-motion-v1"
+      ],
+      "kind": "ocean-cutaway"
+    },
+    {
+      "id": "hydrothermal-vent",
+      "version": "1.0.0",
+      "source": "animation-studio-original:phase10d",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cosmic-motion-v1&shot=explanation-toolkit&asset=hydrothermal-vent",
+      "compatibleRigs": [
+        "cosmic-motion-v1"
+      ],
+      "kind": "hydrothermal-vent"
+    },
+    {
+      "id": "tangent-arrow",
+      "version": "1.0.0",
+      "source": "animation-studio-original:phase10d",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cosmic-motion-v1&shot=explanation-toolkit&asset=tangent-arrow",
+      "compatibleRigs": [
+        "cosmic-motion-v1"
+      ],
+      "kind": "tangent-arrow"
+    },
+    {
+      "id": "gravity-wave-ring",
+      "version": "1.0.0",
+      "source": "animation-studio-original:phase10d",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cosmic-motion-v1&shot=explanation-toolkit&asset=gravity-wave-ring",
+      "compatibleRigs": [
+        "cosmic-motion-v1"
+      ],
+      "kind": "gravity-wave-ring"
+    },
+    {
+      "id": "distance-track",
+      "version": "1.0.0",
+      "source": "animation-studio-original:phase10d",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cosmic-motion-v1&shot=explanation-toolkit&asset=distance-track",
+      "compatibleRigs": [
+        "cosmic-motion-v1"
+      ],
+      "kind": "distance-track"
+    },
+    {
+      "id": "observer-viewpoint",
+      "version": "1.0.0",
+      "source": "animation-studio-original:phase10d",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cosmic-motion-v1&shot=explanation-toolkit&asset=observer-viewpoint",
+      "compatibleRigs": [
+        "cosmic-motion-v1"
+      ],
+      "kind": "observer-viewpoint"
+    },
+    {
+      "id": "surface-marker",
+      "version": "1.0.0",
+      "source": "animation-studio-original:phase10d",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cosmic-motion-v1&shot=explanation-toolkit&asset=surface-marker",
+      "compatibleRigs": [
+        "cosmic-motion-v1"
+      ],
+      "kind": "surface-marker"
+    },
+    {
+      "id": "split-panel",
+      "version": "1.0.0",
+      "source": "animation-studio-original:phase10d",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "explorer.html?style=cosmic-motion-v1&shot=explanation-toolkit&asset=split-panel",
+      "compatibleRigs": [
+        "cosmic-motion-v1"
+      ],
+      "kind": "split-panel"
+    },
+    {
       "id": "lantern",
       "version": "2.0.0",
       "source": "original-phase5",
