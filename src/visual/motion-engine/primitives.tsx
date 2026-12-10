@@ -4,7 +4,8 @@ import type { MotionObjectSpec, MotionVec2 } from '../../../contracts/motion.sch
 import type { Affine } from './camera.ts';
 import type { MotionVisualChannels } from './motion-library.ts';
 import {
-  DiagramGraph, DistanceTrack, GravityWaveRing, HydrothermalVent, ObserverViewpoint, OceanCutaway, SplitPanel, SurfaceMarker, TangentArrow,
+  ClockDial, DensityCutaway, DiagramGraph, DistanceTrack, GravityWaveRing, HydrothermalVent, ObserverViewpoint, OceanCutaway,
+  SpacetimeGrid, SplitPanel, SurfaceMarker, TangentArrow, WaterTank,
 } from './explanation-primitives.tsx';
 import { clamp, mulberry32, segmentProgress } from './math.ts';
 
@@ -132,6 +133,10 @@ export function MotionPrimitive(props: PrimitiveProps & { kind: MotionObjectSpec
     case 'surface-marker': return <SurfaceMarker {...props} />;
     case 'split-panel': return <SplitPanel {...props} />;
     case 'diagram-graph': return <DiagramGraph {...props} />;
+    case 'spacetime-grid': return <SpacetimeGrid {...props} />;
+    case 'density-cutaway': return <DensityCutaway {...props} />;
+    case 'water-tank': return <WaterTank {...props} />;
+    case 'clock-dial': return <ClockDial {...props} />;
     case 'photon-stream': return <PhotonStream {...props} />;
     case 'gravity-grid': return <GravityGrid {...props} />;
     case 'particle-field': return <Particles {...props} />;

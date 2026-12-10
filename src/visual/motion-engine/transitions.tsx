@@ -3,7 +3,7 @@
 import React, { type ReactNode } from 'react';
 import type { ContinuousTransition, MotionVec2 } from '../../../contracts/motion.schema.ts';
 import { mixCamera, screenToWorld, worldToScreen, type Affine } from './camera.ts';
-import { clamp, easeInOutCubic, lerp, logSpaceLerp, segmentProgress, smoothstep } from './math.ts';
+import { clamp, clampCameraZoom, easeInOutCubic, lerp, logSpaceLerp, segmentProgress, smoothstep } from './math.ts';
 import type { EvaluatedMotionScene, EvaluatedObject } from './scene-graph.ts';
 import type { MotionVisualChannels } from './motion-library.ts';
 
@@ -31,12 +31,17 @@ function blendMatrix(a: Affine, b: Affine, t: number): Affine {
 export function transitionSceneState(
   outgoing: EvaluatedMotionScene, incoming: EvaluatedMotionScene, transition: ContinuousTransition, progress: number,
 ) {
+  if (progress >= 1) {
+    const empty = (scene: EvaluatedMotionScene) => ({ ...scene, objectsMap: new Map<string, EvaluatedObject>(), objectsOrdered: [] });
+    return { outgoing: empty(outgoing), incoming, persistent: empty(incoming), progress: 1 };
+  }
   const t = smoothstep(clamp(progress));
   const carriesObjects = ['match-cut', 'camera-zoom', 'scale-handoff', 'morph', 'zoom-through', 'match-position', 'focus-shift'].includes(transition.type);
-  const ids = carriesObjects ? (transition.persistObjectIds ?? incoming.objectsOrdered.map(({ spec }) => spec.id)) : [];
+  const ids = transition.type === 'aperture-clip' ? transition.persistObjectIds ?? []
+    : carriesObjects ? (transition.persistObjectIds ?? incoming.objectsOrdered.map(({ spec }) => spec.id)) : [];
   const cameraTime = transition.type === 'camera-zoom' || transition.type === 'zoom-through' ? easeInOutCubic(clamp(progress)) : t;
   const camera = carriesObjects ? mixCamera(outgoing.camera, incoming.camera, cameraTime) : incoming.camera;
-  if (transition.type === 'zoom-through') camera.zoom = clamp(camera.zoom * (1 + .38 * Math.sin(Math.PI * t) ** 2), .05, 100);
+  if (transition.type === 'zoom-through') camera.zoom = clampCameraZoom(camera.zoom * (1 + .38 * Math.sin(Math.PI * t) ** 2), 'log');
   const persistent = new Map<string, TransitionObject>();
   for (const id of ids) {
     const a = outgoing.objectsMap.get(id);
@@ -93,6 +98,7 @@ export function transitionSceneState(
     incoming: { ...sceneFor(incoming, incomingCamera), objectsOrdered: incomingObjects },
     persistent: {
       ...sceneFor(incoming),
+      camera: transition.type === 'aperture-clip' ? mixCamera(outgoing.camera, incoming.camera, t) : camera,
       objectsMap: new Map<string, TransitionObject>([...Array.from(outgoing.objectsMap), ...Array.from(incoming.objectsMap), ...Array.from(persistent)]),
       objectsOrdered: Array.from(persistent.values()),
     },
@@ -108,14 +114,33 @@ export function portalRadius(center: MotionVec2, width: number, height: number, 
 
 type SceneLayers = { background: ReactNode; world: ReactNode; text: ReactNode };
 
-export function MotionTransition({ id, type, progress, width, height, center, color, outgoing, incoming, blendedWorld }: {
+export function MotionTransition({ id, type, progress, width, height, center, color, outgoing, incoming, blendedWorld, persistentWorld }: {
   id: string; type: ContinuousTransition['type']; progress: number; width: number; height: number; center: MotionVec2;
-  color: string; outgoing: SceneLayers; incoming: SceneLayers; blendedWorld: ReactNode;
+  color: string; outgoing: SceneLayers; incoming: SceneLayers; blendedWorld: ReactNode; persistentWorld?: ReactNode;
 }) {
   const from = <>{outgoing.background}{outgoing.world}{outgoing.text}</>;
   const to = <>{incoming.background}{incoming.world}{incoming.text}</>;
   if (progress <= 0) return from;
   if (progress >= 1 || type === 'none') return to;
+  if (type === 'aperture-clip') {
+    const { x, y } = center;
+    const r = portalRadius(center, width, height, progress);
+    const inside = `${id}-aperture`;
+    const outside = `${id}-aperture-outside`;
+    const hole = `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
+    return <g data-motion-transition={type}>
+      <defs>
+        <clipPath id={inside}><circle cx={x} cy={y} r={r} /></clipPath>
+        <clipPath id={outside}><path d={`M0 0H${width}V${height}H0Z${hole}`} clipRule="evenodd" /></clipPath>
+      </defs>
+      <g clipPath={`url(#${outside})`}>{outgoing.background}{outgoing.world}</g>
+      <g clipPath={`url(#${inside})`}>{incoming.background}{incoming.world}</g>
+      {persistentWorld}
+      <circle cx={x} cy={y} r={r} fill="none" stroke={color} strokeWidth={width * .003} opacity={.85 * Math.sin(Math.PI * progress)} />
+      <g opacity={1 - progress}>{outgoing.text}</g>
+      <g opacity={progress}>{incoming.text}</g>
+    </g>;
+  }
   if (type === 'foreground-wipe') {
     const clip = `${id}-foreground`;
     const edge = lerp(-width * .29, width * 1.29, progress);

@@ -12,6 +12,17 @@ export const explanationKindLabels = {
   'observer-viewpoint': 'Góc nhìn từ Trái Đất',
   'surface-marker': 'Dấu mốc Mặt Trăng',
   'split-panel': 'So sánh hai giả thuyết',
+  'optical-inset': 'Khung phóng đại',
+  'spacetime-grid': 'Lưới không-thời gian',
+  'density-cutaway': 'Mặt cắt mật độ',
+  'water-tank': 'Bể nước và sức nổi',
+  'spacecraft': 'Tàu vũ trụ',
+  'neutron-star': 'Sao neutron',
+  'white-dwarf': 'Sao lùn trắng',
+  'red-giant': 'Sao khổng lồ đỏ',
+  'elliptical-galaxy': 'Thiên hà elip',
+  'star-cluster': 'Cụm sao',
+  'clock-dial': 'Đồng hồ',
 } as const satisfies Partial<Record<MotionObjectKind, string>>;
 
 export type ExplanationKind = keyof typeof explanationKindLabels;
@@ -108,8 +119,19 @@ export function explanationPreviewShot(width = 1080, height = 1920, kind: Explan
         ...lunarComparison('locked', center + .189 * fit / width, true),
       ],
     },
-  } satisfies Record<ExplanationKind, { family: CompositionFamily; objects: ReturnType<typeof object>[] }>;
-  const demo = demos[kind];
+  } satisfies Partial<Record<ExplanationKind, { family: CompositionFamily; objects: ReturnType<typeof object>[] }>>;
+  const demo = kind in demos ? demos[kind as keyof typeof demos] : {
+    family: 'scientific-cutaway' as const,
+    objects: [
+      ...(kind === 'optical-inset' ? [object('earth', 'detail', center - .21, .45, .094)] : []),
+      ...(kind === 'spacetime-grid' ? [object('marble', 'detail', center, .41, .076)] : []),
+      object(kind, 'diagram', kind === 'optical-inset' ? center + .12 : center, kind === 'optical-inset' ? .34 : .41, .23, {
+        targetObjectId: kind === 'optical-inset' || kind === 'spacetime-grid' ? 'detail' : undefined,
+        motionLayers: kind === 'clock-dial' ? [{ presetId: 'counter-tick', slot: 'primary', enabled: true,
+          weight: 1, speed: 1, amplitude: 1, phaseOffset: 0, blendInFrames: 0, blendOutFrames: 0 }] : undefined,
+      }),
+    ],
+  };
   return BriefShotSchema.parse({
     id: explanationToolkitShotId, durationFrames, silent: true,
     background: 'deep-space', character: 'tomhung-cosmic-v1', motion: 'idle', expression: 'neutral', camera: 'static',

@@ -109,8 +109,8 @@ export function TomHungCosmic({ id, pose, seed = 0, seconds = 0, isHero, debugRi
         <stop offset="1" stopColor={shadow} stopOpacity="0" />
       </radialGradient>
     </defs>
-    <ellipse data-tomhung-shadow="1" opacity={pose.opacity} cx={pose.offset.x * .85} cy="102"
-      rx={view.width * clamp(61 + pose.offset.y * .21, 27, 73)} ry="8" fill={`url(#${id}-float)`} />
+    <ellipse data-tomhung-shadow="1" opacity={pose.opacity} cx={pose.offset.x} cy="102"
+      rx={pose.scale * view.width * clamp(61 + pose.offset.y * .21, 27, 73)} ry={8 * pose.scale} fill={`url(#${id}-float)`} />
     {pose.portal > .001 && <g fill="none" data-tomhung-fx="portal" transform="translate(0 96)">
       <ellipse rx={112 * pose.portal} ry={26 * pose.portal} stroke={shadow} strokeWidth="4" opacity={pose.portal} />
       <ellipse rx={87 * pose.portal} ry={17 * pose.portal} stroke={crown} strokeWidth="2" opacity={pose.portal * .8} />

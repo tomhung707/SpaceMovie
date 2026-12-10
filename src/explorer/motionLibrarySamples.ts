@@ -3,7 +3,7 @@ import { CameraDirectorSpecSchema, ObjectMotionLayerSchema,
 import { CompiledShotSchema } from '../../contracts/timeline.schema.ts';
 
 export const motionLibraryKinds = [
-  'earth', 'sun', 'moon', 'black-hole', 'galaxy', 'saturn', 'comet', 'nebula-flow', 'diagram-graph', 'tomhung-cosmic-v1',
+  'earth', 'sun', 'moon', 'black-hole', 'galaxy', 'saturn', 'comet', 'nebula-flow', 'diagram-graph', 'clock-dial', 'tomhung-cosmic-v1',
 ] as const;
 export type MotionLibraryKind = typeof motionLibraryKinds[number];
 export const motionLibrarySlots = ['primary', 'secondary', 'environmental'] as const;
@@ -18,6 +18,7 @@ const defaults: Record<MotionLibraryKind, readonly [string, string]> = {
   comet: ['comet-tail-stream', 'gentle-float'],
   'nebula-flow': ['nebula-drift', 'gentle-float'],
   'diagram-graph': ['diagram-draw-on', ''],
+  'clock-dial': ['counter-tick', ''],
   'tomhung-cosmic-v1': ['gentle-float', 'breathe-scale'],
 };
 
@@ -45,6 +46,7 @@ export function motionLibraryShot(
   const fit = Math.min(width, height);
   const position = { x: width * .5, y: height * .48 };
   const destination = cameraDirector.secondaryTargetObjectId;
+  const orbitTarget = motionLayers.some(({ presetId, enabled }) => enabled && presetId === 'orbit-companion-track') ? 'orbit-target' : undefined;
   const diagramPreset = motionLayers.find(({ presetId }) => ['wave-pulse-propagate', 'vector-flow-pulse', 'metric-bar-grow'].includes(presetId))?.presetId;
   const diagramKind = diagramPreset === 'wave-pulse-propagate' ? 'wave-pulse'
     : diagramPreset === 'vector-flow-pulse' ? 'vector-flow' : diagramPreset === 'metric-bar-grow' ? 'bar-chart' : 'line-graph';
@@ -57,7 +59,7 @@ export function motionLibraryShot(
       cameraDirector,
       objects: [
         {
-          id: 'subject', kind, isHero: true, position, baseRadius: fit * .21, motionLayers,
+          id: 'subject', kind, isHero: true, position, baseRadius: fit * .21, motionLayers, targetObjectId: orbitTarget,
           metadata: kind === 'earth' ? { showCityLights: true, dayNightTerminatorDeg: -8 }
             : kind === 'diagram-graph' ? { diagramKind } : undefined,
           tomhungStates: kind === 'tomhung-cosmic-v1' ? [
@@ -66,6 +68,7 @@ export function motionLibraryShot(
             { frame: 103, motion: 'present', gestureTargetObjectId: destination },
           ] : undefined,
         },
+        ...(orbitTarget ? [{ id: orbitTarget, kind: 'marble', position, baseRadius: fit * .047 }] : []),
         ...(destination ? [{
           id: destination, kind: 'marble', position: { x: position.x + fit * .31, y: position.y - fit * .2 }, baseRadius: fit * .075,
         }] : []),

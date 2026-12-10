@@ -7,6 +7,18 @@ export const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 export const segmentProgress = (frame: number, start: number, end: number) =>
   end > start ? clamp((frame - start) / (end - start)) : Number(frame >= end);
 export const smoothstep = (t: number) => t * t * (3 - 2 * t);
+export const smootherstep = (t: number) => t ** 3 * (10 - 15 * t + 6 * t * t);
+
+// Join the outbound and return legs at rest, with zero acceleration at the join.
+export function overshootSettle(t: number, overshoot: number, settleRatio = .24): number {
+  const peak = 1 - settleRatio;
+  return t <= peak ? (1 + overshoot) * smootherstep(t / peak)
+    : 1 + overshoot * (1 - smootherstep((t - peak) / settleRatio));
+}
+
+export function clampCameraZoom(zoom: number, space: 'log' | 'linear'): number {
+  return space === 'log' ? clamp(zoom, 1e-16, 1e6) : clamp(zoom, .05, 100);
+}
 export const easeInCubic = (t: number) => t ** 3;
 export const easeOutCubic = (t: number) => 1 - (1 - t) ** 3;
 export const easeInOutCubic = (t: number) => t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
@@ -84,6 +96,8 @@ export function anticipationFollowThrough(
 }
 
 export function logSpaceLerp(z0: number, z1: number, t: number): number {
+  if (t === 0) return z0;
+  if (t === 1) return z1;
   return z0 > 0 && z1 > 0 ? Math.exp(lerp(Math.log(z0), Math.log(z1), t)) : lerp(z0, z1, t);
 }
 

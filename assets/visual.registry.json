@@ -1,5 +1,31 @@
 {
   "schemaVersion": "2.0",
+  "sceneRecipes": [
+    {"id":"scientific-scale-journey","version":"1.0.0","source":"animation-studio-original:phase12c","license":"ORIGINAL-INTERNAL","status":"candidate"},
+    {"id":"planet-orbit-explanation","version":"1.0.0","source":"animation-studio-original:phase12c","license":"ORIGINAL-INTERNAL","status":"candidate"},
+    {"id":"light-travel-comparison","version":"1.0.0","source":"animation-studio-original:phase12c","license":"ORIGINAL-INTERNAL","status":"candidate"},
+    {"id":"planetary-cross-section","version":"1.0.0","source":"animation-studio-original:phase12c","license":"ORIGINAL-INTERNAL","status":"candidate"},
+    {"id":"force-vector-explanation","version":"1.0.0","source":"animation-studio-original:phase12c","license":"ORIGINAL-INTERNAL","status":"candidate"},
+    {"id":"time-evolution","version":"1.0.0","source":"animation-studio-original:phase12c","license":"ORIGINAL-INTERNAL","status":"candidate"},
+    {"id":"object-size-comparison","version":"1.0.0","source":"animation-studio-original:phase12c","license":"ORIGINAL-INTERNAL","status":"candidate"},
+    {"id":"scientific-cause-effect","version":"1.0.0","source":"animation-studio-original:phase12c","license":"ORIGINAL-INTERNAL","status":"candidate"},
+    {"id":"before-after-transform","version":"1.0.0","source":"animation-studio-original:phase12c","license":"ORIGINAL-INTERNAL","status":"candidate"},
+    {"id":"hypothetical-scenario","version":"1.0.0","source":"animation-studio-original:phase12c","license":"ORIGINAL-INTERNAL","status":"candidate"},
+    {"id":"mechanism-demonstration","version":"1.0.0","source":"animation-studio-original:phase12c","license":"ORIGINAL-INTERNAL","status":"candidate"},
+    {"id":"myth-vs-fact","version":"1.0.0","source":"animation-studio-original:phase12c","license":"ORIGINAL-INTERNAL","status":"candidate"}
+  ],
+  "motionFeatures": [
+    {"id":"log-scale-journey","version":"1.0.0","source":"animation-studio-original:phase12c","license":"ORIGINAL-INTERNAL","status":"candidate"},
+    {"id":"dolly-in","version":"1.0.0","source":"animation-studio-original:phase12c","license":"ORIGINAL-INTERNAL","status":"candidate"},
+    {"id":"dolly-out","version":"1.0.0","source":"animation-studio-original:phase12c","license":"ORIGINAL-INTERNAL","status":"candidate"},
+    {"id":"controlled-overshoot-settle","version":"1.0.0","source":"animation-studio-original:phase12c","license":"ORIGINAL-INTERNAL","status":"candidate"},
+    {"id":"editorial-metric","version":"1.0.0","source":"animation-studio-original:phase12c","license":"ORIGINAL-INTERNAL","status":"candidate"},
+    {"id":"rolling-counter","version":"1.0.0","source":"animation-studio-original:phase12c","license":"ORIGINAL-INTERNAL","status":"candidate"},
+    {"id":"aperture-clip","version":"1.0.0","source":"animation-studio-original:phase12c","license":"ORIGINAL-INTERNAL","status":"candidate"},
+    {"id":"fov-ribbon","version":"1.0.0","source":"animation-studio-original:phase12c","license":"ORIGINAL-INTERNAL","status":"candidate"},
+    {"id":"tomhung-performance-reel","version":"1.0.0","source":"animation-studio-original:phase12c","license":"ORIGINAL-INTERNAL","status":"candidate","preview":"explorer.html?style=cosmic-motion-v1&tab=performance-reel"},
+    {"id":"tomhung-celebrate","version":"1.0.0","source":"animation-studio-original:phase12c","license":"ORIGINAL-INTERNAL","status":"candidate","preview":"explorer.html?style=cosmic-motion-v1&shot=tomhung-cosmic&motion=celebrate"}
+  ],
   "styles": [
     {
       "id": "cosmic-motion-v1",
@@ -906,6 +932,19 @@
     }
   ],
   "motions": [
+    {"id":"elastic-settle","version":"1.0.0","source":"animation-studio-original:phase12c","license":"ORIGINAL-INTERNAL","preview":"explorer.html?style=cosmic-motion-v1&tab=motion-library&asset=earth&preset=elastic-settle","compatibleRigs":["cosmic-motion-v1"],"category":"action"},
+    {"id":"glow-breathing","version":"1.0.0","source":"animation-studio-original:phase12c","license":"ORIGINAL-INTERNAL","preview":"explorer.html?style=cosmic-motion-v1&tab=motion-library&asset=earth&preset=glow-breathing","compatibleRigs":["cosmic-motion-v1"],"category":"neutral"},
+    {"id":"orbit-companion-track","version":"1.0.0","source":"animation-studio-original:phase12c","license":"ORIGINAL-INTERNAL","preview":"explorer.html?style=cosmic-motion-v1&tab=motion-library&asset=tomhung-cosmic-v1&preset=orbit-companion-track","compatibleRigs":["cosmic-motion-v1"],"category":"locomotion"},
+    {"id":"scale-morph","version":"1.0.0","source":"animation-studio-original:phase12c","license":"ORIGINAL-INTERNAL","preview":"explorer.html?style=cosmic-motion-v1&tab=motion-library&asset=earth&preset=scale-morph","compatibleRigs":["cosmic-motion-v1"],"category":"action"},
+    {"id":"object-assemble","version":"1.0.0","source":"animation-studio-original:phase12c","license":"ORIGINAL-INTERNAL","preview":"explorer.html?style=cosmic-motion-v1&tab=motion-library&asset=earth&preset=object-assemble","compatibleRigs":["cosmic-motion-v1"],"category":"interaction"},
+    {"id":"comparison-shift","version":"1.0.0","source":"animation-studio-original:phase12c","license":"ORIGINAL-INTERNAL","preview":"explorer.html?style=cosmic-motion-v1&tab=motion-library&asset=earth&preset=comparison-shift","compatibleRigs":["cosmic-motion-v1"],"category":"action"},
+    {"id":"density-buoyancy-bob","version":"1.0.0","source":"animation-studio-original:phase12c","license":"ORIGINAL-INTERNAL","preview":"explorer.html?style=cosmic-motion-v1&tab=motion-library&asset=earth&preset=density-buoyancy-bob","compatibleRigs":["cosmic-motion-v1"],"category":"neutral"},
+    {"id":"counter-tick","version":"1.0.0","source":"animation-studio-original:phase12c","license":"ORIGINAL-INTERNAL","preview":"explorer.html?style=cosmic-motion-v1&tab=motion-library&asset=clock-dial&preset=counter-tick","compatibleRigs":["cosmic-motion-v1"],"category":"action"},
+    {"id":"point-down","version":"1.0.0","source":"animation-studio-original:phase12c","license":"ORIGINAL-INTERNAL","preview":"explorer.html?style=cosmic-motion-v1&shot=tomhung-cosmic&motion=point-down","compatibleRigs":["tomhung-cosmic-v1"],"category":"attention"},
+    {"id":"compare-two","version":"1.0.0","source":"animation-studio-original:phase12c","license":"ORIGINAL-INTERNAL","preview":"explorer.html?style=cosmic-motion-v1&shot=tomhung-cosmic&motion=compare-two","compatibleRigs":["tomhung-cosmic-v1"],"category":"interaction"},
+    {"id":"orbit-companion","version":"1.0.0","source":"animation-studio-original:phase12c","license":"ORIGINAL-INTERNAL","preview":"explorer.html?style=cosmic-motion-v1&shot=tomhung-cosmic&motion=orbit-companion","compatibleRigs":["tomhung-cosmic-v1"],"category":"locomotion"},
+    {"id":"hesitate","version":"1.0.0","source":"animation-studio-original:phase12c","license":"ORIGINAL-INTERNAL","preview":"explorer.html?style=cosmic-motion-v1&shot=tomhung-cosmic&motion=hesitate","compatibleRigs":["tomhung-cosmic-v1"],"category":"emotion"},
+    {"id":"follow-object","version":"1.0.0","source":"animation-studio-original:phase12c","license":"ORIGINAL-INTERNAL","preview":"explorer.html?style=cosmic-motion-v1&shot=tomhung-cosmic&motion=follow-object","compatibleRigs":["tomhung-cosmic-v1"],"category":"attention"},
     {
       "id": "idle",
       "category": "neutral",
@@ -1289,6 +1328,17 @@
     }
   ],
   "props": [
+    {"id":"optical-inset","version":"1.0.0","source":"animation-studio-original:phase12c","license":"ORIGINAL-INTERNAL","preview":"explorer.html?style=cosmic-motion-v1&shot=explanation-toolkit&asset=optical-inset","compatibleRigs":["cosmic-motion-v1"],"kind":"optical-inset","carryable":false},
+    {"id":"spacetime-grid","version":"1.0.0","source":"animation-studio-original:phase12c","license":"ORIGINAL-INTERNAL","preview":"explorer.html?style=cosmic-motion-v1&shot=explanation-toolkit&asset=spacetime-grid","compatibleRigs":["cosmic-motion-v1"],"kind":"spacetime-grid","carryable":false},
+    {"id":"density-cutaway","version":"1.0.0","source":"animation-studio-original:phase12c","license":"ORIGINAL-INTERNAL","preview":"explorer.html?style=cosmic-motion-v1&shot=explanation-toolkit&asset=density-cutaway","compatibleRigs":["cosmic-motion-v1"],"kind":"density-cutaway","carryable":false},
+    {"id":"water-tank","version":"1.0.0","source":"animation-studio-original:phase12c","license":"ORIGINAL-INTERNAL","preview":"explorer.html?style=cosmic-motion-v1&shot=explanation-toolkit&asset=water-tank","compatibleRigs":["cosmic-motion-v1"],"kind":"water-tank","carryable":false},
+    {"id":"spacecraft","version":"1.0.0","source":"animation-studio-original:phase12c","license":"ORIGINAL-INTERNAL","preview":"explorer.html?style=cosmic-motion-v1&shot=explanation-toolkit&asset=spacecraft","compatibleRigs":["cosmic-motion-v1"],"kind":"spacecraft","carryable":false},
+    {"id":"neutron-star","version":"1.0.0","source":"animation-studio-original:phase12c","license":"ORIGINAL-INTERNAL","preview":"explorer.html?style=cosmic-motion-v1&shot=explanation-toolkit&asset=neutron-star","compatibleRigs":["cosmic-motion-v1"],"kind":"neutron-star","carryable":false},
+    {"id":"white-dwarf","version":"1.0.0","source":"animation-studio-original:phase12c","license":"ORIGINAL-INTERNAL","preview":"explorer.html?style=cosmic-motion-v1&shot=explanation-toolkit&asset=white-dwarf","compatibleRigs":["cosmic-motion-v1"],"kind":"white-dwarf","carryable":false},
+    {"id":"red-giant","version":"1.0.0","source":"animation-studio-original:phase12c","license":"ORIGINAL-INTERNAL","preview":"explorer.html?style=cosmic-motion-v1&shot=explanation-toolkit&asset=red-giant","compatibleRigs":["cosmic-motion-v1"],"kind":"red-giant","carryable":false},
+    {"id":"elliptical-galaxy","version":"1.0.0","source":"animation-studio-original:phase12c","license":"ORIGINAL-INTERNAL","preview":"explorer.html?style=cosmic-motion-v1&shot=explanation-toolkit&asset=elliptical-galaxy","compatibleRigs":["cosmic-motion-v1"],"kind":"elliptical-galaxy","carryable":false},
+    {"id":"star-cluster","version":"1.0.0","source":"animation-studio-original:phase12c","license":"ORIGINAL-INTERNAL","preview":"explorer.html?style=cosmic-motion-v1&shot=explanation-toolkit&asset=star-cluster","compatibleRigs":["cosmic-motion-v1"],"kind":"star-cluster","carryable":false},
+    {"id":"clock-dial","version":"1.0.0","source":"animation-studio-original:phase12c","license":"ORIGINAL-INTERNAL","preview":"explorer.html?style=cosmic-motion-v1&shot=explanation-toolkit&asset=clock-dial","compatibleRigs":["cosmic-motion-v1"],"kind":"clock-dial","carryable":false},
     {
       "id": "human-silhouette",
       "version": "1.0.0",

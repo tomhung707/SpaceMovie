@@ -2,10 +2,10 @@
 // was informed by lemomo-ai/lemo-opuscar (MIT), demo/flat.js.
 import React, { useId, useState } from 'react';
 import { MotionObjectSpecSchema, type MotionObjectKind, type MotionObjectSpec, type MotionVec2 } from '../../../contracts/motion.schema.ts';
-import { LimbBeacon } from './explanation-primitives.tsx';
+import { LimbBeacon, OpticalInset } from './explanation-primitives.tsx';
 import { GuideProbe, probePoses } from './guide-probe.tsx';
 import { clamp, lerp, mulberry32 } from './math.ts';
-import { activeProbeState } from './scene-graph.ts';
+import { activeProbeState, type EvaluatedObject } from './scene-graph.ts';
 import { MotionPrimitive, type PrimitiveProps } from './primitives.tsx';
 import { HumanSilhouette, TomHungCosmic, TomHungInstrument } from './tomhung-cosmic.tsx';
 import { evaluateTomHungPose, tomHungBodyPoint, TOMHUNG_PROP_KINDS, type TomHungPoseInput } from './tomhung-rig.ts';
@@ -14,8 +14,9 @@ type ArtProps = PrimitiveProps & {
   kind: MotionObjectKind;
   frame?: number;
   fps?: number;
-  poseSpace?: Pick<TomHungPoseInput, 'resolveObject' | 'worldToArt' | 'artToScreen'>;
+  poseSpace?: Pick<TomHungPoseInput, 'resolveObject' | 'worldToArt' | 'artToScreen' | 'viewportWidth'>;
   heldObject?: { spec: MotionObjectSpec; center: MotionVec2; scale: number };
+  insetObject?: EvaluatedObject;
   debugRig?: boolean;
 };
 type SurfaceProps = Pick<ArtProps, 'id' | 'seconds' | 'seed' | 'spec' | 'visualChannels'>;
@@ -208,6 +209,98 @@ function Sun({ id, seconds, seed, spec, visualChannels }: SurfaceProps) {
       })}
     </g>
     <circle r="99" fill="none" stroke="#FFD67E" strokeWidth="1.3" opacity=".78" />
+  </g>;
+}
+
+function Spacecraft({ spec, seconds, emitProgress = 1 }: PrimitiveProps) {
+  const hull = spec.color ?? '#DCEAF1';
+  const dark = spec.secondaryColor ?? '#233D64';
+  const light = spec.accentColor ?? '#7DF7EA';
+  const thrust = (spec.metadata?.plumeIntensity ?? .65) * emitProgress;
+  const trail = (29 + 9 * Math.sin(seconds * 17)) * thrust;
+  return <g data-visual-evidence="spacecraft" transform={`rotate(${spec.metadata?.angleDeg ?? 0})`}>
+    {thrust > 0 && <path d={`M-56 -8Q-74 -13 ${-66 - trail} 0Q-74 13 -56 8Z`} fill={light} opacity={.68} />}
+    <path d="M-42 -19L-23 -67H16L12 -24M-42 19L-23 67H16L12 24" fill={dark} stroke={hull} strokeWidth="2.5" />
+    <path d="M-21 -54H14M-25 -40H13M-21 54H14M-25 40H13M-3 -66V-24M-3 66V24" fill="none" stroke={light} opacity=".5" />
+    <path d="M-62 -13L-41 -20H41Q72 -16 91 0Q72 16 41 20H-41L-62 13Z" fill={hull} stroke={dark} strokeWidth="2.5" />
+    <path d="M12 -11H41Q58 -10 67 0Q58 10 41 11H12Z" fill={dark} stroke={light} strokeWidth="2" />
+    <path d="M-41 -9H-26M-41 9H-26" stroke={light} strokeWidth="3" />
+  </g>;
+}
+
+function CompactStar({ id, spec, seed, seconds, visualChannels }: SurfaceProps) {
+  const neutron = spec.kind === 'neutron-star';
+  const light = spec.color ?? (neutron ? '#A6D2FF' : '#EDF6FF');
+  const core = spec.secondaryColor ?? (neutron ? '#385BCC' : '#839FC9');
+  const accent = spec.accentColor ?? (neutron ? '#A995FF' : '#BCD6FF');
+  const phase = (visualChannels?.spinPhase ?? seconds * (spec.metadata?.axialRotationDegPerSec ?? (neutron ? 56 : 12)) / 360);
+  const glow = .66 + .26 * (visualChannels?.pulse ?? (.5 + .5 * Math.sin(seconds * 2.8)));
+  const size = neutron ? 58 : 83;
+  const rng = mulberry32(seed);
+  return <g data-visual-evidence={spec.kind}>
+    <SphereDefs id={id} colors={['#FFFFFF', light, accent, core, '#101C43']} light={accent} />
+    <defs><radialGradient id={`${id}-aura`}>
+      <stop offset=".22" stopColor={light} stopOpacity=".75" />
+      <stop offset=".53" stopColor={accent} stopOpacity=".38" />
+      <stop offset="1" stopColor={accent} stopOpacity="0" />
+    </radialGradient></defs>
+    <circle r={size * 1.94} fill={url(`${id}-aura`)} opacity={glow} />
+    {neutron && <g transform={`rotate(${(spec.metadata?.angleDeg ?? 28) + Math.sin(phase * tau) * 31})`} fill="none" stroke={accent}>
+      <path d="M-7 -54Q-19 -103 3 -151L9 -55M7 54Q19 103 -3 151L-9 55" fill={light} opacity={glow * .66} />
+      {[24, 43, 64].map((h) => <ellipse key={h} rx={h + 18} ry={h * 1.42} opacity=".29" />)}
+    </g>}
+    <g transform={`scale(${size / 100})`} clipPath={url(sphere(id))}>
+      <circle r="100" fill={url(`${id}-surface`)} />
+      <g transform={`rotate(${phase * 360})`}>
+        {Array.from({ length: spec.metadata?.particleCount ?? 46 }, (_, index) => {
+          const r = 96 * Math.sqrt(rng());
+          const angle = rng() * tau;
+          return <circle key={index} cx={r * Math.cos(angle)} cy={r * Math.sin(angle)}
+            r={1.3 + rng() * 4} fill={index % 3 ? light : core} opacity={.09 + rng() * .22} />;
+        })}
+      </g>
+    </g>
+    <circle r={size} fill="none" stroke={light} strokeWidth="1.1" opacity=".79" />
+  </g>;
+}
+
+function RedGiant({ id, spec, seconds, ...surface }: SurfaceProps) {
+  const color = spec.color ?? '#E76040';
+  const accent = spec.accentColor ?? '#FFA96C';
+  const phase = Math.sin(seconds * .87) * 7;
+  return <g data-visual-evidence="red-giant">
+    <defs><radialGradient id={`${id}-envelope`}>
+      <stop offset=".42" stopColor={color} stopOpacity=".75" />
+      <stop offset=".72" stopColor={color} stopOpacity=".21" /><stop offset="1" stopColor={accent} stopOpacity="0" />
+    </radialGradient></defs>
+    <circle r={176 + phase} fill={url(`${id}-envelope`)} />
+    <circle r={119 + phase} fill="none" stroke={accent} strokeWidth="2" strokeDasharray="14 31" opacity=".34" />
+    <Sun {...surface} id={`${id}-photosphere`} spec={{ ...spec, color }} seconds={seconds * .52} />
+  </g>;
+}
+
+function StellarPopulation({ id, spec, seconds, seed, visualChannels }: SurfaceProps) {
+  const galaxy = spec.kind === 'elliptical-galaxy';
+  const primary = spec.color ?? (galaxy ? '#FBE0B7' : '#B5DBFF');
+  const secondary = spec.secondaryColor ?? (galaxy ? '#D29875' : '#8B99EC');
+  const accent = spec.accentColor ?? '#FFF2D1';
+  const axis = clamp(spec.metadata?.diagramValues?.[0] ?? (galaxy ? .58 : .87), .2, 1);
+  const rng = mulberry32(seed);
+  const twinkle = spec.metadata?.starTwinkleIntensity ?? (galaxy ? .12 : .55);
+  return <g data-visual-evidence={spec.kind} transform={`rotate(${spec.metadata?.angleDeg ?? (galaxy ? -26 : 0)})`}>
+    <defs><radialGradient id={`${id}-population`}>
+      <stop stopColor={accent} stopOpacity={galaxy ? .98 : .49} /><stop offset=".31" stopColor={primary} stopOpacity=".56" />
+      <stop offset=".68" stopColor={secondary} stopOpacity=".23" /><stop offset="1" stopColor={secondary} stopOpacity="0" />
+    </radialGradient></defs>
+    <ellipse rx={146} ry={146 * axis} fill={url(`${id}-population`)} opacity={.82 + .18 * clamp(visualChannels?.glow ?? .5)} />
+    {Array.from({ length: spec.metadata?.particleCount ?? (galaxy ? 144 : 78) }, (_, index) => {
+      const radius = (galaxy ? 146 : 110) * rng() ** (galaxy ? 1.7 : .72);
+      const angle = rng() * tau;
+      const opacity = (.36 + .64 * rng()) * (1 - twinkle * (.5 + .5 * Math.sin(seconds * (1 + index % 5 * .52) + index)));
+      const size = .55 + rng() ** 3 * (galaxy ? 2 : 4.6);
+      return <circle key={index} cx={Math.cos(angle) * radius} cy={Math.sin(angle) * radius * axis} r={size}
+        fill={index % 7 === 0 ? accent : index % 3 === 0 ? secondary : primary} opacity={opacity} />;
+    })}
   </g>;
 }
 
@@ -592,7 +685,7 @@ function TomHungArtwork({ id, spec, frame = 0, fps = 30, seed, seconds, poseSpac
   let attachment: React.ReactNode;
   if (grip && attached && grip.release < 1 && tomHungCanHold(attached.kind)) {
     const sphere = attached.kind === 'earth' || attached.kind === 'marble';
-    const heldScale = (grip.spec.scale ?? 1) * (sphere ? .29 : .68);
+    const heldScale = (grip.spec.scale ?? 1) * (sphere ? .29 : .68) * pose.scale;
     const inHand = tomHungBodyPoint(pose, grip.grip);
     const sphereLift = grip.spec.hand === 'both' ? 18 : 32;
     const start = { x: inHand.x, y: inHand.y - (sphere ? sphereLift * (grip.spec.scale ?? 1) : 0) };
@@ -616,6 +709,20 @@ export function MotionArtwork(props: ArtProps) {
   switch (kind) {
     case 'earth': return <Earth {...props} />;
     case 'sun': return <Sun {...props} />;
+    case 'red-giant': return <RedGiant {...props} />;
+    case 'neutron-star':
+    case 'white-dwarf': return <CompactStar {...props} />;
+    case 'elliptical-galaxy':
+    case 'star-cluster': return <StellarPopulation {...props} />;
+    case 'spacecraft': return <Spacecraft {...props} />;
+    case 'optical-inset': {
+      const inset = props.insetObject;
+      return <OpticalInset {...props}>
+        {inset && inset.spec.kind !== 'optical-inset' && inset.spec.kind !== 'tomhung-cosmic-v1' && <MotionArtwork
+          id={`${id}-detail`} kind={inset.spec.kind} spec={inset.spec} seconds={inset.seconds}
+          seed={artworkSeed(inset.spec.id)} visualChannels={inset.visualChannels} />}
+      </OpticalInset>;
+    }
     case 'saturn': return <Saturn {...props} />;
     case 'venus': return <Venus {...props} />;
     case 'mercury':
