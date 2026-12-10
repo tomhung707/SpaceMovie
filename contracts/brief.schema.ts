@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { TimingSourceSchema } from './audio.schema.ts';
 import { MotionSceneSpecSchema, MotionTimelineSpecSchema } from './motion.schema.ts';
 import { HexColorSchema } from './registry.schema.ts';
+import { ProductionVisibilityPolicySchema } from './visibility.ts';
 
 const nonNegInt = z.number().int().nonnegative();
 const posInt = z.number().int().positive();
@@ -377,6 +378,7 @@ export const BriefSchema = z
     qualityProfile: QualityProfileSchema.optional(),
     showProgressBar: z.boolean().optional(),
     showTitleBanner: z.boolean().optional(),
+    visibilityPolicy: ProductionVisibilityPolicySchema.optional(),
     motionTimeline: MotionTimelineSpecSchema.optional(),
     shots: z.array(BriefShotSchema).min(1),
   })

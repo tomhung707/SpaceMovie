@@ -1,4 +1,5 @@
 import type { DuckingConfig, SfxCue } from '../../contracts/audio.schema.ts';
+import { DEFAULT_PRODUCTION_VISIBILITY_POLICY } from '../../contracts/visibility.ts';
 import type { MotionEventMarker } from '../../contracts/motion.schema.ts';
 import type { AudioRegistry, VisualRegistry } from '../../contracts/registry.schema.ts';
 import { mapMotionEventMarkersToSfx } from '../audio/motion-sfx-mapper.ts';
@@ -512,6 +513,8 @@ export function compileTimeline(
     ...(sb.qualityProfile ? { qualityProfile: sb.qualityProfile } : {}),
     ...(sb.showProgressBar !== undefined ? { showProgressBar: sb.showProgressBar } : {}),
     ...(sb.showTitleBanner !== undefined ? { showTitleBanner: sb.showTitleBanner } : {}),
+    visibilityPolicy:
+      sb.visibilityPolicy ?? sb.motionTimeline?.visibilityPolicy ?? DEFAULT_PRODUCTION_VISIBILITY_POLICY,
     ...(sb.motionTimeline ? { motionTimeline: sb.motionTimeline } : {}),
     shots: compiledShots,
     voSpans,

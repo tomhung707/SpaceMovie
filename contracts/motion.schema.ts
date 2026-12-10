@@ -1,5 +1,19 @@
 import { z } from 'zod';
 import { HexColorSchema } from './registry.schema.ts';
+import {
+  DEFAULT_PRODUCTION_VISIBILITY_POLICY,
+  ProductionVisibilityPolicySchema,
+  TextLayerCategorySchema,
+} from './visibility.ts';
+
+export {
+  DEFAULT_PRODUCTION_VISIBILITY_POLICY,
+  ProductionVisibilityPolicySchema,
+  TextLayerCategorySchema,
+  type ProductionVisibilityPolicy,
+  type TextLayerCategory,
+  type VisibilityDebugFlags,
+} from './visibility.ts';
 
 export const MOTION_RUNTIME_VERSION = 'cosmic-motion-1.2.0';
 
@@ -240,6 +254,9 @@ export const ExplorerDebugOverlaySchema = z.object({
   rig: z.boolean().optional(),
   focalTarget: z.boolean().optional(),
   collision: z.boolean().optional(),
+  sourceAttribution: z.boolean().optional(),
+  technicalAnnotations: z.boolean().optional(),
+  debugOverlay: z.boolean().optional(),
 });
 export type ExplorerDebugOverlay = z.infer<typeof ExplorerDebugOverlaySchema>;
 
@@ -385,7 +402,26 @@ export const KineticTextCueSchema = z.object({
   id: z.string().min(1),
   text: z.string().min(1).max(120),
   subtext: z.string().min(1).max(120).optional(),
-  role: z.enum(['title', 'kicker', 'callout', 'metric', 'scale-note']).default('callout'),
+  role: z
+    .enum([
+      'title',
+      'kicker',
+      'callout',
+      'metric',
+      'scale-note',
+      'subtitle',
+      'scientific-label',
+      'data-value',
+      'educational-callout',
+      'scale-disclaimer',
+      'source-attribution',
+      'technical-annotation',
+      'debug-overlay',
+    ])
+    .default('callout'),
+  layer: TextLayerCategorySchema.optional(),
+  hierarchyLevel: z.union([z.literal(1), z.literal(2), z.literal(3)]).optional(),
+  licenseAttributionRequired: z.boolean().optional(),
   startFrame: nonNegInt,
   endFrame: posInt,
   space: z.enum(['screen', 'world-anchored']).default('screen'),
@@ -611,6 +647,7 @@ export const MotionTimelineSpecSchema = z.object({
   theme: MotionThemeSchema.optional(),
   creativeDirectionPlan: CreativeDirectionPlanSchema.optional(),
   visualExplanationPlan: VisualExplanationPlanSchema.optional(),
+  visibilityPolicy: ProductionVisibilityPolicySchema.optional(),
   layers: z.array(ParallaxLayerSchema).default([
     { id: 'stars', depth: 0.16, opacity: 1 },
     { id: 'nebula', depth: 0.42, opacity: 0.9 },

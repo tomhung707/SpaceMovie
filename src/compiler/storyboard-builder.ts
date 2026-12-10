@@ -270,6 +270,7 @@ export function buildStoryboard(rawBrief: Brief, voManifest?: VoManifest): Story
     ...(brief.qualityProfile ? { qualityProfile: brief.qualityProfile } : {}),
     ...(brief.showProgressBar !== undefined ? { showProgressBar: brief.showProgressBar } : {}),
     ...(brief.showTitleBanner !== undefined ? { showTitleBanner: brief.showTitleBanner } : {}),
+    ...(brief.visibilityPolicy ? { visibilityPolicy: brief.visibilityPolicy } : {}),
     ...(brief.motionTimeline ? { motionTimeline: brief.motionTimeline } : {}),
     shots,
   });
