@@ -14,7 +14,7 @@ import type { Storyboard } from '../../contracts/storyboard.schema.ts';
 import { frameToMs } from '../../contracts/timebase.ts';
 import type { CompiledTimeline } from '../../contracts/timeline.schema.ts';
 import { extractManifestEmphasis } from '../audio/emphasis-cues.ts';
-import { auditLevel6Audio } from '../audio/audio-qa.ts';
+import { auditLevel6Audio, buildLevel6AudioAuditInput } from '../audio/audio-qa.ts';
 import {
   applyAffine,
   layerTransform,
@@ -28,6 +28,7 @@ import {
 } from '../visual/motion-engine/tomhung-rig.ts';
 import { runMotionGraphicsQa } from './motion-graphics-qa.ts';
 import { runProjectQa, type QaCheckResult } from './qa-runner.ts';
+import { runSemanticVisualQa, type RenderedEvidenceSnapshot, type SemanticVisualQaReport } from './semantic-visual-qa.ts';
 import {
   ClaimLedgerSchema,
   runSpaceExplainerQa,
@@ -725,6 +726,7 @@ export type Level7CreativeQaReport = {
   maxScore: 100;
   targetMinScore: 80;
   meetsTarget: boolean;
+  blockedByHardGate?: boolean;
   disclaimer: string;
   items: CreativeRubricItem[];
 };
@@ -734,6 +736,8 @@ export function runLevel7CreativeQaRubric(input: {
   level3: Level3MotionTrajectoryReport;
   level4: Level4ScientificQaReport;
   level5: Level5PacingReport;
+  semanticVisual?: SemanticVisualQaReport;
+  hardGatesFailed?: boolean;
   overrides?: Partial<Record<string, Partial<CreativeRubricItem>>>;
 }): Level7CreativeQaReport {
   const hasTomHung =
@@ -836,13 +840,15 @@ export function runLevel7CreativeQaRubric(input: {
 
   const items = base.map((item) => ({ ...item, ...(input.overrides?.[item.id] ?? {}) }));
   const totalScore = items.reduce((s, i) => s + i.score, 0);
+  const blocked = Boolean(input.hardGatesFailed || input.semanticVisual?.status === 'FAIL');
 
   return {
     rubricVersion: '100-point-creative-v1',
     totalScore,
     maxScore: 100,
     targetMinScore: 80,
-    meetsTarget: totalScore >= 80,
+    meetsTarget: !blocked && totalScore >= 80,
+    blockedByHardGate: blocked,
     disclaimer:
       'Automated/AI Creative QA scoring assists Lead review and NEVER replaces Human Approval Gate or overrides hard-gate failures.',
     items,
@@ -875,7 +881,10 @@ export async function runUnifiedTenLevelQa(input: {
   claimLedger?: ClaimLedger;
   voManifest?: VoManifest;
   renderedVisualQa?: { status: UnifiedQaStatus; details: string[] };
+  renderedEvidence?: RenderedEvidenceSnapshot | null;
   audioMasterPath?: string;
+  audioStemsDir?: string;
+  repeatMixPath?: string;
   comprehensionQuestions?: ComprehensionQuestion[];
   faultInjectionStatus?: { status: UnifiedQaStatus; details: string[] };
   regressionStatus?: { status: UnifiedQaStatus; details: string[] };
@@ -916,12 +925,33 @@ export async function runUnifiedTenLevelQa(input: {
 
   let l6Status: UnifiedQaStatus = 'NOT_RUN';
   let l6Details: string[] = ['Level 6 audio master path not provided.'];
+  let l6Report: Record<string, unknown> | undefined;
   if (input.audioMasterPath && fs.existsSync(input.audioMasterPath)) {
-    const l6Res = await auditLevel6Audio({
-      masterPath: path.resolve(input.audioMasterPath),
-      manifest: input.voManifest,
-      ffmpeg: true,
-    });
+    const l6Input =
+      input.audioStemsDir || input.repeatMixPath
+        ? buildLevel6AudioAuditInput({
+            masterPath: path.resolve(input.audioMasterPath),
+            repeatMixPath: input.repeatMixPath ? path.resolve(input.repeatMixPath) : undefined,
+            stemsDir: input.audioStemsDir ? path.resolve(input.audioStemsDir) : undefined,
+            manifest: input.voManifest,
+            timeline: input.timeline,
+            registry: input.audioRegistry,
+            ffmpeg: true,
+          })
+        : {
+            masterPath: path.resolve(input.audioMasterPath),
+            manifest: input.voManifest,
+            ffmpeg: true,
+          };
+    const l6Res = await auditLevel6Audio(l6Input);
+    l6Report = {
+      status: l6Res.status,
+      minimumHeadroomDb: l6Res.minimumHeadroomDb,
+      loudness: l6Res.loudness,
+      speechTiming: l6Res.speechTiming,
+      unverifiedChecks: l6Res.unverifiedChecks,
+      issues: l6Res.issues,
+    };
     l6Status =
       l6Res.status === 'fail'
         ? 'FAIL'
@@ -931,16 +961,38 @@ export async function runUnifiedTenLevelQa(input: {
     l6Details =
       l6Res.issues.length > 0
         ? l6Res.issues.map((i) => `${i.code}: ${i.detail}`)
-        : ['Audio master passed loudness (-16 LUFS), true peak, clipping, and alignment checks.'];
+        : ['Audio master passed loudness (-16 LUFS), true peak, masking headroom, repeat-mix reproducibility, pronunciation, and SFX sync checks.'];
   }
+
+  const semanticVisual = runSemanticVisualQa({
+    brief: input.brief,
+    timeline: input.timeline,
+    voManifest: input.voManifest,
+    renderedEvidence: input.renderedEvidence,
+  });
+
+  const hardGatesFailed =
+    l1Status === 'FAIL' ||
+    l2Status === 'FAIL' ||
+    l3.status === 'FAIL' ||
+    l4.status === 'FAIL' ||
+    l5.status === 'FAIL' ||
+    l6Status === 'FAIL' ||
+    semanticVisual.status === 'FAIL';
 
   const l7 = runLevel7CreativeQaRubric({
     timeline: input.timeline,
     level3: l3,
     level4: l4,
     level5: l5,
+    semanticVisual,
+    hardGatesFailed,
   });
-  const l7Status: UnifiedQaStatus = l7.meetsTarget ? 'PASS' : 'PASS_WITH_WARNINGS';
+  const l7Status: UnifiedQaStatus = l7.blockedByHardGate
+    ? 'FAIL'
+    : l7.meetsTarget
+      ? 'PASS'
+      : 'PASS_WITH_WARNINGS';
 
   const l8: Level8ComprehensionReport = {
     briefId: input.brief.id,
@@ -1020,6 +1072,16 @@ export async function runUnifiedTenLevelQa(input: {
       status: input.regressionStatus?.status ?? 'NOT_RUN',
       details: input.regressionStatus?.details ?? ['Full regression status not attached.'],
     },
+    {
+      id: 'L11-semantic-visual',
+      label: 'Level 11 — Semantic Visual Explanation, Rotation & Evidence QA',
+      hardGate: true,
+      status: semanticVisual.status,
+      details:
+        semanticVisual.issues.length > 0
+          ? semanticVisual.issues.map((i) => `[${i.code}] ${i.message}`)
+          : [`Verified ${semanticVisual.metrics.beatsAudited} semantic beats (${semanticVisual.metrics.claimToVisualCoveragePct}% coverage, ${semanticVisual.metrics.uniqueCompositions} compositions).`],
+    },
   ];
 
   const rollup = rollupUnifiedQaStatus(gates, {
@@ -1035,8 +1097,9 @@ export async function runUnifiedTenLevelQa(input: {
     level3: l3,
     level4: l4,
     level5: l5,
-    level6: { status: l6Status, details: l6Details },
+    level6: { status: l6Status, details: l6Details, ...(l6Report ?? {}) },
     level7: l7,
     level8: l8,
+    semanticVisual,
   };
 }
