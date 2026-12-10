@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0",
+  "briefId": "cosmic-earth-stop-spin",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Vì sao không khí và nước biển vẫn lao tới khi mặt đất dừng?",
+      "expectedAnswer": "Vì quán tính, chúng ban đầu giữ chuyển động đã có cùng chiều quay cũ.",
+      "requiredChannels": [
+        "narration",
+        "visual"
+      ],
+      "evidenceShotId": "s03_inertia",
+      "humanCheckStatus": "pending"
+    },
+    {
+      "id": "q2",
+      "question": "Vì sao vẫn có ngày và đêm dù Trái Đất không còn tự quay?",
+      "expectedAnswer": "Trái Đất tiếp tục đi quanh Mặt Trời, nên hướng ánh sáng đối với cùng một địa điểm thay đổi theo vị trí trên quỹ đạo.",
+      "requiredChannels": [
+        "narration",
+        "visual"
+      ],
+      "evidenceShotId": "s06_light",
+      "humanCheckStatus": "pending"
+    },
+    {
+      "id": "q3",
+      "question": "Ở gần xích đạo, khoảng bao lâu mới thấy hai lần bình minh liên tiếp?",
+      "expectedAnswer": "Khoảng một năm, bằng thời gian Trái Đất đi hết một vòng quỹ đạo.",
+      "requiredChannels": [
+        "narration",
+        "visual"
+      ],
+      "evidenceShotId": "s07_payoff",
+      "humanCheckStatus": "pending"
+    }
+  ]
+}

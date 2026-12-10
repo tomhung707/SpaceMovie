@@ -1,0 +1,121 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-earth-stop-spin",
+  "claims": [
+    {
+      "id": "CL-01",
+      "statement": "Giả sử phần rắn của Trái Đất bị hãm tự quay tức thời và quỹ đạo quanh Mặt Trời tiếp diễn.",
+      "category": "thought-experiment-premise",
+      "sourceIds": [
+        "SRC-NASA-EARTH",
+        "SRC-NASA-INERTIA",
+        "SRC-ASTRO"
+      ],
+      "sourceUrls": [
+        "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+        "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/newtons-laws-of-motion/",
+        "https://www.astronomy.com/science/what-happens-if-earth-stops-rotating/"
+      ],
+      "applicabilityConditions": "Đề bài lý tưởng hóa. Tác động hãm được áp lên phần rắn mà không trực tiếp dừng khí quyển, nước biển hay đổi quỹ đạo.",
+      "confidence": "high",
+      "shotIds": [
+        "s01_hook",
+        "s03_inertia",
+        "s05_orbit"
+      ]
+    },
+    {
+      "id": "CL-02",
+      "statement": "Tốc độ do tự quay ở xích đạo khoảng 1.670 km/h về phía đông.",
+      "category": "scientific-fact",
+      "sourceIds": [
+        "SRC-NASA-EARTH",
+        "SRC-ASTRO"
+      ],
+      "sourceUrls": [
+        "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+        "https://www.astronomy.com/science/what-happens-if-earth-stops-rotating/"
+      ],
+      "applicabilityConditions": "Tính theo v = 2πR/T với R = 6.378,137 km và T = 23,9345 giờ, được khoảng 1.674,36 km/h, làm tròn tới hàng chục. Tốc độ quay tại chỗ thay đổi theo vĩ độ.",
+      "confidence": "high",
+      "shotIds": [
+        "s02_equator"
+      ]
+    },
+    {
+      "id": "CL-03",
+      "statement": "Ngay sau cú hãm, không khí và nước tiếp tục chuyển động về phía đông so với phần rắn vừa dừng.",
+      "category": "simplified-model",
+      "sourceIds": [
+        "SRC-NASA-INERTIA",
+        "SRC-ASTRO"
+      ],
+      "sourceUrls": [
+        "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/newtons-laws-of-motion/",
+        "https://www.astronomy.com/science/what-happens-if-earth-stops-rotating/"
+      ],
+      "applicabilityConditions": "Chỉ áp dụng ở thời điểm đầu; ma sát, áp suất, địa hình và trọng lực làm thay đổi chuyển động tiếp theo. Các mũi tên minh họa hướng ban đầu, không biểu thị quá trình thoát ra vũ trụ.",
+      "confidence": "high",
+      "shotIds": [
+        "s03_inertia"
+      ]
+    },
+    {
+      "id": "CL-04",
+      "statement": "Sự chênh lệch vận tốc có thể gây gió dữ và nước biển tràn lên đất liền.",
+      "category": "simplified-model",
+      "sourceIds": [
+        "SRC-NASA-INERTIA",
+        "SRC-ASTRO"
+      ],
+      "sourceUrls": [
+        "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/newtons-laws-of-motion/",
+        "https://www.astronomy.com/science/what-happens-if-earth-stops-rotating/"
+      ],
+      "applicabilityConditions": "Hệ quả định tính trong giả định hãm tức thì. Không dự đoán độ cao sóng, vùng ngập cụ thể hoặc khí hậu lâu dài.",
+      "confidence": "high",
+      "shotIds": [
+        "s04_coast"
+      ]
+    },
+    {
+      "id": "CL-05",
+      "statement": "Nếu Trái Đất ngừng tự quay so với các sao và tiếp tục đi quanh Mặt Trời, hướng chiếu sáng đối với một mặt cố định đi hết một chu kỳ trong một vòng quỹ đạo.",
+      "category": "simplified-model",
+      "sourceIds": [
+        "SRC-NASA-EARTH",
+        "SRC-NASA-ORBIT"
+      ],
+      "sourceUrls": [
+        "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+        "https://science.nasa.gov/earth/facts/"
+      ],
+      "applicabilityConditions": "Mô hình hình học với trục và hướng các kinh tuyến cố định trong không gian, quỹ đạo được giản lược thành vòng tròn. Bỏ qua khí quyển và tiến động; kích thước, tốc độ và khoảng cách trong sơ đồ không theo tỉ lệ thật.",
+      "confidence": "high",
+      "shotIds": [
+        "s05_orbit",
+        "s06_light",
+        "s07_payoff"
+      ]
+    },
+    {
+      "id": "CL-06",
+      "statement": "Ở xích đạo sẽ có gần nửa năm sáng và gần nửa năm tối, với khoảng một năm từ lần Mặt Trời mọc này đến lần tiếp theo.",
+      "category": "simplified-model",
+      "sourceIds": [
+        "SRC-NASA-EARTH",
+        "SRC-NASA-ORBIT"
+      ],
+      "sourceUrls": [
+        "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+        "https://science.nasa.gov/earth/facts/"
+      ],
+      "applicabilityConditions": "Suy ra từ hai lần hướng chiếu cắt đường chân trời cách nhau 180° trong mô hình. Dùng 'gần' vì quỹ đạo hơi elip, nên nửa góc quỹ đạo không luôn ứng với nửa năm đúng tuyệt đối. Bỏ qua khúc xạ và địa hình.",
+      "confidence": "high",
+      "shotIds": [
+        "s06_light",
+        "s07_payoff"
+      ]
+    }
+  ]
+}

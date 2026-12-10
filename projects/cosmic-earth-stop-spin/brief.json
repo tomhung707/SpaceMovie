@@ -1,0 +1,1775 @@
+{
+  "schemaVersion": "2.0",
+  "id": "cosmic-earth-stop-spin",
+  "title": "Nếu Trái Đất đột ngột ngừng quay?",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "seed": 910,
+  "style": "cosmic-motion-v1",
+  "timingSource": "aligned-vo",
+  "caption": {
+    "fontFamily": "Segoe UI, Arial, sans-serif",
+    "fontSize": 54,
+    "color": "#FFF6E8",
+    "highlight": "#FFD42A",
+    "outline": "#061821",
+    "outlineWidth": 8,
+    "lineSpacing": 1.24,
+    "maxLines": 2,
+    "safeZone": "mobile-9x16"
+  },
+  "captionMode": "karaoke",
+  "showProgressBar": false,
+  "showTitleBanner": false,
+  "visibilityPolicy": {
+    "showSourceAttribution": false,
+    "showTechnicalAnnotations": false,
+    "showDebugOverlay": false,
+    "showSubtitles": true,
+    "showScientificLabels": true,
+    "showEducationalCallouts": true,
+    "showScaleDisclaimerWhenRequired": true
+  },
+  "shots": [
+    {
+      "id": "s01_hook",
+      "narrativePurpose": "Mở bằng cú khựng bất ngờ của địa cầu.",
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "pulse-callout",
+      "expression": "surprised",
+      "camera": "static",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "role": "narrator",
+      "voiceId": "narrator-vi-explainer",
+      "dialogueText": "Nếu Trái Đất đột ngột ngừng quay?",
+      "editing": {
+        "trimVoSilence": true,
+        "leadInMs": 30,
+        "tailOutMs": 315
+      },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed"
+      },
+      "motionScene": {
+        "sceneGroupId": "s01_hook",
+        "compositionFamily": "character-led-opening",
+        "colorMood": "mystery",
+        "claimIds": [
+          "CL-01"
+        ],
+        "objects": [
+          {
+            "id": "earth-hook",
+            "kind": "earth",
+            "layerId": "world",
+            "position": {
+              "x": 470,
+              "y": 690
+            },
+            "baseRadius": 276,
+            "isHero": true,
+            "tracks": {
+              "rotationDeg": [
+                {
+                  "frame": 0,
+                  "value": -31,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 13,
+                  "value": -17,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 22,
+                  "value": -14,
+                  "easing": "ease-out"
+                }
+              ]
+            }
+          },
+          {
+            "id": "hook-flag",
+            "kind": "surface-marker",
+            "layerId": "world",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 84,
+            "parentId": "earth-hook",
+            "metadata": {
+              "angleOffsetDeg": -67,
+              "markerColor": "#FFE37E"
+            }
+          },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "world",
+            "position": {
+              "x": 748,
+              "y": 1112
+            },
+            "baseRadius": 119,
+            "tomhungStates": [
+              {
+                "frame": 0,
+                "facing": "three-quarter-left",
+                "emotion": "curious",
+                "motion": "look-at",
+                "lookAtObjectId": "earth-hook"
+              },
+              {
+                "frame": 22,
+                "facing": "three-quarter-left",
+                "emotion": "surprised",
+                "motion": "surprise",
+                "lookAtObjectId": "earth-hook",
+                "motionBlendFrames": 7,
+                "followThroughFrames": 11
+              }
+            ],
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 748,
+                  "y": 1112,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 21,
+                  "x": 748,
+                  "y": 1112,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 39,
+                  "x": 770,
+                  "y": 1135,
+                  "easing": "ease-out"
+                }
+              ]
+            }
+          }
+        ],
+        "cameraTrack": [
+          {
+            "frame": 0,
+            "x": 540,
+            "y": 960,
+            "zoom": 1
+          }
+        ],
+        "textCues": [
+          {
+            "id": "hook-title",
+            "text": "NGỪNG QUAY?",
+            "x": 502,
+            "y": 307,
+            "fontSize": 61,
+            "startFrame": 1,
+            "endFrame": 76,
+            "role": "title",
+            "color": "#FFF4E5",
+            "animation": "masked-rise"
+          }
+        ],
+        "beats": [
+          {
+            "id": "spin-1",
+            "startFrame": 0,
+            "endFrame": 65,
+            "label": "Mở bằng cú khựng bất ngờ của địa cầu.",
+            "focusObjectId": "earth-hook"
+          }
+        ],
+        "motionEvents": [
+          {
+            "type": "scientific-interaction",
+            "frame": 21,
+            "sfxAssetId": "cosmic-impact-soft",
+            "intensity": 0.25
+          }
+        ]
+      }
+    },
+    {
+      "id": "s02_equator",
+      "narrativePurpose": "Đưa tốc độ quay về trải nghiệm của người xem.",
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "orbit",
+      "expression": "focused",
+      "camera": "static",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "role": "narrator",
+      "voiceId": "narrator-vi-explainer",
+      "dialogueText": "Ngay lúc này, nếu đứng ở xích đạo, bạn đang quay cùng mặt đất về phía đông với tốc độ gần một nghìn sáu trăm bảy mươi ki-lô-mét một giờ.",
+      "editing": {
+        "trimVoSilence": true,
+        "leadInMs": 30,
+        "tailOutMs": 75
+      },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed"
+      },
+      "motionScene": {
+        "sceneGroupId": "s02_equator",
+        "compositionFamily": "top-down-diagram",
+        "colorMood": "discovery",
+        "claimIds": [
+          "CL-02"
+        ],
+        "objects": [
+          {
+            "id": "earth-speed",
+            "kind": "earth",
+            "layerId": "world",
+            "position": {
+              "x": 507,
+              "y": 787
+            },
+            "baseRadius": 300,
+            "isHero": true,
+            "tracks": {
+              "rotationDeg": [
+                {
+                  "frame": 0,
+                  "value": -8,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 132,
+                  "value": 14,
+                  "easing": "linear"
+                }
+              ]
+            }
+          },
+          {
+            "id": "earth-path",
+            "kind": "orbit-ring",
+            "layerId": "world",
+            "position": {
+              "x": 507,
+              "y": 787
+            },
+            "baseRadius": 314,
+            "color": "#6A9AB5",
+            "tracks": {
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 1.0384934921074496,
+                  "easing": "linear"
+                }
+              ]
+            }
+          },
+          {
+            "id": "equator-flag",
+            "kind": "surface-marker",
+            "layerId": "world",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 80,
+            "parentId": "earth-speed",
+            "metadata": {
+              "angleOffsetDeg": -105,
+              "markerColor": "#FFE37E"
+            }
+          },
+          {
+            "id": "east-vector",
+            "kind": "tangent-arrow",
+            "layerId": "world",
+            "position": {
+              "x": 447,
+              "y": 483
+            },
+            "baseRadius": 100,
+            "color": "#FFD278",
+            "metadata": {
+              "angleDeg": -10,
+              "lengthPx": 219
+            },
+            "entrance": {
+              "type": "fade-pop",
+              "startFrame": 16,
+              "durationFrames": 13
+            }
+          }
+        ],
+        "cameraTrack": [
+          {
+            "frame": 0,
+            "x": 540,
+            "y": 960,
+            "zoom": 1
+          }
+        ],
+        "textCues": [
+          {
+            "id": "equator-label",
+            "text": "XÍCH ĐẠO",
+            "x": 503,
+            "y": 357,
+            "fontSize": 39,
+            "startFrame": 4,
+            "endFrame": 205,
+            "role": "scientific-label",
+            "color": "#9FEFFF",
+            "animation": "masked-rise"
+          },
+          {
+            "id": "equator-speed",
+            "text": "≈ 1.670 km/h",
+            "x": 502,
+            "y": 1190,
+            "fontSize": 70,
+            "startFrame": 74,
+            "endFrame": 215,
+            "role": "data-value",
+            "color": "#FFD278",
+            "animation": "masked-rise",
+            "claimIds": [
+              "CL-02"
+            ]
+          }
+        ],
+        "beats": [
+          {
+            "id": "spin-2",
+            "startFrame": 0,
+            "endFrame": 140,
+            "label": "Đưa tốc độ quay về trải nghiệm của người xem.",
+            "focusObjectId": "earth-speed"
+          }
+        ],
+        "motionEvents": [
+          {
+            "type": "measurement-reveal",
+            "frame": 78,
+            "sfxAssetId": "cosmic-scale-ping",
+            "intensity": 0.2
+          }
+        ]
+      }
+    },
+    {
+      "id": "s03_inertia",
+      "narrativePurpose": "Tách chuyển động của mặt đất khỏi không khí và nước.",
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "orbit",
+      "expression": "focused",
+      "camera": "static",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "role": "narrator",
+      "voiceId": "narrator-vi-explainer",
+      "dialogueText": "Tưởng tượng mặt đất bị hãm ngay lập tức. Không khí và nước biển vẫn lao về phía đông, giống như bạn chúi người khi xe phanh gấp.",
+      "editing": {
+        "trimVoSilence": true,
+        "leadInMs": 30,
+        "tailOutMs": 75
+      },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed"
+      },
+      "motionScene": {
+        "sceneGroupId": "s03_inertia",
+        "compositionFamily": "cause-effect-transformation",
+        "colorMood": "danger",
+        "claimIds": [
+          "CL-01",
+          "CL-03"
+        ],
+        "objects": [
+          {
+            "id": "earth-brake",
+            "kind": "earth",
+            "layerId": "world",
+            "position": {
+              "x": 492,
+              "y": 1032
+            },
+            "baseRadius": 282,
+            "isHero": true,
+            "tracks": {
+              "rotationDeg": [
+                {
+                  "frame": 0,
+                  "value": -7,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 27,
+                  "value": 10,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 31,
+                  "value": 10,
+                  "easing": "linear"
+                }
+              ]
+            }
+          },
+          {
+            "id": "ground-flag",
+            "kind": "surface-marker",
+            "layerId": "world",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 84,
+            "parentId": "earth-brake",
+            "metadata": {
+              "angleOffsetDeg": -103,
+              "markerColor": "#FFE37E"
+            }
+          },
+          {
+            "id": "brake-wind",
+            "kind": "particle-field",
+            "layerId": "world",
+            "position": {
+              "x": 175,
+              "y": 479
+            },
+            "baseRadius": 186,
+            "color": "#A5E9FF",
+            "accentColor": "#A5E9FF",
+            "metadata": {
+              "particleMode": "photon-stream",
+              "particleCount": 33
+            },
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 175,
+                  "y": 479,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 159,
+                  "x": 472,
+                  "y": 479,
+                  "easing": "linear"
+                }
+              ],
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0.3,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 32,
+                  "value": 0.85,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 130,
+                  "value": 0.9,
+                  "easing": "linear"
+                }
+              ]
+            }
+          },
+          {
+            "id": "brake-water",
+            "kind": "custom-shape",
+            "layerId": "world",
+            "position": {
+              "x": 316,
+              "y": 629
+            },
+            "baseRadius": 99,
+            "variant": "wave",
+            "color": "#48BFFF",
+            "secondaryColor": "#175B8F",
+            "accentColor": "#84E5FE",
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 316,
+                  "y": 629,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 28,
+                  "x": 345,
+                  "y": 629,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 148,
+                  "x": 699,
+                  "y": 629,
+                  "easing": "linear"
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 0.34,
+                  "easing": "linear"
+                }
+              ]
+            }
+          },
+          {
+            "id": "brake-drift",
+            "kind": "tangent-arrow",
+            "layerId": "world",
+            "position": {
+              "x": 365,
+              "y": 537
+            },
+            "baseRadius": 100,
+            "color": "#FFD278",
+            "metadata": {
+              "angleDeg": 0,
+              "lengthPx": 280
+            },
+            "entrance": {
+              "type": "fade-pop",
+              "startFrame": 32,
+              "durationFrames": 13
+            }
+          }
+        ],
+        "cameraTrack": [
+          {
+            "frame": 0,
+            "x": 540,
+            "y": 960,
+            "zoom": 1
+          }
+        ],
+        "textCues": [
+          {
+            "id": "brake-air",
+            "text": "KHÔNG KHÍ",
+            "x": 243,
+            "y": 427,
+            "fontSize": 34,
+            "startFrame": 30,
+            "endFrame": 182,
+            "role": "scientific-label",
+            "color": "#A5E9FF",
+            "animation": "masked-rise"
+          },
+          {
+            "id": "brake-water-label",
+            "text": "NƯỚC BIỂN",
+            "x": 245,
+            "y": 683,
+            "fontSize": 34,
+            "startFrame": 30,
+            "endFrame": 182,
+            "role": "scientific-label",
+            "color": "#48BFFF",
+            "animation": "masked-rise"
+          },
+          {
+            "id": "brake-ground",
+            "text": "MẶT ĐẤT DỪNG",
+            "x": 505,
+            "y": 1344,
+            "fontSize": 44,
+            "startFrame": 31,
+            "endFrame": 185,
+            "role": "educational-callout",
+            "color": "#FFD278",
+            "animation": "masked-rise"
+          }
+        ],
+        "beats": [
+          {
+            "id": "spin-3",
+            "startFrame": 0,
+            "endFrame": 140,
+            "label": "Tách chuyển động của mặt đất khỏi không khí và nước.",
+            "focusObjectId": "earth-brake"
+          }
+        ],
+        "motionEvents": [
+          {
+            "type": "scientific-interaction",
+            "frame": 32,
+            "sfxAssetId": "cosmic-impact-soft",
+            "intensity": 0.2
+          }
+        ]
+      }
+    },
+    {
+      "id": "s04_coast",
+      "narrativePurpose": "Cho thấy hệ quả trực tiếp khi không khí và nước gặp đất liền.",
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "orbit",
+      "expression": "focused",
+      "camera": "static",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "role": "narrator",
+      "voiceId": "narrator-vi-explainer",
+      "dialogueText": "Luồng khí quét qua mặt đất thành gió dữ. Ngoài khơi, nước tiếp tục dồn về phía trước và có thể tràn sâu vào đất liền khi gặp bờ.",
+      "editing": {
+        "trimVoSilence": true,
+        "leadInMs": 30,
+        "tailOutMs": 75
+      },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed"
+      },
+      "motionScene": {
+        "sceneGroupId": "s04_coast",
+        "compositionFamily": "scientific-cutaway",
+        "colorMood": "danger",
+        "claimIds": [
+          "CL-04"
+        ],
+        "objects": [
+          {
+            "id": "coast-sea",
+            "kind": "ocean-cutaway",
+            "layerId": "world",
+            "position": {
+              "x": 457,
+              "y": 1000
+            },
+            "baseRadius": 252,
+            "metadata": {
+              "freezeProgress": 0,
+              "showOrganisms": false
+            },
+            "color": "#42ADDB"
+          },
+          {
+            "id": "coast-bank",
+            "kind": "custom-shape",
+            "layerId": "world",
+            "position": {
+              "x": 775,
+              "y": 1078
+            },
+            "baseRadius": 148,
+            "color": "#715D50",
+            "secondaryColor": "#243244",
+            "accentColor": "#99806B",
+            "tracks": {
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 1.8,
+                  "easing": "linear"
+                }
+              ]
+            }
+          },
+          {
+            "id": "coast-wave",
+            "kind": "custom-shape",
+            "layerId": "world",
+            "position": {
+              "x": 369,
+              "y": 835
+            },
+            "baseRadius": 177,
+            "variant": "wave",
+            "color": "#48BFFF",
+            "secondaryColor": "#175B8F",
+            "accentColor": "#84E5FE",
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 369,
+                  "y": 835,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 63,
+                  "x": 478,
+                  "y": 827,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 118,
+                  "x": 607,
+                  "y": 777,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 171,
+                  "x": 721,
+                  "y": 764,
+                  "easing": "ease-out"
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 0.52,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 73,
+                  "value": 0.62,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 144,
+                  "value": 1.04,
+                  "easing": "ease-in-out"
+                }
+              ]
+            }
+          },
+          {
+            "id": "coast-wind",
+            "kind": "particle-field",
+            "layerId": "world",
+            "position": {
+              "x": 178,
+              "y": 607
+            },
+            "baseRadius": 185,
+            "color": "#A5E9FF",
+            "accentColor": "#A5E9FF",
+            "metadata": {
+              "particleMode": "photon-stream",
+              "particleCount": 33
+            },
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 178,
+                  "y": 607,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 181,
+                  "x": 459,
+                  "y": 607,
+                  "easing": "linear"
+                }
+              ],
+              "opacity": [
+                {
+                  "frame": 0,
+                  "value": 0.8,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 181,
+                  "value": 0.8,
+                  "easing": "linear"
+                }
+              ]
+            }
+          },
+          {
+            "id": "coast-gust",
+            "kind": "tangent-arrow",
+            "layerId": "world",
+            "position": {
+              "x": 210,
+              "y": 572
+            },
+            "baseRadius": 100,
+            "color": "#A5E9FF",
+            "metadata": {
+              "angleDeg": 0,
+              "lengthPx": 460
+            },
+            "opacity": 0.74
+          }
+        ],
+        "cameraTrack": [
+          {
+            "frame": 0,
+            "x": 540,
+            "y": 960,
+            "zoom": 1
+          }
+        ],
+        "textCues": [
+          {
+            "id": "coast-gust-label",
+            "text": "GIÓ QUÉT QUA BỜ",
+            "x": 477,
+            "y": 471,
+            "fontSize": 46,
+            "startFrame": 4,
+            "endFrame": 192,
+            "role": "educational-callout",
+            "color": "#9FEFFF",
+            "animation": "masked-rise"
+          },
+          {
+            "id": "coast-land-label",
+            "text": "ĐẤT LIỀN",
+            "x": 779,
+            "y": 1167,
+            "fontSize": 32,
+            "startFrame": 8,
+            "endFrame": 201,
+            "role": "scientific-label",
+            "color": "#FFF4E5",
+            "animation": "masked-rise"
+          }
+        ],
+        "beats": [
+          {
+            "id": "spin-4",
+            "startFrame": 0,
+            "endFrame": 140,
+            "label": "Cho thấy hệ quả trực tiếp khi không khí và nước gặp đất liền.",
+            "focusObjectId": "coast-wave"
+          }
+        ],
+        "motionEvents": [
+          {
+            "type": "scientific-interaction",
+            "frame": 106,
+            "sfxAssetId": "cosmic-whoosh",
+            "intensity": 0.18
+          }
+        ]
+      }
+    },
+    {
+      "id": "s05_orbit",
+      "narrativePurpose": "Đổi góc nhìn từ bề mặt sang quỹ đạo để giải thích việc đổi ngày đêm.",
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "orbit",
+      "expression": "focused",
+      "camera": "static",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "role": "narrator",
+      "voiceId": "narrator-vi-explainer",
+      "dialogueText": "Qua cú sốc ban đầu, còn một thay đổi chậm hơn. Giả sử Trái Đất vẫn đi quanh Mặt Trời, một năm vẫn dài như cũ.",
+      "editing": {
+        "trimVoSilence": true,
+        "leadInMs": 30,
+        "tailOutMs": 75
+      },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed"
+      },
+      "motionScene": {
+        "sceneGroupId": "s05_orbit",
+        "compositionFamily": "journey-follow-path",
+        "colorMood": "light",
+        "claimIds": [
+          "CL-01",
+          "CL-05"
+        ],
+        "notToScaleLabel": "Sơ đồ không theo tỉ lệ thật",
+        "objects": [
+          {
+            "id": "earth-path",
+            "kind": "orbit-ring",
+            "layerId": "world",
+            "position": {
+              "x": 499,
+              "y": 794
+            },
+            "baseRadius": 330,
+            "color": "#6A9AB5",
+            "tracks": {
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 1.52832674571805,
+                  "easing": "linear"
+                }
+              ]
+            }
+          },
+          {
+            "id": "sun-core",
+            "kind": "sun",
+            "layerId": "world",
+            "position": {
+              "x": 499,
+              "y": 794
+            },
+            "baseRadius": 137,
+            "color": "#FF8C42"
+          },
+          {
+            "id": "earth-orbit",
+            "kind": "earth",
+            "layerId": "world",
+            "position": {
+              "x": 829,
+              "y": 794
+            },
+            "baseRadius": 86,
+            "isHero": true,
+            "orbit": {
+              "center": {
+                "x": 499,
+                "y": 794
+              },
+              "radiusX": 330,
+              "radiusY": 232,
+              "startDeg": 22,
+              "angularSpeedDegPerSec": 36,
+              "trailLength": 12
+            }
+          },
+          {
+            "id": "orbit-flag",
+            "kind": "surface-marker",
+            "layerId": "world",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 92,
+            "parentId": "earth-orbit",
+            "metadata": {
+              "angleOffsetDeg": 180,
+              "markerColor": "#FFE37E"
+            }
+          }
+        ],
+        "cameraTrack": [
+          {
+            "frame": 0,
+            "x": 540,
+            "y": 960,
+            "zoom": 1
+          },
+          {
+            "frame": 55,
+            "x": 540,
+            "y": 940,
+            "zoom": 0.96,
+            "easing": "ease-out"
+          }
+        ],
+        "textCues": [
+          {
+            "id": "orbit-title",
+            "text": "QUỸ ĐẠO TIẾP TỤC",
+            "x": 502,
+            "y": 377,
+            "fontSize": 58,
+            "startFrame": 12,
+            "endFrame": 107,
+            "role": "title",
+            "color": "#FFD278",
+            "animation": "masked-rise"
+          },
+          {
+            "id": "orbit-year",
+            "text": "MỘT VÒNG = MỘT NĂM",
+            "x": 502,
+            "y": 377,
+            "fontSize": 43,
+            "startFrame": 110,
+            "endFrame": 192,
+            "role": "educational-callout",
+            "color": "#FFD278",
+            "animation": "masked-rise",
+            "claimIds": [
+              "CL-05"
+            ]
+          }
+        ],
+        "beats": [
+          {
+            "id": "spin-5",
+            "startFrame": 0,
+            "endFrame": 140,
+            "label": "Đổi góc nhìn từ bề mặt sang quỹ đạo để giải thích việc đổi ngày đêm.",
+            "focusObjectId": "earth-orbit"
+          }
+        ],
+        "motionEvents": [
+          {
+            "type": "object-reveal",
+            "frame": 37,
+            "sfxAssetId": "cosmic-orbit-chime",
+            "intensity": 0.19
+          }
+        ]
+      }
+    },
+    {
+      "id": "s06_light",
+      "narrativePurpose": "Theo chân cùng một điểm xích đạo khi hướng ánh sáng đổi.",
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "orbit",
+      "expression": "focused",
+      "camera": "static",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "role": "narrator",
+      "voiceId": "narrator-vi-explainer",
+      "dialogueText": "Hãy nhìn lá cờ ở xích đạo. Ở một phía quỹ đạo, nó hướng về Mặt Trời. Sang phía đối diện, lá cờ quay lưng với ánh sáng.",
+      "editing": {
+        "trimVoSilence": true,
+        "leadInMs": 30,
+        "tailOutMs": 75
+      },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed"
+      },
+      "motionScene": {
+        "sceneGroupId": "s06_light",
+        "compositionFamily": "split-screen-comparison",
+        "colorMood": "light",
+        "claimIds": [
+          "CL-05",
+          "CL-06"
+        ],
+        "notToScaleLabel": "Sơ đồ không theo tỉ lệ thật",
+        "objects": [
+          {
+            "id": "light-panel",
+            "kind": "split-panel",
+            "layerId": "world",
+            "position": {
+              "x": 505,
+              "y": 817
+            },
+            "baseRadius": 331,
+            "metadata": {
+              "orientation": "vertical"
+            },
+            "color": "#278196",
+            "secondaryColor": "#514D9B",
+            "accentColor": "#8ACDE9"
+          },
+          {
+            "id": "day-ray-one",
+            "kind": "photon-stream",
+            "layerId": "world",
+            "position": {
+              "x": 132,
+              "y": 638
+            },
+            "baseRadius": 112,
+            "targetObjectId": "earth-lit",
+            "color": "#FFD278"
+          },
+          {
+            "id": "day-ray-two",
+            "kind": "photon-stream",
+            "layerId": "world",
+            "position": {
+              "x": 132,
+              "y": 664
+            },
+            "baseRadius": 112,
+            "targetObjectId": "earth-lit",
+            "color": "#FFD278"
+          },
+          {
+            "id": "night-ray-one",
+            "kind": "photon-stream",
+            "layerId": "world",
+            "position": {
+              "x": 873,
+              "y": 1027
+            },
+            "baseRadius": 112,
+            "targetObjectId": "earth-dark",
+            "color": "#FFD278"
+          },
+          {
+            "id": "night-ray-two",
+            "kind": "photon-stream",
+            "layerId": "world",
+            "position": {
+              "x": 873,
+              "y": 1054
+            },
+            "baseRadius": 112,
+            "targetObjectId": "earth-dark",
+            "color": "#FFD278"
+          },
+          {
+            "id": "earth-lit",
+            "kind": "earth",
+            "layerId": "world",
+            "position": {
+              "x": 528,
+              "y": 638
+            },
+            "baseRadius": 130,
+            "isHero": true
+          },
+          {
+            "id": "day-flag",
+            "kind": "surface-marker",
+            "layerId": "world",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 104,
+            "parentId": "earth-lit",
+            "metadata": {
+              "angleOffsetDeg": 180,
+              "markerColor": "#FFE37E"
+            }
+          },
+          {
+            "id": "earth-dark",
+            "kind": "earth",
+            "layerId": "world",
+            "position": {
+              "x": 528,
+              "y": 1024
+            },
+            "baseRadius": 130,
+            "isHero": true,
+            "rotationDeg": 180
+          },
+          {
+            "id": "night-flag",
+            "kind": "surface-marker",
+            "layerId": "world",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 104,
+            "parentId": "earth-dark",
+            "metadata": {
+              "angleOffsetDeg": 0,
+              "markerColor": "#FFE37E"
+            }
+          }
+        ],
+        "cameraTrack": [
+          {
+            "frame": 0,
+            "x": 540,
+            "y": 960,
+            "zoom": 1
+          }
+        ],
+        "textCues": [
+          {
+            "id": "day-label",
+            "text": "CỜ Ở PHÍA SÁNG",
+            "x": 501,
+            "y": 496,
+            "fontSize": 42,
+            "startFrame": 6,
+            "endFrame": 195,
+            "role": "scientific-label",
+            "color": "#FFD278",
+            "animation": "masked-rise"
+          },
+          {
+            "id": "night-label",
+            "text": "CỜ Ở PHÍA TỐI",
+            "x": 501,
+            "y": 884,
+            "fontSize": 42,
+            "startFrame": 73,
+            "endFrame": 202,
+            "role": "scientific-label",
+            "color": "#9FEFFF",
+            "animation": "masked-rise"
+          }
+        ],
+        "beats": [
+          {
+            "id": "spin-6",
+            "startFrame": 0,
+            "endFrame": 140,
+            "label": "Theo chân cùng một điểm xích đạo khi hướng ánh sáng đổi.",
+            "focusObjectId": "earth-lit"
+          }
+        ],
+        "motionEvents": []
+      }
+    },
+    {
+      "id": "s07_payoff",
+      "narrativePurpose": "Trả lời câu hỏi bằng khoảng cách giữa hai lần bình minh.",
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "orbit",
+      "expression": "focused",
+      "camera": "static",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "role": "narrator",
+      "voiceId": "narrator-vi-explainer",
+      "dialogueText": "Ở xích đạo, bạn có thể trải qua gần nửa năm sáng rồi gần nửa năm tối. Muốn thấy Mặt Trời mọc lần nữa, phải đợi gần trọn một năm.",
+      "editing": {
+        "trimVoSilence": true,
+        "leadInMs": 30,
+        "tailOutMs": 160
+      },
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed"
+      },
+      "motionScene": {
+        "sceneGroupId": "s07_payoff",
+        "compositionFamily": "fullscreen-science-viz",
+        "colorMood": "discovery",
+        "claimIds": [
+          "CL-05",
+          "CL-06"
+        ],
+        "notToScaleLabel": "Sơ đồ không theo tỉ lệ thật",
+        "objects": [
+          {
+            "id": "earth-path",
+            "kind": "orbit-ring",
+            "layerId": "world",
+            "position": {
+              "x": 510,
+              "y": 788
+            },
+            "baseRadius": 289,
+            "color": "#6A9AB5",
+            "tracks": {
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 1.7301038062283738,
+                  "easing": "linear"
+                }
+              ]
+            }
+          },
+          {
+            "id": "sun-core",
+            "kind": "sun",
+            "layerId": "world",
+            "position": {
+              "x": 510,
+              "y": 788
+            },
+            "baseRadius": 121,
+            "color": "#FF8C42"
+          },
+          {
+            "id": "year-ray",
+            "kind": "photon-stream",
+            "layerId": "world",
+            "position": {
+              "x": 510,
+              "y": 788
+            },
+            "baseRadius": 112,
+            "targetObjectId": "earth-year",
+            "color": "#FFD278"
+          },
+          {
+            "id": "earth-year",
+            "kind": "earth",
+            "layerId": "world",
+            "position": {
+              "x": 510,
+              "y": 558
+            },
+            "baseRadius": 78,
+            "isHero": true,
+            "orbit": {
+              "center": {
+                "x": 510,
+                "y": 788
+              },
+              "radiusX": 289,
+              "radiusY": 230,
+              "startDeg": -90,
+              "angularSpeedDegPerSec": 46.35,
+              "trailLength": 15
+            }
+          },
+          {
+            "id": "year-flag",
+            "kind": "surface-marker",
+            "layerId": "world",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 92,
+            "parentId": "earth-year",
+            "metadata": {
+              "angleOffsetDeg": 180,
+              "markerColor": "#FFE37E"
+            }
+          },
+          {
+            "id": "sunrise-cycle",
+            "kind": "distance-track",
+            "layerId": "world",
+            "position": {
+              "x": 511,
+              "y": 1182
+            },
+            "baseRadius": 151,
+            "color": "#7ED3F0",
+            "accentColor": "#FFD278",
+            "metadata": {
+              "lengthPx": 555
+            },
+            "tracks": {
+              "emitProgress": [
+                {
+                  "frame": 0,
+                  "value": 0,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 233,
+                  "value": 1,
+                  "easing": "linear"
+                }
+              ]
+            }
+          }
+        ],
+        "cameraTrack": [
+          {
+            "frame": 0,
+            "x": 540,
+            "y": 960,
+            "zoom": 1
+          }
+        ],
+        "textCues": [
+          {
+            "id": "year-title",
+            "text": "MỘT NĂM GIỮA HAI BÌNH MINH",
+            "x": 505,
+            "y": 344,
+            "fontSize": 46,
+            "startFrame": 8,
+            "endFrame": 237,
+            "role": "title",
+            "color": "#FFD278",
+            "animation": "masked-rise",
+            "claimIds": [
+              "CL-06"
+            ]
+          },
+          {
+            "id": "sunrise-one",
+            "text": "BÌNH MINH",
+            "x": 236,
+            "y": 1272,
+            "fontSize": 30,
+            "startFrame": 13,
+            "endFrame": 237,
+            "role": "scientific-label",
+            "color": "#9FEFFF",
+            "animation": "masked-rise"
+          },
+          {
+            "id": "sunrise-two",
+            "text": "BÌNH MINH",
+            "x": 788,
+            "y": 1272,
+            "fontSize": 30,
+            "startFrame": 116,
+            "endFrame": 237,
+            "role": "scientific-label",
+            "color": "#FFD278",
+            "animation": "masked-rise"
+          }
+        ],
+        "beats": [
+          {
+            "id": "spin-7",
+            "startFrame": 0,
+            "endFrame": 140,
+            "label": "Trả lời câu hỏi bằng khoảng cách giữa hai lần bình minh.",
+            "focusObjectId": "earth-year"
+          }
+        ],
+        "motionEvents": [
+          {
+            "type": "measurement-reveal",
+            "frame": 152,
+            "sfxAssetId": "cosmic-orbit-chime",
+            "intensity": 0.17
+          }
+        ]
+      }
+    }
+  ],
+  "motionTimeline": {
+    "runtimeVersion": "cosmic-motion-1.2.0",
+    "theme": {
+      "backgroundTop": "#07142A",
+      "backgroundBottom": "#0C2441",
+      "nebulaTint": "#1A4D71",
+      "ink": "#FFF4E5",
+      "accent": "#FFD278",
+      "primary": "#63DDFF",
+      "muted": "#ABC8DC"
+    },
+    "visualExplanationPlan": {
+      "schemaVersion": "1.0",
+      "briefId": "cosmic-earth-stop-spin",
+      "centralQuestion": "Nếu Trái Đất đột ngột ngừng quay?",
+      "beats": [
+        {
+          "beatId": "spin-1",
+          "shotId": "s01_hook",
+          "narration": "Nếu Trái Đất đột ngột ngừng quay?",
+          "scientificClaim": "Giả sử phần rắn của Trái Đất bị hãm tự quay tức thời và quỹ đạo quanh Mặt Trời tiếp diễn.",
+          "viewerQuestion": "Điều gì xảy ra ngay sau cú dừng?",
+          "visualEvidence": "Dấu trên địa cầu đang chạy quanh tâm rồi khựng lại trước phản ứng của TomHưng.",
+          "subject": "earth-hook",
+          "subjectAction": "Dấu trên mặt đất quét ngang khung rồi khựng đột ngột.",
+          "hostAction": "TomHưng giật lùi khi địa cầu khựng.",
+          "hostPresence": "secondary",
+          "cameraIntent": "Tập trung vào điểm đánh dấu trên địa cầu và phản ứng ở góc dưới.",
+          "compositionFamily": "character-led-opening",
+          "transitionMotivation": "Giữ điểm đánh dấu từ câu hỏi sang vị trí xích đạo.",
+          "expectedViewerTakeaway": "Giả sử phần rắn của Trái Đất bị hãm tự quay tức thời và quỹ đạo quanh Mặt Trời tiếp diễn.",
+          "sourceReference": "CL-01 · SRC-NASA-EARTH, SRC-NASA-INERTIA, SRC-ASTRO",
+          "requiredVisualKinds": [
+            "earth",
+            "surface-marker"
+          ]
+        },
+        {
+          "beatId": "spin-2",
+          "shotId": "s02_equator",
+          "narration": "Ngay lúc này, nếu đứng ở xích đạo, bạn đang quay cùng mặt đất về phía đông với tốc độ gần một nghìn sáu trăm bảy mươi ki-lô-mét một giờ.",
+          "scientificClaim": "Tốc độ do tự quay ở xích đạo khoảng 1.670 km/h về phía đông.",
+          "viewerQuestion": "Xích đạo đang chuyển động nhanh đến đâu?",
+          "visualEvidence": "Dấu xích đạo chạy theo địa cầu và mũi tên tiếp tuyến chỉ hướng tức thời ở mặt đất.",
+          "subject": "earth-speed",
+          "subjectAction": "Điểm xích đạo di chuyển quanh tâm trong góc nhìn dọc trục.",
+          "hostAction": "TomHưng rời khung để sơ đồ chiếm toàn bộ trường nhìn.",
+          "hostPresence": "offscreen",
+          "cameraIntent": "Nhìn theo trục quay để thấy hướng tức thời dọc theo tiếp tuyến.",
+          "compositionFamily": "top-down-diagram",
+          "transitionMotivation": "Cắt từ dấu xích đạo sang chính lớp đất, khí và nước lúc bị hãm.",
+          "expectedViewerTakeaway": "Tốc độ do tự quay ở xích đạo khoảng 1.670 km/h về phía đông.",
+          "sourceReference": "CL-02 · SRC-NASA-EARTH, SRC-ASTRO",
+          "requiredVisualKinds": [
+            "earth",
+            "surface-marker",
+            "tangent-arrow"
+          ]
+        },
+        {
+          "beatId": "spin-3",
+          "shotId": "s03_inertia",
+          "narration": "Tưởng tượng mặt đất bị hãm ngay lập tức. Không khí và nước biển vẫn lao về phía đông, giống như bạn chúi người khi xe phanh gấp.",
+          "scientificClaim": "Giả sử phần rắn của Trái Đất bị hãm tự quay tức thời và quỹ đạo quanh Mặt Trời tiếp diễn. Ngay sau cú hãm, không khí và nước tiếp tục chuyển động về phía đông so với phần rắn vừa dừng.",
+          "viewerQuestion": "Cái gì tiếp tục chuyển động khi mặt đất dừng?",
+          "visualEvidence": "Dấu mặt đất khựng, còn hai dải khí và nước cùng mũi tên tiếp tục chạy qua nó.",
+          "subject": "earth-brake",
+          "subjectAction": "Địa cầu ngừng quay; hai lớp khí và nước tiếp tục trượt theo hướng cũ.",
+          "hostAction": "TomHưng rời khung để sơ đồ chiếm toàn bộ trường nhìn.",
+          "hostPresence": "offscreen",
+          "cameraIntent": "Phóng gần mép địa cầu để so lá cờ với dải chuyển động phía trên.",
+          "compositionFamily": "cause-effect-transformation",
+          "transitionMotivation": "Nối hướng lao sang mặt cắt bờ biển.",
+          "expectedViewerTakeaway": "Ngay sau cú hãm, không khí và nước tiếp tục chuyển động về phía đông so với phần rắn vừa dừng.",
+          "sourceReference": "CL-01, CL-03 · SRC-NASA-EARTH, SRC-NASA-INERTIA, SRC-ASTRO",
+          "requiredVisualKinds": [
+            "earth",
+            "surface-marker",
+            "tangent-arrow",
+            "particle-field",
+            "custom-shape"
+          ]
+        },
+        {
+          "beatId": "spin-4",
+          "shotId": "s04_coast",
+          "narration": "Luồng khí quét qua mặt đất thành gió dữ. Ngoài khơi, nước tiếp tục dồn về phía trước và có thể tràn sâu vào đất liền khi gặp bờ.",
+          "scientificClaim": "Sự chênh lệch vận tốc có thể gây gió dữ và nước biển tràn lên đất liền.",
+          "viewerQuestion": "Quán tính sẽ gây ra chuyện gì gần bờ biển?",
+          "visualEvidence": "Mặt cắt biển giữ đường bờ cố định, trong lúc dải khí và nước chạy từ trái qua phải rồi nước chồm lên bờ.",
+          "subject": "coast-wave",
+          "subjectAction": "Dải nước trườn từ biển lên mép đất khi các luồng khí chạy ngang phía trên.",
+          "hostAction": "TomHưng rời khung để sơ đồ chiếm toàn bộ trường nhìn.",
+          "hostPresence": "offscreen",
+          "cameraIntent": "Giữ máy ngang mặt cắt để đường bờ làm mốc cho nước dâng.",
+          "compositionFamily": "scientific-cutaway",
+          "transitionMotivation": "Cắt ra không gian để theo dõi biến đổi chậm hơn.",
+          "expectedViewerTakeaway": "Sự chênh lệch vận tốc có thể gây gió dữ và nước biển tràn lên đất liền.",
+          "sourceReference": "CL-04 · SRC-NASA-INERTIA, SRC-ASTRO",
+          "requiredVisualKinds": [
+            "ocean-cutaway",
+            "custom-shape",
+            "tangent-arrow"
+          ]
+        },
+        {
+          "beatId": "spin-5",
+          "shotId": "s05_orbit",
+          "narration": "Qua cú sốc ban đầu, còn một thay đổi chậm hơn. Giả sử Trái Đất vẫn đi quanh Mặt Trời, một năm vẫn dài như cũ.",
+          "scientificClaim": "Giả sử phần rắn của Trái Đất bị hãm tự quay tức thời và quỹ đạo quanh Mặt Trời tiếp diễn. Nếu Trái Đất ngừng tự quay so với các sao và tiếp tục đi quanh Mặt Trời, hướng chiếu sáng đối với một mặt cố định đi hết một chu kỳ trong một vòng quỹ đạo.",
+          "viewerQuestion": "Điều gì xảy ra nếu chuyển động quanh Mặt Trời vẫn tiếp diễn?",
+          "visualEvidence": "Trái Đất đi trên đường quỹ đạo quanh Mặt Trời và lá cờ luôn chỉ cùng một hướng trong khung.",
+          "subject": "earth-orbit",
+          "subjectAction": "Trái Đất chạy theo quỹ đạo, trong khi cờ trên mặt đất theo cùng một hướng trong không gian.",
+          "hostAction": "TomHưng rời khung để sơ đồ chiếm toàn bộ trường nhìn.",
+          "hostPresence": "offscreen",
+          "cameraIntent": "Góc nhìn quỹ đạo bao trọn Mặt Trời, Trái Đất và cờ chỉ phương cố định.",
+          "compositionFamily": "journey-follow-path",
+          "transitionMotivation": "Tách hai đầu quỹ đạo để so hướng nắng tới cùng một lá cờ.",
+          "expectedViewerTakeaway": "Nếu Trái Đất ngừng tự quay so với các sao và tiếp tục đi quanh Mặt Trời, hướng chiếu sáng đối với một mặt cố định đi hết một chu kỳ trong một vòng quỹ đạo.",
+          "sourceReference": "CL-01, CL-05 · SRC-NASA-EARTH, SRC-NASA-INERTIA, SRC-ASTRO, SRC-NASA-ORBIT",
+          "requiredVisualKinds": [
+            "earth",
+            "sun",
+            "orbit-ring",
+            "surface-marker"
+          ]
+        },
+        {
+          "beatId": "spin-6",
+          "shotId": "s06_light",
+          "narration": "Hãy nhìn lá cờ ở xích đạo. Ở một phía quỹ đạo, nó hướng về Mặt Trời. Sang phía đối diện, lá cờ quay lưng với ánh sáng.",
+          "scientificClaim": "Nếu Trái Đất ngừng tự quay so với các sao và tiếp tục đi quanh Mặt Trời, hướng chiếu sáng đối với một mặt cố định đi hết một chu kỳ trong một vòng quỹ đạo. Ở xích đạo sẽ có gần nửa năm sáng và gần nửa năm tối, với khoảng một năm từ lần Mặt Trời mọc này đến lần tiếp theo.",
+          "viewerQuestion": "Vì sao một địa điểm vẫn có ngày và đêm?",
+          "visualEvidence": "Hai vị trí trên quỹ đạo cho cờ ở cùng phía của địa cầu, trong khi các tia sáng tới từ hai hướng đối diện.",
+          "subject": "earth-lit",
+          "subjectAction": "Lần lượt đọc hai vị trí đối diện với cùng một lá cờ ở mép trái địa cầu.",
+          "hostAction": "TomHưng rời khung để sơ đồ chiếm toàn bộ trường nhìn.",
+          "hostPresence": "offscreen",
+          "cameraIntent": "Đặt hai khung trên dưới, khóa vị trí cờ ở mép trái để đọc hướng nắng.",
+          "compositionFamily": "split-screen-comparison",
+          "transitionMotivation": "Nối hai trạng thái trở lại cùng một vòng quỹ đạo.",
+          "expectedViewerTakeaway": "Ở xích đạo sẽ có gần nửa năm sáng và gần nửa năm tối, với khoảng một năm từ lần Mặt Trời mọc này đến lần tiếp theo.",
+          "sourceReference": "CL-05, CL-06 · SRC-NASA-EARTH, SRC-NASA-ORBIT",
+          "requiredVisualKinds": [
+            "earth",
+            "surface-marker",
+            "photon-stream",
+            "split-panel"
+          ]
+        },
+        {
+          "beatId": "spin-7",
+          "shotId": "s07_payoff",
+          "narration": "Ở xích đạo, bạn có thể trải qua gần nửa năm sáng rồi gần nửa năm tối. Muốn thấy Mặt Trời mọc lần nữa, phải đợi gần trọn một năm.",
+          "scientificClaim": "Nếu Trái Đất ngừng tự quay so với các sao và tiếp tục đi quanh Mặt Trời, hướng chiếu sáng đối với một mặt cố định đi hết một chu kỳ trong một vòng quỹ đạo. Ở xích đạo sẽ có gần nửa năm sáng và gần nửa năm tối, với khoảng một năm từ lần Mặt Trời mọc này đến lần tiếp theo.",
+          "viewerQuestion": "Bao lâu mới có lại một lần Mặt Trời mọc?",
+          "visualEvidence": "Một dấu cố định đi qua vùng được chiếu rồi vùng khuất sáng và về vạch xuất phát khi hoàn thành vòng quỹ đạo.",
+          "subject": "earth-year",
+          "subjectAction": "Mô hình chạy trọn một vòng và lá cờ trở lại hướng chiếu ban đầu.",
+          "hostAction": "TomHưng rời khung để sơ đồ chiếm toàn bộ trường nhìn.",
+          "hostPresence": "offscreen",
+          "cameraIntent": "Giữ Mặt Trời làm tâm để thấy cờ đi từ rìa sáng, qua tối, rồi trở lại.",
+          "compositionFamily": "fullscreen-science-viz",
+          "transitionMotivation": "Khép bằng cờ về vị trí bình minh và dấu thời gian đến đích.",
+          "expectedViewerTakeaway": "Ở xích đạo sẽ có gần nửa năm sáng và gần nửa năm tối, với khoảng một năm từ lần Mặt Trời mọc này đến lần tiếp theo.",
+          "sourceReference": "CL-05, CL-06 · SRC-NASA-EARTH, SRC-NASA-ORBIT",
+          "requiredVisualKinds": [
+            "earth",
+            "sun",
+            "orbit-ring",
+            "surface-marker",
+            "distance-track"
+          ]
+        }
+      ]
+    },
+    "creativeDirectionPlan": {
+      "schemaVersion": "1.0",
+      "briefId": "cosmic-earth-stop-spin",
+      "archetype": "what-if",
+      "centralQuestion": "Nếu Trái Đất đột ngột ngừng quay?",
+      "hookPromise": "Thấy gì xảy ra trong khoảnh khắc mặt đất dừng, và vì sao lần bình minh sau có thể cách một năm?",
+      "closingTakeaway": "Ở xích đạo, hai lần bình minh liên tiếp cách nhau khoảng một năm nếu Trái Đất dừng tự quay và vẫn tiếp tục đi quanh Mặt Trời.",
+      "beats": [
+        {
+          "beatId": "spin-1",
+          "narrativePurpose": "Mở bằng cú khựng bất ngờ của địa cầu.",
+          "scienceClaimIds": [
+            "CL-01"
+          ],
+          "expectedTakeaway": "Giả sử phần rắn của Trái Đất bị hãm tự quay tức thời và quỹ đạo quanh Mặt Trời tiếp diễn.",
+          "heroObject": "earth-hook",
+          "focalTarget": "earth-hook",
+          "compositionFamily": "character-led-opening",
+          "characterId": "tomhung-host",
+          "characterPosition": {
+            "x": 748,
+            "y": 1112
+          },
+          "facing": "three-quarter-left",
+          "emotion": "surprised",
+          "motion": "surprise",
+          "lookAtTarget": "earth-hook",
+          "objectAction": "Dấu trên mặt đất quét ngang khung rồi khựng đột ngột.",
+          "cameraAction": "Tập trung vào điểm đánh dấu trên địa cầu và phản ứng ở góc dưới.",
+          "transitionIntent": "Giữ điểm đánh dấu từ câu hỏi sang vị trí xích đạo.",
+          "typographyReveal": "NGỪNG QUAY?",
+          "colorAndLighting": "mystery",
+          "narrationAlignment": "Nếu Trái Đất đột ngột ngừng quay?",
+          "expectedVisualPayoff": "Dấu trên địa cầu đang chạy quanh tâm rồi khựng lại trước phản ứng của TomHưng."
+        },
+        {
+          "beatId": "spin-2",
+          "narrativePurpose": "Đưa tốc độ quay về trải nghiệm của người xem.",
+          "scienceClaimIds": [
+            "CL-02"
+          ],
+          "expectedTakeaway": "Tốc độ do tự quay ở xích đạo khoảng 1.670 km/h về phía đông.",
+          "heroObject": "earth-speed",
+          "focalTarget": "earth-speed",
+          "compositionFamily": "top-down-diagram",
+          "objectAction": "Điểm xích đạo di chuyển quanh tâm trong góc nhìn dọc trục.",
+          "cameraAction": "Nhìn theo trục quay để thấy hướng tức thời dọc theo tiếp tuyến.",
+          "transitionIntent": "Cắt từ dấu xích đạo sang chính lớp đất, khí và nước lúc bị hãm.",
+          "typographyReveal": "XÍCH ĐẠO",
+          "colorAndLighting": "discovery",
+          "narrationAlignment": "Ngay lúc này, nếu đứng ở xích đạo, bạn đang quay cùng mặt đất về phía đông với tốc độ gần một nghìn sáu trăm bảy mươi ki-lô-mét một giờ.",
+          "expectedVisualPayoff": "Dấu xích đạo chạy theo địa cầu và mũi tên tiếp tuyến chỉ hướng tức thời ở mặt đất."
+        },
+        {
+          "beatId": "spin-3",
+          "narrativePurpose": "Tách chuyển động của mặt đất khỏi không khí và nước.",
+          "scienceClaimIds": [
+            "CL-01",
+            "CL-03"
+          ],
+          "expectedTakeaway": "Ngay sau cú hãm, không khí và nước tiếp tục chuyển động về phía đông so với phần rắn vừa dừng.",
+          "heroObject": "earth-brake",
+          "focalTarget": "earth-brake",
+          "compositionFamily": "cause-effect-transformation",
+          "objectAction": "Địa cầu ngừng quay; hai lớp khí và nước tiếp tục trượt theo hướng cũ.",
+          "cameraAction": "Phóng gần mép địa cầu để so lá cờ với dải chuyển động phía trên.",
+          "transitionIntent": "Nối hướng lao sang mặt cắt bờ biển.",
+          "typographyReveal": "KHÔNG KHÍ",
+          "colorAndLighting": "danger",
+          "narrationAlignment": "Tưởng tượng mặt đất bị hãm ngay lập tức. Không khí và nước biển vẫn lao về phía đông, giống như bạn chúi người khi xe phanh gấp.",
+          "expectedVisualPayoff": "Dấu mặt đất khựng, còn hai dải khí và nước cùng mũi tên tiếp tục chạy qua nó."
+        },
+        {
+          "beatId": "spin-4",
+          "narrativePurpose": "Cho thấy hệ quả trực tiếp khi không khí và nước gặp đất liền.",
+          "scienceClaimIds": [
+            "CL-04"
+          ],
+          "expectedTakeaway": "Sự chênh lệch vận tốc có thể gây gió dữ và nước biển tràn lên đất liền.",
+          "heroObject": "coast-wave",
+          "focalTarget": "coast-wave",
+          "compositionFamily": "scientific-cutaway",
+          "objectAction": "Dải nước trườn từ biển lên mép đất khi các luồng khí chạy ngang phía trên.",
+          "cameraAction": "Giữ máy ngang mặt cắt để đường bờ làm mốc cho nước dâng.",
+          "transitionIntent": "Cắt ra không gian để theo dõi biến đổi chậm hơn.",
+          "typographyReveal": "GIÓ QUÉT QUA BỜ",
+          "colorAndLighting": "danger",
+          "narrationAlignment": "Luồng khí quét qua mặt đất thành gió dữ. Ngoài khơi, nước tiếp tục dồn về phía trước và có thể tràn sâu vào đất liền khi gặp bờ.",
+          "expectedVisualPayoff": "Mặt cắt biển giữ đường bờ cố định, trong lúc dải khí và nước chạy từ trái qua phải rồi nước chồm lên bờ."
+        },
+        {
+          "beatId": "spin-5",
+          "narrativePurpose": "Đổi góc nhìn từ bề mặt sang quỹ đạo để giải thích việc đổi ngày đêm.",
+          "scienceClaimIds": [
+            "CL-01",
+            "CL-05"
+          ],
+          "expectedTakeaway": "Nếu Trái Đất ngừng tự quay so với các sao và tiếp tục đi quanh Mặt Trời, hướng chiếu sáng đối với một mặt cố định đi hết một chu kỳ trong một vòng quỹ đạo.",
+          "heroObject": "earth-orbit",
+          "focalTarget": "earth-orbit",
+          "compositionFamily": "journey-follow-path",
+          "objectAction": "Trái Đất chạy theo quỹ đạo, trong khi cờ trên mặt đất theo cùng một hướng trong không gian.",
+          "cameraAction": "Góc nhìn quỹ đạo bao trọn Mặt Trời, Trái Đất và cờ chỉ phương cố định.",
+          "transitionIntent": "Tách hai đầu quỹ đạo để so hướng nắng tới cùng một lá cờ.",
+          "typographyReveal": "QUỸ ĐẠO TIẾP TỤC",
+          "colorAndLighting": "light",
+          "narrationAlignment": "Qua cú sốc ban đầu, còn một thay đổi chậm hơn. Giả sử Trái Đất vẫn đi quanh Mặt Trời, một năm vẫn dài như cũ.",
+          "expectedVisualPayoff": "Trái Đất đi trên đường quỹ đạo quanh Mặt Trời và lá cờ luôn chỉ cùng một hướng trong khung."
+        },
+        {
+          "beatId": "spin-6",
+          "narrativePurpose": "Theo chân cùng một điểm xích đạo khi hướng ánh sáng đổi.",
+          "scienceClaimIds": [
+            "CL-05",
+            "CL-06"
+          ],
+          "expectedTakeaway": "Ở xích đạo sẽ có gần nửa năm sáng và gần nửa năm tối, với khoảng một năm từ lần Mặt Trời mọc này đến lần tiếp theo.",
+          "heroObject": "earth-lit",
+          "focalTarget": "earth-lit",
+          "compositionFamily": "split-screen-comparison",
+          "objectAction": "Lần lượt đọc hai vị trí đối diện với cùng một lá cờ ở mép trái địa cầu.",
+          "cameraAction": "Đặt hai khung trên dưới, khóa vị trí cờ ở mép trái để đọc hướng nắng.",
+          "transitionIntent": "Nối hai trạng thái trở lại cùng một vòng quỹ đạo.",
+          "typographyReveal": "CỜ Ở PHÍA SÁNG",
+          "colorAndLighting": "light",
+          "narrationAlignment": "Hãy nhìn lá cờ ở xích đạo. Ở một phía quỹ đạo, nó hướng về Mặt Trời. Sang phía đối diện, lá cờ quay lưng với ánh sáng.",
+          "expectedVisualPayoff": "Hai vị trí trên quỹ đạo cho cờ ở cùng phía của địa cầu, trong khi các tia sáng tới từ hai hướng đối diện."
+        },
+        {
+          "beatId": "spin-7",
+          "narrativePurpose": "Trả lời câu hỏi bằng khoảng cách giữa hai lần bình minh.",
+          "scienceClaimIds": [
+            "CL-05",
+            "CL-06"
+          ],
+          "expectedTakeaway": "Ở xích đạo sẽ có gần nửa năm sáng và gần nửa năm tối, với khoảng một năm từ lần Mặt Trời mọc này đến lần tiếp theo.",
+          "heroObject": "earth-year",
+          "focalTarget": "earth-year",
+          "compositionFamily": "fullscreen-science-viz",
+          "objectAction": "Mô hình chạy trọn một vòng và lá cờ trở lại hướng chiếu ban đầu.",
+          "cameraAction": "Giữ Mặt Trời làm tâm để thấy cờ đi từ rìa sáng, qua tối, rồi trở lại.",
+          "transitionIntent": "Khép bằng cờ về vị trí bình minh và dấu thời gian đến đích.",
+          "typographyReveal": "MỘT NĂM GIỮA HAI BÌNH MINH",
+          "colorAndLighting": "discovery",
+          "narrationAlignment": "Ở xích đạo, bạn có thể trải qua gần nửa năm sáng rồi gần nửa năm tối. Muốn thấy Mặt Trời mọc lần nữa, phải đợi gần trọn một năm.",
+          "expectedVisualPayoff": "Một dấu cố định đi qua vùng được chiếu rồi vùng khuất sáng và về vạch xuất phát khi hoàn thành vòng quỹ đạo."
+        }
+      ]
+    }
+  }
+}

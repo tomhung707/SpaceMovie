@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-earth-stop-spin",
+  "verifiedAt": "2026-12-10",
+  "sources": [
+    {
+      "id": "SRC-NASA-EARTH",
+      "publisher": "NASA NSSDC",
+      "title": "Earth Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Bán kính xích đạo 6.378,137 km. Chu kỳ tự quay theo sao là 23,9345 giờ, chu kỳ quỹ đạo theo sao là 365,256 ngày.",
+        "Quỹ đạo có độ lệch tâm khoảng 0,0167 và độ nghiêng trục khoảng 23,44°."
+      ]
+    },
+    {
+      "id": "SRC-NASA-INERTIA",
+      "publisher": "NASA Glenn Research Center",
+      "title": "Newton’s Laws of Motion",
+      "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/newtons-laws-of-motion/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Một vật giữ vận tốc hiện có cho đến khi chịu hợp lực làm thay đổi chuyển động."
+      ]
+    },
+    {
+      "id": "SRC-NASA-ORBIT",
+      "publisher": "NASA Science",
+      "title": "Facts About Earth",
+      "url": "https://science.nasa.gov/earth/facts/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Trái Đất tự quay đồng thời với việc đi quanh Mặt Trời. Một vòng quỹ đạo mất khoảng 365,25 ngày."
+      ]
+    },
+    {
+      "id": "SRC-ASTRO",
+      "publisher": "Astronomy, Edward Herrick-Gleason",
+      "title": "What happens if Earth stops rotating?",
+      "url": "https://www.astronomy.com/science/what-happens-if-earth-stops-rotating/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Trong giả định mặt đất dừng đột ngột, không khí và nước giữ vận tốc ban đầu tương ứng với vĩ độ.",
+        "Dòng khí tạo gió cực mạnh, còn nước có thể tràn vào vùng ven biển và sâu hơn vào đất liền."
+      ]
+    }
+  ]
+}

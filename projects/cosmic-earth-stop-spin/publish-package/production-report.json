@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-earth-stop-spin",
+  "durationSec": 45.1,
+  "style": "cosmic-motion-v1",
+  "visibilityPolicy": {
+    "showSourceAttribution": false,
+    "showTechnicalAnnotations": false,
+    "showDebugOverlay": false,
+    "showSubtitles": true,
+    "showScientificLabels": true,
+    "showEducationalCallouts": true,
+    "showScaleDisclaimerWhenRequired": true
+  },
+  "sourcesCount": 4,
+  "humanApprovalStatus": "pending",
+  "autoUpload": false,
+  "reviewStatus": "HUMAN_REVIEW_PENDING",
+  "preview": {
+    "width": 540,
+    "height": 960,
+    "fps": 30,
+    "frames": 1353,
+    "durationSec": 45.1,
+    "audioDurationSec": 45.12,
+    "channels": 2,
+    "sha256": "de4d3f09753923730f0ab3fcb9560d3f69dd031c12967145be264aae6b9ceded",
+    "bytes": 6093885,
+    "renderWallMs": 141911
+  },
+  "automatedQaStatus": "PASS_WITH_WARNINGS",
+  "qaWarnings": [
+    "L6-audio",
+    "L10-regression"
+  ],
+  "voice": {
+    "model": "vieneu-v3-turbo",
+    "timingSource": "aligned-vo",
+    "lowConfidenceFallback": true
+  }
+}

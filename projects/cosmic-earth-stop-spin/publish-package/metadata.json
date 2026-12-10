@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-earth-stop-spin",
+  "title": "Nếu Trái Đất đột ngột ngừng quay?",
+  "language": "vi",
+  "format": "youtube-shorts-9x16",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationSec": 45.1,
+  "hashtags": [
+    "#TomHung",
+    "#TraiDat",
+    "#KienThucVuTru",
+    "#Shorts"
+  ],
+  "description": "Nếu mặt đất bỗng dừng quay, vì sao không khí và nước biển vẫn lao về phía đông? TomHưng theo một lá cờ ở xích đạo để xem chuyện gì xảy ra sau cú hãm, và vì sao hai lần bình minh có thể cách nhau gần một năm.\n\nĐây là thí nghiệm tưởng tượng. Mô hình giả định Trái Đất tiếp tục đi quanh Mặt Trời.\n\nNguồn khoa học\n- NASA NSSDC — Earth Fact Sheet · https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html\n- NASA Glenn Research Center — Newton’s Laws of Motion · https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/newtons-laws-of-motion/\n- NASA Science — Facts About Earth · https://science.nasa.gov/earth/facts/\n- Astronomy, Edward Herrick-Gleason — What happens if Earth stops rotating? · https://www.astronomy.com/science/what-happens-if-earth-stops-rotating/\n\n#TomHung #TraiDat #KienThucVuTru #Shorts",
+  "sources": [
+    {
+      "id": "SRC-NASA-EARTH",
+      "publisher": "NASA NSSDC",
+      "title": "Earth Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+    },
+    {
+      "id": "SRC-NASA-INERTIA",
+      "publisher": "NASA Glenn Research Center",
+      "title": "Newton’s Laws of Motion",
+      "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/newtons-laws-of-motion/"
+    },
+    {
+      "id": "SRC-NASA-ORBIT",
+      "publisher": "NASA Science",
+      "title": "Facts About Earth",
+      "url": "https://science.nasa.gov/earth/facts/"
+    },
+    {
+      "id": "SRC-ASTRO",
+      "publisher": "Astronomy, Edward Herrick-Gleason",
+      "title": "What happens if Earth stops rotating?",
+      "url": "https://www.astronomy.com/science/what-happens-if-earth-stops-rotating/"
+    }
+  ],
+  "creditsAndLicenses": {
+    "stylePack": {
+      "id": "cosmic-motion-v1",
+      "license": "ORIGINAL-INTERNAL",
+      "source": "animation-studio-original:phase10b"
+    },
+    "voice": [
+      "narrator-vi-explainer"
+    ],
+    "audioAssets": [
+      {
+        "id": "deep-space-bed",
+        "license": "ORIGINAL-INTERNAL",
+        "origin": "scripts/audio/make_cosmic_assets.py"
+      },
+      {
+        "id": "cosmic-curiosity-bed",
+        "license": "ORIGINAL-INTERNAL",
+        "origin": "scripts/audio/make_cosmic_assets.py"
+      }
+    ]
+  },
+  "files": {
+    "subtitlesSrt": "projects/cosmic-earth-stop-spin/publish-package/subtitles.srt",
+    "descriptionTxt": "projects/cosmic-earth-stop-spin/publish-package/description.txt",
+    "creditsMd": "projects/cosmic-earth-stop-spin/publish-package/credits-and-licenses.md",
+    "sourceCreditsMd": "projects/cosmic-earth-stop-spin/publish-package/source-credits.md",
+    "titlesJson": "projects/cosmic-earth-stop-spin/publish-package/titles.json",
+    "hashtagsTxt": "projects/cosmic-earth-stop-spin/publish-package/hashtags.txt",
+    "productionReportJson": "projects/cosmic-earth-stop-spin/publish-package/production-report.json",
+    "thumbnailWebp": "projects/cosmic-earth-stop-spin/publish-package/thumbnail-9x16.webp",
+    "masterVideo": null
+  },
+  "autoUpload": false,
+  "humanApprovalStatus": "pending",
+  "masterRenderApproved": false
+}
