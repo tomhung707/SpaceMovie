@@ -1,0 +1,133 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-dieu-gi-xay-ra-neu-mat-trang-bien-mat",
+  "claims": [
+    {
+      "id": "CL-01",
+      "statement": "Hình ảnh biến mất đến sau sự kiện khoảng 1,3 giây. Giá trị tính từ 384.400 km chia cho 299.792,458 km/s.",
+      "category": "scientific-fact",
+      "sourceIds": [
+        "SRC-NASA-MOON",
+        "SRC-NASA-PHASES",
+        "SRC-NIST-LIGHT"
+      ],
+      "sourceUrls": [
+        "https://science.nasa.gov/moon/facts/",
+        "https://science.nasa.gov/moon/moon-phases/",
+        "https://www.nist.gov/si-redefinition/meet-constants"
+      ],
+      "applicabilityConditions": "Giả định Mặt Trăng biến mất tức thì, trước đó nhìn thấy được, lấy khoảng cách tâm–tâm trung bình, bỏ qua vị trí cụ thể của người đứng trên Trái Đất.",
+      "confidence": "high",
+      "shotIds": [
+        "s01_hook",
+        "s02_light"
+      ]
+    },
+    {
+      "id": "CL-02",
+      "statement": "Đêm vốn có ánh trăng sẽ tối hơn khi mất ánh Mặt Trời phản xạ từ Mặt Trăng.",
+      "category": "scientific-fact",
+      "sourceIds": [
+        "SRC-NASA-PHASES"
+      ],
+      "sourceUrls": [
+        "https://science.nasa.gov/moon/moon-phases/"
+      ],
+      "applicabilityConditions": "So với đêm có Mặt Trăng ở trên đường chân trời, với các điều kiện chiếu sáng khác như nhau.",
+      "confidence": "high",
+      "shotIds": [
+        "s02_light",
+        "s05_payoff"
+      ]
+    },
+    {
+      "id": "CL-03",
+      "statement": "Chỉ số lực tạo triều xấp xỉ 1 cho Mặt Trăng và 0,5 cho Mặt Trời. Mất Mặt Trăng, Mặt Trời vẫn tạo triều.",
+      "category": "scientific-fact",
+      "sourceIds": [
+        "SRC-NOAA-FORCE",
+        "SRC-NOAA-RHYTHM"
+      ],
+      "sourceUrls": [
+        "https://oceanservice.noaa.gov/education/tutorial_tides/tides02_cause.html",
+        "https://oceanservice.noaa.gov/education/tutorial_tides/tides06_variations.html"
+      ],
+      "applicabilityConditions": "Chuẩn hóa theo thành phần Mặt Trăng ở khoảng cách điển hình. Chỉ số so sánh lực tạo triều, không quy đổi thành phần trăm độ cao triều của một bờ biển.",
+      "confidence": "high",
+      "shotIds": [
+        "s03_tides",
+        "s05_payoff"
+      ]
+    },
+    {
+      "id": "CL-04",
+      "statement": "Mất thành phần Mặt Trăng làm biến đổi nhịp triều thực tế ven bờ.",
+      "category": "scientific-fact",
+      "sourceIds": [
+        "SRC-NOAA-FORCE",
+        "SRC-NOAA-RHYTHM"
+      ],
+      "sourceUrls": [
+        "https://oceanservice.noaa.gov/education/tutorial_tides/tides02_cause.html",
+        "https://oceanservice.noaa.gov/education/tutorial_tides/tides06_variations.html"
+      ],
+      "applicabilityConditions": "Đáp ứng của đại dương diễn ra theo động lực học của hệ. Nhịp và độ cao tại chỗ phụ thuộc vị trí và địa hình.",
+      "confidence": "high",
+      "shotIds": [
+        "s03_tides",
+        "s05_payoff"
+      ]
+    },
+    {
+      "id": "CL-05",
+      "statement": "Độ nghiêng trục có thể biến thiên nhiều hơn trong dài hạn ở các mô phỏng Trái Đất thiếu Mặt Trăng và làm thay đổi các mùa.",
+      "category": "scientific-fact",
+      "sourceIds": [
+        "SRC-NASA-AXIS",
+        "SRC-NASA-EARTH"
+      ],
+      "sourceUrls": [
+        "https://ntrs.nasa.gov/citations/20140011208",
+        "https://science.nasa.gov/earth/facts/"
+      ],
+      "applicabilityConditions": "Mức biến thiên phụ thuộc điều kiện đầu và động lực quỹ đạo. Cảnh tua nhanh là minh họa định tính, không phải một quỹ đạo dự báo.",
+      "confidence": "medium",
+      "shotIds": [
+        "s04_axis",
+        "s05_payoff"
+      ]
+    },
+    {
+      "id": "CL-06",
+      "statement": "Trái Đất tiếp tục quay và được Mặt Trời chiếu sáng ngay sau sự kiện, nên ngày đêm vẫn tiếp diễn.",
+      "category": "scientific-fact",
+      "sourceIds": [
+        "SRC-NASA-EARTH"
+      ],
+      "sourceUrls": [
+        "https://science.nasa.gov/earth/facts/"
+      ],
+      "applicabilityConditions": "Giả định sự biến mất không truyền xung làm đảo lộn chuyển động Trái Đất. Bình minh vẫn tuân theo vị trí và mùa như hiện nay trong ngắn hạn.",
+      "confidence": "high",
+      "shotIds": [
+        "s05_payoff"
+      ]
+    },
+    {
+      "id": "CL-07",
+      "statement": "Khi Mặt Trăng, Trái Đất và Mặt Trời gần thẳng hàng, hai thành phần tạo triều tăng cường lẫn nhau. Thiếu Mặt Trăng làm mất chu kỳ triều cường và triều kém theo pha trăng.",
+      "category": "scientific-fact",
+      "sourceIds": [
+        "SRC-NOAA-RHYTHM"
+      ],
+      "sourceUrls": [
+        "https://oceanservice.noaa.gov/education/tutorial_tides/tides06_variations.html"
+      ],
+      "applicabilityConditions": "Triều cường theo hình học giao hội khác với mực nước cao do gió, bão hoặc những yếu tố địa phương.",
+      "confidence": "high",
+      "shotIds": [
+        "s04_tide_cycle"
+      ]
+    }
+  ]
+}

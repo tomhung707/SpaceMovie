@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0",
+  "briefId": "cosmic-dieu-gi-xay-ra-neu-mat-trang-bien-mat",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Vì sao ta vẫn thấy Mặt Trăng trong chốc lát?",
+      "expectedAnswer": "Ánh trăng là ánh nắng phản xạ và có độ trễ khoảng 1,3 giây.",
+      "requiredChannels": [
+        "narration",
+        "visual"
+      ],
+      "evidenceShotId": "s02_light",
+      "humanCheckStatus": "pending"
+    },
+    {
+      "id": "q2",
+      "question": "Thủy triều có biến mất cùng Mặt Trăng không?",
+      "expectedAnswer": "Biển vẫn có thủy triều do Mặt Trời, với nhịp thay đổi theo nơi.",
+      "requiredChannels": [
+        "narration",
+        "visual"
+      ],
+      "evidenceShotId": "s03_tides",
+      "humanCheckStatus": "pending"
+    },
+    {
+      "id": "q3",
+      "question": "Trái Đất có lập tức đổi trục không?",
+      "expectedAnswer": "Thay đổi độ nghiêng là hệ quả lâu dài có thể ảnh hưởng các mùa.",
+      "requiredChannels": [
+        "narration",
+        "visual"
+      ],
+      "evidenceShotId": "s04_axis",
+      "humanCheckStatus": "pending"
+    },
+    {
+      "id": "q4",
+      "question": "Điều gì vẫn tiếp diễn vào sáng hôm sau?",
+      "expectedAnswer": "Ngày đêm vẫn tiếp diễn. Ánh trăng, thủy triều và độ ổn định trục chịu ảnh hưởng.",
+      "requiredChannels": [
+        "narration",
+        "visual"
+      ],
+      "evidenceShotId": "s05_payoff",
+      "humanCheckStatus": "pending"
+    },
+    {
+      "id": "q5",
+      "question": "Vì sao biến mất Mặt Trăng lại làm biển đổi nhịp?",
+      "expectedAnswer": "Thành phần triều do Mặt Trời vẫn còn, còn chu kỳ triều cường và triều kém theo pha trăng mất đi.",
+      "requiredChannels": [
+        "narration",
+        "visual"
+      ],
+      "evidenceShotId": "s04_tide_cycle",
+      "humanCheckStatus": "pending"
+    }
+  ]
+}

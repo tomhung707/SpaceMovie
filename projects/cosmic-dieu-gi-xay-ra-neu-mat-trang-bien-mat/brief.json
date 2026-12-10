@@ -1,0 +1,1410 @@
+{
+    "schemaVersion":  "2.0",
+    "id":  "cosmic-dieu-gi-xay-ra-neu-mat-trang-bien-mat",
+    "title":  "Điều gì xảy ra nếu Mặt Trăng biến mất?",
+    "width":  1080,
+    "height":  1920,
+    "fps":  30,
+    "seed":  3844,
+    "style":  "cosmic-motion-v1",
+    "timingSource":  "aligned-vo",
+    "caption":  {
+                    "fontFamily":  "Segoe UI, Arial, sans-serif",
+                    "fontSize":  54,
+                    "color":  "#FFF6E8",
+                    "highlight":  "#FFD42A",
+                    "outline":  "#061821",
+                    "outlineWidth":  8,
+                    "lineSpacing":  1.24,
+                    "maxLines":  2,
+                    "safeZone":  "mobile-9x16"
+                },
+    "captionMode":  "karaoke",
+    "showProgressBar":  true,
+    "showTitleBanner":  false,
+    "visibilityPolicy":  {
+                             "showSourceAttribution":  false,
+                             "showTechnicalAnnotations":  false,
+                             "showDebugOverlay":  false,
+                             "showSubtitles":  true,
+                             "showScientificLabels":  true,
+                             "showEducationalCallouts":  true,
+                             "showScaleDisclaimerWhenRequired":  false
+                         },
+    "shots":  [
+                  {
+                      "id":  "s01_hook",
+                      "chapterId":  "ch01_hook",
+                      "narrativePurpose":  "Tín hiệu ánh sáng từ Mặt Trăng mất thời gian để tới người quan sát.",
+                      "padStartFrames":  0,
+                      "padEndFrames":  0,
+                      "background":  "deep-space",
+                      "character":  "tomhung-cosmic-v1",
+                      "motion":  "pulse-callout",
+                      "expression":  "surprised",
+                      "audioCues":  {
+                                        "ambience":  "deep-space-bed",
+                                        "scoreMood":  "cosmic-curiosity-bed",
+                                        "cinematicSfx":  [
+                                                             {
+                                                                 "id":  "cosmic-whoosh",
+                                                                 "frame":  37,
+                                                                 "volume":  0.027
+                                                             }
+                                                         ]
+                                    },
+                      "camera":  "push",
+                      "transitionIn":  {
+                                           "type":  "cut",
+                                           "overlapFrames":  0
+                                       },
+                      "dialogueText":  "Mặt Trăng biến mất. Bạn vẫn thấy nó thêm một nhịp!",
+                      "voiceId":  "narrator-vi-explainer",
+                      "role":  "narrator",
+                      "editing":  {
+                                      "leadInMs":  55,
+                                      "tailOutMs":  110,
+                                      "trimVoSilence":  true,
+                                      "cameraMotif":  "reaction"
+                                  },
+                      "caption":  [
+
+                                  ],
+                      "events":  [
+
+                                 ],
+                      "motionScene":  {
+                                          "sceneGroupId":  "g01_night",
+                                          "recipeId":  "hypothetical-scenario",
+                                          "cameraDirector":  {
+                                                                 "preset":  "macro-reveal",
+                                                                 "intent":  "emphasize",
+                                                                 "targetObjectId":  "night-moon",
+                                                                 "fromZoom":  0.99,
+                                                                 "toZoom":  1.07,
+                                                                 "easing":  "smoothstep"
+                                                             },
+                                          "objects":  [
+                                                          {
+                                                              "id":  "night-earth",
+                                                              "kind":  "earth",
+                                                              "layerId":  "world",
+                                                              "baseRadius":  399,
+                                                              "motionLayers":  [
+                                                                                   {
+                                                                                       "presetId":  "earth-axial-spin",
+                                                                                       "amplitude":  0.76
+                                                                                   },
+                                                                                   {
+                                                                                       "presetId":  "cloud-band-drift",
+                                                                                       "amplitude":  0.72
+                                                                                   }
+                                                                               ],
+                                                              "isHero":  false,
+                                                              "metadata":  {
+
+                                                                           },
+                                                              "position":  {
+                                                                               "x":  604,
+                                                                               "y":  1178
+                                                                           }
+                                                          },
+                                                          {
+                                                              "id":  "night-moon",
+                                                              "kind":  "moon",
+                                                              "layerId":  "world",
+                                                              "baseRadius":  322,
+                                                              "motionLayers":  [
+                                                                                   {
+                                                                                       "presetId":  "moon-libration-wobble",
+                                                                                       "amplitude":  0.48
+                                                                                   },
+                                                                                   {
+                                                                                       "presetId":  "gentle-float",
+                                                                                       "amplitude":  0.36
+                                                                                   }
+                                                                               ],
+                                                              "isHero":  true,
+                                                              "metadata":  {
+
+                                                                           },
+                                                              "position":  {
+                                                                               "x":  574,
+                                                                               "y":  713
+                                                                           },
+                                                              "tracks":  {
+                                                                             "opacity":  [
+                                                                                             {
+                                                                                                 "frame":  0,
+                                                                                                 "value":  1
+                                                                                             },
+                                                                                             {
+                                                                                                 "frame":  36,
+                                                                                                 "value":  1
+                                                                                             },
+                                                                                             {
+                                                                                                 "frame":  43,
+                                                                                                 "value":  0
+                                                                                             }
+                                                                                         ]
+                                                                         }
+                                                          },
+                                                          {
+                                                              "id":  "tomhung-host",
+                                                              "kind":  "tomhung-cosmic-v1",
+                                                              "layerId":  "world",
+                                                              "baseRadius":  120,
+                                                              "motionLayers":  [
+                                                                                   {
+                                                                                       "presetId":  "breathe-scale",
+                                                                                       "amplitude":  0.55
+                                                                                   }
+                                                                               ],
+                                                              "position":  {
+                                                                               "x":  256,
+                                                                               "y":  1026
+                                                                           },
+                                                              "tomhungStates":  [
+                                                                                    {
+                                                                                        "frame":  0,
+                                                                                        "motion":  "surprise",
+                                                                                        "emotion":  "surprised",
+                                                                                        "facing":  "three-quarter-right",
+                                                                                        "safeMarginPx":  96,
+                                                                                        "fxKind":  "shock"
+                                                                                    }
+                                                                                ]
+                                                          }
+                                                      ],
+                                          "textCues":  [
+                                                           {
+                                                               "id":  "hook",
+                                                               "text":  "TRĂNG BIẾN MẤT?",
+                                                               "space":  "screen",
+                                                               "role":  "title",
+                                                               "x":  475,
+                                                               "y":  315,
+                                                               "fontSize":  64,
+                                                               "color":  "#FFF6E8",
+                                                               "align":  "middle",
+                                                               "startFrame":  0,
+                                                               "endFrame":  115
+                                                           }
+                                                       ],
+                                          "theme":  {
+                                                        "backgroundTop":  "#050A13",
+                                                        "backgroundBottom":  "#12283A",
+                                                        "edgeShadeOpacity":  0.85,
+                                                        "nebulaOpacity":  0.22
+                                                    },
+                                          "compositionFamily":  "character-led-opening",
+                                          "colorMood":  "mystery",
+                                          "claimIds":  [
+                                                           "CL-01"
+                                                       ]
+                                      }
+                  },
+                  {
+                      "id":  "s02_light",
+                      "chapterId":  "ch02_consequences",
+                      "narrativePurpose":  "Ánh trăng là ánh sáng Mặt Trời phản xạ. Thời gian truyền một chiều ở khoảng cách trung bình xấp xỉ 1,3 giây.",
+                      "padStartFrames":  0,
+                      "padEndFrames":  0,
+                      "background":  "deep-space",
+                      "motion":  "orbit",
+                      "expression":  "focused",
+                      "audioCues":  {
+                                        "ambience":  "deep-space-bed",
+                                        "scoreMood":  "cosmic-curiosity-bed",
+                                        "cinematicSfx":  [
+                                                             {
+                                                                 "id":  "cosmic-scale-ping",
+                                                                 "frame":  12,
+                                                                 "volume":  0.026
+                                                             }
+                                                         ]
+                                    },
+                      "camera":  "tracking",
+                      "transitionIn":  {
+                                           "type":  "cut",
+                                           "overlapFrames":  0
+                                       },
+                      "dialogueText":  "Ánh trăng là ánh nắng phản chiếu. Tia sáng cuối cùng mất khoảng một phẩy ba giây để tới Trái Đất. Rồi những đêm vốn có trăng sẽ tối hơn.",
+                      "voiceId":  "narrator-vi-explainer",
+                      "role":  "narrator",
+                      "editing":  {
+                                      "leadInMs":  75,
+                                      "tailOutMs":  110,
+                                      "trimVoSilence":  true,
+                                      "cameraMotif":  "clue-insert"
+                                  },
+                      "caption":  [
+
+                                  ],
+                      "events":  [
+
+                                 ],
+                      "motionScene":  {
+                                          "sceneGroupId":  "g02_light",
+                                          "recipeId":  "light-travel-comparison",
+                                          "cameraDirector":  {
+                                                                 "preset":  "focus-shift",
+                                                                 "intent":  "follow",
+                                                                 "targetObjectId":  "light-earth",
+                                                                 "fromZoom":  1,
+                                                                 "toZoom":  1.045,
+                                                                 "easing":  "smoothstep"
+                                                             },
+                                          "objects":  [
+                                                          {
+                                                              "id":  "ray",
+                                                              "kind":  "photon-stream",
+                                                              "layerId":  "world",
+                                                              "baseRadius":  119,
+                                                              "motionLayers":  [
+                                                                                   {
+                                                                                       "presetId":  "gentle-float",
+                                                                                       "amplitude":  0.16
+                                                                                   }
+                                                                               ],
+                                                              "metadata":  {
+                                                                               "beamStyle":  "ray",
+                                                                               "lengthPx":  219
+                                                                           },
+                                                              "position":  {
+                                                                               "x":  416,
+                                                                               "y":  751
+                                                                           },
+                                                              "rotationDeg":  50,
+                                                              "tracks":  {
+                                                                             "position":  [
+                                                                                              {
+                                                                                                  "frame":  0,
+                                                                                                  "x":  416,
+                                                                                                  "y":  751
+                                                                                              },
+                                                                                              {
+                                                                                                  "frame":  28,
+                                                                                                  "x":  416,
+                                                                                                  "y":  751
+                                                                                              },
+                                                                                              {
+                                                                                                  "frame":  78,
+                                                                                                  "x":  442,
+                                                                                                  "y":  783
+                                                                                              },
+                                                                                              {
+                                                                                                  "frame":  120,
+                                                                                                  "x":  453,
+                                                                                                  "y":  795
+                                                                                              }
+                                                                                          ],
+                                                                             "opacity":  [
+                                                                                             {
+                                                                                                 "frame":  0,
+                                                                                                 "value":  0.9
+                                                                                             },
+                                                                                             {
+                                                                                                 "frame":  108,
+                                                                                                 "value":  0.9
+                                                                                             },
+                                                                                             {
+                                                                                                 "frame":  143,
+                                                                                                 "value":  0
+                                                                                             }
+                                                                                         ],
+                                                                             "scale":  [
+                                                                                           {
+                                                                                               "frame":  0,
+                                                                                               "value":  1
+                                                                                           },
+                                                                                           {
+                                                                                               "frame":  61,
+                                                                                               "value":  1
+                                                                                           },
+                                                                                           {
+                                                                                               "frame":  135,
+                                                                                               "value":  0.67
+                                                                                           }
+                                                                                       ]
+                                                                         }
+                                                          },
+                                                          {
+                                                              "id":  "light-moon",
+                                                              "kind":  "moon",
+                                                              "layerId":  "world",
+                                                              "baseRadius":  129,
+                                                              "motionLayers":  [
+                                                                                   {
+                                                                                       "presetId":  "moon-libration-wobble",
+                                                                                       "amplitude":  0.48
+                                                                                   },
+                                                                                   {
+                                                                                       "presetId":  "gentle-float",
+                                                                                       "amplitude":  0.36
+                                                                                   }
+                                                                               ],
+                                                              "isHero":  false,
+                                                              "position":  {
+                                                                               "x":  240,
+                                                                               "y":  548
+                                                                           },
+                                                              "tracks":  {
+                                                                             "opacity":  [
+                                                                                             {
+                                                                                                 "frame":  0,
+                                                                                                 "value":  1
+                                                                                             },
+                                                                                             {
+                                                                                                 "frame":  26,
+                                                                                                 "value":  1
+                                                                                             },
+                                                                                             {
+                                                                                                 "frame":  34,
+                                                                                                 "value":  0
+                                                                                             }
+                                                                                         ]
+                                                                         }
+                                                          },
+                                                          {
+                                                              "id":  "light-earth",
+                                                              "kind":  "earth",
+                                                              "layerId":  "world",
+                                                              "baseRadius":  279,
+                                                              "motionLayers":  [
+                                                                                   {
+                                                                                       "presetId":  "earth-axial-spin",
+                                                                                       "amplitude":  0.76
+                                                                                   },
+                                                                                   {
+                                                                                       "presetId":  "cloud-band-drift",
+                                                                                       "amplitude":  0.72
+                                                                                   }
+                                                                               ],
+                                                              "isHero":  true,
+                                                              "position":  {
+                                                                               "x":  708,
+                                                                               "y":  1110
+                                                                           }
+                                                          }
+                                                      ],
+                                          "textCues":  [
+                                                           {
+                                                               "id":  "light-label",
+                                                               "text":  "ÁNH TRĂNG CUỐI CÙNG",
+                                                               "space":  "screen",
+                                                               "role":  "title",
+                                                               "x":  475,
+                                                               "y":  303,
+                                                               "fontSize":  55,
+                                                               "color":  "#FFF6E8",
+                                                               "align":  "middle",
+                                                               "startFrame":  0,
+                                                               "endFrame":  380
+                                                           },
+                                                           {
+                                                               "id":  "light-delay",
+                                                               "text":  "≈ 1,3 giây",
+                                                               "space":  "screen",
+                                                               "role":  "data-value",
+                                                               "x":  475,
+                                                               "y":  1268,
+                                                               "fontSize":  76,
+                                                               "color":  "#FFD47A",
+                                                               "align":  "middle",
+                                                               "startFrame":  84,
+                                                               "endFrame":  380
+                                                           }
+                                                       ],
+                                          "theme":  {
+                                                        "backgroundTop":  "#050A13",
+                                                        "backgroundBottom":  "#12283A",
+                                                        "edgeShadeOpacity":  0.85,
+                                                        "nebulaOpacity":  0.22
+                                                    },
+                                          "compositionFamily":  "journey-follow-path",
+                                          "colorMood":  "darkness",
+                                          "claimIds":  [
+                                                           "CL-01",
+                                                           "CL-02"
+                                                       ]
+                                      },
+                      "character":  "tomhung-cosmic-v1"
+                  },
+                  {
+                      "id":  "s03_tides",
+                      "chapterId":  "ch02_consequences",
+                      "narrativePurpose":  "Mặt Trời tạo triều với lực cỡ một nửa Mặt Trăng. Mất thành phần triều Mặt Trăng làm thay đổi nhịp triều thực tế theo địa phương.",
+                      "padStartFrames":  0,
+                      "padEndFrames":  0,
+                      "background":  "deep-space",
+                      "character":  "tomhung-cosmic-v1",
+                      "motion":  "pulse-callout",
+                      "expression":  "focused",
+                      "audioCues":  {
+                                        "ambience":  "deep-space-bed",
+                                        "scoreMood":  "cosmic-curiosity-bed",
+                                        "cinematicSfx":  [
+                                                             {
+                                                                 "id":  "cosmic-pop",
+                                                                 "frame":  11,
+                                                                 "volume":  0.027
+                                                             }
+                                                         ]
+                                    },
+                      "camera":  "push",
+                      "transitionIn":  {
+                                           "type":  "cut",
+                                           "overlapFrames":  0
+                                       },
+                      "dialogueText":  "Dưới biển, thủy triều vẫn lên xuống nhờ Mặt Trời. Nhưng lực tạo triều của Mặt Trời chỉ bằng khoảng một nửa của Mặt Trăng. Mất Mặt Trăng, vùng ven biển sẽ đổi nhịp triều.",
+                      "voiceId":  "narrator-vi-explainer",
+                      "role":  "narrator",
+                      "editing":  {
+                                      "leadInMs":  75,
+                                      "tailOutMs":  110,
+                                      "trimVoSilence":  true,
+                                      "cameraMotif":  "establish"
+                                  },
+                      "caption":  [
+
+                                  ],
+                      "events":  [
+
+                                 ],
+                      "motionScene":  {
+                                          "sceneGroupId":  "g03_tide",
+                                          "recipeId":  "time-evolution",
+                                          "cameraDirector":  {
+                                                                 "preset":  "slow-push-in",
+                                                                 "intent":  "compare",
+                                                                 "targetObjectId":  "tide-graph",
+                                                                 "fromZoom":  1,
+                                                                 "toZoom":  1.04,
+                                                                 "easing":  "smoothstep"
+                                                             },
+                                          "objects":  [
+                                                          {
+                                                              "id":  "tide-moon",
+                                                              "kind":  "moon",
+                                                              "layerId":  "world",
+                                                              "baseRadius":  121,
+                                                              "motionLayers":  [
+                                                                                   {
+                                                                                       "presetId":  "moon-libration-wobble",
+                                                                                       "amplitude":  0.48
+                                                                                   },
+                                                                                   {
+                                                                                       "presetId":  "gentle-float",
+                                                                                       "amplitude":  0.36
+                                                                                   }
+                                                                               ],
+                                                              "isHero":  false,
+                                                              "position":  {
+                                                                               "x":  318,
+                                                                               "y":  570
+                                                                           },
+                                                              "tracks":  {
+                                                                             "opacity":  [
+                                                                                             {
+                                                                                                 "frame":  0,
+                                                                                                 "value":  1
+                                                                                             },
+                                                                                             {
+                                                                                                 "frame":  203,
+                                                                                                 "value":  1
+                                                                                             },
+                                                                                             {
+                                                                                                 "frame":  220,
+                                                                                                 "value":  0
+                                                                                             }
+                                                                                         ]
+                                                                         }
+                                                          },
+                                                          {
+                                                              "id":  "tide-sun",
+                                                              "kind":  "sun",
+                                                              "layerId":  "world",
+                                                              "baseRadius":  110,
+                                                              "motionLayers":  [
+                                                                                   {
+                                                                                       "presetId":  "solar-corona-pulse",
+                                                                                       "amplitude":  0.7
+                                                                                   },
+                                                                                   {
+                                                                                       "presetId":  "solar-plasma-shimmer",
+                                                                                       "amplitude":  0.68
+                                                                                   }
+                                                                               ],
+                                                              "isHero":  false,
+                                                              "position":  {
+                                                                               "x":  689,
+                                                                               "y":  570
+                                                                           }
+                                                          },
+                                                          {
+                                                              "id":  "tide-graph",
+                                                              "kind":  "diagram-graph",
+                                                              "layerId":  "world",
+                                                              "baseRadius":  317,
+                                                              "motionLayers":  [
+                                                                                   {
+                                                                                       "presetId":  "metric-bar-grow",
+                                                                                       "amplitude":  0.95
+                                                                                   },
+                                                                                   {
+                                                                                       "presetId":  "diagram-draw-on",
+                                                                                       "amplitude":  0.9
+                                                                                   }
+                                                                               ],
+                                                              "isHero":  true,
+                                                              "metadata":  {
+                                                                               "chartUnit":  "×",
+                                                                               "bars":  [
+                                                                                            {
+                                                                                                "label":  "Mặt Trăng",
+                                                                                                "value":  1,
+                                                                                                "color":  "#A9E4FF"
+                                                                                            },
+                                                                                            {
+                                                                                                "label":  "Mặt Trời",
+                                                                                                "value":  0.5,
+                                                                                                "color":  "#FFD47A"
+                                                                                            }
+                                                                                        ]
+                                                                           },
+                                                              "position":  {
+                                                                               "x":  504,
+                                                                               "y":  942
+                                                                           }
+                                                          },
+                                                          {
+                                                              "id":  "tomhung-host",
+                                                              "kind":  "tomhung-cosmic-v1",
+                                                              "layerId":  "world",
+                                                              "baseRadius":  78,
+                                                              "motionLayers":  [
+                                                                                   {
+                                                                                       "presetId":  "breathe-scale",
+                                                                                       "amplitude":  0.55
+                                                                                   }
+                                                                               ],
+                                                              "position":  {
+                                                                               "x":  178,
+                                                                               "y":  1383
+                                                                           },
+                                                              "tomhungStates":  [
+                                                                                    {
+                                                                                        "frame":  0,
+                                                                                        "motion":  "point-right",
+                                                                                        "emotion":  "explaining",
+                                                                                        "facing":  "three-quarter-right",
+                                                                                        "safeMarginPx":  96,
+                                                                                        "gestureTargetObjectId":  "tide-graph"
+                                                                                    }
+                                                                                ]
+                                                          }
+                                                      ],
+                                          "textCues":  [
+                                                           {
+                                                               "id":  "tide-title",
+                                                               "text":  "LỰC TẠO TRIỀU",
+                                                               "space":  "screen",
+                                                               "role":  "title",
+                                                               "x":  475,
+                                                               "y":  312,
+                                                               "fontSize":  66,
+                                                               "color":  "#FFF6E8",
+                                                               "align":  "middle",
+                                                               "startFrame":  0,
+                                                               "endFrame":  440
+                                                           }
+                                                       ],
+                                          "theme":  {
+                                                        "backgroundTop":  "#050A13",
+                                                        "backgroundBottom":  "#12283A",
+                                                        "edgeShadeOpacity":  0.85,
+                                                        "nebulaOpacity":  0.22
+                                                    },
+                                          "compositionFamily":  "side-by-side-comparison",
+                                          "colorMood":  "discovery",
+                                          "claimIds":  [
+                                                           "CL-03",
+                                                           "CL-04"
+                                                       ]
+                                      }
+                  },
+                  {
+                      "id":  "s04_tide_cycle",
+                      "chapterId":  "ch02_consequences",
+                      "narrativePurpose":  "Khi Mặt Trăng, Trái Đất và Mặt Trời gần thẳng hàng, hai thành phần tạo triều tăng cường lẫn nhau. Thiếu Mặt Trăng làm mất chu kỳ triều cường và triều kém theo pha trăng.",
+                      "padStartFrames":  0,
+                      "padEndFrames":  0,
+                      "background":  "deep-space",
+                      "motion":  "orbit",
+                      "expression":  "focused",
+                      "audioCues":  {
+                                        "ambience":  "deep-space-bed",
+                                        "scoreMood":  "cosmic-curiosity-bed",
+                                        "cinematicSfx":  [
+                                                             {
+                                                                 "id":  "cosmic-orbit-chime",
+                                                                 "frame":  6,
+                                                                 "volume":  0.022
+                                                             }
+                                                         ]
+                                    },
+                      "camera":  "push",
+                      "transitionIn":  {
+                                           "type":  "cut",
+                                           "overlapFrames":  0
+                                       },
+                      "dialogueText":  "Khi trăng tròn, ba thiên thể gần thẳng hàng. Lực tạo triều của Mặt Trời và Mặt Trăng cộng lại, khiến chênh lệch mực nước lớn hơn. Khi Mặt Trăng biến mất, biển mất chu kỳ triều cường, triều kém theo pha trăng.",
+                      "voiceId":  "narrator-vi-explainer",
+                      "role":  "narrator",
+                      "editing":  {
+                                      "leadInMs":  75,
+                                      "tailOutMs":  110,
+                                      "trimVoSilence":  true,
+                                      "cameraMotif":  "clue-insert"
+                                  },
+                      "caption":  [
+
+                                  ],
+                      "events":  [
+
+                                 ],
+                      "motionScene":  {
+                                          "sceneGroupId":  "g04_tide_cycle",
+                                          "recipeId":  "before-after-transform",
+                                          "compositionFamily":  "split-screen-comparison",
+                                          "colorMood":  "mystery",
+                                          "theme":  {
+                                                        "backgroundTop":  "#050A13",
+                                                        "backgroundBottom":  "#12283A",
+                                                        "edgeShadeOpacity":  0.85,
+                                                        "nebulaOpacity":  0.22
+                                                    },
+                                          "cameraDirector":  {
+                                                                 "preset":  "vertical-pan",
+                                                                 "intent":  "compare",
+                                                                 "fromZoom":  0.98,
+                                                                 "toZoom":  1.02,
+                                                                 "amplitude":  0.16,
+                                                                 "easing":  "smoothstep"
+                                                             },
+                                          "objects":  [
+                                                          {
+                                                              "id":  "cycle-before-sun",
+                                                              "kind":  "sun",
+                                                              "position":  {
+                                                                               "x":  202,
+                                                                               "y":  628
+                                                                           },
+                                                              "baseRadius":  102,
+                                                              "layerId":  "world",
+                                                              "isHero":  false,
+                                                              "motionLayers":  [
+                                                                                   {
+                                                                                       "presetId":  "solar-corona-pulse",
+                                                                                       "amplitude":  0.65
+                                                                                   },
+                                                                                   {
+                                                                                       "presetId":  "solar-plasma-shimmer",
+                                                                                       "amplitude":  0.65
+                                                                                   }
+                                                                               ]
+                                                          },
+                                                          {
+                                                              "id":  "cycle-before-earth",
+                                                              "kind":  "earth",
+                                                              "position":  {
+                                                                               "x":  513,
+                                                                               "y":  628
+                                                                           },
+                                                              "baseRadius":  106,
+                                                              "layerId":  "world",
+                                                              "isHero":  true,
+                                                              "motionLayers":  [
+                                                                                   {
+                                                                                       "presetId":  "earth-axial-spin",
+                                                                                       "amplitude":  0.65
+                                                                                   },
+                                                                                   {
+                                                                                       "presetId":  "cloud-band-drift",
+                                                                                       "amplitude":  0.65
+                                                                                   }
+                                                                               ]
+                                                          },
+                                                          {
+                                                              "id":  "cycle-before-moon",
+                                                              "kind":  "moon",
+                                                              "position":  {
+                                                                               "x":  814,
+                                                                               "y":  628
+                                                                           },
+                                                              "baseRadius":  70,
+                                                              "layerId":  "world",
+                                                              "isHero":  false,
+                                                              "motionLayers":  [
+                                                                                   {
+                                                                                       "presetId":  "moon-libration-wobble",
+                                                                                       "amplitude":  0.65
+                                                                                   },
+                                                                                   {
+                                                                                       "presetId":  "gentle-float",
+                                                                                       "amplitude":  0.65
+                                                                                   }
+                                                                               ]
+                                                          },
+                                                          {
+                                                              "id":  "cycle-after-sun",
+                                                              "kind":  "sun",
+                                                              "position":  {
+                                                                               "x":  202,
+                                                                               "y":  1081
+                                                                           },
+                                                              "baseRadius":  102,
+                                                              "layerId":  "world",
+                                                              "isHero":  false,
+                                                              "motionLayers":  [
+                                                                                   {
+                                                                                       "presetId":  "solar-corona-pulse",
+                                                                                       "amplitude":  0.65
+                                                                                   },
+                                                                                   {
+                                                                                       "presetId":  "solar-plasma-shimmer",
+                                                                                       "amplitude":  0.65
+                                                                                   }
+                                                                               ],
+                                                              "tracks":  {
+                                                                             "opacity":  [
+                                                                                             {
+                                                                                                 "frame":  0,
+                                                                                                 "value":  0
+                                                                                             },
+                                                                                             {
+                                                                                                 "frame":  207,
+                                                                                                 "value":  0
+                                                                                             },
+                                                                                             {
+                                                                                                 "frame":  225,
+                                                                                                 "value":  1
+                                                                                             }
+                                                                                         ]
+                                                                         }
+                                                          },
+                                                          {
+                                                              "id":  "cycle-after-earth",
+                                                              "kind":  "earth",
+                                                              "position":  {
+                                                                               "x":  513,
+                                                                               "y":  1081
+                                                                           },
+                                                              "baseRadius":  106,
+                                                              "layerId":  "world",
+                                                              "isHero":  false,
+                                                              "motionLayers":  [
+                                                                                   {
+                                                                                       "presetId":  "earth-axial-spin",
+                                                                                       "amplitude":  0.65
+                                                                                   },
+                                                                                   {
+                                                                                       "presetId":  "cloud-band-drift",
+                                                                                       "amplitude":  0.65
+                                                                                   }
+                                                                               ],
+                                                              "tracks":  {
+                                                                             "opacity":  [
+                                                                                             {
+                                                                                                 "frame":  0,
+                                                                                                 "value":  0
+                                                                                             },
+                                                                                             {
+                                                                                                 "frame":  207,
+                                                                                                 "value":  0
+                                                                                             },
+                                                                                             {
+                                                                                                 "frame":  225,
+                                                                                                 "value":  1
+                                                                                             }
+                                                                                         ]
+                                                                         }
+                                                          }
+                                                      ],
+                                          "textCues":  [
+                                                           {
+                                                               "id":  "cycle-before",
+                                                               "text":  "KHI BA THIÊN THỂ THẲNG HÀNG",
+                                                               "y":  373,
+                                                               "color":  "#A9E4FF",
+                                                               "x":  487,
+                                                               "fontSize":  48,
+                                                               "role":  "educational-callout",
+                                                               "align":  "middle",
+                                                               "space":  "screen",
+                                                               "startFrame":  0,
+                                                               "endFrame":  395,
+                                                               "animation":  "masked-rise"
+                                                           },
+                                                           {
+                                                               "id":  "cycle-after",
+                                                               "text":  "KHI MẤT MẶT TRĂNG",
+                                                               "y":  869,
+                                                               "color":  "#FFD47A",
+                                                               "x":  487,
+                                                               "fontSize":  50,
+                                                               "role":  "educational-callout",
+                                                               "align":  "middle",
+                                                               "space":  "screen",
+                                                               "startFrame":  207,
+                                                               "endFrame":  395,
+                                                               "animation":  "masked-rise"
+                                                           }
+                                                       ],
+                                          "claimIds":  [
+                                                           "CL-07"
+                                                       ]
+                                      },
+                      "character":  "tomhung-cosmic-v1"
+                  },
+                  {
+                      "id":  "s04_axis",
+                      "chapterId":  "ch02_consequences",
+                      "narrativePurpose":  "Mô phỏng Trái Đất thiếu Mặt Trăng cho thấy độ nghiêng có thể biến thiên hơn. Độ nghiêng ảnh hưởng phân bố nắng giữa các mùa.",
+                      "padStartFrames":  0,
+                      "padEndFrames":  0,
+                      "background":  "deep-space",
+                      "motion":  "orbit",
+                      "expression":  "focused",
+                      "audioCues":  {
+                                        "ambience":  "deep-space-bed",
+                                        "scoreMood":  "cosmic-curiosity-bed",
+                                        "cinematicSfx":  [
+                                                             {
+                                                                 "id":  "cosmic-orbit-chime",
+                                                                 "frame":  12,
+                                                                 "volume":  0.023
+                                                             }
+                                                         ]
+                                    },
+                      "camera":  "push",
+                      "transitionIn":  {
+                                           "type":  "cut",
+                                           "overlapFrames":  0
+                                       },
+                      "dialogueText":  "Còn về lâu dài, Mặt Trăng giúp ổn định độ nghiêng trục Trái Đất. Khi thiếu nó, các mô phỏng cho thấy trục có thể đổi độ nghiêng nhiều hơn. Khi đó, các mùa cũng có thể thay đổi.",
+                      "voiceId":  "narrator-vi-explainer",
+                      "role":  "narrator",
+                      "editing":  {
+                                      "leadInMs":  75,
+                                      "tailOutMs":  110,
+                                      "trimVoSilence":  true,
+                                      "cameraMotif":  "clue-insert"
+                                  },
+                      "caption":  [
+
+                                  ],
+                      "events":  [
+
+                                 ],
+                      "motionScene":  {
+                                          "sceneGroupId":  "g04_tilt",
+                                          "recipeId":  "scientific-cause-effect",
+                                          "cameraDirector":  {
+                                                                 "preset":  "slow-push-in",
+                                                                 "intent":  "discover",
+                                                                 "targetObjectId":  "tilt-earth",
+                                                                 "fromZoom":  0.98,
+                                                                 "toZoom":  1.045,
+                                                                 "easing":  "smoothstep"
+                                                             },
+                                          "objects":  [
+                                                          {
+                                                              "id":  "tilt-earth",
+                                                              "kind":  "earth",
+                                                              "layerId":  "world",
+                                                              "baseRadius":  373,
+                                                              "motionLayers":  [
+                                                                                   {
+                                                                                       "presetId":  "earth-axial-spin",
+                                                                                       "amplitude":  0.76
+                                                                                   },
+                                                                                   {
+                                                                                       "presetId":  "cloud-band-drift",
+                                                                                       "amplitude":  0.72
+                                                                                   }
+                                                                               ],
+                                                              "isHero":  true,
+                                                              "position":  {
+                                                                               "x":  539,
+                                                                               "y":  864
+                                                                           }
+                                                          },
+                                                          {
+                                                              "id":  "vertical-reference",
+                                                              "kind":  "tangent-arrow",
+                                                              "layerId":  "world",
+                                                              "baseRadius":  370,
+                                                              "motionLayers":  [
+
+                                                                               ],
+                                                              "metadata":  {
+                                                                               "lengthPx":  492,
+                                                                               "angleDeg":  0
+                                                                           },
+                                                              "opacity":  0.32,
+                                                              "position":  {
+                                                                               "x":  539,
+                                                                               "y":  864
+                                                                           },
+                                                              "rotationDeg":  -90
+                                                          },
+                                                          {
+                                                              "id":  "tilting-axis",
+                                                              "kind":  "tangent-arrow",
+                                                              "layerId":  "world",
+                                                              "baseRadius":  395,
+                                                              "motionLayers":  [
+                                                                                   {
+                                                                                       "presetId":  "pendulum-sway",
+                                                                                       "amplitude":  0.36
+                                                                                   }
+                                                                               ],
+                                                              "metadata":  {
+                                                                               "lengthPx":  492,
+                                                                               "angleDeg":  0
+                                                                           },
+                                                              "position":  {
+                                                                               "x":  539,
+                                                                               "y":  864
+                                                                           },
+                                                              "rotationDeg":  -67,
+                                                              "tracks":  {
+                                                                             "rotationDeg":  [
+                                                                                                 {
+                                                                                                     "frame":  0,
+                                                                                                     "value":  -67
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "frame":  103,
+                                                                                                     "value":  -67
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "frame":  185,
+                                                                                                     "value":  -58
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "frame":  252,
+                                                                                                     "value":  -72
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "frame":  312,
+                                                                                                     "value":  -62
+                                                                                                 }
+                                                                                             ]
+                                                                         }
+                                                          }
+                                                      ],
+                                          "textCues":  [
+                                                           {
+                                                               "id":  "tilt-title",
+                                                               "text":  "ĐỘ NGHIÊNG TRỤC",
+                                                               "space":  "screen",
+                                                               "role":  "title",
+                                                               "x":  475,
+                                                               "y":  265,
+                                                               "fontSize":  61,
+                                                               "color":  "#FFF6E8",
+                                                               "align":  "middle",
+                                                               "startFrame":  0,
+                                                               "endFrame":  410
+                                                           },
+                                                           {
+                                                               "id":  "tilt-time",
+                                                               "text":  "Về lâu dài",
+                                                               "space":  "screen",
+                                                               "role":  "educational-callout",
+                                                               "x":  475,
+                                                               "y":  1330,
+                                                               "fontSize":  53,
+                                                               "color":  "#FFD47A",
+                                                               "align":  "middle",
+                                                               "startFrame":  0,
+                                                               "endFrame":  410
+                                                           }
+                                                       ],
+                                          "theme":  {
+                                                        "backgroundTop":  "#050A13",
+                                                        "backgroundBottom":  "#12283A",
+                                                        "edgeShadeOpacity":  0.85,
+                                                        "nebulaOpacity":  0.22
+                                                    },
+                                          "compositionFamily":  "fullscreen-science-viz",
+                                          "colorMood":  "discovery",
+                                          "claimIds":  [
+                                                           "CL-05"
+                                                       ]
+                                      },
+                      "character":  "tomhung-cosmic-v1"
+                  },
+                  {
+                      "id":  "s05_payoff",
+                      "chapterId":  "ch03_payoff",
+                      "narrativePurpose":  "Trái Đất vẫn quay và nhận ánh sáng Mặt Trời khi thiếu Mặt Trăng. Ánh trăng, nhịp triều và độ ổn định trục thay đổi theo các thang thời gian khác nhau.",
+                      "padStartFrames":  0,
+                      "padEndFrames":  0,
+                      "background":  "deep-space",
+                      "character":  "tomhung-cosmic-v1",
+                      "motion":  "pulse-callout",
+                      "expression":  "happy",
+                      "audioCues":  {
+                                        "ambience":  "deep-space-bed",
+                                        "scoreMood":  "cosmic-curiosity-bed",
+                                        "cinematicSfx":  [
+
+                                                         ]
+                                    },
+                      "camera":  "pull",
+                      "transitionIn":  {
+                                           "type":  "cut",
+                                           "overlapFrames":  0
+                                       },
+                      "dialogueText":  "Ngày mai, Mặt Trời vẫn mọc. Thứ ta mất là ánh sáng của đêm trăng, một phần nhịp lên xuống của biển, và sự ổn định lâu dài của trục Trái Đất.",
+                      "voiceId":  "narrator-vi-explainer",
+                      "role":  "narrator",
+                      "editing":  {
+                                      "leadInMs":  75,
+                                      "tailOutMs":  195,
+                                      "trimVoSilence":  true,
+                                      "cameraMotif":  "reveal-closeup"
+                                  },
+                      "caption":  [
+
+                                  ],
+                      "events":  [
+
+                                 ],
+                      "motionScene":  {
+                                          "sceneGroupId":  "g05_dawn",
+                                          "recipeId":  "planet-orbit-explanation",
+                                          "cameraDirector":  {
+                                                                 "preset":  "pullback-reveal",
+                                                                 "intent":  "resolve",
+                                                                 "targetObjectId":  "dawn-earth",
+                                                                 "fromZoom":  1.07,
+                                                                 "toZoom":  0.99,
+                                                                 "easing":  "smoothstep"
+                                                             },
+                                          "objects":  [
+                                                          {
+                                                              "id":  "dawn-sun",
+                                                              "kind":  "sun",
+                                                              "layerId":  "world",
+                                                              "baseRadius":  126,
+                                                              "motionLayers":  [
+                                                                                   {
+                                                                                       "presetId":  "solar-corona-pulse",
+                                                                                       "amplitude":  0.7
+                                                                                   },
+                                                                                   {
+                                                                                       "presetId":  "solar-plasma-shimmer",
+                                                                                       "amplitude":  0.68
+                                                                                   }
+                                                                               ],
+                                                              "isHero":  false,
+                                                              "position":  {
+                                                                               "x":  225,
+                                                                               "y":  616
+                                                                           }
+                                                          },
+                                                          {
+                                                              "id":  "dawn-earth",
+                                                              "kind":  "earth",
+                                                              "layerId":  "world",
+                                                              "baseRadius":  408,
+                                                              "motionLayers":  [
+                                                                                   {
+                                                                                       "presetId":  "earth-axial-spin",
+                                                                                       "amplitude":  0.76
+                                                                                   },
+                                                                                   {
+                                                                                       "presetId":  "cloud-band-drift",
+                                                                                       "amplitude":  0.72
+                                                                                   }
+                                                                               ],
+                                                              "isHero":  true,
+                                                              "metadata":  {
+
+                                                                           },
+                                                              "position":  {
+                                                                               "x":  514,
+                                                                               "y":  1095
+                                                                           }
+                                                          },
+                                                          {
+                                                              "id":  "tomhung-host",
+                                                              "kind":  "tomhung-cosmic-v1",
+                                                              "layerId":  "world",
+                                                              "baseRadius":  97,
+                                                              "motionLayers":  [
+                                                                                   {
+                                                                                       "presetId":  "breathe-scale",
+                                                                                       "amplitude":  0.55
+                                                                                   }
+                                                                               ],
+                                                              "position":  {
+                                                                               "x":  805,
+                                                                               "y":  711
+                                                                           },
+                                                              "tomhungStates":  [
+                                                                                    {
+                                                                                        "frame":  0,
+                                                                                        "motion":  "brand-signature",
+                                                                                        "emotion":  "proud",
+                                                                                        "facing":  "front",
+                                                                                        "safeMarginPx":  96,
+                                                                                        "brandSignature":  "fly-wave"
+                                                                                    }
+                                                                                ]
+                                                          }
+                                                      ],
+                                          "textCues":  [
+                                                           {
+                                                               "id":  "dawn-title",
+                                                               "text":  "BÌNH MINH VẪN ĐẾN",
+                                                               "space":  "screen",
+                                                               "role":  "title",
+                                                               "x":  475,
+                                                               "y":  320,
+                                                               "fontSize":  57,
+                                                               "color":  "#FFF6E8",
+                                                               "align":  "middle",
+                                                               "startFrame":  0,
+                                                               "endFrame":  360
+                                                           }
+                                                       ],
+                                          "theme":  {
+                                                        "backgroundTop":  "#050A13",
+                                                        "backgroundBottom":  "#12283A",
+                                                        "edgeShadeOpacity":  0.85,
+                                                        "nebulaOpacity":  0.22
+                                                    },
+                                          "compositionFamily":  "cause-effect-transformation",
+                                          "colorMood":  "light",
+                                          "claimIds":  [
+                                                           "CL-02",
+                                                           "CL-03",
+                                                           "CL-04",
+                                                           "CL-05",
+                                                           "CL-06"
+                                                       ]
+                                      }
+                  }
+              ],
+    "sourceReferences":  [
+                             {
+                                 "id":  "SRC-NASA-MOON",
+                                 "title":  "Moon Facts",
+                                 "url":  "https://science.nasa.gov/moon/facts/"
+                             },
+                             {
+                                 "id":  "SRC-NASA-PHASES",
+                                 "title":  "Moon Phases",
+                                 "url":  "https://science.nasa.gov/moon/moon-phases/"
+                             },
+                             {
+                                 "id":  "SRC-NIST-LIGHT",
+                                 "title":  "Meet the Constants",
+                                 "url":  "https://www.nist.gov/si-redefinition/meet-constants"
+                             },
+                             {
+                                 "id":  "SRC-NOAA-FORCE",
+                                 "title":  "What Causes Tides?",
+                                 "url":  "https://oceanservice.noaa.gov/education/tutorial_tides/tides02_cause.html"
+                             },
+                             {
+                                 "id":  "SRC-NOAA-RHYTHM",
+                                 "title":  "Tidal Variations: The Influence of Position and Distance",
+                                 "url":  "https://oceanservice.noaa.gov/education/tutorial_tides/tides06_variations.html"
+                             },
+                             {
+                                 "id":  "SRC-NASA-AXIS",
+                                 "title":  "Rotation of a Moonless Earth — Lissauer, Barnes \u0026 Chambers",
+                                 "url":  "https://ntrs.nasa.gov/citations/20140011208"
+                             },
+                             {
+                                 "id":  "SRC-NASA-EARTH",
+                                 "title":  "Facts About Earth",
+                                 "url":  "https://science.nasa.gov/earth/facts/"
+                             }
+                         ],
+    "rhythmicAudio":  {
+                          "masteringPreset":  "shorts-14lufs",
+                          "minVoHeadroomDb":  14,
+                          "jLCutMode":  "j-and-l",
+                          "underscore":  {
+                                             "ambienceGain":  0.016,
+                                             "scoreGain":  0.038
+                                         }
+                      },
+    "visualExplanationPlan":  {
+                                  "schemaVersion":  "1.0",
+                                  "briefId":  "cosmic-dieu-gi-xay-ra-neu-mat-trang-bien-mat",
+                                  "beats":  [
+                                                {
+                                                    "beatId":  "beat-01",
+                                                    "shotId":  "s01_hook",
+                                                    "narration":  "Mặt Trăng biến mất. Bạn vẫn thấy nó thêm một nhịp!",
+                                                    "scientificClaim":  "Tín hiệu ánh sáng từ Mặt Trăng mất thời gian để tới người quan sát.",
+                                                    "viewerQuestion":  "Điều gì biến mất trước, Mặt Trăng hay hình ảnh của nó?",
+                                                    "visualEvidence":  "Mặt Trăng lớn trên rìa Trái Đất, TomHưng giật mình, hình ảnh Mặt Trăng biến mất.",
+                                                    "subject":  "Mặt Trăng",
+                                                    "subjectAction":  "Đĩa trăng nhích qua rìa Trái Đất rồi mờ vào nền sao.",
+                                                    "hostAction":  "TomHưng bật lùi khi đĩa trăng tắt.",
+                                                    "hostPresence":  "lead",
+                                                    "cameraIntent":  "emphasize",
+                                                    "compositionFamily":  "character-led-opening",
+                                                    "transitionMotivation":  "Cắt vào đường truyền của ánh trăng.",
+                                                    "expectedViewerTakeaway":  "Hình ảnh Mặt Trăng biến mất sau khi ánh sáng cuối cùng tới mắt.",
+                                                    "sourceReference":  "https://science.nasa.gov/moon/facts/ | https://science.nasa.gov/moon/moon-phases/ | https://www.nist.gov/si-redefinition/meet-constants",
+                                                    "requiredVisualKinds":  [
+                                                                                "moon",
+                                                                                "earth"
+                                                                            ],
+                                                    "claimIds":  [
+                                                                     "CL-01"
+                                                                 ]
+                                                },
+                                                {
+                                                    "beatId":  "beat-02",
+                                                    "shotId":  "s02_light",
+                                                    "narration":  "Ánh trăng là ánh nắng phản chiếu. Tia sáng cuối cùng mất khoảng một phẩy ba giây để tới Trái Đất. Rồi những đêm vốn có trăng sẽ tối hơn.",
+                                                    "scientificClaim":  "Ánh trăng là ánh sáng Mặt Trời phản xạ. Thời gian truyền một chiều ở khoảng cách trung bình xấp xỉ 1,3 giây.",
+                                                    "viewerQuestion":  "Vì sao ta vẫn thấy Mặt Trăng trong chốc lát?",
+                                                    "visualEvidence":  "Đoạn ánh trăng chạy từ vị trí Mặt Trăng đến rìa đêm của Trái Đất, cạnh mốc 1,3 giây.",
+                                                    "subject":  "Đoạn ánh trăng cuối",
+                                                    "subjectAction":  "Điểm sáng chạy men theo một đường thẳng về phía Trái Đất.",
+                                                    "hostAction":  "TomHưng nhường khung hình cho sơ đồ ánh sáng.",
+                                                    "hostPresence":  "offscreen",
+                                                    "cameraIntent":  "follow",
+                                                    "compositionFamily":  "journey-follow-path",
+                                                    "transitionMotivation":  "Từ rìa Trái Đất xuống đại dương.",
+                                                    "expectedViewerTakeaway":  "Ánh trăng là ánh nắng phản xạ và có độ trễ khoảng 1,3 giây.",
+                                                    "sourceReference":  "https://science.nasa.gov/moon/facts/ | https://science.nasa.gov/moon/moon-phases/ | https://www.nist.gov/si-redefinition/meet-constants",
+                                                    "requiredVisualKinds":  [
+                                                                                "moon",
+                                                                                "earth",
+                                                                                "photon-stream"
+                                                                            ],
+                                                    "claimIds":  [
+                                                                     "CL-01",
+                                                                     "CL-02"
+                                                                 ]
+                                                },
+                                                {
+                                                    "beatId":  "beat-03",
+                                                    "shotId":  "s03_tides",
+                                                    "narration":  "Dưới biển, thủy triều vẫn lên xuống nhờ Mặt Trời. Nhưng lực tạo triều của Mặt Trời chỉ bằng khoảng một nửa của Mặt Trăng. Mất Mặt Trăng, vùng ven biển sẽ đổi nhịp triều.",
+                                                    "scientificClaim":  "Mặt Trời tạo triều với lực cỡ một nửa Mặt Trăng. Mất thành phần triều Mặt Trăng làm thay đổi nhịp triều thực tế theo địa phương.",
+                                                    "viewerQuestion":  "Thủy triều có biến mất cùng Mặt Trăng không?",
+                                                    "visualEvidence":  "Biểu đồ hai cột cùng thang đo cho lực tạo triều của Mặt Trăng và Mặt Trời.",
+                                                    "subject":  "Hai thành phần lực tạo triều",
+                                                    "subjectAction":  "Hai cột dựng lên theo tỷ lệ 1 so với khoảng 0,5; Mặt Trời vẫn sáng.",
+                                                    "hostAction":  "TomHưng chỉ về cột lực tạo triều của Mặt Trời.",
+                                                    "hostPresence":  "support",
+                                                    "cameraIntent":  "compare",
+                                                    "compositionFamily":  "side-by-side-comparison",
+                                                    "transitionMotivation":  "Từ nhịp của biển chuyển sang độ nghiêng trục hành tinh.",
+                                                    "expectedViewerTakeaway":  "Biển vẫn có thủy triều do Mặt Trời, với nhịp thay đổi theo nơi.",
+                                                    "sourceReference":  "https://oceanservice.noaa.gov/education/tutorial_tides/tides02_cause.html | https://oceanservice.noaa.gov/education/tutorial_tides/tides06_variations.html",
+                                                    "requiredVisualKinds":  [
+                                                                                "diagram-graph",
+                                                                                "sun",
+                                                                                "moon"
+                                                                            ],
+                                                    "claimIds":  [
+                                                                     "CL-03",
+                                                                     "CL-04"
+                                                                 ]
+                                                },
+                                                {
+                                                    "beatId":  "beat-04",
+                                                    "shotId":  "s04_tide_cycle",
+                                                    "narration":  "Khi trăng tròn, ba thiên thể gần thẳng hàng. Lực tạo triều của Mặt Trời và Mặt Trăng cộng lại, khiến chênh lệch mực nước lớn hơn. Khi Mặt Trăng biến mất, biển mất chu kỳ triều cường, triều kém theo pha trăng.",
+                                                    "scientificClaim":  "Khi Mặt Trăng, Trái Đất và Mặt Trời gần thẳng hàng, hai thành phần tạo triều tăng cường lẫn nhau. Thiếu Mặt Trăng làm mất chu kỳ triều cường và triều kém theo pha trăng.",
+                                                    "viewerQuestion":  "Vì sao biến mất Mặt Trăng lại làm biển đổi nhịp?",
+                                                    "visualEvidence":  "Sơ đồ trên xếp Mặt Trời, Trái Đất và Mặt Trăng gần thẳng hàng vào dịp trăng tròn. Sơ đồ dưới chỉ còn Mặt Trời và Trái Đất.",
+                                                    "subject":  "Hệ Mặt Trời–Trái Đất–Mặt Trăng",
+                                                    "subjectAction":  "Ba thiên thể cùng hàng ở nửa trên, nửa dưới sau khi mất Mặt Trăng còn hai thiên thể chuyển động.",
+                                                    "hostAction":  "TomHưng nhường khung hình cho hai sơ đồ.",
+                                                    "hostPresence":  "offscreen",
+                                                    "cameraIntent":  "compare",
+                                                    "compositionFamily":  "split-screen-comparison",
+                                                    "transitionMotivation":  "Từ hai trạng thái của biển sang biến đổi dài hạn của trục hành tinh.",
+                                                    "expectedViewerTakeaway":  "Thành phần triều do Mặt Trời vẫn còn, còn chu kỳ triều cường và triều kém theo pha trăng mất đi.",
+                                                    "sourceReference":  "https://oceanservice.noaa.gov/education/tutorial_tides/tides06_variations.html",
+                                                    "requiredVisualKinds":  [
+                                                                                "sun",
+                                                                                "earth",
+                                                                                "moon"
+                                                                            ],
+                                                    "claimIds":  [
+                                                                     "CL-07"
+                                                                 ]
+                                                },
+                                                {
+                                                    "beatId":  "beat-05",
+                                                    "shotId":  "s04_axis",
+                                                    "narration":  "Còn về lâu dài, Mặt Trăng giúp ổn định độ nghiêng trục Trái Đất. Khi thiếu nó, các mô phỏng cho thấy trục có thể đổi độ nghiêng nhiều hơn. Khi đó, các mùa cũng có thể thay đổi.",
+                                                    "scientificClaim":  "Mô phỏng Trái Đất thiếu Mặt Trăng cho thấy độ nghiêng có thể biến thiên hơn. Độ nghiêng ảnh hưởng phân bố nắng giữa các mùa.",
+                                                    "viewerQuestion":  "Trái Đất có lập tức đổi trục không?",
+                                                    "visualEvidence":  "Đường tham chiếu và trục Trái Đất lệch nhau trong cảnh tua nhanh định tính, bề mặt Trái Đất tiếp tục quay.",
+                                                    "subject":  "Trục quay và phương vuông góc với mặt phẳng quỹ đạo",
+                                                    "subjectAction":  "Trục minh họa đổi góc chậm bên đường tham chiếu, trong khi bề mặt xoay.",
+                                                    "hostAction":  "TomHưng nhường khung hình cho sơ đồ độ nghiêng.",
+                                                    "hostPresence":  "offscreen",
+                                                    "cameraIntent":  "discover",
+                                                    "compositionFamily":  "fullscreen-science-viz",
+                                                    "transitionMotivation":  "Kéo ra khỏi Trái Đất để thấy nguồn sáng ban ngày.",
+                                                    "expectedViewerTakeaway":  "Thay đổi độ nghiêng là hệ quả lâu dài có thể ảnh hưởng các mùa.",
+                                                    "sourceReference":  "https://ntrs.nasa.gov/citations/20140011208 | https://science.nasa.gov/earth/facts/",
+                                                    "requiredVisualKinds":  [
+                                                                                "earth",
+                                                                                "tangent-arrow"
+                                                                            ],
+                                                    "claimIds":  [
+                                                                     "CL-05"
+                                                                 ]
+                                                },
+                                                {
+                                                    "beatId":  "beat-06",
+                                                    "shotId":  "s05_payoff",
+                                                    "narration":  "Ngày mai, Mặt Trời vẫn mọc. Thứ ta mất là ánh sáng của đêm trăng, một phần nhịp lên xuống của biển, và sự ổn định lâu dài của trục Trái Đất.",
+                                                    "scientificClaim":  "Trái Đất vẫn quay và nhận ánh sáng Mặt Trời khi thiếu Mặt Trăng. Ánh trăng, nhịp triều và độ ổn định trục thay đổi theo các thang thời gian khác nhau.",
+                                                    "viewerQuestion":  "Điều gì vẫn tiếp diễn vào sáng hôm sau?",
+                                                    "visualEvidence":  "Rìa bình minh phát sáng trên một Trái Đất vẫn quay, với Mặt Trời ở xa trong nền.",
+                                                    "subject":  "Bình minh trên Trái Đất",
+                                                    "subjectAction":  "Trái Đất quay qua rìa sáng, Mặt Trời vẫn phát sáng với quầng chuyển động.",
+                                                    "hostAction":  "TomHưng vẫy chào khi bình minh ló ra.",
+                                                    "hostPresence":  "lead",
+                                                    "cameraIntent":  "resolve",
+                                                    "compositionFamily":  "cause-effect-transformation",
+                                                    "transitionMotivation":  "Kết bằng bình minh đối ứng với đêm trăng mở đầu.",
+                                                    "expectedViewerTakeaway":  "Ngày đêm vẫn tiếp diễn. Ánh trăng, thủy triều và độ ổn định trục chịu ảnh hưởng.",
+                                                    "sourceReference":  "https://science.nasa.gov/moon/moon-phases/ | https://oceanservice.noaa.gov/education/tutorial_tides/tides02_cause.html | https://ntrs.nasa.gov/citations/20140011208 | https://science.nasa.gov/earth/facts/",
+                                                    "requiredVisualKinds":  [
+                                                                                "earth",
+                                                                                "sun"
+                                                                            ],
+                                                    "claimIds":  [
+                                                                     "CL-02",
+                                                                     "CL-03",
+                                                                     "CL-04",
+                                                                     "CL-05",
+                                                                     "CL-06"
+                                                                 ]
+                                                }
+                                            ]
+                              }
+}

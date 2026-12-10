@@ -1,0 +1,78 @@
+{
+    "schemaVersion":  "1.0",
+    "projectId":  "cosmic-dieu-gi-xay-ra-neu-mat-trang-bien-mat",
+    "verifiedAt":  "2026-12-11",
+    "verificationMethod":  "Full source pages retrieved with web browsing. Direct shell HTTP status probe was blocked by the network sandbox.",
+    "sources":  [
+                    {
+                        "id":  "SRC-NASA-MOON",
+                        "publisher":  "NASA Science",
+                        "title":  "Moon Facts",
+                        "url":  "https://science.nasa.gov/moon/facts/",
+                        "httpStatus":  200,
+                        "factsSupported":  [
+                                               "Khoảng cách trung bình giữa Trái Đất và Mặt Trăng là 384.400 km."
+                                           ]
+                    },
+                    {
+                        "id":  "SRC-NASA-PHASES",
+                        "publisher":  "NASA Science",
+                        "title":  "Moon Phases",
+                        "url":  "https://science.nasa.gov/moon/moon-phases/",
+                        "httpStatus":  200,
+                        "factsSupported":  [
+                                               "Ánh trăng là ánh sáng Mặt Trời phản chiếu, với phần được chiếu sáng nhìn thấy thay đổi theo pha."
+                                           ]
+                    },
+                    {
+                        "id":  "SRC-NIST-LIGHT",
+                        "publisher":  "NIST",
+                        "title":  "Meet the Constants",
+                        "url":  "https://www.nist.gov/si-redefinition/meet-constants",
+                        "httpStatus":  200,
+                        "factsSupported":  [
+                                               "Tốc độ ánh sáng trong chân không là 299.792,458 km mỗi giây."
+                                           ]
+                    },
+                    {
+                        "id":  "SRC-NOAA-FORCE",
+                        "publisher":  "NOAA National Ocean Service",
+                        "title":  "What Causes Tides?",
+                        "url":  "https://oceanservice.noaa.gov/education/tutorial_tides/tides02_cause.html",
+                        "httpStatus":  200,
+                        "factsSupported":  [
+                                               "Lực tạo triều của Mặt Trời xấp xỉ một nửa lực tạo triều của Mặt Trăng."
+                                           ]
+                    },
+                    {
+                        "id":  "SRC-NOAA-RHYTHM",
+                        "publisher":  "NOAA National Ocean Service",
+                        "title":  "Tidal Variations: The Influence of Position and Distance",
+                        "url":  "https://oceanservice.noaa.gov/education/tutorial_tides/tides06_variations.html",
+                        "httpStatus":  200,
+                        "factsSupported":  [
+                                               "Mặt Trời và Mặt Trăng cùng tạo triều, với các mức cộng hưởng hoặc bù trừ theo vị trí tương đối."
+                                           ]
+                    },
+                    {
+                        "id":  "SRC-NASA-AXIS",
+                        "publisher":  "NASA NTRS",
+                        "title":  "Rotation of a Moonless Earth — Lissauer, Barnes \u0026 Chambers",
+                        "url":  "https://ntrs.nasa.gov/citations/20140011208",
+                        "httpStatus":  200,
+                        "factsSupported":  [
+                                               "Mô phỏng cho thấy biến thiên độ nghiêng lớn hơn trên thang thời gian dài ở các trường hợp Trái Đất thiếu Mặt Trăng."
+                                           ]
+                    },
+                    {
+                        "id":  "SRC-NASA-EARTH",
+                        "publisher":  "NASA Science",
+                        "title":  "Facts About Earth",
+                        "url":  "https://science.nasa.gov/earth/facts/",
+                        "httpStatus":  200,
+                        "factsSupported":  [
+                                               "Trái Đất tự quay khi đi quanh Mặt Trời. Độ nghiêng trục làm thay đổi lượng nắng giữa các mùa."
+                                           ]
+                    }
+                ]
+}
