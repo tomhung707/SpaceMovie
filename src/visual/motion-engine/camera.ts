@@ -2,12 +2,18 @@
 // by lemomo-ai/lemo-opuscar (MIT), styles/flat-space-explainer/demo/film.js.
 import type { CameraKeyframe, MotionVec2 } from '../../../contracts/motion.schema.ts';
 import type { CompiledShot, CompiledTimeline } from '../../../contracts/timeline.schema.ts';
+import { evaluateCameraDirector, motivatedCamera } from './camera-presets.ts';
 import { clamp, easeInOutCubic, easingProgress, keyInterval, lerp, logSpaceLerp, monotoneSpline, orderedKeys, segmentProgress, smoothstep } from './math.ts';
 
 export type CameraState = MotionVec2 & { zoom: number; rotationDeg: number };
 export type Affine = readonly [number, number, number, number, number, number];
-type ResolveTarget = (id: string, sourceShot?: CompiledShot) => MotionVec2 | undefined;
+type ResolveTarget = (id: string, sourceShot?: CompiledShot, localFrame?: number) => MotionVec2 | undefined;
 type SceneCameraKey = CameraKeyframe & { sourceShot?: CompiledShot };
+
+function normalizeCameraKey<T extends CameraKeyframe>(key: T, durationFrames?: number): T {
+  return durationFrames === undefined || key.progress === undefined ? key
+    : { ...key, frame: Math.round(key.progress * Math.max(1, durationFrames - 1)) };
+}
 
 export function mixCamera(a: CameraState, b: CameraState, t: number, zoomSpace: 'log' | 'linear' = 'log'): CameraState {
   return {
@@ -22,8 +28,8 @@ export class CameraRig2D {
   private readonly track: SceneCameraKey[];
   private readonly origin: MotionVec2;
 
-  constructor(track: readonly SceneCameraKey[], origin: MotionVec2 = { x: 0, y: 0 }) {
-    this.track = orderedKeys(track);
+  constructor(track: readonly SceneCameraKey[], origin: MotionVec2 = { x: 0, y: 0 }, durationFrames?: number) {
+    this.track = orderedKeys(track.map((key) => normalizeCameraKey(key, durationFrames)));
     this.origin = origin;
   }
 
@@ -59,7 +65,7 @@ export class CameraRig2D {
 // Shot-local keys share a global axis within a contiguous scene group.
 export function evaluateCameraAcrossShots(
   timeline: CompiledTimeline | undefined, shot: CompiledShot, localFrame: number, globalFrame: number,
-  origin: MotionVec2, resolveTarget: ResolveTarget, options: { blendOverlap?: boolean } = {},
+  origin: MotionVec2, resolveTarget: ResolveTarget, options: { blendOverlap?: boolean; fallbackTargetId?: string } = {},
 ): CameraState {
   const shots = timeline?.shots;
   const group = shot.motionScene?.sceneGroupId;
@@ -72,21 +78,28 @@ export function evaluateCameraAcrossShots(
     while (last < shots.length - 1 && shots[last + 1].motionScene?.sceneGroupId === group) last++;
     members = shots.slice(first, last + 1).map((member) => member.id === shot.id ? shot : member);
   }
-  const globalKeys = timeline?.motionTimeline?.cameraTrack ?? [];
+  const globalKeys = (timeline?.motionTimeline?.cameraTrack ?? []).map((key) => normalizeCameraKey(key, timeline?.totalFrames));
   const localKeys = members.flatMap((member) => (member.motionScene?.cameraTrack ?? []).map((key) => ({
-    ...key, frame: member.globalStartFrame + key.frame, sourceShot: member,
+    ...key, frame: member.globalStartFrame + normalizeCameraKey(key, member.localDurationFrames).frame, sourceShot: member,
   })));
   const groupOrigin = members[0].motionScene?.worldOrigin ?? origin;
-  const incoming = new CameraRig2D([...globalKeys, ...localKeys], groupOrigin).evaluate(globalFrame, resolveTarget);
+  const shotOrigin = shot.motionScene?.worldOrigin ?? origin;
+  const authoredDirector = shot.motionScene?.cameraDirector;
+  const fromTrack = globalKeys.length || shot.motionScene?.cameraTrack.length || (!authoredDirector && localKeys.length);
+  const targetId = options.fallbackTargetId ?? shot.motionScene?.objects.find(({ isHero }) => isHero)?.id;
+  const director = authoredDirector ?? motivatedCamera(shot.camera, targetId);
+  const incoming = fromTrack ? new CameraRig2D([...globalKeys, ...localKeys], groupOrigin).evaluate(globalFrame, resolveTarget)
+    : director ? evaluateCameraDirector(director, localFrame, shot.localDurationFrames, shotOrigin,
+      (id, frame) => resolveTarget(id, shot, frame)) : { ...shotOrigin, zoom: 1, rotationDeg: 0 };
   const previous = shots?.[index - 1];
   const transitionType = shot.motionScene?.transition?.type ?? shot.transitionIn.type;
   const overlap = shot.motionScene?.transition?.overlapFrames || shot.transitionIn.overlapFrames;
   if (options.blendOverlap === false || !previous || group && previous.motionScene?.sceneGroupId === group
-    || !['match-cut', 'camera-zoom', 'scale-handoff', 'morph', 'fade'].includes(transitionType)
+    || !['match-cut', 'camera-zoom', 'scale-handoff', 'morph', 'fade', 'zoom-through', 'match-position', 'focus-shift'].includes(transitionType)
     || localFrame < 0 || localFrame >= overlap || globalFrame >= previous.globalEndFrame) return incoming;
   const previousFrame = globalFrame - previous.globalStartFrame;
   const outgoing = evaluateCameraAcrossShots(timeline, previous, previousFrame, globalFrame,
-    previous.motionScene?.worldOrigin ?? origin, (id, source = previous) => resolveTarget(id, source), { blendOverlap: false });
+    origin, (id, source = previous, frame) => resolveTarget(id, source, frame), { blendOverlap: false });
   const progress = segmentProgress(localFrame + 1, 0, overlap + 1);
   return mixCamera(outgoing, incoming, transitionType === 'camera-zoom' ? easeInOutCubic(progress) : smoothstep(progress));
 }

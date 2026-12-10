@@ -2,9 +2,10 @@
 // by lemomo-ai/lemo-opuscar (MIT), styles/flat-space-explainer/demo/scenes.js.
 import React, { type ReactNode } from 'react';
 import type { ContinuousTransition, MotionVec2 } from '../../../contracts/motion.schema.ts';
-import { mixCamera, type Affine } from './camera.ts';
+import { mixCamera, screenToWorld, worldToScreen, type Affine } from './camera.ts';
 import { clamp, easeInOutCubic, lerp, logSpaceLerp, segmentProgress, smoothstep } from './math.ts';
 import type { EvaluatedMotionScene, EvaluatedObject } from './scene-graph.ts';
+import type { MotionVisualChannels } from './motion-library.ts';
 
 type TransitionObject = EvaluatedObject & { next?: EvaluatedObject; transitionMix?: number };
 
@@ -31,10 +32,11 @@ export function transitionSceneState(
   outgoing: EvaluatedMotionScene, incoming: EvaluatedMotionScene, transition: ContinuousTransition, progress: number,
 ) {
   const t = smoothstep(clamp(progress));
-  const carriesObjects = ['match-cut', 'camera-zoom', 'scale-handoff', 'morph'].includes(transition.type);
+  const carriesObjects = ['match-cut', 'camera-zoom', 'scale-handoff', 'morph', 'zoom-through', 'match-position', 'focus-shift'].includes(transition.type);
   const ids = carriesObjects ? (transition.persistObjectIds ?? incoming.objectsOrdered.map(({ spec }) => spec.id)) : [];
-  const cameraTime = transition.type === 'camera-zoom' ? easeInOutCubic(clamp(progress)) : t;
+  const cameraTime = transition.type === 'camera-zoom' || transition.type === 'zoom-through' ? easeInOutCubic(clamp(progress)) : t;
   const camera = carriesObjects ? mixCamera(outgoing.camera, incoming.camera, cameraTime) : incoming.camera;
+  if (transition.type === 'zoom-through') camera.zoom = clamp(camera.zoom * (1 + .38 * Math.sin(Math.PI * t) ** 2), .05, 100);
   const persistent = new Map<string, TransitionObject>();
   for (const id of ids) {
     const a = outgoing.objectsMap.get(id);
@@ -48,22 +50,47 @@ export function transitionSceneState(
     const spec = {
       ...a.spec, baseRadius: logSpaceLerp(a.spec.baseRadius, b.spec.baseRadius, scaleTime),
     };
+    const visualChannels: MotionVisualChannels = { ...b.visualChannels, ...a.visualChannels };
+    for (const key of Object.keys(visualChannels) as (keyof MotionVisualChannels)[]) {
+      const from = a.visualChannels[key];
+      const to = b.visualChannels[key];
+      if (from !== undefined && to !== undefined) {
+        visualChannels[key] = lerp(from, to, t);
+      }
+    }
     persistent.set(id, {
       ...a, spec, matrix, layer, depth: layer.depth, position: { x: matrix[4], y: matrix[5] },
       opacity: lerp(a.opacity, b.opacity, t), emitProgress: lerp(a.emitProgress, b.emitProgress, t),
-      morphProgress: lerp(a.morphProgress, b.morphProgress, t), next: b, transitionMix: artTime,
+      morphProgress: lerp(a.morphProgress, b.morphProgress, t),
+      motionFrame: lerp(a.motionFrame, b.motionFrame, t), visualChannels, next: b, transitionMix: artTime,
     });
   }
-  const sceneFor = (scene: EvaluatedMotionScene) => ({
+  let incomingCamera = camera;
+  if (transition.type === 'match-position') {
+    const hero = (scene: EvaluatedMotionScene) => (transition.portalObjectId && scene.objectsMap.get(transition.portalObjectId))
+      || scene.objectsOrdered.find(({ spec }) => spec.isHero) || scene.objectsOrdered[0];
+    const first = hero(outgoing);
+    const second = hero(incoming);
+    if (first && second && first.spec.id !== second.spec.id && second.depth > .01) {
+      const { width, height } = incoming.viewport;
+      const start = worldToScreen(camera, first.position, first.depth, width, height);
+      const end = worldToScreen(camera, second.position, second.depth, width, height);
+      const projected = { x: lerp(start.x, end.x, t), y: lerp(start.y, end.y, t) };
+      const aligned = screenToWorld(camera, projected, second.depth, width, height);
+      incomingCamera = { ...camera, x: camera.x + (second.position.x - aligned.x) / second.depth,
+        y: camera.y + (second.position.y - aligned.y) / second.depth };
+    }
+  }
+  const sceneFor = (scene: EvaluatedMotionScene, framing = camera) => ({
     ...scene,
-    camera: carriesObjects ? camera : scene.camera,
+    camera: carriesObjects ? framing : scene.camera,
     objectsMap: new Map<string, TransitionObject>([...Array.from(scene.objectsMap), ...Array.from(persistent)]),
   });
   const outgoingObjects = outgoing.objectsOrdered.filter(({ spec }) => !persistent.has(spec.id));
   const incomingObjects = incoming.objectsOrdered.filter(({ spec }) => !persistent.has(spec.id));
   return {
     outgoing: { ...sceneFor(outgoing), objectsOrdered: outgoingObjects },
-    incoming: { ...sceneFor(incoming), objectsOrdered: incomingObjects },
+    incoming: { ...sceneFor(incoming, incomingCamera), objectsOrdered: incomingObjects },
     persistent: {
       ...sceneFor(incoming),
       objectsMap: new Map<string, TransitionObject>([...Array.from(outgoing.objectsMap), ...Array.from(incoming.objectsMap), ...Array.from(persistent)]),
@@ -89,6 +116,32 @@ export function MotionTransition({ id, type, progress, width, height, center, co
   const to = <>{incoming.background}{incoming.world}{incoming.text}</>;
   if (progress <= 0) return from;
   if (progress >= 1 || type === 'none') return to;
+  if (type === 'foreground-wipe') {
+    const clip = `${id}-foreground`;
+    const edge = lerp(-width * .29, width * 1.29, progress);
+    const slope = width * .2;
+    return <g data-motion-transition={type}>
+      <defs><clipPath id={clip}><path d={`M0 0H${edge - slope}L${edge + slope} ${height}H0Z`} /></clipPath></defs>
+      {from}
+      <g clipPath={`url(#${clip})`}>{to}</g>
+      <path d={`M${edge - slope} 0L${edge + slope} ${height}`} stroke={color}
+        opacity={.9 * Math.sin(Math.PI * progress)} strokeWidth={width * .09} />
+    </g>;
+  }
+  if (type === 'zoom-through') {
+    const clip = `${id}-approach`;
+    const radius = portalRadius(center, width, height, progress);
+    return <g data-motion-transition={type}>
+      <defs><clipPath id={clip}><circle cx={center.x} cy={center.y} r={radius} /></clipPath></defs>
+      {outgoing.background}
+      <g clipPath={`url(#${clip})`}>{incoming.background}</g>
+      {blendedWorld}
+      <circle cx={center.x} cy={center.y} r={radius} fill="none" stroke={color} strokeWidth={width * .008}
+        opacity={.7 * Math.sin(Math.PI * progress)} />
+      <g opacity={1 - progress}>{outgoing.text}</g>
+      <g opacity={progress}>{incoming.text}</g>
+    </g>;
+  }
   if (type === 'iris-portal') {
     const clip = `${id}-portal`;
     const radius = portalRadius(center, width, height, progress);
@@ -121,11 +174,12 @@ export function MotionTransition({ id, type, progress, width, height, center, co
       </g>
     </g>;
   }
+  const focus = type === 'focus-shift' ? smoothstep(segmentProgress(progress, .18, .82)) : progress;
   return <g data-motion-transition={type}>
     {outgoing.background}
     <g opacity={progress}>{incoming.background}</g>
     {blendedWorld}
-    <g opacity={1 - progress}>{outgoing.text}</g>
-    <g opacity={progress}>{incoming.text}</g>
+    <g opacity={1 - focus}>{outgoing.text}</g>
+    <g opacity={focus}>{incoming.text}</g>
   </g>;
 }

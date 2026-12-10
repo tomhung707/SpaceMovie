@@ -53,6 +53,29 @@ h2 { font-size: 1rem; font-weight: 670; margin-bottom: .7rem; }
 button.primary { background: var(--accent); border-color: var(--accent); color: #172313; font-weight: 700; }
 button.primary:hover { background: #ddffab; }
 .status { grid-area: status; text-align: right; font-size: .84rem; color: var(--quiet); }
+.explorer-modes {
+  display: flex;
+  gap: .45rem;
+  padding: .55rem clamp(.8rem, 3vw, 2rem);
+  border-bottom: 1px solid var(--stroke);
+}
+.motion-library .preview-toolbar h2 { margin: 0; }
+.motion-library .motion-subject, .motion-layer { display: grid; gap: .75rem; }
+.motion-layer p, .motion-export p { color: var(--quiet); font-size: .82rem; line-height: 1.45; }
+.motion-slider span { display: flex; justify-content: space-between; }
+.motion-slider output { font-variant-numeric: tabular-nums; }
+.motion-snippet { margin-top: 1.2rem; }
+.motion-snippet textarea {
+  width: 100%;
+  resize: vertical;
+  border: 1px solid var(--stroke);
+  border-radius: .35rem;
+  padding: .65rem;
+  background: #111615;
+  color: inherit;
+  font-family: ui-monospace, monospace;
+}
+.motion-export { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; margin-top: .55rem; }
 
 .workbench { display: grid; grid-template-columns: minmax(300px, 24rem) minmax(0, 1fr); }
 .preview { grid-column: 2; grid-row: 1; min-width: 0; padding: clamp(.8rem, 3vw, 2rem); }

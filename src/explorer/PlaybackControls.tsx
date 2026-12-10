@@ -1,7 +1,7 @@
 import type { PlayerRef } from '@remotion/player';
 import React, { useEffect, useState, type RefObject } from 'react';
 
-export function PlaybackControls({ player, duration }: { player: RefObject<PlayerRef | null>; duration: number }) {
+export function PlaybackControls({ player, duration, silent }: { player: RefObject<PlayerRef | null>; duration: number; silent?: boolean }) {
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(false);
   const [frame, setFrame] = useState(0);
@@ -37,8 +37,8 @@ export function PlaybackControls({ player, duration }: { player: RefObject<Playe
           onChange={(event) => player.current?.seekTo(Number(event.target.value))} />
         <span aria-hidden="true">f{frame}/{duration - 1}</span>
       </label>
-      <button type="button" aria-label="Tắt tiếng" aria-pressed={muted}
-        onClick={() => muted ? player.current?.unmute() : player.current?.mute()}>{muted ? 'Bật tiếng' : 'Tắt tiếng'}</button>
+      {!silent && <button type="button" aria-label="Tắt tiếng" aria-pressed={muted}
+        onClick={() => muted ? player.current?.unmute() : player.current?.mute()}>{muted ? 'Bật tiếng' : 'Tắt tiếng'}</button>}
       {document.fullscreenEnabled && <button type="button" onClick={() => player.current?.requestFullscreen()}>Toàn màn hình</button>}
     </div>
   );
