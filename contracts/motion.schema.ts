@@ -22,7 +22,7 @@ export {
   type VisibilityDebugFlags,
 } from './visibility.ts';
 
-export const MOTION_RUNTIME_VERSION = 'cosmic-motion-1.4.0';
+export const MOTION_RUNTIME_VERSION = 'cosmic-motion-1.5.0';
 
 const nonNegInt = z.number().int().nonnegative();
 const posInt = z.number().int().positive();
@@ -344,6 +344,14 @@ export const MotionObjectTracksSchema = z.object({
 });
 export type MotionObjectTracks = z.infer<typeof MotionObjectTracksSchema>;
 
+export const DiagramBarSchema = z.object({
+  label: z.string().min(1).max(40),
+  value: z.number().finite(),
+  display: z.string().max(32).optional(),
+  color: HexColorSchema.optional(),
+});
+export type DiagramBar = z.infer<typeof DiagramBarSchema>;
+
 export const MotionObjectSpecSchema = z.object({
   id: z.string().min(1),
   kind: MotionObjectKindSchema,
@@ -395,6 +403,7 @@ export const MotionObjectSpecSchema = z.object({
   tracks: MotionObjectTracksSchema.optional(),
   motionLayers: z.array(ObjectMotionLayerSchema).optional(),
   persistMotionPhase: z.boolean().optional(),
+  safeViewportMarginPx: z.number().min(0).max(320).optional(),
   metadata: z
     .object({
       scaleLabel: z.string().max(48).optional(),
@@ -437,6 +446,17 @@ export const MotionObjectSpecSchema = z.object({
       tailAngleDeg: z.number().min(-360).max(360).optional(),
       diagramKind: z.enum(['line-graph', 'bar-chart', 'wave-pulse', 'vector-flow', 'orbit-diagram']).optional(),
       diagramValues: z.array(z.number()).max(24).optional(),
+      bars: z.array(DiagramBarSchema).min(1).max(10).optional(),
+      chartUnit: z.string().max(24).optional(),
+      beamStyle: z.enum(['ray', 'wave']).optional(),
+      showNearFarMarkers: z.boolean().optional(),
+      nearSideLabel: z.string().max(32).optional(),
+      farSideLabel: z.string().max(32).optional(),
+      showSelfRotationArc: z.boolean().optional(),
+      selfRotationDirection: z.enum(['ccw', 'cw', 'none']).optional(),
+      orbitalDirection: z.enum(['ccw', 'cw']).optional(),
+      referenceAxisDeg: z.number().min(-360).max(360).optional(),
+      conceptualLabel: z.string().max(48).optional(),
       drawOnDurationFrames: posInt.optional(),
       starTwinkleIntensity: z.number().min(0).max(1).optional(),
     })
@@ -677,6 +697,8 @@ export const MotionThemeSchema = z.object({
   mint: HexColorSchema.default('#34D399'),
   ink: HexColorSchema.default('#FFF7E8'),
   muted: HexColorSchema.default('#9DB4D8'),
+  edgeShadeOpacity: z.number().min(0).max(1).optional(),
+  nebulaOpacity: z.number().min(0).max(1).optional(),
 });
 export type MotionTheme = z.infer<typeof MotionThemeSchema>;
 
