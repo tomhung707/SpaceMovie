@@ -1,0 +1,879 @@
+{
+  "version": "14c.1",
+  "title": "Vì sao Mặt Trăng luôn hướng một mặt về Trái Đất?",
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "layout": "asymmetric",
+      "objective": "Tạo tương phản hai thiên thể và gắn dấu vàng vào một địa điểm trên bề mặt quay.",
+      "camera": {
+        "mode": "path",
+        "offset": null,
+        "look": [
+          0.17,
+          0.01,
+          0
+        ],
+        "center": [
+          245,
+          433
+        ],
+        "keys": [
+          {
+            "t": 0,
+            "position": [
+              0.45,
+              0.74,
+              6.15
+            ]
+          },
+          {
+            "t": 1,
+            "position": [
+              0.74,
+              0.42,
+              7.18
+            ]
+          }
+        ]
+      },
+      "entities": [
+        {
+          "id": "sun",
+          "asset": "sun",
+          "position": [
+            -4.5,
+            2.13,
+            2
+          ],
+          "radius": 0.38
+        },
+        {
+          "id": "earth",
+          "asset": "earth",
+          "position": [
+            -1.65,
+            0.53,
+            -0.57
+          ],
+          "radius": 1.16,
+          "spin": -50,
+          "lightFrom": "sun"
+        },
+        {
+          "id": "moon",
+          "asset": "moon",
+          "position": [
+            0.99,
+            -0.06,
+            0.51
+          ],
+          "radius": 1.28,
+          "lightFrom": "sun"
+        },
+        {
+          "id": "mark",
+          "asset": "surface-marker",
+          "position": [
+            -0.56,
+            0.37,
+            1.05
+          ],
+          "radius": 0.79,
+          "parent": "moon",
+          "color": "gold",
+          "layer": 3
+        }
+      ],
+      "annotations": [
+        {
+          "type": "anchor",
+          "value": "MẶT GẦN",
+          "position": [
+            363,
+            578
+          ],
+          "start": 0.51,
+          "target": "mark",
+          "size": 23,
+          "color": "gold"
+        }
+      ],
+      "composition": "mechanismDetail",
+      "host": {
+        "motion": "surprise",
+        "target": "moon",
+        "side": "left",
+        "y": 675,
+        "scale": 0.66
+      }
+    },
+    {
+      "id": "s02_counterexample",
+      "layout": "wide",
+      "objective": "Giữ góc nhìn gần từ trên xuống khi mô hình vệ tinh luôn giữ nguyên phương trong không gian.",
+      "camera": {
+        "mode": "hold",
+        "offset": [
+          0.24,
+          7.18,
+          3.41
+        ],
+        "target": "earth",
+        "center": [
+          267,
+          420
+        ],
+        "focal": 517
+      },
+      "entities": [
+        {
+          "id": "sun",
+          "asset": "sun",
+          "position": [
+            -3.3,
+            1.2,
+            3.32
+          ],
+          "radius": 0.31
+        },
+        {
+          "id": "ring",
+          "shape": "orbit",
+          "radius": 2.58,
+          "layer": -1,
+          "color": "ice",
+          "opacity": 0.83,
+          "lineWidth": 1.45
+        },
+        {
+          "id": "earth",
+          "asset": "earth",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "radius": 1.14,
+          "spin": -50,
+          "lightFrom": "sun"
+        },
+        {
+          "id": "orbital-basis",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": -14
+        },
+        {
+          "id": "moon",
+          "asset": "moon",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "radius": 0.49,
+          "lightFrom": "sun",
+          "motion": [
+            {
+              "type": "orbit",
+              "radius": 2.58,
+              "degrees": 222,
+              "easing": "smooth"
+            }
+          ],
+          "parent": "orbital-basis",
+          "rotation": 14
+        },
+        {
+          "id": "mark",
+          "asset": "surface-marker",
+          "position": [
+            -0.44,
+            0.27,
+            0
+          ],
+          "radius": 1.06,
+          "parent": "moon",
+          "color": "gold",
+          "layer": 3
+        }
+      ],
+      "annotations": [
+        {
+          "type": "mask",
+          "value": "NẾU KHÔNG TỰ QUAY",
+          "position": [
+            274,
+            171
+          ],
+          "start": 0.11,
+          "size": 30
+        },
+        {
+          "type": "comparison",
+          "value": "Dấu vàng giữ nguyên hướng",
+          "position": [
+            270,
+            658
+          ],
+          "start": 0.41,
+          "color": "gold"
+        }
+      ],
+      "composition": "mechanismDetail",
+      "grade": "diagram",
+      "links": [
+        {
+          "from": "moon",
+          "to": "mark",
+          "color": "gold",
+          "width": 2.5
+        }
+      ]
+    },
+    {
+      "id": "s03_synchronized",
+      "layout": "anchored",
+      "objective": "Cho vệ tinh tự quay cùng nhịp quỹ đạo và kéo đường chỉ thị hướng từ dấu về tâm Trái Đất.",
+      "camera": {
+        "mode": "hold",
+        "offset": [
+          0.24,
+          7.18,
+          3.41
+        ],
+        "target": "earth",
+        "center": [
+          267,
+          420
+        ],
+        "focal": 517
+      },
+      "entities": [
+        {
+          "id": "sun",
+          "asset": "sun",
+          "position": [
+            -3.3,
+            1.2,
+            3.32
+          ],
+          "radius": 0.31
+        },
+        {
+          "id": "ring",
+          "shape": "orbit",
+          "radius": 2.58,
+          "layer": -1,
+          "color": "ice",
+          "opacity": 0.83,
+          "lineWidth": 1.45
+        },
+        {
+          "id": "earth",
+          "asset": "earth",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "radius": 1.14,
+          "spin": -50,
+          "lightFrom": "sun"
+        },
+        {
+          "id": "orbital-basis",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": -236
+        },
+        {
+          "id": "moon",
+          "asset": "moon",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "radius": 0.49,
+          "lightFrom": "sun",
+          "motion": [
+            {
+              "type": "orbit",
+              "radius": 2.58,
+              "degrees": 360,
+              "easing": "smooth"
+            },
+            {
+              "type": "rotation",
+              "from": 0,
+              "to": -360,
+              "easing": "smooth"
+            }
+          ],
+          "parent": "orbital-basis"
+        },
+        {
+          "id": "mark",
+          "asset": "surface-marker",
+          "position": [
+            -0.44,
+            0.27,
+            0
+          ],
+          "radius": 1.06,
+          "parent": "moon",
+          "color": "gold",
+          "layer": 3
+        }
+      ],
+      "annotations": [
+        {
+          "type": "mask",
+          "value": "QUỸ ĐẠO VÀ TỰ QUAY",
+          "position": [
+            266,
+            173
+          ],
+          "start": 0.1,
+          "size": 32
+        },
+        {
+          "type": "comparison",
+          "value": "Dấu vàng hướng về Trái Đất",
+          "position": [
+            272,
+            650
+          ],
+          "start": 0.44,
+          "color": "cyan"
+        }
+      ],
+      "composition": "mechanismDetail",
+      "grade": "diagram",
+      "links": [
+        {
+          "from": "earth",
+          "to": "mark",
+          "color": "cyan",
+          "width": 1.5
+        },
+        {
+          "from": "moon",
+          "to": "mark",
+          "color": "gold",
+          "width": 2.5
+        }
+      ],
+      "bridge": {
+        "type": "match-anchor",
+        "anchor": "earth",
+        "frames": 13
+      }
+    },
+    {
+      "id": "s04_period",
+      "layout": "typography",
+      "objective": "Đặt con số lên trên và giữ cùng một hình để so một vòng quỹ đạo với một vòng tự quay.",
+      "camera": {
+        "mode": "hold",
+        "offset": [
+          0,
+          5.6,
+          5.8
+        ],
+        "target": "earth",
+        "center": [
+          274,
+          456
+        ],
+        "focal": 478
+      },
+      "entities": [
+        {
+          "id": "sun",
+          "asset": "sun",
+          "position": [
+            -3.3,
+            1.2,
+            3.32
+          ],
+          "radius": 0.31
+        },
+        {
+          "id": "ring",
+          "shape": "orbit",
+          "radius": 2.58,
+          "layer": -1,
+          "color": "ice",
+          "opacity": 0.83,
+          "lineWidth": 1.45
+        },
+        {
+          "id": "earth",
+          "asset": "earth",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "radius": 1.14,
+          "spin": -50,
+          "lightFrom": "sun"
+        },
+        {
+          "id": "orbital-basis",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": -2
+        },
+        {
+          "id": "moon",
+          "asset": "moon",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "radius": 0.49,
+          "lightFrom": "sun",
+          "motion": [
+            {
+              "type": "orbit",
+              "radius": 2.58,
+              "degrees": 360,
+              "easing": "smooth"
+            },
+            {
+              "type": "rotation",
+              "from": 0,
+              "to": -360,
+              "easing": "smooth"
+            }
+          ],
+          "parent": "orbital-basis"
+        },
+        {
+          "id": "mark",
+          "asset": "surface-marker",
+          "position": [
+            -0.44,
+            0.27,
+            0
+          ],
+          "radius": 1.06,
+          "parent": "moon",
+          "color": "gold",
+          "layer": 3
+        }
+      ],
+      "annotations": [
+        {
+          "type": "metric",
+          "value": "27,3 NGÀY",
+          "position": [
+            272,
+            192
+          ],
+          "start": 0.17
+        },
+        {
+          "type": "comparison",
+          "value": "1 VÒNG QUỸ ĐẠO",
+          "position": [
+            291,
+            612
+          ],
+          "start": 0.27
+        },
+        {
+          "type": "comparison",
+          "value": "1 VÒNG TỰ QUAY",
+          "position": [
+            291,
+            650
+          ],
+          "start": 0.5,
+          "color": "cyan"
+        }
+      ],
+      "composition": "mechanismDetail",
+      "grade": "diagram",
+      "links": [
+        {
+          "from": "earth",
+          "to": "mark",
+          "color": "cyan",
+          "width": 1.7
+        }
+      ],
+      "host": {
+        "motion": "explain",
+        "target": "earth",
+        "side": "left",
+        "y": 690,
+        "scale": 0.58,
+        "start": 0.17
+      }
+    },
+    {
+      "id": "s05_tides",
+      "layout": "cutaway",
+      "objective": "Dùng hai lực kéo về cùng một nguồn, rồi tiến gần để nhấn vùng gần có lực lớn hơn.",
+      "camera": {
+        "mode": "path",
+        "offset": null,
+        "look": [
+          0.38,
+          0.03,
+          0
+        ],
+        "center": [
+          265,
+          449
+        ],
+        "keys": [
+          {
+            "t": 0,
+            "position": [
+              -0.29,
+              0.52,
+              8.5
+            ]
+          },
+          {
+            "t": 0.56,
+            "position": [
+              0.14,
+              0.42,
+              7.1
+            ]
+          },
+          {
+            "t": 1,
+            "position": [
+              0.19,
+              0.42,
+              6.95
+            ]
+          }
+        ]
+      },
+      "entities": [
+        {
+          "id": "sun",
+          "asset": "sun",
+          "position": [
+            -4.4,
+            0.91,
+            1.2
+          ],
+          "radius": 0.39
+        },
+        {
+          "id": "earth",
+          "asset": "earth",
+          "position": [
+            -1.65,
+            0.27,
+            -0.17
+          ],
+          "radius": 1.18,
+          "spin": -50,
+          "lightFrom": "sun"
+        },
+        {
+          "id": "moon",
+          "asset": "moon",
+          "position": [
+            1.48,
+            0.11,
+            0.41
+          ],
+          "radius": 1.06,
+          "lightFrom": "sun"
+        },
+        {
+          "id": "near",
+          "asset": "surface-marker",
+          "position": [
+            -0.64,
+            0.22,
+            0.77
+          ],
+          "radius": 0.63,
+          "parent": "moon",
+          "color": "gold",
+          "layer": 3
+        },
+        {
+          "id": "far",
+          "asset": "surface-marker",
+          "position": [
+            0.63,
+            0.22,
+            0.77
+          ],
+          "radius": 0.54,
+          "parent": "moon",
+          "color": "cyan",
+          "layer": 3
+        },
+        {
+          "id": "near-tip",
+          "position": [
+            -1.39,
+            0.22,
+            0.77
+          ],
+          "radius": 1,
+          "parent": "moon"
+        },
+        {
+          "id": "far-tip",
+          "position": [
+            0.27,
+            0.22,
+            0.77
+          ],
+          "radius": 1,
+          "parent": "moon"
+        }
+      ],
+      "annotations": [
+        {
+          "type": "mask",
+          "value": "LỰC THỦY TRIỀU",
+          "position": [
+            269,
+            160
+          ],
+          "start": 0.1,
+          "size": 33
+        },
+        {
+          "type": "anchor",
+          "value": "PHÍA GẦN",
+          "position": [
+            182,
+            585
+          ],
+          "start": 0.27,
+          "target": "near",
+          "size": 24,
+          "color": "gold",
+          "end": 0.78
+        },
+        {
+          "type": "anchor",
+          "value": "PHÍA XA",
+          "position": [
+            400,
+            561
+          ],
+          "start": 0.3,
+          "target": "far",
+          "size": 22,
+          "color": "cyan",
+          "end": 0.78
+        },
+        {
+          "type": "settle",
+          "value": "Nhịp quay chậm dần",
+          "position": [
+            328,
+            634
+          ],
+          "start": 0.72,
+          "size": 25,
+          "color": "gold"
+        }
+      ],
+      "composition": "mechanismDetail",
+      "links": [
+        {
+          "from": "near",
+          "to": "near-tip",
+          "kind": "arrow",
+          "color": "gold",
+          "width": 4.2,
+          "start": 0.17
+        },
+        {
+          "from": "far",
+          "to": "far-tip",
+          "kind": "arrow",
+          "color": "teal",
+          "width": 2.4,
+          "start": 0.17
+        }
+      ]
+    },
+    {
+      "id": "s06_payoff",
+      "layout": "foreground",
+      "objective": "Giữ dấu mặt gần và dùng nền xa có viền mỏng khi máy quay trở lại hình mở đầu.",
+      "camera": {
+        "mode": "path",
+        "offset": null,
+        "look": [
+          0.14,
+          0.1,
+          0
+        ],
+        "center": [
+          254,
+          451
+        ],
+        "keys": [
+          {
+            "t": 0,
+            "position": [
+              -0.56,
+              0.57,
+              7.8
+            ]
+          },
+          {
+            "t": 0.46,
+            "position": [
+              0.27,
+              0.46,
+              7.04
+            ]
+          },
+          {
+            "t": 1,
+            "position": [
+              0.62,
+              0.42,
+              7.08
+            ]
+          }
+        ]
+      },
+      "entities": [
+        {
+          "id": "sun",
+          "asset": "sun",
+          "position": [
+            -4.4,
+            2.3,
+            1.25
+          ],
+          "radius": 0.44
+        },
+        {
+          "id": "earth",
+          "asset": "earth",
+          "position": [
+            -1.68,
+            0.43,
+            -0.3
+          ],
+          "radius": 1.22,
+          "spin": -50,
+          "lightFrom": "sun"
+        },
+        {
+          "id": "moon",
+          "asset": "moon",
+          "position": [
+            1.1,
+            0.12,
+            0.62
+          ],
+          "radius": 1.18,
+          "lightFrom": "sun",
+          "motion": [
+            {
+              "type": "follow-through",
+              "amount": 7
+            }
+          ]
+        },
+        {
+          "id": "mark",
+          "asset": "surface-marker",
+          "position": [
+            -0.55,
+            0.35,
+            0.95
+          ],
+          "radius": 0.75,
+          "parent": "moon",
+          "color": "gold",
+          "layer": 3
+        },
+        {
+          "id": "foreground",
+          "asset": "asteroid",
+          "position": [
+            -3.24,
+            -1.82,
+            2.75
+          ],
+          "radius": 0.7,
+          "opacity": 0.45,
+          "layer": 1,
+          "motion": [
+            {
+              "type": "tracking",
+              "delta": [
+                -0.61,
+                -0.29,
+                -0.2
+              ]
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "type": "keyword",
+          "value": "KHÓA THỦY TRIỀU",
+          "position": [
+            271,
+            174
+          ],
+          "start": 0.12
+        },
+        {
+          "type": "anchor",
+          "value": "GÓC NHÌN HƠI DAO ĐỘNG",
+          "position": [
+            352,
+            619
+          ],
+          "start": 0.53,
+          "target": "mark",
+          "color": "cyan",
+          "size": 21
+        }
+      ],
+      "composition": "mechanismDetail",
+      "host": {
+        "motion": "brand-signature",
+        "target": "earth",
+        "side": "left",
+        "y": 683,
+        "scale": 0.66
+      },
+      "bridge": {
+        "type": "spatial-continuity",
+        "anchor": "moon",
+        "frames": 17
+      }
+    }
+  ]
+}

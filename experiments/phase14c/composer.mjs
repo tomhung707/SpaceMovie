@@ -182,7 +182,9 @@ export function compose(spec,scene,local,frames,absolute,plugins={}){
       if(safe)host={x,y,scale:scene.host.scale??.61,move:scene.host.motion,opacity:Math.max(.15,from*to),target:{x:target?.[0]??270,y:target?.[1]??390}};
     }
   }
-  return {art,host,labels,camera:{mode:scene.camera.mode,position:c.pos,forward:c.ahead,up:c.up,fov:c.fov,metric:c.focusWidth,target:c.target},
+  return {art,host,labels,camera:{mode:scene.camera.mode,position:c.pos,forward:c.ahead,up:c.up,fov:c.fov,metric:c.focusWidth,target:c.target,
+    ...(plugins.anchors?{center:[c.cx??270,c.cy??418],focal:c.focal}:{})},
     anchors:plugins.anchors?.map(ref=>[ref,projected(ref)]),
+    worldAnchors:plugins.anchors?.map(ref=>[ref,anchor(ref)]),
     visibleAssets:order.filter(e=>e.asset&&e.opacity>.01&&project(e.position,c)).map(e=>e.asset),objective:scene.objective};
 }

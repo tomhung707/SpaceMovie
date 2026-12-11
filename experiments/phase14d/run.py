@@ -11,6 +11,7 @@ CACHE = STUDIO / '.cache/phase14d-run'
 OUT = STUDIO / 'out/phase14d-review'
 PRIOR = STUDIO / 'out/phase14c-worktree'
 PREVIEWS = STUDIO / 'out/phase14c-review'
+os.environ.setdefault('PHASE_SCENE_CACHE', str(CACHE))
 
 
 def run(name, timeout, argv, output=OUT):

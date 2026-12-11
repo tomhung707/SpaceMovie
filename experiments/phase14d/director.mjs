@@ -1,4 +1,4 @@
-import { mix,smooth } from '../phase14b/world-camera.mjs';
+import { add,interpolateTrack,mix,smooth,sub } from '../phase14b/world-camera.mjs';
 import { colors,group,n,stroke,svgPath,text } from '../phase14b/geometry.mjs';
 import { palette } from '../phase14c/assets.mjs';
 import { cameraAt } from '../phase14c/camera.mjs';
@@ -29,8 +29,18 @@ const clamp=(v,low,high)=>Math.max(low,Math.min(high,v));
 function camera(scene,override){
   return (rig,p,anchor)=>{
     const adjusted=override?.camera??rig;
-    const eye=cameraAt(adjusted,p,anchor),base=layouts[scene.layout??'hero'];
+    let eye=cameraAt(adjusted,p,anchor);
+    const base=layouts[scene.layout??'hero'];
     const center=keyframe(adjusted.centerKeys,p,adjusted.center??base);
+    const incoming=override?.incoming;
+    if(incoming){
+      const old=incoming.camera,delta=sub(anchor(incoming.anchor),incoming.oldPoint);
+      eye=interpolateTrack([
+        {t:0,position:add(old.position,delta),target:add(old.target,delta),focal:old.focal},
+        {t:1,position:eye.pos,target:eye.target,focal:eye.focal}
+      ],incoming.progress);
+      return {...eye,cx:mix(old.center[0],center[0],incoming.progress),cy:mix(old.center[1],center[1],incoming.progress)};
+    }
     return {...eye,cx:center[0]+(override?.shift?.[0]??0),cy:center[1]+(override?.shift?.[1]??0)};
   };
 }
@@ -98,7 +108,7 @@ export function presentation(data,i,frame){
   const a=old.anchors?.[0]?.[1]??b;
   if(bridge.type==='match-anchor'){
     const shift=[(a[0]-b[0])*(1-u),(a[1]-b[1])*(1-u)];
-    return {...result,art:old.art+group(result.art,shift[0],shift[1],1,0,`opacity="${n(u)}"`)};
+    return layer(data.spec,current,local,span,frame,{anchors:keyed,shift});
   }
   if(bridge.type==='foreground-wipe'){
     const x=-116+772*u;
@@ -112,7 +122,6 @@ export function presentation(data,i,frame){
     return {...result,art:`<defs><clipPath id="${id}"><circle cx="${n(b[0])}" cy="${n(b[1])}" r="${n(radius)}"/></clipPath></defs>`+
       old.art+`<g clip-path="url(#${id})">${result.art}</g>`};
   }
-  const shift=[mix(a[0]-b[0],0,u),mix(a[1]-b[1],0,u)];
-  const continuous=layer(data.spec,current,local,span,frame,{anchors:keyed,shift});
-  return {...continuous,art:old.art+group(continuous.art,0,0,1,0,`opacity="${n(u)}"`)};
+  return layer(data.spec,current,local,span,frame,{anchors:keyed,
+    incoming:{camera:old.camera,oldPoint:old.worldAnchors[0][1],anchor:bridge.anchor,progress:u}});
 }

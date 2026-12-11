@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { pose,project } from '../phase14b/world-camera.mjs';
+import { compose } from '../phase14c/composer.mjs';
 import { lod,asset } from './premium.mjs';
 import { layouts,presentation,transitions,validateDirection } from './director.mjs';
 import { reel } from './reel-scenes.mjs';
@@ -45,4 +47,35 @@ test('the reel exercises twelve layouts and distinct four transition bodies',()=
   assert.match(wipe.art,/<clipPath id="wipe-/);
   assert.match(portal.art,/<clipPath id="portal-/);
   assert.notEqual(wipe.art,portal.art);
+});
+
+test('match cut aligns the physical anchor and continuity starts from the registered view',()=>{
+  const data=reel();
+  for(const i of [1,10]){
+    const f=data.timeline.shots[i].globalStartFrame;
+    const frame=presentation(data,i,f);
+    const scene=data.spec.scenes[i-1];
+    const previous=presentation(data,i-1,f-1);
+    assert.ok(frame.anchors?.[0][1],scene.id);
+    assert.ok(frame.anchors[0][1].every((p,j)=>Math.abs(p-previous.camera.center[j])<1e-4));
+    assert.equal((frame.art.match(/fill="#060B18"/g)??[]).length,1);
+    assert.notDeepEqual(presentation(data,i,f+22).camera.center,frame.camera.center);
+  }
+});
+
+test('Moon comparison moves on its orbit in both halves and keeps the required marker orientation',()=>{
+  const spec=JSON.parse(fs.readFileSync(new URL('./specs/moon.json',import.meta.url),'utf8'));
+  for(const [i,s] of spec.scenes.slice(1,3).entries()){
+    const sample=f=>compose(spec,s,f,200,f,{anchors:['earth','moon','mark']}).worldAnchors.map(a=>a[1]);
+    const [earth,start,markStart]=sample(0);
+    const [,end,markEnd]=sample(110);
+    assert.ok(Math.hypot(...start.map((x,j)=>x-end[j]))>1.8);
+    const startX=markStart[0]-start[0],endX=markEnd[0]-end[0];
+    if(i===0)assert.ok(Math.abs(startX-endX)<1e-8);
+    else{
+      const dot=(left,right)=>left.reduce((sum,x,j)=>sum+x*right[j],0);
+      assert.ok(dot(earth.map((x,j)=>x-start[j]),markStart.map((x,j)=>x-start[j]))>0);
+      assert.ok(dot(earth.map((x,j)=>x-end[j]),markEnd.map((x,j)=>x-end[j]))>0);
+    }
+  }
 });
