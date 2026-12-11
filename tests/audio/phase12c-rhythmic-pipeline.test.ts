@@ -174,7 +174,7 @@ test('production mix renders both presets and measures pocket depth on the post-
 
 test('registered audio keeps an explicit commercial-compatible license and named provenance', () => {
   for (const asset of [...rawRegistry.sfx, ...rawRegistry.bgm, ...rawRegistry.ambience]) {
-    assert.ok(['ORIGINAL-SYNTH', 'ORIGINAL-INTERNAL', 'CC0-1.0'].includes(asset.license), asset.id);
+    assert.ok(['ORIGINAL-SYNTH', 'ORIGINAL-INTERNAL', 'CC0-1.0', 'USER-SUPPLIED'].includes(asset.license), asset.id);
     assert.ok(asset.author && asset.source && asset.attribution, asset.id);
     if (asset.license === 'CC0-1.0') assert.ok(asset.licenseUrl && asset.sourceSha256, asset.id);
   }

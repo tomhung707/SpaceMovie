@@ -1786,6 +1786,35 @@
         "loop"
       ],
       "notes": "Fourteen bars of plucked synth, bass and an airy pad."
+    },
+    {
+      "id": "tomhung-quirky-cosmic-bgm",
+      "path": "bgm/tomhung-quirky-cosmic-bgm.wav",
+      "durationMs": 64590,
+      "bpm": 118,
+      "mood": "playful-curious",
+      "trackRole": "score",
+      "loopable": true,
+      "version": "1.0.0",
+      "source": "user-upload:uploaded_media_1796960332456.mp3",
+      "license": "USER-SUPPLIED",
+      "preview": "public/bgm/tomhung-quirky-cosmic-bgm.wav",
+      "compatibleRigs": [
+        "cosmic-vector-v1",
+        "tomhung-cosmic-v1",
+        "stickman-v1"
+      ],
+      "author": "User Supplied",
+      "attribution": "User-supplied background music (confirm YouTube commercial/Content ID rights before publishing).",
+      "libraryGroup": "BGM",
+      "tags": [
+        "score",
+        "quirky",
+        "synth",
+        "cosmic",
+        "user-supplied"
+      ],
+      "notes": "Normalized to -24.0 LUFS from user-uploaded MP3 with seamless zero-slope loop seam."
     }
   ],
   "ambience": [

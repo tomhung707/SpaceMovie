@@ -9,6 +9,7 @@ import { AudioRegistrySchema } from '../../contracts/registry.schema.ts';
 import { BriefSchema } from '../../contracts/brief.schema.ts';
 import { CompiledTimelineSchema } from '../../contracts/timeline.schema.ts';
 import { AUDIO_MIX_PRESETS } from '../../src/audio/mix/audio-presets.ts';
+import { measureLoopSeam } from '../../src/audio/mix/master-qc.ts';
 import { applySoundDirection } from '../../src/audio/sound-director.ts';
 import { runAudioQaV2 } from '../../src/audio/audio-qa-v2.ts';
 
@@ -97,4 +98,29 @@ test('runAudioQaV2 flags inaudible BGM and preserves AUDIO_QA_INCOMPLETE transpa
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
+});
+
+test('user-supplied BGM tomhung-quirky-cosmic-bgm is canonical 48kHz stereo, passes loop seam QC, and works with preferredBgmAssetId', async () => {
+  const bgm = registry.bgm.find((b) => b.id === 'tomhung-quirky-cosmic-bgm');
+  assert.ok(bgm, 'tomhung-quirky-cosmic-bgm must be registered');
+  assert.equal(bgm.license, 'USER-SUPPLIED');
+  const wavPath = path.join(ROOT, 'public', bgm.path);
+  assert.ok(fs.existsSync(wavPath), `Missing BGM WAV at ${wavPath}`);
+  const seam = await measureLoopSeam(wavPath);
+  assert.equal(seam.pass, true, `Loop seam QC failed: ${JSON.stringify(seam)}`);
+
+  const venusDir = path.join(ROOT, 'projects/cosmic-tai-sao-tren-sao-kim-mot-vong-tu-quay-la');
+  const brief = BriefSchema.parse(JSON.parse(fs.readFileSync(path.join(venusDir, 'brief.json'), 'utf8')));
+  const timeline = CompiledTimelineSchema.parse(JSON.parse(fs.readFileSync(path.join(venusDir, 'timeline.json'), 'utf8')));
+  const res = applySoundDirection({
+    timeline,
+    brief,
+    registry,
+    preset: 'cinematic-balanced',
+    seed: 13,
+    preferredBgmAssetId: 'tomhung-quirky-cosmic-bgm',
+  });
+  assert.deepEqual(res.summary.bgmAssets, ['tomhung-quirky-cosmic-bgm']);
+  assert.ok((res.timeline.scoreSpans?.length ?? 0) === timeline.shots.length);
+  assert.ok(res.timeline.scoreSpans?.every((s) => s.assetId === 'tomhung-quirky-cosmic-bgm'));
 });

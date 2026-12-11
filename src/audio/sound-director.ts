@@ -118,8 +118,9 @@ export function applySoundDirection(input: {
   registry: AudioRegistry;
   preset: AudioMixPreset;
   seed?: number;
+  preferredBgmAssetId?: string;
 }): SoundDirectionResult {
-  const { timeline, brief, registry, preset } = input;
+  const { timeline, brief, registry, preset, preferredBgmAssetId } = input;
   const seed = input.seed ?? brief?.seed ?? 13;
   const presetCfg = AUDIO_MIX_PRESETS[preset];
   const fps = timeline.fps;
@@ -154,7 +155,12 @@ export function applySoundDirection(input: {
       const bShot = briefShotMap.get(shot.id);
       const mood = inferMusicMoodForShot(shot, bShot, idx, baseTimeline.shots.length, bgmIds);
       const existingId = shot.audioCues?.scoreMood;
-      const chosenId = existingId && bgmIds.has(existingId) ? existingId : mood.assetId;
+      const chosenId =
+        preferredBgmAssetId && bgmIds.has(preferredBgmAssetId)
+          ? preferredBgmAssetId
+          : existingId && bgmIds.has(existingId)
+            ? existingId
+            : mood.assetId;
       const vol = Number(Math.min(0.95, presetCfg.scoreGain * mood.gainMult).toFixed(4));
       musicArc.push({
         shotId: shot.id,
