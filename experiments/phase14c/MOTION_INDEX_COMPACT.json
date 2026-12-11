@@ -1,0 +1,29 @@
+{
+  "object": [
+    "orbit",
+    "rotation",
+    "floating",
+    "breathing",
+    "elastic-settle",
+    "particle-flow",
+    "collision",
+    "morph",
+    "reveal",
+    "tracking",
+    "follow-through",
+    "light-pulse",
+    "scale-comparison"
+  ],
+  "type": [
+    "hold",
+    "masked-rise",
+    "kinetic",
+    "counter"
+  ],
+  "transition": [
+    "cut",
+    "match",
+    "fade",
+    "aperture"
+  ]
+}

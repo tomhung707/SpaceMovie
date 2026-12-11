@@ -1,0 +1,15 @@
+{
+  "hold": "Read values in a locked spatial composition.",
+  "path": "Logarithmic keyframes interpolate real camera vectors.",
+  "dolly": "Change observer range on the same subject.",
+  "orbit": "Change azimuth and elevation around a world anchor.",
+  "tracking": "Keep the camera offset relative to a moving entity.",
+  "fly-through": "Advance a moving observer through staggered depth.",
+  "surface-descent": "Lower altitude in a local spherical observation basis.",
+  "macro": "Change observer range far enough to reveal asset LOD.",
+  "perspective": "Change focal length and observer range together.",
+  "foreground-occlusion": "Cross a near entity before revealing a farther anchor.",
+  "semantic-scale": "Rebind a logarithmic camera move to a named visual anchor.",
+  "roll": "Change orientation around the viewing axis.",
+  "focus-transfer": "Shift the center of attention between two projected points."
+}

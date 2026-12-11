@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TomHưng Universal Scene Spec",
+  "type": "object", "required": ["version", "title", "scenes"], "additionalProperties": false,
+  "properties": {
+    "version": {"const": "14c.1"}, "title": {"type": "string", "minLength": 1},
+    "scenes": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/scene"}}
+  },
+  "$defs": {
+    "ref": {"type": "string", "minLength": 1},
+    "vector": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+    "time": {"type": "number", "minimum": 0, "maximum": 1},
+    "key": {"type": "object", "required": ["t", "value"], "properties": {"t": {"$ref": "#/$defs/time"}, "value": {"anyOf": [{"type": "number"}, {"$ref": "#/$defs/vector"}]}, "easing": {"enum": ["linear", "smooth", "enter", "exit"]}}},
+    "track": {"type": "object", "required": ["type"], "properties": {"type": {"enum": ["orbit", "rotation", "floating", "breathing", "elastic-settle", "particle-flow", "collision", "morph", "reveal", "tracking", "follow-through", "light-pulse", "scale-comparison", "keys"]}, "keys": {"type": "array", "items": {"$ref": "#/$defs/key"}}, "property": {"enum": ["position", "scale", "rotation", "opacity"]}}},
+    "entity": {
+      "type": "object", "required": ["id"],
+      "properties": {"id": {"$ref": "#/$defs/ref"}, "asset": {"$ref": "#/$defs/ref"}, "parent": {"$ref": "#/$defs/ref"}, "variant": {"type": "string"},
+        "shape": {"enum": ["asset", "orbit"]}, "position": {"$ref": "#/$defs/vector"}, "rotation": {"type": "number"}, "scale": {"type": "number", "exclusiveMinimum": 0}, "radius": {"type": "number", "exclusiveMinimum": 0},
+        "anchors": {"type": "object", "additionalProperties": {"$ref": "#/$defs/vector"}}, "motion": {"type": "array", "items": {"$ref": "#/$defs/track"}},
+        "layer": {"type": "number"}, "lightFrom": {"$ref": "#/$defs/ref"}, "aimAwayFrom": {"$ref": "#/$defs/ref"}, "surfaceNormal": {"$ref": "#/$defs/vector"}}
+    },
+    "scene": {
+      "type": "object", "required": ["id", "objective", "composition", "camera", "entities"],
+      "properties": {
+        "id": {"$ref": "#/$defs/ref"}, "objective": {"type": "string", "minLength": 1},
+        "composition": {"enum": ["anchoredOrbit", "parallelComparison", "mechanismDetail", "perspectiveHandOff", "causePath", "revealPayoff"]},
+        "camera": {"type": "object", "required": ["mode"], "properties": {
+          "mode": {"enum": ["hold", "path", "dolly", "orbit", "tracking", "fly-through", "surface-descent", "macro", "perspective", "foreground-occlusion", "semantic-scale", "roll", "focus-transfer"]},
+          "target": {"$ref": "#/$defs/ref"}, "endTarget": {"$ref": "#/$defs/ref"}, "offset": {"$ref": "#/$defs/vector"},
+          "keys": {"type": "array", "minItems": 2, "items": {"type": "object", "required": ["t", "position"], "properties": {"t": {"$ref": "#/$defs/time"}, "position": {"$ref": "#/$defs/vector"}, "look": {"$ref": "#/$defs/vector"}}}}
+        }},
+        "entities": {"type": "array", "items": {"$ref": "#/$defs/entity"}},
+        "links": {"type": "array", "items": {"type": "object", "required": ["from", "to"]}},
+        "text": {"type": "array", "items": {"type": "object", "required": ["content"], "properties": {"animation": {"enum": ["hold", "masked-rise", "kinetic", "counter"]}, "content": {"type": "string", "maxLength": 56}}}},
+        "transition": {"enum": ["cut", "fade", "aperture", "match"]},
+        "host": {"type": "object", "required": ["motion"], "properties": {"motion": {"enum": ["surprise", "thinking", "point-right", "point-left", "brand-signature", "idle-float", "look-at", "explain"]}}},
+        "sfx": {"type": "array", "items": {"type": "object", "required": ["role", "at"], "properties": {"role": {"enum": ["hook", "reveal", "transition", "transformation", "payoff"]}, "at": {"$ref": "#/$defs/time"}}}}
+      }
+    }
+  }
+}
