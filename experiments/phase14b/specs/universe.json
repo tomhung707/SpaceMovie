@@ -1,0 +1,55 @@
+{
+  "title": "Vũ trụ lớn đến mức nào?",
+  "route": "universe",
+  "direction": "Mở khung để đặt tuổi vũ trụ cạnh bề ngang vùng quan sát được. Bám theo ánh sáng từ Mặt Trời đến Trái Đất, rồi lùi qua sao gần nhất để lộ đĩa Ngân Hà. Giữ điểm quan sát trong khung khi khoảng cách giãn ra và kết bằng bề ngang vùng quan sát được ngày nay.",
+  "shots": [
+    {
+      "beat": "s01_hook",
+      "choice": "scale-hook",
+      "label": "Tuổi và kích thước",
+      "emphasis": 0.94,
+      "focus": "center",
+      "intent": "Đặt 13,8 tỷ năm tuổi cạnh bề ngang 93 tỷ năm ánh sáng."
+    },
+    {
+      "beat": "s02_sunlight",
+      "choice": "sunlight-follow",
+      "label": "8 phút 20 giây",
+      "emphasis": 0.68,
+      "focus": "right",
+      "intent": "Theo ánh sáng đến Trái Đất rồi dùng quãng đường tia sáng đi trong một năm để giải thích năm ánh sáng."
+    },
+    {
+      "beat": "s03_nearest_star",
+      "choice": "signal-journey",
+      "label": "Hơn 4 năm ánh sáng",
+      "emphasis": 0.74,
+      "focus": "left",
+      "intent": "Cho thấy ánh sáng đến hôm nay đã rời ngôi sao hơn bốn năm trước."
+    },
+    {
+      "beat": "s04_milky_way",
+      "choice": "galactic-pullback",
+      "label": "100.000 năm ánh sáng",
+      "emphasis": 0.84,
+      "focus": "center",
+      "intent": "Lùi ra để vùng sao lân cận thu thành một chấm trong đĩa Ngân Hà."
+    },
+    {
+      "beat": "s05_expansion",
+      "choice": "expand-grid",
+      "label": "Không gian giãn nở",
+      "emphasis": 0.92,
+      "focus": "center",
+      "intent": "Giữ điểm nhận trong khung để thấy nơi phát có thể xa hơn khi tia sáng tới."
+    },
+    {
+      "beat": "s06_payoff",
+      "choice": "observable-volume",
+      "label": "93 tỷ năm ánh sáng",
+      "emphasis": 1,
+      "focus": "center",
+      "intent": "Chỉ rõ bề ngang vùng quan sát được và để ngỏ kích thước toàn bộ vũ trụ."
+    }
+  ]
+}

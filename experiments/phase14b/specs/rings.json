@@ -1,0 +1,71 @@
+{
+  "title": "Nếu Trái Đất có vành đai giống Sao Thổ thì sao?",
+  "route": "rings",
+  "direction": "Máy quay lướt từ mặt vành xuống ngang mép để thấy dải rộng thu thành vệt mảnh. Từ mặt đất, góc nhìn chuyển từ xích đạo lên vĩ độ cao để thấy vệt mở thành vòm rồi hạ về chân trời. Góc nhìn từ quỹ đạo cho thấy bóng vành đổi vị trí theo mùa trước khi trở lại hai góc nhìn chính.",
+  "shots": [
+    {
+      "beat": "s01_hook",
+      "choice": "orbital-establish",
+      "label": "",
+      "emphasis": 0.94,
+      "focus": "center",
+      "intent": "Thấy vành đai bao quanh Trái Đất."
+    },
+    {
+      "beat": "s02_baseline",
+      "choice": "grain-dive",
+      "label": "Hạt trong vành đai",
+      "emphasis": 0.68,
+      "focus": "center",
+      "intent": "Tiến sát dải vành để thấy các hạt nhỏ."
+    },
+    {
+      "beat": "s02b_edge",
+      "choice": "plane-cross",
+      "label": "Mặt vành và mép vành",
+      "emphasis": 0.86,
+      "focus": "center",
+      "intent": "Xoay xuống ngang mép để thấy dải rộng thu lại."
+    },
+    {
+      "beat": "s03_mechanism",
+      "choice": "equator-pov",
+      "label": "Tại xích đạo",
+      "emphasis": 0.83,
+      "focus": "center",
+      "intent": "Nhìn từ mặt đất để thấy mép vành thành vệt mảnh."
+    },
+    {
+      "beat": "s04_compare",
+      "choice": "midlat-pov",
+      "label": "Xa xích đạo hơn",
+      "emphasis": 0.91,
+      "focus": "center",
+      "intent": "Nhìn chếch vào mặt vành để thấy vòm sáng về phía xích đạo."
+    },
+    {
+      "beat": "s04b_horizon",
+      "choice": "horizon-check",
+      "label": "Ở vĩ độ cao",
+      "emphasis": 0.74,
+      "focus": "center",
+      "intent": "Theo vòm sáng hạ thấp đến nơi đường cong Trái Đất có thể che khuất vành."
+    },
+    {
+      "beat": "s05_effect",
+      "choice": "seasonal-shadow",
+      "label": "Bóng vành theo mùa",
+      "emphasis": 0.72,
+      "focus": "center",
+      "intent": "Theo bóng vành dịch trên mặt đất khi góc chiếu nắng thay đổi."
+    },
+    {
+      "beat": "s06_payoff",
+      "choice": "return-sightlines",
+      "label": "Cùng một vành đai",
+      "emphasis": 0.96,
+      "focus": "center",
+      "intent": "Đối chiếu hướng nhìn từ hai nơi để nối vệt mảnh và vòm sáng với cùng một vành."
+    }
+  ]
+}

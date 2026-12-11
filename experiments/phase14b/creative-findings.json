@@ -1,0 +1,52 @@
+{
+  "status": "HUMAN_REVIEW_PENDING",
+  "method": "Kiểm tra các khung hình giải mã từ MP4 của từng cảnh, các điểm từng có che chữ, cùng quỹ đạo từng frame. Kiểm thử này không xác nhận độ chính xác từng từ của phụ đề hoặc đánh giá mức hiểu của khán giả.",
+  "rings": {
+    "scenes": [
+      [98, "Hook", "Vành đai cắt bố cục theo đường chéo và chữ khóa nhận diện chủ đề ngay đầu."],
+      [330, "Chi tiết hạt", "Ô tròn tiến vào mẫu trên cùng vành; 24 hạt minh họa có che khuất và tách lớp."],
+      [492, "Mặt và mép", "Giữ hành tinh làm mốc khi đảo phía nhìn mặt phẳng vành. Quỹ đạo cắt mặt phẳng tại frame 569."],
+      [738, "Xích đạo", "Vành chiếu thành đường rất mảnh phía trên vị trí quan sát trên bờ."],
+      [889, "Vĩ độ trung gian", "Cùng loại tiền cảnh, nhưng vành thành dải rộng; nhân vật và phụ đề tách rời."],
+      [1058, "Vĩ độ cao", "Vành mất khỏi bầu trời; bờ vẫn còn làm mốc chiều sâu."],
+      [1247, "Bóng vành", "Chiếu sáng có pha và bóng cùng hướng; đường ngắm minh họa thay đổi theo mùa."],
+      [1419, "Payoff", "Hai ô đối chiếu giữ đồng thời góc xích đạo và vĩ độ trung gian."]
+    ],
+    "observations": [
+      {"frame": 889, "status": "VERIFIED_IN_ENCODED_MP4", "detail": "Đã dịch TomHưng lên trên dải phụ đề, xác minh lại tại 29,63 giây."},
+      {"frame": 1058, "status": "VISUAL_WARNING", "detail": "Ở 35,27 giây, một mẩu tiền cảnh sáng bị cắt bên trái. Cảnh cố ý trống vành nhưng điểm sáng dễ hút mắt."},
+      {"frame": 330, "status": "ILLUSTRATIVE_LIMIT", "detail": "Mật độ và cỡ hạt là minh họa. Cảnh vĩ độ cao phụ thuộc bán kính hữu hạn của vành đã giả định."}
+    ]
+  },
+  "hole": {
+    "scenes": [
+      [81, "Hook", "Đĩa nghiêng và hiệu ứng cuộn tạo điểm nhìn gần, với câu hỏi mở đầu và TomHưng."],
+      [262, "Máy thu", "Dấu xung đi theo đường từ nguồn tới máy thu và đổi sang tông đỏ."],
+      [464, "Người rơi", "Camera áp sát với cùng tâm, đồng hồ chỉ thời gian riêng."],
+      [660, "Ranh giới", "Hai miền giữ đường ngang chung, xung dưới ranh giới đi vào tâm."],
+      [865, "Lực thủy triều", "Mũi tên chân dài hơn đầu; dải phụ đề tách khỏi TomHưng và lớp sáng đĩa."],
+      [1075, "So khối lượng", "Hai ô phân biệt khối lượng sao và siêu nặng, đặt người rơi ở hai tỷ lệ."],
+      [1293, "Payoff", "Quay lại hình đĩa và tín hiệu hướng vào trong cùng TomHưng."]
+    ],
+    "observations": [
+      {"frame": 865, "status": "VERIFIED_IN_ENCODED_MP4", "detail": "Đã thu halo và nâng TomHưng. Kiểm tra lại 28,63, 28,83 và 29,23 giây."},
+      {"frame": 660, "status": "ILLUSTRATIVE_LIMIT", "detail": "Sơ đồ hướng truyền tín hiệu và cung sáng là minh họa định tính. Đường đi của tia sáng chưa được tính tương đối tính."},
+      {"frame": 1075, "status": "MOBILE_REVIEW_RECOMMENDED", "detail": "Các nhãn phụ trong hai ô nhỏ hơn nhãn cảnh. Cần xác nhận độ đọc trên màn hình điện thoại."}
+    ]
+  },
+  "universe": {
+    "scenes": [
+      [102, "Hook", "Trái Đất làm neo thị giác trong trường sao, tiêu đề hỏi trực tiếp."],
+      [315, "Chặng ánh sáng một", "Xung chạy giữa Mặt Trời và Trái Đất. Nhãn chính cho thời gian bay."],
+      [540, "Chặng ánh sáng hai", "Giữ nguồn bên trái và đổi mốc sang Proxima để so khoảng cách."],
+      [741, "Ngân Hà", "Mở ra các cánh xoắn, đánh dấu vùng Mặt Trời gần rìa trường hình."],
+      [959, "Giãn nở", "Tách chuyển động ánh sáng trên lưới khỏi độ rộng thay đổi của lưới."],
+      [1199, "Vũ trụ quan sát được", "Khoanh phạm vi quan sát trên một trường thiên hà rộng hơn và giữ nhãn kích thước phía trên."]
+    ],
+    "observations": [
+      {"frame": 680, "status": "VERIFIED_IN_ENCODED_MP4", "detail": "Đã bỏ số lặp ở dưới, giữ nhãn 100.000 năm ánh sáng phía trên khi chuyển sang Ngân Hà."},
+      {"frame": 1190, "status": "VERIFIED_IN_ENCODED_MP4", "detail": "Ở 39,67 giây chỉ còn một nhãn 93 tỷ năm ánh sáng. Khung tròn khoanh phần quan sát được."},
+      {"frame": 22, "status": "CAPTION_WARNING", "detail": "Câu hỏi kết thúc và từ đầu câu kế tiếp có thể cùng xuất hiện trên một trang tại 0,73 giây. Cần người duyệt timing và highlight."}
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "title": "Điều gì xảy ra khi rơi vào hố đen?",
+  "route": "hole",
+  "direction": "Máy quay mở bằng cú rơi, rồi chuyển ra xa để thấy tín hiệu đỏ dần, yếu đi và thưa dần. Góc nhìn trở lại người đang rơi khi họ vượt chân trời sự kiện. Mặt cắt cho thấy tín hiệu từ bên trong không thể thoát ra. Máy quay làm rõ vì sao chân bị kéo mạnh hơn đầu, rồi đối chiếu hai khối lượng để thấy lực kéo dãn có thể trở nên dữ dội trước hoặc sau khi qua ranh giới.",
+  "shots": [
+    {
+      "beat": "s01_hook",
+      "choice": "infall-hook",
+      "label": "",
+      "emphasis": 0.9,
+      "focus": "center",
+      "intent": "Bám theo người rơi để mở câu hỏi."
+    },
+    {
+      "beat": "s02_baseline",
+      "choice": "receiver-view",
+      "label": "Nhìn từ xa",
+      "emphasis": 0.72,
+      "focus": "left",
+      "intent": "Cho thấy tín hiệu đến đỏ hơn, yếu hơn và thưa dần."
+    },
+    {
+      "beat": "s03_mechanism",
+      "choice": "traveler-view",
+      "label": "Đồng hồ của người rơi",
+      "emphasis": 0.84,
+      "focus": "right",
+      "intent": "Theo đồng hồ của người rơi khi họ vượt ranh giới."
+    },
+    {
+      "beat": "s03b_boundary",
+      "choice": "one-way-section",
+      "label": "Chân trời sự kiện",
+      "emphasis": 0.81,
+      "focus": "center",
+      "intent": "Dùng mặt cắt để thấy tín hiệu bên trong không có đường thoát."
+    },
+    {
+      "beat": "s04_compare",
+      "choice": "tidal-section",
+      "label": "Lực thủy triều",
+      "emphasis": 0.86,
+      "focus": "center",
+      "intent": "Làm rõ chân bị kéo mạnh hơn đầu dọc theo hướng rơi."
+    },
+    {
+      "beat": "s05_effect",
+      "choice": "mass-comparison",
+      "label": "Trước hay sau ranh giới?",
+      "emphasis": 0.92,
+      "focus": "center",
+      "intent": "Đối chiếu vị trí kéo dãn mạnh ở hố đen khối lượng sao và siêu nặng."
+    },
+    {
+      "beat": "s06_payoff",
+      "choice": "causal-payoff",
+      "label": "Không còn đường quay lại",
+      "emphasis": 1,
+      "focus": "center",
+      "intent": "Giữ nét ở ranh giới khi đường rơi tiếp tục vào trong."
+    }
+  ]
+}
