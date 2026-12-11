@@ -1,98 +1,86 @@
-# HƯỚNG DẪN SỬ DỤNG NHANH — TOMHƯNG PRODUCTION STUDIO (`TOMHUNG_QUICK_START.md`)
+# HƯỚNG DẪN SỬ DỤNG HẰNG NGÀY — TOMHƯNG PRODUCTION STUDIO (`tomhung-production-v1.0`)
 
-Tài liệu thao tác hằng ngày để tạo và xuất YouTube Shorts kiến thức vũ trụ TomHưng (`9:16`, `30 FPS`, tiếng Việt, `cosmic-motion-1.5.0`) bằng Codex CLI trên Windows.
-
----
-
-## 1. Mở Codex tại `D:\animation-studio`
-Mở PowerShell tại đúng thư mục gốc của studio trước khi chạy Codex:
-```powershell
-cd D:\animation-studio
-codex.cmd
-```
-*(Hoặc chạy một lần không tương tác qua CLI:)*
-```powershell
-codex.cmd exec --sandbox workspace-write --json -C D:\animation-studio "Làm video Short về <chủ đề của bạn>."
-```
-> Skill `.agents/skills/tomhung-production/SKILL.md` được Codex tự động nhận diện từ thư mục dự án.
+Tài liệu vận hành chính thức để sản xuất YouTube Shorts khoa học vũ trụ TomHưng (`9:16`, `30 FPS`, tiếng Việt, runtime `cosmic-motion-1.5.0`) ngay trong **Codex Extension (Antigravity)** tại `D:\animation-studio`.
 
 ---
 
-## 2. Tạo video mới chỉ từ tên chủ đề
-Trong phiên Codex tại `D:\animation-studio`, chỉ cần nhập một câu mô tả chủ đề:
-> `"Làm video Short về tại sao bầu trời có màu xanh?"`
+## 1. Cấu hình mặc định đã khóa (`tomhung-production-v1.0`)
 
-Codex sẽ tự động đi qua quy trình chuẩn (`P01 -> P08`, dừng ở `HUMAN_REVIEW_PENDING`):
-1. Khởi tạo khung thư mục bằng `npm.cmd run produce -- --topic="<chủ đề>" --mode=quality --init-only`.
-2. Tra cứu nguồn khoa học gốc (`NASA` / `ESA` / `NOAA` / `NIST`) qua `web_search` và kiểm tra `memory/source-cache.json`.
-3. Tạo `source-ledger.json`, `claim-ledger.json`, `script.md`, `comprehension-questions.json`, `brief.json`.
-4. Chạy `npm.cmd run produce -- --preflight --project=projects/cosmic-<slug>` để bắt lỗi schema / Clean Visual / thương hiệu trước khi thu giọng.
-5. Chạy `npm.cmd run produce -- --project=projects/cosmic-<slug> --mode=quality --preview-only --bundle --concurrency=4` để tổng hợp giọng VieNeu-TTS, mix âm thanh `-14 LUFS`, xuất preview `540×960`, contact sheet WebP và gói duyệt Lite `< 5 MB`.
+| Thành phần | Giá trị mặc định đã khóa | Tùy chọn linh hoạt |
+| --- | --- | --- |
+| **Giọng đọc Shorts** | **`voice-tomhung`** (`Xuân Vĩnh` #14, VieNeu-TTS V3 Turbo local `.venv-audio`) | Cố định cho mọi Shorts từ v1.0 trở đi |
+| **Audio Mix Preset** | **`cinematic-balanced`** (BGM rõ nét, tách 2 kHz, `shorts-14lufs`, Mobile 1–4 kHz SNR `>= 13 dB`) | `--audio-preset=cinematic-energetic` (chủ đề hành động, giả định, thảm họa, cao trào)<br>`--audio-preset=original-soft` (nội dung nhẹ nhàng, êm dịu) |
+| **Sound Direction & QA** | **Automatic Sound Direction** + **Audio QA 2.0** bật mặc định | Xuất kèm `sfx-event-timeline.json` & `audio-qa-v2-report.json` |
+| **Nhạc nền (BGM)** | `cosmic-curiosity-bed` + `deep-space-bed` | `--bgm=tomhung-quirky-cosmic-bgm` (nhớ xác minh quyền YouTube Content ID trước khi công khai) |
+| **Hình ảnh & Thương hiệu** | Clean Visual (`0` nguồn/debug/cảnh báo tỷ lệ trên video), `tomhung-cosmic-v1`, camera/motion v1.5.0 | Bảo toàn 100%, không tự đăng video |
 
-*(Kiểm thử nhanh trước khi tạo mà không ghi file:)*
+---
+
+## 2. Cách sử dụng hằng ngày trong Codex Extension (Antigravity)
+
+1. Mở **Antigravity** tại workspace `D:\animation-studio` và mở **Codex Extension**.
+2. Chỉ cần nhập **1 chủ đề** hoặc **danh sách nhiều chủ đề**:
+   - **1 video:**
+     > `"Làm video Short về: Tại sao bầu trời ban đêm lại tối?"`
+   - **Nhiều video tuần tự:**
+     > `"Sản xuất lần lượt 3 video Shorts sau: (1) Điều gì xảy ra nếu Mặt Trời nguội đi 10%? (2) Sao Thổ có nổi được trên mặt nước không? (3) Tại sao sao neutron quay nhanh đến vậy?"`
+3. Codex sẽ tự động dùng skill `$tomhung-production`, nghiên cứu nguồn khoa học gốc, viết kịch bản, kiểm tra `--preflight`, tạo giọng `voice-tomhung`, chạy Automatic Sound Direction + Audio QA 2.0, xuất **preview `540×960`**, **contact sheet WebP** và **Review ZIP Lite (`< 5 MB`)**, rồi **dừng ở `HUMAN_REVIEW_PENDING`** (tuyệt đối không tự render 1080p master và không tự đăng).
+
+---
+
+## 3. Lệnh CLI chuẩn (nếu chạy thủ công trong PowerShell tại `D:\animation-studio`)
+
+### Sản xuất 1 video
 ```powershell
+# Kiểm tra nhanh cấu hình & trùng chủ đề (không ghi file)
 npm.cmd run produce -- --dry-run --topic="<chủ đề>" --mode=quality
-```
 
----
-
-## 3. Chỉnh sửa video đã có
-Chỉnh trực tiếp các file nội dung trong `projects/cosmic-<slug>/` (chỉ sửa nội dung của project đó, **không sửa `src/` hay `contracts/`**):
-- Sửa lời thoại: `projects/cosmic-<slug>/script.md` và trường `dialogueText` tương ứng trong `brief.json`.
-- Sửa hình ảnh, bố cục, camera hoặc `claim-ledger.json`: `projects/cosmic-<slug>/brief.json`.
-
-Sau đó kiểm tra nhanh và render lại phần thay đổi (tận dụng cache TTS cho các câu không đổi lời thoại):
-```powershell
+# Khởi tạo khung project -> (viết brief/script/ledgers) -> Preflight trước TTS
+npm.cmd run produce -- --topic="<chủ đề>" --mode=quality --init-only
 npm.cmd run produce -- --preflight --project=projects/cosmic-<slug>
-npm.cmd run produce -- --project=projects/cosmic-<slug> --resume --preview-only --bundle --concurrency=4
+
+# Tạo giọng, mix âm thanh (mặc định cinematic-balanced), QA & xuất preview + bundle
+npm.cmd run produce -- --project=projects/cosmic-<slug> --mode=quality --preview-only --bundle --concurrency=4
+
+# Ví dụ đổi sang energetic cho chủ đề thảm họa/giả định, hoặc dùng nhạc nền upload:
+npm.cmd run produce -- --project=projects/cosmic-<slug> --mode=quality --preview-only --bundle --concurrency=4 --audio-preset=cinematic-energetic
+npm.cmd run produce -- --project=projects/cosmic-<slug> --mode=quality --preview-only --bundle --concurrency=4 --bgm=tomhung-quirky-cosmic-bgm
 ```
 
----
-
-## 4. Tiếp tục project bị gián đoạn
-Kiểm tra checkpoint hiện tại mà không làm thay đổi file:
+### Sản xuất nhiều chủ đề tuần tự & Resume khi gián đoạn
+Mỗi video có checkpoint độc lập tại `projects/cosmic-<slug>/production-state.json` (và trạng thái hàng đợi ở `projects/batch-queue.json`). Khi gián đoạn, chạy tiếp mà **không làm lại** các video đã hoàn thành hoặc câu thoại TTS đã cache:
 ```powershell
+# Kiểm tra tiến độ từng video
 npm.cmd run produce -- --project=projects/cosmic-<slug> --status
-```
-Chạy tiếp từ checkpoint chưa hoàn tất (`--resume` giữ nguyên các đoạn giọng VieNeu-TTS và alignment hợp lệ đã cache):
-```powershell
+
+# Tiếp tục 1 video bị gián đoạn
 npm.cmd run produce -- --project=projects/cosmic-<slug> --resume --preview-only --bundle --concurrency=4
+
+# Hàng đợi tuần tự nhiều chủ đề (maxGpuConcurrency=1, autoUpload=false)
+npm.cmd run produce -- queue add projects/cosmic-<slug-1> --queue=projects/batch-queue.json
+npm.cmd run produce -- queue add projects/cosmic-<slug-2> --queue=projects/batch-queue.json
+npm.cmd run produce -- queue run --queue=projects/batch-queue.json --concurrency=4
+npm.cmd run produce -- queue resume --queue=projects/batch-queue.json --concurrency=4
 ```
-Nếu cần xem chi tiết log render đầy đủ của Remotion: mở `out/cosmic-<slug>/render-preview.log`.
 
 ---
 
-## 5. Xuất master 1080p (`1080×1920`) sau khi duyệt preview
-Hệ thống chặn render `1080p` mặc định cho đến khi có phê duyệt của con người. Thực hiện đúng 3 bước:
-```powershell
-# Bước 1: Kiểm tra điều kiện xuất master
-npm.cmd run produce -- --master-preflight --project=projects/cosmic-<slug>
+## 4. Checklist kiểm tra trung thực trước khi xuất Master `1080×1920`
 
-# Bước 2: Phê duyệt bản preview hiện tại
-npm.cmd run produce -- approve projects/cosmic-<slug> --by="user" --notes="Preview approved"
+Trước khi duyệt `approve` và render `1080p`, **luôn kiểm tra đủ 4 mục sau** (hệ thống không bao giờ che giấu cảnh báo):
 
-# Bước 3: Xuất master 1080x1920 (JPEG q=90 nhanh ~2.2x so với PNG; bỏ --image-format nếu muốn PNG gốc)
-npm.cmd run produce -- master projects/cosmic-<slug> --concurrency=4 --image-format=jpeg --jpeg-quality=90
-```
-File thành phẩm xuất tại `out/cosmic-<slug>/cosmic-<slug>-1080x1920.mp4` (log tại `out/cosmic-<slug>/render-master.log`).
-
----
-
-## 6. Vị trí gói đăng (`publish-package`)
-Mọi tài liệu phục vụ đăng YouTube Shorts nằm tại:
-- `projects/cosmic-<slug>/publish-package/`
-  - `description.txt` (mô tả video + danh sách nguồn khoa học đầy đủ)
-  - `titles.json` (gợi ý tiêu đề)
-  - `hashtags.txt` (thẻ gợi ý)
-  - `subtitles.srt` (phụ đề đồng bộ giọng đọc)
-  - `thumbnail-9x16.webp` (ảnh thu nhỏ dọc)
-  - `source-credits.md`, `credits-and-licenses.md`, `metadata.json`
-
-Gói duyệt nhẹ (`< 5 MB`) nằm tại `out/review-bundles/cosmic-<slug>-review-lite.zip` và video preview nằm tại `out/cosmic-<slug>/preview.mp4`.
-
----
-
-## 7. Đổi chủ đề mà không chỉnh runtime
-- **Không cần chạm tới `src/`, `contracts/` hay cài thêm thư viện** khi chuyển từ chủ đề này sang chủ đề khác (`hố đen`, `sao Kim`, `vành đai Trái Đất`, `lịch sử ánh sáng vũ trụ`...).
-- Toàn bộ cảnh quay, chuyển động, camera, đồ thị (`diagram-graph`), mặt cầu (`horizon-sphere`), tia sáng (`beamStyle: "ray"`), biểu cảm TomHưng và âm thanh đều được khai báo qua JSON trong `projects/cosmic-<slug>/brief.json`.
-- Nếu tạo biến thể góc nhìn mới trên cùng một chủ đề cũ, đặt tên project riêng (ví dụ `projects/cosmic-<slug>-v2`) để không ghi đè dữ liệu cũ.
+1. **Nghe & xem preview (`out/cosmic-<slug>/preview.mp4` + `contact-sheet.webp`):**
+   - Kiểm tra giọng `Xuân Vĩnh`, nhạc nền, SFX khớp nhịp hành động, phụ đề không tràn vùng an toàn di động `9:16`.
+2. **Kiểm tra trạng thái Alignment & Audio QA 2.0 (`out/cosmic-<slug>/audio-qa-report.json` & `audio-qa-v2-report.json`):**
+   - Nếu `alignmentConfidenceStatus` (hoặc `audioQaVerdict`) là **`AUDIO_QA_INCOMPLETE`**, mở `audio-qa-report.json` xem danh sách token confidence thấp từ CTC alignment, nghe lại đúng giây đó trên `preview.mp4` để chắc chắn chữ karaoke không lệch nhịp thoại rồi mới duyệt.
+   - Kiểm tra `mixQualityStatus: "PASS"`, `clippingDetected: false`, `speechBandMaskingSnrDb >= 11–13 dB`.
+3. **Kiểm tra QA hình ảnh, chuyển động & khoa học (`qaSummary`):**
+   - `spaceQaStatus` không `FAIL`, `renderedMotionQaStatus` và `creativeQaStatus` rõ ràng, toàn bộ số liệu/tuyên bố khớp `source-ledger.json` & `claim-ledger.json`.
+4. **Duyệt & Xuất Master Full HD `1080×1920` (chỉ chạy sau khi bạn hài lòng):**
+   ```powershell
+   npm.cmd run produce -- --master-preflight --project=projects/cosmic-<slug>
+   npm.cmd run produce -- approve projects/cosmic-<slug> --by="user" --notes="Nghe & xem preview đạt"
+   npm.cmd run produce -- master projects/cosmic-<slug> --concurrency=4 --image-format=jpeg --jpeg-quality=90
+   ```
+   - File Full HD xuất tại `out/cosmic-<slug>/cosmic-<slug>-1080x1920.mp4`.
+   - Bộ tài liệu đăng thủ công lên YouTube nằm tại `projects/cosmic-<slug>/publish-package/` (`description.txt`, `titles.json`, `hashtags.txt`, `subtitles.srt`, `thumbnail-9x16.webp`, `source-credits.md`, `credits-and-licenses.md`).

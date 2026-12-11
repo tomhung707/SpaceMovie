@@ -63,6 +63,8 @@
     { "id": "L35", "sourcePhase": "13B", "rule": "Never ship cosmic explainer Shorts without audible BGM or with buried BGM/SFX (-44 to -56 LUFS). Target BGM clearly audible beneath speech (12-21 LU below voice on Shorts) with 2 kHz speech-carve EQ and dynamic ducking." },
     { "id": "L36", "sourcePhase": "13B", "rule": "Use deterministic 6-category Sound Direction (foreground, character acting, camera/transition, scientific reveal/pulse, hero UI/metric tick, pre-payoff riser/resolve) with stereo pan from scene X and cooldowns to avoid spam or 3x asset repeats." },
     { "id": "L37", "sourcePhase": "13B", "rule": "Pair sound enhancements with transient-controlled bus compression so mobile VO speech clarity (1-4 kHz masking SNR >= 11-13 dB) and peak headroom stay intact without muting SFX body." },
-    { "id": "L38", "sourcePhase": "13B", "rule": "Audio QA 2.0 must measure individual post-master stems and keep mixQualityStatus strictly separate from CTC alignmentConfidenceStatus (AUDIO_QA_INCOMPLETE) and unexecuted humanListeningTest (PENDING_HUMAN_REVIEW)." }
+    { "id": "L38", "sourcePhase": "13B", "rule": "Audio QA 2.0 must measure individual post-master stems and keep mixQualityStatus strictly separate from CTC alignmentConfidenceStatus (AUDIO_QA_INCOMPLETE) and unexecuted humanListeningTest (PENDING_HUMAN_REVIEW)." },
+    { "id": "L39", "sourcePhase": "13B-lock", "rule": "Use locked Shorts voice voice-tomhung (VieNeu-TTS V3 Turbo preset 'Xuân Vĩnh' #14) across all future TomHưng YouTube Shorts." },
+    { "id": "L40", "sourcePhase": "13B-lock", "rule": "Apply Production Lock defaults: cinematic-balanced as default audio mix preset, cinematic-energetic for action/hypothetical/catastrophe/climax topics, original-soft for gentle calm topics, with Automatic Sound Direction and Audio QA 2.0 active by default and per-video checkpoints for sequential multi-topic batches." }
   ]
 }

@@ -63,8 +63,8 @@ export type PythonVideoMotionReport = {
     mainSubjectActivePct: number | null;
     tomHungMeanDiff: number | null;
     tomHungMeanFlowPx: number | null;
-    backgroundMeanDiff: number;
-    backgroundMeanFlowPx: number;
+    backgroundMeanDiff: number | null;
+    backgroundMeanFlowPx: number | null;
     maxStaticDwellSec: number;
     textJitterEvents: number;
   }>;
@@ -719,12 +719,12 @@ export function auditTimelineMotionQuality(
     }
 
     const subjFlows = px.shots.map((s) => s.mainSubjectMeanFlowPx).filter((v): v is number => v !== null);
-    const bgFlows = px.shots.map((s) => s.backgroundMeanFlowPx);
+    const bgFlows = px.shots.map((s) => s.backgroundMeanFlowPx).filter((v): v is number => v !== null);
     meanSubjectFlowPx = subjFlows.length ? Number((subjFlows.reduce((a, b) => a + b, 0) / subjFlows.length).toFixed(4)) : null;
     meanBackgroundFlowPx = bgFlows.length ? Number((bgFlows.reduce((a, b) => a + b, 0) / bgFlows.length).toFixed(4)) : null;
 
     for (const s of px.shots) {
-      if (!s.justifiedHold && s.mainSubjectMeanDiff !== null && s.mainSubjectMeanDiff < 0.45 && (s.mainSubjectMeanFlowPx ?? 0) < 0.05 && s.backgroundMeanDiff > 1.2) {
+      if (!s.justifiedHold && s.mainSubjectMeanDiff !== null && s.mainSubjectMeanDiff < 0.45 && (s.mainSubjectMeanFlowPx ?? 0) < 0.05 && (s.backgroundMeanDiff ?? 0) > 1.2) {
         errorCodes.add(QA_ERROR_CODES.BACKGROUND_ONLY_MOTION);
         issues.push({
           code: QA_ERROR_CODES.BACKGROUND_ONLY_MOTION,

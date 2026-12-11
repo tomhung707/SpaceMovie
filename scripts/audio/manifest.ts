@@ -32,7 +32,13 @@ export function resolveManifestShots(
       }
       return [];
     }
-    const voiceId = shot.voiceId ?? (shot.role === 'narrator' ? 'narrator-vi-cinematic' : DEFAULT_VOICE);
+    const voiceId =
+      shot.voiceId ??
+      (brief.style === 'cosmic-motion-v1'
+        ? 'voice-tomhung'
+        : shot.role === 'narrator'
+          ? 'narrator-vi-cinematic'
+          : DEFAULT_VOICE);
     const { emotion, ...options } = settings[shot.id] ?? {};
     const voice = resolveVoice(registry, voiceId, text, settings[shot.id]);
     return [{ shot, text, normalizedText, voiceId, voice, emotion, options }];

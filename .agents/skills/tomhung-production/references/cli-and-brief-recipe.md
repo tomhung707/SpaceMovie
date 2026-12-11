@@ -2,14 +2,21 @@
 
 ## 1. Exact CLI Entrypoints
 ```powershell
-# 1) Initialize topic checkpoint & check defaults/duplication
+# 1) Initialize topic checkpoint & check defaults/duplication (`cinematic-balanced` + `voice-tomhung` default)
 npm.cmd run produce -- --topic="Điều gì xảy ra nếu Trái Đất ngừng quay?" --mode=quality --init-only
 
 # 2) Run fast schema + Clean Visual + Brand Acting preflight BEFORE TTS
 npm.cmd run produce -- --preflight --project=projects/cosmic-<slug>
 
-# 3) Run deterministic P05-P10 preview + QA + draft publish-package + review ZIP (resume-safe)
-npm.cmd run produce -- --project=projects/cosmic-<slug> --mode=quality --preview-only --bundle
+# 3) Run deterministic P05-P10 preview + Sound Director + Audio QA 2.0 + QA + bundle (resume-safe)
+npm.cmd run produce -- --project=projects/cosmic-<slug> --mode=quality --preview-only --bundle --concurrency=4
+# Optional preset/BGM overrides: --audio-preset=cinematic-energetic|original-soft  --bgm=tomhung-quirky-cosmic-bgm
+
+# 4) Sequential multi-topic queue (each item isolated with checkpoint & heartbeat)
+npm.cmd run produce -- queue add projects/cosmic-<slug-1> --queue=projects/batch-queue.json
+npm.cmd run produce -- queue add projects/cosmic-<slug-2> --queue=projects/batch-queue.json
+npm.cmd run produce -- queue run --queue=projects/batch-queue.json --concurrency=4
+npm.cmd run produce -- queue resume --queue=projects/batch-queue.json --concurrency=4
 
 # 4) Resume after interruption or targeted brief refinement without re-synthesizing valid VO
 npm.cmd run produce -- --project=projects/cosmic-<slug> --resume --preview-only --bundle --concurrency=4
@@ -35,9 +42,10 @@ npm.cmd run produce -- master projects/cosmic-<slug> --concurrency=4 --image-for
   `"character-led-opening"`, `"side-by-side-comparison"`, `"extreme-scale-comparison"`, `"journey-follow-path"`, `"scientific-cutaway"`, `"fullscreen-science-viz"`, `"character-reaction-closeup"`, `"cause-effect-transformation"`, `"split-screen-comparison"`, `"top-down-diagram"`, `"macro-insert"`, `"pov-observer"`
   *(Always vary `compositionFamily` across consecutive shots — streak must be `< 3` and `hostBesidePlanetRatio <= 0.6`!)*
 - **Recommended Audio Assets (`assets/audio.registry.json`):**
-  - Voice (`narrator`): `"narrator-vi-explainer"`
+  - Voice (`narrator` & `host` Shorts default): **`"voice-tomhung"`** (VieNeu-TTS V3 Turbo preset `Xuân Vĩnh` #14 — locked `tomhung-production-v1.0`)
+  - Audio Mix Preset Default: **`"cinematic-balanced"`** (`--audio-preset=cinematic-energetic` for action/hypothetical/catastrophe/climax; `--audio-preset=original-soft` for soft calm topics), with Automatic Sound Direction (`sfx-event-timeline.json`) & Audio QA 2.0 (`audio-qa-v2-report.json`) active by default.
   - Ambience (`audioCues.ambience`): `"deep-space-bed"`
-  - Underscore (`audioCues.scoreMood`): `"cosmic-curiosity-bed"` (clean `>= 14 dB` headroom under VieNeu-TTS!) or `"calm-pulse-bgm"` (`mystery-intro-score` / `lantern-tension-score` are slightly hotter; keep manual `cinematicSfx` volume `<= 0.25` during speech, and NEVER add manual `tomhung-brand-signature` if `motionEvents` already triggers `brand-signature`!).
+  - Underscore (`audioCues.scoreMood`): `"cosmic-curiosity-bed"` default, or `"tomhung-quirky-cosmic-bgm"` (`--bgm=tomhung-quirky-cosmic-bgm`) when commercial/Content ID rights for the user upload are verified. Always inspect `audioQaVerdict` (`AUDIO_QA_INCOMPLETE` never hidden) and `audio-qa-v2-report.json` before `approve` + `master`.
 
 ## 3. Schema Checklist to Pass L1–L7 & L11 First Try
 1. **Top-level Brief fields:**

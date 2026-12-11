@@ -136,6 +136,7 @@ def analyze(manifest_path: str, video_path: str, ffmpeg_exe: str, out_path: str)
         "tomHungPairs": 0,
         "backgroundDiffSum": 0.0,
         "backgroundFlowSum": 0.0,
+        "backgroundPairs": 0,
         "textMaxDiff": 0.0,
         "textPairs": 0,
         "textCenterJitterCount": 0,
@@ -194,8 +195,10 @@ def analyze(manifest_path: str, video_path: str, ffmpeg_exe: str, out_path: str)
             acc["pairs"] += 1
             acc["globalDiffSum"] += st_global["meanDiff"]
             acc["globalFlowSum"] += st_global["meanFlowPx"]
-            acc["backgroundDiffSum"] += st_bg["meanDiff"]
-            acc["backgroundFlowSum"] += st_bg["meanFlowPx"]
+            if np.any(m_bg) and st_bg["meanDiff"] is not None:
+                acc["backgroundPairs"] += 1
+                acc["backgroundDiffSum"] += st_bg["meanDiff"]
+                acc["backgroundFlowSum"] += st_bg["meanFlowPx"]
             if np.any(m_subj):
                 acc["subjectPairs"] += 1
                 acc["subjectDiffSum"] += st_subj["meanDiff"]
@@ -224,6 +227,7 @@ def analyze(manifest_path: str, video_path: str, ffmpeg_exe: str, out_path: str)
     for s in manifest.get("shots", []):
         acc = shot_acc[s["shotId"]]
         p = max(1, acc["pairs"])
+        bp = max(1, acc["backgroundPairs"])
         sp = max(1, acc["subjectPairs"])
         tp = max(1, acc["tomHungPairs"])
         dwell_sec = round(acc["maxStaticRun"] / sample_fps, 2)
@@ -240,8 +244,8 @@ def analyze(manifest_path: str, video_path: str, ffmpeg_exe: str, out_path: str)
             "mainSubjectActivePct": round(acc["subjectActivePctSum"] / sp, 2) if acc["subjectPairs"] > 0 else None,
             "tomHungMeanDiff": round(acc["tomHungDiffSum"] / tp, 3) if acc["tomHungPairs"] > 0 else None,
             "tomHungMeanFlowPx": round(acc["tomHungFlowSum"] / tp, 4) if acc["tomHungPairs"] > 0 else None,
-            "backgroundMeanDiff": round(acc["backgroundDiffSum"] / p, 3),
-            "backgroundMeanFlowPx": round(acc["backgroundFlowSum"] / p, 4),
+            "backgroundMeanDiff": round(acc["backgroundDiffSum"] / bp, 3) if acc["backgroundPairs"] > 0 else None,
+            "backgroundMeanFlowPx": round(acc["backgroundFlowSum"] / bp, 4) if acc["backgroundPairs"] > 0 else None,
             "maxStaticDwellSec": dwell_sec,
             "textJitterEvents": acc["textCenterJitterCount"],
         })

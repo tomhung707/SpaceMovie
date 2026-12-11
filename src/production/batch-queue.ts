@@ -2,6 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { z } from 'zod';
+import type { AudioMixPreset } from '../../contracts/audio.schema.ts';
+import type { ProductionMode } from '../../contracts/memory.schema.ts';
 import {
   BatchItemStatusSchema,
   writeFileAtomic,
@@ -110,12 +112,26 @@ export async function processBatchQueue(options: {
   queuePath: string;
   resume?: boolean;
   executor?: BatchExecutor;
+  audioPreset?: AudioMixPreset;
+  preferredBgmAssetId?: string;
+  mode?: ProductionMode;
+  concurrency?: number;
 }): Promise<BatchQueue> {
   const root = options.root ?? process.cwd();
   const queue = loadOrCreateQueue(options.queuePath);
 
   const defaultExecutor: BatchExecutor = async (item) => {
-    const res = await runFullProduction({ root, projectDir: item.projectDir });
+    const res = await runFullProduction({
+      root,
+      projectDir: item.projectDir,
+      force: false,
+      previewOnly: true,
+      bundle: true,
+      mode: options.mode ?? 'quality',
+      concurrency: options.concurrency ?? 4,
+      audioPreset: options.audioPreset,
+      preferredBgmAssetId: options.preferredBgmAssetId,
+    });
     if (res.qa.overallStatus === 'FAIL') return { status: 'qa-failed' };
     return { status: res.state.status };
   };

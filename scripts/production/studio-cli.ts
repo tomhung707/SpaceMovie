@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { AudioMixPresetSchema, type AudioMixPreset } from '../../contracts/audio.schema.ts';
 import { ProductionModeSchema, type ProductionMode } from '../../contracts/memory.schema.ts';
 import {
   enqueueProject,
@@ -93,6 +94,9 @@ async function main() {
   const imageFormat = imageFormatRaw === 'jpeg' || imageFormatRaw === 'png' ? imageFormatRaw : undefined;
   const jpegQualityRaw = getFlag('--jpeg-quality=');
   const jpegQuality = jpegQualityRaw ? Number(jpegQualityRaw) : undefined;
+  const audioPresetRaw = getFlag('--audio-preset=');
+  const audioPreset: AudioMixPreset | undefined = audioPresetRaw ? AudioMixPresetSchema.parse(audioPresetRaw) : undefined;
+  const preferredBgmAssetId = getFlag('--bgm=');
 
   // Standalone flag-driven invocations (no positional subcommand)
   if (!cmd && (topicFlag || projectFlag || statusFlag || dryRun || initOnly || previewOnly || preflightFlag || masterPreflightFlag)) {
@@ -174,6 +178,7 @@ async function main() {
           ? checkTopicDuplication(topicFlag, loadStudioMemory(root).topicHistory)
           : { duplicate: false, exactMatch: undefined, relatedMatches: [] };
       const existingBrief = fs.existsSync(path.join(absProjectDir, 'brief.json'));
+      const resolvedAudioPreset: AudioMixPreset = audioPreset ?? 'cinematic-balanced';
       console.log(
         JSON.stringify(
           {
@@ -183,6 +188,14 @@ async function main() {
             mode,
             durationRange: durationRange ?? { min: 45, max: 60 },
             previewScale,
+            defaults: {
+              voiceId: 'voice-tomhung',
+              voicePreset: 'Xuân Vĩnh',
+              audioMixPreset: resolvedAudioPreset,
+              autoSoundDirection: resolvedAudioPreset !== 'original-soft',
+              audioQaV2: true,
+              preferredBgmAssetId: preferredBgmAssetId ?? 'cosmic-curiosity-bed',
+            },
             existingProject: existingBrief,
             duplicationWarning:
               dupCheck.duplicate || dupCheck.relatedMatches.length > 0
@@ -198,12 +211,13 @@ async function main() {
               'P03:script(script.md,comprehension-questions)',
               'P04:storyboard(brief.json)',
               'P05:validate+asset-plan',
-              'P06:speech(VieNeu-TTS+alignment)',
-              'P07:compile+mix',
+              'P06:speech(VieNeu-TTS voice-tomhung + alignment)',
+              'P07:compile+sound-director+mix+audio-qa-v2',
               'P08:qa+preview+publish-package',
               'GATE:HUMAN_REVIEW_PENDING(no-1080p-master)',
             ],
             masterRenderAllowed: false,
+            autoPublishAllowed: false,
           },
           null,
           2,
@@ -215,7 +229,7 @@ async function main() {
     if (initOnly) {
       const topic = topicFlag ?? 'Chủ đề khoa học vũ trụ mới';
       const title = getFlag('--title=');
-      const res = initProject({ root, projectDir: resolvedProjectDir, topic, title, mode, durationRange });
+      const res = initProject({ root, projectDir: resolvedProjectDir, topic, title, mode, durationRange, audioPreset });
       console.log(
         JSON.stringify(
           {
@@ -232,7 +246,7 @@ async function main() {
 
     if (previewOnly || topicFlag) {
       if (topicFlag && !fs.existsSync(path.resolve(root, resolvedProjectDir, 'brief.json'))) {
-        initProject({ root, projectDir: resolvedProjectDir, topic: topicFlag, mode, durationRange });
+        initProject({ root, projectDir: resolvedProjectDir, topic: topicFlag, mode, durationRange, audioPreset });
       }
       const res = await runFullProduction({
         root,
@@ -247,6 +261,8 @@ async function main() {
         previewOnly: true,
         bundle: bundleFlag,
         durationRange,
+        audioPreset,
+        preferredBgmAssetId,
       });
       console.log(
         JSON.stringify(
@@ -272,7 +288,7 @@ async function main() {
       const topic = getFlag('--topic=') ?? 'Chủ đề khoa học vũ trụ mới';
       const projectDir = arg1 ?? getFlag('--project=') ?? path.posix.join('projects', slugifyTopic(topic));
       const title = getFlag('--title=');
-      console.log(JSON.stringify(initProject({ root, projectDir, topic, title, mode, durationRange }), null, 2));
+      console.log(JSON.stringify(initProject({ root, projectDir, topic, title, mode, durationRange, audioPreset }), null, 2));
       return;
     }
     case 'validate': {
@@ -294,7 +310,7 @@ async function main() {
     }
     case 'compile': {
       const projectDir = arg1 ?? getFlag('--project=') ?? 'projects/cosmic-ep02-black-hole';
-      const res = compileAndMixProject({ root, projectDir, outDir, force });
+      const res = compileAndMixProject({ root, projectDir, outDir, force, audioPreset, preferredBgmAssetId });
       console.log(JSON.stringify({ cacheStatus: res.cacheStatus, compileTimeMs: res.compileTimeMs, mixWallMs: res.mixWallMs, outDir: res.outDir }, null, 2));
       return;
     }
@@ -333,6 +349,8 @@ async function main() {
             mode,
             previewOnly,
             durationRange,
+            audioPreset,
+            preferredBgmAssetId,
           }),
           null,
           2,
@@ -357,6 +375,8 @@ async function main() {
             mode,
             previewOnly,
             durationRange,
+            audioPreset,
+            preferredBgmAssetId,
           }),
           null,
           2,
@@ -412,11 +432,11 @@ async function main() {
         return;
       }
       if (arg1 === 'run') {
-        console.log(JSON.stringify(await processBatchQueue({ root, queuePath, resume: false }), null, 2));
+        console.log(JSON.stringify(await processBatchQueue({ root, queuePath, resume: false, audioPreset, preferredBgmAssetId, mode, concurrency }), null, 2));
         return;
       }
       if (arg1 === 'resume') {
-        console.log(JSON.stringify(await processBatchQueue({ root, queuePath, resume: true }), null, 2));
+        console.log(JSON.stringify(await processBatchQueue({ root, queuePath, resume: true, audioPreset, preferredBgmAssetId, mode, concurrency }), null, 2));
         return;
       }
       throw new Error('Usage: studio-cli queue <add|status|run|resume> ...');

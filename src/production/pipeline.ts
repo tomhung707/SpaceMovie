@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { performance } from 'node:perf_hooks';
-import { VoManifestSchema } from '../../contracts/audio.schema.ts';
+import { VoManifestSchema, type AudioMixPreset } from '../../contracts/audio.schema.ts';
 import { BriefSchema, type Brief } from '../../contracts/brief.schema.ts';
 import type { ProductionMode } from '../../contracts/memory.schema.ts';
 import { MOTION_RUNTIME_VERSION } from '../../contracts/motion.schema.ts';
@@ -10,6 +10,8 @@ import { AudioRegistrySchema, VisualRegistrySchema } from '../../contracts/regis
 import { DEFAULT_PRODUCTION_VISIBILITY_POLICY } from '../../contracts/visibility.ts';
 import { generateVoManifest } from '../../scripts/audio/manifest.ts';
 import { createReviewBundleZip } from '../../scripts/qa/package-review-bundle.ts';
+import { AUDIO_MIX_PRESETS } from '../audio/mix/audio-presets.ts';
+import { applySoundDirection } from '../audio/sound-director.ts';
 import { resolveProjectAssets } from '../brief/asset-resolver.ts';
 import { buildStoryboard } from '../compiler/storyboard-builder.ts';
 import { compileTimeline } from '../compiler/timeline-compiler.ts';
@@ -49,6 +51,11 @@ export interface CompactQaSummary {
   audioQaDetails: string[];
   audioLoudnessLufs: number | null;
   audioHeadroomDb: number | null;
+  audioMixPreset: AudioMixPreset | null;
+  audioQaV2Status: 'PASS' | 'PASS_WITH_WARNINGS' | 'FAIL' | 'NOT_RUN';
+  audioBgmGapLu: number | null;
+  audioMaskingSnrDb: number | null;
+  audioHumanReviewStatus: 'PENDING_HUMAN_REVIEW' | 'NOT_RUN';
   renderedMotionQaStatus: UnifiedQaStatus;
   renderedMotionIssues: number;
   creativeQaStatus: 'PASS' | 'PASS_WITH_WARNINGS' | 'FAIL' | 'NOT_RUN';
@@ -70,6 +77,12 @@ export function mapAudioQaStatusToVerdict(rawStatus?: string | null): AudioQaVer
 export function buildCompactQaSummary(input: {
   spaceQa: ReturnType<typeof runSpaceExplainerQa>;
   audioQa?: { status?: string; details?: string[]; loudness?: { integratedLufs?: number | null }; minimumHeadroomDb?: number | null } | null;
+  audioQaV2?: {
+    preset?: AudioMixPreset;
+    mixQualityStatus?: 'PASS' | 'PASS_WITH_WARNINGS' | 'FAIL';
+    humanListeningTest?: { status?: 'PENDING_HUMAN_REVIEW' };
+    metrics?: { bgmToVoiceLufsGap?: number | null; speechBandMaskingSnrDb?: number | null };
+  } | null;
   renderedMotionStatus?: UnifiedQaStatus;
   renderedMotionIssuesCount?: number;
   creativeQaStatus?: 'PASS' | 'PASS_WITH_WARNINGS' | 'FAIL' | 'NOT_RUN';
@@ -89,6 +102,11 @@ export function buildCompactQaSummary(input: {
     audioQaDetails: input.audioQa?.details ?? [],
     audioLoudnessLufs: input.audioQa?.loudness?.integratedLufs ?? null,
     audioHeadroomDb: input.audioQa?.minimumHeadroomDb ?? null,
+    audioMixPreset: input.audioQaV2?.preset ?? null,
+    audioQaV2Status: input.audioQaV2?.mixQualityStatus ?? 'NOT_RUN',
+    audioBgmGapLu: input.audioQaV2?.metrics?.bgmToVoiceLufsGap ?? null,
+    audioMaskingSnrDb: input.audioQaV2?.metrics?.speechBandMaskingSnrDb ?? null,
+    audioHumanReviewStatus: input.audioQaV2?.humanListeningTest?.status ?? 'NOT_RUN',
     renderedMotionQaStatus: input.renderedMotionStatus ?? 'NOT_RUN',
     renderedMotionIssues: input.renderedMotionIssuesCount ?? 0,
     creativeQaStatus: input.creativeQaStatus ?? 'NOT_RUN',
@@ -115,6 +133,9 @@ export interface ProductionStageOptions {
   durationRange?: { min: number; max: number };
   imageFormat?: 'png' | 'jpeg';
   jpegQuality?: number;
+  audioPreset?: AudioMixPreset;
+  autoSoundDirection?: boolean;
+  preferredBgmAssetId?: string;
 }
 
 export function stageEpisodePublicDir(root: string, briefId: string, outDir: string): string {
@@ -357,6 +378,7 @@ export function initProject(options: {
   title?: string;
   mode?: ProductionMode;
   durationRange?: { min: number; max: number };
+  audioPreset?: AudioMixPreset;
 }): {
   projectDir: string;
   createdFiles: string[];
@@ -370,6 +392,8 @@ export function initProject(options: {
   const title = options.title ?? options.topic;
   const mode: ProductionMode = options.mode ?? 'quality';
   const durationRange = options.durationRange ?? { min: 45, max: 60 };
+  const audioPreset: AudioMixPreset = options.audioPreset ?? 'cinematic-balanced';
+  const presetCfg = AUDIO_MIX_PRESETS[audioPreset];
   fs.mkdirSync(projectDir, { recursive: true });
 
   let duplicationWarning: { duplicate: boolean; exactTopic?: string; relatedTopics: string[] } | null = null;
@@ -460,6 +484,15 @@ export function initProject(options: {
     showProgressBar: true,
     showTitleBanner: false,
     visibilityPolicy: DEFAULT_PRODUCTION_VISIBILITY_POLICY,
+    rhythmicAudio: {
+      masteringPreset: presetCfg.masteringPreset,
+      audioMixPreset: audioPreset,
+      autoSoundDirection: presetCfg.autoSoundDirection,
+      maxSfxGainDb: presetCfg.maxSfxGainDb,
+      minVoHeadroomDb: presetCfg.minVoHeadroomDb,
+      breathPockets: [],
+      semanticCues: [],
+    },
     caption: {
       fontFamily: 'Segoe UI, Arial, sans-serif',
       fontSize: 54,
@@ -483,7 +516,7 @@ export function initProject(options: {
         camera: 'push',
         transitionIn: { type: 'cut', overlapFrames: 0 },
         role: 'narrator',
-        voiceId: 'narrator-vi-explainer',
+        voiceId: 'voice-tomhung',
         dialogueText: `${title}`,
         events: [],
         editing: { trimVoSilence: true, leadInMs: 80, tailOutMs: 140, cameraMotif: 'establish' },
@@ -508,7 +541,7 @@ export function initProject(options: {
         camera: 'static',
         transitionIn: { type: 'fade', overlapFrames: 6 },
         role: 'narrator',
-        voiceId: 'narrator-vi-explainer',
+        voiceId: 'voice-tomhung',
         dialogueText: 'Cơ chế vật lý quyết định hiện tượng này.',
         events: [],
         editing: { trimVoSilence: true, leadInMs: 80, tailOutMs: 140 },
@@ -532,7 +565,7 @@ export function initProject(options: {
         camera: 'pull',
         transitionIn: { type: 'fade', overlapFrames: 6 },
         role: 'narrator',
-        voiceId: 'narrator-vi-explainer',
+        voiceId: 'voice-tomhung',
         dialogueText: 'Tóm lại, nguyên lý tự nhiên lý giải trọn vẹn câu hỏi ban đầu.',
         events: [],
         editing: { trimVoSilence: true, leadInMs: 100, tailOutMs: 220 },
@@ -754,11 +787,28 @@ export function compileAndMixProject(options: ProductionStageOptions) {
   const propsPath = path.join(outDir, 'render-props.json');
   const mixReportPath = path.join(outDir, 'mix-report.json');
   const srtPath = path.join(outDir, 'subtitles.srt');
+  const sfxTimelinePath = path.join(outDir, 'sfx-event-timeline.json');
+  const audioQaV2Path = path.join(outDir, 'audio-qa-v2-report.json');
+
+  const isCosmic = brief.style === 'cosmic-motion-v1';
+  const effectivePreset: AudioMixPreset | undefined = isCosmic
+    ? (options.audioPreset ?? brief.rhythmicAudio?.audioMixPreset ?? 'cinematic-balanced')
+    : options.audioPreset;
+  const effectiveAutoSoundDir = isCosmic
+    ? (options.autoSoundDirection ??
+        (options.audioPreset !== undefined
+          ? options.audioPreset !== 'original-soft'
+          : (brief.rhythmicAudio?.autoSoundDirection ?? effectivePreset !== 'original-soft')))
+    : false;
+  const preferredBgmAssetId = options.preferredBgmAssetId;
 
   const inputHash = stableHash({
     brief,
     voManifestHash: hashFileIfExists(voManifestPath),
     runtimeVersion: options.runtimeVersion ?? MOTION_RUNTIME_VERSION,
+    effectivePreset: effectivePreset ?? null,
+    effectiveAutoSoundDir,
+    preferredBgmAssetId: preferredBgmAssetId ?? null,
   });
 
   if (
@@ -784,11 +834,62 @@ export function compileAndMixProject(options: ProductionStageOptions) {
   const storyboardJson = `${JSON.stringify(storyboard, null, 2)}\n`;
   writeFileAtomic(storyboardPath, storyboardJson);
   writeFileAtomic(path.join(outDir, 'storyboard.json'), storyboardJson);
-  const timeline = compileTimeline(storyboard, {
+  let timeline = compileTimeline(storyboard, {
     contactExtractor: extractMotionContacts,
     visualRegistry,
     audioRegistry,
   });
+
+  let useAudioQaV2 = false;
+  if (effectivePreset) {
+    const soundPreset: AudioMixPreset = effectiveAutoSoundDir ? effectivePreset : 'original-soft';
+    const directed = applySoundDirection({
+      timeline,
+      brief,
+      registry: audioRegistry,
+      preset: soundPreset,
+      seed: brief.seed,
+      preferredBgmAssetId,
+    });
+    const presetCfg = AUDIO_MIX_PRESETS[effectivePreset];
+    if (effectiveAutoSoundDir) {
+      timeline = directed.timeline;
+    } else {
+      timeline = {
+        ...timeline,
+        sfxCues: timeline.sfxCues.map((c) => ({ ...c, volume: Math.min(c.volume, 0.028) })),
+        scoreSpans: (timeline.scoreSpans ?? []).map((s) => ({ ...s, volume: Math.min(s.volume, 0.038) })),
+        ambienceSpans: (timeline.ambienceSpans ?? []).map((a) => ({ ...a, volume: Math.min(a.volume, 0.016) })),
+        rhythmicAudio: {
+          masteringPreset: timeline.rhythmicAudio?.masteringPreset ?? presetCfg.masteringPreset,
+          audioMixPreset: effectivePreset,
+          autoSoundDirection: false,
+          maxSfxGainDb: timeline.rhythmicAudio?.maxSfxGainDb ?? presetCfg.maxSfxGainDb,
+          minVoHeadroomDb: timeline.rhythmicAudio?.minVoHeadroomDb ?? presetCfg.minVoHeadroomDb,
+          breathPockets: timeline.rhythmicAudio?.breathPockets ?? [],
+          semanticCues: timeline.rhythmicAudio?.semanticCues ?? [],
+        },
+      };
+    }
+    writeFileAtomic(
+      sfxTimelinePath,
+      `${JSON.stringify(
+        {
+          schemaVersion: '1.0',
+          projectId: brief.id,
+          preset: effectivePreset,
+          autoSoundDirection: effectiveAutoSoundDir,
+          summary: directed.summary,
+          musicArc: directed.musicArc,
+          sfxTimeline: directed.sfxTimeline,
+        },
+        null,
+        2,
+      )}\n`,
+    );
+    useAudioQaV2 = true;
+  }
+
   const timelineJson = `${JSON.stringify(timeline, null, 2)}\n`;
   writeFileAtomic(timelinePath, timelineJson);
   writeFileAtomic(path.join(outDir, 'timeline.json'), timelineJson);
@@ -823,6 +924,9 @@ export function compileAndMixProject(options: ProductionStageOptions) {
   if (fs.existsSync(voManifestPath)) {
     mixArgs.push('--manifest', voManifestPath);
   }
+  if (useAudioQaV2) {
+    mixArgs.push('--sfx-timeline', sfxTimelinePath, '--audio-qa-v2', audioQaV2Path);
+  }
   const mixRaw = execFileSync(process.execPath, mixArgs, { encoding: 'utf8', windowsHide: true });
   const mixWallMs = Math.round(performance.now() - tMix0);
   writeFileAtomic(mixReportPath, mixRaw);
@@ -841,6 +945,7 @@ export function compileAndMixProject(options: ProductionStageOptions) {
       toRel(root, mixReportPath),
       toRel(root, propsPath),
       toRel(root, srtPath),
+      ...(useAudioQaV2 ? [toRel(root, sfxTimelinePath), toRel(root, audioQaV2Path)] : []),
     ],
   });
   saveProductionState(projectDir, state);
@@ -1277,9 +1382,15 @@ export async function runFullProduction(options: ProductionStageOptions) {
       })
     : undefined;
 
+  const audioQaV2Path = path.join(outDir, 'audio-qa-v2-report.json');
+  const audioQaV2Data = fs.existsSync(audioQaV2Path)
+    ? (readJson(audioQaV2Path) as Parameters<typeof buildCompactQaSummary>[0]['audioQaV2'])
+    : null;
+
   const qaSummary = buildCompactQaSummary({
     spaceQa: qaRes.qa,
     audioQa: audioQaData,
+    audioQaV2: audioQaV2Data,
     renderedMotionStatus: renderedMotionStatusSummary,
     renderedMotionIssuesCount,
     creativeQaStatus: creativeQaStatusSummary,
@@ -1495,6 +1606,8 @@ export function packageProjectBundle(options: {
     { archiveName: 'unified-qa-report.json', sourcePath: path.join(outDir, 'unified-qa-report.json') },
     { archiveName: 'semantic-visual-qa.json', sourcePath: path.join(outDir, 'semantic-visual-qa.json') },
     { archiveName: 'audio-qa-report.json', sourcePath: path.join(outDir, 'audio-qa-report.json') },
+    { archiveName: 'audio-qa-v2-report.json', sourcePath: path.join(outDir, 'audio-qa-v2-report.json') },
+    { archiveName: 'sfx-event-timeline.json', sourcePath: path.join(outDir, 'sfx-event-timeline.json') },
     { archiveName: 'subtitles.srt', sourcePath: path.join(outDir, 'subtitles.srt') },
     { archiveName: 'publish-package/metadata.json', sourcePath: path.join(projectDir, 'publish-package/metadata.json') },
     { archiveName: 'publish-package/description.txt', sourcePath: path.join(projectDir, 'publish-package/description.txt') },
