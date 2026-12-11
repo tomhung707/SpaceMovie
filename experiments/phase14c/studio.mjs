@@ -16,7 +16,7 @@ const here=path.dirname(fileURLToPath(import.meta.url));
 const studio=path.resolve(here,'../../../..');
 const cache=path.join(studio,'.cache','phase14c-run');
 const out=process.env.PHASE14C_OUT??path.join(studio,'out','phase14c-review');
-const dist=path.join(cache,'web');
+const dist=process.env.PHASE14C_WEB??path.join(cache,'web');
 const workers=4;
 const args=process.argv.slice(2);
 const clock=()=>performance.now();
@@ -126,11 +126,18 @@ async function render(data,name,audio){
   const frameLines=files.map(f=>`file '${f.replaceAll('\\','/').replaceAll("'","'\\''")}'\noption framerate 30\nduration 0.033333333\n`);
   await fs.writeFile(concat,frameLines.join(''),'utf8');
   const encoding=clock(),output=path.join(out,`${name}.mp4`),pending=path.join(out,`${name}.pending.mp4`);
-  await call('ffmpeg',['-hide_banner','-v','error','-nostdin','-y','-f','concat','-safe','0','-i',concat,
-    ...(audio?['-i',audio]:[]),'-map','0:v:0',...(audio?['-map','1:a:0','-c:a','copy']:[]),'-vf','fps=30',
-    '-frames:v',String(layout.totalFrames),'-c:v','libx264','-crf','22','-preset','fast','-pix_fmt','yuv420p','-movflags','+faststart',pending]);
+  const picture=audio?path.join(cache,`${name}-${hash(files.join('\n')).slice(0,16)}-picture.mp4`):pending;
+  if(!audio||!await exists(picture)){
+    const picPending=audio?picture.replace(/\.mp4$/,'.pending.mp4'):picture;
+    await call('ffmpeg',['-hide_banner','-v','error','-nostdin','-y','-f','concat','-safe','0','-i',concat,'-map','0:v:0','-vf','fps=30',
+      '-frames:v',String(layout.totalFrames),'-c:v','libx264','-crf','22','-preset','fast','-pix_fmt','yuv420p','-movflags','+faststart',picPending]);
+    if(audio)await fs.rename(picPending,picture);
+  }
+  const pictureEncodeMs=elapsed(encoding);
+  if(audio)await call('ffmpeg',['-hide_banner','-v','error','-nostdin','-y','-i',picture,'-i',audio,
+    '-map','0:v:0','-map','1:a:0','-c','copy','-movflags','+faststart',pending]);
   await fs.rename(pending,output);
-  const receipt={name,bundleMs,assetLoadMs:pages.map(x=>x.loadMs),frameCaptureMs,encodeMs:elapsed(encoding),wallMs:elapsed(overall),
+  const receipt={name,bundleMs,assetLoadMs:pages.map(x=>x.loadMs),frameCaptureMs,pictureEncodeMs,encodeMs:elapsed(encoding),wallMs:elapsed(overall),
     bytes:(await fs.stat(output)).size,sha256:hash(await fs.readFile(output)),totalFrames:layout.totalFrames,
     captured:scenes.reduce((a,s)=>a+s.captured,0),cached:scenes.reduce((a,s)=>a+s.cached,0),scenes:scenes.map(({files,...s})=>s),
     renderer:'Vite + Chrome + FFmpeg',workers,bundleSha256:fingerprint};

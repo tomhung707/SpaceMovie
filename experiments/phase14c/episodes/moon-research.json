@@ -1,0 +1,154 @@
+{
+  "verifiedAt": "2026-12-12",
+  "legacyHero": "moon",
+  "sources": [
+    {
+      "id": "NASA-LOCK",
+      "publisher": "NASA Science",
+      "title": "Tidal Locking",
+      "url": "https://science.nasa.gov/moon/tidal-locking/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Mặt Trăng tự quay một vòng trong thời gian đi một vòng quanh Trái Đất. Mô men thủy triều và tiêu tán làm chậm spin cho đến trạng thái đồng bộ."
+      ]
+    },
+    {
+      "id": "NASA-MOON",
+      "publisher": "NASA Science",
+      "title": "Top Moon Questions",
+      "url": "https://science.nasa.gov/moon/top-moon-questions/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Chu kỳ quỹ đạo theo sao nền là 27,3 ngày. Mặt xa vẫn nhận ánh sáng Mặt Trời."
+      ]
+    },
+    {
+      "id": "NASA-PHASES",
+      "publisher": "NASA Science",
+      "title": "Moon Phases",
+      "url": "https://science.nasa.gov/moon/moon-phases/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Dao động biểu kiến khiến vùng gần rìa đĩa lộ ra ít nhiều theo thời điểm."
+      ]
+    }
+  ],
+  "hook": {
+    "preset": "scientific-mystery",
+    "curiosityGap": "Mặt Trăng vẫn tự quay dù mặt gần cứ nhìn về phía Trái Đất.",
+    "displayLines": [
+      "VÌ SAO",
+      "MẶT TRĂNG",
+      "LUÔN HƯỚNG MỘT MẶT?"
+    ],
+    "accentLine": 1,
+    "alternateTitles": [
+      "Tại sao ta thường thấy cùng một mặt của Mặt Trăng?",
+      "Mặt Trăng tự quay hay đứng yên?"
+    ],
+    "thumbnailHeadline": "MẶT TRĂNG LUÔN HƯỚNG MỘT MẶT?",
+    "subjectTerms": [
+      "mặt trăng"
+    ],
+    "visualTransformation": "Một dấu vàng đứng trên cùng bề mặt khi Mặt Trăng đổi vị trí.",
+    "candidates": [
+      {
+        "id": "c1",
+        "type": "direct-question",
+        "displayLines": [
+          "VÌ SAO",
+          "MẶT TRĂNG",
+          "LUÔN HƯỚNG MỘT MẶT?"
+        ],
+        "scores": {
+          "clarity": 5,
+          "curiosity": 4,
+          "science": 5,
+          "visual": 5,
+          "payoff": 5
+        }
+      },
+      {
+        "id": "c2",
+        "type": "myth-vs-reality",
+        "displayLines": [
+          "MẶT TRĂNG",
+          "CÓ TỰ QUAY?"
+        ],
+        "scores": {
+          "clarity": 4,
+          "curiosity": 5,
+          "science": 5,
+          "visual": 4,
+          "payoff": 5
+        }
+      },
+      {
+        "id": "c3",
+        "type": "counterintuitive-fact",
+        "displayLines": [
+          "MỘT VÒNG QUỸ ĐẠO",
+          "MỘT VÒNG TỰ QUAY"
+        ],
+        "scores": {
+          "clarity": 4,
+          "curiosity": 3,
+          "science": 5,
+          "visual": 4,
+          "payoff": 5
+        }
+      }
+    ]
+  },
+  "script": [
+    {
+      "text": "Vì sao Mặt Trăng luôn hướng một mặt về Trái Đất? Nhìn dấu vàng này: nó chỉ mặt gần, mặt ta quen thấy trên bầu trời.",
+      "claim": "Nhìn từ Trái Đất, ta thường thấy cùng một bán cầu của Mặt Trăng.",
+      "question": "Dấu vàng đại diện cho mặt nào?",
+      "sourceIds": [
+        "NASA-LOCK"
+      ]
+    },
+    {
+      "text": "Nếu Mặt Trăng đi hết quỹ đạo mà không tự xoay, dấu vàng sẽ giữ nguyên hướng trong không gian. Nửa vòng sau, nó quay lưng về phía chúng ta.",
+      "claim": "Một vệ tinh không xoay sẽ lần lượt hướng các mặt khác nhau về hành tinh khi chuyển động trên quỹ đạo.",
+      "question": "Nếu Mặt Trăng không tự quay thì ta sẽ thấy gì?",
+      "sourceIds": [
+        "NASA-LOCK"
+      ]
+    },
+    {
+      "text": "Ngoài đời, cứ đi một phần tư vòng quanh Trái Đất, Mặt Trăng cũng tự xoay một phần tư vòng. Nhờ vậy, dấu vàng cứ hướng vào giữa.",
+      "claim": "Quỹ đạo và tự quay đồng bộ, nên dấu ở mặt gần luôn gần hướng Trái Đất.",
+      "question": "Sau một phần tư vòng quỹ đạo, Mặt Trăng tự quay bao nhiêu?",
+      "sourceIds": [
+        "NASA-LOCK"
+      ]
+    },
+    {
+      "text": "Một vòng quanh Trái Đất mất khoảng hai mươi bảy phẩy ba ngày nếu đo theo các sao xa. Đó cũng là thời gian Mặt Trăng tự quay một vòng.",
+      "claim": "Chu kỳ theo sao nền của quỹ đạo và tự quay đều xấp xỉ 27,3 ngày.",
+      "question": "Hai chu kỳ dài khoảng bao nhiêu ngày?",
+      "sourceIds": [
+        "NASA-MOON"
+      ]
+    },
+    {
+      "text": "Từ rất lâu, lực hút của Trái Đất đã tạo biến dạng thủy triều trên Mặt Trăng. Một phần năng lượng chuyển thành nhiệt. Qua nhiều vòng quay, nhịp tự quay chậm lại rồi khớp với quỹ đạo.",
+      "claim": "Tương tác thủy triều và tiêu tán năng lượng có thể đưa spin Mặt Trăng về trạng thái đồng bộ.",
+      "question": "Điều gì làm nhịp tự quay khớp với quỹ đạo?",
+      "sourceIds": [
+        "NASA-LOCK"
+      ]
+    },
+    {
+      "text": "Vậy Mặt Trăng luôn hướng gần cùng một mặt về ta vì nhịp quay đã khóa với nhịp quỹ đạo. Nó vẫn hơi lắc khi nhìn từ đây, nên quanh mép, ta thấy thêm được một chút.",
+      "claim": "Tự quay đồng bộ giữ cùng mặt gần. Libration làm ta thấy thêm một phần ở rìa theo thời gian.",
+      "question": "Vì sao gần như cùng một mặt luôn hướng về ta?",
+      "sourceIds": [
+        "NASA-LOCK",
+        "NASA-PHASES"
+      ]
+    }
+  ]
+}

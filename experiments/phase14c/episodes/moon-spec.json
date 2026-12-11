@@ -1,0 +1,781 @@
+{
+  "version": "14c.1",
+  "title": "Vì sao Mặt Trăng luôn hướng một mặt về Trái Đất?",
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "objective": "Mở khung từ đĩa Mặt Trăng và dấu vàng rồi thấy Trái Đất là điểm nó hướng về.",
+      "composition": "perspectiveHandOff",
+      "camera": {
+        "mode": "dolly",
+        "offset": [
+          0,
+          0.55,
+          7.1
+        ],
+        "from": 0.8,
+        "to": 1.12,
+        "look": [
+          0.2,
+          -0.18,
+          0
+        ]
+      },
+      "entities": [
+        {
+          "id": "field",
+          "asset": "interstellar-dust",
+          "position": [
+            0,
+            0,
+            -4
+          ],
+          "radius": 4.9,
+          "layer": -4,
+          "opacity": 0.22,
+          "motion": [
+            {
+              "type": "particle-flow"
+            }
+          ]
+        },
+        {
+          "id": "earth",
+          "asset": "earth",
+          "position": [
+            -1.57,
+            0.19,
+            -0.5
+          ],
+          "radius": 0.99
+        },
+        {
+          "id": "moon",
+          "asset": "moon",
+          "position": [
+            0.98,
+            0.1,
+            0.6
+          ],
+          "radius": 1.04,
+          "motion": [
+            {
+              "type": "floating",
+              "amount": 0.09,
+              "cycles": 0.75
+            }
+          ]
+        },
+        {
+          "id": "near",
+          "asset": "surface-marker",
+          "position": [
+            -0.65,
+            0.26,
+            0.74
+          ],
+          "radius": 0.71,
+          "parent": "moon",
+          "color": "gold",
+          "layer": 2
+        }
+      ],
+      "text": [
+        {
+          "content": "Dấu vàng chỉ mặt gần",
+          "screen": [
+            380,
+            607
+          ],
+          "animation": "masked-rise",
+          "start": 0.47
+        }
+      ],
+      "host": {
+        "motion": "surprise",
+        "target": "moon",
+        "side": "left"
+      },
+      "sfx": [
+        {
+          "role": "hook",
+          "at": 0.02
+        }
+      ],
+      "links": [
+        {
+          "from": "near",
+          "to": "earth",
+          "start": 0.55,
+          "color": "ice"
+        }
+      ]
+    },
+    {
+      "id": "s02_counterexample",
+      "objective": "Dựng điều kiện đối chứng: mặt có dấu đứng nguyên phương khi vệ tinh chạy nửa vòng.",
+      "composition": "anchoredOrbit",
+      "camera": {
+        "mode": "hold",
+        "offset": [
+          0.02,
+          7.1,
+          3.25
+        ]
+      },
+      "entities": [
+        {
+          "id": "dust",
+          "asset": "interstellar-dust",
+          "position": [
+            0,
+            0,
+            -3.6
+          ],
+          "radius": 4.4,
+          "layer": -4,
+          "opacity": 0.15,
+          "motion": [
+            {
+              "type": "particle-flow"
+            }
+          ]
+        },
+        {
+          "id": "track",
+          "shape": "orbit",
+          "radius": 2.35,
+          "layer": -1,
+          "opacity": 0.6
+        },
+        {
+          "id": "earth",
+          "asset": "earth",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "radius": 0.9
+        },
+        {
+          "id": "moon",
+          "asset": "moon",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "radius": 0.41,
+          "motion": [
+            {
+              "type": "orbit",
+              "radius": 2.35,
+              "start": 0,
+              "degrees": 225,
+              "easing": "smooth"
+            }
+          ]
+        },
+        {
+          "id": "mark",
+          "asset": "surface-marker",
+          "position": [
+            -0.33,
+            0.33,
+            0
+          ],
+          "radius": 1.05,
+          "parent": "moon",
+          "color": "gold",
+          "layer": 2
+        }
+      ],
+      "text": [
+        {
+          "content": "Nếu Mặt Trăng không tự quay",
+          "screen": [
+            270,
+            159
+          ],
+          "animation": "masked-rise"
+        },
+        {
+          "content": "Hướng dấu vàng giữ nguyên",
+          "screen": [
+            270,
+            635
+          ],
+          "animation": "masked-rise",
+          "start": 0.36,
+          "color": "gold"
+        }
+      ],
+      "sfx": [
+        {
+          "role": "transition",
+          "at": 0
+        }
+      ],
+      "links": [
+        {
+          "from": "earth",
+          "to": "moon",
+          "color": "ice"
+        },
+        {
+          "from": "moon",
+          "to": "mark",
+          "color": "gold",
+          "width": 2
+        }
+      ]
+    },
+    {
+      "id": "s03_synchronized",
+      "objective": "Cùng quỹ đạo nhưng cho phần tử con xoay cùng thân, dấu luôn ở phía hướng về tâm.",
+      "composition": "anchoredOrbit",
+      "camera": {
+        "mode": "hold",
+        "offset": [
+          0.02,
+          7.1,
+          3.25
+        ]
+      },
+      "entities": [
+        {
+          "id": "dust",
+          "asset": "interstellar-dust",
+          "position": [
+            0,
+            0,
+            -3.6
+          ],
+          "radius": 4.4,
+          "layer": -4,
+          "opacity": 0.15,
+          "motion": [
+            {
+              "type": "particle-flow"
+            }
+          ]
+        },
+        {
+          "id": "track",
+          "shape": "orbit",
+          "radius": 2.35,
+          "layer": -1,
+          "opacity": 0.6
+        },
+        {
+          "id": "earth",
+          "asset": "earth",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "radius": 0.9
+        },
+        {
+          "id": "moon",
+          "asset": "moon",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "radius": 0.41,
+          "motion": [
+            {
+              "type": "orbit",
+              "radius": 2.35,
+              "start": 0,
+              "degrees": 360,
+              "easing": "smooth"
+            },
+            {
+              "type": "rotation",
+              "from": 0,
+              "to": -360,
+              "easing": "smooth"
+            }
+          ]
+        },
+        {
+          "id": "mark",
+          "asset": "surface-marker",
+          "position": [
+            -0.33,
+            0.33,
+            0
+          ],
+          "radius": 1.05,
+          "parent": "moon",
+          "color": "gold",
+          "layer": 2
+        }
+      ],
+      "text": [
+        {
+          "content": "Quỹ đạo và tự quay cùng nhịp",
+          "screen": [
+            270,
+            157
+          ],
+          "animation": "masked-rise"
+        },
+        {
+          "content": "Dấu vàng luôn hướng vào trong",
+          "screen": [
+            270,
+            635
+          ],
+          "animation": "masked-rise",
+          "start": 0.32,
+          "color": "gold"
+        }
+      ],
+      "sfx": [
+        {
+          "role": "transformation",
+          "at": 0.32
+        }
+      ],
+      "transition": "match",
+      "links": [
+        {
+          "from": "earth",
+          "to": "mark",
+          "color": "cyan"
+        }
+      ]
+    },
+    {
+      "id": "s04_period",
+      "objective": "So hai chu kỳ bằng hai nhãn chung một mốc quỹ đạo, giữ khung để đọc số.",
+      "composition": "parallelComparison",
+      "camera": {
+        "mode": "orbit",
+        "offset": null,
+        "latitude": 48,
+        "endLatitude": 64,
+        "longitude": -20,
+        "endLongitude": 7,
+        "distance": 7.2
+      },
+      "entities": [
+        {
+          "id": "dust",
+          "asset": "interstellar-dust",
+          "position": [
+            0,
+            0,
+            -3.6
+          ],
+          "radius": 4.4,
+          "layer": -4,
+          "opacity": 0.15,
+          "motion": [
+            {
+              "type": "particle-flow"
+            }
+          ]
+        },
+        {
+          "id": "track",
+          "shape": "orbit",
+          "radius": 2.35,
+          "layer": -1,
+          "opacity": 0.6
+        },
+        {
+          "id": "earth",
+          "asset": "earth",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "radius": 0.9
+        },
+        {
+          "id": "moon",
+          "asset": "moon",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "radius": 0.41,
+          "motion": [
+            {
+              "type": "orbit",
+              "radius": 2.35,
+              "start": 0,
+              "degrees": 270,
+              "easing": "smooth"
+            },
+            {
+              "type": "rotation",
+              "from": 0,
+              "to": -270,
+              "easing": "smooth"
+            }
+          ]
+        },
+        {
+          "id": "mark",
+          "asset": "surface-marker",
+          "position": [
+            -0.33,
+            0.33,
+            0
+          ],
+          "radius": 1.05,
+          "parent": "moon",
+          "color": "gold",
+          "layer": 2
+        }
+      ],
+      "text": [
+        {
+          "content": "27,3 ngày",
+          "screen": [
+            270,
+            158
+          ],
+          "animation": "masked-rise",
+          "size": "large",
+          "color": "gold",
+          "start": 0.18
+        },
+        {
+          "content": "1 vòng quỹ đạo",
+          "screen": [
+            270,
+            590
+          ],
+          "animation": "masked-rise",
+          "start": 0.3
+        },
+        {
+          "content": "1 vòng tự quay",
+          "screen": [
+            270,
+            628
+          ],
+          "animation": "masked-rise",
+          "start": 0.51
+        }
+      ],
+      "host": {
+        "motion": "explain",
+        "target": "earth",
+        "side": "left",
+        "y": 678,
+        "start": 0.33
+      },
+      "sfx": [
+        {
+          "role": "reveal",
+          "at": 0.18
+        }
+      ]
+    },
+    {
+      "id": "s05_tides",
+      "objective": "Cận cảnh lực không đều trên bề mặt và nhịp quay chậm dần trong thời gian dài.",
+      "composition": "mechanismDetail",
+      "camera": {
+        "mode": "perspective",
+        "offset": [
+          0,
+          0.65,
+          7.4
+        ],
+        "look": [
+          0.18,
+          -0.12,
+          0
+        ],
+        "from": 1.12,
+        "to": 0.9
+      },
+      "entities": [
+        {
+          "id": "grid",
+          "asset": "gravity-grid",
+          "position": [
+            0.6,
+            -0.15,
+            -1.3
+          ],
+          "radius": 2.8,
+          "layer": -4,
+          "opacity": 0.34,
+          "motion": [
+            {
+              "type": "particle-flow"
+            }
+          ]
+        },
+        {
+          "id": "earth",
+          "asset": "earth",
+          "position": [
+            -1.68,
+            0.49,
+            -0.32
+          ],
+          "radius": 1.14
+        },
+        {
+          "id": "moon",
+          "asset": "moon",
+          "position": [
+            1.29,
+            -0.27,
+            0
+          ],
+          "radius": 0.85,
+          "motion": [
+            {
+              "type": "rotation",
+              "from": -12,
+              "to": 0,
+              "easing": "exit"
+            }
+          ]
+        },
+        {
+          "id": "near",
+          "asset": "surface-marker",
+          "parent": "moon",
+          "position": [
+            -0.62,
+            0.3,
+            0.3
+          ],
+          "radius": 0.56,
+          "color": "gold",
+          "layer": 2
+        },
+        {
+          "id": "far",
+          "asset": "surface-marker",
+          "parent": "moon",
+          "position": [
+            0.65,
+            0.3,
+            0.3
+          ],
+          "radius": 0.45,
+          "color": "ice",
+          "layer": 2
+        },
+        {
+          "id": "near-tip",
+          "parent": "moon",
+          "position": [
+            -1.42,
+            0.3,
+            0.3
+          ]
+        },
+        {
+          "id": "far-tip",
+          "parent": "moon",
+          "position": [
+            0.22,
+            0.3,
+            0.3
+          ]
+        }
+      ],
+      "text": [
+        {
+          "content": "Lực thủy triều",
+          "screen": [
+            270,
+            159
+          ],
+          "animation": "masked-rise"
+        },
+        {
+          "content": "Phía gần bị kéo mạnh hơn",
+          "screen": [
+            325,
+            526
+          ],
+          "animation": "masked-rise",
+          "color": "gold",
+          "start": 0.15,
+          "end": 0.5
+        },
+        {
+          "content": "Nhịp tự quay chậm dần",
+          "screen": [
+            333,
+            598
+          ],
+          "animation": "masked-rise",
+          "start": 0.4,
+          "color": "gold"
+        }
+      ],
+      "host": {
+        "motion": "point-right",
+        "target": "near",
+        "side": "left",
+        "start": 0.15
+      },
+      "sfx": [
+        {
+          "role": "transformation",
+          "at": 0.4
+        }
+      ],
+      "links": [
+        {
+          "from": "near",
+          "to": "near-tip",
+          "kind": "arrow",
+          "color": "gold",
+          "width": 3,
+          "start": 0.14
+        },
+        {
+          "from": "far",
+          "to": "far-tip",
+          "kind": "arrow",
+          "color": "teal",
+          "width": 2,
+          "start": 0.14
+        }
+      ]
+    },
+    {
+      "id": "s06_payoff",
+      "objective": "Quay lại hình hai thiên thể; dấu theo mặt gần, còn góc nhìn chỉ dao động nhẹ.",
+      "composition": "revealPayoff",
+      "camera": {
+        "mode": "roll",
+        "offset": [
+          0,
+          0.72,
+          7.8
+        ],
+        "look": [
+          0,
+          0,
+          0
+        ],
+        "roll": -5,
+        "endRoll": 4
+      },
+      "entities": [
+        {
+          "id": "field",
+          "asset": "interstellar-dust",
+          "position": [
+            0,
+            0,
+            -3
+          ],
+          "radius": 4.1,
+          "layer": -4,
+          "opacity": 0.22,
+          "motion": [
+            {
+              "type": "particle-flow"
+            }
+          ]
+        },
+        {
+          "id": "earth",
+          "asset": "earth",
+          "position": [
+            -1.45,
+            0.24,
+            -0.35
+          ],
+          "radius": 1.06
+        },
+        {
+          "id": "moon",
+          "asset": "moon",
+          "position": [
+            1.28,
+            0.29,
+            0.27
+          ],
+          "radius": 0.96,
+          "motion": [
+            {
+              "type": "floating",
+              "amount": 0.095,
+              "cycles": 0.85
+            },
+            {
+              "type": "follow-through",
+              "amount": 9
+            }
+          ]
+        },
+        {
+          "id": "near",
+          "asset": "surface-marker",
+          "position": [
+            -0.72,
+            0.23,
+            0.69
+          ],
+          "radius": 0.81,
+          "parent": "moon",
+          "color": "gold",
+          "layer": 2
+        }
+      ],
+      "text": [
+        {
+          "content": "Nhịp tự quay đã khóa",
+          "screen": [
+            270,
+            166
+          ],
+          "animation": "masked-rise",
+          "color": "gold"
+        },
+        {
+          "content": "Góc nhìn hơi dao động",
+          "screen": [
+            348,
+            586
+          ],
+          "animation": "masked-rise",
+          "start": 0.56
+        }
+      ],
+      "host": {
+        "motion": "brand-signature",
+        "target": "near",
+        "side": "left"
+      },
+      "sfx": [
+        {
+          "role": "payoff",
+          "at": 0.04
+        }
+      ],
+      "links": [
+        {
+          "from": "near",
+          "to": "earth",
+          "color": "ice"
+        }
+      ]
+    }
+  ]
+}

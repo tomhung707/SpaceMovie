@@ -24,7 +24,8 @@ const common=()=>[
 const overrides={
   hold:{offset:[.15,1,7]},path:{keys:[{t:0,position:[-2,1,7]},{t:.62,position:[-.5,.7,5.4]},{t:1,position:[1.8,.3,6]}]},
   tracking:{target:'b',offset:[0,1,6]},'foreground-occlusion':{offset:[-3,.55,6.5],endOffset:[3.7,.43,6.5]},
-  'fly-through':{offset:[-1,1,9],endOffset:[.3,.2,3.8]},'surface-descent':{target:'a',radius:.95,from:2.4,to:.46,pitch:-23},
+  'fly-through':{offset:[-1,1,9],endOffset:[.3,.2,3.8]},'surface-descent':{target:'a',radius:.95,from:2.4,to:.46,
+    latitude:5,endLatitude:14,longitude:-12,endLongitude:-4,azimuth:12,pitch:-53},
   macro:{target:'b',offset:[.2,.2,5],from:1.25,to:.29},'semantic-scale':{target:'b',offset:[0,.6,6.4],from:.42,to:1.25},
   'focus-transfer':{target:'a',endTarget:'b',offset:[0,1,6.6]},'perspective':{offset:[-.7,.7,6],from:1.7,to:.58},
   roll:{offset:[0,.3,7],roll:-22,endRoll:24},dolly:{offset:[0,.55,7],from:1.6,to:.65},
@@ -40,7 +41,7 @@ export function addDemo(kind){
       const entities=common();
       if(id==='tracking')entities[1].motion=[{type:'tracking',delta:[1,.15,.7]}];
       if(id==='foreground-occlusion'||id==='fly-through')entities.push(child('near','asteroid',[-.71,.28,3],.73,[],{layer:2}));
-      if(id==='surface-descent')entities.push(child('land','lunar-highlands',[-1.34,-.72,1.3],.73,[],{layer:1}));
+      if(id==='surface-descent')entities.push(child('land','lunar-highlands',[-1.31,.60,1.38],.54,[],{layer:1}));
       emit(id,entities,{mode:id,...overrides[id]});
     }
     emit('match cut',common(),{mode:'hold',target:'a',offset:[0,.3,7]},undefined,'match');

@@ -1,0 +1,145 @@
+{
+  "verifiedAt": "2026-12-12",
+  "legacyHero": "asteroid",
+  "sources": [
+    {
+      "id": "NASA-COMETS",
+      "publisher": "NASA Science",
+      "title": "Comet Facts",
+      "url": "https://science.nasa.gov/solar-system/comets/facts/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Hạt nhân chứa băng, khí đóng băng và bụi. Khi đến gần Mặt Trời, băng chuyển thành khí, đi cùng bụi tạo coma. Áp suất ánh sáng và gió Mặt Trời tạo hai đuôi."
+      ]
+    },
+    {
+      "id": "NASA-BASICS",
+      "publisher": "NASA Science",
+      "title": "Basics of Space Flight, Chapter 1.3",
+      "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter1-3/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Bụi thường tạo đuôi cong do động học và áp suất bức xạ; đuôi ion gần thẳng và hướng xa Mặt Trời."
+      ]
+    }
+  ],
+  "hook": {
+    "preset": "scientific-mystery",
+    "curiosityGap": "Hướng đuôi sao chổi cho biết nguồn tác động, khác với cách khói bám sau xe.",
+    "displayLines": [
+      "VÌ SAO",
+      "SAO CHỔI",
+      "CÓ ĐUÔI?"
+    ],
+    "accentLine": 1,
+    "alternateTitles": [
+      "Nắng và gió Mặt Trời tạo đuôi sao chổi thế nào?",
+      "Vì sao đuôi sao chổi hướng ra xa Mặt Trời?"
+    ],
+    "thumbnailHeadline": "SAO CHỔI MỌC ĐUÔI THẾ NÀO?",
+    "subjectTerms": [
+      "sao chổi"
+    ],
+    "visualTransformation": "Gần hạt nhân tối, hai dải sáng kéo dài theo một hướng chung.",
+    "candidates": [
+      {
+        "id": "c1",
+        "type": "direct-question",
+        "displayLines": [
+          "VÌ SAO",
+          "SAO CHỔI",
+          "CÓ ĐUÔI?"
+        ],
+        "scores": {
+          "clarity": 5,
+          "curiosity": 4,
+          "science": 5,
+          "visual": 5,
+          "payoff": 5
+        }
+      },
+      {
+        "id": "c2",
+        "type": "scientific-mystery",
+        "displayLines": [
+          "ĐUÔI SAO CHỔI",
+          "CHỈ VỀ ĐÂU?"
+        ],
+        "scores": {
+          "clarity": 4,
+          "curiosity": 5,
+          "science": 5,
+          "visual": 5,
+          "payoff": 4
+        }
+      },
+      {
+        "id": "c3",
+        "type": "counterintuitive-fact",
+        "displayLines": [
+          "SAO CHỔI",
+          "CÓ HAI KIỂU ĐUÔI"
+        ],
+        "scores": {
+          "clarity": 4,
+          "curiosity": 4,
+          "science": 5,
+          "visual": 4,
+          "payoff": 5
+        }
+      }
+    ]
+  },
+  "script": [
+    {
+      "text": "Vì sao sao chổi có đuôi? Nhìn kỹ: vệt sáng ấy có thể tách thành hai dải. Muốn hiểu chúng, hãy bắt đầu từ cục băng bụi ở ngay đầu.",
+      "claim": "Sao chổi có thể có đuôi bụi và đuôi ion, bắt nguồn từ vật chất rời hạt nhân.",
+      "question": "Hai dải sáng bắt nguồn từ đâu?",
+      "sourceIds": [
+        "NASA-COMETS"
+      ]
+    },
+    {
+      "text": "Ở xa Mặt Trời, hạt nhân còn lạnh, phần lớn khí vẫn đóng băng. Tiến vào vùng sáng hơn, băng ấm lên và chuyển thẳng thành khí.",
+      "claim": "Nhiệt Mặt Trời làm băng thăng hoa khi sao chổi đến gần hơn.",
+      "question": "Băng thay đổi thế nào khi tới gần Mặt Trời?",
+      "sourceIds": [
+        "NASA-COMETS"
+      ]
+    },
+    {
+      "text": "Khí thoát ra qua bề mặt, cuốn theo những hạt bụi. Chúng tạo một lớp mờ bao quanh hạt nhân, gọi là đầu sao chổi hay coma.",
+      "claim": "Khí và bụi từ hạt nhân tạo thành coma bao quanh hạt nhân.",
+      "question": "Coma gồm những gì?",
+      "sourceIds": [
+        "NASA-COMETS"
+      ]
+    },
+    {
+      "text": "Ánh sáng Mặt Trời đẩy các hạt bụi ra xa. Hạt bụi cũng mang theo chuyển động quỹ đạo, nên đuôi bụi thường xòe rộng và cong.",
+      "claim": "Áp suất bức xạ và chuyển động của hạt bụi làm đuôi bụi thường rộng và cong.",
+      "question": "Vì sao đuôi bụi hay cong?",
+      "sourceIds": [
+        "NASA-COMETS",
+        "NASA-BASICS"
+      ]
+    },
+    {
+      "text": "Một phần khí bị ion hóa, tức là mang điện. Gió Mặt Trời cuốn các ion đi, tạo dải hẹp hơn, gần thẳng theo hướng ra xa Mặt Trời.",
+      "claim": "Gió Mặt Trời mang ion đi. Đuôi ion hẹp hơn và thường gần hướng đối nhật.",
+      "question": "Tác động nào kéo các ion thành đuôi?",
+      "sourceIds": [
+        "NASA-COMETS",
+        "NASA-BASICS"
+      ]
+    },
+    {
+      "text": "Vậy đuôi hình thành vì nắng giải phóng khí và bụi, rồi ánh sáng và gió Mặt Trời kéo chúng đi. Khi sao chổi rời xa Mặt Trời, đuôi ion vẫn hướng ra xa nguồn sáng. Có lúc đuôi ion vươn về ngay phía sao chổi đang bay tới.",
+      "claim": "Sau khi qua vùng gần Mặt Trời, đuôi ion vẫn hướng gần đối nhật. Hướng này có thể trùng phía trước theo hướng chuyển động.",
+      "question": "Hướng đuôi ion thay đổi thế nào khi sao chổi rời xa?",
+      "sourceIds": [
+        "NASA-BASICS"
+      ]
+    }
+  ]
+}

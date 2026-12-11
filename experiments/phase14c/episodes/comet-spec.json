@@ -1,0 +1,963 @@
+{
+  "version": "14c.1",
+  "title": "Vì sao sao chổi có đuôi?",
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "objective": "Lộ hai luồng vật chất từ cùng hạt nhân ở ngay phần mở đầu.",
+      "composition": "mechanismDetail",
+      "camera": {
+        "mode": "dolly",
+        "offset": [
+          0.05,
+          0.72,
+          7.4
+        ],
+        "look": [
+          0.05,
+          -0.14,
+          0
+        ],
+        "from": 0.95,
+        "to": 1.25
+      },
+      "entities": [
+        {
+          "id": "field",
+          "asset": "interstellar-dust",
+          "position": [
+            0,
+            0,
+            -4
+          ],
+          "radius": 4.8,
+          "layer": -4,
+          "opacity": 0.17,
+          "motion": [
+            {
+              "type": "particle-flow"
+            }
+          ]
+        },
+        {
+          "id": "sun",
+          "asset": "sun",
+          "position": [
+            -2.54,
+            0.57,
+            -0.47
+          ],
+          "radius": 0.47,
+          "motion": [
+            {
+              "type": "breathing",
+              "amount": 0.045
+            }
+          ]
+        },
+        {
+          "id": "nucleus",
+          "asset": "comet",
+          "position": [
+            -0.91,
+            0.06,
+            0.65
+          ],
+          "radius": 0.76,
+          "variant": "nucleus"
+        },
+        {
+          "id": "coma",
+          "asset": "coma-glow",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "radius": 0.9,
+          "parent": "nucleus",
+          "layer": -1,
+          "color": "cyan",
+          "motion": [
+            {
+              "type": "light-pulse",
+              "cycles": 1.5
+            }
+          ]
+        },
+        {
+          "id": "ion",
+          "asset": "ion-stream",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "radius": 1.43,
+          "parent": "nucleus",
+          "aimAwayFrom": "sun",
+          "layer": -1,
+          "color": "cyan",
+          "motion": [
+            {
+              "type": "particle-flow"
+            },
+            {
+              "type": "reveal",
+              "start": 0.21,
+              "end": 0.66
+            }
+          ]
+        },
+        {
+          "id": "dust",
+          "asset": "dust-fan",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "radius": 1.14,
+          "parent": "nucleus",
+          "aimAwayFrom": "sun",
+          "layer": -1,
+          "color": "gold",
+          "motion": [
+            {
+              "type": "particle-flow"
+            }
+          ]
+        }
+      ],
+      "text": [
+        {
+          "content": "Hai dải vật chất",
+          "screen": [
+            341,
+            578
+          ],
+          "animation": "masked-rise",
+          "start": 0.53
+        }
+      ],
+      "host": {
+        "motion": "surprise",
+        "target": "nucleus",
+        "side": "left"
+      },
+      "sfx": [
+        {
+          "role": "hook",
+          "at": 0.02
+        }
+      ]
+    },
+    {
+      "id": "s02_heating",
+      "objective": "Cho hạt nhân tiến gần nguồn nóng; glow tăng khi băng thoát khí.",
+      "composition": "causePath",
+      "camera": {
+        "mode": "tracking",
+        "offset": [
+          0.15,
+          0.63,
+          8.2
+        ],
+        "look": [
+          0.03,
+          -0.05,
+          0
+        ]
+      },
+      "entities": [
+        {
+          "id": "field",
+          "asset": "interstellar-dust",
+          "position": [
+            0,
+            0,
+            -4
+          ],
+          "radius": 4.8,
+          "layer": -4,
+          "opacity": 0.17,
+          "motion": [
+            {
+              "type": "particle-flow"
+            }
+          ]
+        },
+        {
+          "id": "sun",
+          "asset": "sun",
+          "position": [
+            -1.89,
+            0.5,
+            -0.3
+          ],
+          "radius": 0.93,
+          "motion": [
+            {
+              "type": "breathing",
+              "amount": 0.045
+            }
+          ]
+        },
+        {
+          "id": "nucleus",
+          "asset": "comet",
+          "position": [
+            2.39,
+            -0.33,
+            0
+          ],
+          "radius": 0.71,
+          "variant": "nucleus",
+          "motion": [
+            {
+              "type": "tracking",
+              "delta": [
+                -1.62,
+                0.27,
+                0.43
+              ]
+            }
+          ]
+        },
+        {
+          "id": "coma",
+          "asset": "coma-glow",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "radius": 1.03,
+          "parent": "nucleus",
+          "lightFrom": null,
+          "layer": -1,
+          "motion": [
+            {
+              "type": "reveal",
+              "start": 0.48,
+              "end": 0.86
+            }
+          ]
+        }
+      ],
+      "text": [
+        {
+          "content": "Băng ấm lên",
+          "screen": [
+            270,
+            156
+          ],
+          "animation": "masked-rise",
+          "start": 0.12
+        },
+        {
+          "content": "Băng → khí",
+          "screen": [
+            367,
+            599
+          ],
+          "animation": "masked-rise",
+          "size": "large",
+          "start": 0.53,
+          "color": "gold"
+        }
+      ],
+      "sfx": [
+        {
+          "role": "transformation",
+          "at": 0.53
+        }
+      ],
+      "links": [
+        {
+          "from": "sun",
+          "to": "nucleus",
+          "start": 0.14,
+          "color": "gold",
+          "pulse": true,
+          "cycles": 2
+        }
+      ]
+    },
+    {
+      "id": "s03_coma",
+      "objective": "Dolly vào vùng phát qua sát hạt nhân, tách bụi, tia khí và lớp coma.",
+      "composition": "mechanismDetail",
+      "camera": {
+        "mode": "macro",
+        "offset": [
+          0.12,
+          0.46,
+          6.8
+        ],
+        "target": "nucleus",
+        "from": 1.5,
+        "to": 0.63
+      },
+      "entities": [
+        {
+          "id": "field",
+          "asset": "interstellar-dust",
+          "position": [
+            0,
+            0,
+            -4
+          ],
+          "radius": 4.8,
+          "layer": -4,
+          "opacity": 0.17,
+          "motion": [
+            {
+              "type": "particle-flow"
+            }
+          ]
+        },
+        {
+          "id": "sun",
+          "asset": "sun",
+          "position": [
+            -2.9,
+            0.95,
+            -1.2
+          ],
+          "radius": 0.44,
+          "motion": [
+            {
+              "type": "breathing",
+              "amount": 0.045
+            }
+          ]
+        },
+        {
+          "id": "nucleus",
+          "asset": "comet",
+          "position": [
+            0,
+            -0.08,
+            0
+          ],
+          "radius": 0.89,
+          "variant": "nucleus"
+        },
+        {
+          "id": "coma",
+          "asset": "coma-glow",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "radius": 1.45,
+          "parent": "nucleus",
+          "layer": -2,
+          "color": "cyan",
+          "motion": [
+            {
+              "type": "light-pulse",
+              "cycles": 1
+            }
+          ]
+        },
+        {
+          "id": "gas",
+          "asset": "gas-jet",
+          "position": [
+            0.27,
+            0.06,
+            0.2
+          ],
+          "radius": 0.88,
+          "parent": "nucleus",
+          "aimAwayFrom": "sun",
+          "layer": -1,
+          "motion": [
+            {
+              "type": "particle-flow"
+            }
+          ]
+        },
+        {
+          "id": "dust",
+          "asset": "dust-fan",
+          "position": [
+            0.07,
+            0.12,
+            0.02
+          ],
+          "radius": 0.53,
+          "parent": "nucleus",
+          "aimAwayFrom": "sun",
+          "layer": -1,
+          "opacity": 0.82,
+          "motion": [
+            {
+              "type": "particle-flow"
+            }
+          ]
+        }
+      ],
+      "text": [
+        {
+          "content": "Khí cuốn bụi ra ngoài",
+          "screen": [
+            270,
+            160
+          ],
+          "animation": "masked-rise"
+        },
+        {
+          "content": "COMA",
+          "screen": [
+            360,
+            578
+          ],
+          "animation": "masked-rise",
+          "size": "large",
+          "color": "cyan",
+          "start": 0.36
+        }
+      ],
+      "host": {
+        "motion": "look-at",
+        "target": "nucleus",
+        "side": "left",
+        "start": 0.13,
+        "end": 0.61
+      },
+      "sfx": [
+        {
+          "role": "reveal",
+          "at": 0.36
+        }
+      ]
+    },
+    {
+      "id": "s04_dust",
+      "objective": "Giữ nguồn sáng ở bên trái, cho đường hạt bụi mở rộng và cong.",
+      "composition": "causePath",
+      "camera": {
+        "mode": "orbit",
+        "offset": null,
+        "latitude": 18,
+        "endLatitude": 9,
+        "longitude": -15,
+        "endLongitude": 15,
+        "distance": 8
+      },
+      "entities": [
+        {
+          "id": "field",
+          "asset": "interstellar-dust",
+          "position": [
+            0,
+            0,
+            -4
+          ],
+          "radius": 4.8,
+          "layer": -4,
+          "opacity": 0.17,
+          "motion": [
+            {
+              "type": "particle-flow"
+            }
+          ]
+        },
+        {
+          "id": "sun",
+          "asset": "sun",
+          "position": [
+            -2.2,
+            0.8,
+            -0.29
+          ],
+          "radius": 0.79,
+          "motion": [
+            {
+              "type": "breathing",
+              "amount": 0.045
+            }
+          ]
+        },
+        {
+          "id": "nucleus",
+          "asset": "comet",
+          "position": [
+            -0.72,
+            0.01,
+            0
+          ],
+          "radius": 0.52,
+          "variant": "nucleus"
+        },
+        {
+          "id": "fan",
+          "asset": "dust-fan",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "radius": 2.03,
+          "parent": "nucleus",
+          "aimAwayFrom": "sun",
+          "layer": -1,
+          "motion": [
+            {
+              "type": "particle-flow"
+            },
+            {
+              "type": "light-pulse",
+              "cycles": 1.5
+            }
+          ]
+        }
+      ],
+      "text": [
+        {
+          "content": "Ánh sáng đẩy bụi",
+          "screen": [
+            270,
+            157
+          ],
+          "animation": "masked-rise"
+        },
+        {
+          "content": "Đuôi bụi rộng và cong",
+          "screen": [
+            306,
+            615
+          ],
+          "animation": "masked-rise",
+          "start": 0.35,
+          "color": "gold"
+        }
+      ],
+      "sfx": [
+        {
+          "role": "reveal",
+          "at": 0.35
+        }
+      ],
+      "links": [
+        {
+          "from": "sun",
+          "to": "nucleus",
+          "color": "gold",
+          "pulse": true,
+          "cycles": 2.4
+        }
+      ]
+    },
+    {
+      "id": "s05_ions",
+      "objective": "Giữ cùng hướng chiếu, thêm dòng gió và một luồng ion hẹp gần thẳng.",
+      "composition": "parallelComparison",
+      "camera": {
+        "mode": "hold",
+        "offset": [
+          0,
+          0.55,
+          8.5
+        ],
+        "look": [
+          0.05,
+          -0.03,
+          0
+        ]
+      },
+      "entities": [
+        {
+          "id": "field",
+          "asset": "interstellar-dust",
+          "position": [
+            0,
+            0,
+            -4
+          ],
+          "radius": 4.8,
+          "layer": -4,
+          "opacity": 0.17,
+          "motion": [
+            {
+              "type": "particle-flow"
+            }
+          ]
+        },
+        {
+          "id": "sun",
+          "asset": "sun",
+          "position": [
+            -2.45,
+            0.4,
+            -0.43
+          ],
+          "radius": 0.79,
+          "motion": [
+            {
+              "type": "breathing",
+              "amount": 0.045
+            }
+          ]
+        },
+        {
+          "id": "nucleus",
+          "asset": "comet",
+          "position": [
+            -0.68,
+            0,
+            0
+          ],
+          "radius": 0.54,
+          "variant": "nucleus"
+        },
+        {
+          "id": "coma",
+          "asset": "coma-glow",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "radius": 0.9,
+          "parent": "nucleus",
+          "layer": -1,
+          "color": "cyan",
+          "motion": [
+            {
+              "type": "light-pulse",
+              "cycles": 1.5
+            }
+          ]
+        },
+        {
+          "id": "ion",
+          "asset": "ion-stream",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "radius": 1.52,
+          "parent": "nucleus",
+          "aimAwayFrom": "sun",
+          "layer": -1,
+          "color": "cyan",
+          "motion": [
+            {
+              "type": "particle-flow"
+            }
+          ]
+        },
+        {
+          "id": "dust",
+          "asset": "dust-fan",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "radius": 1.14,
+          "parent": "nucleus",
+          "aimAwayFrom": "sun",
+          "layer": -1,
+          "color": "gold",
+          "motion": [
+            {
+              "type": "particle-flow"
+            }
+          ],
+          "opacity": 0.83
+        },
+        {
+          "id": "wind",
+          "asset": "solar-wind",
+          "position": [
+            -1.48,
+            0,
+            -0.56
+          ],
+          "radius": 0.84,
+          "color": "gold",
+          "opacity": 0.61,
+          "motion": [
+            {
+              "type": "particle-flow"
+            }
+          ]
+        }
+      ],
+      "text": [
+        {
+          "content": "Gió Mặt Trời cuốn ion",
+          "screen": [
+            270,
+            155
+          ],
+          "animation": "masked-rise",
+          "color": "cyan"
+        },
+        {
+          "content": "Đuôi ion gần thẳng",
+          "screen": [
+            337,
+            565
+          ],
+          "animation": "masked-rise",
+          "start": 0.34,
+          "color": "cyan"
+        },
+        {
+          "content": "Đuôi bụi cong",
+          "screen": [
+            337,
+            618
+          ],
+          "animation": "masked-rise",
+          "start": 0.57,
+          "color": "gold"
+        }
+      ],
+      "host": {
+        "motion": "explain",
+        "target": "ion",
+        "side": "left",
+        "start": 0.26
+      },
+      "sfx": [
+        {
+          "role": "reveal",
+          "at": 0.34
+        }
+      ],
+      "transition": "match"
+    },
+    {
+      "id": "s06_payoff",
+      "objective": "Theo dõi sao chổi đang rời xa, đuôi ion vẫn quay theo hướng đối nhật.",
+      "composition": "revealPayoff",
+      "camera": {
+        "mode": "focus-transfer",
+        "offset": [
+          0,
+          0.71,
+          8.9
+        ],
+        "target": "focus",
+        "endTarget": "end"
+      },
+      "entities": [
+        {
+          "id": "field",
+          "asset": "interstellar-dust",
+          "position": [
+            0,
+            0,
+            -4
+          ],
+          "radius": 4.8,
+          "layer": -4,
+          "opacity": 0.17,
+          "motion": [
+            {
+              "type": "particle-flow"
+            }
+          ]
+        },
+        {
+          "id": "sun",
+          "asset": "sun",
+          "position": [
+            -2.24,
+            -0.24,
+            -0.55
+          ],
+          "radius": 0.76,
+          "motion": [
+            {
+              "type": "breathing",
+              "amount": 0.045
+            }
+          ]
+        },
+        {
+          "id": "focus",
+          "position": [
+            0,
+            0.18,
+            0
+          ],
+          "radius": 1
+        },
+        {
+          "id": "end",
+          "position": [
+            0.45,
+            0.26,
+            0
+          ],
+          "radius": 1
+        },
+        {
+          "id": "nucleus",
+          "asset": "comet",
+          "position": [
+            -0.29,
+            0.84,
+            -0.45
+          ],
+          "radius": 0.47,
+          "variant": "nucleus",
+          "motion": [
+            {
+              "type": "keys",
+              "property": "position",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": [
+                    -0.29,
+                    0.84,
+                    -0.45
+                  ]
+                },
+                {
+                  "t": 1,
+                  "value": [
+                    0.88,
+                    1.06,
+                    0.06
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "coma",
+          "asset": "coma-glow",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "radius": 0.9,
+          "parent": "nucleus",
+          "layer": -1,
+          "color": "cyan",
+          "motion": [
+            {
+              "type": "light-pulse",
+              "cycles": 1.5
+            }
+          ]
+        },
+        {
+          "id": "ion",
+          "asset": "ion-stream",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "radius": 1.52,
+          "parent": "nucleus",
+          "aimAwayFrom": "sun",
+          "layer": -1,
+          "color": "cyan",
+          "motion": [
+            {
+              "type": "particle-flow"
+            }
+          ]
+        },
+        {
+          "id": "dust",
+          "asset": "dust-fan",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "radius": 1.14,
+          "parent": "nucleus",
+          "aimAwayFrom": "sun",
+          "layer": -1,
+          "color": "gold",
+          "motion": [
+            {
+              "type": "particle-flow"
+            }
+          ]
+        },
+        {
+          "id": "travel-tip",
+          "position": [
+            0.72,
+            0.14,
+            -0.01
+          ],
+          "radius": 1,
+          "parent": "nucleus"
+        }
+      ],
+      "text": [
+        {
+          "content": "Nắng giải phóng khí và bụi",
+          "screen": [
+            270,
+            165
+          ],
+          "animation": "masked-rise",
+          "start": 0.1
+        },
+        {
+          "content": "Đuôi ion vẫn hướng ra xa",
+          "screen": [
+            316,
+            612
+          ],
+          "animation": "masked-rise",
+          "start": 0.49,
+          "color": "cyan"
+        },
+        {
+          "content": "HƯỚNG BAY",
+          "screen": [
+            387,
+            539
+          ],
+          "animation": "masked-rise",
+          "size": "small",
+          "start": 0.73,
+          "color": "gold"
+        }
+      ],
+      "host": {
+        "motion": "brand-signature",
+        "target": "nucleus",
+        "side": "left"
+      },
+      "sfx": [
+        {
+          "role": "payoff",
+          "at": 0.07
+        }
+      ],
+      "links": [
+        {
+          "from": "nucleus",
+          "to": "travel-tip",
+          "kind": "arrow",
+          "color": "gold",
+          "start": 0.73,
+          "width": 3.5
+        }
+      ]
+    }
+  ]
+}

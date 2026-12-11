@@ -55,7 +55,7 @@ def build(research, spec, project):
                       'audioCues': {'ambience': 'deep-space-bed', 'scoreMood': 'tomhung-nebula-reverie'},
                       'transitionIn': {'type': 'cut', 'overlapFrames': 0},
                       'motionScene': {'sceneGroupId': shot_id, 'compositionFamily': family, 'theme': LIGHT, 'objects': objects,
-                                      'cameraDirector': {'presetId': 'slow-push-in', 'targetObjectId': 'hero', 'startZoom': 1, 'endZoom': 1.045}}})
+                                      'cameraDirector': {'preset': 'slow-push-in', 'targetObjectId': 'hero', 'startZoom': 1, 'endZoom': 1.045}}})
         claims.append({'id': claim_id, 'statement': line['claim'], 'category': 'simplified-model', 'sourceIds': ids, 'sourceUrls': urls,
                        'applicabilityConditions': line.get('qualification', 'Minh họa cơ chế, dùng số gần đúng nếu có.'),
                        'confidence': 'high', 'shotIds': [shot_id]})
@@ -65,7 +65,7 @@ def build(research, spec, project):
                       'hostPresence': 'hero' if character else 'offscreen', 'cameraIntent': scene['objective'], 'compositionFamily': family,
                       'transitionMotivation': 'Nối mốc nhận diện sang bước tiếp theo của lời thoại.', 'expectedViewerTakeaway': line['claim'],
                       'sourceReference': urls[0], 'requiredVisualKinds': [subject]})
-    brief = {'schemaVersion': '1.0', 'id': project.name, 'title': title, 'width': 1080, 'height': 1920, 'fps': 30, 'seed': 1048,
+    brief = {'schemaVersion': '2.0', 'id': project.name, 'title': title, 'width': 1080, 'height': 1920, 'fps': 30, 'seed': 1048,
              'style': 'cosmic-motion-v1', 'timingSource': 'aligned-vo', 'captionMode': 'cinematic', 'showProgressBar': False, 'showTitleBanner': False,
              'caption': {'fontFamily': 'Segoe UI, Arial, sans-serif', 'fontSize': 53, 'color': '#FFF6E8', 'highlight': '#FFD42A', 'outline': '#061821',
                          'outlineWidth': 5, 'lineSpacing': 1.22, 'maxLines': 2, 'safeZone': 'mobile-9x16'},
