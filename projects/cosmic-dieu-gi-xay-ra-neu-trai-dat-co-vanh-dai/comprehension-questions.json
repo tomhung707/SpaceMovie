@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "1.0",
+  "briefId": "cosmic-dieu-gi-xay-ra-neu-trai-dat-co-vanh-dai",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Vì sao ở xích đạo vành hiện thành một vệt mảnh?",
+      "expectedAnswer": "Người xem nhìn vành mỏng gần như ngang mép vì mình nằm trong mặt phẳng vành.",
+      "evidenceShotId": "s03_equator",
+      "requiredChannels": [
+        "narration",
+        "visual"
+      ],
+      "humanCheckStatus": "pending"
+    },
+    {
+      "id": "q2",
+      "question": "Nhìn từ một vĩ độ thích hợp xa xích đạo, vành trông ra sao?",
+      "expectedAnswer": "Ta thấy mặt của vành thành dải cong rộng hơn.",
+      "evidenceShotId": "s04_arch",
+      "requiredChannels": [
+        "narration",
+        "visual"
+      ],
+      "humanCheckStatus": "pending"
+    },
+    {
+      "id": "q3",
+      "question": "Bóng của vành đủ đậm đặc sẽ thay đổi thế nào theo mùa?",
+      "expectedAnswer": "Góc ánh nắng đổi làm dịch vị trí bóng, nên vùng nhận ít nắng trực tiếp thay đổi.",
+      "evidenceShotId": "s05_shadow",
+      "requiredChannels": [
+        "narration",
+        "visual"
+      ],
+      "humanCheckStatus": "pending"
+    },
+    {
+      "id": "q4",
+      "question": "Vành cổ khoảng 466 triệu năm trước đã được xác nhận chưa?",
+      "expectedAnswer": "Đó là một giả thuyết từ phân bố hố va chạm gần xích đạo cổ.",
+      "evidenceShotId": "s06_ancient",
+      "requiredChannels": [
+        "narration",
+        "visual"
+      ],
+      "humanCheckStatus": "pending"
+    }
+  ]
+}

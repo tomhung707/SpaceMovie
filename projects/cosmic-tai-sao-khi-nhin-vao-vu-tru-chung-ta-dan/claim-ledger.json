@@ -1,0 +1,120 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-tai-sao-khi-nhin-vao-vu-tru-chung-ta-dan",
+  "claims": [
+    {
+      "id": "CL-01",
+      "statement": "Ánh sáng Mặt Trời quan sát từ Trái Đất có độ trễ truyền đi hơn tám phút.",
+      "category": "scientific-fact",
+      "sourceIds": [
+        "SRC-NASA-VOYAGER"
+      ],
+      "sourceUrls": [
+        "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/"
+      ],
+      "applicabilityConditions": "Khoảng cách Mặt Trời–Trái Đất thay đổi trong quỹ đạo nên thời gian được làm tròn.",
+      "confidence": "high",
+      "shotIds": [
+        "s01_hook"
+      ]
+    },
+    {
+      "id": "CL-02",
+      "statement": "Ánh sáng truyền với tốc độ hữu hạn, gần 300.000 km/s trong chân không, nên người quan sát nhận được thông tin sau khi ánh sáng tới nơi.",
+      "category": "scientific-fact",
+      "sourceIds": [
+        "SRC-NIST-LIGHT",
+        "SRC-NASA-WEBB"
+      ],
+      "sourceUrls": [
+        "https://www.nist.gov/si-redefinition/meet-constants",
+        "https://science.nasa.gov/mission/webb/science-overview/science-explainers/how-does-webb-see-back-in-time/"
+      ],
+      "applicabilityConditions": "Tốc độ nêu ra áp dụng trong chân không. Mốc 300.000 km/s là số làm tròn.",
+      "confidence": "high",
+      "shotIds": [
+        "s02_photon"
+      ]
+    },
+    {
+      "id": "CL-03",
+      "statement": "Ánh sáng phản chiếu từ Mặt Trăng đến Trái Đất sau khoảng 1,3 giây.",
+      "category": "scientific-fact",
+      "sourceIds": [
+        "SRC-NASA-WEBB"
+      ],
+      "sourceUrls": [
+        "https://science.nasa.gov/mission/webb/science-overview/science-explainers/how-does-webb-see-back-in-time/"
+      ],
+      "applicabilityConditions": "Giá trị xấp xỉ, phụ thuộc khoảng cách Trái Đất–Mặt Trăng tại thời điểm quan sát.",
+      "confidence": "high",
+      "shotIds": [
+        "s03_moon"
+      ]
+    },
+    {
+      "id": "CL-04",
+      "statement": "Ánh sáng từ Mặt Trời mất khoảng 8 phút 20 giây đến Trái Đất. Một chớp sáng ở bề mặt chỉ có thể được quan sát sau thời gian truyền tương ứng.",
+      "category": "scientific-fact",
+      "sourceIds": [
+        "SRC-NASA-VOYAGER"
+      ],
+      "sourceUrls": [
+        "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/"
+      ],
+      "applicabilityConditions": "Đây là thời gian truyền xấp xỉ ở khoảng cách trung bình. Diễn biến lóe sáng là minh họa giả định.",
+      "confidence": "high",
+      "shotIds": [
+        "s04_sun"
+      ]
+    },
+    {
+      "id": "CL-05",
+      "statement": "Một năm ánh sáng là quãng đường ánh sáng đi trong chân không trong một năm Julius.",
+      "category": "scientific-fact",
+      "sourceIds": [
+        "SRC-NASA-DISTANCES"
+      ],
+      "sourceUrls": [
+        "https://science.nasa.gov/universe/cosmic-distances/"
+      ],
+      "applicabilityConditions": "Đơn vị được dùng để đo khoảng cách. Tốc độ ánh sáng trong chân không là hằng số.",
+      "confidence": "high",
+      "shotIds": [
+        "s05_light_year"
+      ]
+    },
+    {
+      "id": "CL-06",
+      "statement": "Andromeda cách khoảng 2,5 triệu năm ánh sáng, nên ánh sáng ta đang nhận đã rời nó khoảng 2,5 triệu năm trước.",
+      "category": "scientific-fact",
+      "sourceIds": [
+        "SRC-NASA-WEBB"
+      ],
+      "sourceUrls": [
+        "https://science.nasa.gov/mission/webb/science-overview/science-explainers/how-does-webb-see-back-in-time/"
+      ],
+      "applicabilityConditions": "Giá trị làm tròn cho thiên hà lân cận trong Nhóm Địa Phương.",
+      "confidence": "high",
+      "shotIds": [
+        "s06_andromeda"
+      ]
+    },
+    {
+      "id": "CL-07",
+      "statement": "Kính thiên văn thu ánh sáng đã phát ra từ trước, có thể quan sát các thiên hà ở những thời kỳ sớm trong lịch sử vũ trụ.",
+      "category": "scientific-fact",
+      "sourceIds": [
+        "SRC-NASA-WEBB"
+      ],
+      "sourceUrls": [
+        "https://science.nasa.gov/mission/webb/science-overview/science-explainers/how-does-webb-see-back-in-time/"
+      ],
+      "applicabilityConditions": "Độ trễ là thời gian ánh sáng truyền đi. Ở thang vũ trụ, khoảng cách hiện tại và thời gian truyền ánh sáng là các đại lượng khác nhau.",
+      "confidence": "high",
+      "shotIds": [
+        "s07_payoff"
+      ]
+    }
+  ]
+}

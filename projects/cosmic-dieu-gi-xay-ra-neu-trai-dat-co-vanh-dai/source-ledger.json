@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-dieu-gi-xay-ra-neu-trai-dat-co-vanh-dai",
+  "verifiedAt": "2026-12-11",
+  "sources": [
+    {
+      "id": "SRC-PLANETARY",
+      "publisher": "The Planetary Society",
+      "title": "What would Earth's skies look like with Saturn's rings?",
+      "url": "https://www.planetary.org/articles/20130626-earths-skies-saturns-rings",
+      "factsSupported": [
+        "Mô hình minh họa hệ vành đai nằm trong mặt phẳng xích đạo. Tại xích đạo người quan sát nhìn ngang mép vành. Ra khỏi xích đạo, bề rộng biểu kiến và vị trí trên trời thay đổi.",
+        "Bài viết dùng làm tham chiếu hình học. Video dùng đồ họa nội bộ và không sử dụng ảnh minh họa có bản quyền của Ron Miller."
+      ],
+      "httpStatus": 200
+    },
+    {
+      "id": "SRC-NASA-SATURN",
+      "publisher": "NASA Science",
+      "title": "Saturn: Facts",
+      "url": "https://science.nasa.gov/saturn/facts/",
+      "factsSupported": [
+        "Vành đai Sao Thổ gồm rất nhiều mảnh nhỏ, chủ yếu là băng cùng đá và bụi. Các hạt quay quanh hành tinh."
+      ],
+      "httpStatus": 200
+    },
+    {
+      "id": "SRC-NASA-SHADOW",
+      "publisher": "NASA Science / Cassini",
+      "title": "Shadow Below",
+      "url": "https://science.nasa.gov/resource/shadow-below/",
+      "factsSupported": [
+        "Quan sát Cassini cho thấy bóng vành đai Sao Thổ thay đổi theo mùa và thu hẹp thành vệt gần xích đạo khi đến điểm phân. Đây là tương tự hình học, không phải số đo cho Trái Đất."
+      ],
+      "httpStatus": 200
+    },
+    {
+      "id": "SRC-NASA-EARTH",
+      "publisher": "NASA Science",
+      "title": "Facts About Earth",
+      "url": "https://science.nasa.gov/earth/facts/",
+      "factsSupported": [
+        "Độ nghiêng trục Trái Đất làm thay đổi góc chiếu nắng theo mùa."
+      ],
+      "httpStatus": 200
+    },
+    {
+      "id": "SRC-MONASH",
+      "publisher": "Monash University",
+      "title": "Earth may have had a ring system 466 million years ago",
+      "url": "https://www.monash.edu/science/news-events/news/2024/earth-may-have-had-a-ring-system-466-million-years-ago",
+      "factsSupported": [
+        "Tomkins, Martin và Cawood (2024) đề xuất một vành mảnh vụn có thể hình thành khoảng 466 triệu năm trước. Nhóm phân tích 21 hố va chạm tập trung gần xích đạo cổ qua tái dựng kiến tạo.",
+        "Liên hệ giữa vành giả định và hố va chạm là giả thuyết nghiên cứu."
+      ],
+      "httpStatus": 200
+    }
+  ]
+}

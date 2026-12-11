@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-tai-sao-tren-sao-kim-mot-vong-tu-quay-la",
+  "claims": [
+    {
+      "id": "CL-01",
+      "statement": "Sao Kim hoàn tất một quỹ đạo trước khi phần rắn của nó tự quay đủ một vòng.",
+      "category": "scientific-fact",
+      "sourceIds": [
+        "SRC-NASA-VENUS-DATA",
+        "SRC-MARGOT-RADAR"
+      ],
+      "sourceUrls": [
+        "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+        "https://ntrs.nasa.gov/citations/20220003058"
+      ],
+      "applicabilityConditions": "So sánh hai chu kỳ trong cùng đơn vị ngày Trái Đất.",
+      "confidence": "high",
+      "shotIds": [
+        "s01_hook",
+        "s06_payoff"
+      ]
+    },
+    {
+      "id": "CL-02",
+      "statement": "Một năm Sao Kim là một vòng quanh Mặt Trời, khoảng 225 ngày Trái Đất. Quỹ đạo Sao Kim nằm gần Mặt Trời hơn quỹ đạo Trái Đất.",
+      "category": "scientific-fact",
+      "sourceIds": [
+        "SRC-NASA-SPACEPLACE",
+        "SRC-NASA-VENUS-DATA"
+      ],
+      "sourceUrls": [
+        "https://spaceplace.nasa.gov/all-about-venus/en/",
+        "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html"
+      ],
+      "applicabilityConditions": "Chu kỳ quỹ đạo 224,701 ngày làm tròn.",
+      "confidence": "high",
+      "shotIds": [
+        "s02_orbit",
+        "s06_payoff"
+      ]
+    },
+    {
+      "id": "CL-03",
+      "statement": "Sao Kim tự quay một vòng so với nền sao xa trong khoảng 243 ngày Trái Đất.",
+      "category": "scientific-fact",
+      "sourceIds": [
+        "SRC-NASA-VENUS-DATA",
+        "SRC-MARGOT-RADAR"
+      ],
+      "sourceUrls": [
+        "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+        "https://ntrs.nasa.gov/citations/20220003058"
+      ],
+      "applicabilityConditions": "Giá trị gần đúng của chu kỳ tự quay trung bình của phần rắn.",
+      "confidence": "high",
+      "shotIds": [
+        "s03_spin",
+        "s06_payoff"
+      ]
+    },
+    {
+      "id": "CL-04",
+      "statement": "Trong các mô hình tiến hóa, thủy triều do hấp dẫn Mặt Trời và thủy triều nhiệt của khí quyển có thể cân bằng mô-men quay. Nhiều lịch sử có thể dẫn đến trạng thái hiện tại.",
+      "category": "scientific-fact",
+      "sourceIds": [
+        "SRC-LASKAR-TIDES"
+      ],
+      "sourceUrls": [
+        "https://perso.imcce.fr/jacques-laskar/en/general-audience/venus-spins-backward/"
+      ],
+      "applicabilityConditions": "Kết quả mô hình. Quan sát trạng thái hiện tại chưa xác định được đường tiến hóa thực tế.",
+      "confidence": "high",
+      "shotIds": [
+        "s04_tides"
+      ]
+    },
+    {
+      "id": "CL-05",
+      "statement": "Sao Kim tự quay ngược chiều chuyển động quỹ đạo. Hai tốc độ góc cộng lại khi tính vòng quét của hướng Mặt Trời qua một vị trí trên bề mặt.",
+      "category": "scientific-fact",
+      "sourceIds": [
+        "SRC-NASA-VENUS-DATA",
+        "SRC-LASKAR-TIDES"
+      ],
+      "sourceUrls": [
+        "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+        "https://perso.imcce.fr/jacques-laskar/en/general-audience/venus-spins-backward/"
+      ],
+      "applicabilityConditions": "Sơ đồ nhìn từ phía bắc mặt phẳng quỹ đạo. Mô hình coi quỹ đạo gần tròn và bỏ qua biến thiên nhỏ.",
+      "confidence": "high",
+      "shotIds": [
+        "s05_solar_day"
+      ]
+    },
+    {
+      "id": "CL-06",
+      "statement": "Một ngày Mặt Trời trung bình trên Sao Kim, từ bình minh này tới bình minh tiếp theo tại cùng một nơi, khoảng 117 ngày Trái Đất.",
+      "category": "scientific-fact",
+      "sourceIds": [
+        "SRC-NASA-SPACEPLACE",
+        "SRC-NASA-VENUS-DATA",
+        "SRC-LASKAR-TIDES"
+      ],
+      "sourceUrls": [
+        "https://spaceplace.nasa.gov/all-about-venus/en/",
+        "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+        "https://perso.imcce.fr/jacques-laskar/en/general-audience/venus-spins-backward/"
+      ],
+      "applicabilityConditions": "116,75 ngày làm tròn. Không phải khoảng thời gian từ bình minh đến hoàng hôn.",
+      "confidence": "high",
+      "shotIds": [
+        "s05_solar_day",
+        "s06_payoff"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1652 @@
+{
+    "schemaVersion":  "2.0",
+    "id":  "cosmic-tai-sao-khi-nhin-vao-vu-tru-chung-ta-dan",
+    "width":  1080,
+    "height":  1920,
+    "fps":  30,
+    "seed":  910,
+    "style":  "cosmic-motion-v1",
+    "timingSource":  "aligned-vo",
+    "caption":  {
+                    "fontFamily":  "Segoe UI, Arial, sans-serif",
+                    "fontSize":  54,
+                    "color":  "#FFF6E8",
+                    "highlight":  "#FFD42A",
+                    "outline":  "#061821",
+                    "outlineWidth":  8,
+                    "lineSpacing":  1.24,
+                    "maxLines":  2,
+                    "safeZone":  "mobile-9x16"
+                },
+    "captionMode":  "karaoke",
+    "showProgressBar":  true,
+    "showTitleBanner":  false,
+    "visibilityPolicy":  {
+                             "showSourceAttribution":  false,
+                             "showTechnicalAnnotations":  false,
+                             "showDebugOverlay":  false,
+                             "showSubtitles":  true,
+                             "showScientificLabels":  true,
+                             "showEducationalCallouts":  true,
+                             "showScaleDisclaimerWhenRequired":  false
+                         },
+    "title":  "Tại sao nhìn vào vũ trụ là nhìn về quá khứ?",
+    "description":  "Vì sao ngước nhìn bầu trời cũng là nhìn về quá khứ? Theo dấu ánh sáng từ Mặt Trăng, Mặt Trời và Andromeda để tìm hiểu cách kính thiên văn quan sát lịch sử vũ trụ.",
+    "motionTheme":  {
+                        "backgroundTop":  "#050A13",
+                        "backgroundBottom":  "#12283A",
+                        "edgeShadeOpacity":  0.85,
+                        "nebulaOpacity":  0.22
+                    },
+    "rhythmicAudio":  {
+                          "masteringPreset":  "shorts-14lufs",
+                          "minVoHeadroomDb":  14,
+                          "ambienceGain":  0.016,
+                          "scoreGain":  0.038,
+                          "maxSfxGainDb":  -32
+                      },
+    "visualExplanationPlan":  {
+                                  "beats":  [
+                                                {
+                                                    "beatId":  "b01",
+                                                    "shotId":  "s01_hook",
+                                                    "narration":  "Ánh nắng bạn thấy lúc này đã rời Mặt Trời hơn tám phút trước. Tại sao lại có độ trễ?",
+                                                    "scientificClaim":  "Ánh sáng Mặt Trời quan sát từ Trái Đất có độ trễ truyền đi hơn tám phút.",
+                                                    "viewerQuestion":  "Ánh nắng đang thấy đã rời nguồn từ khi nào?",
+                                                    "visualEvidence":  "Mặt Trời cận cảnh, đồng hồ trễ và TomHưng giật mình khi thấy mốc tám phút.",
+                                                    "subject":  "Mặt Trời",
+                                                    "subjectAction":  "Vành nhật hoa lay động, sau đó mốc trễ xuất hiện trước TomHưng.",
+                                                    "hostAction":  "Bật người và hướng về Mặt Trời.",
+                                                    "hostPresence":  "interactive",
+                                                    "cameraIntent":  "establish",
+                                                    "compositionFamily":  "character-led-opening",
+                                                    "transitionMotivation":  "Vào ngay câu hỏi về độ trễ.",
+                                                    "expectedViewerTakeaway":  "Ánh nắng đang tới mang hình ảnh Mặt Trời vài phút trước.",
+                                                    "sourceReference":  "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/",
+                                                    "requiredVisualKinds":  [
+                                                                                "sun",
+                                                                                "clock-dial",
+                                                                                "tomhung-cosmic-v1"
+                                                                            ]
+                                                },
+                                                {
+                                                    "beatId":  "b02",
+                                                    "shotId":  "s02_photon",
+                                                    "narration":  "Để thấy một vật, ánh sáng từ vật đó phải tới mắt bạn. Trong chân không, ánh sáng đi gần ba trăm nghìn ki lô mét mỗi giây.",
+                                                    "scientificClaim":  "Ánh sáng truyền với tốc độ hữu hạn, gần 300.000 km/s trong chân không, nên người quan sát nhận được thông tin sau khi ánh sáng tới nơi.",
+                                                    "viewerQuestion":  "Thông tin từ vật đến người quan sát bằng cách nào?",
+                                                    "visualEvidence":  "Tia sáng chạy từ Mặt Trời đến điểm nhận ở rìa Trái Đất, kèm giá trị tốc độ.",
+                                                    "subject":  "Tín hiệu ánh sáng",
+                                                    "subjectAction":  "Xung sáng rời nguồn và băng qua khoảng tối về phía Trái Đất.",
+                                                    "hostAction":  "Nhường khung hình cho sơ đồ đường truyền.",
+                                                    "hostPresence":  "offscreen",
+                                                    "cameraIntent":  "follow",
+                                                    "compositionFamily":  "journey-follow-path",
+                                                    "transitionMotivation":  "Từ con số đến hành trình của một tín hiệu.",
+                                                    "expectedViewerTakeaway":  "Ta chỉ nhận hình ảnh sau khi ánh sáng vượt hết quãng đường.",
+                                                    "sourceReference":  "https://www.nist.gov/si-redefinition/meet-constants",
+                                                    "requiredVisualKinds":  [
+                                                                                "sun",
+                                                                                "earth",
+                                                                                "photon-stream"
+                                                                            ]
+                                                },
+                                                {
+                                                    "beatId":  "b03",
+                                                    "shotId":  "s03_moon",
+                                                    "narration":  "Ngay cả Mặt Trăng cũng có độ trễ. Ánh sáng phản chiếu từ bề mặt của nó mất khoảng một phẩy ba giây để tới Trái Đất.",
+                                                    "scientificClaim":  "Ánh sáng phản chiếu từ Mặt Trăng đến Trái Đất sau khoảng 1,3 giây.",
+                                                    "viewerQuestion":  "Ánh trăng mất bao lâu để tới Trái Đất?",
+                                                    "visualEvidence":  "Mặt Trăng và Trái Đất nối bằng tia ánh sáng phản chiếu, mốc đo hiện sau khi tia đi qua.",
+                                                    "subject":  "Ánh trăng",
+                                                    "subjectAction":  "Ánh trăng đi dọc theo đường nối Mặt Trăng tới Trái Đất.",
+                                                    "hostAction":  "Nhường hai đầu đường truyền cho Mặt Trăng và Trái Đất.",
+                                                    "hostPresence":  "offscreen",
+                                                    "cameraIntent":  "compare",
+                                                    "compositionFamily":  "fullscreen-science-viz",
+                                                    "transitionMotivation":  "Đổi nguồn sáng sang thiên thể lân cận.",
+                                                    "expectedViewerTakeaway":  "Ta thấy trạng thái của Mặt Trăng cách đây khoảng 1,3 giây.",
+                                                    "sourceReference":  "https://science.nasa.gov/mission/webb/science-overview/science-explainers/how-does-webb-see-back-in-time/",
+                                                    "requiredVisualKinds":  [
+                                                                                "moon",
+                                                                                "earth",
+                                                                                "photon-stream"
+                                                                            ]
+                                                },
+                                                {
+                                                    "beatId":  "b04",
+                                                    "shotId":  "s04_sun",
+                                                    "narration":  "Còn ánh sáng từ Mặt Trời mất khoảng tám phút hai mươi giây. Nếu bề mặt lóe sáng, ta chỉ thấy chớp lóe khi ánh sáng ấy tới nơi.",
+                                                    "scientificClaim":  "Ánh sáng từ Mặt Trời mất khoảng 8 phút 20 giây đến Trái Đất. Một chớp sáng ở bề mặt chỉ có thể được quan sát sau thời gian truyền tương ứng.",
+                                                    "viewerQuestion":  "Nếu bề mặt Mặt Trời lóe sáng, lúc nào ta nhận được tín hiệu?",
+                                                    "visualEvidence":  "Một đốm lóe ở vành Mặt Trời gửi xung vàng tới Trái Đất. TomHưng chỉ về điểm nhận khi mốc tám phút hai mươi giây xuất hiện.",
+                                                    "subject":  "Chớp sáng từ Mặt Trời",
+                                                    "subjectAction":  "Xung vàng đi từ vành Mặt Trời tới rìa Trái Đất, bộc lộ khoảng trễ giữa hai sự kiện.",
+                                                    "hostAction":  "Chỉ về điểm nhận ánh sáng.",
+                                                    "hostPresence":  "interactive",
+                                                    "cameraIntent":  "reveal",
+                                                    "compositionFamily":  "cause-effect-transformation",
+                                                    "transitionMotivation":  "Tăng quãng đường sang quy mô Hệ Mặt Trời.",
+                                                    "expectedViewerTakeaway":  "Chớp sáng chỉ được quan sát khi tín hiệu tới Trái Đất.",
+                                                    "sourceReference":  "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/",
+                                                    "requiredVisualKinds":  [
+                                                                                "sun",
+                                                                                "earth",
+                                                                                "photon-stream",
+                                                                                "tomhung-cosmic-v1"
+                                                                            ]
+                                                },
+                                                {
+                                                    "beatId":  "b05",
+                                                    "shotId":  "s05_light_year",
+                                                    "narration":  "Ra xa hơn, ta đo bằng năm ánh sáng. Một năm ánh sáng là quãng đường ánh sáng đi trong một năm.",
+                                                    "scientificClaim":  "Một năm ánh sáng là quãng đường ánh sáng đi trong chân không trong một năm Julius.",
+                                                    "viewerQuestion":  "Năm ánh sáng đo đại lượng nào?",
+                                                    "visualEvidence":  "Một tia thẳng nối hai vạch mốc, đồng hồ làm dấu thời gian đi hết quãng đường.",
+                                                    "subject":  "Đơn vị năm ánh sáng",
+                                                    "subjectAction":  "Điểm sáng quét hết đường đo trong khi mốc một năm xuất hiện cạnh đồng hồ.",
+                                                    "hostAction":  "Nhường khung hình cho đường đo.",
+                                                    "hostPresence":  "offscreen",
+                                                    "cameraIntent":  "emphasize",
+                                                    "compositionFamily":  "top-down-diagram",
+                                                    "transitionMotivation":  "Đổi từ giây và phút sang một đơn vị khoảng cách hữu ích cho thiên hà.",
+                                                    "expectedViewerTakeaway":  "Một năm ánh sáng đo độ dài của đường đi.",
+                                                    "sourceReference":  "https://science.nasa.gov/universe/cosmic-distances/",
+                                                    "requiredVisualKinds":  [
+                                                                                "photon-stream",
+                                                                                "clock-dial"
+                                                                            ]
+                                                },
+                                                {
+                                                    "beatId":  "b06",
+                                                    "shotId":  "s06_andromeda",
+                                                    "narration":  "Ánh sáng từ thiên hà An đrô mê đa đã đi khoảng hai triệu rưỡi năm mới tới đây. Đó là hình ảnh của thiên hà từ thời điểm ấy.",
+                                                    "scientificClaim":  "Andromeda cách khoảng 2,5 triệu năm ánh sáng, nên ánh sáng ta đang nhận đã rời nó khoảng 2,5 triệu năm trước.",
+                                                    "viewerQuestion":  "Ánh sáng Andromeda mà ta nhận được đã đi bao lâu?",
+                                                    "visualEvidence":  "Andromeda mở ra thành thiên hà xoắn ốc. Tia ánh sáng đưa hình ảnh từ thiên hà tới một Trái Đất nhỏ ở xa.",
+                                                    "subject":  "Thiên hà Andromeda",
+                                                    "subjectAction":  "Nhánh xoắn của thiên hà hiện ra khi camera lùi, rồi đường sáng hướng đến Trái Đất.",
+                                                    "hostAction":  "Nhường khung hình cho thiên hà và điểm nhận.",
+                                                    "hostPresence":  "offscreen",
+                                                    "cameraIntent":  "reveal",
+                                                    "compositionFamily":  "extreme-scale-comparison",
+                                                    "transitionMotivation":  "Áp dụng đơn vị mới cho một thiên hà cụ thể.",
+                                                    "expectedViewerTakeaway":  "Andromeda ta thấy thuộc về khoảng 2,5 triệu năm trước.",
+                                                    "sourceReference":  "https://science.nasa.gov/mission/webb/science-overview/science-explainers/how-does-webb-see-back-in-time/",
+                                                    "requiredVisualKinds":  [
+                                                                                "galaxy",
+                                                                                "earth",
+                                                                                "photon-stream"
+                                                                            ]
+                                                },
+                                                {
+                                                    "beatId":  "b07",
+                                                    "shotId":  "s07_payoff",
+                                                    "narration":  "Vậy nên khi kính thiên văn thu ánh sáng đã đi lâu hơn, nó cho ta thấy một thời xa hơn trong lịch sử vũ trụ.",
+                                                    "scientificClaim":  "Kính thiên văn thu ánh sáng đã phát ra từ trước, có thể quan sát các thiên hà ở những thời kỳ sớm trong lịch sử vũ trụ.",
+                                                    "viewerQuestion":  "Vì sao kính thiên văn giúp ta nghiên cứu lịch sử vũ trụ?",
+                                                    "visualEvidence":  "TomHưng cạnh kính thiên văn hướng về dải thiên hà xa. Các tia mảnh tới cùng hướng quan sát.",
+                                                    "subject":  "Ánh sáng từ thiên hà xa",
+                                                    "subjectAction":  "Các thiên hà trôi theo chiều sâu trong khi ánh sáng tiến về kính.",
+                                                    "hostAction":  "Xoay người theo tia sáng và tung cú chào kết.",
+                                                    "hostPresence":  "interactive",
+                                                    "cameraIntent":  "resolve",
+                                                    "compositionFamily":  "pov-observer",
+                                                    "transitionMotivation":  "Đưa ánh sáng quá khứ tới người quan sát.",
+                                                    "expectedViewerTakeaway":  "Kính thiên văn thu những tín hiệu đã lên đường từ các thời điểm khác nhau.",
+                                                    "sourceReference":  "https://science.nasa.gov/mission/webb/science-overview/science-explainers/how-does-webb-see-back-in-time/",
+                                                    "requiredVisualKinds":  [
+                                                                                "galaxy",
+                                                                                "photon-stream",
+                                                                                "tomhung-cosmic-v1"
+                                                                            ]
+                                                }
+                                            ]
+                              },
+    "shots":  [
+                  {
+                      "id":  "s01_hook",
+                      "chapterId":  "ch01_light",
+                      "narrativePurpose":  "Ánh nắng đang tới mang hình ảnh Mặt Trời vài phút trước.",
+                      "padStartFrames":  0,
+                      "padEndFrames":  0,
+                      "background":  "deep-space",
+                      "character":  "tomhung-cosmic-v1",
+                      "motion":  "orbit",
+                      "expression":  "surprised",
+                      "camera":  "pull",
+                      "transitionIn":  {
+                                           "type":  "cut",
+                                           "overlapFrames":  0
+                                       },
+                      "audioCues":  {
+                                        "ambience":  "deep-space-bed",
+                                        "scoreMood":  "cosmic-curiosity-bed",
+                                        "cinematicSfx":  [
+                                                             {
+                                                                 "id":  "cosmic-scale-ping",
+                                                                 "frame":  1,
+                                                                 "volume":  0.025
+                                                             }
+                                                         ]
+                                    },
+                      "dialogueText":  "Ánh nắng bạn thấy lúc này đã rời Mặt Trời hơn tám phút trước. Tại sao lại có độ trễ?",
+                      "voiceId":  "narrator-vi-explainer",
+                      "role":  "narrator",
+                      "editing":  {
+                                      "leadInMs":  65,
+                                      "tailOutMs":  120,
+                                      "trimVoSilence":  true,
+                                      "cameraMotif":  "establish"
+                                  },
+                      "caption":  [
+
+                                  ],
+                      "events":  [
+
+                                 ],
+                      "motionScene":  {
+                                          "sceneGroupId":  "lookback-hook",
+                                          "compositionFamily":  "character-led-opening",
+                                          "hostPresence":  "interactive",
+                                          "cameraDirector":  {
+                                                                 "preset":  "pullback-reveal",
+                                                                 "intent":  "establish",
+                                                                 "targetObjectId":  "sun-hook",
+                                                                 "fromZoom":  1.09,
+                                                                 "toZoom":  0.99,
+                                                                 "easing":  "smoothstep"
+                                                             },
+                                          "motionTheme":  {
+                                                              "backgroundTop":  "#050A13",
+                                                              "backgroundBottom":  "#12283A",
+                                                              "edgeShadeOpacity":  0.85,
+                                                              "nebulaOpacity":  0.22
+                                                          },
+                                          "objects":  [
+                                                          {
+                                                              "id":  "sun-hook",
+                                                              "kind":  "sun",
+                                                              "layerId":  "world",
+                                                              "baseRadius":  397,
+                                                              "color":  "#FF9F4F",
+                                                              "motionLayers":  [
+                                                                                   {
+                                                                                       "presetId":  "solar-corona-pulse"
+                                                                                   },
+                                                                                   {
+                                                                                       "presetId":  "solar-plasma-shimmer"
+                                                                                   }
+                                                                               ],
+                                                              "isHero":  true,
+                                                              "position":  {
+                                                                               "y":  740,
+                                                                               "x":  615
+                                                                           }
+                                                          },
+                                                          {
+                                                              "id":  "clock-hook",
+                                                              "kind":  "clock-dial",
+                                                              "layerId":  "world",
+                                                              "baseRadius":  87,
+                                                              "color":  "#FFD997",
+                                                              "motionLayers":  [
+                                                                                   {
+                                                                                       "presetId":  "glow-breathing"
+                                                                                   }
+                                                                               ],
+                                                              "safeViewportMarginPx":  96,
+                                                              "position":  {
+                                                                               "y":  811,
+                                                                               "x":  222
+                                                                           }
+                                                          },
+                                                          {
+                                                              "id":  "tomhung-host",
+                                                              "kind":  "tomhung-cosmic-v1",
+                                                              "layerId":  "world",
+                                                              "baseRadius":  115,
+                                                              "color":  "#FFFFFF",
+                                                              "motionLayers":  [
+                                                                                   {
+                                                                                       "presetId":  "gentle-float"
+                                                                                   }
+                                                                               ],
+                                                              "safeMarginPx":  96,
+                                                              "position":  {
+                                                                               "y":  1180,
+                                                                               "x":  265
+                                                                           },
+                                                              "tomhungStates":  [
+                                                                                    {
+                                                                                        "facing":  "three-quarter-right",
+                                                                                        "emotion":  "surprised",
+                                                                                        "motion":  "surprise",
+                                                                                        "frame":  0
+                                                                                    }
+                                                                                ]
+                                                          }
+                                                      ],
+                                          "textCues":  [
+                                                           {
+                                                               "id":  "title",
+                                                               "text":  "ÁNH NẮNG ĐẾN TRỄ",
+                                                               "x":  486,
+                                                               "y":  344,
+                                                               "space":  "screen",
+                                                               "role":  "title",
+                                                               "fontSize":  62,
+                                                               "color":  "#FFF1CF",
+                                                               "startFrame":  1,
+                                                               "animation":  "masked-rise",
+                                                               "endFrame":  143
+                                                           },
+                                                           {
+                                                               "id":  "delay",
+                                                               "text":  "HƠN 8 PHÚT",
+                                                               "x":  481,
+                                                               "y":  1071,
+                                                               "space":  "screen",
+                                                               "role":  "metric",
+                                                               "fontSize":  46,
+                                                               "color":  "#FFD997",
+                                                               "startFrame":  12,
+                                                               "animation":  "masked-rise",
+                                                               "endFrame":  143
+                                                           }
+                                                       ],
+                                          "claimIds":  [
+                                                           "CL-01"
+                                                       ]
+                                      }
+                  },
+                  {
+                      "id":  "s02_photon",
+                      "chapterId":  "ch01_light",
+                      "narrativePurpose":  "Ta chỉ nhận hình ảnh sau khi ánh sáng vượt hết quãng đường.",
+                      "padStartFrames":  0,
+                      "padEndFrames":  0,
+                      "background":  "deep-space",
+                      "character":  "tomhung-cosmic-v1",
+                      "motion":  "orbit",
+                      "expression":  "focused",
+                      "camera":  "tracking",
+                      "transitionIn":  {
+                                           "type":  "cut",
+                                           "overlapFrames":  0
+                                       },
+                      "audioCues":  {
+                                        "ambience":  "deep-space-bed",
+                                        "scoreMood":  "cosmic-curiosity-bed"
+                                    },
+                      "dialogueText":  "Để thấy một vật, ánh sáng từ vật đó phải tới mắt bạn. Trong chân không, ánh sáng đi gần ba trăm nghìn ki lô mét mỗi giây.",
+                      "voiceId":  "narrator-vi-explainer",
+                      "role":  "narrator",
+                      "editing":  {
+                                      "leadInMs":  65,
+                                      "tailOutMs":  120,
+                                      "trimVoSilence":  true,
+                                      "cameraMotif":  "ots"
+                                  },
+                      "caption":  [
+
+                                  ],
+                      "events":  [
+
+                                 ],
+                      "motionScene":  {
+                                          "sceneGroupId":  "lookback-photon",
+                                          "compositionFamily":  "journey-follow-path",
+                                          "hostPresence":  "offscreen",
+                                          "motionTheme":  {
+                                                              "backgroundTop":  "#050A13",
+                                                              "backgroundBottom":  "#12283A",
+                                                              "edgeShadeOpacity":  0.85,
+                                                              "nebulaOpacity":  0.22
+                                                          },
+                                          "objects":  [
+                                                          {
+                                                              "id":  "signal-path",
+                                                              "kind":  "distance-track",
+                                                              "layerId":  "world",
+                                                              "position":  {
+                                                                               "x":  516,
+                                                                               "y":  834.5
+                                                                           },
+                                                              "baseRadius":  55,
+                                                              "rotationDeg":  25.367404462469594,
+                                                              "opacity":  0.74,
+                                                              "color":  "#FFE7A8",
+                                                              "metadata":  {
+                                                                               "lengthPx":  385.13504125176667
+                                                                           },
+                                                              "tracks":  {
+                                                                             "emitProgress":  [
+                                                                                                  {
+                                                                                                      "frame":  0,
+                                                                                                      "value":  0
+                                                                                                  },
+                                                                                                  {
+                                                                                                      "frame":  21,
+                                                                                                      "value":  0
+                                                                                                  },
+                                                                                                  {
+                                                                                                      "frame":  152,
+                                                                                                      "value":  1,
+                                                                                                      "easing":  "linear"
+                                                                                                  }
+                                                                                              ]
+                                                                         }
+                                                          },
+                                                          {
+                                                              "id":  "signal",
+                                                              "kind":  "photon-stream",
+                                                              "layerId":  "world",
+                                                              "position":  {
+                                                                               "x":  342,
+                                                                               "y":  752
+                                                                           },
+                                                              "baseRadius":  16,
+                                                              "rotationDeg":  25.367404462469594,
+                                                              "color":  "#FFE7A8",
+                                                              "metadata":  {
+                                                                               "beamStyle":  "ray",
+                                                                               "lengthPx":  385.13504125176667
+                                                                           },
+                                                              "tracks":  {
+                                                                             "emitProgress":  [
+                                                                                                  {
+                                                                                                      "frame":  0,
+                                                                                                      "value":  0
+                                                                                                  },
+                                                                                                  {
+                                                                                                      "frame":  21,
+                                                                                                      "value":  0
+                                                                                                  },
+                                                                                                  {
+                                                                                                      "frame":  152,
+                                                                                                      "value":  1,
+                                                                                                      "easing":  "linear"
+                                                                                                  }
+                                                                                              ]
+                                                                         }
+                                                          },
+                                                          {
+                                                              "id":  "sender",
+                                                              "kind":  "sun",
+                                                              "layerId":  "world",
+                                                              "baseRadius":  152,
+                                                              "color":  "#FF9F4F",
+                                                              "motionLayers":  [
+                                                                                   {
+                                                                                       "presetId":  "solar-corona-pulse"
+                                                                                   },
+                                                                                   {
+                                                                                       "presetId":  "solar-plasma-shimmer"
+                                                                                   }
+                                                                               ],
+                                                              "isHero":  true,
+                                                              "position":  {
+                                                                               "y":  693,
+                                                                               "x":  216
+                                                                           }
+                                                          },
+                                                          {
+                                                              "id":  "receiver",
+                                                              "kind":  "earth",
+                                                              "layerId":  "world",
+                                                              "baseRadius":  142,
+                                                              "color":  "#5BCBFF",
+                                                              "motionLayers":  [
+                                                                                   {
+                                                                                       "presetId":  "earth-axial-spin"
+                                                                                   },
+                                                                                   {
+                                                                                       "presetId":  "cloud-band-drift"
+                                                                                   }
+                                                                               ],
+                                                              "isHero":  true,
+                                                              "position":  {
+                                                                               "y":  974,
+                                                                               "x":  812
+                                                                           }
+                                                          }
+                                                      ],
+                                          "textCues":  [
+                                                           {
+                                                               "id":  "send",
+                                                               "text":  "RỜI NGUỒN",
+                                                               "x":  247,
+                                                               "y":  470,
+                                                               "space":  "screen",
+                                                               "role":  "scientific-label",
+                                                               "fontSize":  36,
+                                                               "color":  "#D8EDFB",
+                                                               "startFrame":  8,
+                                                               "animation":  "masked-rise",
+                                                               "endFrame":  216
+                                                           },
+                                                           {
+                                                               "id":  "receive",
+                                                               "text":  "TỚI TRÁI ĐẤT",
+                                                               "x":  777,
+                                                               "y":  1172,
+                                                               "space":  "screen",
+                                                               "role":  "scientific-label",
+                                                               "fontSize":  36,
+                                                               "color":  "#D8EDFB",
+                                                               "startFrame":  8,
+                                                               "animation":  "masked-rise",
+                                                               "endFrame":  216
+                                                           },
+                                                           {
+                                                               "id":  "speed",
+                                                               "text":  "≈ 300.000 km/s",
+                                                               "x":  530,
+                                                               "y":  1252,
+                                                               "space":  "screen",
+                                                               "role":  "metric",
+                                                               "fontSize":  59,
+                                                               "color":  "#FFD997",
+                                                               "startFrame":  24,
+                                                               "animation":  "masked-rise",
+                                                               "endFrame":  216
+                                                           }
+                                                       ],
+                                          "claimIds":  [
+                                                           "CL-02"
+                                                       ],
+                                          "cameraTrack":  [
+                                                              {
+                                                                  "y":  900,
+                                                                  "zoom":  0.965,
+                                                                  "easing":  "smoothstep",
+                                                                  "progress":  0,
+                                                                  "x":  520,
+                                                                  "frame":  0
+                                                              },
+                                                              {
+                                                                  "y":  910,
+                                                                  "zoom":  1.025,
+                                                                  "easing":  "smoothstep",
+                                                                  "progress":  1,
+                                                                  "x":  557,
+                                                                  "frame":  216
+                                                              }
+                                                          ]
+                                      }
+                  },
+                  {
+                      "id":  "s03_moon",
+                      "chapterId":  "ch02_delay",
+                      "narrativePurpose":  "Ta thấy trạng thái của Mặt Trăng cách đây khoảng 1,3 giây.",
+                      "padStartFrames":  0,
+                      "padEndFrames":  0,
+                      "background":  "deep-space",
+                      "character":  "tomhung-cosmic-v1",
+                      "motion":  "orbit",
+                      "expression":  "focused",
+                      "camera":  "medium",
+                      "transitionIn":  {
+                                           "type":  "cut",
+                                           "overlapFrames":  0
+                                       },
+                      "audioCues":  {
+                                        "ambience":  "deep-space-bed",
+                                        "scoreMood":  "cosmic-curiosity-bed",
+                                        "cinematicSfx":  [
+                                                             {
+                                                                 "id":  "cosmic-pop",
+                                                                 "frame":  8,
+                                                                 "volume":  0.025
+                                                             }
+                                                         ]
+                                    },
+                      "dialogueText":  "Ngay cả Mặt Trăng cũng có độ trễ. Ánh sáng phản chiếu từ bề mặt của nó mất khoảng một phẩy ba giây để tới Trái Đất.",
+                      "voiceId":  "narrator-vi-explainer",
+                      "role":  "narrator",
+                      "editing":  {
+                                      "leadInMs":  65,
+                                      "tailOutMs":  120,
+                                      "trimVoSilence":  true,
+                                      "cameraMotif":  "clue-insert"
+                                  },
+                      "caption":  [
+
+                                  ],
+                      "events":  [
+
+                                 ],
+                      "motionScene":  {
+                                          "sceneGroupId":  "lookback-moon",
+                                          "compositionFamily":  "fullscreen-science-viz",
+                                          "hostPresence":  "offscreen",
+                                          "motionTheme":  {
+                                                              "backgroundTop":  "#050A13",
+                                                              "backgroundBottom":  "#12283A",
+                                                              "edgeShadeOpacity":  0.85,
+                                                              "nebulaOpacity":  0.22
+                                                          },
+                                          "objects":  [
+                                                          {
+                                                              "id":  "moonlight-path",
+                                                              "kind":  "distance-track",
+                                                              "layerId":  "world",
+                                                              "position":  {
+                                                                               "x":  488,
+                                                                               "y":  857.5
+                                                                           },
+                                                              "baseRadius":  55,
+                                                              "rotationDeg":  29.88001260184302,
+                                                              "opacity":  0.74,
+                                                              "color":  "#C9F0FF",
+                                                              "metadata":  {
+                                                                               "lengthPx":  262.9543686649834
+                                                                           },
+                                                              "tracks":  {
+                                                                             "emitProgress":  [
+                                                                                                  {
+                                                                                                      "frame":  0,
+                                                                                                      "value":  0
+                                                                                                  },
+                                                                                                  {
+                                                                                                      "frame":  34,
+                                                                                                      "value":  0
+                                                                                                  },
+                                                                                                  {
+                                                                                                      "frame":  153,
+                                                                                                      "value":  1,
+                                                                                                      "easing":  "linear"
+                                                                                                  }
+                                                                                              ]
+                                                                         }
+                                                          },
+                                                          {
+                                                              "id":  "moonlight",
+                                                              "kind":  "photon-stream",
+                                                              "layerId":  "world",
+                                                              "position":  {
+                                                                               "x":  374,
+                                                                               "y":  792
+                                                                           },
+                                                              "baseRadius":  16,
+                                                              "rotationDeg":  29.88001260184302,
+                                                              "color":  "#C9F0FF",
+                                                              "metadata":  {
+                                                                               "beamStyle":  "ray",
+                                                                               "lengthPx":  262.9543686649834
+                                                                           },
+                                                              "tracks":  {
+                                                                             "emitProgress":  [
+                                                                                                  {
+                                                                                                      "frame":  0,
+                                                                                                      "value":  0
+                                                                                                  },
+                                                                                                  {
+                                                                                                      "frame":  34,
+                                                                                                      "value":  0
+                                                                                                  },
+                                                                                                  {
+                                                                                                      "frame":  153,
+                                                                                                      "value":  1,
+                                                                                                      "easing":  "linear"
+                                                                                                  }
+                                                                                              ]
+                                                                         }
+                                                          },
+                                                          {
+                                                              "id":  "moon-source",
+                                                              "kind":  "moon",
+                                                              "layerId":  "world",
+                                                              "baseRadius":  145,
+                                                              "color":  "#D8E2F0",
+                                                              "motionLayers":  [
+                                                                                   {
+                                                                                       "presetId":  "moon-libration-wobble"
+                                                                                   },
+                                                                                   {
+                                                                                       "presetId":  "gentle-float"
+                                                                                   }
+                                                                               ],
+                                                              "isHero":  true,
+                                                              "position":  {
+                                                                               "y":  734,
+                                                                               "x":  249
+                                                                           }
+                                                          },
+                                                          {
+                                                              "id":  "earth-moon",
+                                                              "kind":  "earth",
+                                                              "layerId":  "world",
+                                                              "baseRadius":  177,
+                                                              "color":  "#5BCBFF",
+                                                              "motionLayers":  [
+                                                                                   {
+                                                                                       "presetId":  "earth-axial-spin"
+                                                                                   },
+                                                                                   {
+                                                                                       "presetId":  "cloud-band-drift"
+                                                                                   }
+                                                                               ],
+                                                              "isHero":  true,
+                                                              "position":  {
+                                                                               "y":  1003,
+                                                                               "x":  747
+                                                                           }
+                                                          }
+                                                      ],
+                                          "textCues":  [
+                                                           {
+                                                               "id":  "moon-label",
+                                                               "text":  "MẶT TRĂNG",
+                                                               "x":  236,
+                                                               "y":  504,
+                                                               "space":  "screen",
+                                                               "role":  "scientific-label",
+                                                               "fontSize":  40,
+                                                               "color":  "#D8EDFB",
+                                                               "startFrame":  8,
+                                                               "animation":  "masked-rise",
+                                                               "endFrame":  189
+                                                           },
+                                                           {
+                                                               "id":  "earth-label",
+                                                               "text":  "TRÁI ĐẤT",
+                                                               "x":  754,
+                                                               "y":  1241,
+                                                               "space":  "screen",
+                                                               "role":  "scientific-label",
+                                                               "fontSize":  40,
+                                                               "color":  "#D8EDFB",
+                                                               "startFrame":  8,
+                                                               "animation":  "masked-rise",
+                                                               "endFrame":  189
+                                                           },
+                                                           {
+                                                               "id":  "moon-delay",
+                                                               "text":  "≈ 1,3 GIÂY",
+                                                               "x":  518,
+                                                               "y":  521,
+                                                               "space":  "screen",
+                                                               "role":  "metric",
+                                                               "fontSize":  45,
+                                                               "color":  "#A2EAFF",
+                                                               "startFrame":  20,
+                                                               "animation":  "masked-rise",
+                                                               "endFrame":  189
+                                                           }
+                                                       ],
+                                          "claimIds":  [
+                                                           "CL-03"
+                                                       ],
+                                          "cameraTrack":  [
+                                                              {
+                                                                  "y":  900,
+                                                                  "zoom":  0.965,
+                                                                  "easing":  "smoothstep",
+                                                                  "progress":  0,
+                                                                  "x":  520,
+                                                                  "frame":  0
+                                                              },
+                                                              {
+                                                                  "y":  910,
+                                                                  "zoom":  1.025,
+                                                                  "easing":  "smoothstep",
+                                                                  "progress":  1,
+                                                                  "x":  557,
+                                                                  "frame":  189
+                                                              }
+                                                          ]
+                                      }
+                  },
+                  {
+                      "id":  "s04_sun",
+                      "chapterId":  "ch02_delay",
+                      "narrativePurpose":  "Chớp sáng chỉ được quan sát khi tín hiệu tới Trái Đất.",
+                      "padStartFrames":  0,
+                      "padEndFrames":  0,
+                      "background":  "deep-space",
+                      "character":  "tomhung-cosmic-v1",
+                      "motion":  "orbit",
+                      "expression":  "focused",
+                      "camera":  "pull",
+                      "transitionIn":  {
+                                           "type":  "cut",
+                                           "overlapFrames":  0
+                                       },
+                      "audioCues":  {
+                                        "ambience":  "deep-space-bed",
+                                        "scoreMood":  "cosmic-curiosity-bed",
+                                        "cinematicSfx":  [
+                                                             {
+                                                                 "id":  "cosmic-scale-ping",
+                                                                 "frame":  8,
+                                                                 "volume":  0.025
+                                                             }
+                                                         ]
+                                    },
+                      "dialogueText":  "Còn ánh sáng từ Mặt Trời mất khoảng tám phút hai mươi giây. Nếu bề mặt lóe sáng, ta chỉ thấy chớp lóe khi ánh sáng ấy tới nơi.",
+                      "voiceId":  "narrator-vi-explainer",
+                      "role":  "narrator",
+                      "editing":  {
+                                      "leadInMs":  65,
+                                      "tailOutMs":  120,
+                                      "trimVoSilence":  true,
+                                      "cameraMotif":  "reaction"
+                                  },
+                      "caption":  [
+
+                                  ],
+                      "events":  [
+
+                                 ],
+                      "motionScene":  {
+                                          "sceneGroupId":  "lookback-sun",
+                                          "compositionFamily":  "cause-effect-transformation",
+                                          "hostPresence":  "interactive",
+                                          "motionTheme":  {
+                                                              "backgroundTop":  "#050A13",
+                                                              "backgroundBottom":  "#12283A",
+                                                              "edgeShadeOpacity":  0.85,
+                                                              "nebulaOpacity":  0.22
+                                                          },
+                                          "objects":  [
+                                                          {
+                                                              "id":  "flare-signal-path",
+                                                              "kind":  "distance-track",
+                                                              "layerId":  "world",
+                                                              "position":  {
+                                                                               "x":  556.5,
+                                                                               "y":  841.5
+                                                                           },
+                                                              "baseRadius":  55,
+                                                              "rotationDeg":  31.709198588714123,
+                                                              "opacity":  0.74,
+                                                              "color":  "#FFE7AC",
+                                                              "metadata":  {
+                                                                               "lengthPx":  184.54809671194118
+                                                                           },
+                                                              "tracks":  {
+                                                                             "emitProgress":  [
+                                                                                                  {
+                                                                                                      "frame":  0,
+                                                                                                      "value":  0
+                                                                                                  },
+                                                                                                  {
+                                                                                                      "frame":  30,
+                                                                                                      "value":  0
+                                                                                                  },
+                                                                                                  {
+                                                                                                      "frame":  162,
+                                                                                                      "value":  1,
+                                                                                                      "easing":  "linear"
+                                                                                                  }
+                                                                                              ]
+                                                                         }
+                                                          },
+                                                          {
+                                                              "id":  "flare-signal",
+                                                              "kind":  "photon-stream",
+                                                              "layerId":  "world",
+                                                              "position":  {
+                                                                               "x":  478,
+                                                                               "y":  793
+                                                                           },
+                                                              "baseRadius":  16,
+                                                              "rotationDeg":  31.709198588714123,
+                                                              "color":  "#FFE7AC",
+                                                              "metadata":  {
+                                                                               "beamStyle":  "ray",
+                                                                               "lengthPx":  184.54809671194118
+                                                                           },
+                                                              "tracks":  {
+                                                                             "emitProgress":  [
+                                                                                                  {
+                                                                                                      "frame":  0,
+                                                                                                      "value":  0
+                                                                                                  },
+                                                                                                  {
+                                                                                                      "frame":  30,
+                                                                                                      "value":  0
+                                                                                                  },
+                                                                                                  {
+                                                                                                      "frame":  162,
+                                                                                                      "value":  1,
+                                                                                                      "easing":  "linear"
+                                                                                                  }
+                                                                                              ]
+                                                                         }
+                                                          },
+                                                          {
+                                                              "id":  "sun-flare",
+                                                              "kind":  "sun",
+                                                              "layerId":  "world",
+                                                              "baseRadius":  258,
+                                                              "color":  "#FF9F4F",
+                                                              "motionLayers":  [
+                                                                                   {
+                                                                                       "presetId":  "solar-corona-pulse"
+                                                                                   },
+                                                                                   {
+                                                                                       "presetId":  "solar-plasma-shimmer"
+                                                                                   }
+                                                                               ],
+                                                              "isHero":  true,
+                                                              "position":  {
+                                                                               "y":  709,
+                                                                               "x":  242
+                                                                           }
+                                                          },
+                                                          {
+                                                              "id":  "earth-sun",
+                                                              "kind":  "earth",
+                                                              "layerId":  "world",
+                                                              "baseRadius":  146,
+                                                              "color":  "#5BCBFF",
+                                                              "motionLayers":  [
+                                                                                   {
+                                                                                       "presetId":  "earth-axial-spin"
+                                                                                   },
+                                                                                   {
+                                                                                       "presetId":  "cloud-band-drift"
+                                                                                   }
+                                                                               ],
+                                                              "isHero":  true,
+                                                              "position":  {
+                                                                               "y":  954,
+                                                                               "x":  769
+                                                                           }
+                                                          },
+                                                          {
+                                                              "id":  "tomhung-host",
+                                                              "kind":  "tomhung-cosmic-v1",
+                                                              "layerId":  "world",
+                                                              "baseRadius":  115,
+                                                              "color":  "#FFFFFF",
+                                                              "motionLayers":  [
+                                                                                   {
+                                                                                       "presetId":  "gentle-float"
+                                                                                   }
+                                                                               ],
+                                                              "safeMarginPx":  96,
+                                                              "position":  {
+                                                                               "y":  1177,
+                                                                               "x":  290
+                                                                           },
+                                                              "tomhungStates":  [
+                                                                                    {
+                                                                                        "facing":  "three-quarter-right",
+                                                                                        "gestureTargetObjectId":  "earth-sun",
+                                                                                        "emotion":  "explaining",
+                                                                                        "motion":  "point-right",
+                                                                                        "frame":  0
+                                                                                    }
+                                                                                ]
+                                                          }
+                                                      ],
+                                          "textCues":  [
+                                                           {
+                                                               "id":  "sun-label",
+                                                               "text":  "MẶT TRỜI",
+                                                               "x":  242,
+                                                               "y":  413,
+                                                               "space":  "screen",
+                                                               "role":  "scientific-label",
+                                                               "fontSize":  40,
+                                                               "color":  "#D8EDFB",
+                                                               "startFrame":  8,
+                                                               "animation":  "masked-rise",
+                                                               "endFrame":  213
+                                                           },
+                                                           {
+                                                               "id":  "sun-delay",
+                                                               "text":  "8 PHÚT 20 GIÂY",
+                                                               "x":  513,
+                                                               "y":  482,
+                                                               "space":  "screen",
+                                                               "role":  "metric",
+                                                               "fontSize":  57,
+                                                               "color":  "#FFD997",
+                                                               "startFrame":  35,
+                                                               "animation":  "masked-rise",
+                                                               "endFrame":  213
+                                                           }
+                                                       ],
+                                          "claimIds":  [
+                                                           "CL-04"
+                                                       ],
+                                          "cameraTrack":  [
+                                                              {
+                                                                  "y":  900,
+                                                                  "zoom":  0.965,
+                                                                  "easing":  "smoothstep",
+                                                                  "progress":  0,
+                                                                  "x":  520,
+                                                                  "frame":  0
+                                                              },
+                                                              {
+                                                                  "y":  910,
+                                                                  "zoom":  1.025,
+                                                                  "easing":  "smoothstep",
+                                                                  "progress":  1,
+                                                                  "x":  557,
+                                                                  "frame":  213
+                                                              }
+                                                          ]
+                                      }
+                  },
+                  {
+                      "id":  "s05_light_year",
+                      "chapterId":  "ch02_delay",
+                      "narrativePurpose":  "Một năm ánh sáng đo độ dài của đường đi.",
+                      "padStartFrames":  0,
+                      "padEndFrames":  0,
+                      "background":  "deep-space",
+                      "character":  "tomhung-cosmic-v1",
+                      "motion":  "orbit",
+                      "expression":  "focused",
+                      "camera":  "insert",
+                      "transitionIn":  {
+                                           "type":  "cut",
+                                           "overlapFrames":  0
+                                       },
+                      "audioCues":  {
+                                        "ambience":  "deep-space-bed",
+                                        "scoreMood":  "cosmic-curiosity-bed"
+                                    },
+                      "dialogueText":  "Ra xa hơn, ta đo bằng năm ánh sáng. Một năm ánh sáng là quãng đường ánh sáng đi trong một năm.",
+                      "voiceId":  "narrator-vi-explainer",
+                      "role":  "narrator",
+                      "editing":  {
+                                      "leadInMs":  65,
+                                      "tailOutMs":  120,
+                                      "trimVoSilence":  true,
+                                      "cameraMotif":  "clue-insert"
+                                  },
+                      "caption":  [
+
+                                  ],
+                      "events":  [
+
+                                 ],
+                      "motionScene":  {
+                                          "sceneGroupId":  "lookback-light_year",
+                                          "compositionFamily":  "top-down-diagram",
+                                          "hostPresence":  "offscreen",
+                                          "cameraDirector":  {
+                                                                 "preset":  "parallax-drift",
+                                                                 "intent":  "emphasize",
+                                                                 "targetObjectId":  "year-clock",
+                                                                 "fromZoom":  0.99,
+                                                                 "toZoom":  1.045,
+                                                                 "easing":  "smoothstep"
+                                                             },
+                                          "motionTheme":  {
+                                                              "backgroundTop":  "#050A13",
+                                                              "backgroundBottom":  "#12283A",
+                                                              "edgeShadeOpacity":  0.85,
+                                                              "nebulaOpacity":  0.22
+                                                          },
+                                          "objects":  [
+                                                          {
+                                                              "id":  "year-path-path",
+                                                              "kind":  "distance-track",
+                                                              "layerId":  "world",
+                                                              "position":  {
+                                                                               "x":  519,
+                                                                               "y":  640
+                                                                           },
+                                                              "baseRadius":  55,
+                                                              "rotationDeg":  0,
+                                                              "opacity":  0.74,
+                                                              "color":  "#A1EDFF",
+                                                              "metadata":  {
+                                                                               "lengthPx":  682
+                                                                           },
+                                                              "tracks":  {
+                                                                             "emitProgress":  [
+                                                                                                  {
+                                                                                                      "frame":  0,
+                                                                                                      "value":  0
+                                                                                                  },
+                                                                                                  {
+                                                                                                      "frame":  25,
+                                                                                                      "value":  0
+                                                                                                  },
+                                                                                                  {
+                                                                                                      "frame":  140,
+                                                                                                      "value":  1,
+                                                                                                      "easing":  "linear"
+                                                                                                  }
+                                                                                              ]
+                                                                         }
+                                                          },
+                                                          {
+                                                              "id":  "year-path",
+                                                              "kind":  "photon-stream",
+                                                              "layerId":  "world",
+                                                              "position":  {
+                                                                               "x":  178,
+                                                                               "y":  640
+                                                                           },
+                                                              "baseRadius":  16,
+                                                              "rotationDeg":  0,
+                                                              "color":  "#A1EDFF",
+                                                              "metadata":  {
+                                                                               "beamStyle":  "ray",
+                                                                               "lengthPx":  682
+                                                                           },
+                                                              "tracks":  {
+                                                                             "emitProgress":  [
+                                                                                                  {
+                                                                                                      "frame":  0,
+                                                                                                      "value":  0
+                                                                                                  },
+                                                                                                  {
+                                                                                                      "frame":  25,
+                                                                                                      "value":  0
+                                                                                                  },
+                                                                                                  {
+                                                                                                      "frame":  140,
+                                                                                                      "value":  1,
+                                                                                                      "easing":  "linear"
+                                                                                                  }
+                                                                                              ]
+                                                                         }
+                                                          },
+                                                          {
+                                                              "id":  "year-clock",
+                                                              "kind":  "clock-dial",
+                                                              "layerId":  "world",
+                                                              "baseRadius":  189,
+                                                              "color":  "#8FDEFA",
+                                                              "motionLayers":  [
+                                                                                   {
+                                                                                       "presetId":  "glow-breathing"
+                                                                                   }
+                                                                               ],
+                                                              "safeViewportMarginPx":  96,
+                                                              "position":  {
+                                                                               "y":  888,
+                                                                               "x":  517
+                                                                           }
+                                                          }
+                                                      ],
+                                          "textCues":  [
+                                                           {
+                                                               "id":  "year-title",
+                                                               "text":  "NĂM ÁNH SÁNG",
+                                                               "x":  500,
+                                                               "y":  438,
+                                                               "space":  "screen",
+                                                               "role":  "title",
+                                                               "fontSize":  64,
+                                                               "color":  "#DEF5FF",
+                                                               "startFrame":  2,
+                                                               "animation":  "masked-rise",
+                                                               "endFrame":  180
+                                                           },
+                                                           {
+                                                               "id":  "year-metric",
+                                                               "text":  "QUÃNG ĐƯỜNG",
+                                                               "x":  505,
+                                                               "y":  1213,
+                                                               "space":  "screen",
+                                                               "role":  "educational-callout",
+                                                               "fontSize":  45,
+                                                               "color":  "#A5DDF5",
+                                                               "startFrame":  30,
+                                                               "animation":  "masked-rise",
+                                                               "endFrame":  180
+                                                           }
+                                                       ],
+                                          "claimIds":  [
+                                                           "CL-05"
+                                                       ]
+                                      }
+                  },
+                  {
+                      "id":  "s06_andromeda",
+                      "chapterId":  "ch03_history",
+                      "narrativePurpose":  "Andromeda ta thấy thuộc về khoảng 2,5 triệu năm trước.",
+                      "padStartFrames":  0,
+                      "padEndFrames":  0,
+                      "background":  "deep-space",
+                      "character":  "tomhung-cosmic-v1",
+                      "motion":  "orbit",
+                      "expression":  "focused",
+                      "camera":  "reveal",
+                      "transitionIn":  {
+                                           "type":  "cut",
+                                           "overlapFrames":  0
+                                       },
+                      "audioCues":  {
+                                        "ambience":  "deep-space-bed",
+                                        "scoreMood":  "cosmic-curiosity-bed",
+                                        "cinematicSfx":  [
+                                                             {
+                                                                 "id":  "cosmic-whoosh",
+                                                                 "frame":  8,
+                                                                 "volume":  0.025
+                                                             }
+                                                         ]
+                                    },
+                      "dialogueText":  "Ánh sáng từ thiên hà An đrô mê đa đã đi khoảng hai triệu rưỡi năm mới tới đây. Đó là hình ảnh của thiên hà từ thời điểm ấy.",
+                      "voiceId":  "narrator-vi-explainer",
+                      "role":  "narrator",
+                      "editing":  {
+                                      "leadInMs":  65,
+                                      "tailOutMs":  120,
+                                      "trimVoSilence":  true,
+                                      "cameraMotif":  "reveal-closeup"
+                                  },
+                      "caption":  [
+
+                                  ],
+                      "events":  [
+
+                                 ],
+                      "motionScene":  {
+                                          "sceneGroupId":  "lookback-andromeda",
+                                          "compositionFamily":  "extreme-scale-comparison",
+                                          "hostPresence":  "offscreen",
+                                          "cameraDirector":  {
+                                                                 "preset":  "macro-reveal",
+                                                                 "intent":  "reveal",
+                                                                 "targetObjectId":  "andromeda",
+                                                                 "fromZoom":  1.07,
+                                                                 "toZoom":  0.94,
+                                                                 "easing":  "smoothstep"
+                                                             },
+                                          "motionTheme":  {
+                                                              "backgroundTop":  "#050A13",
+                                                              "backgroundBottom":  "#12283A",
+                                                              "edgeShadeOpacity":  0.85,
+                                                              "nebulaOpacity":  0.22
+                                                          },
+                                          "objects":  [
+                                                          {
+                                                              "id":  "ancient-signal-path",
+                                                              "kind":  "distance-track",
+                                                              "layerId":  "world",
+                                                              "position":  {
+                                                                               "x":  662.5,
+                                                                               "y":  935.5
+                                                                           },
+                                                              "baseRadius":  55,
+                                                              "rotationDeg":  56.257702972066994,
+                                                              "opacity":  0.74,
+                                                              "color":  "#D9D1FF",
+                                                              "metadata":  {
+                                                                               "lengthPx":  304.253184042501
+                                                                           },
+                                                              "tracks":  {
+                                                                             "emitProgress":  [
+                                                                                                  {
+                                                                                                      "frame":  0,
+                                                                                                      "value":  0
+                                                                                                  },
+                                                                                                  {
+                                                                                                      "frame":  26,
+                                                                                                      "value":  0
+                                                                                                  },
+                                                                                                  {
+                                                                                                      "frame":  155,
+                                                                                                      "value":  1,
+                                                                                                      "easing":  "linear"
+                                                                                                  }
+                                                                                              ]
+                                                                         }
+                                                          },
+                                                          {
+                                                              "id":  "ancient-signal",
+                                                              "kind":  "photon-stream",
+                                                              "layerId":  "world",
+                                                              "position":  {
+                                                                               "x":  578,
+                                                                               "y":  809
+                                                                           },
+                                                              "baseRadius":  16,
+                                                              "rotationDeg":  56.257702972066994,
+                                                              "color":  "#D9D1FF",
+                                                              "metadata":  {
+                                                                               "beamStyle":  "ray",
+                                                                               "lengthPx":  304.253184042501
+                                                                           },
+                                                              "tracks":  {
+                                                                             "emitProgress":  [
+                                                                                                  {
+                                                                                                      "frame":  0,
+                                                                                                      "value":  0
+                                                                                                  },
+                                                                                                  {
+                                                                                                      "frame":  26,
+                                                                                                      "value":  0
+                                                                                                  },
+                                                                                                  {
+                                                                                                      "frame":  155,
+                                                                                                      "value":  1,
+                                                                                                      "easing":  "linear"
+                                                                                                  }
+                                                                                              ]
+                                                                         }
+                                                          },
+                                                          {
+                                                              "id":  "andromeda",
+                                                              "kind":  "galaxy",
+                                                              "layerId":  "world",
+                                                              "baseRadius":  367,
+                                                              "color":  "#B7B8FF",
+                                                              "motionLayers":  [
+                                                                                   {
+                                                                                       "presetId":  "galaxy-spiral-rotation"
+                                                                                   },
+                                                                                   {
+                                                                                       "presetId":  "gentle-float"
+                                                                                   }
+                                                                               ],
+                                                              "isHero":  true,
+                                                              "position":  {
+                                                                               "y":  716,
+                                                                               "x":  472
+                                                                           }
+                                                          },
+                                                          {
+                                                              "id":  "earth-andromeda",
+                                                              "kind":  "earth",
+                                                              "layerId":  "world",
+                                                              "baseRadius":  79,
+                                                              "color":  "#5BCBFF",
+                                                              "motionLayers":  [
+                                                                                   {
+                                                                                       "presetId":  "earth-axial-spin"
+                                                                                   },
+                                                                                   {
+                                                                                       "presetId":  "cloud-band-drift"
+                                                                                   }
+                                                                               ],
+                                                              "isHero":  true,
+                                                              "position":  {
+                                                                               "y":  1136,
+                                                                               "x":  779
+                                                                           }
+                                                          }
+                                                      ],
+                                          "textCues":  [
+                                                           {
+                                                               "id":  "andromeda-label",
+                                                               "text":  "THIÊN HÀ ANDROMEDA",
+                                                               "x":  483,
+                                                               "y":  351,
+                                                               "space":  "screen",
+                                                               "role":  "scientific-label",
+                                                               "fontSize":  43,
+                                                               "color":  "#D8EDFB",
+                                                               "startFrame":  8,
+                                                               "animation":  "masked-rise",
+                                                               "endFrame":  205
+                                                           },
+                                                           {
+                                                               "id":  "andromeda-time",
+                                                               "text":  "≈ 2,5 TRIỆU NĂM",
+                                                               "x":  500,
+                                                               "y":  1267,
+                                                               "space":  "screen",
+                                                               "role":  "metric",
+                                                               "fontSize":  62,
+                                                               "color":  "#DDD5FF",
+                                                               "startFrame":  25,
+                                                               "animation":  "masked-rise",
+                                                               "endFrame":  205
+                                                           }
+                                                       ],
+                                          "claimIds":  [
+                                                           "CL-06"
+                                                       ]
+                                      }
+                  },
+                  {
+                      "id":  "s07_payoff",
+                      "chapterId":  "ch03_history",
+                      "narrativePurpose":  "Kính thiên văn thu những tín hiệu đã lên đường từ các thời điểm khác nhau.",
+                      "padStartFrames":  0,
+                      "padEndFrames":  0,
+                      "background":  "deep-space",
+                      "character":  "tomhung-cosmic-v1",
+                      "motion":  "orbit",
+                      "expression":  "focused",
+                      "camera":  "push",
+                      "transitionIn":  {
+                                           "type":  "cut",
+                                           "overlapFrames":  0
+                                       },
+                      "audioCues":  {
+                                        "ambience":  "deep-space-bed",
+                                        "scoreMood":  "cosmic-curiosity-bed"
+                                    },
+                      "dialogueText":  "Vậy nên khi kính thiên văn thu ánh sáng đã đi lâu hơn, nó cho ta thấy một thời xa hơn trong lịch sử vũ trụ.",
+                      "voiceId":  "narrator-vi-explainer",
+                      "role":  "narrator",
+                      "editing":  {
+                                      "leadInMs":  65,
+                                      "tailOutMs":  595,
+                                      "trimVoSilence":  true,
+                                      "cameraMotif":  "match-cut",
+                                      "intentionalHoldReason":  "TomHưng chào kết trên cảnh ánh sáng và thiên hà."
+                                  },
+                      "caption":  [
+
+                                  ],
+                      "events":  [
+
+                                 ],
+                      "motionScene":  {
+                                          "sceneGroupId":  "lookback-payoff",
+                                          "compositionFamily":  "pov-observer",
+                                          "hostPresence":  "interactive",
+                                          "cameraDirector":  {
+                                                                 "preset":  "slow-push-in",
+                                                                 "intent":  "resolve",
+                                                                 "targetObjectId":  "payoff-galaxy",
+                                                                 "fromZoom":  0.97,
+                                                                 "toZoom":  1.06,
+                                                                 "easing":  "smoothstep"
+                                                             },
+                                          "motionTheme":  {
+                                                              "backgroundTop":  "#050A13",
+                                                              "backgroundBottom":  "#12283A",
+                                                              "edgeShadeOpacity":  0.85,
+                                                              "nebulaOpacity":  0.22
+                                                          },
+                                          "objects":  [
+                                                          {
+                                                              "id":  "last-light-path",
+                                                              "kind":  "distance-track",
+                                                              "layerId":  "world",
+                                                              "position":  {
+                                                                               "x":  488.5,
+                                                                               "y":  851
+                                                                           },
+                                                              "baseRadius":  55,
+                                                              "rotationDeg":  125.8376529542783,
+                                                              "opacity":  0.74,
+                                                              "color":  "#D6ECFF",
+                                                              "metadata":  {
+                                                                               "lengthPx":  199.83242980057065
+                                                                           },
+                                                              "tracks":  {
+                                                                             "emitProgress":  [
+                                                                                                  {
+                                                                                                      "frame":  0,
+                                                                                                      "value":  0
+                                                                                                  },
+                                                                                                  {
+                                                                                                      "frame":  17,
+                                                                                                      "value":  0
+                                                                                                  },
+                                                                                                  {
+                                                                                                      "frame":  128,
+                                                                                                      "value":  1,
+                                                                                                      "easing":  "linear"
+                                                                                                  }
+                                                                                              ]
+                                                                         }
+                                                          },
+                                                          {
+                                                              "id":  "last-light",
+                                                              "kind":  "photon-stream",
+                                                              "layerId":  "world",
+                                                              "position":  {
+                                                                               "x":  547,
+                                                                               "y":  770
+                                                                           },
+                                                              "baseRadius":  16,
+                                                              "rotationDeg":  125.8376529542783,
+                                                              "color":  "#D6ECFF",
+                                                              "metadata":  {
+                                                                               "beamStyle":  "ray",
+                                                                               "lengthPx":  199.83242980057065
+                                                                           },
+                                                              "tracks":  {
+                                                                             "emitProgress":  [
+                                                                                                  {
+                                                                                                      "frame":  0,
+                                                                                                      "value":  0
+                                                                                                  },
+                                                                                                  {
+                                                                                                      "frame":  17,
+                                                                                                      "value":  0
+                                                                                                  },
+                                                                                                  {
+                                                                                                      "frame":  128,
+                                                                                                      "value":  1,
+                                                                                                      "easing":  "linear"
+                                                                                                  }
+                                                                                              ]
+                                                                         }
+                                                          },
+                                                          {
+                                                              "id":  "payoff-galaxy",
+                                                              "kind":  "galaxy",
+                                                              "layerId":  "world",
+                                                              "baseRadius":  286,
+                                                              "color":  "#B7B8FF",
+                                                              "motionLayers":  [
+                                                                                   {
+                                                                                       "presetId":  "galaxy-spiral-rotation"
+                                                                                   },
+                                                                                   {
+                                                                                       "presetId":  "gentle-float"
+                                                                                   }
+                                                                               ],
+                                                              "isHero":  true,
+                                                              "position":  {
+                                                                               "y":  669,
+                                                                               "x":  613
+                                                                           }
+                                                          },
+                                                          {
+                                                              "id":  "background-galaxy",
+                                                              "kind":  "galaxy",
+                                                              "layerId":  "world",
+                                                              "baseRadius":  106,
+                                                              "color":  "#B7B8FF",
+                                                              "motionLayers":  [
+                                                                                   {
+                                                                                       "presetId":  "galaxy-spiral-rotation"
+                                                                                   },
+                                                                                   {
+                                                                                       "presetId":  "gentle-float"
+                                                                                   }
+                                                                               ],
+                                                              "opacity":  0.55,
+                                                              "position":  {
+                                                                               "y":  513,
+                                                                               "x":  224
+                                                                           }
+                                                          },
+                                                          {
+                                                              "id":  "lens",
+                                                              "kind":  "prop-telescope",
+                                                              "layerId":  "world",
+                                                              "baseRadius":  88,
+                                                              "color":  "#B9DEF4",
+                                                              "motionLayers":  [
+                                                                                   {
+                                                                                       "presetId":  "gentle-float"
+                                                                                   }
+                                                                               ],
+                                                              "position":  {
+                                                                               "y":  970,
+                                                                               "x":  393
+                                                                           }
+                                                          },
+                                                          {
+                                                              "id":  "tomhung-host",
+                                                              "kind":  "tomhung-cosmic-v1",
+                                                              "layerId":  "world",
+                                                              "baseRadius":  115,
+                                                              "color":  "#FFFFFF",
+                                                              "motionLayers":  [
+                                                                                   {
+                                                                                       "presetId":  "gentle-float"
+                                                                                   }
+                                                                               ],
+                                                              "safeMarginPx":  96,
+                                                              "position":  {
+                                                                               "y":  1134,
+                                                                               "x":  374
+                                                                           },
+                                                              "tomhungStates":  [
+                                                                                    {
+                                                                                        "facing":  "three-quarter-right",
+                                                                                        "emotion":  "proud",
+                                                                                        "motion":  "present",
+                                                                                        "frame":  0
+                                                                                    },
+                                                                                    {
+                                                                                        "facing":  "front",
+                                                                                        "brandSignatureVariant":  "crown-bounce",
+                                                                                        "emotion":  "proud",
+                                                                                        "motion":  "brand-signature",
+                                                                                        "frame":  145
+                                                                                    }
+                                                                                ]
+                                                          }
+                                                      ],
+                                          "textCues":  [
+                                                           {
+                                                               "id":  "takeaway",
+                                                               "text":  "NHÌN XA, THẤY QUÁ KHỨ",
+                                                               "x":  499,
+                                                               "y":  358,
+                                                               "space":  "screen",
+                                                               "role":  "title",
+                                                               "fontSize":  49,
+                                                               "color":  "#E7F3FF",
+                                                               "startFrame":  8,
+                                                               "animation":  "masked-rise",
+                                                               "endFrame":  199
+                                                           }
+                                                       ],
+                                          "claimIds":  [
+                                                           "CL-07"
+                                                       ],
+                                          "beats":  [
+                                                        {
+                                                            "endFrame":  145,
+                                                            "label":  "Ánh sáng đến kính",
+                                                            "id":  "find-light",
+                                                            "startFrame":  0
+                                                        },
+                                                        {
+                                                            "endFrame":  198,
+                                                            "label":  "TomHưng chào kết",
+                                                            "id":  "signoff",
+                                                            "startFrame":  145
+                                                        }
+                                                    ]
+                                      }
+                  }
+              ]
+}

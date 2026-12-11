@@ -1,0 +1,2664 @@
+{
+  "schemaVersion": "2.0",
+  "id": "cosmic-dieu-gi-xay-ra-neu-trai-dat-co-vanh-dai",
+  "title": "Điều gì xảy ra nếu Trái Đất có vành đai như Sao Thổ?",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "seed": 910,
+  "style": "cosmic-motion-v1",
+  "timingSource": "aligned-vo",
+  "caption": {
+    "fontFamily": "Segoe UI, Arial, sans-serif",
+    "fontSize": 53,
+    "color": "#FFF6E8",
+    "highlight": "#FFD42A",
+    "outline": "#061821",
+    "outlineWidth": 8,
+    "lineSpacing": 1.24,
+    "maxLines": 2,
+    "safeZone": "mobile-9x16"
+  },
+  "captionMode": "karaoke",
+  "showProgressBar": true,
+  "showTitleBanner": false,
+  "visibilityPolicy": {
+    "showSourceAttribution": false,
+    "showTechnicalAnnotations": false,
+    "showDebugOverlay": false,
+    "showSubtitles": true,
+    "showScientificLabels": true,
+    "showEducationalCallouts": true,
+    "showScaleDisclaimerWhenRequired": false
+  },
+  "motionTimeline": {
+    "runtimeVersion": "cosmic-motion-1.5.0",
+    "visualExplanationPlan": {
+      "schemaVersion": "1.0",
+      "briefId": "cosmic-dieu-gi-xay-ra-neu-trai-dat-co-vanh-dai",
+      "centralQuestion": "Điều gì xảy ra nếu Trái Đất có vành đai như Sao Thổ?",
+      "beats": [
+        {
+          "beatId": "b_s01_hook",
+          "shotId": "s01_hook",
+          "narration": "Bầu trời sẽ trông thế nào nếu Trái Đất có vành đai như Sao Thổ? Cùng một vành, đứng hai nơi lại thấy hai hình khác nhau.",
+          "scientificClaim": "Một vành đai mỏng quanh xích đạo có thể hiện thành nét mảnh khi nhìn từ xích đạo và thành dải cong rộng hơn khi nhìn từ một vĩ độ thích hợp ở xa xích đạo.",
+          "viewerQuestion": "Nếu Trái Đất có vành đai, đứng ở đâu sẽ thấy nó thế nào?",
+          "visualEvidence": "Địa cầu xanh tự quay giữa các dải vành. Máy lùi để lộ hai cánh vành qua rìa khung.",
+          "subject": "ringed-earth",
+          "subjectAction": "Địa cầu xanh tự quay giữa các dải vành. Máy lùi để lộ hai cánh vành qua rìa khung.",
+          "hostAction": "TomHưng lướt vào khung và giật mình khi nhìn lên.",
+          "hostPresence": "secondary",
+          "cameraIntent": "Camera establish theo bố cục character-led-opening.",
+          "compositionFamily": "character-led-opening",
+          "transitionMotivation": "Đưa máy vào phía mép của hệ vành để thấy các mảnh riêng lẻ.",
+          "expectedViewerTakeaway": "Một vành đai mỏng quanh xích đạo có thể hiện thành nét mảnh khi nhìn từ xích đạo và thành dải cong rộng hơn khi nhìn từ một vĩ độ thích hợp ở xa xích đạo.",
+          "sourceReference": "https://www.planetary.org/articles/20130626-earths-skies-saturns-rings",
+          "requiredVisualKinds": [
+            "earth",
+            "orbit-ring"
+          ]
+        },
+        {
+          "beatId": "b_s02_particles",
+          "shotId": "s02_particles",
+          "narration": "Hãy tưởng tượng vô số mảnh vụn quay quanh xích đạo, dàn ra thành một đĩa mỏng, giống cách các hạt tạo nên vành Sao Thổ.",
+          "scientificClaim": "Vành đai Sao Thổ gồm vô số mảnh băng, đá và bụi quay quanh hành tinh. Vành đai Trái Đất trong video được giả định là một đĩa mỏng mảnh vụn.",
+          "viewerQuestion": "Một vành đai là một khối liền hay nhiều mảnh riêng lẻ?",
+          "visualEvidence": "Các mảnh đá chuyển động theo quỹ đạo đồng tâm trong đĩa quanh Trái Đất.",
+          "subject": "debris-3",
+          "subjectAction": "Các mảnh đá chuyển động theo quỹ đạo đồng tâm trong đĩa quanh Trái Đất.",
+          "hostAction": "TomHưng rời khung để thấy rõ hình học của vành.",
+          "hostPresence": "offscreen",
+          "cameraIntent": "Camera follow theo bố cục macro-insert.",
+          "compositionFamily": "macro-insert",
+          "transitionMotivation": "Đổi góc sang mặt đất để nhìn đĩa mỏng theo chiều ngang.",
+          "expectedViewerTakeaway": "Vành đai Sao Thổ gồm vô số mảnh băng, đá và bụi quay quanh hành tinh. Vành đai Trái Đất trong video được giả định là một đĩa mỏng mảnh vụn.",
+          "sourceReference": "https://science.nasa.gov/saturn/facts/ | https://www.planetary.org/articles/20130626-earths-skies-saturns-rings",
+          "requiredVisualKinds": [
+            "asteroid",
+            "orbit-ring",
+            "earth"
+          ]
+        },
+        {
+          "beatId": "b_s03_equator",
+          "shotId": "s03_equator",
+          "narration": "Đứng ngay trên xích đạo, mắt bạn gần như nằm trong mặt phẳng của vành. Nhìn ngang mép, bạn chỉ thấy một vệt mảnh chạy qua trời.",
+          "scientificClaim": "Một vành đai mỏng quanh xích đạo có thể hiện thành nét mảnh khi nhìn từ xích đạo và thành dải cong rộng hơn khi nhìn từ một vĩ độ thích hợp ở xa xích đạo.",
+          "viewerQuestion": "Tại sao ở xích đạo vành đai trông mảnh?",
+          "visualEvidence": "Từ sau người quan sát, dải vành ép thành một vệt sáng qua nền trời sát đường ngắm.",
+          "subject": "edge-track-1",
+          "subjectAction": "Từ sau người quan sát, dải vành ép thành một vệt sáng qua nền trời sát đường ngắm.",
+          "hostAction": "TomHưng ngẩng đầu và chỉ theo vệt sáng nghiêng lên bầu trời.",
+          "hostPresence": "secondary",
+          "cameraIntent": "Camera discover theo bố cục pov-observer.",
+          "compositionFamily": "pov-observer",
+          "transitionMotivation": "Cắt đối chiếu sang tầm nhìn ở xa xích đạo.",
+          "expectedViewerTakeaway": "Một vành đai mỏng quanh xích đạo có thể hiện thành nét mảnh khi nhìn từ xích đạo và thành dải cong rộng hơn khi nhìn từ một vĩ độ thích hợp ở xa xích đạo.",
+          "sourceReference": "https://www.planetary.org/articles/20130626-earths-skies-saturns-rings",
+          "requiredVisualKinds": [
+            "orbit-ring",
+            "tomhung-cosmic-v1"
+          ]
+        },
+        {
+          "beatId": "b_s04_arch",
+          "shotId": "s04_arch",
+          "narration": "Đi xa xích đạo một đoạn, bạn nhìn được mặt của vành. Vệt mảnh mở ra thành một dải cong rộng vắt ngang chân trời.",
+          "scientificClaim": "Một vành đai mỏng quanh xích đạo có thể hiện thành nét mảnh khi nhìn từ xích đạo và thành dải cong rộng hơn khi nhìn từ một vĩ độ thích hợp ở xa xích đạo.",
+          "viewerQuestion": "Rời mặt phẳng xích đạo sẽ thấy thêm điều gì?",
+          "visualEvidence": "Ngẩng trời từ trên mặt đất, một dải nhiều đường cong mở ra từ sau chân trời.",
+          "subject": "arch-track-2",
+          "subjectAction": "Ngẩng trời từ trên mặt đất, một dải nhiều đường cong mở ra từ sau chân trời.",
+          "hostAction": "TomHưng ngẩng lên và chỉ theo vòng cung.",
+          "hostPresence": "secondary",
+          "cameraIntent": "Camera reveal theo bố cục character-reaction-closeup.",
+          "compositionFamily": "character-reaction-closeup",
+          "transitionMotivation": "Theo mặt vành ra không gian để thấy nó nằm giữa đường nắng và mặt đất.",
+          "expectedViewerTakeaway": "Một vành đai mỏng quanh xích đạo có thể hiện thành nét mảnh khi nhìn từ xích đạo và thành dải cong rộng hơn khi nhìn từ một vĩ độ thích hợp ở xa xích đạo.",
+          "sourceReference": "https://www.planetary.org/articles/20130626-earths-skies-saturns-rings",
+          "requiredVisualKinds": [
+            "orbit-ring",
+            "tomhung-cosmic-v1"
+          ]
+        },
+        {
+          "beatId": "b_s05_shadow",
+          "shotId": "s05_shadow",
+          "narration": "Nếu vành đủ dày để cản nắng, nó còn đổ bóng xuống mặt đất. Góc nắng đổi theo mùa, dải bóng cũng dịch theo.",
+          "scientificClaim": "Vành đai đủ đậm đặc có thể làm giảm ánh nắng trực tiếp nơi bóng quét qua. Góc chiếu nắng đổi theo mùa làm thay đổi vị trí của dải bóng.",
+          "viewerQuestion": "Vùng nào có thể nhận ít nắng hơn và vì sao vị trí đổi theo mùa?",
+          "visualEvidence": "Tia nắng chiếu qua mặt phẳng vành; dải bóng sẫm trượt qua phần sáng của địa cầu.",
+          "subject": "shadow-earth",
+          "subjectAction": "Tia nắng chiếu qua mặt phẳng vành; dải bóng sẫm trượt qua phần sáng của địa cầu.",
+          "hostAction": "Đưa TomHưng ra ngoài để các tia và dải bóng dễ theo dõi.",
+          "hostPresence": "offscreen",
+          "cameraIntent": "Camera emphasize theo bố cục cause-effect-transformation.",
+          "compositionFamily": "cause-effect-transformation",
+          "transitionMotivation": "Từ bóng giả định chuyển sang dấu vết đá trên Trái Đất cổ.",
+          "expectedViewerTakeaway": "Vành đai đủ đậm đặc có thể làm giảm ánh nắng trực tiếp nơi bóng quét qua. Góc chiếu nắng đổi theo mùa làm thay đổi vị trí của dải bóng.",
+          "sourceReference": "https://science.nasa.gov/resource/shadow-below/ | https://science.nasa.gov/earth/facts/ | https://www.monash.edu/science/news-events/news/2024/earth-may-have-had-a-ring-system-466-million-years-ago",
+          "requiredVisualKinds": [
+            "earth",
+            "orbit-ring",
+            "photon-stream"
+          ]
+        },
+        {
+          "beatId": "b_s06_ancient",
+          "shotId": "s06_ancient",
+          "narration": "Các hố va chạm gần xích đạo cổ gợi ý rằng Trái Đất có thể từng có vành, khoảng bốn trăm sáu mươi sáu triệu năm trước.",
+          "scientificClaim": "Một nghiên cứu năm 2024 nêu giả thuyết Trái Đất từng có vành mảnh vụn khoảng 466 triệu năm trước, dựa trên phân bố của 21 hố va chạm được tái dựng.",
+          "viewerQuestion": "Nghiên cứu dựa vào bằng chứng gián tiếp nào?",
+          "visualEvidence": "Địa cầu cổ chuyển động dưới một dải ký hiệu hố va chạm minh họa, tập trung quanh xích đạo. Mốc thời gian xuất hiện sau dấu vết.",
+          "subject": "ancient-evidence-earth",
+          "subjectAction": "Địa cầu cổ chuyển động dưới một dải ký hiệu hố va chạm minh họa, tập trung quanh xích đạo. Mốc thời gian xuất hiện sau dấu vết.",
+          "hostAction": "Để địa cầu và dải bằng chứng chiếm khung.",
+          "hostPresence": "offscreen",
+          "cameraIntent": "Camera discover theo bố cục scientific-cutaway.",
+          "compositionFamily": "scientific-cutaway",
+          "transitionMotivation": "Trở lại cùng địa cầu có vành để phân biệt câu hỏi giả định và giả thuyết lịch sử.",
+          "expectedViewerTakeaway": "Một nghiên cứu năm 2024 nêu giả thuyết Trái Đất từng có vành mảnh vụn khoảng 466 triệu năm trước, dựa trên phân bố của 21 hố va chạm được tái dựng.",
+          "sourceReference": "https://www.monash.edu/science/news-events/news/2024/earth-may-have-had-a-ring-system-466-million-years-ago",
+          "requiredVisualKinds": [
+            "earth",
+            "orbit-ring",
+            "marble"
+          ]
+        },
+        {
+          "beatId": "b_s07_payoff",
+          "shotId": "s07_payoff",
+          "narration": "Đó vẫn là giả thuyết. Còn nếu có vành đai hôm nay, nơi bạn đứng sẽ đổi cảnh trên trời, và mùa trong năm có thể đổi nơi bóng đổ.",
+          "scientificClaim": "Một vành xích đạo có thể đổi cảnh nhìn theo vĩ độ và đổ bóng theo mùa nếu đủ đậm đặc. Sự tồn tại của vành cổ vẫn là giả thuyết.",
+          "viewerQuestion": "Hai thay đổi chính trong giả định là gì?",
+          "visualEvidence": "Trở lại địa cầu có vành với góc nghiêng rộng hơn và chuyển động mây bề mặt.",
+          "subject": "payoff-earth",
+          "subjectAction": "Trở lại địa cầu có vành với góc nghiêng rộng hơn và chuyển động mây bề mặt.",
+          "hostAction": "TomHưng nhìn lại vành rồi nhún vương miện khi kết câu.",
+          "hostPresence": "secondary",
+          "cameraIntent": "Camera resolve theo bố cục fullscreen-science-viz.",
+          "compositionFamily": "fullscreen-science-viz",
+          "transitionMotivation": "Kết trên hình ảnh mở đầu ở góc nhìn mới.",
+          "expectedViewerTakeaway": "Góc nhìn và bóng đổ chịu tác động của hình học. Khả năng Trái Đất từng có vành đang là giả thuyết.",
+          "sourceReference": "The Planetary Society | NASA Science / Cassini | Monash University",
+          "requiredVisualKinds": [
+            "earth",
+            "orbit-ring",
+            "tomhung-cosmic-v1"
+          ]
+        }
+      ]
+    },
+    "sharedObjects": [],
+    "theme": {
+      "backgroundTop": "#050A13",
+      "backgroundBottom": "#12283A",
+      "edgeShadeOpacity": 0.85,
+      "nebulaOpacity": 0.22
+    }
+  },
+  "rhythmicAudio": {
+    "masteringPreset": "shorts-14lufs",
+    "minVoHeadroomDb": 14,
+    "maxSfxGainDb": -23,
+    "breathPockets": [
+      {
+        "id": "hold-for-craters",
+        "beforeShotId": "s06_ancient",
+        "durationMs": 420,
+        "depthDb": -16,
+        "attackMs": 90,
+        "releaseMs": 200
+      }
+    ],
+    "semanticCues": [
+      {
+        "id": "ring-broadens",
+        "shotId": "s04_arch",
+        "assetId": "cosmic-orbit-chime",
+        "offsetMs": -155,
+        "durationMs": 430,
+        "gainDb": -39,
+        "edit": "J-cut"
+      }
+    ]
+  },
+  "shots": [
+    {
+      "id": "s01_hook",
+      "chapterId": "ch01_goc_nhin",
+      "narrativePurpose": "Nếu Trái Đất có vành đai, đứng ở đâu sẽ thấy nó thế nào?",
+      "padStartFrames": 0,
+      "padEndFrames": 0,
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "orbit",
+      "expression": "surprised",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "cinematicSfx": [
+          {
+            "id": "cosmic-whoosh",
+            "frame": 2,
+            "volume": 0.13
+          }
+        ],
+        "scoreMood": "cosmic-curiosity-bed"
+      },
+      "camera": "reveal",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "dialogueText": "Bầu trời sẽ trông thế nào nếu Trái Đất có vành đai như Sao Thổ? Cùng một vành, đứng hai nơi lại thấy hai hình khác nhau.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "editing": {
+        "leadInMs": 50,
+        "tailOutMs": 125,
+        "trimVoSilence": true
+      },
+      "caption": [],
+      "events": [],
+      "motionScene": {
+        "recipeId": "hypothetical-scenario",
+        "sceneGroupId": "s01_hook",
+        "compositionFamily": "character-led-opening",
+        "cameraDirector": {
+          "preset": "pullback-reveal",
+          "intent": "establish",
+          "fromZoom": 1.08,
+          "toZoom": 0.96,
+          "easing": "smoothstep",
+          "targetObjectId": "ringed-earth"
+        },
+        "theme": {
+          "backgroundTop": "#050A13",
+          "backgroundBottom": "#12283A",
+          "edgeShadeOpacity": 0.85,
+          "nebulaOpacity": 0.22
+        },
+        "objects": [
+          {
+            "id": "hook-ring-0",
+            "kind": "orbit-ring",
+            "position": {
+              "x": 540,
+              "y": 810
+            },
+            "baseRadius": 496,
+            "layerId": "world",
+            "color": "#8F9DAB",
+            "rotationDeg": -19,
+            "opacity": 0.68,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 0.88
+                }
+              ]
+            }
+          },
+          {
+            "id": "hook-ring-1",
+            "kind": "orbit-ring",
+            "position": {
+              "x": 540,
+              "y": 810
+            },
+            "baseRadius": 519,
+            "layerId": "world",
+            "color": "#E9D6A6",
+            "rotationDeg": -19,
+            "opacity": 0.92,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 0.88
+                }
+              ]
+            }
+          },
+          {
+            "id": "hook-ring-2",
+            "kind": "orbit-ring",
+            "position": {
+              "x": 540,
+              "y": 810
+            },
+            "baseRadius": 543,
+            "layerId": "world",
+            "color": "#FFF1CB",
+            "rotationDeg": -19,
+            "opacity": 0.88,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 0.88
+                }
+              ]
+            }
+          },
+          {
+            "id": "hook-ring-3",
+            "kind": "orbit-ring",
+            "position": {
+              "x": 540,
+              "y": 810
+            },
+            "baseRadius": 576,
+            "layerId": "world",
+            "color": "#CBC4B3",
+            "rotationDeg": -19,
+            "opacity": 0.72,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 0.88
+                }
+              ]
+            }
+          },
+          {
+            "id": "hook-ring-4",
+            "kind": "orbit-ring",
+            "position": {
+              "x": 540,
+              "y": 810
+            },
+            "baseRadius": 600,
+            "layerId": "world",
+            "color": "#E7D7AD",
+            "rotationDeg": -19,
+            "opacity": 0.87,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 0.88
+                }
+              ]
+            }
+          },
+          {
+            "id": "hook-ring-5",
+            "kind": "orbit-ring",
+            "position": {
+              "x": 540,
+              "y": 810
+            },
+            "baseRadius": 663,
+            "layerId": "world",
+            "color": "#778F9B",
+            "rotationDeg": -19,
+            "opacity": 0.6,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 0.88
+                }
+              ]
+            }
+          },
+          {
+            "id": "ringed-earth",
+            "kind": "earth",
+            "position": {
+              "x": 540,
+              "y": 810
+            },
+            "baseRadius": 335,
+            "layerId": "world",
+            "isHero": true,
+            "motionLayers": [
+              {
+                "presetId": "earth-axial-spin",
+                "strength": 1
+              },
+              {
+                "presetId": "cloud-band-drift",
+                "strength": 1
+              }
+            ]
+          },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "position": {
+              "x": 239,
+              "y": 1187
+            },
+            "baseRadius": 88,
+            "layerId": "world",
+            "safeViewportMarginPx": 96,
+            "motionLayers": [
+              {
+                "presetId": "gentle-float",
+                "strength": 0.5
+              }
+            ],
+            "tomhungStates": [
+              {
+                "facing": "three-quarter-right",
+                "safeMarginPx": 96,
+                "frame": 0,
+                "motion": "enter",
+                "emotion": "curious",
+                "lookAtObjectId": "ringed-earth"
+              },
+              {
+                "facing": "three-quarter-right",
+                "safeMarginPx": 96,
+                "frame": 25,
+                "motion": "surprise",
+                "emotion": "surprised",
+                "lookAtObjectId": "ringed-earth"
+              },
+              {
+                "facing": "three-quarter-right",
+                "safeMarginPx": 96,
+                "frame": 94,
+                "motion": "look-at",
+                "emotion": "curious",
+                "lookAtObjectId": "ringed-earth"
+              }
+            ]
+          }
+        ],
+        "textCues": [
+          {
+            "id": "hook-title",
+            "text": "NẾU TRÁI ĐẤT CÓ VÀNH?",
+            "role": "title",
+            "x": 500,
+            "y": 283,
+            "fontSize": 59,
+            "space": "screen",
+            "startFrame": 6,
+            "endFrame": 205
+          }
+        ],
+        "claimIds": [
+          "CL-01"
+        ]
+      }
+    },
+    {
+      "id": "s02_particles",
+      "chapterId": "ch01_goc_nhin",
+      "narrativePurpose": "Một vành đai là một khối liền hay nhiều mảnh riêng lẻ?",
+      "padStartFrames": 0,
+      "padEndFrames": 0,
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "orbit",
+      "expression": "focused",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed"
+      },
+      "camera": "reveal",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "dialogueText": "Hãy tưởng tượng vô số mảnh vụn quay quanh xích đạo, dàn ra thành một đĩa mỏng, giống cách các hạt tạo nên vành Sao Thổ.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "editing": {
+        "leadInMs": 85,
+        "tailOutMs": 125,
+        "trimVoSilence": true
+      },
+      "caption": [],
+      "events": [],
+      "motionScene": {
+        "recipeId": "planet-orbit-explanation",
+        "sceneGroupId": "s02_particles",
+        "compositionFamily": "macro-insert",
+        "cameraDirector": {
+          "preset": "horizontal-pan",
+          "intent": "follow",
+          "fromZoom": 1.01,
+          "toZoom": 1.07,
+          "easing": "smoothstep"
+        },
+        "theme": {
+          "backgroundTop": "#050A13",
+          "backgroundBottom": "#12283A",
+          "edgeShadeOpacity": 0.85,
+          "nebulaOpacity": 0.22
+        },
+        "objects": [
+          {
+            "id": "debris-track-0",
+            "kind": "orbit-ring",
+            "position": {
+              "x": 540,
+              "y": 820
+            },
+            "baseRadius": 444,
+            "layerId": "world",
+            "color": "#8F9DAB",
+            "rotationDeg": -15,
+            "opacity": 0.68,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 1.1
+                }
+              ]
+            }
+          },
+          {
+            "id": "debris-track-1",
+            "kind": "orbit-ring",
+            "position": {
+              "x": 540,
+              "y": 820
+            },
+            "baseRadius": 465,
+            "layerId": "world",
+            "color": "#E9D6A6",
+            "rotationDeg": -15,
+            "opacity": 0.92,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 1.1
+                }
+              ]
+            }
+          },
+          {
+            "id": "debris-track-2",
+            "kind": "orbit-ring",
+            "position": {
+              "x": 540,
+              "y": 820
+            },
+            "baseRadius": 486,
+            "layerId": "world",
+            "color": "#FFF1CB",
+            "rotationDeg": -15,
+            "opacity": 0.88,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 1.1
+                }
+              ]
+            }
+          },
+          {
+            "id": "debris-track-3",
+            "kind": "orbit-ring",
+            "position": {
+              "x": 540,
+              "y": 820
+            },
+            "baseRadius": 516,
+            "layerId": "world",
+            "color": "#CBC4B3",
+            "rotationDeg": -15,
+            "opacity": 0.72,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 1.1
+                }
+              ]
+            }
+          },
+          {
+            "id": "debris-track-4",
+            "kind": "orbit-ring",
+            "position": {
+              "x": 540,
+              "y": 820
+            },
+            "baseRadius": 537,
+            "layerId": "world",
+            "color": "#E7D7AD",
+            "rotationDeg": -15,
+            "opacity": 0.87,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 1.1
+                }
+              ]
+            }
+          },
+          {
+            "id": "debris-track-5",
+            "kind": "orbit-ring",
+            "position": {
+              "x": 540,
+              "y": 820
+            },
+            "baseRadius": 594,
+            "layerId": "world",
+            "color": "#778F9B",
+            "rotationDeg": -15,
+            "opacity": 0.6,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 1.1
+                }
+              ]
+            }
+          },
+          {
+            "id": "earth-behind-particles",
+            "kind": "earth",
+            "position": {
+              "x": 540,
+              "y": 820
+            },
+            "baseRadius": 185,
+            "layerId": "world",
+            "isHero": false,
+            "motionLayers": [
+              {
+                "presetId": "earth-axial-spin",
+                "strength": 1
+              },
+              {
+                "presetId": "cloud-band-drift",
+                "strength": 1
+              }
+            ],
+            "opacity": 0.63
+          },
+          {
+            "id": "debris-0",
+            "kind": "asteroid",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 13,
+            "layerId": "world",
+            "color": "#CFBFA3",
+            "motionLayers": [
+              {
+                "presetId": "asteroid-tumble",
+                "strength": 1
+              }
+            ],
+            "isHero": false,
+            "orbit": {
+              "center": {
+                "x": 540,
+                "y": 820
+              },
+              "radiusX": 325,
+              "radiusY": 145,
+              "angularSpeedDegPerSec": 13,
+              "startDeg": 17
+            }
+          },
+          {
+            "id": "debris-1",
+            "kind": "asteroid",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 20,
+            "layerId": "world",
+            "color": "#CFBFA3",
+            "motionLayers": [
+              {
+                "presetId": "asteroid-tumble",
+                "strength": 1
+              }
+            ],
+            "isHero": false,
+            "orbit": {
+              "center": {
+                "x": 540,
+                "y": 820
+              },
+              "radiusX": 357,
+              "radiusY": 158,
+              "angularSpeedDegPerSec": 16,
+              "startDeg": 50
+            }
+          },
+          {
+            "id": "debris-2",
+            "kind": "asteroid",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 16,
+            "layerId": "world",
+            "color": "#CFBFA3",
+            "motionLayers": [
+              {
+                "presetId": "asteroid-tumble",
+                "strength": 1
+              }
+            ],
+            "isHero": false,
+            "orbit": {
+              "center": {
+                "x": 540,
+                "y": 820
+              },
+              "radiusX": 389,
+              "radiusY": 171,
+              "angularSpeedDegPerSec": 19,
+              "startDeg": 83
+            }
+          },
+          {
+            "id": "debris-3",
+            "kind": "asteroid",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 83,
+            "layerId": "world",
+            "color": "#CFBFA3",
+            "motionLayers": [
+              {
+                "presetId": "asteroid-tumble",
+                "strength": 1
+              }
+            ],
+            "isHero": true,
+            "orbit": {
+              "center": {
+                "x": 540,
+                "y": 820
+              },
+              "radiusX": 421,
+              "radiusY": 184,
+              "angularSpeedDegPerSec": 22,
+              "startDeg": 116
+            }
+          },
+          {
+            "id": "debris-4",
+            "kind": "asteroid",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 19,
+            "layerId": "world",
+            "color": "#CFBFA3",
+            "motionLayers": [
+              {
+                "presetId": "asteroid-tumble",
+                "strength": 1
+              }
+            ],
+            "isHero": false,
+            "orbit": {
+              "center": {
+                "x": 540,
+                "y": 820
+              },
+              "radiusX": 325,
+              "radiusY": 145,
+              "angularSpeedDegPerSec": 13,
+              "startDeg": 149
+            }
+          },
+          {
+            "id": "debris-5",
+            "kind": "asteroid",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 15,
+            "layerId": "world",
+            "color": "#CFBFA3",
+            "motionLayers": [
+              {
+                "presetId": "asteroid-tumble",
+                "strength": 1
+              }
+            ],
+            "isHero": false,
+            "orbit": {
+              "center": {
+                "x": 540,
+                "y": 820
+              },
+              "radiusX": 357,
+              "radiusY": 158,
+              "angularSpeedDegPerSec": 16,
+              "startDeg": 182
+            }
+          },
+          {
+            "id": "debris-6",
+            "kind": "asteroid",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 22,
+            "layerId": "world",
+            "color": "#CFBFA3",
+            "motionLayers": [
+              {
+                "presetId": "asteroid-tumble",
+                "strength": 1
+              }
+            ],
+            "isHero": false,
+            "orbit": {
+              "center": {
+                "x": 540,
+                "y": 820
+              },
+              "radiusX": 389,
+              "radiusY": 171,
+              "angularSpeedDegPerSec": 19,
+              "startDeg": 215
+            }
+          },
+          {
+            "id": "debris-7",
+            "kind": "asteroid",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 46,
+            "layerId": "world",
+            "color": "#CFBFA3",
+            "motionLayers": [
+              {
+                "presetId": "asteroid-tumble",
+                "strength": 1
+              }
+            ],
+            "isHero": false,
+            "orbit": {
+              "center": {
+                "x": 540,
+                "y": 820
+              },
+              "radiusX": 421,
+              "radiusY": 184,
+              "angularSpeedDegPerSec": 22,
+              "startDeg": 248
+            }
+          },
+          {
+            "id": "debris-8",
+            "kind": "asteroid",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 14,
+            "layerId": "world",
+            "color": "#CFBFA3",
+            "motionLayers": [
+              {
+                "presetId": "asteroid-tumble",
+                "strength": 1
+              }
+            ],
+            "isHero": false,
+            "orbit": {
+              "center": {
+                "x": 540,
+                "y": 820
+              },
+              "radiusX": 325,
+              "radiusY": 145,
+              "angularSpeedDegPerSec": 13,
+              "startDeg": 281
+            }
+          },
+          {
+            "id": "debris-9",
+            "kind": "asteroid",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 21,
+            "layerId": "world",
+            "color": "#CFBFA3",
+            "motionLayers": [
+              {
+                "presetId": "asteroid-tumble",
+                "strength": 1
+              }
+            ],
+            "isHero": false,
+            "orbit": {
+              "center": {
+                "x": 540,
+                "y": 820
+              },
+              "radiusX": 357,
+              "radiusY": 158,
+              "angularSpeedDegPerSec": 16,
+              "startDeg": 314
+            }
+          },
+          {
+            "id": "debris-10",
+            "kind": "asteroid",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "baseRadius": 17,
+            "layerId": "world",
+            "color": "#CFBFA3",
+            "motionLayers": [
+              {
+                "presetId": "asteroid-tumble",
+                "strength": 1
+              }
+            ],
+            "isHero": false,
+            "orbit": {
+              "center": {
+                "x": 540,
+                "y": 820
+              },
+              "radiusX": 389,
+              "radiusY": 171,
+              "angularSpeedDegPerSec": 19,
+              "startDeg": 347
+            }
+          }
+        ],
+        "textCues": [
+          {
+            "id": "particle-title",
+            "text": "MẢNH VỤN QUAY QUANH",
+            "role": "educational-callout",
+            "x": 500,
+            "y": 297,
+            "fontSize": 57,
+            "space": "screen",
+            "startFrame": 6,
+            "endFrame": 190
+          }
+        ],
+        "claimIds": [
+          "CL-02"
+        ]
+      }
+    },
+    {
+      "id": "s03_equator",
+      "chapterId": "ch01_goc_nhin",
+      "narrativePurpose": "Tại sao ở xích đạo vành đai trông mảnh?",
+      "padStartFrames": 0,
+      "padEndFrames": 0,
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "orbit",
+      "expression": "focused",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed"
+      },
+      "camera": "reveal",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "dialogueText": "Đứng ngay trên xích đạo, mắt bạn gần như nằm trong mặt phẳng của vành. Nhìn ngang mép, bạn chỉ thấy một vệt mảnh chạy qua trời.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "editing": {
+        "leadInMs": 85,
+        "tailOutMs": 125,
+        "trimVoSilence": true
+      },
+      "caption": [],
+      "events": [],
+      "motionScene": {
+        "recipeId": "hypothetical-scenario",
+        "sceneGroupId": "s03_equator",
+        "compositionFamily": "pov-observer",
+        "cameraDirector": {
+          "preset": "vertical-pan",
+          "intent": "discover",
+          "fromZoom": 1.01,
+          "toZoom": 1.075,
+          "easing": "smoothstep"
+        },
+        "theme": {
+          "backgroundTop": "#050A13",
+          "backgroundBottom": "#12283A",
+          "edgeShadeOpacity": 0.85,
+          "nebulaOpacity": 0.22
+        },
+        "objects": [
+          {
+            "id": "edge-track-0",
+            "kind": "orbit-ring",
+            "position": {
+              "x": 535,
+              "y": 743
+            },
+            "baseRadius": 364,
+            "layerId": "world",
+            "color": "#EDC793",
+            "rotationDeg": -54,
+            "opacity": 0.8,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 2.41
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 0.057
+                }
+              ]
+            }
+          },
+          {
+            "id": "edge-track-1",
+            "kind": "orbit-ring",
+            "position": {
+              "x": 536.6,
+              "y": 746
+            },
+            "baseRadius": 364,
+            "layerId": "world",
+            "color": "#FFF6D5",
+            "rotationDeg": -54,
+            "opacity": 1,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 2.41
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 0.069
+                }
+              ]
+            }
+          },
+          {
+            "id": "edge-track-2",
+            "kind": "orbit-ring",
+            "position": {
+              "x": 538.2,
+              "y": 749
+            },
+            "baseRadius": 364,
+            "layerId": "world",
+            "color": "#EDC793",
+            "rotationDeg": -54,
+            "opacity": 0.8,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 2.41
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 0.081
+                }
+              ]
+            }
+          },
+          {
+            "id": "ring-sight-line",
+            "kind": "photon-stream",
+            "position": {
+              "x": 285,
+              "y": 1087
+            },
+            "baseRadius": 32,
+            "layerId": "world",
+            "color": "#FFF4D4",
+            "opacity": 0.78,
+            "targetObjectId": "ring-sight-line-end",
+            "metadata": {
+              "beamStyle": "ray"
+            }
+          },
+          {
+            "id": "ring-sight-line-end",
+            "kind": "surface-marker",
+            "position": {
+              "x": 850,
+              "y": 309
+            },
+            "baseRadius": 1,
+            "layerId": "world",
+            "opacity": 0
+          },
+          {
+            "id": "earth-horizon-edge",
+            "kind": "earth",
+            "position": {
+              "x": 533,
+              "y": 2160
+            },
+            "baseRadius": 1120,
+            "layerId": "world",
+            "isHero": false,
+            "motionLayers": [
+              {
+                "presetId": "earth-axial-spin",
+                "strength": 1
+              },
+              {
+                "presetId": "cloud-band-drift",
+                "strength": 1
+              }
+            ]
+          },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "position": {
+              "x": 514,
+              "y": 1138
+            },
+            "baseRadius": 93,
+            "layerId": "world",
+            "safeViewportMarginPx": 96,
+            "motionLayers": [
+              {
+                "presetId": "gentle-float"
+              }
+            ],
+            "tomhungStates": [
+              {
+                "frame": 0,
+                "facing": "three-quarter-right",
+                "motion": "look-at",
+                "emotion": "curious",
+                "lookAtObjectId": "ring-sight-line-end",
+                "safeMarginPx": 96
+              },
+              {
+                "frame": 74,
+                "facing": "three-quarter-right",
+                "motion": "point-up",
+                "emotion": "excited",
+                "safeMarginPx": 96
+              },
+              {
+                "frame": 133,
+                "facing": "three-quarter-right",
+                "motion": "look-at",
+                "emotion": "curious",
+                "lookAtObjectId": "ring-sight-line-end",
+                "safeMarginPx": 96
+              }
+            ]
+          }
+        ],
+        "textCues": [
+          {
+            "id": "equator-title",
+            "text": "Ở XÍCH ĐẠO",
+            "role": "scientific-label",
+            "x": 500,
+            "y": 307,
+            "fontSize": 60,
+            "space": "screen",
+            "startFrame": 6,
+            "endFrame": 190
+          }
+        ],
+        "claimIds": [
+          "CL-01"
+        ]
+      }
+    },
+    {
+      "id": "s04_arch",
+      "chapterId": "ch01_goc_nhin",
+      "narrativePurpose": "Rời mặt phẳng xích đạo sẽ thấy thêm điều gì?",
+      "padStartFrames": 0,
+      "padEndFrames": 0,
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "orbit",
+      "expression": "focused",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed"
+      },
+      "camera": "reveal",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "dialogueText": "Đi xa xích đạo một đoạn, bạn nhìn được mặt của vành. Vệt mảnh mở ra thành một dải cong rộng vắt ngang chân trời.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "editing": {
+        "leadInMs": 85,
+        "tailOutMs": 125,
+        "trimVoSilence": true
+      },
+      "caption": [],
+      "events": [],
+      "motionScene": {
+        "recipeId": "hypothetical-scenario",
+        "sceneGroupId": "s04_arch",
+        "compositionFamily": "character-reaction-closeup",
+        "cameraDirector": {
+          "preset": "pullback-reveal",
+          "intent": "reveal",
+          "fromZoom": 1.09,
+          "toZoom": 0.99,
+          "easing": "smoothstep"
+        },
+        "theme": {
+          "backgroundTop": "#050A13",
+          "backgroundBottom": "#12283A",
+          "edgeShadeOpacity": 0.85,
+          "nebulaOpacity": 0.22
+        },
+        "objects": [
+          {
+            "id": "arch-track-0",
+            "kind": "orbit-ring",
+            "position": {
+              "x": 542,
+              "y": 1640
+            },
+            "baseRadius": 705,
+            "layerId": "world",
+            "color": "#8F9DAB",
+            "rotationDeg": -5,
+            "opacity": 0.63,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 2.2
+                }
+              ]
+            }
+          },
+          {
+            "id": "arch-track-1",
+            "kind": "orbit-ring",
+            "position": {
+              "x": 542,
+              "y": 1640
+            },
+            "baseRadius": 717,
+            "layerId": "world",
+            "color": "#E9D6A6",
+            "rotationDeg": -5,
+            "opacity": 0.63,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 2.2150000000000003
+                }
+              ]
+            }
+          },
+          {
+            "id": "arch-track-2",
+            "kind": "orbit-ring",
+            "position": {
+              "x": 542,
+              "y": 1640
+            },
+            "baseRadius": 729,
+            "layerId": "world",
+            "color": "#FFF1CB",
+            "rotationDeg": -5,
+            "opacity": 0.95,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 2.23
+                }
+              ]
+            }
+          },
+          {
+            "id": "arch-track-3",
+            "kind": "orbit-ring",
+            "position": {
+              "x": 542,
+              "y": 1640
+            },
+            "baseRadius": 741,
+            "layerId": "world",
+            "color": "#CBC4B3",
+            "rotationDeg": -5,
+            "opacity": 0.63,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 2.245
+                }
+              ]
+            }
+          },
+          {
+            "id": "arch-track-4",
+            "kind": "orbit-ring",
+            "position": {
+              "x": 542,
+              "y": 1640
+            },
+            "baseRadius": 753,
+            "layerId": "world",
+            "color": "#E7D7AD",
+            "rotationDeg": -5,
+            "opacity": 0.63,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 2.2600000000000002
+                }
+              ]
+            }
+          },
+          {
+            "id": "arch-track-5",
+            "kind": "orbit-ring",
+            "position": {
+              "x": 542,
+              "y": 1640
+            },
+            "baseRadius": 765,
+            "layerId": "world",
+            "color": "#778F9B",
+            "rotationDeg": -5,
+            "opacity": 0.95,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 2.2750000000000004
+                }
+              ]
+            }
+          },
+          {
+            "id": "arch-track-6",
+            "kind": "orbit-ring",
+            "position": {
+              "x": 542,
+              "y": 1640
+            },
+            "baseRadius": 777,
+            "layerId": "world",
+            "color": "#8F9DAB",
+            "rotationDeg": -5,
+            "opacity": 0.63,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 2.29
+                }
+              ]
+            }
+          },
+          {
+            "id": "arch-track-7",
+            "kind": "orbit-ring",
+            "position": {
+              "x": 542,
+              "y": 1640
+            },
+            "baseRadius": 789,
+            "layerId": "world",
+            "color": "#E9D6A6",
+            "rotationDeg": -5,
+            "opacity": 0.63,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 2.305
+                }
+              ]
+            }
+          },
+          {
+            "id": "earth-horizon-arch",
+            "kind": "earth",
+            "position": {
+              "x": 555,
+              "y": 2200
+            },
+            "baseRadius": 1120,
+            "layerId": "world",
+            "isHero": false,
+            "motionLayers": [
+              {
+                "presetId": "earth-axial-spin",
+                "strength": 1
+              },
+              {
+                "presetId": "cloud-band-drift",
+                "strength": 1
+              }
+            ]
+          },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "position": {
+              "x": 235,
+              "y": 1149
+            },
+            "baseRadius": 108,
+            "layerId": "world",
+            "safeViewportMarginPx": 96,
+            "motionLayers": [
+              {
+                "presetId": "gentle-float",
+                "strength": 0.5
+              }
+            ],
+            "tomhungStates": [
+              {
+                "facing": "three-quarter-right",
+                "safeMarginPx": 96,
+                "frame": 0,
+                "motion": "point-up",
+                "emotion": "explaining"
+              },
+              {
+                "facing": "three-quarter-right",
+                "safeMarginPx": 96,
+                "frame": 71,
+                "motion": "look-at",
+                "emotion": "surprised"
+              },
+              {
+                "facing": "three-quarter-right",
+                "safeMarginPx": 96,
+                "frame": 112,
+                "motion": "point-up",
+                "emotion": "excited"
+              }
+            ]
+          }
+        ],
+        "textCues": [
+          {
+            "id": "arch-title",
+            "text": "XA XÍCH ĐẠO",
+            "role": "scientific-label",
+            "x": 500,
+            "y": 294,
+            "fontSize": 64,
+            "space": "screen",
+            "startFrame": 6,
+            "endFrame": 180
+          }
+        ],
+        "claimIds": [
+          "CL-01"
+        ]
+      }
+    },
+    {
+      "id": "s05_shadow",
+      "chapterId": "ch02_anh_sang",
+      "narrativePurpose": "Vùng nào có thể nhận ít nắng hơn và vì sao vị trí đổi theo mùa?",
+      "padStartFrames": 0,
+      "padEndFrames": 0,
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "orbit",
+      "expression": "focused",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed"
+      },
+      "camera": "reveal",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "dialogueText": "Nếu vành đủ dày để cản nắng, nó còn đổ bóng xuống mặt đất. Góc nắng đổi theo mùa, dải bóng cũng dịch theo.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "editing": {
+        "leadInMs": 85,
+        "tailOutMs": 125,
+        "trimVoSilence": true
+      },
+      "caption": [],
+      "events": [],
+      "motionScene": {
+        "recipeId": "scientific-cause-effect",
+        "sceneGroupId": "s05_shadow",
+        "compositionFamily": "cause-effect-transformation",
+        "cameraDirector": {
+          "preset": "slow-push-in",
+          "intent": "emphasize",
+          "fromZoom": 0.97,
+          "toZoom": 1.055,
+          "easing": "smoothstep"
+        },
+        "theme": {
+          "backgroundTop": "#050A13",
+          "backgroundBottom": "#12283A",
+          "edgeShadeOpacity": 0.85,
+          "nebulaOpacity": 0.22
+        },
+        "objects": [
+          {
+            "id": "shadow-ring-0",
+            "kind": "orbit-ring",
+            "position": {
+              "x": 563,
+              "y": 862
+            },
+            "baseRadius": 407,
+            "layerId": "world",
+            "color": "#8F9DAB",
+            "rotationDeg": 12,
+            "opacity": 0.68,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 0.77
+                }
+              ]
+            }
+          },
+          {
+            "id": "shadow-ring-1",
+            "kind": "orbit-ring",
+            "position": {
+              "x": 563,
+              "y": 862
+            },
+            "baseRadius": 426,
+            "layerId": "world",
+            "color": "#E9D6A6",
+            "rotationDeg": 12,
+            "opacity": 0.92,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 0.77
+                }
+              ]
+            }
+          },
+          {
+            "id": "shadow-ring-2",
+            "kind": "orbit-ring",
+            "position": {
+              "x": 563,
+              "y": 862
+            },
+            "baseRadius": 446,
+            "layerId": "world",
+            "color": "#FFF1CB",
+            "rotationDeg": 12,
+            "opacity": 0.88,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 0.77
+                }
+              ]
+            }
+          },
+          {
+            "id": "shadow-ring-3",
+            "kind": "orbit-ring",
+            "position": {
+              "x": 563,
+              "y": 862
+            },
+            "baseRadius": 473,
+            "layerId": "world",
+            "color": "#CBC4B3",
+            "rotationDeg": 12,
+            "opacity": 0.72,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 0.77
+                }
+              ]
+            }
+          },
+          {
+            "id": "shadow-ring-4",
+            "kind": "orbit-ring",
+            "position": {
+              "x": 563,
+              "y": 862
+            },
+            "baseRadius": 492,
+            "layerId": "world",
+            "color": "#E7D7AD",
+            "rotationDeg": 12,
+            "opacity": 0.87,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 0.77
+                }
+              ]
+            }
+          },
+          {
+            "id": "shadow-ring-5",
+            "kind": "orbit-ring",
+            "position": {
+              "x": 563,
+              "y": 862
+            },
+            "baseRadius": 545,
+            "layerId": "world",
+            "color": "#778F9B",
+            "rotationDeg": 12,
+            "opacity": 0.6,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 0.77
+                }
+              ]
+            }
+          },
+          {
+            "id": "shadow-earth",
+            "kind": "earth",
+            "position": {
+              "x": 563,
+              "y": 862
+            },
+            "baseRadius": 275,
+            "layerId": "world",
+            "isHero": true,
+            "motionLayers": [
+              {
+                "presetId": "earth-axial-spin",
+                "strength": 1
+              },
+              {
+                "presetId": "cloud-band-drift",
+                "strength": 1
+              }
+            ]
+          },
+          {
+            "id": "sun-off-frame",
+            "kind": "sun",
+            "position": {
+              "x": 123,
+              "y": 488
+            },
+            "baseRadius": 117,
+            "layerId": "world",
+            "motionLayers": [
+              {
+                "presetId": "solar-corona-pulse",
+                "strength": 1
+              },
+              {
+                "presetId": "solar-plasma-shimmer",
+                "strength": 1
+              }
+            ]
+          },
+          {
+            "id": "ray-a",
+            "kind": "photon-stream",
+            "position": {
+              "x": 177,
+              "y": 511
+            },
+            "baseRadius": 65,
+            "layerId": "world",
+            "targetObjectId": "beam-end-a",
+            "color": "#FFC976",
+            "metadata": {
+              "beamStyle": "ray"
+            }
+          },
+          {
+            "id": "ray-b",
+            "kind": "photon-stream",
+            "position": {
+              "x": 167,
+              "y": 550
+            },
+            "baseRadius": 65,
+            "layerId": "world",
+            "targetObjectId": "beam-end-b",
+            "color": "#FFC976",
+            "metadata": {
+              "beamStyle": "ray"
+            }
+          },
+          {
+            "id": "beam-end-a",
+            "kind": "surface-marker",
+            "position": {
+              "x": 683,
+              "y": 612
+            },
+            "baseRadius": 1,
+            "layerId": "world",
+            "opacity": 0
+          },
+          {
+            "id": "beam-end-b",
+            "kind": "surface-marker",
+            "position": {
+              "x": 464,
+              "y": 738
+            },
+            "baseRadius": 1,
+            "layerId": "world",
+            "opacity": 0
+          },
+          {
+            "id": "cast-shadow-penumbra",
+            "kind": "marble",
+            "position": {
+              "x": 540,
+              "y": 810
+            },
+            "baseRadius": 223,
+            "color": "#040E23",
+            "opacity": 0.49,
+            "rotationDeg": 13,
+            "layerId": "world",
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 540,
+                  "y": 810,
+                  "easing": "smoothstep"
+                },
+                {
+                  "frame": 98,
+                  "x": 555,
+                  "y": 876,
+                  "easing": "smoothstep"
+                },
+                {
+                  "frame": 182,
+                  "x": 580,
+                  "y": 919,
+                  "easing": "smoothstep"
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 0.17
+                },
+                {
+                  "frame": 182,
+                  "value": 0.25
+                }
+              ]
+            }
+          },
+          {
+            "id": "cast-shadow-core",
+            "kind": "marble",
+            "position": {
+              "x": 540,
+              "y": 810
+            },
+            "baseRadius": 216,
+            "color": "#010714",
+            "opacity": 0.69,
+            "rotationDeg": 13,
+            "layerId": "world",
+            "tracks": {
+              "position": [
+                {
+                  "frame": 0,
+                  "x": 540,
+                  "y": 810,
+                  "easing": "smoothstep"
+                },
+                {
+                  "frame": 98,
+                  "x": 555,
+                  "y": 876,
+                  "easing": "smoothstep"
+                },
+                {
+                  "frame": 182,
+                  "x": 580,
+                  "y": 919,
+                  "easing": "smoothstep"
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 0.085
+                },
+                {
+                  "frame": 182,
+                  "value": 0.145
+                }
+              ]
+            }
+          }
+        ],
+        "textCues": [
+          {
+            "id": "shadow-title",
+            "text": "BÓNG VÀNH ĐAI ĐỔ Ở ĐÂU?",
+            "role": "educational-callout",
+            "x": 500,
+            "y": 295,
+            "fontSize": 54,
+            "space": "screen",
+            "startFrame": 6,
+            "endFrame": 190
+          },
+          {
+            "id": "season-shifts",
+            "text": "BÓNG DỊCH THEO MÙA",
+            "role": "scientific-label",
+            "x": 496,
+            "y": 1200,
+            "space": "screen",
+            "fontSize": 42,
+            "startFrame": 126,
+            "endFrame": 193
+          }
+        ],
+        "claimIds": [
+          "CL-03"
+        ]
+      }
+    },
+    {
+      "id": "s06_ancient",
+      "chapterId": "ch03_loi_ket",
+      "narrativePurpose": "Nghiên cứu dựa vào bằng chứng gián tiếp nào?",
+      "padStartFrames": 0,
+      "padEndFrames": 0,
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "orbit",
+      "expression": "focused",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed"
+      },
+      "camera": "reveal",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "dialogueText": "Các hố va chạm gần xích đạo cổ gợi ý rằng Trái Đất có thể từng có vành, khoảng bốn trăm sáu mươi sáu triệu năm trước.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "editing": {
+        "leadInMs": 85,
+        "tailOutMs": 125,
+        "trimVoSilence": true
+      },
+      "caption": [],
+      "events": [],
+      "motionScene": {
+        "recipeId": "time-evolution",
+        "sceneGroupId": "s06_ancient",
+        "compositionFamily": "scientific-cutaway",
+        "cameraDirector": {
+          "preset": "macro-reveal",
+          "intent": "discover",
+          "fromZoom": 1.07,
+          "toZoom": 1.015,
+          "easing": "smoothstep"
+        },
+        "theme": {
+          "backgroundTop": "#050A13",
+          "backgroundBottom": "#12283A",
+          "edgeShadeOpacity": 0.85,
+          "nebulaOpacity": 0.22
+        },
+        "objects": [
+          {
+            "id": "ancient-evidence-earth",
+            "kind": "earth",
+            "position": {
+              "x": 525,
+              "y": 910
+            },
+            "baseRadius": 365,
+            "layerId": "world",
+            "isHero": true,
+            "motionLayers": [
+              {
+                "presetId": "earth-axial-spin",
+                "strength": 1
+              },
+              {
+                "presetId": "cloud-band-drift",
+                "strength": 1
+              }
+            ],
+            "opacity": 0.82
+          },
+          {
+            "id": "evidence-belt",
+            "kind": "orbit-ring",
+            "position": {
+              "x": 527,
+              "y": 909
+            },
+            "baseRadius": 315,
+            "layerId": "world",
+            "color": "#70D9E4",
+            "rotationDeg": 6,
+            "opacity": 0.62,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 0.66
+                }
+              ]
+            }
+          },
+          {
+            "id": "crater-symbol-0",
+            "kind": "marble",
+            "position": {
+              "x": 242,
+              "y": 897
+            },
+            "baseRadius": 9,
+            "layerId": "world",
+            "color": "#FFD993",
+            "opacity": 0.92,
+            "motionLayers": [
+              {
+                "presetId": "breathe-scale",
+                "strength": 0.7
+              }
+            ]
+          },
+          {
+            "id": "crater-symbol-1",
+            "kind": "marble",
+            "position": {
+              "x": 313,
+              "y": 930.9872080912452
+            },
+            "baseRadius": 11,
+            "layerId": "world",
+            "color": "#FFD993",
+            "opacity": 0.92,
+            "motionLayers": [
+              {
+                "presetId": "breathe-scale",
+                "strength": 0.7
+              }
+            ]
+          },
+          {
+            "id": "crater-symbol-2",
+            "kind": "marble",
+            "position": {
+              "x": 384,
+              "y": 903.2487756971726
+            },
+            "baseRadius": 13,
+            "layerId": "world",
+            "color": "#FFD993",
+            "opacity": 0.92,
+            "motionLayers": [
+              {
+                "presetId": "breathe-scale",
+                "strength": 0.7
+              }
+            ]
+          },
+          {
+            "id": "crater-symbol-3",
+            "kind": "marble",
+            "position": {
+              "x": 455,
+              "y": 879.1150617349248
+            },
+            "baseRadius": 9,
+            "layerId": "world",
+            "color": "#FFD993",
+            "opacity": 0.92,
+            "motionLayers": [
+              {
+                "presetId": "breathe-scale",
+                "strength": 0.7
+              }
+            ]
+          },
+          {
+            "id": "crater-symbol-4",
+            "kind": "marble",
+            "position": {
+              "x": 526,
+              "y": 916.4964761455149
+            },
+            "baseRadius": 11,
+            "layerId": "world",
+            "color": "#FFD993",
+            "opacity": 0.92,
+            "motionLayers": [
+              {
+                "presetId": "breathe-scale",
+                "strength": 0.7
+              }
+            ]
+          },
+          {
+            "id": "crater-symbol-5",
+            "kind": "marble",
+            "position": {
+              "x": 597,
+              "y": 946.6807473987014
+            },
+            "baseRadius": 13,
+            "layerId": "world",
+            "color": "#FFD993",
+            "opacity": 0.92,
+            "motionLayers": [
+              {
+                "presetId": "breathe-scale",
+                "strength": 0.7
+              }
+            ]
+          },
+          {
+            "id": "crater-symbol-6",
+            "kind": "marble",
+            "position": {
+              "x": 668,
+              "y": 915.7701965633106
+            },
+            "baseRadius": 9,
+            "layerId": "world",
+            "color": "#FFD993",
+            "opacity": 0.92,
+            "motionLayers": [
+              {
+                "presetId": "breathe-scale",
+                "strength": 0.7
+              }
+            ]
+          },
+          {
+            "id": "crater-symbol-7",
+            "kind": "marble",
+            "position": {
+              "x": 739,
+              "y": 895.6246681254605
+            },
+            "baseRadius": 11,
+            "layerId": "world",
+            "color": "#FFD993",
+            "opacity": 0.92,
+            "motionLayers": [
+              {
+                "presetId": "breathe-scale",
+                "strength": 0.7
+              }
+            ]
+          },
+          {
+            "id": "crater-symbol-8",
+            "kind": "marble",
+            "position": {
+              "x": 810,
+              "y": 935.9452947530461
+            },
+            "baseRadius": 13,
+            "layerId": "world",
+            "color": "#FFD993",
+            "opacity": 0.92,
+            "motionLayers": [
+              {
+                "presetId": "breathe-scale",
+                "strength": 0.7
+              }
+            ]
+          }
+        ],
+        "textCues": [
+          {
+            "id": "ancient-time",
+            "text": "≈466 TRIỆU NĂM TRƯỚC",
+            "role": "educational-callout",
+            "x": 500,
+            "y": 293,
+            "fontSize": 62,
+            "space": "screen",
+            "startFrame": 112,
+            "endFrame": 279
+          },
+          {
+            "id": "ancient-evidence-label",
+            "text": "DẤU VẾT VA CHẠM",
+            "role": "scientific-label",
+            "x": 500,
+            "y": 461,
+            "fontSize": 42,
+            "space": "screen",
+            "startFrame": 13,
+            "endFrame": 295
+          }
+        ],
+        "claimIds": [
+          "CL-04"
+        ]
+      }
+    },
+    {
+      "id": "s07_payoff",
+      "chapterId": "ch03_loi_ket",
+      "narrativePurpose": "Hai thay đổi chính trong giả định là gì?",
+      "padStartFrames": 0,
+      "padEndFrames": 0,
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "orbit",
+      "expression": "focused",
+      "audioCues": {
+        "ambience": "deep-space-bed",
+        "scoreMood": "cosmic-curiosity-bed"
+      },
+      "camera": "reveal",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "dialogueText": "Đó vẫn là giả thuyết. Còn nếu có vành đai hôm nay, nơi bạn đứng sẽ đổi cảnh trên trời, và mùa trong năm có thể đổi nơi bóng đổ.",
+      "voiceId": "narrator-vi-explainer",
+      "role": "narrator",
+      "editing": {
+        "leadInMs": 85,
+        "tailOutMs": 235,
+        "trimVoSilence": true
+      },
+      "caption": [],
+      "events": [],
+      "motionScene": {
+        "recipeId": "hypothetical-scenario",
+        "sceneGroupId": "s07_payoff",
+        "compositionFamily": "fullscreen-science-viz",
+        "cameraDirector": {
+          "preset": "slow-push-in",
+          "intent": "resolve",
+          "fromZoom": 0.96,
+          "toZoom": 1.035,
+          "easing": "smoothstep",
+          "targetObjectId": "payoff-earth"
+        },
+        "theme": {
+          "backgroundTop": "#050A13",
+          "backgroundBottom": "#12283A",
+          "edgeShadeOpacity": 0.85,
+          "nebulaOpacity": 0.22
+        },
+        "objects": [
+          {
+            "id": "payoff-ring-0",
+            "kind": "orbit-ring",
+            "position": {
+              "x": 527,
+              "y": 797
+            },
+            "baseRadius": 509,
+            "layerId": "world",
+            "color": "#8F9DAB",
+            "rotationDeg": -24,
+            "opacity": 0.68,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 1.03
+                }
+              ]
+            }
+          },
+          {
+            "id": "payoff-ring-1",
+            "kind": "orbit-ring",
+            "position": {
+              "x": 527,
+              "y": 797
+            },
+            "baseRadius": 533,
+            "layerId": "world",
+            "color": "#E9D6A6",
+            "rotationDeg": -24,
+            "opacity": 0.92,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 1.03
+                }
+              ]
+            }
+          },
+          {
+            "id": "payoff-ring-2",
+            "kind": "orbit-ring",
+            "position": {
+              "x": 527,
+              "y": 797
+            },
+            "baseRadius": 557,
+            "layerId": "world",
+            "color": "#FFF1CB",
+            "rotationDeg": -24,
+            "opacity": 0.88,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 1.03
+                }
+              ]
+            }
+          },
+          {
+            "id": "payoff-ring-3",
+            "kind": "orbit-ring",
+            "position": {
+              "x": 527,
+              "y": 797
+            },
+            "baseRadius": 592,
+            "layerId": "world",
+            "color": "#CBC4B3",
+            "rotationDeg": -24,
+            "opacity": 0.72,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 1.03
+                }
+              ]
+            }
+          },
+          {
+            "id": "payoff-ring-4",
+            "kind": "orbit-ring",
+            "position": {
+              "x": 527,
+              "y": 797
+            },
+            "baseRadius": 616,
+            "layerId": "world",
+            "color": "#E7D7AD",
+            "rotationDeg": -24,
+            "opacity": 0.87,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 1.03
+                }
+              ]
+            }
+          },
+          {
+            "id": "payoff-ring-5",
+            "kind": "orbit-ring",
+            "position": {
+              "x": 527,
+              "y": 797
+            },
+            "baseRadius": 681,
+            "layerId": "world",
+            "color": "#778F9B",
+            "rotationDeg": -24,
+            "opacity": 0.6,
+            "tracks": {
+              "scaleX": [
+                {
+                  "frame": 0,
+                  "value": 1
+                }
+              ],
+              "scaleY": [
+                {
+                  "frame": 0,
+                  "value": 1.03
+                }
+              ]
+            }
+          },
+          {
+            "id": "payoff-earth",
+            "kind": "earth",
+            "position": {
+              "x": 527,
+              "y": 797
+            },
+            "baseRadius": 344,
+            "layerId": "world",
+            "isHero": true,
+            "motionLayers": [
+              {
+                "presetId": "earth-axial-spin",
+                "strength": 1
+              },
+              {
+                "presetId": "cloud-band-drift",
+                "strength": 1
+              }
+            ]
+          },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "position": {
+              "x": 772,
+              "y": 1160
+            },
+            "baseRadius": 94,
+            "layerId": "world",
+            "safeViewportMarginPx": 96,
+            "motionLayers": [
+              {
+                "presetId": "gentle-float",
+                "strength": 0.5
+              }
+            ],
+            "tomhungStates": [
+              {
+                "facing": "three-quarter-left",
+                "safeMarginPx": 96,
+                "frame": 0,
+                "motion": "look-at",
+                "emotion": "curious",
+                "lookAtObjectId": "payoff-earth"
+              },
+              {
+                "facing": "front",
+                "safeMarginPx": 96,
+                "frame": 121,
+                "motion": "brand-signature",
+                "emotion": "proud",
+                "brandSignature": "crown-bounce"
+              }
+            ]
+          }
+        ],
+        "textCues": [
+          {
+            "id": "payoff-title",
+            "text": "MỘT VÀNH ĐAI, NHIỀU GÓC NHÌN",
+            "role": "educational-callout",
+            "x": 500,
+            "y": 287,
+            "fontSize": 46,
+            "space": "screen",
+            "startFrame": 6,
+            "endFrame": 225
+          }
+        ],
+        "claimIds": [
+          "CL-01",
+          "CL-03",
+          "CL-04"
+        ]
+      }
+    }
+  ]
+}

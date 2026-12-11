@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-dieu-gi-xay-ra-neu-trai-dat-co-vanh-dai",
+  "claims": [
+    {
+      "id": "CL-01",
+      "statement": "Một vành đai mỏng quanh xích đạo có thể hiện thành nét mảnh khi nhìn từ xích đạo và thành dải cong rộng hơn khi nhìn từ một vĩ độ thích hợp ở xa xích đạo.",
+      "category": "simplified-model",
+      "sourceIds": [
+        "SRC-PLANETARY"
+      ],
+      "sourceUrls": [
+        "https://www.planetary.org/articles/20130626-earths-skies-saturns-rings"
+      ],
+      "applicabilityConditions": "Vành mỏng, gần đồng phẳng với xích đạo, đủ sáng để nhìn thấy. Góc nhìn chính xác phụ thuộc vĩ độ và kích thước vành. Minh họa biểu kiến, không mô phỏng quang học định lượng.",
+      "confidence": "high",
+      "shotIds": [
+        "s01_hook",
+        "s03_equator",
+        "s04_arch",
+        "s07_payoff"
+      ]
+    },
+    {
+      "id": "CL-02",
+      "statement": "Vành đai Sao Thổ gồm vô số mảnh băng, đá và bụi quay quanh hành tinh. Vành đai Trái Đất trong video được giả định là một đĩa mỏng mảnh vụn.",
+      "category": "scientific-fact",
+      "sourceIds": [
+        "SRC-NASA-SATURN",
+        "SRC-PLANETARY"
+      ],
+      "sourceUrls": [
+        "https://science.nasa.gov/saturn/facts/",
+        "https://www.planetary.org/articles/20130626-earths-skies-saturns-rings"
+      ],
+      "applicabilityConditions": "Sao Thổ là ví dụ vật lý cho vành hạt. Giả định Trái Đất giữ định hướng trục hiện nay và có vành mảnh vụn đồng phẳng với xích đạo. Thành phần thật chưa biết.",
+      "confidence": "high",
+      "shotIds": [
+        "s02_particles"
+      ]
+    },
+    {
+      "id": "CL-03",
+      "statement": "Vành đai đủ đậm đặc có thể làm giảm ánh nắng trực tiếp nơi bóng quét qua. Góc chiếu nắng đổi theo mùa làm thay đổi vị trí của dải bóng.",
+      "category": "simplified-model",
+      "sourceIds": [
+        "SRC-NASA-SHADOW",
+        "SRC-NASA-EARTH",
+        "SRC-MONASH"
+      ],
+      "sourceUrls": [
+        "https://science.nasa.gov/resource/shadow-below/",
+        "https://science.nasa.gov/earth/facts/",
+        "https://www.monash.edu/science/news-events/news/2024/earth-may-have-had-a-ring-system-466-million-years-ago"
+      ],
+      "applicabilityConditions": "Giả định vành có độ chắn sáng đáng kể, Trái Đất giữ độ nghiêng trục. Mức giảm nắng phụ thuộc kích thước, mật độ và hình học chiếu sáng. Video không suy ra nhiệt độ hay mức thay đổi khí hậu.",
+      "confidence": "high",
+      "shotIds": [
+        "s05_shadow",
+        "s07_payoff"
+      ]
+    },
+    {
+      "id": "CL-04",
+      "statement": "Một nghiên cứu năm 2024 nêu giả thuyết Trái Đất từng có vành mảnh vụn khoảng 466 triệu năm trước, dựa trên phân bố của 21 hố va chạm được tái dựng.",
+      "category": "scientific-fact",
+      "sourceIds": [
+        "SRC-MONASH"
+      ],
+      "sourceUrls": [
+        "https://www.monash.edu/science/news-events/news/2024/earth-may-have-had-a-ring-system-466-million-years-ago"
+      ],
+      "applicabilityConditions": "Giả thuyết dựa trên dữ liệu gián tiếp. Vệt chấm minh họa đai vĩ độ, không phải bản đồ vị trí từng hố. Không có quan sát trực tiếp vành cổ.",
+      "confidence": "medium",
+      "shotIds": [
+        "s06_ancient",
+        "s07_payoff"
+      ]
+    }
+  ]
+}

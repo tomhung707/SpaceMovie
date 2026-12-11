@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-tai-sao-khi-nhin-vao-vu-tru-chung-ta-dan",
+  "verifiedAt": "2026-12-11",
+  "sources": [
+    {
+      "id": "SRC-NASA-WEBB",
+      "publisher": "NASA Science",
+      "title": "How Does Webb See Back in Time?",
+      "url": "https://science.nasa.gov/mission/webb/science-overview/science-explainers/how-does-webb-see-back-in-time/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Ánh sáng từ Mặt Trăng mất khoảng 1,3 giây để đến Trái Đất.",
+        "Andromeda cách khoảng 2,5 triệu năm ánh sáng.",
+        "Ánh sáng đến từ các thiên hà xa cho biết vũ trụ ở những thời điểm sớm hơn."
+      ]
+    },
+    {
+      "id": "SRC-NIST-LIGHT",
+      "publisher": "NIST",
+      "title": "Meet the Constants",
+      "url": "https://www.nist.gov/si-redefinition/meet-constants",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Tốc độ ánh sáng trong chân không chính xác bằng 299.792.458 m/s."
+      ]
+    },
+    {
+      "id": "SRC-NASA-VOYAGER",
+      "publisher": "NASA Science",
+      "title": "Voyager 1: What Is a Light-Day?",
+      "url": "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Ánh sáng đi từ Mặt Trời đến Trái Đất trung bình khoảng 8 phút 20 giây."
+      ]
+    },
+    {
+      "id": "SRC-NASA-DISTANCES",
+      "publisher": "NASA Science",
+      "title": "Cosmic Distances",
+      "url": "https://science.nasa.gov/universe/cosmic-distances/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Năm ánh sáng là đơn vị khoảng cách, bằng quãng đường ánh sáng đi trong một năm.",
+        "Ánh sáng đến mắt mang thông tin về lúc nó rời thiên thể."
+      ]
+    }
+  ]
+}

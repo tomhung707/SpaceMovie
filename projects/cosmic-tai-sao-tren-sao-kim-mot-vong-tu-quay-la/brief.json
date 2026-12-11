@@ -1,0 +1,1473 @@
+{
+  "schemaVersion": "2.0",
+  "id": "cosmic-tai-sao-tren-sao-kim-mot-vong-tu-quay-la",
+  "title": "Tại sao trên Sao Kim, một vòng tự quay lại dài hơn một năm?",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "seed": 6974,
+  "style": "cosmic-motion-v1",
+  "timingSource": "aligned-vo",
+  "caption": {
+    "fontFamily": "Segoe UI, Arial, sans-serif",
+    "fontSize": 52,
+    "color": "#FFF6E8",
+    "highlight": "#FFD42A",
+    "outline": "#061821",
+    "outlineWidth": 8,
+    "lineSpacing": 1.24,
+    "maxLines": 2,
+    "safeZone": "mobile-9x16"
+  },
+  "captionMode": "karaoke",
+  "showProgressBar": false,
+  "showTitleBanner": false,
+  "visibilityPolicy": {
+    "showSourceAttribution": false,
+    "showTechnicalAnnotations": false,
+    "showDebugOverlay": false,
+    "showSubtitles": true,
+    "showScientificLabels": true,
+    "showEducationalCallouts": true,
+    "showScaleDisclaimerWhenRequired": false
+  },
+  "shots": [
+    {
+      "id": "s01_hook",
+      "chapterId": "ch01_hook",
+      "narrativePurpose": "Hết năm, chưa quay xong",
+      "padStartFrames": 0,
+      "padEndFrames": 0,
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "pulse-callout",
+      "expression": "surprised",
+      "audioCues": {
+        "cinematicSfx": [
+          {
+            "id": "cosmic-whoosh",
+            "frame": 0,
+            "volume": 0.16
+          }
+        ]
+      },
+      "camera": "medium",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "dialogueText": "Sao Kim đi hết một năm mà vẫn chưa tự quay đủ một vòng. Sao lại thế?",
+      "voiceId": "voice-tomhung",
+      "role": "narrator",
+      "editing": {
+        "leadInMs": 45,
+        "tailOutMs": 125,
+        "trimVoSilence": true,
+        "cameraMotif": "establish"
+      },
+      "caption": [],
+      "events": [],
+      "motionScene": {
+        "recipeId": "object-size-comparison",
+        "sceneGroupId": "s01_hook",
+        "compositionFamily": "character-led-opening",
+        "cameraDirector": {
+          "preset": "slow-push-in",
+          "intent": "establish",
+          "fromZoom": 1,
+          "toZoom": 1.08,
+          "easing": "smoothstep",
+          "startRatio": 0,
+          "endRatio": 1,
+          "panX": 0
+        },
+        "objects": [
+          {
+            "id": "hook-venus",
+            "kind": "venus",
+            "layerId": "world",
+            "baseRadius": 398,
+            "metadata": {},
+            "motionLayers": [
+              {
+                "presetId": "gentle-float",
+                "speed": 1,
+                "amplitude": 0.25,
+                "slot": "primary",
+                "enabled": true,
+                "weight": 1
+              },
+              {
+                "presetId": "pendulum-sway",
+                "speed": 0.7,
+                "amplitude": 0.22,
+                "slot": "secondary",
+                "enabled": true,
+                "weight": 1
+              }
+            ],
+            "isHero": true,
+            "position": {
+              "x": 656,
+              "y": 841
+            },
+            "variant": "horizon-sphere"
+          },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "world",
+            "baseRadius": 134,
+            "metadata": {},
+            "position": {
+              "x": 265,
+              "y": 1080
+            },
+            "tomhungStates": [
+              {
+                "frame": 0,
+                "facing": "three-quarter-right",
+                "emotion": "surprised",
+                "motion": "surprise",
+                "safeMarginPx": 96
+              },
+              {
+                "frame": 36,
+                "facing": "three-quarter-right",
+                "emotion": "curious",
+                "motion": "curious",
+                "safeMarginPx": 96
+              }
+            ]
+          }
+        ],
+        "textCues": [
+          {
+            "id": "hook-title",
+            "text": "Hết năm,\nchưa quay xong?",
+            "role": "title",
+            "space": "screen",
+            "x": 485,
+            "y": 364,
+            "fontSize": 77,
+            "color": "#FFF6E8",
+            "align": "middle",
+            "animation": "masked-rise",
+            "layoutPreset": "editorial-metric",
+            "startFrame": 0,
+            "endFrame": 480
+          }
+        ],
+        "colorMood": "discovery",
+        "motionDirectionBeat": {
+          "shotId": "s01_hook",
+          "primarySubject": "hook-venus",
+          "primaryMotionPreset": "gentle-float",
+          "secondaryMotionPresets": [
+            "pendulum-sway"
+          ],
+          "cameraPreset": "slow-push-in",
+          "cameraIntent": "establish",
+          "transitionType": "cut",
+          "tomHungAction": "surprise → curious",
+          "motionEventSfx": []
+        },
+        "claimIds": [
+          "CL-01"
+        ],
+        "beats": [
+          {
+            "id": "s01_hook-beat-1",
+            "startFrame": 0,
+            "endFrame": 35,
+            "label": "TomHưng nhận ra nghịch lý"
+          },
+          {
+            "id": "s01_hook-beat-2",
+            "startFrame": 35,
+            "endFrame": 117,
+            "label": "Sao Kim lộ rõ sau nhịp tiến máy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s02_orbit",
+      "chapterId": "ch02_explain",
+      "narrativePurpose": "Một năm quanh Mặt Trời",
+      "padStartFrames": 0,
+      "padEndFrames": 0,
+      "background": "solar-orbit",
+      "character": "tomhung-cosmic-v1",
+      "motion": "orbit",
+      "expression": "focused",
+      "audioCues": {
+        "cinematicSfx": []
+      },
+      "camera": "medium",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "dialogueText": "Một năm là một vòng quanh Mặt Trời. Ở quỹ đạo gần Mặt Trời hơn Trái Đất, Sao Kim chỉ mất khoảng hai trăm hai mươi lăm ngày.",
+      "voiceId": "voice-tomhung",
+      "role": "narrator",
+      "editing": {
+        "leadInMs": 85,
+        "tailOutMs": 125,
+        "trimVoSilence": true,
+        "cameraMotif": "reveal-closeup"
+      },
+      "caption": [],
+      "events": [],
+      "motionScene": {
+        "recipeId": "planet-orbit-explanation",
+        "sceneGroupId": "s02_orbit",
+        "compositionFamily": "top-down-diagram",
+        "cameraDirector": {
+          "preset": "pullback-reveal",
+          "intent": "reveal",
+          "fromZoom": 1.05,
+          "toZoom": 0.96,
+          "easing": "smoothstep",
+          "startRatio": 0,
+          "endRatio": 1,
+          "panX": 0
+        },
+        "objects": [
+          {
+            "id": "annual-orbit",
+            "kind": "orbit-ring",
+            "layerId": "world",
+            "baseRadius": 317,
+            "metadata": {},
+            "color": "#5FE5E7",
+            "position": {
+              "x": 496,
+              "y": 845
+            },
+            "variant": "ellipse"
+          },
+          {
+            "id": "annual-sun",
+            "kind": "sun",
+            "layerId": "world",
+            "baseRadius": 139,
+            "metadata": {},
+            "motionLayers": [
+              {
+                "presetId": "solar-corona-pulse",
+                "speed": 1,
+                "amplitude": 0.43,
+                "slot": "primary",
+                "enabled": true,
+                "weight": 1
+              },
+              {
+                "presetId": "solar-plasma-shimmer",
+                "speed": 0.85,
+                "amplitude": 0.32,
+                "slot": "secondary",
+                "enabled": true,
+                "weight": 1
+              }
+            ],
+            "isHero": true,
+            "position": {
+              "x": 496,
+              "y": 845
+            }
+          },
+          {
+            "id": "annual-venus",
+            "kind": "venus",
+            "layerId": "world",
+            "baseRadius": 56,
+            "metadata": {
+              "orbitalDirection": "ccw"
+            },
+            "motionLayers": [
+              {
+                "presetId": "gentle-float",
+                "slot": "secondary",
+                "amplitude": 0.1,
+                "speed": 0.7
+              },
+              {
+                "presetId": "pendulum-sway",
+                "slot": "lighting",
+                "amplitude": 0.18,
+                "speed": 0.9
+              }
+            ],
+            "isHero": true,
+            "position": {
+              "x": 496,
+              "y": 845
+            },
+            "orbit": {
+              "radiusX": 317,
+              "radiusY": 146,
+              "startDeg": -90,
+              "angularSpeedDegPerSec": -59.67,
+              "trailLength": 18
+            }
+          }
+        ],
+        "textCues": [
+          {
+            "id": "year-name",
+            "text": "MỘT NĂM SAO KIM",
+            "role": "title",
+            "space": "screen",
+            "x": 488,
+            "y": 376,
+            "fontSize": 46,
+            "color": "#A7EFF0",
+            "align": "middle",
+            "animation": "masked-rise",
+            "layoutPreset": "editorial-metric",
+            "startFrame": 0,
+            "endFrame": 480
+          },
+          {
+            "id": "year-value",
+            "text": "225 ngày",
+            "role": "data-value",
+            "space": "screen",
+            "x": 488,
+            "y": 1198,
+            "fontSize": 74,
+            "color": "#56E0E4",
+            "align": "middle",
+            "animation": "data-reveal",
+            "layoutPreset": "editorial-metric",
+            "startFrame": 61,
+            "endFrame": 480
+          }
+        ],
+        "colorMood": "discovery",
+        "motionDirectionBeat": {
+          "shotId": "s02_orbit",
+          "primarySubject": "annual-sun",
+          "primaryMotionPreset": "solar-corona-pulse",
+          "secondaryMotionPresets": [
+            "solar-plasma-shimmer"
+          ],
+          "cameraPreset": "pullback-reveal",
+          "cameraIntent": "reveal",
+          "transitionType": "cut",
+          "tomHungAction": "offscreen",
+          "motionEventSfx": []
+        },
+        "claimIds": [
+          "CL-02"
+        ]
+      }
+    },
+    {
+      "id": "s03_spin",
+      "chapterId": "ch02_explain",
+      "narrativePurpose": "Một vòng theo nền sao",
+      "padStartFrames": 0,
+      "padEndFrames": 0,
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "orbit",
+      "expression": "focused",
+      "audioCues": {
+        "cinematicSfx": [
+          {
+            "id": "cosmic-scale-ping",
+            "frame": 8,
+            "volume": 0.17
+          }
+        ]
+      },
+      "camera": "medium",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "dialogueText": "Còn nếu lấy các ngôi sao xa làm mốc, Sao Kim phải mất khoảng hai trăm bốn mươi ba ngày mới tự quay đủ một vòng.",
+      "voiceId": "voice-tomhung",
+      "role": "narrator",
+      "editing": {
+        "leadInMs": 180,
+        "tailOutMs": 125,
+        "trimVoSilence": true,
+        "cameraMotif": "clue-insert"
+      },
+      "caption": [],
+      "events": [],
+      "motionScene": {
+        "recipeId": "mechanism-demonstration",
+        "sceneGroupId": "s03_spin",
+        "compositionFamily": "macro-insert",
+        "cameraDirector": {
+          "preset": "macro-reveal",
+          "intent": "discover",
+          "fromZoom": 1.04,
+          "toZoom": 1.11,
+          "easing": "smoothstep",
+          "startRatio": 0,
+          "endRatio": 1,
+          "panX": 0
+        },
+        "objects": [
+          {
+            "id": "spin-venus",
+            "kind": "venus",
+            "layerId": "world",
+            "baseRadius": 224,
+            "metadata": {},
+            "motionLayers": [
+              {
+                "presetId": "gentle-float",
+                "speed": 1,
+                "amplitude": 0.25,
+                "slot": "primary",
+                "enabled": true,
+                "weight": 1
+              },
+              {
+                "presetId": "pendulum-sway",
+                "speed": 0.7,
+                "amplitude": 0.22,
+                "slot": "secondary",
+                "enabled": true,
+                "weight": 1
+              }
+            ],
+            "isHero": true,
+            "position": {
+              "x": 380,
+              "y": 817
+            }
+          },
+          {
+            "id": "spin-guide",
+            "kind": "orbit-ring",
+            "layerId": "world",
+            "baseRadius": 196,
+            "metadata": {},
+            "color": "#F6D086",
+            "position": {
+              "x": 380,
+              "y": 817
+            },
+            "opacity": 0.64
+          },
+          {
+            "id": "spin-marker",
+            "kind": "marble",
+            "layerId": "world",
+            "baseRadius": 21,
+            "metadata": {
+              "color": "#FBE6AC"
+            },
+            "position": {
+              "x": 380,
+              "y": 817
+            },
+            "orbit": {
+              "radiusX": 196,
+              "radiusY": 88,
+              "startDeg": -90,
+              "angularSpeedDegPerSec": 74,
+              "trailLength": 13
+            },
+            "color": "#FFF1A9",
+            "isHero": false
+          },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "world",
+            "baseRadius": 104,
+            "metadata": {},
+            "position": {
+              "x": 771,
+              "y": 1030
+            },
+            "tomhungStates": [
+              {
+                "frame": 0,
+                "facing": "three-quarter-left",
+                "emotion": "explaining",
+                "motion": "point-left",
+                "gestureTargetObjectId": "spin-guide",
+                "safeMarginPx": 96
+              },
+              {
+                "frame": 72,
+                "facing": "three-quarter-left",
+                "emotion": "explaining",
+                "motion": "talk-gesture",
+                "safeMarginPx": 96
+              }
+            ]
+          }
+        ],
+        "textCues": [
+          {
+            "id": "spin-name",
+            "text": "MỘT VÒNG TỰ QUAY",
+            "role": "title",
+            "space": "screen",
+            "x": 483,
+            "y": 366,
+            "fontSize": 50,
+            "color": "#FFD29C",
+            "align": "middle",
+            "animation": "masked-rise",
+            "layoutPreset": "editorial-metric",
+            "startFrame": 0,
+            "endFrame": 480
+          },
+          {
+            "id": "spin-value",
+            "text": "243 ngày",
+            "role": "data-value",
+            "space": "screen",
+            "x": 462,
+            "y": 1212,
+            "fontSize": 76,
+            "color": "#FFC879",
+            "align": "middle",
+            "animation": "data-reveal",
+            "layoutPreset": "editorial-metric",
+            "startFrame": 49,
+            "endFrame": 480
+          }
+        ],
+        "colorMood": "discovery",
+        "motionDirectionBeat": {
+          "shotId": "s03_spin",
+          "primarySubject": "spin-venus",
+          "primaryMotionPreset": "gentle-float",
+          "secondaryMotionPresets": [
+            "pendulum-sway"
+          ],
+          "cameraPreset": "macro-reveal",
+          "cameraIntent": "discover",
+          "transitionType": "cut",
+          "tomHungAction": "point-left → talk-gesture",
+          "motionEventSfx": []
+        },
+        "claimIds": [
+          "CL-03"
+        ]
+      }
+    },
+    {
+      "id": "s04_tides",
+      "chapterId": "ch02_explain",
+      "narrativePurpose": "Hai tác động lên vòng quay",
+      "padStartFrames": 0,
+      "padEndFrames": 0,
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "orbit",
+      "expression": "focused",
+      "audioCues": {
+        "cinematicSfx": []
+      },
+      "camera": "medium",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "dialogueText": "Có thể lực thủy triều của Mặt Trời và hiệu ứng nung nóng khí quyển đã tạo ra kiểu quay chậm này. Lịch sử thật vẫn còn bỏ ngỏ.",
+      "voiceId": "voice-tomhung",
+      "role": "narrator",
+      "editing": {
+        "leadInMs": 85,
+        "tailOutMs": 125,
+        "trimVoSilence": true,
+        "cameraMotif": "ots"
+      },
+      "caption": [],
+      "events": [],
+      "motionScene": {
+        "recipeId": "planetary-cross-section",
+        "sceneGroupId": "s04_tides",
+        "compositionFamily": "scientific-cutaway",
+        "cameraDirector": {
+          "preset": "horizontal-pan",
+          "intent": "compare",
+          "fromZoom": 1,
+          "toZoom": 1.035,
+          "easing": "smoothstep",
+          "startRatio": 0,
+          "endRatio": 1,
+          "panX": 30
+        },
+        "objects": [
+          {
+            "id": "tide-sun",
+            "kind": "sun",
+            "layerId": "world",
+            "baseRadius": 100,
+            "metadata": {},
+            "motionLayers": [
+              {
+                "presetId": "solar-corona-pulse",
+                "speed": 1,
+                "amplitude": 0.43,
+                "slot": "primary",
+                "enabled": true,
+                "weight": 1
+              },
+              {
+                "presetId": "solar-plasma-shimmer",
+                "speed": 0.85,
+                "amplitude": 0.32,
+                "slot": "secondary",
+                "enabled": true,
+                "weight": 1
+              }
+            ],
+            "position": {
+              "x": 179,
+              "y": 808
+            }
+          },
+          {
+            "id": "tide-shell",
+            "kind": "venus",
+            "layerId": "world",
+            "baseRadius": 258,
+            "metadata": {},
+            "motionLayers": [
+              {
+                "presetId": "breathe-scale",
+                "slot": "secondary",
+                "enabled": true,
+                "amplitude": 0.13,
+                "speed": 0.7,
+                "weight": 1
+              }
+            ],
+            "isHero": false,
+            "position": {
+              "x": 674,
+              "y": 808
+            },
+            "variant": "horizon-sphere",
+            "opacity": 0.34
+          },
+          {
+            "id": "tide-venus",
+            "kind": "venus",
+            "layerId": "world",
+            "baseRadius": 239,
+            "metadata": {},
+            "motionLayers": [
+              {
+                "presetId": "gentle-float",
+                "speed": 1,
+                "amplitude": 0.25,
+                "slot": "primary",
+                "enabled": true,
+                "weight": 1
+              },
+              {
+                "presetId": "pendulum-sway",
+                "speed": 0.7,
+                "amplitude": 0.22,
+                "slot": "secondary",
+                "enabled": true,
+                "weight": 1
+              }
+            ],
+            "isHero": true,
+            "position": {
+              "x": 674,
+              "y": 808
+            },
+            "variant": "horizon-sphere"
+          },
+          {
+            "id": "tide-light",
+            "kind": "photon-stream",
+            "layerId": "world",
+            "baseRadius": 61,
+            "metadata": {
+              "beamStyle": "ray",
+              "color": "#FFC46A"
+            },
+            "position": {
+              "x": 274,
+              "y": 802
+            },
+            "rotationDeg": 0,
+            "color": "#FFD283"
+          },
+          {
+            "id": "rock-torque",
+            "kind": "tangent-arrow",
+            "layerId": "world",
+            "baseRadius": 90,
+            "metadata": {
+              "angleDeg": 180
+            },
+            "color": "#59DFE4",
+            "motionLayers": [
+              {
+                "presetId": "vector-flow-pulse",
+                "speed": 1,
+                "amplitude": 0.46,
+                "slot": "primary",
+                "enabled": true,
+                "weight": 1
+              }
+            ],
+            "position": {
+              "x": 644,
+              "y": 516
+            },
+            "rotationDeg": 0
+          },
+          {
+            "id": "air-torque",
+            "kind": "tangent-arrow",
+            "layerId": "world",
+            "baseRadius": 92,
+            "metadata": {
+              "angleDeg": 0
+            },
+            "color": "#FFB170",
+            "motionLayers": [
+              {
+                "presetId": "vector-flow-pulse",
+                "speed": 1,
+                "amplitude": 0.46,
+                "slot": "primary",
+                "enabled": true,
+                "weight": 1
+              }
+            ],
+            "position": {
+              "x": 721,
+              "y": 1047
+            },
+            "rotationDeg": 0
+          }
+        ],
+        "textCues": [
+          {
+            "id": "tide-title",
+            "text": "VÌ SAO QUAY CHẬM?",
+            "role": "title",
+            "space": "screen",
+            "x": 490,
+            "y": 337,
+            "fontSize": 54,
+            "color": "#FFF6E8",
+            "align": "middle",
+            "animation": "masked-rise",
+            "layoutPreset": "editorial-metric",
+            "startFrame": 0,
+            "endFrame": 480
+          },
+          {
+            "id": "tide-body",
+            "text": "Thủy triều phần rắn",
+            "role": "scientific-label",
+            "space": "screen",
+            "x": 558,
+            "y": 460,
+            "fontSize": 32,
+            "color": "#80EAF0",
+            "align": "middle",
+            "animation": "masked-rise",
+            "layoutPreset": "editorial-metric",
+            "startFrame": 22,
+            "endFrame": 480
+          },
+          {
+            "id": "tide-air",
+            "text": "Khí quyển được nung nóng",
+            "role": "scientific-label",
+            "space": "screen",
+            "x": 565,
+            "y": 1165,
+            "fontSize": 32,
+            "color": "#FFC685",
+            "align": "middle",
+            "animation": "masked-rise",
+            "layoutPreset": "editorial-metric",
+            "startFrame": 44,
+            "endFrame": 480
+          }
+        ],
+        "colorMood": "temperature",
+        "motionDirectionBeat": {
+          "shotId": "s04_tides",
+          "primarySubject": "tide-venus",
+          "primaryMotionPreset": "gentle-float",
+          "secondaryMotionPresets": [
+            "pendulum-sway"
+          ],
+          "cameraPreset": "horizontal-pan",
+          "cameraIntent": "compare",
+          "transitionType": "cut",
+          "tomHungAction": "offscreen",
+          "motionEventSfx": []
+        },
+        "claimIds": [
+          "CL-04"
+        ]
+      }
+    },
+    {
+      "id": "s05_solar_day",
+      "chapterId": "ch02_explain",
+      "narrativePurpose": "Hai chiều chuyển động",
+      "padStartFrames": 0,
+      "padEndFrames": 0,
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "orbit",
+      "expression": "focused",
+      "audioCues": {
+        "cinematicSfx": [
+          {
+            "id": "cosmic-orbit-chime",
+            "frame": 10,
+            "volume": 0.15
+          }
+        ]
+      },
+      "camera": "medium",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "dialogueText": "Sao Kim tự quay ngược chiều nó đi quanh Mặt Trời. Hai chuyển động cùng đưa ánh sáng trở lại một điểm trên bề mặt sớm hơn.",
+      "voiceId": "voice-tomhung",
+      "role": "narrator",
+      "editing": {
+        "leadInMs": 85,
+        "tailOutMs": 125,
+        "trimVoSilence": true,
+        "cameraMotif": "match-cut"
+      },
+      "caption": [],
+      "events": [],
+      "motionScene": {
+        "recipeId": "force-vector-explanation",
+        "sceneGroupId": "s05_solar_day",
+        "compositionFamily": "fullscreen-science-viz",
+        "cameraDirector": {
+          "preset": "focus-shift",
+          "intent": "follow",
+          "fromZoom": 1,
+          "toZoom": 1.04,
+          "easing": "smoothstep",
+          "startRatio": 0,
+          "endRatio": 1,
+          "panX": 0
+        },
+        "objects": [
+          {
+            "id": "solar-orbit",
+            "kind": "orbit-ring",
+            "layerId": "world",
+            "baseRadius": 324,
+            "metadata": {},
+            "color": "#58DDE1",
+            "position": {
+              "x": 440,
+              "y": 826
+            }
+          },
+          {
+            "id": "solar-sun",
+            "kind": "sun",
+            "layerId": "world",
+            "baseRadius": 119,
+            "metadata": {},
+            "motionLayers": [
+              {
+                "presetId": "solar-corona-pulse",
+                "speed": 1,
+                "amplitude": 0.43,
+                "slot": "primary",
+                "enabled": true,
+                "weight": 1
+              },
+              {
+                "presetId": "solar-plasma-shimmer",
+                "speed": 0.85,
+                "amplitude": 0.32,
+                "slot": "secondary",
+                "enabled": true,
+                "weight": 1
+              }
+            ],
+            "isHero": true,
+            "position": {
+              "x": 440,
+              "y": 826
+            }
+          },
+          {
+            "id": "solar-venus",
+            "kind": "venus",
+            "layerId": "world",
+            "baseRadius": 105,
+            "metadata": {},
+            "motionLayers": [
+              {
+                "presetId": "gentle-float",
+                "speed": 1,
+                "amplitude": 0.25,
+                "slot": "primary",
+                "enabled": true,
+                "weight": 1
+              },
+              {
+                "presetId": "pendulum-sway",
+                "speed": 0.7,
+                "amplitude": 0.22,
+                "slot": "secondary",
+                "enabled": true,
+                "weight": 1
+              }
+            ],
+            "isHero": true,
+            "position": {
+              "x": 763,
+              "y": 826
+            }
+          },
+          {
+            "id": "solar-light",
+            "kind": "photon-stream",
+            "layerId": "world",
+            "baseRadius": 45,
+            "metadata": {
+              "beamStyle": "ray",
+              "color": "#FFC46A"
+            },
+            "position": {
+              "x": 539,
+              "y": 826
+            },
+            "rotationDeg": 0
+          },
+          {
+            "id": "path-direction",
+            "kind": "tangent-arrow",
+            "layerId": "world",
+            "baseRadius": 94,
+            "metadata": {
+              "angleDeg": 180
+            },
+            "color": "#58DDE1",
+            "motionLayers": [
+              {
+                "presetId": "vector-flow-pulse",
+                "speed": 1,
+                "amplitude": 0.46,
+                "slot": "primary",
+                "enabled": true,
+                "weight": 1
+              }
+            ],
+            "position": {
+              "x": 432,
+              "y": 638
+            },
+            "rotationDeg": 0
+          },
+          {
+            "id": "spin-direction",
+            "kind": "tangent-arrow",
+            "layerId": "world",
+            "baseRadius": 85,
+            "metadata": {
+              "angleDeg": 0
+            },
+            "color": "#FFD283",
+            "motionLayers": [
+              {
+                "presetId": "vector-flow-pulse",
+                "speed": 1,
+                "amplitude": 0.46,
+                "slot": "primary",
+                "enabled": true,
+                "weight": 1
+              }
+            ],
+            "position": {
+              "x": 765,
+              "y": 687
+            },
+            "rotationDeg": -27
+          },
+          {
+            "id": "solar-spot",
+            "kind": "marble",
+            "layerId": "world",
+            "baseRadius": 15,
+            "metadata": {
+              "color": "#FFF1A9"
+            },
+            "position": {
+              "x": 678,
+              "y": 826
+            },
+            "rotationDeg": 0,
+            "color": "#FFF1A9"
+          }
+        ],
+        "textCues": [
+          {
+            "id": "direction-title",
+            "text": "HAI CHIỀU QUAY",
+            "role": "title",
+            "space": "screen",
+            "x": 481,
+            "y": 353,
+            "fontSize": 61,
+            "color": "#FFF6E8",
+            "align": "middle",
+            "animation": "masked-rise",
+            "layoutPreset": "editorial-metric",
+            "startFrame": 0,
+            "endFrame": 480
+          },
+          {
+            "id": "orbit-direction-label",
+            "text": "Quỹ đạo",
+            "role": "scientific-label",
+            "space": "screen",
+            "x": 428,
+            "y": 562,
+            "fontSize": 34,
+            "color": "#67E0E4",
+            "align": "middle",
+            "animation": "masked-rise",
+            "layoutPreset": "editorial-metric",
+            "startFrame": 14,
+            "endFrame": 480
+          },
+          {
+            "id": "spin-direction-label",
+            "text": "Tự quay",
+            "role": "scientific-label",
+            "space": "screen",
+            "x": 768,
+            "y": 620,
+            "fontSize": 34,
+            "color": "#FFBA82",
+            "align": "middle",
+            "animation": "masked-rise",
+            "layoutPreset": "editorial-metric",
+            "startFrame": 28,
+            "endFrame": 480
+          },
+          {
+            "id": "solar-day-value",
+            "text": "117 ngày giữa hai bình minh",
+            "role": "educational-callout",
+            "space": "screen",
+            "x": 488,
+            "y": 1155,
+            "fontSize": 46,
+            "color": "#FFF1A9",
+            "align": "middle",
+            "animation": "highlight-wipe",
+            "layoutPreset": "editorial-metric",
+            "startFrame": 111,
+            "endFrame": 480
+          }
+        ],
+        "colorMood": "discovery",
+        "motionDirectionBeat": {
+          "shotId": "s05_solar_day",
+          "primarySubject": "solar-sun",
+          "primaryMotionPreset": "solar-corona-pulse",
+          "secondaryMotionPresets": [
+            "solar-plasma-shimmer"
+          ],
+          "cameraPreset": "focus-shift",
+          "cameraIntent": "follow",
+          "transitionType": "cut",
+          "tomHungAction": "offscreen",
+          "motionEventSfx": []
+        },
+        "claimIds": [
+          "CL-05",
+          "CL-06"
+        ]
+      }
+    },
+    {
+      "id": "s06_payoff",
+      "chapterId": "ch03_payoff",
+      "narrativePurpose": "Ba mốc thời gian",
+      "padStartFrames": 0,
+      "padEndFrames": 0,
+      "background": "deep-space",
+      "character": "tomhung-cosmic-v1",
+      "motion": "orbit",
+      "expression": "happy",
+      "audioCues": {
+        "cinematicSfx": []
+      },
+      "camera": "medium",
+      "transitionIn": {
+        "type": "cut",
+        "overlapFrames": 0
+      },
+      "dialogueText": "Hai bình minh cách nhau chừng một trăm mười bảy ngày Trái Đất. Một năm là hai trăm hai mươi lăm. Một vòng tự quay là hai trăm bốn mươi ba.",
+      "voiceId": "voice-tomhung",
+      "role": "narrator",
+      "editing": {
+        "leadInMs": 85,
+        "tailOutMs": 230,
+        "trimVoSilence": true,
+        "cameraMotif": "reveal-closeup"
+      },
+      "caption": [],
+      "events": [],
+      "motionScene": {
+        "recipeId": "time-evolution",
+        "sceneGroupId": "s06_payoff",
+        "compositionFamily": "side-by-side-comparison",
+        "cameraDirector": {
+          "preset": "slow-push-in",
+          "intent": "resolve",
+          "fromZoom": 1,
+          "toZoom": 1.045,
+          "easing": "smoothstep",
+          "startRatio": 0,
+          "endRatio": 1,
+          "panX": 0
+        },
+        "objects": [
+          {
+            "id": "payoff-venus",
+            "kind": "venus",
+            "layerId": "world",
+            "baseRadius": 151,
+            "metadata": {},
+            "motionLayers": [
+              {
+                "presetId": "gentle-float",
+                "speed": 1,
+                "amplitude": 0.25,
+                "slot": "primary",
+                "enabled": true,
+                "weight": 1
+              },
+              {
+                "presetId": "pendulum-sway",
+                "speed": 0.7,
+                "amplitude": 0.22,
+                "slot": "secondary",
+                "enabled": true,
+                "weight": 1
+              }
+            ],
+            "position": {
+              "x": 801,
+              "y": 464
+            },
+            "variant": "horizon-sphere"
+          },
+          {
+            "id": "payoff-chart",
+            "kind": "diagram-graph",
+            "layerId": "world",
+            "baseRadius": 308,
+            "metadata": {
+              "chartUnit": "ngày Trái Đất",
+              "bars": [
+                {
+                  "label": "Hai bình minh",
+                  "value": 117,
+                  "color": "#FFCB6B"
+                },
+                {
+                  "label": "Một năm",
+                  "value": 225,
+                  "color": "#58DDE1"
+                },
+                {
+                  "label": "Tự quay",
+                  "value": 243,
+                  "color": "#FF9974"
+                }
+              ]
+            },
+            "isHero": true,
+            "motionLayers": [
+              {
+                "presetId": "diagram-draw-on",
+                "speed": 1,
+                "amplitude": 0.8,
+                "slot": "primary",
+                "enabled": true,
+                "weight": 1
+              },
+              {
+                "presetId": "metric-bar-grow",
+                "speed": 1,
+                "amplitude": 0.8,
+                "slot": "secondary",
+                "enabled": true,
+                "weight": 1
+              }
+            ],
+            "position": {
+              "x": 488,
+              "y": 881
+            },
+            "variant": "bar-comparison"
+          },
+          {
+            "id": "tomhung-host",
+            "kind": "tomhung-cosmic-v1",
+            "layerId": "world",
+            "baseRadius": 83,
+            "metadata": {},
+            "position": {
+              "x": 232,
+              "y": 1268
+            },
+            "tomhungStates": [
+              {
+                "frame": 0,
+                "facing": "three-quarter-right",
+                "emotion": "explaining",
+                "motion": "present",
+                "safeMarginPx": 96
+              },
+              {
+                "frame": 125,
+                "facing": "front",
+                "emotion": "proud",
+                "motion": "brand-signature",
+                "safeMarginPx": 96,
+                "brandSignatureVariant": "crown-bounce"
+              }
+            ]
+          }
+        ],
+        "textCues": [
+          {
+            "id": "payoff-title",
+            "text": "BA MỐC THỜI GIAN",
+            "role": "title",
+            "space": "screen",
+            "x": 475,
+            "y": 300,
+            "fontSize": 58,
+            "color": "#FFF6E8",
+            "align": "middle",
+            "animation": "masked-rise",
+            "layoutPreset": "editorial-metric",
+            "startFrame": 0,
+            "endFrame": 480
+          }
+        ],
+        "colorMood": "discovery",
+        "motionDirectionBeat": {
+          "shotId": "s06_payoff",
+          "primarySubject": "payoff-chart",
+          "primaryMotionPreset": "diagram-draw-on",
+          "secondaryMotionPresets": [
+            "metric-bar-grow"
+          ],
+          "cameraPreset": "slow-push-in",
+          "cameraIntent": "resolve",
+          "transitionType": "cut",
+          "tomHungAction": "present → brand-signature",
+          "motionEventSfx": []
+        },
+        "claimIds": [
+          "CL-01",
+          "CL-02",
+          "CL-03",
+          "CL-06"
+        ],
+        "beats": [
+          {
+            "id": "s06_payoff-beat-1",
+            "startFrame": 0,
+            "endFrame": 70,
+            "label": "So sánh mốc bình minh"
+          },
+          {
+            "id": "s06_payoff-beat-2",
+            "startFrame": 70,
+            "endFrame": 125,
+            "label": "Đối chiếu năm và vòng tự quay"
+          },
+          {
+            "id": "s06_payoff-beat-3",
+            "startFrame": 125,
+            "endFrame": 207,
+            "label": "TomHưng chốt bằng nhún vương miện"
+          }
+        ]
+      }
+    }
+  ],
+  "motionTimeline": {
+    "runtimeVersion": "cosmic-motion-1.5.0",
+    "visualExplanationPlan": {
+      "schemaVersion": "1.0",
+      "beats": [
+        {
+          "beatId": "beat-1",
+          "shotId": "s01_hook",
+          "narration": "Sao Kim đi hết một năm mà vẫn chưa tự quay đủ một vòng. Sao lại thế?",
+          "scientificClaim": "Sao Kim hoàn tất một quỹ đạo trước khi phần rắn của nó tự quay đủ một vòng.",
+          "viewerQuestion": "Sao Kim làm gì xong trước?",
+          "visualEvidence": "Sao Kim hiện lên cận cảnh cạnh câu hỏi và phản ứng của TomHưng.",
+          "subject": "Sao Kim",
+          "subjectAction": "Khối mây màu hổ phách lộ ra khi máy quay tiến lại gần.",
+          "hostAction": "TomHưng bật lên ngạc nhiên trước Sao Kim.",
+          "hostPresence": "hero",
+          "cameraIntent": "establish",
+          "compositionFamily": "character-led-opening",
+          "transitionMotivation": "Từ câu hỏi cận cảnh cắt ra để thấy đường quỹ đạo.",
+          "expectedViewerTakeaway": "Sao Kim đi hết một năm trước khi tự quay đủ một vòng.",
+          "sourceReference": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+          "requiredVisualKinds": [
+            "venus",
+            "tomhung-cosmic-v1"
+          ]
+        },
+        {
+          "beatId": "beat-2",
+          "shotId": "s02_orbit",
+          "narration": "Một năm là một vòng quanh Mặt Trời. Ở quỹ đạo gần Mặt Trời hơn Trái Đất, Sao Kim chỉ mất khoảng hai trăm hai mươi lăm ngày.",
+          "scientificClaim": "Một năm Sao Kim là một vòng quanh Mặt Trời, khoảng 225 ngày Trái Đất. Quỹ đạo Sao Kim nằm gần Mặt Trời hơn quỹ đạo Trái Đất.",
+          "viewerQuestion": "Một năm Sao Kim đo chuyển động nào?",
+          "visualEvidence": "Đường quỹ đạo bao quanh Mặt Trời đi kèm hành tinh và mốc 225 ngày.",
+          "subject": "Quỹ đạo Sao Kim quanh Mặt Trời",
+          "subjectAction": "Sao Kim chạy dọc đường quỹ đạo quanh Mặt Trời.",
+          "hostAction": "TomHưng nhường khung cho sơ đồ quỹ đạo.",
+          "hostPresence": "offscreen",
+          "cameraIntent": "reveal",
+          "compositionFamily": "top-down-diagram",
+          "transitionMotivation": "Chuyển từ đường quỹ đạo sang phần rắn của hành tinh.",
+          "expectedViewerTakeaway": "Một năm là khoảng 225 ngày Trái Đất để Sao Kim đi một vòng quanh Mặt Trời.",
+          "sourceReference": "https://spaceplace.nasa.gov/all-about-venus/en/",
+          "requiredVisualKinds": [
+            "sun",
+            "orbit-ring",
+            "venus"
+          ]
+        },
+        {
+          "beatId": "beat-3",
+          "shotId": "s03_spin",
+          "narration": "Còn nếu lấy các ngôi sao xa làm mốc, Sao Kim phải mất khoảng hai trăm bốn mươi ba ngày mới tự quay đủ một vòng.",
+          "scientificClaim": "Sao Kim tự quay một vòng so với nền sao xa trong khoảng 243 ngày Trái Đất.",
+          "viewerQuestion": "Sao Kim mất bao lâu để lặp lại hướng so với các sao xa?",
+          "visualEvidence": "Vòng bao quanh riêng Sao Kim và dấu mốc định hướng so với nền sao đi kèm mốc 243 ngày.",
+          "subject": "Vòng tự quay của phần rắn Sao Kim",
+          "subjectAction": "Mây chuyển động trên Sao Kim, vòng minh họa và dấu mốc chỉ chuyển động quanh trục.",
+          "hostAction": "TomHưng chỉ dấu mốc rồi giải thích cạnh Sao Kim.",
+          "hostPresence": "secondary",
+          "cameraIntent": "discover",
+          "compositionFamily": "macro-insert",
+          "transitionMotivation": "Dừng ở khí quyển để nói đến nguyên nhân có thể ảnh hưởng vòng quay.",
+          "expectedViewerTakeaway": "Chu kỳ tự quay khoảng 243 ngày Trái Đất, dài hơn năm Sao Kim.",
+          "sourceReference": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+          "requiredVisualKinds": [
+            "venus",
+            "orbit-ring",
+            "marble",
+            "tomhung-cosmic-v1"
+          ]
+        },
+        {
+          "beatId": "beat-4",
+          "shotId": "s04_tides",
+          "narration": "Có thể lực thủy triều của Mặt Trời và hiệu ứng nung nóng khí quyển đã tạo ra kiểu quay chậm này. Lịch sử thật vẫn còn bỏ ngỏ.",
+          "scientificClaim": "Trong các mô hình tiến hóa, thủy triều do hấp dẫn Mặt Trời và thủy triều nhiệt của khí quyển có thể cân bằng mô-men quay. Nhiều lịch sử có thể dẫn đến trạng thái hiện tại.",
+          "viewerQuestion": "Những hiệu ứng nào có thể tạo vòng quay chậm?",
+          "visualEvidence": "Lớp khí màu hổ phách, tia nắng và hai mũi tên tách hai hiệu ứng.",
+          "subject": "Phần rắn và khí quyển Sao Kim dưới tác động của Mặt Trời",
+          "subjectAction": "Tia sáng chiếu tới lớp khí và hai mũi tên mô tả các tác động lên vòng quay.",
+          "hostAction": "TomHưng nhường khung cho sơ đồ cơ chế.",
+          "hostPresence": "offscreen",
+          "cameraIntent": "compare",
+          "compositionFamily": "scientific-cutaway",
+          "transitionMotivation": "Cắt từ khả năng hình thành đến chiều quay đo được ngày nay.",
+          "expectedViewerTakeaway": "Thủy triều phần rắn và thủy triều nhiệt trong khí quyển có thể cân bằng trong mô hình. Quá trình thật còn bỏ ngỏ.",
+          "sourceReference": "https://perso.imcce.fr/jacques-laskar/en/general-audience/venus-spins-backward/",
+          "requiredVisualKinds": [
+            "sun",
+            "venus",
+            "photon-stream",
+            "tangent-arrow"
+          ]
+        },
+        {
+          "beatId": "beat-5",
+          "shotId": "s05_solar_day",
+          "narration": "Sao Kim tự quay ngược chiều nó đi quanh Mặt Trời. Hai chuyển động cùng đưa ánh sáng trở lại một điểm trên bề mặt sớm hơn.",
+          "scientificClaim": "Sao Kim tự quay ngược chiều chuyển động quỹ đạo. Hai tốc độ góc cộng lại khi tính vòng quét của hướng Mặt Trời qua một vị trí trên bề mặt.",
+          "viewerQuestion": "Vì sao bình minh lặp lại sớm hơn một vòng tự quay?",
+          "visualEvidence": "Quỹ đạo xanh và mũi tên tự quay màu cam chỉ hai chiều trái nhau. Tia sáng chạm dấu trên bề mặt.",
+          "subject": "Hướng tự quay và quỹ đạo ngược nhau",
+          "subjectAction": "Hai mũi tên đối chiều làm nổi hướng chuyển động, tia sáng chạm dấu trên bề mặt.",
+          "hostAction": "TomHưng nhường khung cho dấu bề mặt và hai hướng.",
+          "hostPresence": "offscreen",
+          "cameraIntent": "follow",
+          "compositionFamily": "fullscreen-science-viz",
+          "transitionMotivation": "Chốt bằng ba khoảng thời gian trên cùng thang đo.",
+          "expectedViewerTakeaway": "Tự quay nghịch làm hướng chiếu sáng và dấu trên bề mặt gặp nhau sớm hơn.",
+          "sourceReference": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+          "requiredVisualKinds": [
+            "orbit-ring",
+            "venus",
+            "marble",
+            "tangent-arrow",
+            "photon-stream"
+          ]
+        },
+        {
+          "beatId": "beat-6",
+          "shotId": "s06_payoff",
+          "narration": "Hai bình minh cách nhau chừng một trăm mười bảy ngày Trái Đất. Một năm là hai trăm hai mươi lăm. Một vòng tự quay là hai trăm bốn mươi ba.",
+          "scientificClaim": "Sao Kim mất khoảng 117 ngày Trái Đất giữa hai bình minh, 225 ngày cho một vòng quỹ đạo và 243 ngày cho một vòng tự quay.",
+          "viewerQuestion": "Ba mốc 117, 225 và 243 ngày ứng với điều gì?",
+          "visualEvidence": "Biểu đồ theo cùng thang so sánh trực quan 117, 225 và 243 ngày.",
+          "subject": "Ba khoảng thời gian của Sao Kim",
+          "subjectAction": "Ba thanh số liệu mọc trên cùng thang ngày Trái Đất.",
+          "hostAction": "TomHưng nhún vương miện khi kết luận cạnh biểu đồ.",
+          "hostPresence": "secondary",
+          "cameraIntent": "resolve",
+          "compositionFamily": "side-by-side-comparison",
+          "transitionMotivation": "Kết thúc trên so sánh trả lời câu hỏi mở đầu.",
+          "expectedViewerTakeaway": "Bình minh đến bình minh khoảng 117 ngày, năm 225 ngày, tự quay 243 ngày Trái Đất.",
+          "sourceReference": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+          "requiredVisualKinds": [
+            "diagram-graph",
+            "venus",
+            "tomhung-cosmic-v1"
+          ]
+        }
+      ],
+      "briefId": "cosmic-tai-sao-tren-sao-kim-mot-vong-tu-quay-la",
+      "centralQuestion": "Tại sao trên Sao Kim, một vòng tự quay lại dài hơn một năm?"
+    },
+    "theme": {
+      "backgroundTop": "#050A13",
+      "backgroundBottom": "#12283A",
+      "edgeShadeOpacity": 0.85,
+      "nebulaOpacity": 0.22
+    }
+  }
+}

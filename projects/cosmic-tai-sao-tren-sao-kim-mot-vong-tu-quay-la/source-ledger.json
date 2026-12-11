@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "cosmic-tai-sao-tren-sao-kim-mot-vong-tu-quay-la",
+  "verifiedAt": "2026-12-11",
+  "sources": [
+    {
+      "id": "SRC-NASA-SPACEPLACE",
+      "publisher": "NASA Space Place",
+      "title": "All About Venus",
+      "url": "https://spaceplace.nasa.gov/all-about-venus/en/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Sao Kim ở gần Mặt Trời hơn Trái Đất và đi hết quỹ đạo trong khoảng 225 ngày Trái Đất.",
+        "Sao Kim tự quay chậm, ngược chiều so với phần lớn các hành tinh, và có khoảng 117 ngày Trái Đất giữa hai lần Mặt Trời mọc."
+      ]
+    },
+    {
+      "id": "SRC-NASA-VENUS-DATA",
+      "publisher": "NASA NSSDC",
+      "title": "Venus Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Chu kỳ quỹ đạo 224,701 ngày, chu kỳ tự quay so với sao xa −5832,6 giờ (dấu âm chỉ quay nghịch), ngày Mặt Trời 2802 giờ tức 116,75 ngày Trái Đất."
+      ]
+    },
+    {
+      "id": "SRC-MARGOT-RADAR",
+      "publisher": "NASA Technical Reports Server / Nature Astronomy",
+      "title": "Spin State and Moment of Inertia of Venus",
+      "url": "https://ntrs.nasa.gov/citations/20220003058",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Quan sát radar 2006–2020 đo được chu kỳ tự quay trung bình 243,0226 ± 0,0013 ngày Trái Đất."
+      ]
+    },
+    {
+      "id": "SRC-LASKAR-TIDES",
+      "publisher": "IMCCE, Observatoire de Paris",
+      "title": "The retrograde rotation of Venus",
+      "url": "https://perso.imcce.fr/jacques-laskar/en/general-audience/venus-spins-backward/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Mô hình cho phép cân bằng mô-men thủy triều trên phần rắn và do chênh lệch nung nóng khí quyển.",
+        "Nhiều con đường tiến hóa có thể tạo trạng thái tự quay nghịch như quan sát hiện nay. Chiều tự quay và chiều quỹ đạo đối nhau làm chu kỳ Mặt Trời ngắn hơn."
+      ]
+    }
+  ]
+}

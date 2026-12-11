@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0",
+  "briefId": "cosmic-tai-sao-tren-sao-kim-mot-vong-tu-quay-la",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Một năm Sao Kim đo chuyển động nào?",
+      "expectedAnswer": "Một năm là khoảng 225 ngày Trái Đất để Sao Kim đi một vòng quanh Mặt Trời.",
+      "requiredChannels": [
+        "narration",
+        "visual"
+      ],
+      "evidenceShotId": "s02_orbit",
+      "humanCheckStatus": "pending"
+    },
+    {
+      "id": "q2",
+      "question": "Sao Kim mất bao lâu để lặp lại hướng so với các sao xa?",
+      "expectedAnswer": "Chu kỳ tự quay khoảng 243 ngày Trái Đất, dài hơn năm Sao Kim.",
+      "requiredChannels": [
+        "narration",
+        "visual"
+      ],
+      "evidenceShotId": "s03_spin",
+      "humanCheckStatus": "pending"
+    },
+    {
+      "id": "q3",
+      "question": "Những hiệu ứng nào có thể tạo vòng quay chậm?",
+      "expectedAnswer": "Thủy triều phần rắn và thủy triều nhiệt trong khí quyển có thể cân bằng trong mô hình. Quá trình thật còn bỏ ngỏ.",
+      "requiredChannels": [
+        "narration",
+        "visual"
+      ],
+      "evidenceShotId": "s04_tides",
+      "humanCheckStatus": "pending"
+    },
+    {
+      "id": "q4",
+      "question": "Vì sao bình minh lặp lại sớm hơn một vòng tự quay?",
+      "expectedAnswer": "Tự quay nghịch làm hướng chiếu sáng và dấu trên bề mặt gặp nhau sớm hơn.",
+      "requiredChannels": [
+        "narration",
+        "visual"
+      ],
+      "evidenceShotId": "s05_solar_day",
+      "humanCheckStatus": "pending"
+    },
+    {
+      "id": "q5",
+      "question": "Ba mốc 117, 225 và 243 ngày ứng với điều gì?",
+      "expectedAnswer": "Bình minh đến bình minh khoảng 117 ngày, năm 225 ngày, tự quay 243 ngày Trái Đất.",
+      "requiredChannels": [
+        "narration",
+        "visual"
+      ],
+      "evidenceShotId": "s06_payoff",
+      "humanCheckStatus": "pending"
+    }
+  ]
+}

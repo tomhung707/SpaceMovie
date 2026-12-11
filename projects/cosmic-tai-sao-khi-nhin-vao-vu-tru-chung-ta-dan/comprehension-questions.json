@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "1.0",
+  "briefId": "cosmic-tai-sao-khi-nhin-vao-vu-tru-chung-ta-dan",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Thông tin từ vật đến người quan sát bằng cách nào?",
+      "expectedAnswer": "Ta chỉ nhận hình ảnh sau khi ánh sáng vượt hết quãng đường.",
+      "requiredChannels": [
+        "narration",
+        "visual"
+      ],
+      "evidenceShotId": "s02_photon",
+      "humanCheckStatus": "pending"
+    },
+    {
+      "id": "q2",
+      "question": "Ánh trăng mất bao lâu để tới Trái Đất?",
+      "expectedAnswer": "Ta thấy trạng thái của Mặt Trăng cách đây khoảng 1,3 giây.",
+      "requiredChannels": [
+        "narration",
+        "visual"
+      ],
+      "evidenceShotId": "s03_moon",
+      "humanCheckStatus": "pending"
+    },
+    {
+      "id": "q3",
+      "question": "Nếu bề mặt Mặt Trời lóe sáng, lúc nào ta nhận được tín hiệu?",
+      "expectedAnswer": "Chớp sáng chỉ được quan sát khi tín hiệu tới Trái Đất.",
+      "requiredChannels": [
+        "narration",
+        "visual"
+      ],
+      "evidenceShotId": "s04_sun",
+      "humanCheckStatus": "pending"
+    },
+    {
+      "id": "q4",
+      "question": "Năm ánh sáng đo đại lượng nào?",
+      "expectedAnswer": "Một năm ánh sáng đo độ dài của đường đi.",
+      "requiredChannels": [
+        "narration",
+        "visual"
+      ],
+      "evidenceShotId": "s05_light_year",
+      "humanCheckStatus": "pending"
+    },
+    {
+      "id": "q5",
+      "question": "Ánh sáng Andromeda mà ta nhận được đã đi bao lâu?",
+      "expectedAnswer": "Andromeda ta thấy thuộc về khoảng 2,5 triệu năm trước.",
+      "requiredChannels": [
+        "narration",
+        "visual"
+      ],
+      "evidenceShotId": "s06_andromeda",
+      "humanCheckStatus": "pending"
+    },
+    {
+      "id": "q6",
+      "question": "Vì sao kính thiên văn giúp ta nghiên cứu lịch sử vũ trụ?",
+      "expectedAnswer": "Kính thiên văn thu những tín hiệu đã lên đường từ các thời điểm khác nhau.",
+      "requiredChannels": [
+        "narration",
+        "visual"
+      ],
+      "evidenceShotId": "s07_payoff",
+      "humanCheckStatus": "pending"
+    }
+  ]
+}
