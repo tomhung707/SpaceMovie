@@ -28,11 +28,14 @@
     "Video TomHưng phải có hình ảnh sạch, chuyên nghiệp. Không hiển thị nguồn tham khảo, chú thích kỹ thuật, debug text hoặc cảnh báo tỷ lệ mặc định (như 'Sơ đồ không theo tỉ lệ', 'Không theo tỉ lệ thật', 'Minh họa không theo tỉ lệ') trực tiếp trên video theo mặc định. Khi tỷ lệ có thể gây hiểu lầm, diễn đạt tự nhiên trong lời thoại hoặc thiết kế minh họa phù hợp; nguồn khoa học lưu trong source-ledger.json, brief và mô tả video.",
     "Persistent Review Packaging Rule: Mọi phase tiếp theo xuất riêng (A) Review ZIP Lite (< 5 MB, chỉ gồm báo cáo QA/motion/camera/token/regression, digest, WebP contact sheets và manifest.json — không chứa MP4/WAV/source/cache), (B) các video preview H.264+AAC riêng lẻ (< 10 MB/file nếu đủ nét), và (C) giữ Full Archive trên máy local.",
     "TomHưng Brand Acting Standard: In multi-shot Shorts (>= 4 shots), TomHưng acts across hook, >= 1 interactive explanation/reaction beat, and closing payoff (~40-65% of shots, >= 2 distinct motions) while stepping offscreen when full-canvas scientific diagrams require total clarity.",
-    "Shorts Audio Production Lock v1.0: Locked Shorts voice voice-tomhung (Xuân Vĩnh #14), default preset cinematic-balanced (with cinematic-energetic for high-energy/climax/catastrophe and original-soft for gentle topics), Automatic Sound Direction & Audio QA 2.0 active by default; never auto-publish or bypass human approval before 1080p master.",
+    "Shorts Production Lock v1.1 uses Hook Director, Hook-to-Title, TomHưng Signature Sound and Nebula Reverie by default. Xuân Vĩnh #14 and cinematic-balanced remain the defaults. Each preview carries its own QA evidence and requires human approval before a 1080p master.",
+    "Ưu tiên cảm giác dreamcore, vũ trụ bí ẩn và tò mò. Nhạc Nebula Reverie là bản gốc đã xác minh cho TomHưng. Dùng In this town [ZFwBUTOrJwc] làm tham chiếu riêng tư khi cần. Phối theo thứ tự giọng > SFX > nhạc nền tại điểm nhấn.",
+    "Bàn giao mỗi video trong out/deliveries/<project-id>/ với preview, báo cáo và archive của chính video đó.",
     "Never lock character silhouette or render 1080p master without explicit HUMAN_REVIEW approval.",
     "Always preserve legacy styles (Stickman, Flat Cartoon, Paper Cutout, HD-2D) without regression."
   ],
   "canonicalRefs": [
+    "docs/TOMHUNG_HOOK_VISUAL_BIBLE.md",
     "docs/CHARACTER_BIBLE_TOMHUNG_COSMIC.md",
     "docs/CREATIVE_DIRECTION_BIBLE.md",
     "docs/VISUAL_COMPOSITION_BIBLE.md",

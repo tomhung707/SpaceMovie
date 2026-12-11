@@ -78,6 +78,8 @@ export const ProductionStateSchema = z.object({
     .optional(),
   cacheMetadata: z.record(z.string(), z.unknown()).optional(),
   tokenTelemetry: z.record(z.string(), z.unknown()).optional(),
+  preferredBgmAssetId: z.string().min(1).optional(),
+  productionLockTag: z.string().min(1).optional(),
   approval: ProductionApprovalSchema,
 });
 export type ProductionState = z.infer<typeof ProductionStateSchema>;

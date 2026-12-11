@@ -1,0 +1,10 @@
+{
+  "cosmic-impact": {"camera": "punch", "type": "emphasis-pop", "sound": "tomhung-hook-impact", "impactFrame": 4},
+  "planet-reveal": {"camera": "dolly-out", "type": "scale-emphasis", "sound": "tomhung-hook-lift", "impactFrame": 4},
+  "gravity-shock": {"camera": "punch", "type": "emphasis-pop", "sound": "tomhung-hook-impact", "impactFrame": 5},
+  "scale-shock": {"camera": "dolly-out", "type": "emphasis-pop", "sound": "tomhung-hook-impact", "impactFrame": 4},
+  "sudden-vanish": {"camera": "reveal", "type": "emphasis-pop", "sound": "tomhung-hook-impact", "impactFrame": 7},
+  "scientific-mystery": {"camera": "parallax", "type": "masked-reveal", "sound": "tomhung-hook-mystery", "impactFrame": 4},
+  "catastrophe": {"camera": "punch", "type": "scale-emphasis", "sound": "tomhung-hook-impact", "impactFrame": 5},
+  "time-distortion": {"camera": "parallax", "type": "emphasis-pop", "sound": "tomhung-hook-mystery", "impactFrame": 5}
+}

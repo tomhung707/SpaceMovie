@@ -67,3 +67,24 @@ export function stabilizeCaptions(tokens: readonly RemotionCaption[]) {
     fallbackCount: groups.filter(({ size }) => size > 1).length,
   };
 }
+
+export function buildCinematicCaptionChunks(
+  captions: readonly Pick<RemotionCaption, 'text' | 'startMs' | 'endMs'>[],
+  maxChars: number,
+) {
+  const chunks: { text: string; startMs: number; endMs: number }[] = [];
+  let chunk: (typeof chunks)[number] | undefined;
+  for (const token of captions) {
+    const text = token.text.trim();
+    if (!text) continue;
+    if (!chunk || chunk.text.length + 1 + text.length > maxChars) {
+      chunk = { text, startMs: token.startMs, endMs: token.endMs };
+      chunks.push(chunk);
+    } else {
+      chunk.text += ' ' + text;
+      chunk.endMs = token.endMs;
+    }
+    if (/[.!?;:,]$/.test(text) && chunk.text.length >= 22) chunk = undefined;
+  }
+  return chunks;
+}

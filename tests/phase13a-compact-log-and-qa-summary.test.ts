@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { buildCompactQaSummary, mapAudioQaStatusToVerdict } from '../src/production/pipeline.ts';
+import { buildCinematicCaptionChunks } from '../src/audio/subtitles/stabilize.ts';
 
 test('render-compact-log caps noisy Remotion stdout while writing 100% raw output to disk', () => {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'compact-log-test-'));
@@ -90,6 +91,11 @@ test('mapAudioQaStatusToVerdict and buildCompactQaSummary surface warnings hones
       minimumHeadroomDb: 20.995,
     },
     renderedMotionStatus: 'PASS',
+    renderedVisualStatus: 'FAIL',
+    unifiedQa: {
+      overallStatus: 'FAIL', automatedStatus: 'FAIL',
+      failedHardGates: ['L2-rendered-visual'], notRunGates: ['L10-regression'],
+    },
     renderedMotionIssuesCount: 0,
     creativeQaStatus: 'PASS',
     creativeQaIssuesCount: 0,
@@ -100,9 +106,25 @@ test('mapAudioQaStatusToVerdict and buildCompactQaSummary surface warnings hones
   });
 
   assert.equal(summary.spaceQaStatus, 'PASS_WITH_WARNINGS');
+  assert.equal(summary.overallQaStatus, 'FAIL');
+  assert.equal(summary.renderedVisualQaStatus, 'FAIL');
+  assert.deepEqual(summary.failedHardGates, ['L2-rendered-visual']);
   assert.equal(summary.spaceQaWarnings.length, 1);
   assert.equal(summary.spaceQaWarnings[0].id, 'pacing-and-dead-air');
   assert.equal(summary.audioQaVerdict, 'AUDIO_QA_INCOMPLETE');
   assert.equal(summary.audioLoudnessLufs, -14.21);
   assert.equal(summary.audioHeadroomDb, 20.995);
+});
+
+test('portrait phrase captions split a long opening page at measured boundaries', () => {
+  const tokens = [
+    { text: ' Mặt Trời', startMs: 60, endMs: 280 },
+    { text: ' chiếm', startMs: 280, endMs: 480 },
+    { text: ' hơn chín mươi', startMs: 480, endMs: 740 },
+    { text: ' chín phần trăm', startMs: 740, endMs: 1_110 },
+  ];
+  assert.deepEqual(buildCinematicCaptionChunks(tokens, 34), [
+    { text: 'Mặt Trời chiếm hơn chín mươi', startMs: 60, endMs: 740 },
+    { text: 'chín phần trăm', startMs: 740, endMs: 1_110 },
+  ]);
 });

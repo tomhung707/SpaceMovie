@@ -239,6 +239,11 @@ test('05. preflightProject & CLI --preflight / --master-preflight catch errors f
   fs.copyFileSync(path.join(root, 'assets/visual.registry.json'), path.join(tmp, 'assets/visual.registry.json'));
   fs.copyFileSync(path.join(root, 'assets/audio.registry.json'), path.join(tmp, 'assets/audio.registry.json'));
 
+  const draftPreflight = preflightProject({ root: tmp, projectDir: 'proj', forMaster: false });
+  assert.equal(draftPreflight.ok, false);
+  assert.ok(draftPreflight.errors.some((e) => e.includes('HOOK_UNREVIEWED_PLAN')));
+  // Existing projects without the new plan retain the previous preflight path.
+  fs.unlinkSync(path.join(tmp, 'proj', 'hook-plan.json'));
   const okPre = preflightProject({ root: tmp, projectDir: 'proj', forMaster: false });
   assert.equal(okPre.ok, true, JSON.stringify(okPre.errors));
 

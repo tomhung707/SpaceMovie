@@ -144,7 +144,8 @@ export function KineticText({ cue, frame, fps, scene, id, color, accent, fontFam
   const active = easeOutCubic(t);
   const editorial = cue.layoutPreset === 'editorial-metric';
   const rolling = cue.layoutPreset === 'rolling-counter' && !!cue.metric;
-  const singleLineMetric = editorial || rolling || cue.animation === 'metric-counter' || cue.animation === 'number-count-up'
+  const hookTitle = cue.layoutPreset === 'hero-question' && cue.id.startsWith('hook-title-');
+  const singleLineMetric = hookTitle || editorial || rolling || cue.animation === 'metric-counter' || cue.animation === 'number-count-up'
     || cue.animation === 'data-reveal' && !!cue.metric;
   const unit = cue.unitText ?? ((editorial || rolling) ? cue.metric?.unit : undefined);
   const metric = cue.metric && (unit !== undefined ? { ...cue.metric, unit: undefined } : cue.metric);
@@ -198,7 +199,7 @@ export function KineticText({ cue, frame, fps, scene, id, color, accent, fontFam
   const pop = cue.animation === 'emphasis-pop' ? .92 + .08 * easingProgress(t, 'back-out', undefined, 1.2)
     : cue.animation === 'scale-emphasis' ? .73 + .27 * easingProgress(t, 'back-out', undefined, 1.1)
       : cue.animation === 'characterless-kinetic-title' ? .88 + .12 * active : 1;
-  const revealOpacity = clamp((t + (isolated ? 0 : .03)) * 3);
+  const revealOpacity = hookTitle && cue.startFrame === 0 ? 1 : clamp((t + (isolated ? 0 : .03)) * 3);
   let baseline = y;
   return <g opacity={fade}>
     {cue.leaderLine?.enabled && leaderTarget && <LeaderLine
@@ -223,7 +224,7 @@ export function KineticText({ cue, frame, fps, scene, id, color, accent, fontFam
         const rowDelay = Math.min(duration * .58, index * (cue.staggerFrames ?? (editorial ? 4 : 3.5)));
         const stagger = easeOutCubic(segmentProgress(age, rowDelay, Math.min(duration, rowDelay + revealFrames)));
         const staggered = cue.staggerFrames !== undefined || editorial || cue.animation === 'line-stagger' || cue.animation === 'data-reveal';
-        const rise = editorial ? lineSize * .42 * (1 - stagger)
+        const rise = hookTitle && cue.startFrame === 0 ? 0 : editorial ? lineSize * .42 * (1 - stagger)
           : cue.animation === 'masked-rise' || cue.animation === 'characterless-kinetic-title' ? lineSize * .92 * (1 - active)
           : cue.animation === 'line-stagger' || cue.animation === 'data-reveal' ? lineSize * .58 * (1 - stagger) : 0;
         const wipe = ['clip-wipe', 'masked-reveal', 'highlight-wipe', 'data-reveal'].includes(cue.animation);

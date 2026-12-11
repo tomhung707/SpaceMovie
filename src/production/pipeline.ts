@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process';
+import { randomUUID } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { performance } from 'node:perf_hooks';
@@ -18,6 +19,7 @@ import { compileTimeline } from '../compiler/timeline-compiler.ts';
 import { checkTopicDuplication, loadStudioMemory } from '../memory/studio-memory.ts';
 import { runUnifiedTenLevelQa, type ComprehensionQuestion } from '../qa/advanced-qa.ts';
 import { runCreativeQa } from '../qa/creative-qa.ts';
+import { readProductionQaEvidence } from '../qa/production-evidence.ts';
 import { runRenderedMotionQa } from '../qa/rendered-motion-qa.ts';
 import { checkVietnameseReadability } from '../qa/vietnamese-readcheck.ts';
 import {
@@ -38,13 +40,25 @@ import {
   type ProductionState,
 } from './checkpoint.ts';
 import { buildVideoContactSheet } from './contact-sheet.ts';
+import { applyHookPlan, createDraftHookPlan, evaluateHookPlan, finishDraftHook, hookPlanFile, hookPlanHash, normalizeHook,
+  prepareProjectHook, readHookPlan } from './hook-director.ts';
 import { generatePublishPackage } from './publish-package.ts';
+import { assertReleaseMusic, musicMixIsCurrent, musicReleaseReadiness, recordMusicMix, recordMusicPreview,
+  TOMHUNG_RELEASE_BGM } from './music-license.ts';
+import { assertCurrentPreviewQa, previewQaEvidenceFile, writePreviewQaEvidence } from './preview-evidence.ts';
 
 const DEFAULT_CHROME = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
+const TOMHUNG_PRODUCTION_LOCK = 'tomhung-production-v1.1';
 
 export type AudioQaVerdict = 'AUDIO_QA_PASS' | 'AUDIO_QA_INCOMPLETE' | 'AUDIO_QA_FAIL' | 'NOT_RUN';
 
 export interface CompactQaSummary {
+  automatedQaStatus: UnifiedQaStatus;
+  overallQaStatus: UnifiedQaStatus;
+  renderedVisualQaStatus: UnifiedQaStatus;
+  hookQaStatus: UnifiedQaStatus;
+  failedHardGates: string[];
+  notRunGates: string[];
   spaceQaStatus: 'PASS' | 'PASS_WITH_WARNINGS' | 'FAIL';
   spaceQaWarnings: Array<{ id: string; status: string; details: string[] }>;
   audioQaVerdict: AudioQaVerdict;
@@ -76,6 +90,10 @@ export function mapAudioQaStatusToVerdict(rawStatus?: string | null): AudioQaVer
 
 export function buildCompactQaSummary(input: {
   spaceQa: ReturnType<typeof runSpaceExplainerQa>;
+  unifiedQa?: Pick<Awaited<ReturnType<typeof runUnifiedTenLevelQa>>,
+    'automatedStatus' | 'overallStatus' | 'failedHardGates' | 'notRunGates'>;
+  renderedVisualStatus?: UnifiedQaStatus;
+  hookQaStatus?: UnifiedQaStatus;
   audioQa?: { status?: string; details?: string[]; loudness?: { integratedLufs?: number | null }; minimumHeadroomDb?: number | null } | null;
   audioQaV2?: {
     preset?: AudioMixPreset;
@@ -96,6 +114,12 @@ export function buildCompactQaSummary(input: {
     .filter((c) => c.status === 'warn' || c.status === 'fail')
     .map((c) => ({ id: c.id, status: c.status, details: c.details }));
   return {
+    automatedQaStatus: input.unifiedQa?.automatedStatus ?? input.spaceQa.overallStatus,
+    overallQaStatus: input.unifiedQa?.overallStatus ?? input.spaceQa.overallStatus,
+    renderedVisualQaStatus: input.renderedVisualStatus ?? 'NOT_RUN',
+    hookQaStatus: input.hookQaStatus ?? 'NOT_RUN',
+    failedHardGates: input.unifiedQa?.failedHardGates ?? [],
+    notRunGates: input.unifiedQa?.notRunGates ?? [],
     spaceQaStatus: input.spaceQa.overallStatus,
     spaceQaWarnings,
     audioQaVerdict: mapAudioQaStatusToVerdict(input.audioQa?.status ?? null),
@@ -126,6 +150,7 @@ export interface ProductionStageOptions {
   allowFailQa?: boolean;
   concurrency?: number;
   previewScale?: number;
+  visualQaStepFrames?: number;
   runtimeVersion?: string;
   mode?: ProductionMode;
   previewOnly?: boolean;
@@ -151,6 +176,28 @@ export function stageEpisodePublicDir(root: string, briefId: string, outDir: str
     throw new Error(`Failed staging master audio to: ${destMaster}`);
   }
   return stagedDir;
+}
+
+function episodeMasterWav(root: string, briefId: string) {
+  return path.join(root, 'public/audio', briefId, 'master.wav');
+}
+
+export function resolveDeliveryDir(root: string, projectId: string) {
+  return path.join(root, 'out', 'deliveries', projectId);
+}
+
+function copyDelivery(source: string, target: string) {
+  const content = hashFileIfExists(source);
+  if (!content) throw new Error(`Missing delivery artifact: ${source}`);
+  if (content === hashFileIfExists(target)) return;
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  const staging = `${target}.${randomUUID()}.tmp`;
+  try {
+    fs.copyFileSync(source, staging);
+    fs.renameSync(staging, target);
+  } finally {
+    fs.rmSync(staging, { force: true });
+  }
 }
 
 export function verifyEncodedVideo(
@@ -249,12 +296,29 @@ export function preflightProject(options: ProductionStageOptions & { forMaster?:
 
   if (errors.length === 0) {
     try {
-      const brief = BriefSchema.parse(readJson(path.join(projectDir, 'brief.json')));
+      let brief = BriefSchema.parse(readJson(path.join(projectDir, 'brief.json')));
       projectId = brief.id;
       const sourceLedger = SourceLedgerSchema.parse(readJson(path.join(projectDir, 'source-ledger.json')));
       const claimLedger = ClaimLedgerSchema.parse(readJson(path.join(projectDir, 'claim-ledger.json')));
       if (sourceLedger.sources.length === 0) errors.push('source-ledger.json has 0 sources.');
       if (claimLedger.claims.length === 0) errors.push('claim-ledger.json has 0 claims.');
+      const hook = readHookPlan(projectDir);
+      if (hook) {
+        const resolved = options.forMaster ? hook : finishDraftHook(hook, brief);
+        brief = options.forMaster ? brief : applyHookPlan(brief, resolved);
+        errors.push(...evaluateHookPlan({ plan: resolved, brief,
+          payoffClaimIds: claimLedger.claims.filter((claim) => claim.shotIds.includes(resolved.payoffShotId)).map((claim) => claim.id),
+        }).issues.map(({ code, detail }) => `[${code}] ${detail}`));
+        if (!options.forMaster && loadOrCreateProductionState(projectDir, brief.id).productionLockTag === TOMHUNG_PRODUCTION_LOCK &&
+            !normalizeHook(resolved.spokenText).startsWith(normalizeHook(resolved.centralQuestion))) {
+          warnings.push('[HOOK_SPOKEN_OPENING] Prefer the central question as the first spoken sentence.');
+        }
+        if (options.forMaster) {
+          const qaOut = resolveOutDir(root, brief.id, options.outDir);
+          try { assertHookReviewPassed(projectDir, qaOut, path.join(qaOut, resolvePreviewNames(brief.id).video)); }
+          catch (err) { errors.push(err instanceof Error ? err.message : String(err)); }
+        }
+      }
 
       const { visualRegistry, audioRegistry } = loadRegistries(root);
       const assetRes = resolveProjectAssets(brief, visualRegistry, audioRegistry);
@@ -302,12 +366,19 @@ export function preflightProject(options: ProductionStageOptions & { forMaster?:
       previewPath = path.join(outDir, resolvePreviewNames(brief.id).video);
 
       if (options.forMaster) {
+        if (brief.style === 'cosmic-motion-v1') {
+          const music = musicReleaseReadiness(root, outDir, episodeMasterWav(root, brief.id), previewPath, audioRegistry);
+          errors.push(...music.errors);
+        }
         const state = loadOrCreateProductionState(projectDir, brief.id);
         const currentPreviewHash = hashFileIfExists(previewPath);
         const currentBriefHash = hashFileIfExists(path.join(projectDir, 'brief.json'));
         const currentRuntimeVersion = options.runtimeVersion ?? MOTION_RUNTIME_VERSION;
         try {
           assertMasterRenderAllowed(state, currentPreviewHash, currentBriefHash, currentRuntimeVersion);
+          if (brief.style === 'cosmic-motion-v1') {
+            assertCurrentPreviewQa(projectDir, outDir, previewPath, episodeMasterWav(root, brief.id), Boolean(hook));
+          }
         } catch (err) {
           errors.push(err instanceof Error ? err.message : String(err));
         }
@@ -418,6 +489,8 @@ export function initProject(options: {
     }
   };
 
+  ensureFile(hookPlanFile, JSON.stringify(createDraftHookPlan(options.topic, title), null, 2) + '\n');
+
   ensureFile(
     'script.md',
     `# ${title}\n\n- **Project:** \`${projectId}\`\n- **Format:** YouTube Shorts \`1080×1920\`, \`30 FPS\`\n- **Câu hỏi trung tâm:** *${options.topic}*\n\n> Offline brief mode: populate \`brief.json\`, \`source-ledger.json\`, and \`claim-ledger.json\`, then run \`npm.cmd run produce -- run ${toRel(root, projectDir)}\`.\n`,
@@ -520,7 +593,7 @@ export function initProject(options: {
         dialogueText: `${title}`,
         events: [],
         editing: { trimVoSilence: true, leadInMs: 80, tailOutMs: 140, cameraMotif: 'establish' },
-        audioCues: { ambience: 'deep-space-bed', scoreMood: 'cosmic-curiosity-bed', cinematicSfx: [{ id: 'cosmic-whoosh', frame: 2, volume: 0.54 }] },
+        audioCues: { ambience: 'deep-space-bed', scoreMood: TOMHUNG_RELEASE_BGM, cinematicSfx: [{ id: 'cosmic-whoosh', frame: 2, volume: 0.54 }] },
         cosmicScene: {
           template: 'starfield-hook',
           layout: 'full-bleed-hero',
@@ -545,7 +618,7 @@ export function initProject(options: {
         dialogueText: 'Cơ chế vật lý quyết định hiện tượng này.',
         events: [],
         editing: { trimVoSilence: true, leadInMs: 80, tailOutMs: 140 },
-        audioCues: { ambience: 'deep-space-bed', scoreMood: 'cosmic-curiosity-bed', cinematicSfx: [{ id: 'cosmic-pop', frame: 6, volume: 0.54 }] },
+        audioCues: { ambience: 'deep-space-bed', scoreMood: TOMHUNG_RELEASE_BGM, cinematicSfx: [{ id: 'cosmic-pop', frame: 6, volume: 0.54 }] },
         cosmicScene: {
           template: 'gravity-well',
           layout: 'immersive-diagram',
@@ -569,7 +642,7 @@ export function initProject(options: {
         dialogueText: 'Tóm lại, nguyên lý tự nhiên lý giải trọn vẹn câu hỏi ban đầu.',
         events: [],
         editing: { trimVoSilence: true, leadInMs: 100, tailOutMs: 220 },
-        audioCues: { ambience: 'deep-space-bed', scoreMood: 'cosmic-curiosity-bed', cinematicSfx: [{ id: 'cosmic-scale-ping', frame: 6, volume: 0.56 }] },
+        audioCues: { ambience: 'deep-space-bed', scoreMood: TOMHUNG_RELEASE_BGM, cinematicSfx: [{ id: 'cosmic-scale-ping', frame: 6, volume: 0.56 }] },
         cosmicScene: {
           template: 'timeline-sweep',
           layout: 'cinematic-data',
@@ -614,6 +687,7 @@ export function initProject(options: {
     'publish-package',
   ];
   state.runtimeLock = { version: MOTION_RUNTIME_VERSION };
+  state.productionLockTag ??= TOMHUNG_PRODUCTION_LOCK;
   saveProductionState(projectDir, state);
   createdFiles.push(toRel(root, path.join(projectDir, 'production-state.json')));
   return { projectDir, createdFiles, projectId, mode, duplicationWarning };
@@ -773,6 +847,7 @@ export async function synthesizeProjectSpeech(options: ProductionStageOptions) {
 export function compileAndMixProject(options: ProductionStageOptions) {
   const root = options.root ?? process.cwd();
   const projectDir = path.resolve(root, options.projectDir);
+  prepareProjectHook(projectDir);
   const brief = BriefSchema.parse(readJson(path.join(projectDir, 'brief.json')));
   const outDir = resolveOutDir(root, brief.id, options.outDir);
   const voManifestPath = path.join(projectDir, 'vo.manifest.json');
@@ -780,7 +855,7 @@ export function compileAndMixProject(options: ProductionStageOptions) {
   const { visualRegistry, audioRegistry } = loadRegistries(root);
   const state = loadOrCreateProductionState(projectDir, brief.id);
 
-  const audioMasterWav = path.join(root, 'public/audio', brief.id, 'master.wav');
+  const audioMasterWav = episodeMasterWav(root, brief.id);
   const audioMasterM4a = path.join(outDir, 'master-audio.m4a');
   const storyboardPath = path.join(projectDir, 'storyboard.json');
   const timelinePath = path.join(projectDir, 'timeline.json');
@@ -800,7 +875,12 @@ export function compileAndMixProject(options: ProductionStageOptions) {
           ? options.audioPreset !== 'original-soft'
           : (brief.rhythmicAudio?.autoSoundDirection ?? effectivePreset !== 'original-soft')))
     : false;
-  const preferredBgmAssetId = options.preferredBgmAssetId;
+  const preferredBgmAssetId = options.preferredBgmAssetId ?? state.preferredBgmAssetId ??
+    (state.productionLockTag === TOMHUNG_PRODUCTION_LOCK ? TOMHUNG_RELEASE_BGM : undefined);
+  if (preferredBgmAssetId && !audioRegistry.bgm.some(({ id }) => id === preferredBgmAssetId)) {
+    throw new Error(`Unknown background music: ${preferredBgmAssetId}`);
+  }
+  state.preferredBgmAssetId = preferredBgmAssetId;
 
   const inputHash = stableHash({
     brief,
@@ -814,7 +894,8 @@ export function compileAndMixProject(options: ProductionStageOptions) {
   if (
     !options.force &&
     canSkipStage(state, 'compile', inputHash, root) &&
-    canSkipStage(state, 'mix', inputHash, root)
+    canSkipStage(state, 'mix', inputHash, root) &&
+    (!isCosmic || musicMixIsCurrent(root, outDir, audioMasterWav, audioRegistry))
   ) {
     return {
       storyboard: readJson(storyboardPath),
@@ -839,6 +920,9 @@ export function compileAndMixProject(options: ProductionStageOptions) {
     visualRegistry,
     audioRegistry,
   });
+  if (preferredBgmAssetId && !effectiveAutoSoundDir) {
+    timeline.scoreSpans = timeline.scoreSpans?.map((span) => ({ ...span, assetId: preferredBgmAssetId }));
+  }
 
   let useAudioQaV2 = false;
   if (effectivePreset) {
@@ -928,6 +1012,7 @@ export function compileAndMixProject(options: ProductionStageOptions) {
     mixArgs.push('--sfx-timeline', sfxTimelinePath, '--audio-qa-v2', audioQaV2Path);
   }
   const mixRaw = execFileSync(process.execPath, mixArgs, { encoding: 'utf8', windowsHide: true });
+  if (isCosmic) recordMusicMix(root, outDir, audioMasterWav, audioRegistry);
   const mixWallMs = Math.round(performance.now() - tMix0);
   writeFileAtomic(mixReportPath, mixRaw);
   writeFileAtomic(
@@ -1039,8 +1124,11 @@ export function renderProjectPreview(options: ProductionStageOptions) {
 
   let previewWallMs = 0;
   let previewCache: 'hit' | 'miss' = 'hit';
-
-  if (options.force || !canSkipStage(state, 'preview', inputHash, root)) {
+  const registry = brief.style === 'cosmic-motion-v1' ? loadRegistries(root).audioRegistry : undefined;
+  const masterWav = episodeMasterWav(root, brief.id);
+  const staleMusicPreview = registry && musicMixIsCurrent(root, outDir, masterWav, registry) &&
+    !musicReleaseReadiness(root, outDir, masterWav, previewPath, registry).mixedPreviewVerified;
+  if (options.force || staleMusicPreview || !canSkipStage(state, 'preview', inputHash, root)) {
     state.status = 'rendering';
     saveProductionState(projectDir, state);
 
@@ -1076,6 +1164,14 @@ export function renderProjectPreview(options: ProductionStageOptions) {
     );
     previewWallMs = Math.round(performance.now() - t0);
     previewCache = 'miss';
+    if (registry &&
+        stableHash((readJson(propsPath) as { timeline: unknown }).timeline) === stableHash(readJson(path.join(outDir, 'timeline.json')))) {
+      recordMusicPreview(root, outDir, masterWav, previewPath, registry);
+    }
+    if (state.approval.status === 'approved' && state.approval.previewHash !== hashFileIfExists(previewPath)) {
+      state.approval = { status: 'pending', approvedBy: null, approvedAt: null, previewHash: null,
+        notes: 'Preview changed and requires a new human review.' };
+    }
     recordStageCompletion(state, 'preview', {
       inputHash,
       wallMs: previewWallMs,
@@ -1134,6 +1230,11 @@ export function buildProjectPublishPackage(options: ProductionStageOptions) {
     briefHash: hashFileIfExists(path.join(projectDir, 'brief.json')),
     sourceHash: hashFileIfExists(path.join(projectDir, 'source-ledger.json')),
     srtHash: hashFileIfExists(path.join(outDir, 'subtitles.srt')),
+    previewHash: hashFileIfExists(path.join(outDir, resolvePreviewNames(brief.id).video)),
+    timelineHash: hashFileIfExists(path.join(projectDir, 'timeline.json')),
+    musicCatalogHash: stableHash(audioRegistry.bgm),
+    layoutVersion: 3,
+    hookPlanHash: hashFileIfExists(path.join(projectDir, hookPlanFile)),
     approval: state.approval,
   });
 
@@ -1178,6 +1279,7 @@ export async function runFullProduction(options: ProductionStageOptions) {
   const projectDir = path.resolve(root, options.projectDir);
   const mode: ProductionMode = options.mode ?? 'quality';
   const tAll0 = performance.now();
+  const hookPlan = prepareProjectHook(projectDir);
 
   const pre = preflightProject({ ...options, forMaster: false });
   if (!pre.ok) {
@@ -1201,10 +1303,21 @@ export async function runFullProduction(options: ProductionStageOptions) {
   const publishWallMs = Math.round(performance.now() - tPub0);
 
   const outDir = resolveOutDir(root, valRes.brief.id, options.outDir);
+  const deliveryDir = resolveDeliveryDir(root, valRes.brief.id);
+  const releaseMusic = valRes.brief.style === 'cosmic-motion-v1' ?
+    musicReleaseReadiness(root, outDir, episodeMasterWav(root, valRes.brief.id), prevRes.previewPath, valRes.audioRegistry) : undefined;
   const voManifest = VoManifestSchema.parse(readJson(path.join(projectDir, 'vo.manifest.json')));
   const timeline = readJson(path.join(projectDir, 'timeline.json')) as ReturnType<typeof compileTimeline>;
+  const audioQaV2Path = path.join(outDir, 'audio-qa-v2-report.json');
+  const audioQaV2Data = fs.existsSync(audioQaV2Path)
+    ? (readJson(audioQaV2Path) as NonNullable<Parameters<typeof buildCompactQaSummary>[0]['audioQaV2']> &
+      { issues?: { code: string; detail?: string; message?: string }[] })
+    : null;
 
   let audioQaData: { status?: string; details?: string[]; loudness?: { integratedLufs?: number | null }; minimumHeadroomDb?: number | null } | null = null;
+  let unifiedQa: Awaited<ReturnType<typeof runUnifiedTenLevelQa>> | undefined;
+  let renderedVisualStatus: UnifiedQaStatus = 'NOT_RUN';
+  let hookQaStatus: UnifiedQaStatus = 'NOT_RUN';
   let renderedMotionStatusSummary: UnifiedQaStatus = 'NOT_RUN';
   let renderedMotionIssuesCount = 0;
   let creativeQaStatusSummary: 'PASS' | 'PASS_WITH_WARNINGS' | 'FAIL' | 'NOT_RUN' = 'NOT_RUN';
@@ -1217,7 +1330,7 @@ export async function runFullProduction(options: ProductionStageOptions) {
     let renderedEvidence = null;
     if (mode === 'fast') {
       renderedVisualQa = {
-        status: 'PASS_WITH_WARNINGS',
+        status: 'NOT_RUN',
         details: ['Fast preview mode skipped headless Chrome multi-viewport inspection.'],
       };
     } else {
@@ -1228,7 +1341,7 @@ export async function runFullProduction(options: ProductionStageOptions) {
             path.join(root, 'scripts/qa/run-advanced-visual-qa.mjs'),
             timelinePath,
             advChromeOut,
-            '--step-frames=3',
+            `--step-frames=${options.visualQaStepFrames ?? 3}`,
             '--no-fail-exit',
           ],
           { encoding: 'utf8', windowsHide: true },
@@ -1249,6 +1362,29 @@ export async function runFullProduction(options: ProductionStageOptions) {
           details: [err instanceof Error ? err.message : String(err)],
         };
       }
+    }
+    renderedVisualStatus = renderedVisualQa.status;
+    let hookQa: { status: UnifiedQaStatus; details: string[] } | undefined;
+    if (hookPlan) {
+      const chrome = mode !== 'fast' && fs.existsSync(advChromeOut) ? readJson(advChromeOut) as {
+        viewports: Record<string, { hookEvidence?: { issues: string[]; firstFullTitleFrame: number | null; samples: number } }>;
+      } : undefined;
+      const viewports = ['preview540', 'preview720'].map((id) => chrome?.viewports[id]?.hookEvidence);
+      const composed = evaluateHookPlan({ plan: hookPlan, brief: valRes.brief, timeline,
+        payoffClaimIds: valRes.claimLedger.claims.filter((claim) => claim.shotIds.includes(hookPlan.payoffShotId)).map((claim) => claim.id),
+        renderedIssues: viewports.flatMap((viewport) => viewport?.issues ?? []),
+      });
+      hookQaStatus = composed.status === 'FAIL' ? 'FAIL' : renderedVisualStatus === 'FAIL' ? 'FAIL'
+        : viewports.every((viewport) => viewport && viewport.samples > 0) ? 'PASS' : 'NOT_RUN';
+      hookQa = { status: hookQaStatus, details: composed.issues.map(({ code, detail }) => `[${code}] ${detail}`) };
+      if (!hookQa.details.length) hookQa.details.push(hookQaStatus === 'PASS'
+        ? 'Both mobile viewports verified and aligned opening cues match the Hook Plan.'
+        : 'Rendered hook verification unavailable or failed.');
+      writeFileAtomic(path.join(outDir, 'hook-qa-report.json'), JSON.stringify({
+        ...composed, status: hookQaStatus, viewports,
+        briefSha256: hashFileIfExists(path.join(projectDir, 'brief.json')), timelineSha256: hashFileIfExists(timelinePath),
+        previewSha256: hashFileIfExists(prevRes.previewPath),
+      }, null, 2) + '\n');
     }
 
     const questionsPath = path.join(projectDir, 'comprehension-questions.json');
@@ -1290,31 +1426,6 @@ export async function runFullProduction(options: ProductionStageOptions) {
       }
     }
 
-    const unifiedQa = await runUnifiedTenLevelQa({
-      brief: valRes.brief,
-      storyboard: buildStoryboard(valRes.brief, voManifest),
-      timeline,
-      visualRegistry: valRes.visualRegistry,
-      audioRegistry: valRes.audioRegistry,
-      sourceLedger: valRes.sourceLedger,
-      claimLedger: valRes.claimLedger,
-      voManifest,
-      renderedVisualQa,
-      renderedMotionQa,
-      renderedEvidence,
-      audioMasterPath: path.join(root, 'public/audio', valRes.brief.id, 'master.wav'),
-      audioStemsDir: path.join(outDir, 'stems'),
-      repeatMixPath: path.join(outDir, 'master-repeat.wav'),
-      comprehensionQuestions,
-      requireHumanApproval: true,
-    });
-    writeFileAtomic(path.join(outDir, 'unified-qa-report.json'), `${JSON.stringify(unifiedQa, null, 2)}\n`);
-    writeFileAtomic(
-      path.join(outDir, 'semantic-visual-qa.json'),
-      `${JSON.stringify(unifiedQa.semanticVisual, null, 2)}\n`,
-    );
-    writeFileAtomic(path.join(outDir, 'audio-qa-report.json'), `${JSON.stringify(unifiedQa.level6, null, 2)}\n`);
-    audioQaData = unifiedQa.level6;
     const creativeQa = runCreativeQa({
       brief: valRes.brief,
       timeline,
@@ -1324,8 +1435,47 @@ export async function runFullProduction(options: ProductionStageOptions) {
     creativeQaStatusSummary = creativeQa.status;
     creativeQaIssuesCount = creativeQa.issues.length;
     writeFileAtomic(path.join(outDir, 'creative-qa-report.json'), `${JSON.stringify(creativeQa, null, 2)}\n`);
+    unifiedQa = await runUnifiedTenLevelQa({
+      brief: valRes.brief,
+      storyboard: buildStoryboard(valRes.brief, voManifest),
+      timeline,
+      visualRegistry: valRes.visualRegistry,
+      audioRegistry: valRes.audioRegistry,
+      sourceLedger: valRes.sourceLedger,
+      claimLedger: valRes.claimLedger,
+      voManifest,
+      renderedVisualQa,
+      hookQa,
+      renderedMotionQa: renderedMotionQa ?? { status: 'NOT_RUN', details: ['Rendered motion QA was not executed.'] },
+      renderedEvidence,
+      audioMixQa: {
+        status: releaseMusic?.mixedPreviewVerified === false ? 'FAIL' : audioQaV2Data?.mixQualityStatus ?? 'NOT_RUN',
+        details: releaseMusic?.mixedPreviewVerified === false ? ['The preview could not be bound to the audio mix used by QA.']
+          : audioQaV2Data?.issues?.map((i) => `${i.code}: ${i.detail ?? i.message ?? ''}`) ??
+          (audioQaV2Data ? ['Audio QA 2.0 report included.'] : ['Audio QA 2.0 report unavailable.']),
+      },
+      creativeChecks: {
+        status: creativeQa.status,
+        details: creativeQa.issues.map((i) => `[${i.id}] ${i.message}`),
+      },
+      ...readProductionQaEvidence(root),
+      audioMasterPath: path.join(root, 'public/audio', valRes.brief.id, 'master.wav'),
+      audioStemsDir: path.join(outDir, 'stems'),
+      repeatMixPath: path.join(outDir, 'master-repeat.wav'),
+      comprehensionQuestions,
+      requireHumanApproval: true,
+    });
+    writeFileAtomic(path.join(outDir, 'unified-qa-report.json'), `${JSON.stringify({ ...unifiedQa, releaseMusic }, null, 2)}\n`);
+    writeFileAtomic(
+      path.join(outDir, 'semantic-visual-qa.json'),
+      `${JSON.stringify(unifiedQa.semanticVisual, null, 2)}\n`,
+    );
+    writeFileAtomic(path.join(outDir, 'audio-qa-report.json'), `${JSON.stringify(unifiedQa.level6, null, 2)}\n`);
+    writePreviewQaEvidence(projectDir, outDir, prevRes.previewPath, episodeMasterWav(root, valRes.brief.id), Boolean(hookPlan));
+    audioQaData = unifiedQa.level6;
   }
-  const qaWallMs = Math.round(performance.now() - tQa0 - prevRes.previewWallMs - publishWallMs);
+  const qaWallMs = Math.round(performance.now() - tQa0 -
+    (prevRes.cacheStatus === 'miss' ? prevRes.previewWallMs : 0) - publishWallMs);
 
   const state = loadOrCreateProductionState(projectDir, valRes.brief.id);
   state.mode = mode;
@@ -1354,18 +1504,35 @@ export async function runFullProduction(options: ProductionStageOptions) {
     previewRender540x960Sec: previewSec,
     previewBytes: prevRes.previewBytes,
     totalWallMs: Math.round(performance.now() - tAll0),
-    qaStatus: qaRes.qa.overallStatus,
+    qaStatus: unifiedQa?.automatedStatus ?? qaRes.qa.overallStatus,
+    overallQaStatus: unifiedQa?.overallStatus ?? qaRes.qa.overallStatus,
+    spaceQaStatus: qaRes.qa.overallStatus,
+    renderedVisualQaStatus: renderedVisualStatus,
+    hookQaStatus,
+    musicLicenseStatus: releaseMusic?.status ?? 'NOT_RUN',
+    renderedMotionQaStatus: renderedMotionStatusSummary,
+    audioQaVerdict: mapAudioQaStatusToVerdict(audioQaData?.status),
+    failedHardGates: unifiedQa?.failedHardGates ?? [],
+    notRunGates: unifiedQa?.notRunGates ?? [],
     claimCoveragePct: qaRes.qa.claimCoveragePct,
     humanApprovalStatus: state.approval.status,
     shotTimingsSec: qaRes.qa.pacingReport.beats,
   };
   writeFileAtomic(path.join(projectDir, 'benchmark.json'), `${JSON.stringify(benchmark, null, 2)}\n`);
+  const releaseReadinessPath = path.join(outDir, 'release-readiness.json');
+  if (releaseMusic) {
+    writeFileAtomic(releaseReadinessPath, JSON.stringify({
+      musicLicenseGate: releaseMusic, previewQa: benchmark.qaStatus, humanApproval: state.approval.status,
+      masterStatus: state.status === 'master-rendered' ? 'MASTER_RENDERED' : 'NOT_RUN',
+      audioQaVerdict: benchmark.audioQaVerdict, autoPublishAllowed: false,
+    }, null, 2) + '\n');
+  }
 
   const bundle = options.bundle
     ? packageProjectBundle({
         root,
         projectDir: options.projectDir,
-        zipPath: `out/review-bundles/${valRes.brief.id}-review-lite.zip`,
+        zipPath: path.join(deliveryDir, 'review-lite.zip'),
         phase: 'standalone-production-lite',
         outDir: options.outDir,
         lite: true,
@@ -1375,20 +1542,18 @@ export async function runFullProduction(options: ProductionStageOptions) {
     ? packageProjectBundle({
         root,
         projectDir: options.projectDir,
-        zipPath: `out/review-bundles/${valRes.brief.id}-review.zip`,
+        zipPath: path.join(deliveryDir, 'full-archive.zip'),
         phase: 'standalone-production',
         outDir: options.outDir,
         lite: false,
       })
     : undefined;
 
-  const audioQaV2Path = path.join(outDir, 'audio-qa-v2-report.json');
-  const audioQaV2Data = fs.existsSync(audioQaV2Path)
-    ? (readJson(audioQaV2Path) as Parameters<typeof buildCompactQaSummary>[0]['audioQaV2'])
-    : null;
-
   const qaSummary = buildCompactQaSummary({
     spaceQa: qaRes.qa,
+    unifiedQa,
+    renderedVisualStatus,
+    hookQaStatus,
     audioQa: audioQaData,
     audioQaV2: audioQaV2Data,
     renderedMotionStatus: renderedMotionStatusSummary,
@@ -1401,7 +1566,15 @@ export async function runFullProduction(options: ProductionStageOptions) {
     bundleLitePath: bundle?.zipPath ?? null,
   });
 
-  return { benchmark, qa: qaRes.qa, qaSummary, state, publishPackage: pubRes.metadata, bundle, fullBundle };
+  const deliverPreview = releaseMusic && ['PASS', 'PASS_WITH_WARNINGS'].includes(benchmark.qaStatus);
+  if (deliverPreview) {
+    copyDelivery(prevRes.previewPath, path.join(deliveryDir, 'preview.mp4'));
+    copyDelivery(prevRes.sheetPath, path.join(deliveryDir, 'contact-sheet.webp'));
+    copyDelivery(releaseReadinessPath, path.join(deliveryDir, 'release-readiness.json'));
+    copyDelivery(path.join(outDir, previewQaEvidenceFile), path.join(deliveryDir, previewQaEvidenceFile));
+  }
+  return { benchmark, qa: qaRes.qa, qaSummary, state, publishPackage: pubRes.metadata, bundle, fullBundle,
+    deliveryDir: deliverPreview ? toRel(root, deliveryDir) : null };
 }
 
 export function approveProjectPreview(options: {
@@ -1417,11 +1590,15 @@ export function approveProjectPreview(options: {
   const brief = BriefSchema.parse(readJson(path.join(projectDir, 'brief.json')));
   const outDir = resolveOutDir(root, brief.id, options.outDir);
   const previewPath = path.join(outDir, resolvePreviewNames(brief.id).video);
+  assertHookReviewPassed(projectDir, outDir, previewPath);
   const previewHash = hashFileIfExists(previewPath);
   const briefHash = hashFileIfExists(path.join(projectDir, 'brief.json'));
   const runtimeVersion = options.runtimeVersion ?? MOTION_RUNTIME_VERSION;
   if (!previewHash) {
     throw new Error(`Cannot approve ${brief.id}: preview video missing at ${previewPath}`);
+  }
+  if (brief.style === 'cosmic-motion-v1' && readHookPlan(projectDir)) {
+    assertCurrentPreviewQa(projectDir, outDir, previewPath, episodeMasterWav(root, brief.id), true);
   }
 
   const qaPath = path.join(projectDir, 'qa-report.json');
@@ -1456,6 +1633,22 @@ export function approveProjectPreview(options: {
   saveProductionState(projectDir, state);
   buildProjectPublishPackage({ root, projectDir, outDir: options.outDir, force: true });
   return state;
+}
+
+function assertHookReviewPassed(projectDir: string, outDir: string, previewPath: string) {
+  const plan = readHookPlan(projectDir);
+  if (!plan) return;
+  const reportPath = path.join(outDir, 'hook-qa-report.json');
+  if (!fs.existsSync(reportPath)) throw new Error('Render and verify the Hook Plan before approval.');
+  const report = readJson(reportPath) as {
+    status?: string; hookPlanSha256?: string; briefSha256?: string; timelineSha256?: string; previewSha256?: string;
+  };
+  if (plan.state !== 'authored' || report.status !== 'PASS' || report.hookPlanSha256 !== hookPlanHash(plan) ||
+      report.briefSha256 !== hashFileIfExists(path.join(projectDir, 'brief.json')) ||
+      report.timelineSha256 !== hashFileIfExists(path.join(projectDir, 'timeline.json')) ||
+      report.previewSha256 !== hashFileIfExists(previewPath)) {
+    throw new Error('Hook QA must pass for the current plan, timeline and preview before approval.');
+  }
 }
 
 export function assertMasterRenderAllowed(
@@ -1521,6 +1714,14 @@ export function renderProjectMaster(options: ProductionStageOptions) {
     throw err;
   }
 
+  assertHookReviewPassed(projectDir, outDir, previewPath);
+  if (brief.style === 'cosmic-motion-v1') {
+    assertReleaseMusic(musicReleaseReadiness(root, outDir, episodeMasterWav(root, brief.id), previewPath, loadRegistries(root).audioRegistry));
+    assertCurrentPreviewQa(projectDir, outDir, previewPath, episodeMasterWav(root, brief.id), Boolean(readHookPlan(projectDir)));
+    if (stableHash((readJson(propsPath) as { timeline: unknown }).timeline) !== stableHash(readJson(path.join(outDir, 'timeline.json')))) {
+      throw new Error('Master render blocked because render props differ from the music-verified timeline.');
+    }
+  }
   const stagedPublicDir = stageEpisodePublicDir(root, brief.id, outDir);
   const masterPath = path.join(outDir, `${brief.id}-1080x1920.mp4`);
   const t0 = performance.now();
@@ -1564,7 +1765,9 @@ export function renderProjectMaster(options: ProductionStageOptions) {
   }
 
   recordStageCompletion(state, 'master', {
-    inputHash: currentPreviewHash!,
+    inputHash: stableHash({ previewSha256: currentPreviewHash, masterSha256: hashFileIfExists(masterPath),
+      mixSha256: hashFileIfExists(episodeMasterWav(root, brief.id)),
+      timelineSha256: hashFileIfExists(path.join(outDir, 'timeline.json')) }),
     wallMs,
     cacheStatus: 'miss',
     outputs: [toRel(root, masterPath)],
@@ -1572,7 +1775,44 @@ export function renderProjectMaster(options: ProductionStageOptions) {
   state.status = 'master-rendered';
   saveProductionState(projectDir, state);
   buildProjectPublishPackage({ root, projectDir, outDir: options.outDir, force: true });
+  if (brief.style === 'cosmic-motion-v1') copyDelivery(masterPath, path.join(resolveDeliveryDir(root, brief.id), 'master.mp4'));
   return { masterPath, masterBytes: verification.bytes, wallMs, verification };
+}
+
+export function buildPublicReleasePackage(options: ProductionStageOptions) {
+  const root = options.root ?? process.cwd();
+  const projectDir = path.resolve(root, options.projectDir);
+  const briefFile = path.join(projectDir, 'brief.json');
+  const brief = BriefSchema.parse(readJson(briefFile));
+  if (brief.style !== 'cosmic-motion-v1') throw new Error('This public release command is for TomHưng Shorts.');
+  const outDir = resolveOutDir(root, brief.id, options.outDir);
+  const preview = path.join(outDir, resolvePreviewNames(brief.id).video);
+  const mix = episodeMasterWav(root, brief.id);
+  const music = musicReleaseReadiness(root, outDir, mix, preview, loadRegistries(root).audioRegistry);
+  assertReleaseMusic(music);
+  const state = loadOrCreateProductionState(projectDir, brief.id);
+  assertMasterRenderAllowed(state, music.previewSha256, hashFileIfExists(briefFile), MOTION_RUNTIME_VERSION);
+  assertHookReviewPassed(projectDir, outDir, preview);
+  const master = path.join(outDir, `${brief.id}-1080x1920.mp4`);
+  const masterHash = hashFileIfExists(master);
+  const approvedRenderHash = stableHash({ previewSha256: music.previewSha256, masterSha256: masterHash,
+    mixSha256: hashFileIfExists(mix), timelineSha256: hashFileIfExists(path.join(outDir, 'timeline.json')) });
+  assertCurrentPreviewQa(projectDir, outDir, preview, mix, Boolean(readHookPlan(projectDir)));
+  if (!masterHash || state.stages.master?.inputHash !== approvedRenderHash) {
+    throw new Error('Public release requires a verified master of the current approved mix.');
+  }
+  const draft = buildProjectPublishPackage({ ...options, force: false });
+  const directory = path.join(resolveDeliveryDir(root, brief.id), 'public-release');
+  for (const file of ['description.txt', 'credits-and-licenses.md', 'source-credits.md', 'titles.json',
+    'hashtags.txt', 'subtitles.srt', 'thumbnail-9x16.webp']) {
+    const source = path.join(projectDir, 'publish-package', file);
+    if (fs.existsSync(source)) copyDelivery(source, path.join(directory, file));
+  }
+  copyDelivery(master, path.join(directory, 'master.mp4'));
+  const report = { status: 'READY_FOR_MANUAL_RELEASE', music, masterSha256: masterHash, autoPublishAllowed: false,
+    projectId: brief.id, packagingMetadata: draft.metadata };
+  writeFileAtomic(path.join(directory, 'release-readiness.json'), JSON.stringify(report, null, 2) + '\n');
+  return { directory, ...report };
 }
 
 export function packageProjectBundle(options: {
@@ -1604,6 +1844,10 @@ export function packageProjectBundle(options: {
     { archiveName: 'pacing-report.json', sourcePath: path.join(projectDir, 'pacing-report.json') },
     { archiveName: 'benchmark.json', sourcePath: path.join(projectDir, 'benchmark.json') },
     { archiveName: 'unified-qa-report.json', sourcePath: path.join(outDir, 'unified-qa-report.json') },
+    { archiveName: 'hook-plan.json', sourcePath: path.join(projectDir, hookPlanFile) },
+    { archiveName: 'hook-qa-report.json', sourcePath: path.join(outDir, 'hook-qa-report.json') },
+    { archiveName: 'release-readiness.json', sourcePath: path.join(outDir, 'release-readiness.json') },
+    { archiveName: previewQaEvidenceFile, sourcePath: path.join(outDir, previewQaEvidenceFile) },
     { archiveName: 'semantic-visual-qa.json', sourcePath: path.join(outDir, 'semantic-visual-qa.json') },
     { archiveName: 'audio-qa-report.json', sourcePath: path.join(outDir, 'audio-qa-report.json') },
     { archiveName: 'audio-qa-v2-report.json', sourcePath: path.join(outDir, 'audio-qa-v2-report.json') },

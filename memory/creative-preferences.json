@@ -1,5 +1,11 @@
 {
   "schemaVersion": "1.0",
+  "hookDirection": {
+    "spokenOpening": "Ưu tiên đọc ngay câu hỏi trung tâm của Hook ở video mới. Tạo lại đúng câu đã sửa nếu cần để giữ chất lượng Hook.",
+    "visualHierarchy": "Readable science hero from frame zero and two or three lines of white and gold type.",
+    "timing": "Synchronize the keyword impact with one signature cue, give the full question time to read, and carry the real question into the explanation.",
+    "review": "Check comprehension on a phone with the sound off. Record retention separately from production QA."
+  },
   "cleanVisualRuleVerbatim": "Video TomHưng phải có hình ảnh sạch, chuyên nghiệp. Không hiển thị nguồn tham khảo, chú thích kỹ thuật hoặc debug text trực tiếp trên video theo mặc định. Nguồn khoa học được lưu trong metadata và publishing package.",
   "visibilityDefaults": {
     "showSourceAttribution": false,
@@ -65,6 +71,7 @@
     { "id": "L37", "sourcePhase": "13B", "rule": "Pair sound enhancements with transient-controlled bus compression so mobile VO speech clarity (1-4 kHz masking SNR >= 11-13 dB) and peak headroom stay intact without muting SFX body." },
     { "id": "L38", "sourcePhase": "13B", "rule": "Audio QA 2.0 must measure individual post-master stems and keep mixQualityStatus strictly separate from CTC alignmentConfidenceStatus (AUDIO_QA_INCOMPLETE) and unexecuted humanListeningTest (PENDING_HUMAN_REVIEW)." },
     { "id": "L39", "sourcePhase": "13B-lock", "rule": "Use locked Shorts voice voice-tomhung (VieNeu-TTS V3 Turbo preset 'Xuân Vĩnh' #14) across all future TomHưng YouTube Shorts." },
-    { "id": "L40", "sourcePhase": "13B-lock", "rule": "Apply Production Lock defaults: cinematic-balanced as default audio mix preset, cinematic-energetic for action/hypothetical/catastrophe/climax topics, original-soft for gentle calm topics, with Automatic Sound Direction and Audio QA 2.0 active by default and per-video checkpoints for sequential multi-topic batches." }
+    { "id": "L40", "sourcePhase": "13B-lock", "rule": "Apply Production Lock defaults: cinematic-balanced as default audio mix preset, cinematic-energetic for action/hypothetical/catastrophe/climax topics, original-soft for gentle calm topics, with Automatic Sound Direction and Audio QA 2.0 active by default and per-video checkpoints for sequential multi-topic batches." },
+    { "id": "L41", "sourcePhase": "2026-12-11 user preference", "rule": "Ưu tiên giọng > SFX > nhạc nền. Đánh giá độ nổi của SFX trên các đoạn hiệu ứng thực sự phát. Giữ cảm giác Dreamcore bằng Nebula Reverie. Bản In this town [ZFwBUTOrJwc] chỉ dùng làm tham chiếu riêng tư khi quyền thương mại chưa xác minh." }
   ]
 }

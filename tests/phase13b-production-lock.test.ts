@@ -13,7 +13,7 @@ import { auditTimelineMotionQuality, runRenderedMotionQa } from '../src/qa/rende
 
 const root = process.cwd();
 
-test('01. Production Lock memory, brand voice lock, SKILL.md, and Quick Start are locked to v1.0', () => {
+test('01. Production Lock, brand voice, SKILL.md and Quick Start use v1.1', () => {
   const memory = loadStudioMemory(root);
   assert.equal(memory.brand.hostCharacter.id, 'tomhung-cosmic-v1');
   assert.equal(memory.brand.hostCharacter.status, 'candidate');
@@ -22,7 +22,8 @@ test('01. Production Lock memory, brand voice lock, SKILL.md, and Quick Start ar
   assert.equal(memory.brand.voiceLock.status, 'locked');
 
   const rawDefaults = JSON.parse(fs.readFileSync(path.join(root, 'memory/production-defaults.json'), 'utf8'));
-  assert.equal(rawDefaults.productionLockTag, 'tomhung-production-v1.0');
+  assert.equal(rawDefaults.productionLockTag, 'tomhung-production-v1.1');
+  assert.equal(rawDefaults.releaseLock.defaultBgmAssetId, 'tomhung-nebula-reverie');
   assert.equal(rawDefaults.narratorVoiceId, 'voice-tomhung');
   assert.equal(rawDefaults.hostVoiceId, 'voice-tomhung');
   assert.equal(rawDefaults.voicePresetLocked, 'Xuân Vĩnh');
@@ -45,12 +46,14 @@ test('01. Production Lock memory, brand voice lock, SKILL.md, and Quick Start ar
   assert.ok(skill.includes('cinematic-energetic'));
   assert.ok(skill.includes('original-soft'));
   assert.ok(skill.includes('AUDIO_QA_INCOMPLETE'));
+  assert.ok(skill.includes('tomhung-production-v1.1'));
 
   const quickStart = fs.readFileSync(path.join(root, 'docs/TOMHUNG_QUICK_START.md'), 'utf8');
   assert.ok(quickStart.includes('Xuân Vĩnh'));
   assert.ok(quickStart.includes('cinematic-balanced'));
   assert.ok(quickStart.includes('AUDIO_QA_INCOMPLETE'));
   assert.ok(quickStart.includes('queue resume'));
+  assert.ok(quickStart.includes('tomhung-production-v1.1'));
 });
 
 test('02. initProject applies locked voice-tomhung and cinematic-balanced default with Energetic/Soft overrides', () => {
@@ -67,6 +70,9 @@ test('02. initProject applies locked voice-tomhung and cinematic-balanced defaul
     assert.ok(defBrief.shots.every((s) => s.voiceId === 'voice-tomhung'));
     assert.equal(defBrief.rhythmicAudio?.audioMixPreset, 'cinematic-balanced');
     assert.equal(defBrief.rhythmicAudio?.autoSoundDirection, true);
+    assert.ok(defBrief.shots.every((shot) => shot.audioCues?.scoreMood === 'tomhung-nebula-reverie'));
+    assert.equal(defBrief.shots[0].dialogueText, 'Tại sao bầu trời ban đêm lại tối?');
+    assert.ok(fs.existsSync(path.join(tmp, 'projects/cosmic-default-check/hook-plan.json')));
 
     initProject({
       root: tmp,
@@ -144,9 +150,13 @@ test('03. compileAndMixProject enforces cinematic-balanced + Sound Director + Au
     assert.equal(qaEnergetic.mixQualityStatus, 'PASS');
 
     // Override: original-soft
-    compileAndMixProject({ root, projectDir: tmpProjRel, force: true, audioPreset: 'original-soft' });
+    compileAndMixProject({ root, projectDir: tmpProjRel, force: true, audioPreset: 'original-soft',
+      preferredBgmAssetId: 'tomhung-nebula-reverie' });
     const qaSoft = JSON.parse(fs.readFileSync(path.join(tmpOutAbs, 'audio-qa-v2-report.json'), 'utf8'));
     assert.equal(qaSoft.preset, 'original-soft');
+    const resumed = compileAndMixProject({ root, projectDir: tmpProjRel, audioPreset: 'original-soft' });
+    assert.equal(resumed.cacheStatus, 'hit');
+    assert.ok(CompiledTimelineSchema.parse(resumed.timeline).scoreSpans?.every(({ assetId }) => assetId === 'tomhung-nebula-reverie'));
   } finally {
     fs.rmSync(tmpProjAbs, { recursive: true, force: true });
     fs.rmSync(tmpOutAbs, { recursive: true, force: true });

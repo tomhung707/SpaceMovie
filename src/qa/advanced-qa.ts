@@ -1045,6 +1045,9 @@ export async function runUnifiedTenLevelQa(input: {
   voManifest?: VoManifest;
   renderedVisualQa?: { status: UnifiedQaStatus; details: string[] };
   renderedMotionQa?: { status: UnifiedQaStatus; details: string[] };
+  audioMixQa?: { status: UnifiedQaStatus; details: string[] };
+  creativeChecks?: { status: UnifiedQaStatus; details: string[] };
+  hookQa?: { status: UnifiedQaStatus; details: string[] };
   renderedEvidence?: RenderedEvidenceSnapshot | null;
   audioMasterPath?: string;
   audioStemsDir?: string;
@@ -1142,6 +1145,8 @@ export async function runUnifiedTenLevelQa(input: {
     l4.status === 'FAIL' ||
     l5.status === 'FAIL' ||
     l6Status === 'FAIL' ||
+    input.audioMixQa?.status === 'FAIL' ||
+    input.hookQa?.status === 'FAIL' ||
     semanticVisual.status === 'FAIL' ||
     input.renderedMotionQa?.status === 'FAIL';
 
@@ -1209,6 +1214,12 @@ export async function runUnifiedTenLevelQa(input: {
       status: l6Status,
       details: l6Details,
     },
+    ...(input.audioMixQa ? [{
+      id: 'L6b-audio-mix',
+      label: 'Audio QA 2.0 — Mix, peaks and masking',
+      hardGate: true,
+      ...input.audioMixQa,
+    }] : []),
     {
       id: 'L7-creative-rubric',
       label: 'Level 7 — 100-Point Creative QA Rubric (Target >= 80)',
@@ -1258,6 +1269,18 @@ export async function runUnifiedTenLevelQa(input: {
           } satisfies GateSummaryInput,
         ]
       : []),
+    ...(input.creativeChecks ? [{
+      id: 'L13-creative-checks',
+      label: 'Creative QA',
+      hardGate: false,
+      ...input.creativeChecks,
+    }] : []),
+    ...(input.hookQa ? [{
+      id: 'L14-hook',
+      label: 'Hook Director — opening clarity, title, timing, sound and payoff',
+      hardGate: true,
+      ...input.hookQa,
+    }] : []),
   ];
 
   const rollup = rollupUnifiedQaStatus(gates, {

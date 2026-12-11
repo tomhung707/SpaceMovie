@@ -3,6 +3,7 @@ import React from 'react';
 import type { CaptionMode, CaptionStyle } from '../../contracts/brief.schema.ts';
 import { frameToMs } from '../../contracts/timebase.ts';
 import type { CompiledCaptionToken } from '../../contracts/timeline.schema.ts';
+import { buildCinematicCaptionChunks } from '../audio/subtitles/stabilize.ts';
 
 export type CaptionLayerProps = {
   captions: CompiledCaptionToken[];
@@ -14,45 +15,6 @@ export type CaptionLayerProps = {
   width?: number;
   height?: number;
 };
-
-type SemanticChunk = {
-  text: string;
-  startMs: number;
-  endMs: number;
-};
-
-function buildSemanticChunks(captions: CompiledCaptionToken[], maxCharsPerChunk = 76): SemanticChunk[] {
-  const chunks: SemanticChunk[] = [];
-  let buf: CompiledCaptionToken[] = [];
-  let charLen = 0;
-
-  const flush = () => {
-    if (buf.length === 0) return;
-    chunks.push({
-      text: buf.map((t) => t.text.trim()).join(' '),
-      startMs: buf[0].startMs,
-      endMs: buf[buf.length - 1].endMs,
-    });
-    buf = [];
-    charLen = 0;
-  };
-
-  for (const tok of captions) {
-    const word = tok.text.trim();
-    if (!word) continue;
-    const projected = charLen + (buf.length > 0 ? 1 : 0) + word.length;
-    if (buf.length > 0 && projected > maxCharsPerChunk) {
-      flush();
-    }
-    buf.push(tok);
-    charLen += (buf.length > 1 ? 1 : 0) + word.length;
-    if (/[.!?;:,]$/.test(word) && charLen >= 22) {
-      flush();
-    }
-  }
-  flush();
-  return chunks;
-}
 
 /**
  * Renders mobile-safe 9:16 karaoke OR landscape 16:9 cinematic / chapter-title subtitles
@@ -107,9 +69,11 @@ export const CaptionLayer: React.FC<CaptionLayerProps> = ({
   const currentMs = frameToMs(localFrame, fps);
 
   if (mode === 'cinematic') {
-    const chunks = buildSemanticChunks(captions, isLandscape ? 58 : 34);
+    const chunks = buildCinematicCaptionChunks(captions, isLandscape ? 58 : 34);
     const active = chunks.find(
-      (ch) => currentMs >= Math.max(0, ch.startMs - 40) && currentMs <= ch.endMs + 180,
+      (ch) => isLandscape
+        ? currentMs >= Math.max(0, ch.startMs - 40) && currentMs <= ch.endMs + 180
+        : currentMs >= ch.startMs && currentMs < ch.endMs,
     );
     if (!active) return null;
 
@@ -119,14 +83,14 @@ export const CaptionLayer: React.FC<CaptionLayerProps> = ({
         ? { top: isLandscape ? 54 : 180 }
         : style.position === 'center'
           ? { top: '50%', transform: 'translateY(-50%)' }
-          : { bottom: isLandscape ? 62 : 240 };
+        : { bottom: isLandscape ? 62 : 295 };
 
     return (
       <div
         style={{
           position: 'absolute',
-          left: isLandscape ? 180 : 90,
-          right: isLandscape ? 180 : 90,
+          left: isLandscape ? 180 : 72,
+          right: isLandscape ? 180 : 156,
           ...positionStyle,
           display: 'flex',
           justifyContent: 'center',
@@ -174,10 +138,9 @@ export const CaptionLayer: React.FC<CaptionLayerProps> = ({
     combineTokensWithinMilliseconds: 1200,
   });
 
-  const activePage =
-    pages.find(
-      (page) => currentMs >= page.startMs && currentMs < page.startMs + page.durationMs,
-    ) ?? pages[0];
+  const activePage = pages.find(
+    (page) => currentMs >= page.startMs && currentMs < page.startMs + page.durationMs,
+  );
 
   if (!activePage) return null;
 

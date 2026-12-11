@@ -1,17 +1,17 @@
-# HƯỚNG DẪN SỬ DỤNG HẰNG NGÀY — TOMHƯNG PRODUCTION STUDIO (`tomhung-production-v1.0`)
+# Hướng dẫn TomHưng Production Studio (`tomhung-production-v1.1`)
 
 Tài liệu vận hành chính thức để sản xuất YouTube Shorts khoa học vũ trụ TomHưng (`9:16`, `30 FPS`, tiếng Việt, runtime `cosmic-motion-1.5.0`) ngay trong **Codex Extension (Antigravity)** tại `D:\animation-studio`.
 
 ---
 
-## 1. Cấu hình mặc định đã khóa (`tomhung-production-v1.0`)
+## 1. Cấu hình mặc định đã khóa (`tomhung-production-v1.1`)
 
 | Thành phần | Giá trị mặc định đã khóa | Tùy chọn linh hoạt |
 | --- | --- | --- |
 | **Giọng đọc Shorts** | **`voice-tomhung`** (`Xuân Vĩnh` #14, VieNeu-TTS V3 Turbo local `.venv-audio`) | Cố định cho mọi Shorts từ v1.0 trở đi |
 | **Audio Mix Preset** | **`cinematic-balanced`** (BGM rõ nét, tách 2 kHz, `shorts-14lufs`, Mobile 1–4 kHz SNR `>= 13 dB`) | `--audio-preset=cinematic-energetic` (chủ đề hành động, giả định, thảm họa, cao trào)<br>`--audio-preset=original-soft` (nội dung nhẹ nhàng, êm dịu) |
 | **Sound Direction & QA** | **Automatic Sound Direction** + **Audio QA 2.0** bật mặc định | Xuất kèm `sfx-event-timeline.json` & `audio-qa-v2-report.json` |
-| **Nhạc nền (BGM)** | `cosmic-curiosity-bed` + `deep-space-bed` | `--bgm=tomhung-quirky-cosmic-bgm` (nhớ xác minh quyền YouTube Content ID trước khi công khai) |
+| **Nhạc nền (BGM)** | `tomhung-nebula-reverie` + `deep-space-bed` | Dùng bản nhạc đã qua Music License Gate cho master và release công khai. |
 | **Hình ảnh & Thương hiệu** | Clean Visual (`0` nguồn/debug/cảnh báo tỷ lệ trên video), `tomhung-cosmic-v1`, camera/motion v1.5.0 | Bảo toàn 100%, không tự đăng video |
 
 ---
@@ -28,6 +28,16 @@ Tài liệu vận hành chính thức để sản xuất YouTube Shorts khoa h�
 
 ---
 
+## Hook Director
+
+Quy trình tạo Short tự khởi tạo `hook-plan.json` khi bạn gửi chủ đề. Sau nghiên cứu, skill chấm 3–5 phương án, chốt câu hỏi và cảnh trả lời, rồi dựng dòng chữ chính, camera và âm nhấn. Với video mới, ưu tiên đọc thẳng câu hỏi trung tâm trong câu đầu tiên. Tạo lại riêng câu hook khi thay lời. Kiểm tra `hook-qa-report.json` và L14 trong unified QA. Xem giây đầu trên điện thoại khi tắt tiếng rồi bật lại để nghe điểm nhấn. Tiêu đề chính và hai tiêu đề thay thế đi cùng chung câu hỏi trong publish package.
+
+[Hook Visual Bible](TOMHUNG_HOOK_VISUAL_BIBLE.md) · [Hook Director Skill](../skills/hook-director/SKILL.md)
+
+### Nhạc và thư mục bàn giao
+
+Mỗi video có một thư mục `out/deliveries/<project-id>/` với preview, báo cáo và các gói review. `--resume` giữ lựa chọn nhạc đã phối và tiếp tục từ checkpoint. Music License Gate đọc track của bản phối, so SHA-256 và đối chiếu với preview. Cổng này phải đạt trước master và trước `publish-package --public`. Lệnh `publish-package` mặc định xuất nháp review. Production Lock v1.1 đã chốt thiết kế Hook Director, reel A/B và bản phối Nebula Reverie. Mỗi master vẫn cần duyệt riêng. [Bằng chứng quyền âm nhạc](TOMHUNG_MUSIC_RIGHTS.md)
+
 ## 3. Lệnh CLI chuẩn (nếu chạy thủ công trong PowerShell tại `D:\animation-studio`)
 
 ### Sản xuất 1 video
@@ -42,9 +52,9 @@ npm.cmd run produce -- --preflight --project=projects/cosmic-<slug>
 # Tạo giọng, mix âm thanh (mặc định cinematic-balanced), QA & xuất preview + bundle
 npm.cmd run produce -- --project=projects/cosmic-<slug> --mode=quality --preview-only --bundle --concurrency=4
 
-# Ví dụ đổi sang energetic cho chủ đề thảm họa/giả định, hoặc dùng nhạc nền upload:
+# Ví dụ đổi sang energetic hoặc phối lại một video cũ bằng nhạc đã xác minh.
 npm.cmd run produce -- --project=projects/cosmic-<slug> --mode=quality --preview-only --bundle --concurrency=4 --audio-preset=cinematic-energetic
-npm.cmd run produce -- --project=projects/cosmic-<slug> --mode=quality --preview-only --bundle --concurrency=4 --bgm=tomhung-quirky-cosmic-bgm
+npm.cmd run produce -- --project=projects/cosmic-<slug> --mode=quality --resume --preview-only --bundle --concurrency=4 --bgm=tomhung-nebula-reverie
 ```
 
 ### Sản xuất nhiều chủ đề tuần tự & Resume khi gián đoạn
@@ -63,6 +73,8 @@ npm.cmd run produce -- queue run --queue=projects/batch-queue.json --concurrency
 npm.cmd run produce -- queue resume --queue=projects/batch-queue.json --concurrency=4
 ```
 
+Khi hết quota, dùng `--status` để xem checkpoint. Khi quota khả dụng lại, dùng `--resume` hoặc `queue resume` với cùng dự án và hàng đợi. Các bước còn hợp lệ tiếp tục dùng cache.
+
 ---
 
 ## 4. Checklist kiểm tra trung thực trước khi xuất Master `1080×1920`
@@ -78,9 +90,10 @@ Trước khi duyệt `approve` và render `1080p`, **luôn kiểm tra đủ 4 m�
    - `spaceQaStatus` không `FAIL`, `renderedMotionQaStatus` và `creativeQaStatus` rõ ràng, toàn bộ số liệu/tuyên bố khớp `source-ledger.json` & `claim-ledger.json`.
 4. **Duyệt & Xuất Master Full HD `1080×1920` (chỉ chạy sau khi bạn hài lòng):**
    ```powershell
-   npm.cmd run produce -- --master-preflight --project=projects/cosmic-<slug>
    npm.cmd run produce -- approve projects/cosmic-<slug> --by="user" --notes="Nghe & xem preview đạt"
+   npm.cmd run produce -- --master-preflight --project=projects/cosmic-<slug>
    npm.cmd run produce -- master projects/cosmic-<slug> --concurrency=4 --image-format=jpeg --jpeg-quality=90
+   npm.cmd run produce -- publish-package projects/cosmic-<slug> --public
    ```
-   - File Full HD xuất tại `out/cosmic-<slug>/cosmic-<slug>-1080x1920.mp4`.
+   - File Full HD bàn giao tại `out/deliveries/cosmic-<slug>/master.mp4`. Lệnh `--public` tạo gói phát hành thủ công trong thư mục `public-release/` của video.
    - Bộ tài liệu đăng thủ công lên YouTube nằm tại `projects/cosmic-<slug>/publish-package/` (`description.txt`, `titles.json`, `hashtags.txt`, `subtitles.srt`, `thumbnail-9x16.webp`, `source-credits.md`, `credits-and-licenses.md`).

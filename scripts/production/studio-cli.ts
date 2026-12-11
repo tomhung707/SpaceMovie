@@ -16,6 +16,7 @@ import { checkTopicDuplication, loadStudioMemory } from '../../src/memory/studio
 import {
   approveProjectPreview,
   buildProjectPublishPackage,
+  buildPublicReleasePackage,
   compileAndMixProject,
   initProject,
   packageProjectBundle,
@@ -28,6 +29,7 @@ import {
   synthesizeProjectSpeech,
   validateProject,
 } from '../../src/production/pipeline.ts';
+import { TOMHUNG_RELEASE_BGM } from '../../src/production/music-license.ts';
 
 function getFlag(prefix: string): string | undefined {
   return process.argv.find((a) => a.startsWith(prefix))?.slice(prefix.length);
@@ -90,6 +92,11 @@ async function main() {
   const concurrency = concurrencyRaw ? Number(concurrencyRaw) : undefined;
   const scaleRaw = getFlag('--scale=');
   const previewScale = scaleRaw ? Number(scaleRaw) : mode === 'premium' ? 0.67 : 0.5;
+  const visualQaStepRaw = getFlag('--visual-qa-step=');
+  const visualQaStepFrames = visualQaStepRaw === undefined ? undefined : Number(visualQaStepRaw);
+  if (visualQaStepFrames !== undefined && (!Number.isInteger(visualQaStepFrames) || visualQaStepFrames < 1 || visualQaStepFrames > 3)) {
+    throw new Error('--visual-qa-step must be 1, 2 or 3');
+  }
   const imageFormatRaw = getFlag('--image-format=');
   const imageFormat = imageFormatRaw === 'jpeg' || imageFormatRaw === 'png' ? imageFormatRaw : undefined;
   const jpegQualityRaw = getFlag('--jpeg-quality=');
@@ -194,7 +201,7 @@ async function main() {
               audioMixPreset: resolvedAudioPreset,
               autoSoundDirection: resolvedAudioPreset !== 'original-soft',
               audioQaV2: true,
-              preferredBgmAssetId: preferredBgmAssetId ?? 'cosmic-curiosity-bed',
+              preferredBgmAssetId: preferredBgmAssetId ?? TOMHUNG_RELEASE_BGM,
             },
             existingProject: existingBrief,
             duplicationWarning:
@@ -255,6 +262,7 @@ async function main() {
         force: force ? true : !resumeFlag,
         concurrency,
         previewScale,
+        visualQaStepFrames,
         imageFormat,
         jpegQuality,
         mode,
@@ -407,7 +415,9 @@ async function main() {
     case 'publish-package': {
       const projectDir = arg1 ?? getFlag('--project=');
       if (!projectDir) throw new Error('Usage: studio-cli publish-package <projectDir>');
-      console.log(JSON.stringify(buildProjectPublishPackage({ root, projectDir, outDir, force }), null, 2));
+      console.log(JSON.stringify(hasFlag('--public')
+        ? buildPublicReleasePackage({ root, projectDir, outDir })
+        : buildProjectPublishPackage({ root, projectDir, outDir, force }), null, 2));
       return;
     }
     case 'bundle': {

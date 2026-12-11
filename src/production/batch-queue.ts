@@ -132,7 +132,9 @@ export async function processBatchQueue(options: {
       audioPreset: options.audioPreset,
       preferredBgmAssetId: options.preferredBgmAssetId,
     });
-    if (res.qa.overallStatus === 'FAIL') return { status: 'qa-failed' };
+    if (res.qaSummary.overallQaStatus === 'FAIL' || res.qaSummary.overallQaStatus === 'NOT_RUN') {
+      throw new Error(`QA failed or incomplete for ${item.projectDir}: ${res.qaSummary.overallQaStatus}`);
+    }
     return { status: res.state.status };
   };
   const execute = options.executor ?? defaultExecutor;

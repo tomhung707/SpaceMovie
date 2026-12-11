@@ -1,4 +1,5 @@
 import { createTikTokStyleCaptions, type Caption } from '@remotion/captions';
+import { buildCinematicCaptionChunks } from '../audio/subtitles/stabilize.ts';
 import { z } from 'zod';
 import type { VoManifest } from '../../contracts/audio.schema.ts';
 import type { Brief, CosmicSceneSpec } from '../../contracts/brief.schema.ts';
@@ -533,7 +534,7 @@ export function runSpaceExplainerQa(input: {
 
     let captionPageCount = 0;
     let maxPageChars = 0;
-    if (sh.captions.length > 0) {
+    if (sh.captions.length > 0 && input.timeline.captionMode !== 'off') {
       const remotionCaptions: Caption[] = sh.captions.map((c, idx) => ({
         text: idx === 0 ? c.text.trimStart() : ` ${c.text.trimStart()}`,
         startMs: c.startMs,
@@ -541,10 +542,14 @@ export function runSpaceExplainerQa(input: {
         timestampMs: c.timestampMs,
         confidence: c.confidence,
       }));
-      const { pages } = createTikTokStyleCaptions({
-        captions: remotionCaptions,
-        combineTokensWithinMilliseconds: 1200,
-      });
+      const landscape = input.timeline.width >= 1600 || input.timeline.captionStyle.safeZone === 'landscape-16x9';
+      const pages = input.timeline.captionMode === 'cinematic'
+        ? buildCinematicCaptionChunks(sh.captions, landscape ? 58 : 34)
+          .map(({ text, startMs, endMs }) => ({ text, startMs, durationMs: endMs - startMs }))
+        : createTikTokStyleCaptions({
+          captions: remotionCaptions,
+          combineTokensWithinMilliseconds: 1200,
+        }).pages;
       captionPageCount = pages.length;
       for (let pIdx = 0; pIdx < pages.length; pIdx++) {
         const p = pages[pIdx];
@@ -555,7 +560,7 @@ export function runSpaceExplainerQa(input: {
         }
         if (len > 68) {
           captionPageErrors.push(`Shot ${sh.id} caption page ${pIdx + 1} has ${len} chars (>68 limit).`);
-        } else if (len > 46) {
+        } else if (len > (input.timeline.captionMode === 'cinematic' && landscape ? 58 : 46)) {
           captionPageWarns.push(`Shot ${sh.id} caption page ${pIdx + 1} has ${len} chars (>46 advisory).`);
         }
       }

@@ -93,7 +93,7 @@ function buildSampleFrames(tl) {
     for (let d = 0; d <= Math.min(8, sh.transitionIn?.overlapFrames ?? 6); d++) {
       if (start + d < tl.totalFrames) set.add(start + d);
     }
-    if (end >= 0) set.add(end);
+    if (end >= 0 && end < tl.totalFrames) set.add(end);
     for (const cue of sh.motionScene?.textCues ?? []) {
       const cf = start + cue.startFrame;
       if (cf < tl.totalFrames) set.add(cf);
@@ -144,6 +144,9 @@ async function evaluateTimelineInChrome(tl, viewportWidth, viewportHeight, captu
   const hostDistinctMotions = new Set();
   const markerAnglesByObject = {};
   const errorCodes = new Set();
+  const hookLines = (tl.shots?.[0]?.motionScene?.textCues ?? []).filter((cue) => cue.id.startsWith('hook-title-'));
+  const hookAccent = hookLines.find((cue) => cue.color?.toUpperCase() === '#FFD42A')?.id;
+  const hookEvidence = { samples: 0, firstFullTitleFrame: null, issues: [] };
 
   let prevFrame = -1;
   const prevCenters = new Map();
@@ -195,6 +198,8 @@ async function evaluateTimelineInChrome(tl, viewportWidth, viewportHeight, captu
             effectiveOpacity: Number.isFinite(effOpacity) ? effOpacity : 1,
             role: el.getAttribute('data-motion-role') ?? '',
             noRead: el.getAttribute('data-noread') === '1',
+            fontPixels: Math.max(0, ...Array.from(el.querySelectorAll('text'), (t) =>
+              Number(t.getAttribute('font-size')) / sx)),
             emptyGlyphs,
             ...b,
           };
@@ -222,7 +227,26 @@ async function evaluateTimelineInChrome(tl, viewportWidth, viewportHeight, captu
         const heroes = Array.from(svg.querySelectorAll('[data-hero-object="1"]')).map((el) => ({
           id: el.getAttribute('data-motion-object') ?? el.getAttribute('data-tomhung-rig') ?? 'hero',
           box: toBox(el.getBoundingClientRect()),
+          opacity: Number(el.getAttribute('opacity') ?? 1),
         }));
+        // SVG group bounds include descendants hidden by clip paths, including Earth's
+        // scrolling textures outside its limb. Check the painted area at the title.
+        for (const text of texts.filter(({ id, effectiveOpacity }) => id.startsWith('hook-title-') && effectiveOpacity >= .75)) {
+          const candidates = heroes.filter(({ box, opacity }) => opacity >= .15 &&
+            box.right > text.left && box.left < text.right && box.bottom > text.top && box.top < text.bottom);
+          const overlaps = new Map();
+          if (!candidates.length) continue;
+          for (let row = 0; row < 6; row++) {
+            for (let col = 0; col < 20; col++) {
+              const x = vp.left + (text.left + (text.right - text.left) * ((col + .5) / 20)) / sx;
+              const y = vp.top + (text.top + (text.bottom - text.top) * ((row + .5) / 6)) / sy;
+              const hits = new Set(document.elementsFromPoint(x, y).map((el) =>
+                el.closest('[data-hero-object="1"]')?.getAttribute('data-motion-object')));
+              for (const { id } of candidates) if (hits.has(id)) overlaps.set(id, (overlaps.get(id) ?? 0) + 1);
+            }
+          }
+          text.occludedHeroIds = candidates.map(({ id }) => id).filter((id) => (overlaps.get(id) ?? 0) > 12);
+        }
 
         const objects = Array.from(svg.querySelectorAll('[data-motion-object]')).map((el) => ({
           id: el.getAttribute('data-motion-object') ?? '',
@@ -254,6 +278,25 @@ async function evaluateTimelineInChrome(tl, viewportWidth, viewportHeight, captu
     );
 
     if (!snap) continue;
+    if (hookLines.length && frame < Math.max(...hookLines.map((cue) => cue.endFrame))) {
+      hookEvidence.samples++;
+      const readable = snap.texts.filter((t) => t.id.startsWith('hook-title-') && t.effectiveOpacity >= .75);
+      if (frame === 0 && (!readable.length || !snap.heroes.some(({ box, opacity }) => opacity >= .15 &&
+        intersectArea(box, { left: 0, top: 0, right: tl.width, bottom: tl.height }) > 1200))) {
+        hookEvidence.issues.push('The opening needs readable text and a visible hero on frame 0.');
+      }
+      if (hookEvidence.firstFullTitleFrame === null && readable.length === hookLines.length) {
+        hookEvidence.firstFullTitleFrame = frame;
+      }
+      for (const title of readable) {
+        if (title.occludedHeroIds?.length) {
+          hookEvidence.issues.push(`Frame ${frame}: ${title.id} overlaps ${title.occludedHeroIds.join(', ')}.`);
+        }
+        if (title.id === hookAccent && title.fontPixels < viewportWidth * 48 / 540) {
+          hookEvidence.issues.push(`Frame ${frame}: keyword renders below the phone type minimum.`);
+        }
+      }
+    }
     const frameSpanSec = prevFrame >= 0 ? (frame - prevFrame) / fps : stepFrames / fps;
     prevFrame = frame;
 
@@ -458,8 +501,12 @@ print(json.dumps({'executed': True, 'blankFrames': blanks, 'staticAdjacentPairs'
     heroMissingFrames.length === 0 &&
     pixelDiagnostics.blankFrames.length === 0;
 
+  if (hookLines.length && (hookEvidence.firstFullTitleFrame === null || hookEvidence.firstFullTitleFrame > fps)) {
+    hookEvidence.issues.push('The complete hook was not readable within one second.');
+  }
   return {
     viewport: `${viewportWidth}x${viewportHeight}`,
+    ...(hookLines.length ? { hookEvidence } : {}),
     samplingCoveragePct,
     sampledFrames: sampleFrames.length,
     totalFrames: tl.totalFrames,

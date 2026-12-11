@@ -161,6 +161,11 @@ test('Checkpoint skip, previewHash approval gate, batch queue fault isolation & 
   fs.copyFileSync(path.join(root, 'assets/audio.registry.json'), path.join(scratchRoot, 'assets/audio.registry.json'));
   writeFileAtomic(path.join(projDir, 'timeline.json'), JSON.stringify({ totalFrames: 90, fps: 30 }));
 
+  assert.throws(() => approveProjectPreview({
+    root: scratchRoot, projectDir: 'projects/demo-topic', approvedBy: 'tester',
+  }), /Render and verify the Hook Plan/);
+  // This fixture now represents a legacy preview to exercise its original approval path.
+  fs.unlinkSync(path.join(projDir, 'hook-plan.json'));
   const approvedState = approveProjectPreview({
     root: scratchRoot,
     projectDir: 'projects/demo-topic',

@@ -224,11 +224,13 @@ export function applySoundDirection(input: {
     timeSec: Number((cue.globalFrame / fps).toFixed(2)),
     category: cue.source === 'motion-contact' ? 'character' : 'foreground',
     assetId: cue.sfxAssetId,
-    semanticTrigger: `authored:${cue.type}`,
+    semanticTrigger: cue.sfxAssetId.startsWith('tomhung-hook-') ? 'hook:signature-impact' : `authored:${cue.type}`,
     pan: cue.spatial?.pan ?? 0,
     volume: preset === 'original-soft'
       ? cue.volume
-      : Number(Math.min(0.28, Math.max(0.11, cue.volume * 0.45 * presetCfg.sfxGainScale)).toFixed(3)),
+      : cue.sfxAssetId.startsWith('tomhung-hook-')
+        ? Number(Math.min(0.25, cue.volume * 0.8 * presetCfg.sfxGainScale).toFixed(3))
+        : Number(Math.min(0.28, Math.max(0.11, cue.volume * 0.45 * presetCfg.sfxGainScale)).toFixed(3)),
     source: 'authored',
   }));
 
@@ -418,7 +420,7 @@ export function applySoundDirection(input: {
     }
 
     // Typography / Metric Cue Accents (distinct from spoken karaoke words — only hero headline/data reveal cues)
-    const cues = ms?.textCues ?? [];
+    const cues = (ms?.textCues ?? []).filter(({ id }) => !id.startsWith('hook-title-'));
     for (const [cIdx, cue] of cues.entries()) {
       if (cIdx > 1) break;
       const cueFrame = shot.globalStartFrame + (cue.startFrame ?? msToFrames(600)) + 2;

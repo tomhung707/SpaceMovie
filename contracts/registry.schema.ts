@@ -138,6 +138,11 @@ export const VoiceRegistryEntrySchema = AssetMetadataSchema.extend({
 
 export const BgmRegistryEntrySchema = AssetMetadataSchema.extend({
   path: z.string().min(1),
+  author: z.string().min(1).optional(),
+  attribution: z.string().min(1).optional(),
+  sha256: z.string().regex(/^[a-f0-9]{64}$/).optional(),
+  commercialRights: z.enum(['VERIFIED_COMMERCIAL', 'UNVERIFIED']).optional(),
+  licenseEvidence: z.string().min(1).optional(),
   durationMs: z.number().int().positive(),
   bpm: z.number().positive().optional(),
   mood: z.string().optional(),

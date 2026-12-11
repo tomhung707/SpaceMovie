@@ -7,6 +7,7 @@ import type { CompiledTimeline } from '../../contracts/timeline.schema.ts';
 import type { SourceLedger } from '../qa/space-explainer-qa.ts';
 import { DEFAULT_PRODUCTION_VISIBILITY_POLICY } from '../../contracts/visibility.ts';
 import { writeFileAtomic, type ProductionState } from './checkpoint.ts';
+import { readHookPlan } from './hook-director.ts';
 
 export interface ReadyToPublishMetadata {
   schemaVersion: '1.0';
@@ -20,6 +21,7 @@ export interface ReadyToPublishMetadata {
   durationSec: number;
   hashtags: string[];
   description: string;
+  hook?: { overlay: string[]; spokenText: string; thumbnailHeadline: string; preset: string };
   sources: Array<{
     id: string;
     publisher: string;
@@ -29,7 +31,7 @@ export interface ReadyToPublishMetadata {
   creditsAndLicenses: {
     stylePack: { id: string; license: string; source: string };
     voice: string[];
-    audioAssets: Array<{ id: string; license: string; origin: string }>;
+    audioAssets: Array<{ id: string; license: string; origin: string; attribution?: string }>;
   };
   files: {
     subtitlesSrt: string;
@@ -51,6 +53,8 @@ function buildHashtags(brief: Brief): string[] {
   const tags = new Set<string>(['#kienthucvutru', '#khoahoc', '#thienvan', '#shorts']);
   const text = `${brief.title} ${brief.shots.map((s) => s.dialogueText ?? '').join(' ')}`.toLowerCase();
   if (text.includes('hố đen')) tags.add('#hoden');
+  if (text.includes('sao mộc')) tags.add('#saomoc');
+  if (text.includes('mặt trăng')) tags.add('#mattrang');
   if (text.includes('sao thổ') || text.includes('vành đai')) tags.add('#saotho');
   if (text.includes('sao kim') || text.includes('sao thủy')) {
     tags.add('#saokim');
@@ -131,6 +135,8 @@ export function generatePublishPackage(options: {
 }): { packageDir: string; metadata: ReadyToPublishMetadata } {
   const packageDir = path.join(options.projectDir, 'publish-package');
   fs.mkdirSync(packageDir, { recursive: true });
+  const plan = readHookPlan(options.projectDir);
+  const hook = plan?.state === 'authored' ? plan : undefined;
 
   const scriptPath = path.join(options.projectDir, 'script.md');
   let centralQuestion = options.brief.title;
@@ -139,19 +145,25 @@ export function generatePublishPackage(options: {
     const qMatch = /\*\*Câu hỏi trung tâm:\*\*\s*\*?([^*\n]+)\*?/u.exec(md);
     if (qMatch) centralQuestion = qMatch[1].trim();
   }
+  if (hook) centralQuestion = hook.centralQuestion;
 
   const hashtags = buildHashtags(options.brief);
   const sourceLines = options.sourceLedger.sources.map(
     (s) => `- ${s.publisher} — ${s.title}: ${s.url}`,
   );
+  const usedMusic = options.timeline?.scoreSpans === undefined ? undefined :
+    new Set(options.timeline.scoreSpans.filter(({ volume }) => volume > 0).map(({ assetId }) => assetId));
+  const musicCredits = options.audioRegistry.bgm.filter(({ id, attribution }) => usedMusic?.has(id) && attribution)
+    .map(({ attribution }) => attribution!);
 
+  const hookSummary = hook?.curiosityGap === options.brief.title ? hook.spokenText : hook?.curiosityGap;
+  const descriptionLead = [...new Set([options.brief.title, hookSummary ?? centralQuestion])].join('\n\n');
   const descriptionText = [
-    options.brief.title,
-    '',
-    centralQuestion,
+    descriptionLead,
     '',
     'Nguồn tham khảo khoa học:',
     ...sourceLines,
+    ...(musicCredits.length ? ['', ...musicCredits] : []),
     '',
     hashtags.join(' '),
   ].join('\n');
@@ -162,16 +174,17 @@ export function generatePublishPackage(options: {
   const audioIds = new Set<string>();
   for (const sh of options.brief.shots) {
     if (sh.audioCues?.ambience) audioIds.add(sh.audioCues.ambience);
-    if (sh.audioCues?.scoreMood) audioIds.add(sh.audioCues.scoreMood);
+    if (!usedMusic && sh.audioCues?.scoreMood) audioIds.add(sh.audioCues.scoreMood);
     for (const fx of sh.audioCues?.cinematicSfx ?? []) audioIds.add(fx.id);
   }
+  for (const id of usedMusic ?? []) audioIds.add(id);
 
-  const audioAssets: Array<{ id: string; license: string; origin: string }> = [];
+  const audioAssets: ReadyToPublishMetadata['creditsAndLicenses']['audioAssets'] = [];
   for (const id of audioIds) {
     const sfx = options.audioRegistry.sfx.find((x) => x.id === id);
     if (sfx) audioAssets.push({ id: sfx.id, license: sfx.license, origin: sfx.source });
     const bgm = options.audioRegistry.bgm.find((x) => x.id === id);
-    if (bgm) audioAssets.push({ id: bgm.id, license: bgm.license, origin: bgm.source });
+    if (bgm) audioAssets.push({ id: bgm.id, license: bgm.license, origin: bgm.source, attribution: bgm.attribution });
     const amb = (options.audioRegistry.ambience ?? []).find((x) => x.id === id);
     if (amb) audioAssets.push({ id: amb.id, license: amb.license, origin: amb.source });
   }
@@ -191,7 +204,7 @@ export function generatePublishPackage(options: {
     '- Captions generated via `@remotion/captions` from forced-aligned timestamps.',
     '',
     '## Audio Assets',
-    ...audioAssets.map((a) => `- \`${a.id}\`: ${a.license} (${a.origin})`),
+    ...audioAssets.map((a) => `- \`${a.id}\`: ${a.license} (${a.origin})${a.attribution ? ` · ${a.attribution}` : ''}`),
     '',
     '## Scientific Sources',
     ...sourceLines,
@@ -223,7 +236,7 @@ export function generatePublishPackage(options: {
     ...audioAssets.map((a) => `- Audio \`${a.id}\`: ${a.license} (${a.origin})`),
   ];
 
-  const titleSuggestions = [
+  const titleSuggestions = hook ? [hook.title, ...hook.alternateTitles] : [
     options.brief.title,
     `${centralQuestion.replace(/[?.!]+$/, '')}? | TomHưng Vũ Trụ`,
     `TomHưng giải thích: ${options.brief.title}`,
@@ -234,7 +247,10 @@ export function generatePublishPackage(options: {
     path.join(options.outDir, `${options.brief.id}-preview.mp4`),
   ];
   const previewVideo = previewCandidates.find((p) => fs.existsSync(p));
-  const thumbPick = selectBestThumbnailFrame(options.timeline);
+  const thumbPick = hook && options.timeline
+    ? { frame: Math.min(options.timeline.totalFrames - 1, Math.round(options.timeline.fps * 1.05)),
+      reason: 'Hook title readable with the science hero.' }
+    : selectBestThumbnailFrame(options.timeline);
   let hasThumb = fs.existsSync(thumbFile);
   if (previewVideo) {
     try {
@@ -252,7 +268,10 @@ export function generatePublishPackage(options: {
   writeFileAtomic(descFile, `${descriptionText}\n`);
   writeFileAtomic(sourceCreditsFile, `${sourceCreditsLines.join('\n')}\n`);
   writeFileAtomic(creditsFile, `${creditsLines.join('\n')}\n`);
-  writeFileAtomic(titlesFile, `${JSON.stringify({ projectId: options.brief.id, suggestions: titleSuggestions }, null, 2)}\n`);
+  writeFileAtomic(titlesFile, `${JSON.stringify({
+    projectId: options.brief.id, suggestions: titleSuggestions,
+    ...(hook ? { thumbnailHeadline: hook.thumbnailHeadline } : {}),
+  }, null, 2)}\n`);
   writeFileAtomic(hashtagsFile, `${hashtags.join(' ')}\n`);
   writeFileAtomic(
     reportFile,
@@ -285,6 +304,8 @@ export function generatePublishPackage(options: {
     durationSec: options.durationSec,
     hashtags,
     description: descriptionText,
+    ...(hook ? { hook: { overlay: hook.displayLines, spokenText: hook.spokenText,
+      thumbnailHeadline: hook.thumbnailHeadline, preset: hook.preset } } : {}),
     sources: options.sourceLedger.sources.map((s) => ({
       id: s.id,
       publisher: s.publisher,

@@ -21,13 +21,37 @@
   "voicePresetLocked": "Xuân Vĩnh",
   "ttsNote": "Locked Shorts voice: voice-tomhung (VieNeu-TTS V3 Turbo preset 'Xuân Vĩnh' #14, local .venv-audio).",
   "runtimeVersion": "cosmic-motion-1.5.0",
-  "productionLockTag": "tomhung-production-v1.0",
+  "productionLockTag": "tomhung-production-v1.1",
+  "releaseLock": {
+    "tag": "tomhung-production-v1.1",
+    "status": "LOCKED",
+    "approvedDesign": ["hook-director", "hook-ab", "nebula-reverie-mix"],
+    "defaultBgmAssetId": "tomhung-nebula-reverie",
+    "deliveryRoot": "out/deliveries",
+    "musicLicenseGate": "required-for-master-and-public-release"
+  },
+  "hookDirector": {
+    "enabledForNewShorts": true,
+    "approval": "DESIGN_APPROVED",
+    "plan": "hook-plan.json",
+    "skill": "skills/hook-director/SKILL.md",
+    "presetRegistry": "assets/hook-presets.json",
+    "qaReport": "hook-qa-report.json"
+  },
   "defaultMode": "quality",
   "audioMixPresetDefault": "cinematic-balanced",
   "audioMixPresetsAllowed": ["cinematic-balanced", "cinematic-energetic", "original-soft"],
   "audioPresetLockStatus": "locked",
   "autoSoundDirectionDefault": true,
   "audioQaV2Default": true,
+  "audioMixPriority": ["voice", "sfx", "bgm"],
+  "preferredUserBgm": {
+    "assetId": "tomhung-quirky-cosmic-bgm",
+    "originalFilename": "In this town - Dreamcore (Roblox Nostalgia) (In this world) [ZFwBUTOrJwc].mp3",
+    "originalSha256": "088679c1c922a80a8c2372aec0224853370ef79e26ff51001c867433a2f6bcd4",
+    "privateReviewOnly": true,
+    "publishingRightsStatus": "unverified"
+  },
   "rhythmicAudioDefault": {
     "audioMixPreset": "cinematic-balanced",
     "autoSoundDirection": true,
@@ -66,8 +90,8 @@
   "masterRenderRequiresApproval": true,
   "approvedAssets": {
     "visualPrimitivesVersion": "cosmic-motion-1.3.0",
-    "audioBedRecommended": "cosmic-curiosity-bed",
-    "audioBedUserPreferred": "tomhung-quirky-cosmic-bgm",
+    "audioBedRecommended": "tomhung-nebula-reverie",
+    "audioBedUserPreferred": "tomhung-nebula-reverie",
     "ambienceRecommended": "deep-space-bed"
   }
 }
