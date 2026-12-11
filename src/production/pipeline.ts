@@ -40,6 +40,66 @@ import { generatePublishPackage } from './publish-package.ts';
 
 const DEFAULT_CHROME = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 
+export type AudioQaVerdict = 'AUDIO_QA_PASS' | 'AUDIO_QA_INCOMPLETE' | 'AUDIO_QA_FAIL' | 'NOT_RUN';
+
+export interface CompactQaSummary {
+  spaceQaStatus: 'PASS' | 'PASS_WITH_WARNINGS' | 'FAIL';
+  spaceQaWarnings: Array<{ id: string; status: string; details: string[] }>;
+  audioQaVerdict: AudioQaVerdict;
+  audioQaDetails: string[];
+  audioLoudnessLufs: number | null;
+  audioHeadroomDb: number | null;
+  renderedMotionQaStatus: UnifiedQaStatus;
+  renderedMotionIssues: number;
+  creativeQaStatus: 'PASS' | 'PASS_WITH_WARNINGS' | 'FAIL' | 'NOT_RUN';
+  creativeQaIssues: number;
+  previewPath: string;
+  contactSheetPath: string;
+  renderLogPath: string;
+  bundleLitePath: string | null;
+}
+
+export function mapAudioQaStatusToVerdict(rawStatus?: string | null): AudioQaVerdict {
+  if (!rawStatus) return 'NOT_RUN';
+  if (rawStatus === 'pass') return 'AUDIO_QA_PASS';
+  if (rawStatus === 'incomplete') return 'AUDIO_QA_INCOMPLETE';
+  if (rawStatus === 'fail') return 'AUDIO_QA_FAIL';
+  return 'NOT_RUN';
+}
+
+export function buildCompactQaSummary(input: {
+  spaceQa: ReturnType<typeof runSpaceExplainerQa>;
+  audioQa?: { status?: string; details?: string[]; loudness?: { integratedLufs?: number | null }; minimumHeadroomDb?: number | null } | null;
+  renderedMotionStatus?: UnifiedQaStatus;
+  renderedMotionIssuesCount?: number;
+  creativeQaStatus?: 'PASS' | 'PASS_WITH_WARNINGS' | 'FAIL' | 'NOT_RUN';
+  creativeQaIssuesCount?: number;
+  previewPath: string;
+  contactSheetPath: string;
+  renderLogPath: string;
+  bundleLitePath?: string | null;
+}): CompactQaSummary {
+  const spaceQaWarnings = [...input.spaceQa.automatedChecks.checks, ...input.spaceQa.explainerChecks]
+    .filter((c) => c.status === 'warn' || c.status === 'fail')
+    .map((c) => ({ id: c.id, status: c.status, details: c.details }));
+  return {
+    spaceQaStatus: input.spaceQa.overallStatus,
+    spaceQaWarnings,
+    audioQaVerdict: mapAudioQaStatusToVerdict(input.audioQa?.status ?? null),
+    audioQaDetails: input.audioQa?.details ?? [],
+    audioLoudnessLufs: input.audioQa?.loudness?.integratedLufs ?? null,
+    audioHeadroomDb: input.audioQa?.minimumHeadroomDb ?? null,
+    renderedMotionQaStatus: input.renderedMotionStatus ?? 'NOT_RUN',
+    renderedMotionIssues: input.renderedMotionIssuesCount ?? 0,
+    creativeQaStatus: input.creativeQaStatus ?? 'NOT_RUN',
+    creativeQaIssues: input.creativeQaIssuesCount ?? 0,
+    previewPath: input.previewPath,
+    contactSheetPath: input.contactSheetPath,
+    renderLogPath: input.renderLogPath,
+    bundleLitePath: input.bundleLitePath ?? null,
+  };
+}
+
 export interface ProductionStageOptions {
   root?: string;
   projectDir: string;
@@ -903,7 +963,12 @@ export function renderProjectPreview(options: ProductionStageOptions) {
     if (fs.existsSync(DEFAULT_CHROME)) {
       args.push('--browser-executable', DEFAULT_CHROME);
     }
-    execFileSync(process.execPath, args, { cwd: root, stdio: 'inherit' });
+    const renderLogPath = path.join(outDir, 'render-preview.log');
+    execFileSync(
+      process.execPath,
+      [path.join(root, 'scripts/production/render-compact-log.mjs'), renderLogPath, ...args],
+      { cwd: root, stdio: 'inherit' },
+    );
     previewWallMs = Math.round(performance.now() - t0);
     previewCache = 'miss';
     recordStageCompletion(state, 'preview', {
@@ -1034,6 +1099,12 @@ export async function runFullProduction(options: ProductionStageOptions) {
   const voManifest = VoManifestSchema.parse(readJson(path.join(projectDir, 'vo.manifest.json')));
   const timeline = readJson(path.join(projectDir, 'timeline.json')) as ReturnType<typeof compileTimeline>;
 
+  let audioQaData: { status?: string; details?: string[]; loudness?: { integratedLufs?: number | null }; minimumHeadroomDb?: number | null } | null = null;
+  let renderedMotionStatusSummary: UnifiedQaStatus = 'NOT_RUN';
+  let renderedMotionIssuesCount = 0;
+  let creativeQaStatusSummary: 'PASS' | 'PASS_WITH_WARNINGS' | 'FAIL' | 'NOT_RUN' = 'NOT_RUN';
+  let creativeQaIssuesCount = 0;
+
   if (valRes.brief.style === 'cosmic-motion-v1' || timeline.motionTimeline) {
     const timelinePath = path.join(projectDir, 'timeline.json');
     const advChromeOut = path.join(outDir, 'rendered-visual-qa.json');
@@ -1093,6 +1164,8 @@ export async function runFullProduction(options: ProductionStageOptions) {
           rootDir: root,
           sampleFps: 6,
         });
+        renderedMotionStatusSummary = motionRes.report.status;
+        renderedMotionIssuesCount = motionRes.report.issues.length;
         renderedMotionQa = {
           status: motionRes.report.status,
           details:
@@ -1103,6 +1176,8 @@ export async function runFullProduction(options: ProductionStageOptions) {
                 ],
         };
       } catch (err) {
+        renderedMotionStatusSummary = 'FAIL';
+        renderedMotionIssuesCount = 1;
         renderedMotionQa = {
           status: 'FAIL',
           details: [err instanceof Error ? err.message : String(err)],
@@ -1134,12 +1209,15 @@ export async function runFullProduction(options: ProductionStageOptions) {
       `${JSON.stringify(unifiedQa.semanticVisual, null, 2)}\n`,
     );
     writeFileAtomic(path.join(outDir, 'audio-qa-report.json'), `${JSON.stringify(unifiedQa.level6, null, 2)}\n`);
+    audioQaData = unifiedQa.level6;
     const creativeQa = runCreativeQa({
       brief: valRes.brief,
       timeline,
       voManifest,
       comprehensionQuestions,
     });
+    creativeQaStatusSummary = creativeQa.status;
+    creativeQaIssuesCount = creativeQa.issues.length;
     writeFileAtomic(path.join(outDir, 'creative-qa-report.json'), `${JSON.stringify(creativeQa, null, 2)}\n`);
   }
   const qaWallMs = Math.round(performance.now() - tQa0 - prevRes.previewWallMs - publishWallMs);
@@ -1199,7 +1277,20 @@ export async function runFullProduction(options: ProductionStageOptions) {
       })
     : undefined;
 
-  return { benchmark, qa: qaRes.qa, state, publishPackage: pubRes.metadata, bundle, fullBundle };
+  const qaSummary = buildCompactQaSummary({
+    spaceQa: qaRes.qa,
+    audioQa: audioQaData,
+    renderedMotionStatus: renderedMotionStatusSummary,
+    renderedMotionIssuesCount,
+    creativeQaStatus: creativeQaStatusSummary,
+    creativeQaIssuesCount,
+    previewPath: toRel(root, prevRes.previewPath),
+    contactSheetPath: toRel(root, prevRes.sheetPath),
+    renderLogPath: toRel(root, path.join(outDir, 'render-preview.log')),
+    bundleLitePath: bundle?.zipPath ?? null,
+  });
+
+  return { benchmark, qa: qaRes.qa, qaSummary, state, publishPackage: pubRes.metadata, bundle, fullBundle };
 }
 
 export function approveProjectPreview(options: {
@@ -1323,6 +1414,7 @@ export function renderProjectMaster(options: ProductionStageOptions) {
   const masterPath = path.join(outDir, `${brief.id}-1080x1920.mp4`);
   const t0 = performance.now();
   const remotionBin = path.join(root, 'node_modules/@remotion/cli/remotion-cli.js');
+  const imageFormat = options.imageFormat ?? 'png';
   const args = [
     remotionBin,
     'render',
@@ -1334,11 +1426,20 @@ export function renderProjectMaster(options: ProductionStageOptions) {
     '--public-dir',
     stagedPublicDir,
     `--concurrency=${options.concurrency ?? 3}`,
+    `--image-format=${imageFormat}`,
   ];
+  if (imageFormat === 'jpeg' && options.jpegQuality !== undefined) {
+    args.push(`--jpeg-quality=${Math.max(1, Math.min(100, Math.round(options.jpegQuality)))}`);
+  }
   if (fs.existsSync(DEFAULT_CHROME)) {
     args.push('--browser-executable', DEFAULT_CHROME);
   }
-  execFileSync(process.execPath, args, { cwd: root, stdio: 'inherit' });
+  const masterLogPath = path.join(outDir, 'render-master.log');
+  execFileSync(
+    process.execPath,
+    [path.join(root, 'scripts/production/render-compact-log.mjs'), masterLogPath, ...args],
+    { cwd: root, stdio: 'inherit' },
+  );
   const wallMs = Math.round(performance.now() - t0);
   const timeline = readJson(path.join(projectDir, 'timeline.json')) as ReturnType<typeof compileTimeline>;
   const verification = verifyEncodedVideo(masterPath, {

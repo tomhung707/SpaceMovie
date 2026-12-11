@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1.0",
+  "note": "Verified canonical astronomical constants cached from Phase 12E source ledgers. Reuse for baseline facts; always run web_search to verify topic-specific claims.",
+  "verifiedAt": "2026-12-11",
+  "sources": [
+    {
+      "id": "SRC-NIST-LIGHT",
+      "publisher": "NIST",
+      "title": "Meet the Constants",
+      "url": "https://www.nist.gov/si-redefinition/meet-constants",
+      "facts": [
+        "Tốc độ ánh sáng trong chân không c = 299.792,458 km/giây (299.792.458 m/s, giá trị định nghĩa chính xác)."
+      ]
+    },
+    {
+      "id": "SRC-NASA-MOON",
+      "publisher": "NASA Science",
+      "title": "Moon: Facts",
+      "url": "https://science.nasa.gov/moon/facts/",
+      "facts": [
+        "Khoảng cách trung bình Trái Đất – Mặt Trăng: 384.400 km (~1,28 giây ánh sáng từ tâm–tâm).",
+        "Chu kỳ tự quay và chu kỳ quỹ đạo của Mặt Trăng đồng bộ ~27,3 ngày."
+      ]
+    },
+    {
+      "id": "SRC-NASA-VOYAGER-LIGHTDAY",
+      "publisher": "NASA Science",
+      "title": "Voyager 1: What Is a Light-Day",
+      "url": "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/",
+      "facts": [
+        "Ánh sáng từ Mặt Trời tới Trái Đất (1 AU) mất khoảng 8 phút 20 giây."
+      ]
+    },
+    {
+      "id": "SRC-NASA-EARTH",
+      "publisher": "NASA Science",
+      "title": "Earth: Facts",
+      "url": "https://science.nasa.gov/earth/facts/",
+      "facts": [
+        "Mật độ trung bình của Trái Đất khoảng 5,51 g/cm³; tự quay tạo chu kỳ ngày đêm và độ nghiêng trục tạo các mùa."
+      ]
+    },
+    {
+      "id": "SRC-NASA-SATURN",
+      "publisher": "NASA Science",
+      "title": "Saturn: Facts",
+      "url": "https://science.nasa.gov/saturn/facts/",
+      "facts": [
+        "Mật độ trung bình của Sao Thổ khoảng 0,687 g/cm³ (thấp hơn nước lỏng ~1,00 g/cm³)."
+      ]
+    },
+    {
+      "id": "SRC-NOAA-TIDES",
+      "publisher": "NOAA National Ocean Service",
+      "title": "What Causes Tides? & Tidal Variations",
+      "url": "https://oceanservice.noaa.gov/education/tutorial_tides/tides02_cause.html",
+      "facts": [
+        "Lực tạo triều của Mặt Trời xấp xỉ một nửa (khoảng 46%) lực tạo triều của Mặt Trăng."
+      ]
+    }
+  ]
+}

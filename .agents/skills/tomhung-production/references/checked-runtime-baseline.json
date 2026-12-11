@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "verifiedAt": "2026-12-10T21:00:00Z",
+  "verifiedAt": "2026-12-11T02:10:00Z",
   "note": "Do NOT run npm test, typecheck, or explorer:build inside normal standalone topic sessions; runtime is pre-verified.",
   "runtimeVersion": "cosmic-motion-1.5.0",
   "lockedStyle": "cosmic-motion-v1",
@@ -16,8 +16,8 @@
   "cameraPresetsValidatedCrossTopic": 6,
   "verifiedChecks": {
     "typecheckPassed": true,
-    "testsTotal": 287,
-    "testsPassed": 285,
+    "testsTotal": 290,
+    "testsPassed": 288,
     "testsFailed": 0,
     "testsSkipped": 2,
     "explorerBuildPassed": true,

@@ -256,6 +256,7 @@ async function main() {
             humanApprovalStatus: res.state.approval.status,
             masterRenderSkipped: true,
             bundleZip: res.bundle?.zipPath ?? null,
+            qaSummary: res.qaSummary,
             benchmark: res.benchmark,
           },
           null,
@@ -306,7 +307,13 @@ async function main() {
     }
     case 'preview': {
       const projectDir = arg1 ?? getFlag('--project=') ?? 'projects/cosmic-ep02-black-hole';
-      console.log(JSON.stringify(renderProjectPreview({ root, projectDir, outDir, force, concurrency, previewScale }), null, 2));
+      console.log(
+        JSON.stringify(
+          renderProjectPreview({ root, projectDir, outDir, force, concurrency, previewScale, imageFormat, jpegQuality }),
+          null,
+          2,
+        ),
+      );
       return;
     }
     case 'run': {
@@ -314,7 +321,19 @@ async function main() {
       if (!projectDir) throw new Error('Usage: studio-cli run <projectDir>');
       console.log(
         JSON.stringify(
-          await runFullProduction({ root, projectDir, outDir, force: true, concurrency, previewScale, mode, previewOnly, durationRange }),
+          await runFullProduction({
+            root,
+            projectDir,
+            outDir,
+            force: true,
+            concurrency,
+            previewScale,
+            imageFormat,
+            jpegQuality,
+            mode,
+            previewOnly,
+            durationRange,
+          }),
           null,
           2,
         ),
@@ -326,7 +345,19 @@ async function main() {
       if (!projectDir) throw new Error('Usage: studio-cli resume <projectDir>');
       console.log(
         JSON.stringify(
-          await runFullProduction({ root, projectDir, outDir, force: false, concurrency, previewScale, mode, previewOnly, durationRange }),
+          await runFullProduction({
+            root,
+            projectDir,
+            outDir,
+            force: false,
+            concurrency,
+            previewScale,
+            imageFormat,
+            jpegQuality,
+            mode,
+            previewOnly,
+            durationRange,
+          }),
           null,
           2,
         ),
@@ -344,7 +375,13 @@ async function main() {
     case 'master': {
       const projectDir = arg1 ?? getFlag('--project=');
       if (!projectDir) throw new Error('Usage: studio-cli master <projectDir>');
-      console.log(JSON.stringify(renderProjectMaster({ root, projectDir, outDir, concurrency }), null, 2));
+      console.log(
+        JSON.stringify(
+          renderProjectMaster({ root, projectDir, outDir, concurrency, imageFormat, jpegQuality }),
+          null,
+          2,
+        ),
+      );
       return;
     }
     case 'publish-package': {

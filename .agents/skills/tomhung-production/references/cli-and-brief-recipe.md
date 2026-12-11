@@ -12,14 +12,20 @@ npm.cmd run produce -- --preflight --project=projects/cosmic-<slug>
 npm.cmd run produce -- --project=projects/cosmic-<slug> --mode=quality --preview-only --bundle
 
 # 4) Resume after interruption or targeted brief refinement without re-synthesizing valid VO
-npm.cmd run produce -- --project=projects/cosmic-<slug> --resume --preview-only --bundle
+npm.cmd run produce -- --project=projects/cosmic-<slug> --resume --preview-only --bundle --concurrency=4
 
 # 5) Inspect checkpoint state without mutating artifacts
 npm.cmd run produce -- --project=projects/cosmic-<slug> --status
+
+# 6) After HUMAN approval: check master gate, approve, and render 1080x1920 Full HD master
+npm.cmd run produce -- --master-preflight --project=projects/cosmic-<slug>
+npm.cmd run produce -- approve projects/cosmic-<slug> --by="user"
+npm.cmd run produce -- master projects/cosmic-<slug> --concurrency=4 --image-format=jpeg --jpeg-quality=90
 ```
 
 ## 2. Registered Asset IDs (Never Invent Unregistered IDs!)
-- **Visual `style`:** `"cosmic-motion-v1"` (`runtimeVersion: "cosmic-motion-1.3.0"`)
+- **Visual `style`:** `"cosmic-motion-v1"` (`runtimeVersion: "cosmic-motion-1.5.0"`)
+- **Compact Console & QA Fields (`qaSummary`):** Remotion raw frame progress goes to `out/cosmic-<slug>/render-preview.log` (or `render-master.log`). Read `qaSummary` from CLI output or exact top-level fields: `qa-report.json` -> `overallStatus` (`PASS` / `PASS_WITH_WARNINGS` / `FAIL`), `audio-qa-report.json` -> `status` (`pass` -> `AUDIO_QA_PASS`, `incomplete` -> `AUDIO_QA_INCOMPLETE`), `rendered-motion-qa.json` -> `status`, `creative-qa-report.json` -> `status`.
 - **Character `kind`:** `"tomhung-cosmic-v1"`, `"guide-probe-v1"`
 - **Celestial / Scene `MotionObjectKind`s:**
   `"earth"`, `"sun"`, `"moon"`, `"saturn"`, `"venus"`, `"mercury"`, `"black-hole"`, `"galaxy"`, `"comet"`, `"nebula-flow"`, `"diagram-graph"`, `"marble"`, `"asteroid"`, `"orbit-ring"`, `"light-ray"`, `"photon-stream"`, `"gravity-grid"`, `"atmospheric-layer"`, `"cutaway-disc"`, `"particle-field"`, `"scale-ruler"`, `"human-silhouette"`, `"clock-dial"`, `"timeline-bar"`, `"comparison-bar"`, `"thermometer"`, `"gauge"`, `"data-callout"`, `"leader-line"`, `"science-icon"`
