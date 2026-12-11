@@ -21,7 +21,11 @@
   "ttsNote": "Local VieNeu-TTS V3 Turbo candidate preset in .venv-audio; pending formal user voice lock.",
   "runtimeVersion": "cosmic-motion-1.5.0",
   "defaultMode": "quality",
+  "audioMixPresetCandidate": "cinematic-balanced",
+  "audioPresetLockStatus": "pending-human-approval",
+  "autoSoundDirectionCandidate": true,
   "rhythmicAudioDefault": {
+    "note": "Legacy Phase 12C-13A baseline preserved until user selects Preset B or C in Phase 13B.",
     "masteringPreset": "shorts-14lufs",
     "minVoHeadroomDb": 14,
     "underscoreAmbienceGain": 0.016,

@@ -3,6 +3,7 @@ import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import type { CompiledTimeline } from '../../../contracts/timeline.schema.ts';
 import { temporaryAudioDir } from '../local-runtime.ts';
+import { resolveAudioMixPreset } from './audio-presets.ts';
 import {
   buildCinematicPlan, buildDuckedMasterGraph, buildTrackGraph, cinematicTracks,
   duckingKeyframes, masterSampleRate, publicAudioPath, type MixClip,
@@ -124,6 +125,9 @@ export async function mixCinematic(input: {
     await writeEnvelope(envelope, duckingKeyframes(timeline), plan.samplesPerFrame);
     const premaster = path.join(temp, 'premaster.wav');
     const rhythmic = plan.rhythmic;
+    const presetConfig = timeline.rhythmicAudio?.audioMixPreset
+      ? resolveAudioMixPreset(timeline.rhythmicAudio.audioMixPreset)
+      : undefined;
     const checkHeadroom = rhythmic !== undefined && timeline.voSpans.length > 0;
     const exportAuditStems = Boolean(stemsDir) || checkHeadroom;
     const auditStems: Record<string, string> = exportAuditStems ? {
@@ -135,7 +139,12 @@ export async function mixCinematic(input: {
         sfxPostDuck: path.join(temp, 'sfx-post-duck.wav'),
       } : {}),
     } : {};
-    await renderFloat(temp, premaster, buildDuckedMasterGraph(stems, envelope, exportAuditStems, rhythmic?.breathPockets), auditStems);
+    await renderFloat(
+      temp,
+      premaster,
+      buildDuckedMasterGraph(stems, envelope, exportAuditStems, rhythmic?.breathPockets, presetConfig, timeline.ducking),
+      auditStems,
+    );
     const headroom = checkHeadroom ? await verifyVoHeadroom({
       voice: auditStems.dialogue, background: auditStems.background,
       underscore: auditStems.underscore, sfx: auditStems.sfxPostDuck,

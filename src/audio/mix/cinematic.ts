@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import type { AudioTrackName, SpatialHint } from '../../../contracts/audio.schema.ts';
 import type { CompiledTimeline, ContinuousAudioSpan } from '../../../contracts/timeline.schema.ts';
+import type { AudioMixPresetConfig } from './audio-presets.ts';
 import { computeDuckingGain } from './ducking.ts';
 import { breathPocketFilter, buildRhythmicAudioAdjustments, type BreathPocket } from './rhythmic-schedule.ts';
 import {
@@ -235,18 +236,72 @@ export function duckingKeyframes(timeline: Pick<CompiledTimeline, 'totalFrames' 
 }
 
 export function buildDuckedMasterGraph(
-  orderedStems: string[], envelope: string, exportStems = false, pockets?: readonly BreathPocket[],
+  orderedStems: string[],
+  envelope: string,
+  exportStems = false,
+  pockets?: readonly BreathPocket[],
+  mixPreset?: AudioMixPresetConfig,
+  duckConfig?: CompiledTimeline['ducking'],
 ) {
   const inputs = orderedStems.flatMap((filename) => ['-i', filename]);
   inputs.push('-f', 'f32le', '-ar', String(masterSampleRate), '-ac', '1', '-i', envelope);
   const voice = cinematicTracks.flatMap((track, i) => voiceTracks.has(track) ? [`[${i}:a]`] : []);
   const foley = cinematicTracks.indexOf('foley');
   const sfx = cinematicTracks.indexOf('cinematicSfx');
-  const effects = (['ambience', 'score'] as const).map((track) => `[${cinematicTracks.indexOf(track)}:a]`);
-  const sfxInput = exportStems ? '[sfxDry]' : '[' + sfx + ':a]';
-  const foleyInput = exportStems ? '[foleyDry]' : '[' + foley + ':a]';
-  if (!pockets) effects.push(sfxInput);
   const sum = (labels: string[]) => `${labels.join('')}amix=inputs=${labels.length}:duration=first:normalize=0:dropout_transition=0`;
+
+  // Legacy / Original Soft exact path preserves existing tests byte-for-byte
+  if (!mixPreset || mixPreset.id === 'original-soft') {
+    const effects = (['ambience', 'score'] as const).map((track) => `[${cinematicTracks.indexOf(track)}:a]`);
+    const sfxInput = exportStems ? '[sfxDry]' : '[' + sfx + ':a]';
+    const foleyInput = exportStems ? '[foleyDry]' : '[' + foley + ':a]';
+    if (!pockets) effects.push(sfxInput);
+    return {
+      inputs,
+      graph: [
+        ...(exportStems ? [
+          `[${foley}:a]asplit=2[foleyDry][foleyStem]`,
+          `[${sfx}:a]asplit=2[sfxDry][sfxStem]`,
+          `${sum(['[foleyStem]', '[sfxStem]'])}[sfx]`,
+        ] : []),
+        '[' + orderedStems.length + ':a]asplit=2[bedGain][foleyGain]',
+        '[bedGain]aeval=0.70*val(0),pan=stereo|c0=c0|c1=c0' +
+          (pockets ? ',asplit=2[envelope][sfxEnvelope]' : '[envelope]'),
+        // Half the attenuation in dB preserves contact transients under VO. The fixed
+        // trim leaves headroom when dialogue drops away, and an authored zero still mutes.
+        '[foleyGain]aeval=0.58*sqrt(val(0)),pan=stereo|c0=c0|c1=c0[contactEnvelope]',
+        foleyInput + '[contactEnvelope]amultiply[contacts]',
+        sum(effects) + (pockets?.length ? ',' + breathPocketFilter(pockets) : '') + '[effects]',
+        '[effects][envelope]amultiply[ducked]',
+        `${sum(voice)}${exportStems ? ',asplit=2[voice][dialogue]' : '[voice]'}`,
+        ...(pockets ? [
+          sfxInput + '[sfxEnvelope]amultiply[cinematicFx]',
+          sum(['[contacts]', '[cinematicFx]']) + (exportStems ? ',asplit=2[fx][sfxPostDuck]' : '[fx]'),
+          ...(exportStems ? ['[ducked]asplit=2[underscoreMix][underscore]'] : []),
+        ] : []),
+        sum(pockets ? [exportStems ? '[underscoreMix]' : '[ducked]', '[fx]'] : ['[ducked]', '[contacts]']) +
+          (exportStems ? ',asplit=2[bed][background]' : '[bed]'),
+        `${sum(['[voice]', '[bed]'])}[mix]`,
+      ].join(';\n'),
+    };
+  }
+
+  // Cinematic Balanced / Energetic bus graph: shaped BGM EQ+comp, tuned bedScale, independent gentle SFX duck
+  const ambIdx = cinematicTracks.indexOf('ambience');
+  const scoreIdx = cinematicTracks.indexOf('score');
+  const sfxRaw = exportStems ? '[sfxDry]' : `[${sfx}:a]`;
+  const foleyInput = exportStems ? '[foleyDry]' : `[${foley}:a]`;
+  const bedRatio = duckConfig && duckConfig.baseGain > 0 ? Math.min(0.95, duckConfig.duckedGain / duckConfig.baseGain) : 0.45;
+  const sfxFloor = mixPreset.sfxDuckFloorGain;
+  const envSplit = `[${orderedStems.length}:a]asplit=3[bedGain][foleyGain][sfxRawEnv]`;
+  const scoreChain = mixPreset.bgmEqFilter
+    ? `[${scoreIdx}:a]${mixPreset.bgmEqFilter}[scoreBus]`
+    : `[${scoreIdx}:a]acopy[scoreBus]`;
+  const sfxChain = mixPreset.sfxFilter
+    ? `${sfxRaw}${mixPreset.sfxFilter}[sfxShaped]`
+    : `${sfxRaw}acopy[sfxShaped]`;
+  const sfxEnvExpr = `if(lte(val(0),${bedRatio}),${sfxFloor},${sfxFloor}+(1-${sfxFloor})*min(1,max(0,(val(0)-${bedRatio})/(1-${bedRatio}))))`;
+
   return {
     inputs,
     graph: [
@@ -255,23 +310,20 @@ export function buildDuckedMasterGraph(
         `[${sfx}:a]asplit=2[sfxDry][sfxStem]`,
         `${sum(['[foleyStem]', '[sfxStem]'])}[sfx]`,
       ] : []),
-      '[' + orderedStems.length + ':a]asplit=2[bedGain][foleyGain]',
-      '[bedGain]aeval=0.70*val(0),pan=stereo|c0=c0|c1=c0' +
-        (pockets ? ',asplit=2[envelope][sfxEnvelope]' : '[envelope]'),
-      // Half the attenuation in dB preserves contact transients under VO. The fixed
-      // trim leaves headroom when dialogue drops away, and an authored zero still mutes.
-      '[foleyGain]aeval=0.58*sqrt(val(0)),pan=stereo|c0=c0|c1=c0[contactEnvelope]',
-      foleyInput + '[contactEnvelope]amultiply[contacts]',
-      sum(effects) + (pockets?.length ? ',' + breathPocketFilter(pockets) : '') + '[effects]',
-      '[effects][envelope]amultiply[ducked]',
+      envSplit,
+      scoreChain,
+      sfxChain,
+      `[bedGain]aeval=${mixPreset.bedScale}*val(0),pan=stereo|c0=c0|c1=c0[envelope]`,
+      `[foleyGain]aeval=0.72*sqrt(val(0)),pan=stereo|c0=c0|c1=c0[contactEnvelope]`,
+      `[sfxRawEnv]aeval='${sfxEnvExpr}',pan=stereo|c0=c0|c1=c0[sfxEnvelope]`,
+      `${foleyInput}[contactEnvelope]amultiply[contacts]`,
+      `${sum([`[${ambIdx}:a]`, '[scoreBus]'])}${pockets?.length ? ',' + breathPocketFilter(pockets) : ''}[effects]`,
+      `[effects][envelope]amultiply[ducked]`,
       `${sum(voice)}${exportStems ? ',asplit=2[voice][dialogue]' : '[voice]'}`,
-      ...(pockets ? [
-        sfxInput + '[sfxEnvelope]amultiply[cinematicFx]',
-        sum(['[contacts]', '[cinematicFx]']) + (exportStems ? ',asplit=2[fx][sfxPostDuck]' : '[fx]'),
-        ...(exportStems ? ['[ducked]asplit=2[underscoreMix][underscore]'] : []),
-      ] : []),
-      sum(pockets ? [exportStems ? '[underscoreMix]' : '[ducked]', '[fx]'] : ['[ducked]', '[contacts]']) +
-        (exportStems ? ',asplit=2[bed][background]' : '[bed]'),
+      `[sfxShaped][sfxEnvelope]amultiply[cinematicFx]`,
+      `${sum(['[contacts]', '[cinematicFx]'])}${exportStems ? ',asplit=2[fx][sfxPostDuck]' : '[fx]'}`,
+      ...(exportStems ? ['[ducked]asplit=2[underscoreMix][underscore]'] : []),
+      `${sum([exportStems ? '[underscoreMix]' : '[ducked]', '[fx]'])}${exportStems ? ',asplit=2[bed][background]' : '[bed]'}`,
       `${sum(['[voice]', '[bed]'])}[mix]`,
     ].join(';\n'),
   };

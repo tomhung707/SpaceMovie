@@ -1368,6 +1368,118 @@
         "brand-signature"
       ],
       "notes": "Original E5–G5–C6 cosmic host signature with a C5 tail."
+    },
+    {
+      "id": "cosmic-riser",
+      "path": "sfx/cosmic-riser.wav",
+      "durationMs": 1600,
+      "category": "cinematic",
+      "defaultVolume": 0.45,
+      "spatialDefault": {
+        "pan": 0,
+        "distance": 1
+      },
+      "version": "1.0.0",
+      "source": "scripts/audio/make_phase13b_cosmic_sfx.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/sfx/cosmic-riser.wav",
+      "compatibleRigs": [
+        "cosmic-motion-v1",
+        "tomhung-cosmic-v1"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio).",
+      "libraryGroup": "Cosmic",
+      "tags": [
+        "riser",
+        "climax",
+        "swell",
+        "cosmic"
+      ]
+    },
+    {
+      "id": "cosmic-digital-tick",
+      "path": "sfx/cosmic-digital-tick.wav",
+      "durationMs": 120,
+      "category": "ui-sting",
+      "defaultVolume": 0.38,
+      "spatialDefault": {
+        "pan": 0,
+        "distance": 1
+      },
+      "version": "1.0.0",
+      "source": "scripts/audio/make_phase13b_cosmic_sfx.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/sfx/cosmic-digital-tick.wav",
+      "compatibleRigs": [
+        "cosmic-motion-v1",
+        "tomhung-cosmic-v1"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio).",
+      "libraryGroup": "Cosmic",
+      "tags": [
+        "tick",
+        "metric",
+        "counter",
+        "ui"
+      ]
+    },
+    {
+      "id": "cosmic-energy-pulse",
+      "path": "sfx/cosmic-energy-pulse.wav",
+      "durationMs": 550,
+      "category": "cinematic",
+      "defaultVolume": 0.44,
+      "spatialDefault": {
+        "pan": 0,
+        "distance": 1
+      },
+      "version": "1.0.0",
+      "source": "scripts/audio/make_phase13b_cosmic_sfx.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/sfx/cosmic-energy-pulse.wav",
+      "compatibleRigs": [
+        "cosmic-motion-v1",
+        "tomhung-cosmic-v1"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio).",
+      "libraryGroup": "Cosmic",
+      "tags": [
+        "energy",
+        "photon",
+        "pulse",
+        "cosmic"
+      ]
+    },
+    {
+      "id": "cosmic-sweep-wide",
+      "path": "sfx/cosmic-sweep-wide.wav",
+      "durationMs": 950,
+      "category": "cinematic",
+      "defaultVolume": 0.46,
+      "spatialDefault": {
+        "pan": 0,
+        "distance": 1
+      },
+      "version": "1.0.0",
+      "source": "scripts/audio/make_phase13b_cosmic_sfx.py",
+      "license": "ORIGINAL-INTERNAL",
+      "preview": "public/sfx/cosmic-sweep-wide.wav",
+      "compatibleRigs": [
+        "cosmic-motion-v1",
+        "tomhung-cosmic-v1"
+      ],
+      "author": "Animation Studio",
+      "attribution": "Animation Studio (internal procedural audio).",
+      "libraryGroup": "Cosmic",
+      "tags": [
+        "sweep",
+        "camera",
+        "zoom",
+        "transition"
+      ]
     }
   ],
   "voices": [

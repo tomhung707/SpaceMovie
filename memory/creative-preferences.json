@@ -59,6 +59,10 @@
     { "id": "L31", "sourcePhase": "12E", "rule": "Set showNearFarMarkers: true, showSelfRotationArc: true, and orbitalDirection on Moon tidal-lock diagrams so synchronous spin vs orbital motion is visually explicit." },
     { "id": "L32", "sourcePhase": "12E", "rule": "Set safeViewportMarginPx: 96 on corner clock-dial/inset elements and keep secondary hero objects inside [80..1000] px under focus-shift zoom so FAULT_CAMERA_LOST_HERO never fires." },
     { "id": "L33", "sourcePhase": "12E", "rule": "Point tomhung gestureTargetObjectId only at stationary anchors (never fast-orbiting moons past mid-shot) or use neutral/curious/follow-object motions." },
-    { "id": "L34", "sourcePhase": "12E", "rule": "Never display unverified fake intermediate countdown values or low-contrast transparent dark bubble washes over body text." }
+    { "id": "L34", "sourcePhase": "12E", "rule": "Never display unverified fake intermediate countdown values or low-contrast transparent dark bubble washes over body text." },
+    { "id": "L35", "sourcePhase": "13B", "rule": "Never ship cosmic explainer Shorts without audible BGM or with buried BGM/SFX (-44 to -56 LUFS). Target BGM clearly audible beneath speech (12-21 LU below voice on Shorts) with 2 kHz speech-carve EQ and dynamic ducking." },
+    { "id": "L36", "sourcePhase": "13B", "rule": "Use deterministic 6-category Sound Direction (foreground, character acting, camera/transition, scientific reveal/pulse, hero UI/metric tick, pre-payoff riser/resolve) with stereo pan from scene X and cooldowns to avoid spam or 3x asset repeats." },
+    { "id": "L37", "sourcePhase": "13B", "rule": "Pair sound enhancements with transient-controlled bus compression so mobile VO speech clarity (1-4 kHz masking SNR >= 11-13 dB) and peak headroom stay intact without muting SFX body." },
+    { "id": "L38", "sourcePhase": "13B", "rule": "Audio QA 2.0 must measure individual post-master stems and keep mixQualityStatus strictly separate from CTC alignmentConfidenceStatus (AUDIO_QA_INCOMPLETE) and unexecuted humanListeningTest (PENDING_HUMAN_REVIEW)." }
   ]
 }
