@@ -130,7 +130,7 @@ function visual(e,camera,cameraProjection,frame){
   return group(art,...projected,1,angle,`opacity="${n(e.opacity)}"`);
 }
 
-export function compose(spec,scene,local,frames,absolute){
+export function compose(spec,scene,local,frames,absolute,plugins={}){
   const p=local/Math.max(1,frames-1);
   const entities=objectsAt(scene,p);
   const anchor=(ref)=>{
@@ -140,10 +140,11 @@ export function compose(spec,scene,local,frames,absolute){
     const offset=e.anchors?.[key]??assetIndex[e.asset]?.anchors[key]??[0,0,0];
     return add(e.position,mul(rotate(offset,e.rotation),e.scale*(e.radius??1)));
   };
-  const c=cameraAt(scene.camera,p,anchor), projected=ref=>project(anchor(ref),c);
-  let art=skyFrame(-c.pos[0]*14+(scene.parallaxOffset??0),absolute/30,scene.background??'blue');
+  const c=(plugins.camera??cameraAt)(scene.camera,p,anchor), projected=ref=>project(anchor(ref),c);
+  const context={scene,camera:c,p,anchor,projected,frame:absolute,entities};
+  let art=plugins.environment?.(context)??skyFrame(-c.pos[0]*14+(scene.parallaxOffset??0),absolute/30,scene.background??'blue');
   const order=[...entities.values()].sort((a,b)=>(a.layer??0)-(b.layer??0)||toCamera(b.position,c)[2]-toCamera(a.position,c)[2]||a.id.localeCompare(b.id));
-  art+=order.map(e=>visual(e,c,projected,absolute)).join('');
+  art+=order.map(e=>e.opacity<=.001?'':(plugins.asset?.(e,context)??visual(e,c,projected,absolute))).join('');
   for(const l of scene.links??[]){
     const a=projected(l.from),b=projected(l.to);
     if(a&&b&&(l.start??0)<=p){
@@ -152,7 +153,7 @@ export function compose(spec,scene,local,frames,absolute){
     }
   }
   const labels=[];
-  for(const l of scene.text??[]){
+  for(const l of plugins.annotations?[]:scene.text??[]){
     if(p<(l.start??0)||p>(l.end??1))continue;
     const raw=l.anchor?projected(l.anchor):l.screen;
     if(!raw||raw[0]<-80||raw[0]>620)continue;
@@ -166,7 +167,8 @@ export function compose(spec,scene,local,frames,absolute){
     art+=group(`<rect x="${n(-width/2)}" y="${-size-5}" width="${n(width)}" height="${size+13}" rx="10" fill="#081324" fill-opacity=".87"/>`+
       text(content,0,0,size,palette(l.color,C.white),'middle','stroke="#071224" stroke-width="2.1" paint-order="stroke"'),mid,y+t.offset,1,0,`opacity="${n(t.alpha)}"`);
   }
-  const alpha=transitions[scene.transition??'cut'](p);
+  if(plugins.annotations){const annotation=plugins.annotations(context);art+=annotation.art;labels.push(...annotation.labels);}
+  const alpha=plugins.transition?1:transitions[scene.transition??'cut'](p);
   if(scene.transition==='aperture'&&alpha<1)art=`<defs><clipPath id="world-reveal"><circle cx="270" cy="418" r="${n(50+670*alpha)}"/></clipPath></defs><g clip-path="url(#world-reveal)">${art}</g>`;
   else if(alpha<1)art=group(art,0,0,1,0,`opacity="${n(alpha)}"`);
   let host=null;
@@ -177,9 +179,10 @@ export function compose(spec,scene,local,frames,absolute){
       const y=scene.host.y??652,from=smooth((p-start)/.16),to=end<1?smooth((end-p)/.14):1;
       const x=position+(side==='right'?1:-1)*38*(1-from*to);
       const safe=!labels.some(l=>l.y>=y-60&&l.y<=y+26&&Math.abs(l.x-x)<l.width/2+42);
-      if(safe)host={x,y,scale:.61,move:scene.host.motion,opacity:Math.max(.15,from*to),target:{x:target?.[0]??270,y:target?.[1]??390}};
+      if(safe)host={x,y,scale:scene.host.scale??.61,move:scene.host.motion,opacity:Math.max(.15,from*to),target:{x:target?.[0]??270,y:target?.[1]??390}};
     }
   }
   return {art,host,labels,camera:{mode:scene.camera.mode,position:c.pos,forward:c.ahead,up:c.up,fov:c.fov,metric:c.focusWidth,target:c.target},
+    anchors:plugins.anchors?.map(ref=>[ref,projected(ref)]),
     visibleAssets:order.filter(e=>e.asset&&e.opacity>.01&&project(e.position,c)).map(e=>e.asset),objective:scene.objective};
 }

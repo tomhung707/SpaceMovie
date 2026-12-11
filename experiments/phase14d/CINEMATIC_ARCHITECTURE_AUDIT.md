@@ -1,0 +1,12 @@
+# Audit kiến trúc · 14D
+
+Ở 14C, `world-camera.mjs` đã chiếu điểm theo camera thật. `camera.mjs` đã có dolly, track, orbit, gần mặt đất và chuyển tâm nhìn. Đối tượng `assets.mjs` thường là glyph phẳng quay theo góc ảnh, nên dolly làm đổi kích thước mà không bộc lộ những mặt khuất. LOD cũ phân lớp điểm, silhouette và detail. `compositionIndex` ghi mục tiêu học tập, phần placement nằm rải trong spec. `motion.mjs` có `cut` và `match` cùng trả alpha 1.
+
+Phase 14A minh họa lợi ích của pháp tuyến và occlusion bằng xuyên mặt phẳng vành, theo chuyển độ rộng trường nhìn và xuống tầm nhìn sát mặt đất. Phase 14B trích toán camera, đường chiếu và môi trường vào Stage SVG nhưng các route còn riêng. 14D dùng các helper hình học nội bộ này cùng renderer Chrome, pipeline AAC và cache theo cảnh đã có. Tham chiếu benchmark nội bộ ở `out/phase14a-lemo-native-benchmark/BENCHMARK-REPORT.md`. Mã và tài nguyên demo Lemo không nằm trong bản giao.
+
+- `premium.mjs` thêm vật liệu theo pháp tuyến và góc sáng, chiếu lục địa, biển và hố va chạm vào cùng một quả cầu, chiếu tâm sáng qua camera, dựng mesh mặt hạt nhân hoặc tiểu hành tinh có che khuất, và tách vành thành lớp trước và sau. Các luồng ion, bụi và khí chạy theo trục 3D đi ra từ nguồn. Sao xa theo hướng máy, còn bụi gần phản ánh dịch chuyển camera. Bốn dải LOD cho thấy hạt, rãnh và viền hố ở cận cảnh. Phiên bản `section` của Earth mở một tiết diện minh họa bên trong cùng một đường bao.
+- `director.mjs` dùng layout để thay tâm quang học, cắt ra hai panel có camera riêng và tạo vùng đọc cho chữ không cần nền hộp. Phần chữ có mask, gạch chân số liệu, đường chỉ mục và độ trễ settle. Motion phụ vẫn dùng track theo frame của 14C.
+- `match-anchor` nhận vị trí chiếu của cùng điểm neo từ frame cuối cảnh trước, dịch bản vào theo chênh lệch và nhả offset. `foreground-wipe` có vật che và biên quét, `object-portal` mở vùng quanh tâm vật thể, `spatial-continuity` bù tâm chiếu trong world của cảnh mới. Tên chuyển cảnh đi cùng hình và trace; scope 14D chưa có depth buffer chung.
+- Bridge nhập shot trước vào khóa cache của shot sau. 14C chỉ gọi các plugin khi bản dựng 14D dùng browser root riêng. Tất cả asset ưu tiên dùng SVG gốc của Animation Studio; mascot, caption renderer, Hook Director, nhạc và voice dùng bản đã khóa.
+
+Đĩa bồi tụ và lensing là minh họa, địa hình gần bề mặt đang ghép nhiều lớp SVG, và vòng vành theo mô hình studio. Để đánh giá hiệu quả kể chuyện, ưu tiên xem MP4 A/B ở tốc độ thật, riêng ở chỗ cắt theo thời điểm lời đọc.

@@ -14,7 +14,8 @@ import { addDemo } from './specimens.mjs';
 
 const here=path.dirname(fileURLToPath(import.meta.url));
 const studio=path.resolve(here,'../../../..');
-const cache=path.join(studio,'.cache','phase14c-run');
+const cache=process.env.PHASE_SCENE_CACHE??path.join(studio,'.cache','phase14c-run');
+const browserRoot=process.env.PHASE_SCENE_BROWSER_ROOT??here;
 const out=process.env.PHASE14C_OUT??path.join(studio,'out','phase14c-review');
 const dist=process.env.PHASE14C_WEB??path.join(cache,'web');
 const workers=4;
@@ -38,7 +39,7 @@ async function call(cmd,argv,timeout=90_000){
 
 async function loadShow(specFile,timelineFile){
   const spec=await json(specFile),timeline=await json(timelineFile);
-  validate(spec,timeline);
+  if(browserRoot===here)validate(spec,timeline);
   return {mode:'show',spec,timeline};
 }
 
@@ -57,7 +58,7 @@ if(actions[args[0]]){await actions[args[0]]();process.exit(0);}
 
 await fs.mkdir(cache,{recursive:true});await fs.mkdir(out,{recursive:true});
 const atBundle=clock();
-await build({root:here,configFile:false,base:'/',build:{outDir:dist,emptyOutDir:true,target:'chrome114'},logLevel:'error'});
+await build({root:browserRoot,configFile:false,base:'/',build:{outDir:dist,emptyOutDir:true,target:'chrome114'},logLevel:'error'});
 const bundleMs=elapsed(atBundle);
 const digest=createHash('sha256');
 digest.update(await fs.readFile(path.join(dist,'index.html')));
@@ -100,7 +101,10 @@ async function render(data,name,audio){
   const started=clock();
   try{
     for(const [i,shot] of layout.shots.entries()){
-      const proof={mode:data.mode,scene:data.spec.scenes?.[i]??data.spec,shot,style:layout.captionStyle,captionMode:layout.captionMode};
+      const scene=data.spec.scenes?.[i];
+      const previous=scene?.bridge&&i>0?{scene:data.spec.scenes[i-1],shot:layout.shots[i-1]}:null;
+      const proof={mode:data.mode,scene:scene??data.spec,shot,style:layout.captionStyle,captionMode:layout.captionMode,
+        ...(previous?{previous}:{})};
       const signature=hash(fingerprint+JSON.stringify(proof));
       const dir=path.join(cache,'frames',signature);
       await fs.mkdir(dir,{recursive:true});

@@ -12,7 +12,7 @@ import psutil
 
 ROOT = Path(__file__).resolve().parents[2]
 STUDIO = ROOT.parents[1]
-CACHE = STUDIO / '.cache/phase14c-run'
+CACHE = Path(os.environ.get('PHASE_SCENE_CACHE', STUDIO / '.cache/phase14c-run'))
 
 
 def measured(name, seconds, argv):

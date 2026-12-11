@@ -19,7 +19,7 @@ export const logMix = (a, b, u) => Math.exp(mix(Math.log(a), Math.log(b), u));
 export const ramp = (t, a, b) => smooth((t-a)/(b-a));
 export const sphere = (lat, lon, r = 1) => [r*Math.cos(rad(lat))*Math.sin(rad(lon)), r*Math.sin(rad(lat)), r*Math.cos(rad(lat))*Math.cos(rad(lon))];
 export const toCamera = (p,c) => { const d = sub(p,c.pos); return [dot(d,c.right),dot(d,c.up),dot(d,c.ahead)]; };
-export const screen = ([x,y,z],c) => [CX+c.focal*x/z,CY-c.focal*y/z];
+export const screen = ([x,y,z],c) => [(c.cx??CX)+c.focal*x/z,(c.cy??CY)-c.focal*y/z];
 export const project = (p,c) => { const q = toCamera(p,c); return q[2] > c.near ? screen(q,c) : null; };
 export const ray = (x,y,c) => unit(add(c.ahead,add(mul(c.right,(x-CX)/c.focal),mul(c.up,(CY-y)/c.focal))));
 export const visible = (point, c) => dot(point,unit(c.pos)) >= 1/len(c.pos);
