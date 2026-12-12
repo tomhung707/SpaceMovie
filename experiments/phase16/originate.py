@@ -20,7 +20,7 @@ def preview(draft,slug,check):
     project_id='cosmic-phase14c-phase16-original-'+slug
     project=ROOT/'projects'/project_id
     source=ROOT/'out'/project_id
-    folder=STUDIO/'out/deliveries'/('phase16-'+slug)
+    folder=CACHE/'planning'/slug if check else STUDIO/'out/deliveries'/('phase16-'+slug)
     output_name=slug+'-preview'
     video=folder/(output_name+'.mp4')
     inputs={k:draft/(slug+'-'+k+'.json') for k in ['card','research','spec','sound']}
@@ -47,8 +47,7 @@ def preview(draft,slug,check):
 
     locked.HERE=draft
     locked.BACKEND='cosmic-phase14c-phase16-original-'
-    locked.CACHE=CACHE/'new-topics'
-    locked.CACHE.mkdir(exist_ok=True)
+    locked.CACHE=CACHE
     locked.resource_links()
     locked.run(slug)
     for f in ['script.md','source-ledger.json','claim-ledger.json','hook-plan.json','comprehension-questions.json']:

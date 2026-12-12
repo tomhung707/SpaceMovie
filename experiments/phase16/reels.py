@@ -37,16 +37,18 @@ def comparison(route,marks):
     assert sha(original)==expected
     target=dest/(route+'-ab.mp4')
     marks['comparisons'][route]={'originalA':str(original.relative_to(OUT)), 'shaA':expected,'sourceB':q['file'],
-        'shaB':q['sha256'],'comparison':str(target.relative_to(OUT)),'audio':'B only. Separate A preserves its original soundtrack.'}
+        'shaB':q['sha256'],'comparison':str(target.relative_to(OUT)),'audio':'B only. Separate A preserves its original soundtrack.',
+        'compositionRevision':2}
     if target.exists() and (dest/(route+'-ab-source.json')).exists():
         old=read(dest/(route+'-ab-source.json'))
-        if old.get('shaB')==q['sha256'] and old.get('sha256')==sha(target):
+        if old.get('shaB')==q['sha256'] and old.get('sha256')==sha(target) and old.get('compositionRevision')==2:
             marks['comparisons'][route]=old
             return
     graph='[0:v]scale=426:754,setsar=1,pad=432:798:3:43:0x071220[a];[1:v]scale=426:754,setsar=1,pad=432:798:3:43:0x071220[b];[a][b]hstack=inputs=2[s];[s][2:v]overlay=0:0[out]'
     tmp=target.with_suffix('.pending.mp4')
     ff('compare-'+route,180,'-i',original,'-i',b,'-i',overlay(),'-filter_complex',graph,'-map','[out]','-map','1:a:0',
-        '-shortest','-r',30,'-c:v','libx264','-crf',24,'-preset','fast','-pix_fmt','yuv420p','-c:a','copy','-movflags','+faststart',tmp)
+        '-t',f"{q['decodedFrames']/30:.6f}",'-r',30,'-c:v','libx264','-crf',24,'-preset','fast','-pix_fmt','yuv420p',
+        '-af','apad','-c:a','aac','-b:a','160k','-movflags','+faststart',tmp)
     tmp.replace(target)
     marks['comparisons'][route]['sha256']=sha(target)
     save(dest/(route+'-ab-source.json'),marks['comparisons'][route])
@@ -61,10 +63,13 @@ def highlights(marks):
         duration=min(requested,q['durationSec']-start)
         assert duration>=3
         part=directory/(route+'-'+q['sha256'][:10]+'.mp4')
-        if not part.exists():
+        if not part.exists() or part.stat().st_size<1024:
+            pending=part.with_suffix('.pending.mp4')
             ff('highlight-'+route,70,'-ss',start,'-i',v,'-t',duration,'-map','0:v:0','-map','0:a',
-               '-c:v','libx264','-crf',23,'-pix_fmt','yuv420p','-preset','fast','-af','afade=t=in:d=.12,afade=t=out:st='+str(duration-.15)+':d=.15',
-               '-c:a','aac','-b:a','160k','-ar',48000,part)
+               '-c:v','libx264','-crf',23,'-pix_fmt','yuv420p','-preset','fast','-af',
+               f'afade=t=in:d=0.12,afade=t=out:st={duration-.15:.3f}:d=0.15',
+               '-c:a','aac','-b:a','160k','-ar',48000,pending)
+            pending.replace(part)
         shots.append('file '+chr(39)+part.as_posix()+chr(39))
         segments.append({'route':route,'fromSec':start,'durationSec':duration,'sourceSha256':q['sha256']})
     listing=directory/'concat.txt';listing.write_text('\n'.join(shots)+'\n',encoding='utf-8')
