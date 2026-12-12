@@ -1,0 +1,158 @@
+{
+  "verifiedAt": "2026-12-12",
+  "legacyHero": "venus",
+  "sources": [
+    {
+      "id": "NASA-VENUS",
+      "publisher": "NASA Science",
+      "title": "Venus Facts",
+      "url": "https://science.nasa.gov/venus/venus-facts/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Bề mặt khoảng 467°C, áp suất khoảng 93 lần mực biển Trái Đất. Phần lớn khí quyển là CO₂, mây axit sulfuric.",
+        "Một phần khí quyển ở cao khoảng 50 km có điều kiện áp suất gần mực biển Trái Đất và 30–70°C."
+      ]
+    },
+    {
+      "id": "NASA-VENERA",
+      "publisher": "NASA Science",
+      "title": "First Look: Venus",
+      "url": "https://science.nasa.gov/resource/first-look-venus/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Venera 9 đã truyền ảnh bề mặt Sao Kim trong thời gian làm việc 53 phút trên mặt đất."
+      ]
+    },
+    {
+      "id": "NASA-VENUS-DATA",
+      "publisher": "NASA Science",
+      "title": "Temperatures Across Our Solar System",
+      "url": "https://science.nasa.gov/solar-system/temperatures-across-our-solar-system/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Khí quyển Sao Kim làm nóng bề mặt tới nhiệt độ vượt điểm nóng chảy của chì."
+      ]
+    }
+  ],
+  "hook": {
+    "preset": "catastrophe",
+    "accentLine": 1,
+    "subjectTerms": [
+      "sao kim"
+    ],
+    "displayLines": [
+      "NẾU BẠN ĐỨNG TRÊN",
+      "SAO KIM",
+      "THÌ SAO?"
+    ],
+    "thumbnailHeadline": "NẾU BẠN ĐỨNG TRÊN SAO KIM THÌ SAO?",
+    "alternateTitles": [
+      "Đứng trên Sao Kim nguy hiểm ở đâu?",
+      "Một chuyến hạ cánh giả định xuống Sao Kim"
+    ],
+    "curiosityGap": "Mặt đất Sao Kim rắn, nhưng áp suất và nhiệt đều cực đoan.",
+    "visualTransformation": "Hạ ống kính từ tầng khí tới thước đo trên bề mặt.",
+    "candidates": [
+      {
+        "id": "c1",
+        "type": "direct-question",
+        "displayLines": [
+          "NẾU BẠN ĐỨNG TRÊN",
+          "SAO KIM",
+          "THÌ SAO?"
+        ],
+        "scores": {
+          "clarity": 5,
+          "curiosity": 5,
+          "science": 5,
+          "visual": 5,
+          "payoff": 5
+        }
+      },
+      {
+        "id": "c2",
+        "type": "unexpected-consequence",
+        "displayLines": [
+          "SAO KIM",
+          "ĐIỀU GÌ THAY ĐỔI?"
+        ],
+        "scores": {
+          "clarity": 4,
+          "curiosity": 4,
+          "science": 5,
+          "visual": 4,
+          "payoff": 4
+        }
+      },
+      {
+        "id": "c3",
+        "type": "scientific-mystery",
+        "displayLines": [
+          "SAO KIM",
+          "NHÌN KỸ HƠN"
+        ],
+        "scores": {
+          "clarity": 3,
+          "curiosity": 4,
+          "science": 5,
+          "visual": 4,
+          "payoff": 4
+        }
+      }
+    ]
+  },
+  "script": [
+    {
+      "text": "Nếu bạn đứng trên Sao Kim thì điều gì xảy ra? Hãy thử hạ xuống cùng TomHưng. Qua lớp mây mờ là mặt đất đá, nhưng chiếc kính này chỉ là góc nhìn giả định.",
+      "claim": "Sao Kim có bề mặt đá dưới lớp khí quyển nhiều mây. Người đứng trên đó là giả định.",
+      "question": "Sao Kim có bề mặt để đứng không?",
+      "sourceIds": [
+        "NASA-VENUS"
+      ],
+      "evidenceType": "simulation",
+      "qualification": "Các hình minh họa cơ chế và quan hệ được nêu trong lời đọc."
+    },
+    {
+      "text": "Nếu đứng ở đó, khí quyển sẽ ép từ mọi phía, với áp suất khoảng chín mươi ba lần ở mực biển Trái Đất. Tưởng tượng sức ép khi lặn sâu gần một cây số.",
+      "claim": "Áp suất mặt đất trung bình xấp xỉ 93 lần mức mực biển Trái Đất, gần mức dưới 930 m nước.",
+      "question": "Sức ép của khí dày lớn đến đâu?",
+      "sourceIds": [
+        "NASA-VENUS"
+      ],
+      "evidenceType": "analogy",
+      "qualification": "So sánh về áp suất. Nhiệt độ, môi chất và sinh lý hoàn toàn khác."
+    },
+    {
+      "text": "Nhiệt kế chỉ khoảng bốn trăm sáu mươi bảy độ C, đủ nóng để làm chì nóng chảy. Khí quyển giàu các bon đi ô xít giữ nhiệt mạnh, khiến Sao Kim nóng hơn cả Sao Thủy.",
+      "claim": "CO₂ góp phần duy trì hiệu ứng nhà kính cực mạnh. Bề mặt xấp xỉ 467°C vượt điểm nóng chảy của chì.",
+      "question": "Vì sao nhiệt độ cao đến vậy?",
+      "sourceIds": [
+        "NASA-VENUS",
+        "NASA-VENUS-DATA"
+      ],
+      "evidenceType": "estimate",
+      "qualification": "Nhiệt độ điển hình của bề mặt, không phải nhiệt kế tại một địa điểm cụ thể."
+    },
+    {
+      "text": "Thử nhìn lên. Ở độ cao khoảng năm mươi cây số, áp suất có thể gần giống mặt biển trên Trái Đất. Nhưng không khí ở đó vẫn không thở được, và các đám mây chứa axít.",
+      "claim": "Gần 50 km có vùng áp suất xấp xỉ mực biển Trái Đất, khí quyển giàu CO₂, mây chứa axit sulfuric.",
+      "question": "Lên cao có hết nguy hiểm không?",
+      "sourceIds": [
+        "NASA-VENUS"
+      ],
+      "evidenceType": "fact",
+      "qualification": "Các hình minh họa cơ chế và quan hệ được nêu trong lời đọc."
+    },
+    {
+      "text": "Nhờ máy móc ta mới thấy nơi ấy từ dưới đất. Tàu Vê nê ra Chín đã gửi ảnh trong khoảng năm mươi ba phút. Kết quả đo cho thấy bề mặt Sao Kim cần thiết bị chịu được cả sức ép lẫn nhiệt.",
+      "claim": "Venera 9 có bằng chứng chụp ảnh từ bề mặt trong thời gian hoạt động khoảng 53 phút. Áp suất và nhiệt đều là thách thức kỹ thuật.",
+      "question": "Ta kiểm chứng môi trường thật bằng cách nào?",
+      "sourceIds": [
+        "NASA-VENUS",
+        "NASA-VENERA"
+      ],
+      "evidenceType": "fact",
+      "qualification": "Các hình minh họa cơ chế và quan hệ được nêu trong lời đọc."
+    }
+  ]
+}

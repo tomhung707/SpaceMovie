@@ -1,0 +1,189 @@
+{
+  "verifiedAt": "2026-12-12",
+  "legacyHero": "diagram-graph",
+  "sources": [
+    {
+      "id": "NASA-STRING",
+      "publisher": "NASA Next Gen STEM",
+      "title": "Sound on a String!",
+      "url": "https://www.nasa.gov/wp-content/uploads/2019/07/sound-on-a-string-educator-guide.pdf",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Dao động truyền từ hạt vật chất sang hạt lân cận; âm có thể truyền qua rắn, lỏng hoặc khí, không truyền qua chân không."
+      ]
+    },
+    {
+      "id": "NASA-EM",
+      "publisher": "NASA Science",
+      "title": "Anatomy of an Electromagnetic Wave",
+      "url": "https://science.nasa.gov/ems/02_anatomy/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Sóng cơ cần môi trường, sóng điện từ truyền qua chân không."
+      ]
+    },
+    {
+      "id": "NASA-VACUUM",
+      "publisher": "NASA Eclipse",
+      "title": "Sound Waves and Mediums",
+      "url": "https://nasaeclips.arc.nasa.gov/shared_assets/spotlite/sound-waves-and-mediums/nasa-spotlite-sound-interactive-lesson-teacher-packet-508.pdf",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Âm yếu đi vì ít môi trường truyền; chân không không truyền được sóng âm."
+      ]
+    },
+    {
+      "id": "NASA-SOUND",
+      "publisher": "NASA GSFC",
+      "title": "Energy Traveling Through Space",
+      "url": "https://science.gsfc.nasa.gov/attic/cosmicopia.gsfc.nasa.gov/qa_sp_en.html",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Nguồn âm có thể rung trong chân không; truyền âm cần vật chất. Phi hành gia dùng sóng vô tuyến truyền tín hiệu."
+      ]
+    }
+  ],
+  "hook": {
+    "preset": "scientific-mystery",
+    "accentLine": 1,
+    "subjectTerms": [
+      "chân không"
+    ],
+    "displayLines": [
+      "VÌ SAO",
+      "CHÂN KHÔNG",
+      "KHÔNG TRUYỀN ÂM?"
+    ],
+    "thumbnailHeadline": "VÌ SAO CHÂN KHÔNG KHÔNG TRUYỀN ÂM?",
+    "alternateTitles": [
+      "Vì sao tiếng chuông tắt trong chân không?",
+      "Điều gì truyền được qua chân không?"
+    ],
+    "curiosityGap": "Trong chân không, bộ phát còn rung mà ta không nghe âm thanh truyền qua đó.",
+    "visualTransformation": "Giữ nguyên thiết bị, rút khí khỏi khe ở giữa rồi so tín hiệu.",
+    "candidates": [
+      {
+        "id": "c1",
+        "type": "direct-question",
+        "displayLines": [
+          "VÌ SAO",
+          "CHÂN KHÔNG",
+          "KHÔNG TRUYỀN ÂM?"
+        ],
+        "scores": {
+          "clarity": 5,
+          "curiosity": 5,
+          "science": 5,
+          "visual": 5,
+          "payoff": 5
+        }
+      },
+      {
+        "id": "c2",
+        "type": "unexpected-consequence",
+        "displayLines": [
+          "CHÂN KHÔNG",
+          "ĐIỀU GÌ THAY ĐỔI?"
+        ],
+        "scores": {
+          "clarity": 4,
+          "curiosity": 4,
+          "science": 5,
+          "visual": 4,
+          "payoff": 4
+        }
+      },
+      {
+        "id": "c3",
+        "type": "scientific-mystery",
+        "displayLines": [
+          "CHÂN KHÔNG",
+          "NHÌN KỸ HƠN"
+        ],
+        "scores": {
+          "clarity": 3,
+          "curiosity": 4,
+          "science": 5,
+          "visual": 4,
+          "payoff": 4
+        }
+      }
+    ]
+  },
+  "script": [
+    {
+      "text": "Vì sao ta không nghe âm thanh truyền qua chân không? TomHưng sẽ thử dùng cùng một bộ rung và một đầu thu để tìm hiểu.",
+      "claim": "Âm qua khí cần môi trường. Thiết kế bộ phát và đầu thu được giữ cố định.",
+      "question": "Chi tiết nào thay đổi giữa hai lần thử?",
+      "sourceIds": [
+        "NASA-STRING"
+      ],
+      "evidenceType": "simulation",
+      "qualification": "Các hình minh họa cơ chế và quan hệ được nêu trong lời đọc."
+    },
+    {
+      "text": "Thử lần đầu khi hộp còn không khí. Bộ phát rung làm lớp khí sát bên bị nén. Đầu thu ở đầu kia nhận được dao động.",
+      "claim": "Vùng nén tạo bởi nguồn rung có thể lan qua khí.",
+      "question": "Dao động đi tới đầu thu bằng cách nào?",
+      "sourceIds": [
+        "NASA-STRING"
+      ],
+      "evidenceType": "fact",
+      "qualification": "Các hình minh họa cơ chế và quan hệ được nêu trong lời đọc."
+    },
+    {
+      "text": "Nhìn lò xo minh họa. Chỗ bị nén chạy dọc theo lò xo, còn từng vòng chỉ nhích tới lui. Các hạt khí cũng truyền dao động cho hạt bên cạnh.",
+      "claim": "Mẫu lò xo minh họa được vùng nén và chuyển động cục bộ của môi trường.",
+      "question": "Vật chất có lao theo sóng từ đầu này sang đầu kia không?",
+      "sourceIds": [
+        "NASA-STRING"
+      ],
+      "evidenceType": "analogy",
+      "qualification": "Lò xo là vật mẫu giúp nhìn vùng nén. Hạt khí thật không gắn cố định vào nhau."
+    },
+    {
+      "text": "Giờ rút không khí ra. Bộ phát vẫn rung. Tiếng qua phần khí yếu dần. Nếu khoảng giữa là chân không hoàn hảo, sẽ không có hạt nào chuyển dao động tới đầu thu.",
+      "claim": "Sóng âm không truyền qua chân không lý tưởng dù nguồn tiếp tục rung.",
+      "question": "Tại sao đầu thu không nhận được âm qua khe chân không?",
+      "sourceIds": [
+        "NASA-VACUUM",
+        "NASA-SOUND"
+      ],
+      "evidenceType": "fact",
+      "qualification": "Trong thí nghiệm thật khí có thể còn sót lại hoặc vật rắn có thể tạo đường truyền khác."
+    },
+    {
+      "text": "Nếu vẫn nghe tiếng, hãy kiểm tra chân đế. Rung động có thể chạy qua giá đỡ hoặc vỏ hộp, vì vật rắn cũng truyền được âm thanh.",
+      "claim": "Một đường nối rắn có thể truyền dao động cơ học.",
+      "question": "Tại sao thí nghiệm thật không nhất thiết im tuyệt đối?",
+      "sourceIds": [
+        "NASA-STRING",
+        "NASA-VACUUM"
+      ],
+      "evidenceType": "fact",
+      "qualification": "Các hình minh họa cơ chế và quan hệ được nêu trong lời đọc."
+    },
+    {
+      "text": "Vậy phi hành gia nói chuyện bằng gì? Micrô đổi tiếng nói thành tín hiệu. Sóng vô tuyến đi qua khoảng trống, rồi loa ở bên kia tạo lại âm thanh.",
+      "claim": "Sóng mang vô tuyến là sóng điện từ. Loa phía thu tái tạo âm cục bộ.",
+      "question": "Tín hiệu nào vượt được chân không?",
+      "sourceIds": [
+        "NASA-EM",
+        "NASA-SOUND"
+      ],
+      "evidenceType": "fact",
+      "qualification": "Các hình minh họa cơ chế và quan hệ được nêu trong lời đọc."
+    },
+    {
+      "text": "Nhớ lại bộ rung ban đầu. Nó vẫn rung, nhưng âm thanh cần vật chất để truyền. Sóng vô tuyến vượt qua chân không theo một cơ chế khác.",
+      "claim": "Sóng cơ và sóng điện từ có điều kiện lan truyền khác nhau.",
+      "question": "Khi có tín hiệu qua khoảng trống, có phải âm gốc đã vượt qua không?",
+      "sourceIds": [
+        "NASA-STRING",
+        "NASA-EM"
+      ],
+      "evidenceType": "fact",
+      "qualification": "Các hình minh họa cơ chế và quan hệ được nêu trong lời đọc."
+    }
+  ]
+}

@@ -1,0 +1,421 @@
+{
+  "version": "14c.1",
+  "title": "Nếu bạn đứng trên Sao Kim thì điều gì xảy ra?",
+  "scenes": [
+    {
+      "id": "s01_landing",
+      "objective": "Ở sau kính, quả cầu Sao Kim hiện rõ và chuyển sang địa hình màu hổ phách khi camera tiến tới.",
+      "layout": "pov",
+      "camera": {
+        "mode": "path",
+        "recipe": "atmospheric-descent",
+        "target": "venus",
+        "center": [
+          233,
+          471
+        ],
+        "subjectRadius": 1.5,
+        "rangeFactor": 1.22
+      },
+      "entities": [
+        {
+          "id": "venus",
+          "asset": "venus-cloud-globe",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "radius": 1.65
+        },
+        {
+          "id": "trace",
+          "asset": "atmospheric-limb",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "radius": 1.66,
+          "layer": 1,
+          "color": "#ffb76d",
+          "opacity": 0.35
+        }
+      ],
+      "composition": "mechanismDetail",
+      "grade": "plasma",
+      "environment": "atmosphere",
+      "host": {
+        "motion": "look-at",
+        "action": "eva-check",
+        "side": "right",
+        "y": 626,
+        "scale": 0.65,
+        "x": 398,
+        "screenPath": [
+          {
+            "t": 0,
+            "x": 398,
+            "y": 649,
+            "scale": 0.58
+          },
+          {
+            "t": 1,
+            "x": 396,
+            "y": 624,
+            "scale": 0.64
+          }
+        ],
+        "target": "venus"
+      },
+      "sfx": [
+        {
+          "role": "hook",
+          "at": 0.04
+        }
+      ]
+    },
+    {
+      "id": "s02_ground",
+      "objective": "Góc thấp thấy đá ở tiền cảnh và sườn núi xa. Các thước 1× và 93× gọi tên phép so sánh áp suất.",
+      "layout": "foreground",
+      "camera": {
+        "mode": "path",
+        "recipe": "foreground-fly-by",
+        "target": "ground",
+        "center": [
+          292,
+          566
+        ],
+        "subjectRadius": 1.36,
+        "rangeFactor": 1.2,
+        "pitchBias": 16
+      },
+      "entities": [
+        {
+          "id": "ground",
+          "asset": "rift-escarpment",
+          "position": [
+            0.32,
+            -0.81,
+            0.25
+          ],
+          "radius": 3.1
+        },
+        {
+          "id": "backridge",
+          "asset": "rift-escarpment",
+          "position": [
+            -0.55,
+            -0.94,
+            -2.5
+          ],
+          "radius": 2.12
+        },
+        {
+          "id": "farridge",
+          "asset": "shield-volcano",
+          "position": [
+            1.25,
+            -1.08,
+            -4.7
+          ],
+          "radius": 1.8
+        }
+      ],
+      "composition": "mechanismDetail",
+      "grade": "diagram",
+      "environment": "surface",
+      "captionAnchor": "upper",
+      "annotations": [
+        {
+          "type": "mask",
+          "value": "ÁP SUẤT",
+          "position": [
+            279,
+            416
+          ],
+          "start": 0.2,
+          "size": 24
+        },
+        {
+          "type": "metric",
+          "value": "93 LẦN",
+          "position": [
+            280,
+            483
+          ],
+          "start": 0.41,
+          "size": 26
+        }
+      ],
+      "sfx": [
+        {
+          "role": "reveal",
+          "at": 0.26
+        }
+      ]
+    },
+    {
+      "id": "s03_thermal",
+      "objective": "Trạm đo trên chân đất cho thấy 467°C, sau đó lấy nét sang mô hình phân tử CO₂ trong màn khí dày.",
+      "layout": "macro",
+      "camera": {
+        "mode": "path",
+        "recipe": "object-to-object",
+        "target": "probe",
+        "center": [
+          279,
+          467
+        ],
+        "stops": [
+          "molecule"
+        ],
+        "subjectRadius": 1.12,
+        "rangeFactor": 1.3
+      },
+      "entities": [
+        {
+          "id": "probe",
+          "asset": "sampling-probe",
+          "position": [
+            -0.64,
+            -0.1,
+            0.16
+          ],
+          "radius": 0.9
+        },
+        {
+          "id": "molecule",
+          "asset": "carbon-dioxide-molecule",
+          "position": [
+            1.32,
+            0.08,
+            -0.6
+          ],
+          "radius": 0.94
+        },
+        {
+          "id": "surface",
+          "asset": "rift-escarpment",
+          "position": [
+            0.06,
+            -1.1,
+            -0.7
+          ],
+          "radius": 2.2,
+          "layer": -1
+        }
+      ],
+      "composition": "mechanismDetail",
+      "grade": "diagram",
+      "environment": "atmosphere",
+      "host": {
+        "motion": "point-left",
+        "action": "first-person-scan",
+        "side": "right",
+        "y": 630,
+        "scale": 0.58,
+        "x": 409,
+        "target": "probe"
+      },
+      "annotations": [
+        {
+          "type": "metric",
+          "value": "467°C",
+          "position": [
+            157,
+            362
+          ],
+          "start": 0.12,
+          "size": 26,
+          "end": 0.58
+        },
+        {
+          "type": "mask",
+          "value": "CO₂",
+          "position": [
+            383,
+            367
+          ],
+          "start": 0.62,
+          "size": 36
+        }
+      ],
+      "sfx": [
+        {
+          "role": "transformation",
+          "at": 0.64
+        }
+      ]
+    },
+    {
+      "id": "s04_cloud_limit",
+      "objective": "Địa hình lùi lại khi camera chuyển mắt từ tàu ở mặt đất tới lớp mây cao. Lớp mây trên cùng chồng lấp sương ở giữa.",
+      "layout": "asymmetric",
+      "camera": {
+        "mode": "path",
+        "recipe": "continuous-semantic-zoom",
+        "target": "probe",
+        "center": [
+          271,
+          489
+        ],
+        "stops": [
+          "cloud"
+        ],
+        "subjectRadius": 1.24,
+        "rangeFactor": 1.32
+      },
+      "entities": [
+        {
+          "id": "probe",
+          "asset": "sample-return-canister",
+          "position": [
+            -0.55,
+            -0.82,
+            0.11
+          ],
+          "radius": 0.8
+        },
+        {
+          "id": "terrain",
+          "asset": "basalt-columns",
+          "position": [
+            -0.65,
+            -1.45,
+            0
+          ],
+          "radius": 2.6,
+          "layer": -1
+        },
+        {
+          "id": "cloud",
+          "position": [
+            0.65,
+            1.56,
+            -1.1
+          ],
+          "rotation": 0
+        }
+      ],
+      "composition": "mechanismDetail",
+      "grade": "diagram",
+      "environment": "atmosphere",
+      "annotations": [
+        {
+          "type": "comparison",
+          "value": "KHOẢNG 50 KM",
+          "position": [
+            295,
+            420
+          ],
+          "start": 0.55,
+          "size": 26
+        }
+      ],
+      "captionAnchor": "upper"
+    },
+    {
+      "id": "s05_probe",
+      "objective": "Từ mặt đất thấy mô hình trạm đo bên cạnh TomHưng. Kết bằng hình cận địa hình và số liệu đã quan sát thay cho dự đoán phút sống sót.",
+      "layout": "reveal",
+      "camera": {
+        "mode": "path",
+        "recipe": "rack-and-retreat",
+        "target": "probe",
+        "center": [
+          310,
+          487
+        ],
+        "stops": [
+          "ground"
+        ],
+        "subjectRadius": 1.15,
+        "rangeFactor": 1.32
+      },
+      "entities": [
+        {
+          "id": "ground",
+          "asset": "rift-escarpment",
+          "position": [
+            0.32,
+            -0.81,
+            0.25
+          ],
+          "radius": 2.7
+        },
+        {
+          "id": "backridge",
+          "asset": "rift-escarpment",
+          "position": [
+            -0.55,
+            -0.94,
+            -2.5
+          ],
+          "radius": 2.12
+        },
+        {
+          "id": "farridge",
+          "asset": "shield-volcano",
+          "position": [
+            1.25,
+            -1.08,
+            -4.7
+          ],
+          "radius": 1.8
+        },
+        {
+          "id": "probe",
+          "asset": "sample-return-canister",
+          "position": [
+            0.16,
+            0.2,
+            0.52
+          ],
+          "radius": 1.04
+        }
+      ],
+      "composition": "mechanismDetail",
+      "grade": "diagram",
+      "environment": "surface",
+      "host": {
+        "motion": "explain",
+        "action": "take-field-notes",
+        "side": "left",
+        "y": 615,
+        "scale": 0.67,
+        "x": 135,
+        "target": "probe"
+      },
+      "annotations": [
+        {
+          "type": "mask",
+          "value": "VENERA 9",
+          "position": [
+            350,
+            332
+          ],
+          "start": 0.25,
+          "size": 26
+        },
+        {
+          "type": "comparison",
+          "value": "53 PHÚT",
+          "position": [
+            366,
+            393
+          ],
+          "start": 0.51,
+          "size": 26
+        }
+      ],
+      "sfx": [
+        {
+          "role": "payoff",
+          "at": 0.15
+        }
+      ]
+    }
+  ]
+}

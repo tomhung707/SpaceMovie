@@ -1,0 +1,659 @@
+{
+  "version": "14c.1",
+  "title": "Vì sao ta không nghe âm thanh truyền qua chân không?",
+  "scenes": [
+    {
+      "id": "s01_lab_question",
+      "objective": "Mặt kính hai bên cho thấy cùng một bộ phát rung và đầu thu. TomHưng chỉ vào khe giữa chúng.",
+      "layout": "asymmetric",
+      "camera": {
+        "mode": "path",
+        "recipe": "parallax-reveal",
+        "target": "window",
+        "center": [
+          305,
+          466
+        ],
+        "subjectRadius": 1.12,
+        "rangeFactor": 1.25
+      },
+      "entities": [
+        {
+          "id": "window",
+          "asset": "observation-window",
+          "position": [
+            0,
+            0,
+            -0.32
+          ],
+          "radius": 1.43,
+          "layer": -1,
+          "opacity": 0.9
+        },
+        {
+          "id": "source",
+          "asset": "pendulum-clock",
+          "position": [
+            -0.8,
+            -0.18,
+            0.55
+          ],
+          "radius": 0.55,
+          "motion": [
+            {
+              "type": "floating",
+              "amount": 0.028,
+              "cycles": 4
+            }
+          ]
+        },
+        {
+          "id": "sensor",
+          "asset": "sampling-probe",
+          "position": [
+            0.88,
+            -0.18,
+            0.55
+          ],
+          "radius": 0.62
+        },
+        {
+          "id": "wave",
+          "asset": "longitudinal-wave-spring",
+          "position": [
+            0.01,
+            -0.04,
+            0.27
+          ],
+          "radius": 1.01,
+          "layer": 2,
+          "opacity": 0.74
+        }
+      ],
+      "composition": "mechanismDetail",
+      "grade": "diagram",
+      "environment": "lab",
+      "host": {
+        "motion": "explain",
+        "action": "press-console",
+        "side": "left",
+        "y": 594,
+        "scale": 0.74,
+        "x": 117,
+        "target": "window"
+      },
+      "sfx": [
+        {
+          "role": "hook",
+          "at": 0.03
+        }
+      ]
+    },
+    {
+      "id": "s02_air_trial",
+      "objective": "Trên cùng một cửa sổ, sóng nén xuất hiện giữa bộ rung và đầu thu, đầu thu nhấp sáng sau khi sóng tiến tới.",
+      "layout": "cutaway",
+      "camera": {
+        "mode": "hold",
+        "target": "window",
+        "center": [
+          265,
+          463
+        ],
+        "offset": [
+          0,
+          0,
+          5.85
+        ]
+      },
+      "entities": [
+        {
+          "id": "window",
+          "asset": "observation-window",
+          "position": [
+            0,
+            0,
+            -0.32
+          ],
+          "radius": 1.43,
+          "layer": -1,
+          "opacity": 0.9
+        },
+        {
+          "id": "source",
+          "asset": "pendulum-clock",
+          "position": [
+            -0.8,
+            -0.18,
+            0.55
+          ],
+          "radius": 0.55,
+          "motion": [
+            {
+              "type": "floating",
+              "amount": 0.028,
+              "cycles": 4
+            }
+          ]
+        },
+        {
+          "id": "sensor",
+          "asset": "sampling-probe",
+          "position": [
+            0.88,
+            -0.18,
+            0.55
+          ],
+          "radius": 0.62
+        },
+        {
+          "id": "wave",
+          "asset": "longitudinal-wave-spring",
+          "position": [
+            0.02,
+            -0.06,
+            0.36
+          ],
+          "radius": 1.16,
+          "layer": 2,
+          "opacity": 0,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "opacity",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 0
+                },
+                {
+                  "t": 0.24,
+                  "value": 0
+                },
+                {
+                  "t": 0.47,
+                  "value": 1
+                },
+                {
+                  "t": 1,
+                  "value": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "arrival",
+          "asset": "observer-marker",
+          "position": [
+            0.86,
+            -0.21,
+            0.84
+          ],
+          "radius": 0.27,
+          "layer": 3,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "opacity",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 0
+                },
+                {
+                  "t": 0.6,
+                  "value": 0
+                },
+                {
+                  "t": 0.67,
+                  "value": 1
+                },
+                {
+                  "t": 1,
+                  "value": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "composition": "mechanismDetail",
+      "grade": "diagram",
+      "environment": "lab",
+      "annotations": [
+        {
+          "type": "mask",
+          "value": "CÒN KHÔNG KHÍ",
+          "position": [
+            272,
+            337
+          ],
+          "start": 0.12,
+          "size": 26
+        },
+        {
+          "type": "comparison",
+          "value": "ĐẦU THU",
+          "position": [
+            408,
+            620
+          ],
+          "start": 0.56,
+          "size": 26
+        }
+      ],
+      "sfx": [
+        {
+          "role": "reveal",
+          "at": 0.62
+        }
+      ]
+    },
+    {
+      "id": "s03_medium",
+      "objective": "Theo một lò xo có vùng nén di chuyển từ trái sang phải rồi nhìn vùng nén lan, không có hạt vật chất nào chạy xuyên hộp.",
+      "layout": "macro",
+      "camera": {
+        "mode": "path",
+        "recipe": "slow-push-in",
+        "target": "spring",
+        "center": [
+          271,
+          479
+        ],
+        "subjectRadius": 0.92,
+        "rangeFactor": 0.96
+      },
+      "entities": [
+        {
+          "id": "spring",
+          "asset": "longitudinal-wave-spring",
+          "position": [
+            0,
+            0.07,
+            0
+          ],
+          "radius": 1.55
+        }
+      ],
+      "composition": "mechanismDetail",
+      "grade": "diagram",
+      "environment": "lab",
+      "annotations": [
+        {
+          "type": "comparison",
+          "value": "DAO ĐỘNG LAN ĐI",
+          "position": [
+            278,
+            368
+          ],
+          "start": 0.29,
+          "size": 26
+        }
+      ],
+      "captionAnchor": "upper"
+    },
+    {
+      "id": "s04_vacuum_trial",
+      "objective": "Hai nửa giữ bộ phát và đầu thu cùng vị trí. Tầng có khí hiện lò xo và tín hiệu; tầng chân không cho thấy bộ phát vẫn rung mà sóng và tín hiệu không xuất hiện.",
+      "layout": "split",
+      "camera": {
+        "mode": "hold",
+        "target": "window",
+        "center": [
+          270,
+          430
+        ],
+        "offset": [
+          0,
+          0,
+          6.7
+        ]
+      },
+      "entities": [
+        {
+          "id": "window",
+          "asset": "observation-window",
+          "position": [
+            0,
+            0,
+            -0.32
+          ],
+          "radius": 1.43,
+          "layer": -1,
+          "opacity": 0.9
+        },
+        {
+          "id": "source",
+          "asset": "pendulum-clock",
+          "position": [
+            -0.8,
+            -0.18,
+            0.55
+          ],
+          "radius": 0.55,
+          "motion": [
+            {
+              "type": "floating",
+              "amount": 0.028,
+              "cycles": 4
+            }
+          ]
+        },
+        {
+          "id": "sensor",
+          "asset": "sampling-probe",
+          "position": [
+            0.88,
+            -0.18,
+            0.55
+          ],
+          "radius": 0.62
+        },
+        {
+          "id": "wave",
+          "asset": "longitudinal-wave-spring",
+          "position": [
+            0,
+            -0.09,
+            0.89
+          ],
+          "radius": 1.17,
+          "layer": 1
+        },
+        {
+          "id": "arrival",
+          "asset": "observer-marker",
+          "position": [
+            0.88,
+            -0.18,
+            0.92
+          ],
+          "radius": 0.24,
+          "layer": 2
+        }
+      ],
+      "composition": "parallelComparison",
+      "grade": "diagram",
+      "environment": "lab",
+      "panels": [
+        {
+          "label": "CÓ KHÔNG KHÍ",
+          "camera": {
+            "mode": "hold",
+            "target": "window",
+            "center": [
+              270,
+              421
+            ],
+            "offset": [
+              0,
+              0,
+              6.6
+            ]
+          }
+        },
+        {
+          "label": "CHÂN KHÔNG",
+          "camera": {
+            "mode": "hold",
+            "target": "window",
+            "center": [
+              270,
+              421
+            ],
+            "offset": [
+              0,
+              0,
+              6.6
+            ]
+          },
+          "mute": [
+            "wave",
+            "arrival"
+          ]
+        }
+      ],
+      "captionAnchor": "bottom"
+    },
+    {
+      "id": "s05_solid_path",
+      "objective": "Quay qua cạnh giá đỡ và lộ kênh truyền dọc theo vật rắn. TomHưng chỉ dọc giá, tránh nhầm vạch sóng là âm truyền qua chân không.",
+      "layout": "foreground",
+      "camera": {
+        "mode": "path",
+        "recipe": "foreground-fly-by",
+        "target": "bridge",
+        "center": [
+          269,
+          535
+        ],
+        "rangeFactor": 1.13,
+        "subjectRadius": 1.24
+      },
+      "entities": [
+        {
+          "id": "bridge",
+          "asset": "truss-bridge",
+          "position": [
+            0,
+            -0.16,
+            0
+          ],
+          "radius": 1.26
+        },
+        {
+          "id": "left",
+          "asset": "sampling-probe",
+          "position": [
+            -1.3,
+            0.03,
+            0
+          ],
+          "radius": 0.54
+        },
+        {
+          "id": "right",
+          "asset": "sampling-probe",
+          "position": [
+            1.3,
+            0.02,
+            0
+          ],
+          "radius": 0.54
+        }
+      ],
+      "composition": "mechanismDetail",
+      "grade": "diagram",
+      "environment": "lab",
+      "host": {
+        "motion": "point-right",
+        "action": "plot-trajectory",
+        "side": "left",
+        "y": 626,
+        "scale": 0.67,
+        "x": 131,
+        "target": "bridge"
+      },
+      "annotations": [
+        {
+          "type": "mask",
+          "value": "QUA GIÁ ĐỠ",
+          "position": [
+            275,
+            405
+          ],
+          "start": 0.23,
+          "size": 26
+        }
+      ],
+      "sfx": [
+        {
+          "role": "transition",
+          "at": 0.14
+        }
+      ]
+    },
+    {
+      "id": "s06_radio",
+      "objective": "Hai thiết bị cách nhau qua khoảng tối. Một dấu tín hiệu chạy từ anten phát tới anten thu; không dùng lò xo ở khoảng giữa.",
+      "layout": "wide",
+      "camera": {
+        "mode": "path",
+        "recipe": "rack-and-retreat",
+        "target": "sender",
+        "center": [
+          217,
+          495
+        ],
+        "stops": [
+          "receiver"
+        ],
+        "subjectRadius": 1.13,
+        "rangeFactor": 1.15
+      },
+      "entities": [
+        {
+          "id": "sender",
+          "asset": "solar-satellite",
+          "position": [
+            -1.71,
+            0.18,
+            0
+          ],
+          "radius": 0.81
+        },
+        {
+          "id": "receiver",
+          "asset": "tracking-dish",
+          "position": [
+            1.75,
+            -0.19,
+            -0.36
+          ],
+          "radius": 1.02
+        }
+      ],
+      "composition": "mechanismDetail",
+      "grade": "diagram",
+      "environment": "space",
+      "links": [
+        {
+          "kind": "arrow",
+          "from": "sender",
+          "to": "receiver",
+          "pulse": true,
+          "cycles": 1.8,
+          "start": 0.22,
+          "color": "cyan"
+        }
+      ],
+      "annotations": [
+        {
+          "type": "mask",
+          "value": "SÓNG VÔ TUYẾN",
+          "position": [
+            268,
+            360
+          ],
+          "start": 0.24,
+          "size": 26
+        }
+      ],
+      "sfx": [
+        {
+          "role": "transformation",
+          "at": 0.24
+        }
+      ]
+    },
+    {
+      "id": "s07_payoff",
+      "objective": "Trở lại phòng thí nghiệm. TomHưng đưa ngón tay về vị trí đầu thu; tên loại sóng ghép đúng đường truyền.",
+      "layout": "negative",
+      "camera": {
+        "mode": "path",
+        "recipe": "reveal-pull-back",
+        "target": "window",
+        "center": [
+          325,
+          466
+        ],
+        "subjectRadius": 1.05,
+        "rangeFactor": 1.18
+      },
+      "entities": [
+        {
+          "id": "window",
+          "asset": "observation-window",
+          "position": [
+            0,
+            0,
+            -0.32
+          ],
+          "radius": 1.43,
+          "layer": -1,
+          "opacity": 0.9
+        },
+        {
+          "id": "source",
+          "asset": "pendulum-clock",
+          "position": [
+            -0.8,
+            -0.18,
+            0.55
+          ],
+          "radius": 0.55,
+          "motion": [
+            {
+              "type": "floating",
+              "amount": 0.028,
+              "cycles": 4
+            }
+          ]
+        },
+        {
+          "id": "sensor",
+          "asset": "sampling-probe",
+          "position": [
+            0.88,
+            -0.18,
+            0.55
+          ],
+          "radius": 0.62
+        }
+      ],
+      "composition": "mechanismDetail",
+      "grade": "diagram",
+      "environment": "lab",
+      "host": {
+        "motion": "explain",
+        "action": "compare-signals",
+        "side": "left",
+        "y": 610,
+        "scale": 0.79,
+        "x": 121,
+        "target": "sensor"
+      },
+      "annotations": [
+        {
+          "type": "comparison",
+          "value": "ÂM CẦN VẬT CHẤT",
+          "position": [
+            304,
+            361
+          ],
+          "start": 0.45,
+          "size": 26
+        }
+      ],
+      "sfx": [
+        {
+          "role": "payoff",
+          "at": 0.24
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "verifiedAt": "2026-12-12",
+  "legacyHero": "earth",
+  "sources": [
+    {
+      "id": "NASA-DAY",
+      "publisher": "NASA Science",
+      "title": "Basics of Space Flight: Reference Systems",
+      "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter2-1/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Trái Đất tự quay, tạo ra chu kỳ ngày đêm khoảng 24 giờ."
+      ]
+    },
+    {
+      "id": "NASA-MOON",
+      "publisher": "NASA Science",
+      "title": "Moon Facts",
+      "url": "https://science.nasa.gov/moon/facts/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Mặt Trăng phản xạ ánh sáng Mặt Trời; lực hấp dẫn của nó ảnh hưởng thủy triều."
+      ]
+    },
+    {
+      "id": "NASA-TIDES",
+      "publisher": "NASA Science",
+      "title": "Tides",
+      "url": "https://science.nasa.gov/moon/tides/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Thủy triều phụ thuộc vào lực hấp dẫn từ Mặt Trăng và Mặt Trời. Độ cao, thời điểm thực tế còn tùy hình dạng bờ, độ sâu và vùng biển."
+      ]
+    },
+    {
+      "id": "NOAA-SOLAR",
+      "publisher": "NOAA National Ocean Service",
+      "title": "What Causes Tides?",
+      "url": "https://oceanservice.noaa.gov/education/tutorial_tides/tides02_cause.html",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Lực tạo triều của Mặt Trời xấp xỉ một nửa Mặt Trăng, không có nghĩa mực triều ở mỗi nơi giảm đúng một nửa."
+      ]
+    },
+    {
+      "id": "NASA-ROTATION",
+      "publisher": "NASA Science",
+      "title": "10 Things: What We Learn About Earth By Studying the Moon",
+      "url": "https://science.nasa.gov/solar-system/moon/10-things-what-we-learn-about-earth-by-studying-the-moon/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Mặt Trăng ảnh hưởng dài hạn đến hướng trục và thủy triều của Trái Đất."
+      ]
+    }
+  ],
+  "hook": {
+    "preset": "sudden-vanish",
+    "accentLine": 1,
+    "subjectTerms": [
+      "mặt trăng"
+    ],
+    "displayLines": [
+      "NẾU",
+      "MẶT TRĂNG",
+      "BIẾN MẤT?"
+    ],
+    "thumbnailHeadline": "NẾU MẶT TRĂNG BIẾN MẤT?",
+    "alternateTitles": [
+      "Mặt Trăng biến mất, ngày đêm thay đổi thế nào?",
+      "Một ngày không có Mặt Trăng"
+    ],
+    "curiosityGap": "Mặt Trăng mất khỏi bầu trời, nhưng ngày đêm và thủy triều thay đổi theo hai cách khác nhau.",
+    "visualTransformation": "Từ kính quan sát, theo một ngày qua bình minh, cửa biển và bầu trời đêm.",
+    "candidates": [
+      {
+        "id": "c1",
+        "type": "direct-question",
+        "displayLines": [
+          "NẾU",
+          "MẶT TRĂNG",
+          "BIẾN MẤT?"
+        ],
+        "scores": {
+          "clarity": 5,
+          "curiosity": 5,
+          "science": 5,
+          "visual": 5,
+          "payoff": 5
+        }
+      },
+      {
+        "id": "c2",
+        "type": "unexpected-consequence",
+        "displayLines": [
+          "MẶT TRĂNG",
+          "ĐIỀU GÌ THAY ĐỔI?"
+        ],
+        "scores": {
+          "clarity": 4,
+          "curiosity": 4,
+          "science": 5,
+          "visual": 4,
+          "payoff": 4
+        }
+      },
+      {
+        "id": "c3",
+        "type": "scientific-mystery",
+        "displayLines": [
+          "MẶT TRĂNG",
+          "NHÌN KỸ HƠN"
+        ],
+        "scores": {
+          "clarity": 3,
+          "curiosity": 4,
+          "science": 5,
+          "visual": 4,
+          "payoff": 4
+        }
+      }
+    ]
+  },
+  "script": [
+    {
+      "text": "Một ngày trên Trái Đất sẽ thế nào nếu Mặt Trăng biến mất? Hãy tưởng tượng điều đó xảy ra đêm nay.",
+      "claim": "Đây là giả định về Mặt Trăng biến mất, không phải cảnh báo thiên văn.",
+      "question": "Điều gì là giả định?",
+      "sourceIds": [
+        "NASA-MOON"
+      ],
+      "evidenceType": "simulation",
+      "qualification": "Giả định Mặt Trăng biến mất mà không gây va chạm hay truyền một xung lực lên Trái Đất."
+    },
+    {
+      "text": "Sáng mai, trời vẫn sáng. Ta thấy Mặt Trời mọc vì Trái Đất tự quay, dù không còn Mặt Trăng trên bầu trời.",
+      "claim": "Mặt Trời mọc và lặn biểu kiến vì Trái Đất tự quay.",
+      "question": "Bình minh hôm sau còn không?",
+      "sourceIds": [
+        "NASA-DAY"
+      ],
+      "evidenceType": "fact",
+      "qualification": "Các hình minh họa cơ chế và quan hệ được nêu trong lời đọc."
+    },
+    {
+      "text": "Ngày vẫn xấp xỉ hai mươi tư giờ ngay sau đó. Mất Mặt Trăng không có nghĩa Trái Đất đột ngột ngừng quay.",
+      "claim": "Sự tự quay tiếp diễn gần như cũ ngay sau giả định. Hiệu ứng hấp dẫn dài hạn là câu hỏi khác.",
+      "question": "Đồng hồ có đổi độ dài ngày ngay lập tức không?",
+      "sourceIds": [
+        "NASA-DAY",
+        "NASA-ROTATION"
+      ],
+      "evidenceType": "simulation",
+      "qualification": "Các hình minh họa cơ chế và quan hệ được nêu trong lời đọc."
+    },
+    {
+      "text": "Đến bờ biển thì khác. Lực tạo triều của Mặt Trăng mất đi, và nước sẽ điều chỉnh theo điều kiện ở từng nơi.",
+      "claim": "Thành phần cưỡng bức triều của Mặt Trăng mất theo giả định; phản ứng của mực nước thực còn tùy nơi và thời gian.",
+      "question": "Tại sao bờ biển thay đổi?",
+      "sourceIds": [
+        "NASA-TIDES",
+        "NOAA-SOLAR"
+      ],
+      "evidenceType": "simulation",
+      "qualification": "Không giả thiết phản ứng tức thì của mực nước từng bờ."
+    },
+    {
+      "text": "Biển vẫn có thủy triều. Mặt Trời cũng tạo triều, với lực tạo triều khoảng một nửa của Mặt Trăng.",
+      "claim": "Lực tạo triều của Mặt Trời khoảng một nửa lực tạo triều của Mặt Trăng, xét ở Trái Đất.",
+      "question": "Nguồn triều nào còn lại?",
+      "sourceIds": [
+        "NASA-TIDES",
+        "NOAA-SOLAR"
+      ],
+      "evidenceType": "estimate",
+      "qualification": "Xấp xỉ cho lực, không phải mực nước thật mọi nơi."
+    },
+    {
+      "text": "Một nửa ở đây là lực, không phải chiều cao của nước. Độ sâu và hình dạng bờ biển làm mỗi nơi phản ứng khác nhau.",
+      "claim": "Triều tại địa phương còn phụ thuộc độ sâu, bờ và bồn biển.",
+      "question": "Mực triều có giảm đúng một nửa không?",
+      "sourceIds": [
+        "NASA-TIDES",
+        "NOAA-SOLAR"
+      ],
+      "evidenceType": "fact",
+      "qualification": "Các hình minh họa cơ chế và quan hệ được nêu trong lời đọc."
+    },
+    {
+      "text": "Tối đến, nơi lẽ ra được trăng sáng chiếu sẽ tối hơn. Sao và đèn dưới đất vẫn còn. Bầu trời không bỗng tối đen ở mọi nơi.",
+      "claim": "Ánh trăng là ánh sáng phản xạ. Mức tối còn tùy pha trăng lẽ ra xuất hiện và các nguồn sáng khác.",
+      "question": "Đêm sẽ tối hơn ở mọi thời điểm sao?",
+      "sourceIds": [
+        "NASA-MOON"
+      ],
+      "evidenceType": "simulation",
+      "qualification": "Các hình minh họa cơ chế và quan hệ được nêu trong lời đọc."
+    },
+    {
+      "text": "Trong ngày đầu tiên, Trái Đất vẫn quay. Điều thay đổi là ánh trăng và lực tạo triều của nó. Còn biển thực sự dâng hạ thế nào, phải xem bạn đứng ở đâu.",
+      "claim": "Chu kỳ ngày đêm tiếp diễn, ánh trăng và thành phần gây triều của Mặt Trăng không còn. Biển vẫn có triều Mặt Trời.",
+      "question": "Đâu là ba điều nên nhớ về một ngày không Mặt Trăng?",
+      "sourceIds": [
+        "NASA-DAY",
+        "NASA-MOON",
+        "NASA-TIDES",
+        "NOAA-SOLAR"
+      ],
+      "evidenceType": "simulation",
+      "qualification": "Các hình minh họa cơ chế và quan hệ được nêu trong lời đọc."
+    }
+  ]
+}

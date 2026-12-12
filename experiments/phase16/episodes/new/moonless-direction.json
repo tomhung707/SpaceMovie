@@ -1,0 +1,62 @@
+{
+  "coreQuestion": "Một ngày trên Trái Đất sẽ thế nào nếu Mặt Trăng biến mất?",
+  "audienceKnowledge": "Quen với ngày đêm và bãi biển, biết Mặt Trăng xuất hiện vào ban đêm nhưng có thể thấy cả ban ngày.",
+  "commonMisconception": "Mặt Trăng dùng để đo ngày nên nếu biến mất ngày đêm sẽ dừng. Không Mặt Trăng tức không có triều.",
+  "originalEducationalAngle": "Kể bằng lịch một ngày của một người quan sát: đồ vật buổi sáng, bờ biển buổi chiều, bóng tối lúc tối.",
+  "centralVisualDemonstration": "Cùng một Trái Đất quay và cùng một Mặt Trời được so giữa thế giới trước và sau; ở bờ lại đo khác vì địa hình.",
+  "emotionalProgression": "Ngạc nhiên → nhẹ nhõm → tò mò → nhận ra triều còn → đêm trầm → trả lời.",
+  "keyDiscovery": "Ánh trăng mất và lực triều Mặt Trăng mất, nhưng Trái Đất vẫn quay và Mặt Trời vẫn tạo triều.",
+  "viewerTakeaway": "Phải tách nguyên nhân của chu kỳ ngày đêm, triều và ánh trăng khi đọc tình huống.",
+  "evidence": [
+    "https://science.nasa.gov/learn/basics-of-space-flight/chapter2-1/",
+    "https://science.nasa.gov/moon/facts/",
+    "https://science.nasa.gov/moon/tides/",
+    "https://oceanservice.noaa.gov/education/tutorial_tides/tides02_cause.html"
+  ],
+  "approaches": [
+    {
+      "id": "A",
+      "structure": "timeline-evolution",
+      "premise": "Theo một ngày của người quan sát từ bình minh tới bờ biển và khi trời tối.",
+      "scores": {
+        "curiosity": 5,
+        "clarity": 5,
+        "accuracy": 5,
+        "visual": 5,
+        "distinctness": 5,
+        "reuse": 5
+      }
+    },
+    {
+      "id": "B",
+      "structure": "what-if-simulation",
+      "premise": "Tách hai mô hình Trái Đất cạnh nhau và chạy cùng thời gian một ngày.",
+      "scores": {
+        "curiosity": 4,
+        "clarity": 5,
+        "accuracy": 5,
+        "visual": 5,
+        "distinctness": 3,
+        "reuse": 4
+      }
+    },
+    {
+      "id": "C",
+      "structure": "reverse-explanation",
+      "premise": "Mở đêm tối rồi truy tìm vì sao đại dương và đồng hồ không giống nhau.",
+      "scores": {
+        "curiosity": 4,
+        "clarity": 4,
+        "accuracy": 5,
+        "visual": 4,
+        "distinctness": 4,
+        "reuse": 5
+      }
+    }
+  ],
+  "selected": "A",
+  "soundDirection": {
+    "targetMood": "calm-wonder",
+    "brief": "Chuông quan sát ở hook, tiếng gợn nước nhẹ ở cửa biển, đoạn đêm thưa sáng, tránh nhịp thảm họa."
+  }
+}

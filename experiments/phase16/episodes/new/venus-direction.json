@@ -1,0 +1,57 @@
+{
+  "coreQuestion": "Nếu bạn đứng trên Sao Kim thì điều gì xảy ra?",
+  "audienceKnowledge": "Biết Trái Đất có biển và không khí. Chưa cần biết đơn vị áp suất.",
+  "commonMisconception": "Có đất đá thì có thể đứng như trên Trái Đất. Tầng mây trông hiền nghĩa là bề mặt không quá nóng.",
+  "originalEducationalAngle": "Dùng chuyến hạ cánh giả định nhưng kết bằng phép đo của tàu thăm dò thật.",
+  "centralVisualDemonstration": "Kính nhìn → địa hình thật sự có độ nổi → áp suất so sánh → điểm đo nhiệt và CO₂ → mây tầng cao → dấu vết tàu đáp.",
+  "emotionalProgression": "Tò mò → căng thẳng → hiểu nguyên nhân → ngạc nhiên → kính trọng thiết bị đo.",
+  "keyDiscovery": "Hai thách thức riêng là áp suất và nhiệt. Gần 50 km áp suất dễ chịu hơn nhưng không phải môi trường thở.",
+  "viewerTakeaway": "Đất rắn chưa đủ cho con người. Dữ liệu áp suất và nhiệt mới quyết định điều kiện.",
+  "evidence": [
+    "https://science.nasa.gov/venus/venus-facts/",
+    "https://science.nasa.gov/resource/first-look-venus/",
+    "https://science.nasa.gov/solar-system/temperatures-across-our-solar-system/"
+  ],
+  "approaches": [
+    {
+      "id": "A",
+      "structure": "first-person-experience",
+      "premise": "Hạ xuống gần mặt đất, nhìn dụng cụ đo và quay lại với tàu Venera.",
+      "scores": {
+        "curiosity": 5,
+        "clarity": 5,
+        "accuracy": 5,
+        "visual": 5,
+        "distinctness": 5,
+        "reuse": 5
+      }
+    },
+    {
+      "id": "B",
+      "structure": "visual-comparison",
+      "premise": "Đặt một lò nung và một cột nước cạnh hai đồng hồ rồi giải thích lần lượt.",
+      "scores": {
+        "curiosity": 4,
+        "clarity": 5,
+        "accuracy": 5,
+        "visual": 4,
+        "distinctness": 3,
+        "reuse": 5
+      }
+    },
+    {
+      "id": "C",
+      "structure": "reverse-explanation",
+      "premise": "Bắt đầu từ một ảnh tàu thăm dò rồi suy ngược môi trường đã đo.",
+      "scores": {
+        "curiosity": 4,
+        "clarity": 4,
+        "accuracy": 5,
+        "visual": 4,
+        "distinctness": 4,
+        "reuse": 4
+      }
+    }
+  ],
+  "selected": "A"
+}

@@ -1,0 +1,67 @@
+{
+  "coreQuestion": "Vì sao ta không nghe âm thanh truyền qua chân không?",
+  "audienceKnowledge": "Quen với chuông báo, loa và thí nghiệm đơn giản.",
+  "commonMisconception": "Vật phát ngừng rung trong chân không. Tín hiệu vô tuyến tức âm gốc đã bay qua.",
+  "originalEducationalAngle": "Thực nghiệm kiểm soát một biến, rồi tìm đường truyền rắn và phân biệt truyền radio.",
+  "centralVisualDemonstration": "Hai cửa nhìn đồng nhất: bộ phát vẫn rung ở cả hai, chỉ môi trường và tín hiệu thu khác nhau; lò xo mô hình vùng nén.",
+  "emotionalProgression": "Hiếu kỳ → dự đoán → hụt tín hiệu → kiểm tra rò đường truyền → khám phá radio → trả lời.",
+  "keyDiscovery": "Nguồn vẫn rung dù đường truyền âm đã mất.",
+  "viewerTakeaway": "Âm cần môi trường. Radio chuyển thông tin qua sóng điện từ và tái tạo tiếng ở phía thu.",
+  "evidence": [
+    "https://www.nasa.gov/wp-content/uploads/2019/07/sound-on-a-string-educator-guide.pdf",
+    "https://science.nasa.gov/ems/02_anatomy/",
+    "https://nasaeclips.arc.nasa.gov/shared_assets/spotlite/sound-waves-and-mediums/nasa-spotlite-sound-interactive-lesson-teacher-packet-508.pdf",
+    "https://science.gsfc.nasa.gov/attic/cosmicopia.gsfc.nasa.gov/qa_sp_en.html"
+  ],
+  "approaches": [
+    {
+      "id": "A",
+      "structure": "scientific-experiment",
+      "premise": "Giữ nguyên bộ rung và đầu thu, đổi một biến là không khí.",
+      "scores": {
+        "curiosity": 5,
+        "clarity": 5,
+        "accuracy": 5,
+        "visual": 5,
+        "distinctness": 5,
+        "reuse": 4
+      }
+    },
+    {
+      "id": "B",
+      "structure": "common-misconception",
+      "premise": "Mở với một vụ nổ phim giả rồi tháo lớp âm thanh điện ảnh.",
+      "scores": {
+        "curiosity": 5,
+        "clarity": 4,
+        "accuracy": 4,
+        "visual": 4,
+        "distinctness": 4,
+        "reuse": 5
+      }
+    },
+    {
+      "id": "C",
+      "structure": "guided-exploration",
+      "premise": "Đi theo lời nói của phi hành gia từ miệng tới radio.",
+      "scores": {
+        "curiosity": 4,
+        "clarity": 4,
+        "accuracy": 5,
+        "visual": 4,
+        "distinctness": 4,
+        "reuse": 5
+      }
+    }
+  ],
+  "selected": "A",
+  "soundDirection": {
+    "brief": "Âm thí nghiệm tách bạch khỏi nhạc. Cắt sớm BGM/SFX ở s04 khi chuyển sang chân không. Giọng vẫn hoạt động. Cú radio ở s06 nhẹ.",
+    "silentWindow": {
+      "shotId": "s04_vacuum_trial",
+      "start": 0.37,
+      "end": 0.86
+    },
+    "targetMood": "scientific-discovery"
+  }
+}
