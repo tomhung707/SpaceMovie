@@ -35,7 +35,7 @@ function units(captions) {
   }
   return merged;
 }
-function linesFor(text,limit) {
+export function linesFor(text,limit) {
   if(charCount(text)<=limit)return [text];
   const parts=text.split(' ');
   const candidates=[];

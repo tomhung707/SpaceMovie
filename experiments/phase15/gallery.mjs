@@ -12,8 +12,9 @@ const studio=path.resolve(here,'../../../..');
 const out=process.env.TOMHUNG_FACTORY_REVIEW??path.join(studio,'out/phase15-review');
 const sha=text=>createHash('sha256').update(text).digest('hex');
 export async function certifyBatch(batch,records,draw){
-  const {chromium}=await import(pathToFileURL(path.join(studio,'.cache/phase14a-lemo-native/lemo-opuscar/node_modules/playwright-core/index.mjs')));
-  const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,timeout:20000});
+  const driver=process.env.PHASE14C_PLAYWRIGHT;
+  const {chromium}=await import(driver?pathToFileURL(driver):'playwright-core');
+  const browser=await chromium.launch({executablePath:process.env.PHASE14C_CHROME??'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,timeout:20000});
   const registry=[],images=new Set();
   const dir=path.join(out,'gallery',batch); await fs.mkdir(dir,{recursive:true});
   try{

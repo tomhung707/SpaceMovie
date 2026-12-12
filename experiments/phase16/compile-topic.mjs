@@ -11,7 +11,10 @@ const request=await load(editorial);
 const rows=await load(channel).then(x=>x.entries,e=>{if(e.code==='ENOENT')return [];throw e;});
 const {topic,id}=input;
 const folder=path.dirname(ticket);
-const sources=request.sources.map(s=>({id:s.id,publisher:s.publisher,title:s.title,url:s.url,httpStatus:200,factsSupported:s.facts}));
+const sources=request.sources.map(s=>{
+  assert.equal(s.httpStatus,200,`Source ${s.id} needs verification by the skill`);
+  return {id:s.id,publisher:s.publisher,title:s.title,url:s.url,httpStatus:s.httpStatus,factsSupported:s.facts};
+});
 const card={topic,question:topic,audience:request.audience,misconception:request.misconception,takeaway:request.takeaway,
   sources:sources.map(s=>({url:s.url,claim:s.factsSupported.join(' ')})),alternatives:request.routes};
 const selected=choose(card,related(rows,topic));

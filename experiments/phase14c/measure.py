@@ -11,7 +11,7 @@ import time
 import psutil
 
 ROOT = Path(__file__).resolve().parents[2]
-STUDIO = ROOT.parents[1]
+STUDIO = Path(os.environ.get('TOMHUNG_RESOURCE_ROOT', ROOT.parents[1])).resolve()
 CACHE = Path(os.environ.get('PHASE_SCENE_CACHE', STUDIO / '.cache/phase14c-run'))
 
 

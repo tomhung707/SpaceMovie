@@ -8,10 +8,11 @@ import sys
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
-STUDIO=ROOT.parents[1]
-OUT=STUDIO/'out/phase16b-review'
+STUDIO=Path(os.environ.get('TOMHUNG_RESOURCE_ROOT',ROOT)).resolve()
+os.environ.setdefault('TOMHUNG_RESOURCE_ROOT',str(STUDIO))
+OUT=Path(os.environ.get('TOMHUNG_TOPIC_OUT',ROOT/'out/deliveries')).resolve()
 PRIOR=STUDIO/'out/phase15-review'
-CACHE=STUDIO/'.cache/phase16b-run'
+CACHE=Path(os.environ.get('TOMHUNG_TOPIC_CACHE',ROOT/'.cache/tomhung-production')).resolve()
 PREVIOUS={'galaxies':'01-galaxies','mars':'02-mars','supernova':'03-supernova'}
 NEW={'venus':'04-venus','vacuum':'05-vacuum','moonless':'06-moonless'}
 ROUTES={**PREVIOUS,**NEW}

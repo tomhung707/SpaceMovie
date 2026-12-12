@@ -44,6 +44,7 @@ globals.render=(frame:number)=>{
         <clipPath id="world-stage"><rect width="540" height="862"/></clipPath>
       </defs>
       <g clipPath="url(#world-stage)" dangerouslySetInnerHTML={{__html:art}}/>
+      {extensions.teachingLayer?.(direction,shot,local,duration,anchors)}
       {hooks.length>0&&<rect width="540" height="303" fill="url(#head)"/>}
       {data.timeline.captionMode!=='off'&&direction.captionAnchor!=='upper'&&<rect y="704" width="540" height="256" fill="url(#foot)"/>}
       {host&&pose&&<g data-frame-host="1" transform={`translate(${host.x+(actor?.dx??0)} ${host.y+(actor?.dy??0)}) scale(${host.scale*(actor?.scale??1)})`} opacity={host.opacity}>

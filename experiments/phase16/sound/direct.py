@@ -15,8 +15,8 @@ from masking import duck_conflicts
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[2]
-STUDIO=ROOT.parents[1]
-DEST=STUDIO/'out/phase16-review/music'
+STUDIO=Path(os.environ.get('TOMHUNG_RESOURCE_ROOT',ROOT)).resolve()
+DEST=Path(os.environ.get('TOMHUNG_SCORE_ROOT',ROOT/'.cache/tomhung-production/music')).resolve()
 SOURCES=DEST/'private-sources'
 MIX_STORAGE=Path(os.environ.get('TOMHUNG_MIX_STORAGE',SOURCES/'mixes'))
 MUSIC={'galaxies':'cosmic curiosity','mars':'scientific discovery','supernova':'tension and danger',
@@ -93,10 +93,11 @@ def audition():
     public.mkdir(parents=True,exist_ok=True)
     for name in SCORES:
         target=public/('phase16-'+name+'.wav')
-        wav(target,synthesize(name))
+        if not target.exists():wav(target,synthesize(name))
         clip=DEST/(name+'.m4a')
-        ff('-loglevel','error','-ss','2','-i',target,'-t','20','-af','loudnorm=I=-17:TP=-2:LRA=9,afade=t=out:st=19:d=1',
-           '-ar',RATE,'-c:a','aac','-b:a','160k',clip)
+        if not clip.exists():
+            ff('-loglevel','error','-ss','2','-i',target,'-t','20','-af','loudnorm=I=-17:TP=-2:LRA=9,afade=t=out:st=19:d=1',
+               '-ar',RATE,'-c:a','aac','-b:a','160k',clip)
         measured=loudness(clip)
         assert float(measured['input_tp'])<-.9 and -20<float(measured['input_i'])<-14
         print('AUDITION',name,measured['input_i'],measured['input_tp'],flush=True)
@@ -311,7 +312,7 @@ def main():
     m.add_argument('--plan',type=Path)
     m.add_argument('--route',choices=MUSIC)
     m.add_argument('--out',required=True,type=Path)
-    m.add_argument('--public-root',type=Path,default=STUDIO/'out/phase15-benchmark/public')
+    m.add_argument('--public-root',type=Path,default=ROOT/'public')
     b=sub.add_parser('bind')
     b.add_argument('--out',required=True,type=Path)
     b.add_argument('--preview',required=True,type=Path)

@@ -22,6 +22,14 @@
   "ttsNote": "Locked Shorts voice: voice-tomhung (VieNeu-TTS V3 Turbo preset 'Xuân Vĩnh' #14, local .venv-audio).",
   "runtimeVersion": "cosmic-motion-1.5.0",
   "productionLockTag": "tomhung-production-v1.1",
+  "releaseCandidate": {
+    "version": "2.0-rc",
+    "entrypoint": "npm.cmd run tomhung",
+    "deliveryRoot": "out/deliveries",
+    "status": "HUMAN_REVIEW_PENDING",
+    "masterApprovalPerPreviewSha256": true,
+    "autoPublishAllowed": false
+  },
   "releaseLock": {
     "tag": "tomhung-production-v1.1",
     "status": "LOCKED",

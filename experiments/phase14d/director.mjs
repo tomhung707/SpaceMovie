@@ -96,7 +96,7 @@ function split(spec,scene,local,duration,frame,base){
 
 export function presentation(data,i,frame){
   const current=data.spec.scenes[i],now=data.timeline.shots[i],local=frame-now.globalStartFrame,span=now.globalEndFrame-now.globalStartFrame;
-  const bridge=current.bridge, keyed=bridge?[bridge.anchor]:[];
+  const bridge=current.bridge, keyed=bridge?[bridge.anchor]:current.teaching?.anchors??[];
   const result=layer(data.spec,current,local,span,frame,{anchors:keyed});
   if(current.layout==='split')return split(data.spec,current,local,span,frame,result);
   if(!bridge||local>=bridge.frames)return result;

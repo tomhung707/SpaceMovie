@@ -20,8 +20,8 @@ def write(file, data):
 
 
 def build(research, spec, project):
-    if not project.name.startswith('cosmic-phase14c-'):
-        raise ValueError('Use a new phase14c project for the audio interface')
+    if not project.name.startswith(('cosmic-phase14c-', 'cosmic-tomhung-topic-')):
+        raise ValueError('Use a new TomHung topic project for the audio interface')
     project.mkdir(parents=True, exist_ok=True)
     title = spec['title']
     hook = research['hook']

@@ -6,6 +6,7 @@ import { createServer } from 'node:http';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { build } from 'vite';
+import {isDeepStrictEqual} from 'node:util';
 import { assetIndex, hasAsset, missingAssets } from './assets.mjs';
 import { cameras } from './camera.mjs';
 import { compositionIndex, validate } from './composer.mjs';
@@ -27,6 +28,7 @@ const json=async p=>JSON.parse((await fs.readFile(p,'utf8')).replace(/^\uFEFF/,'
 const save=async(p,x)=>fs.writeFile(p,JSON.stringify(x,null,2)+'\n','utf8');
 const exists=p=>fs.access(p).then(()=>true,()=>false);
 const frameId=f=>String(f).padStart(5,'0');
+const scale=process.env.TOMHUNG_RENDER_SCALE==='2'?2:1;
 
 async function call(cmd,argv,timeout=90_000){
   return new Promise((resolve,reject)=>{
@@ -74,12 +76,12 @@ const server=createServer((req,res)=>{
   read.once('error',()=>res.writeHead(404).end());
 });
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
-const driver=process.env.PHASE14C_PLAYWRIGHT??path.join(studio,'.cache','phase14a-lemo-native','lemo-opuscar','node_modules','playwright-core','index.mjs');
-const {chromium}=await import(pathToFileURL(driver));
+const driver=process.env.PHASE14C_PLAYWRIGHT;
+const {chromium}=await import(driver?pathToFileURL(driver):'playwright-core');
 let browser;
 
 async function openPage(data){
-  const at=clock(),page=await browser.newPage({viewport:{width:540,height:960},deviceScaleFactor:1});
+  const at=clock(),page=await browser.newPage({viewport:{width:540,height:960},deviceScaleFactor:scale});
   const errors=[];page.on('pageerror',err=>errors.push(err.message));
   await page.goto(`http://127.0.0.1:${server.address().port}/`,{timeout:15_000});
   await page.waitForFunction(()=>window.ready,{timeout:15_000});
@@ -98,29 +100,39 @@ async function render(data,name,audio){
   const overall=clock(),layout=data.timeline;
   const pages=await Promise.all(Array.from({length:workers},()=>openPage(data)));
   const scenes=[];
+  const donorPath=process.env.TOMHUNG_REVIEW_FRAME_DONOR;
+  const donor=scale===1&&donorPath?await json(donorPath):null;
   const started=clock();
+  const proofAt=(show,i)=>{
+    const shot=show.timeline.shots[i],scene=show.spec.scenes?.[i];
+    const previous=scene?.bridge&&i>0?{scene:show.spec.scenes[i-1],shot:show.timeline.shots[i-1]}:null;
+    return {mode:show.mode,scene:scene??show.spec,shot,style:show.timeline.captionStyle,captionMode:show.timeline.captionMode,
+      ...(previous?{previous}:{})};
+  };
   try{
     for(const [i,shot] of layout.shots.entries()){
-      const scene=data.spec.scenes?.[i];
-      const previous=scene?.bridge&&i>0?{scene:data.spec.scenes[i-1],shot:layout.shots[i-1]}:null;
-      const proof={mode:data.mode,scene:scene??data.spec,shot,style:layout.captionStyle,captionMode:layout.captionMode,
-        ...(previous?{previous}:{})};
-      const signature=hash(fingerprint+JSON.stringify(proof));
+      const proof=proofAt(data,i);
+      const signature=hash(fingerprint+JSON.stringify(proof)+(scale===1?'':`@${scale}`));
       const dir=path.join(cache,'frames',signature);
       await fs.mkdir(dir,{recursive:true});
-      let captured=0,cached=0;
+      const old=donor?.receipt.scenes[i];
+      const sameInput=old?.id===shot.id&&isDeepStrictEqual(proof,proofAt(donor.data,i));
+      const oldSignature=sameInput?hash(donor.receipt.bundleSha256+JSON.stringify(proofAt(donor.data,i))):null;
+      const fallback=oldSignature===old?.signature?path.join(donor.cache,oldSignature):null;
+      let captured=0,cached=0,inherited=0;
       const list=[];
       await Promise.all(pages.map(async({page,errors},w)=>{
         for(let f=shot.globalStartFrame+w;f<shot.globalEndFrame;f+=workers){
           const base=path.join(dir,frameId(f)),jpg=base+'.jpg',metadata=base+'.json';
           list[f-shot.globalStartFrame]=jpg;
           if(await exists(jpg)&&await exists(metadata)){cached++;continue;}
-          if(process.env.PHASE_SCENE_EXISTING_FRAMES){
-            const lookup=path.join(process.env.PHASE_SCENE_EXISTING_FRAMES,signature,frameId(f));
+          const previousFrames=fallback??(scale===1&&process.env.PHASE_SCENE_EXISTING_FRAMES?path.join(process.env.PHASE_SCENE_EXISTING_FRAMES,signature):null);
+          if(previousFrames){
+            const lookup=path.join(previousFrames,frameId(f));
             if(await exists(lookup+'.jpg')&&await exists(lookup+'.json')){
               await fs.copyFile(lookup+'.jpg',jpg);
               await fs.copyFile(lookup+'.json',metadata);
-              cached++;continue;
+              cached++;if(fallback)inherited++;continue;
             }
           }
           const temp=base+'.pending.jpg';
@@ -128,7 +140,7 @@ async function render(data,name,audio){
           await fs.rename(temp,jpg);await save(metadata,trace);captured++;
         }
       }));
-      scenes.push({id:shot.id,signature,captured,cached,files:list});
+      scenes.push({id:shot.id,signature,captured,cached,inherited,files:list});
       console.log(`${name} ${i+1}/${layout.shots.length} ${shot.id} captured=${captured} cached=${cached}`);
     }
   }finally{await Promise.all(pages.map(({page})=>page.close()));}

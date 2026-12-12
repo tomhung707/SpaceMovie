@@ -1,57 +1,184 @@
-"""Common topic entry point used by the experimental TomHưng skill."""
+"""TomHung creative production CLI. The skill supplies verified editorial evidence."""
 import argparse
+from datetime import datetime, timezone
+import hashlib
 import os
 from pathlib import Path
-import hashlib
-import sys
 import shutil
-from paths import CACHE,HERE,ROOT,STUDIO,OUT,read,save,sha
+import sys
+import unicodedata
+import zipfile
+
+from paths import CACHE,HERE,ROOT,OUT,read,save,sha,run
 from benchmark import route_lock
-from originate import preview
+from originate import bounded,preview
+
 
 def topic_id(title):
-    return 'topic-'+hashlib.sha256(title.strip().encode('utf8')).hexdigest()[:10]
+    title=unicodedata.normalize('NFC',title.strip())
+    if not title:raise ValueError('A topic title is required')
+    return 'topic-'+hashlib.sha256(title.encode('utf8')).hexdigest()[:10]
 
-def process(title,stage):
-    title=title.strip()
+
+def channel_index(folder,slug):
+    history=ROOT/'memory/tomhung-channel.json'
+    entries={x['id']:x for x in (read(history)['entries'] if history.exists() else [])}
+    for path in sorted((CACHE/'channel').glob('topic-*.json')):
+        row=read(path)
+        entries[row['id']]=row
+    output=folder/'channel-index.json'
+    save(output,{'entries':[row for i,row in entries.items() if i!=slug]})
+    return output
+
+
+def refresh_evidence(folder,slug):
+    from certify import verify,local_bundle
+    video=folder/(slug+'-preview.mp4')
+    proof=verify(folder,video)
+    proof['audioAlignment']=read(folder/'audio-qa-v2-report.json')['alignmentConfidenceStatus']
+    save(folder/'preview-evidence.json',proof)
+    local_bundle(folder)
+    full=folder/'full-archive.zip'
+    pending=folder/'full-archive.pending.zip'
+    with zipfile.ZipFile(pending,'w',zipfile.ZIP_DEFLATED) as archive:
+        for p in sorted(folder.rglob('*')):
+            if p.is_file() and p.suffix!='.zip' and p.name!='approval.json':archive.write(p,p.relative_to(folder))
+    pending.replace(full)
+
+
+def technical_preflight(folder,slug):
+    video=folder/(slug+'-preview.mp4')
+    state=read(folder/'checkpoint.json')
+    digest=sha(video)
+    if state['stage']!='RENDERED' or state['previewSha256']!=digest:
+        raise ValueError('Current preview differs from the production checkpoint')
+    if not state.get('artifactSha256') or not all(sha(folder/f)==expected for f,expected in state['artifactSha256'].items()):
+        raise ValueError('Current production artifacts differ from the preview checkpoint')
+    music=read(folder/'music-license-gate.json')
+    if music['status']!='PASS' or music['previewSha256']!=digest or not music.get('mixedPreviewVerified'):
+        raise ValueError('MUSIC_LICENSE_GATE_BLOCKED')
+    if state['voiceRights']!='VERIFIED_COMMERCIAL_PRESET':
+        raise ValueError('VOICE_LICENSE_GATE_BLOCKED')
+    proof=read(folder/'preview-evidence.json')
+    audio=read(folder/'audio-qa-v2-report.json')
+    if (proof['sha256']!=digest or proof['musicGate']!='PASS' or proof['visualWarnings']
+            or audio.get('mixQualityStatus') in ('FAIL','NOT_RUN') or audio.get('alignmentConfidenceStatus') in ('AUDIO_QA_FAIL','NOT_RUN')):
+        raise ValueError('Current preview cannot pass technical preflight')
+    return digest
+
+
+def semantic_record(folder,slug,source):
+    digest=technical_preflight(folder,slug)
+    data=read(source)
+    shot_ids=[s['id'] for s in read(folder/'aligned-timeline.json')['shots']]
+    if data['previewSha256']!=digest or [r['shot'] for r in data['reviewedShots']]!=shot_ids:
+        raise ValueError('Semantic review must cover all current rendered shots')
+    for row in data['reviewedShots']:
+        if row['result'] not in ('PASS','PASS_WITH_WARNINGS','FAIL') or not row['observation'].strip():
+            raise ValueError('A semantic observation and result are required per shot')
+    statuses={r['result'] for r in data['reviewedShots']}
+    data['status']='FAIL' if 'FAIL' in statuses else 'PASS_WITH_WARNINGS' if 'PASS_WITH_WARNINGS' in statuses else 'PASS'
+    save(folder/'semantic-qa.json',data)
+    from certify import local_bundle
+    local_bundle(folder)
+
+
+def release_preflight(folder,slug):
+    digest=technical_preflight(folder,slug)
+    report=folder/'semantic-qa.json'
+    if not report.exists():raise ValueError('SEMANTIC_REVIEW_PENDING: compare rendered frames, narration and sourcing first')
+    semantic=read(report)
+    if semantic['status'] not in ('PASS','PASS_WITH_WARNINGS') or semantic['previewSha256']!=digest:
+        raise ValueError('SEMANTIC_REVIEW_BLOCKED')
+    run(sys.executable,HERE/'sound/direct.py','bind','--out',folder,'--preview',folder/(slug+'-preview.mp4'),seconds=95)
+    return {'previewSha256':digest,'semanticSha256':sha(report),'autoPublishAllowed':False}
+
+
+def approval_preflight(folder,slug):
+    release=release_preflight(folder,slug)
+    approval=folder/'approval.json'
+    if not approval.exists():raise ValueError('HUMAN_REVIEW_PENDING')
+    signed=read(approval)
+    if not signed.get('approvedBy') or not signed.get('approvedAt') or any(signed.get(k)!=v for k,v in release.items()):
+        raise ValueError('Approval is stale for the current preview or evidence')
+    return release
+
+
+def process(title,options):
+    title=unicodedata.normalize('NFC',title.strip())
     slug=topic_id(title)
-    folder=CACHE/'topics'/slug
-    ticket=folder/'topic.json'
-    if not ticket.exists():
-        save(ticket,{'topic':title,'id':slug,'input':'topic-only','stage':'RESEARCH_PENDING','autoPublishAllowed':False})
-    print(slug,title,flush=True)
-    if stage=='init':return
-    creative=folder/'editorial.json'
-    if not creative.exists():
-        raise RuntimeError('Skill needs to complete source verification and editorial input for '+slug)
-    from originate import bounded
-    os.environ['TOMHUNG_MIX_STORAGE']=str(CACHE/'mix-storage')
+    draft=CACHE/'topics'/slug
+    dest=OUT/('cosmic-tomhung-'+slug)
+    ticket=draft/'topic.json'
     with route_lock(slug):
-        bounded(slug+'-direction',75,'node',HERE/'compile-topic.mjs',ticket,creative,OUT/'CHANNEL_MEMORY.json')
-        preview(folder,slug,stage=='plan')
-        if stage=='preview':
-            result=STUDIO/'out/deliveries'/('phase16-'+slug)
-            dest=OUT/'new'/slug
-            dest.mkdir(parents=True,exist_ok=True)
-            for file in result.iterdir():
-                if file.is_file() and file.suffix in ('.mp4','.json','.md','.srt','.webp'):
-                    shutil.copy2(file,dest/file.name)
-            if (result/'asset-gallery').exists():
-                shutil.copytree(result/'asset-gallery',dest/'asset-gallery',dirs_exist_ok=True)
-            from certify import verify,local_bundle
-            video=next(dest.glob('*.mp4'))
-            evidence=verify(dest,video)
-            source=ROOT/'out'/('cosmic-phase14c-phase16-original-'+slug)
-            evidence['audioAlignment']=read(source/'audio-qa-v2-report.json')['alignmentConfidenceStatus']
-            save(dest/'preview-evidence.json',evidence)
-            local_bundle(dest)
-            save(ticket,{'topic':title,'id':slug,'input':'topic-only','stage':'PREVIEW_RENDERED','autoPublishAllowed':False,
-                'sha256':sha(next(dest.glob('*.mp4'))),'humanApproval':'HUMAN_REVIEW_PENDING'})
+        if options.stage=='init':
+            if not ticket.exists():
+                save(ticket,{'topic':title,'id':slug,'input':'topic-only','stage':'RESEARCH_PENDING','autoPublishAllowed':False})
+            print(slug,ticket.parent,flush=True)
+            return
+        if not ticket.exists():raise ValueError(f'Initialize {title} first')
+        if options.stage=='status':
+            print(read(ticket),flush=True)
+            return
+        if options.stage=='semantic-review':
+            semantic_record(dest,slug,options.evidence)
+            return
+        if options.stage=='approve':
+            release=release_preflight(dest,slug)
+            if options.sha256!=release['previewSha256']:
+                raise ValueError('Explicit approval must name the SHA-256 of the viewed preview')
+            save(dest/'approval.json',{**release,'approvedBy':options.by,'approvedAt':datetime.now(timezone.utc).isoformat()})
+            return
+        if options.stage in ('master-preflight','master'):
+            release=approval_preflight(dest,slug)
+            if options.stage=='master':
+                from render import render
+                os.environ['TOMHUNG_RENDER_SCALE']='2'
+                os.environ.pop('TOMHUNG_REVIEW_FRAME_DONOR',None)
+                name=slug+'-1080x1920'
+                if render(name,dest/'resolved-spec.json',dest/'aligned-timeline.json',dest/'master-audio.m4a',dest):
+                    raise RuntimeError('Master render failed')
+                video=dest/(name+'.mp4')
+                size=run('ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=width,height','-of','csv=p=0',video)
+                if size.strip()!=b'1080,1920':raise ValueError('Master resolution mismatch')
+                run('ffmpeg','-v','error','-xerror','-i',video,'-f','null','-',seconds=150)
+                save(dest/'master-receipt.json',{**release,'masterSha256':sha(video),'bytes':video.stat().st_size})
+            print(release,flush=True)
+            return
+
+        creative=draft/'editorial.json'
+        if not creative.exists():raise ValueError(f'The skill completes research and editorial for {title} in {draft}')
+        index=channel_index(draft,slug)
+        os.environ['TOMHUNG_RENDER_SCALE']='1'
+        bounded(slug+'-direction',75,'node',HERE/'compile-topic.mjs',ticket,creative,index)
+        folder=preview(draft,slug,options.stage=='plan',index)
+        if options.stage=='plan':return
+        shutil.copy2(creative,folder/'editorial.json')
+        refresh_evidence(folder,slug)
+        review=read(folder/'originality.json')
+        chosen=next(x for x in review['alternatives'] if x['id']==review['selected'])
+        video=folder/(slug+'-preview.mp4')
+        digest=sha(video)
+        save(CACHE/'channel'/(slug+'.json'),{'id':slug,'topic':title,'status':'rendered','renderHash':digest,'lineage':slug,
+            'structure':chosen['structure'],'demonstration':chosen['demonstration'],'takeaway':review['takeaway']})
+        save(ticket,{'topic':title,'id':slug,'input':'topic-only','stage':'PREVIEW_RENDERED','autoPublishAllowed':False,
+            'sha256':digest,'humanApproval':'HUMAN_REVIEW_PENDING','delivery':str(folder)})
+        print(folder,flush=True)
+
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser()
-    p.add_argument('stage',choices=['init','plan','preview'])
-    p.add_argument('topic',nargs='+')
-    args=p.parse_args()
-    for title in args.topic:process(title,args.stage)
-
+    parser=argparse.ArgumentParser()
+    parser.add_argument('stage',choices=['init','plan','preview','resume','status','semantic-review','approve','master-preflight','master'])
+    parser.add_argument('topics',nargs='+')
+    parser.add_argument('--evidence',type=Path)
+    parser.add_argument('--sha256')
+    parser.add_argument('--by')
+    args=parser.parse_args()
+    if args.stage=='semantic-review' and (not args.evidence or len(args.topics)!=1):parser.error('Supply one topic and --evidence')
+    if args.stage=='approve' and (not args.sha256 or not (args.by or '').strip() or len(args.topics)!=1):
+        parser.error('Approval requires one topic, --sha256 and --by')
+    os.environ.setdefault('TOMHUNG_SCORE_ROOT',str(CACHE/'music'))
+    os.environ.setdefault('TOMHUNG_MIX_STORAGE',str(CACHE/'mix-storage'))
+    for topic in args.topics:
+        try:process(topic,args)
+        except (OSError,RuntimeError,ValueError) as error:parser.exit(1,str(error)+'\n')

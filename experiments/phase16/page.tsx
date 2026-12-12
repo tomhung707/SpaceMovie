@@ -2,11 +2,12 @@ import React from 'react';
 import {extensions} from '../phase14d/extensions.mjs';
 import {install as installPhase15} from '../phase15/entry.mjs';
 import {checkHost,environment,positionHost,stageIntent} from './direction.mjs';
+import {teachingLayer} from './teaching-layer.tsx';
 
 installPhase15();
 const legacyPrepare=extensions.prepare;
 Object.assign(extensions,{
-  environment,positionHost,
+  environment,positionHost,teachingLayer,
   prepare(data:any){
     const revised={...data,spec:{...data.spec,scenes:data.spec.scenes.map((s:any)=>{
       checkHost(s);return stageIntent(s);
@@ -35,8 +36,12 @@ Object.assign(extensions,{
     const host=document.querySelector('[data-frame-host]');
     const crown=host?.querySelector('[data-tomhung-crown]');
     const body=host?.querySelector('[data-tomhung-body]');
+    const teaching=document.querySelector('[data-teaching-state]');
+    const teachingLabels=[...(teaching?.querySelectorAll('[data-teaching-label]')??[])].map(el=>({text:el.textContent,...rect(el)}));
+    const ball=teaching?.querySelector('[data-tunnel-ball]');
     return {caption:active&&caption?{text:active.text,lines:[...caption.querySelectorAll('[data-phase16-line]')].map(x=>x.textContent),
-      box:rect(caption),glyphs}:null,hostBounds:body&&crown?{body:rect(body),crown:rect(crown)}:null};
+      box:rect(caption),glyphs}:null,hostBounds:body&&crown?{body:rect(body),crown:rect(crown)}:null,
+      ...(teaching?{teaching:{state:teaching.getAttribute('data-teaching-state'),labels:teachingLabels,ballX:ball?.getAttribute('cx')}}:{})};
   }
 });
 await import('../phase14d/page.tsx');

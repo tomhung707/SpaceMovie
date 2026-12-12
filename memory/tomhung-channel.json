@@ -1,0 +1,104 @@
+{
+  "version": "2.0-rc",
+  "entries": [
+    {
+      "id": "01-galaxies",
+      "lineage": "01-galaxies",
+      "status": "rendered",
+      "topic": "Điều gì xảy ra khi hai thiên hà va chạm?",
+      "renderHash": "bc578a573b1b55c72f2734ffa45b428c0548b5adc5d6896d45cc274f84b36d15",
+      "structure": "mystery-discovery",
+      "demonstration": "Chồng hình nhìn thẳng rồi tách độ sâu dưới góc khác. Bám mép đĩa thành đuôi rồi lặn vào khí và sao mới.",
+      "takeaway": "Lực hấp dẫn kéo đĩa thành đuôi. Va chạm trực tiếp giữa các sao hiếm, nhưng khí có thể bị nén và tạo cụm sao mới.",
+      "tags": []
+    },
+    {
+      "id": "02-mars",
+      "lineage": "02-mars",
+      "status": "rendered",
+      "topic": "Vì sao Sao Hỏa có màu đỏ?",
+      "renderHash": "6c83c788e172be7778674397a78e24def3b08150c44d533b3319dda34f218e8c",
+      "structure": "scientific-experiment",
+      "demonstration": "Đổi tầm nhìn từ đinh gỉ qua hạt khoáng rồi mở hai khung cùng kích thước cho phép đo quỹ đạo và mẫu trong phòng thí nghiệm.",
+      "takeaway": "Màu đỏ chủ yếu là màu khoáng giàu sắt đã ôxy hóa trong bụi. So phổ phản xạ cho thấy dấu vết có thể liên quan đến nước cổ.",
+      "tags": []
+    },
+    {
+      "id": "03-supernova",
+      "lineage": "03-supernova",
+      "status": "rendered",
+      "topic": "Điều gì xảy ra nếu một ngôi sao phát nổ gần Trái Đất?",
+      "renderHash": "4b6aafb849a23488751e6a2a4a604e3b21eeab7b5cf14f50bcfde5c6a8bc4ea9",
+      "structure": "reverse-explanation",
+      "demonstration": "So hai bộ hứng cùng diện tích ở r và 2r, phóng đến lớp khí quyển, sau đó tách bức xạ Mặt Trời và tia X của siêu tân tinh trong hai khung.",
+      "takeaway": "Một vụ đủ gần có thể làm suy giảm tầng ôzôn, khiến nhiều UV Mặt Trời tới mặt đất hơn. Độ lớn tác động còn phụ thuộc phổ bức xạ và môi trường quanh sao.",
+      "tags": []
+    },
+    {
+      "id": "04-venus",
+      "lineage": "04-venus",
+      "status": "rendered",
+      "topic": "Nếu bạn đứng trên Sao Kim thì điều gì xảy ra?",
+      "renderHash": "4b2dad236983ffae753f05000431206b1b13950ad76741a9829684684f1c8367",
+      "structure": "first-person-experience",
+      "demonstration": "Một bộ câu hỏi truyền từ kính xuống máy đo và quay lên tầng mây.",
+      "takeaway": "Đất rắn chưa đủ cho con người. Dữ liệu áp suất và nhiệt mới quyết định điều kiện.",
+      "tags": []
+    },
+    {
+      "id": "05-vacuum",
+      "lineage": "05-vacuum",
+      "status": "rendered",
+      "topic": "Vì sao ta không nghe âm thanh truyền qua chân không?",
+      "renderHash": "0642d8d09c79126b95a254a1ab9beca8196eaaef24326df530a522fc71778feb",
+      "structure": "scientific-experiment",
+      "demonstration": "Hai nửa giữ nguyên bộ phát và đầu thu. Chỉ môi trường khí đổi.",
+      "takeaway": "Âm cần môi trường. Radio chuyển thông tin qua sóng điện từ và tái tạo tiếng ở phía thu.",
+      "tags": []
+    },
+    {
+      "id": "06-moonless",
+      "lineage": "06-moonless",
+      "status": "rendered",
+      "topic": "Một ngày trên Trái Đất sẽ thế nào nếu Mặt Trăng biến mất?",
+      "renderHash": "144298ad190aab53816d775af452accef57cf8d354c7a12a8d3a05fa3942f979",
+      "structure": "timeline-evolution",
+      "demonstration": "Theo bình minh, bờ biển và một đêm ít ánh trăng.",
+      "takeaway": "Phải tách nguyên nhân của chu kỳ ngày đêm, triều và ánh trăng khi đọc tình huống.",
+      "tags": []
+    },
+    {
+      "id": "topic-2b283609cf",
+      "lineage": "topic-2b283609cf",
+      "status": "rendered",
+      "topic": "Nếu con người có thể đào một đường hầm xuyên qua Trái Đất và thả một quả bóng vào đó thì chuyện gì sẽ xảy ra?",
+      "renderHash": "58badcb9193345883b13fbef408cff46a6610b269ffd604af0bcc96b31660aeb",
+      "structure": "what-if-simulation",
+      "demonstration": "Một đường đi duy nhất với các mốc vận tốc trước và sau tâm",
+      "takeaway": "Bóng nhanh nhất khi qua tâm, rồi chậm dần về phía đầu kia trong mô hình lý tưởng.",
+      "tags": []
+    },
+    {
+      "id": "topic-7b3617952a",
+      "lineage": "topic-7b3617952a",
+      "status": "rendered",
+      "topic": "Vì sao bầu trời ban ngày có màu xanh?",
+      "renderHash": "b923f42de972dbc49c9e11149da0dcbe80c06b8f0f9bcf0100bd4632f651d5fc",
+      "structure": "scientific-experiment",
+      "demonstration": "So sánh ánh sáng đi thẳng và phần ánh sáng tán xạ đi vào mắt",
+      "takeaway": "Ánh sáng xanh bị phân tử khí tán xạ mạnh hơn ánh sáng đỏ và đến mắt ta từ nhiều hướng.",
+      "tags": []
+    },
+    {
+      "id": "topic-8bf50dc8f9",
+      "lineage": "topic-8bf50dc8f9",
+      "status": "rendered",
+      "topic": "Vì sao chúng ta luôn nhìn thấy quá khứ khi nhìn lên bầu trời đêm?",
+      "renderHash": "600259dfab29849cb650d9129d20c4ead7f7bdb0e6b9f8733f6efaed9eaee4b9",
+      "structure": "scale-journey",
+      "demonstration": "Một xung sáng rời thiên thể, mất thời gian để tới mắt",
+      "takeaway": "Nhìn xa trong không gian là nhận ánh sáng đã rời nguồn lâu hơn.",
+      "tags": []
+    }
+  ]
+}

@@ -12,7 +12,7 @@ import time
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-STUDIO = ROOT.parents[1]
+STUDIO = Path(os.environ.get('TOMHUNG_RESOURCE_ROOT',ROOT.parents[1])).resolve()
 CACHE = STUDIO / '.cache/phase15-run/episodes'
 ROUTES = ('galaxies','mars','supernova')
 BACKEND = 'cosmic-phase14c-phase15-'
@@ -41,12 +41,16 @@ def resource_links():
         target,link=STUDIO/rel,ROOT/rel
         if link.exists():
             continue
+        if not target.exists():
+            raise RuntimeError(f'Missing local production dependency {target}. See TOMHUNG_QUICK_START.md.')
         link.parent.mkdir(parents=True,exist_ok=True)
         subprocess.run(['powershell','-NoProfile','-Command',
                         f"New-Item -Type Junction -Path '{link}' -Target '{target}' | Out-Null"],
                        check=True,timeout=30,cwd=ROOT)
-    for rel in ('public/sfx','public/bgm','public/ambience','public/audio/phase6b','public/audio/vo'):
-        result=subprocess.run(['robocopy',str(STUDIO/'out/phase14c-worktree'/rel),str(ROOT/rel),
+    for rel in ('public/sfx','public/bgm','public/ambience','public/audio/phase6b'):
+        if STUDIO==ROOT or not (STUDIO/rel).exists():
+            continue
+        result=subprocess.run(['robocopy',str(STUDIO/rel),str(ROOT/rel),
                                '/E','/XC','/XN','/XO','/R:1','/W:1'],stdout=subprocess.DEVNULL,timeout=180)
         if result.returncode>=8:
             raise RuntimeError(f'Could not restore {rel}: {result.returncode}')

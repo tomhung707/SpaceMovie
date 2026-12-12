@@ -1,5 +1,6 @@
 """Experimental topic-to-preview runner for a researched brief supplied by the production skill."""
 import argparse
+import hashlib
 import os
 import re
 import shutil
@@ -16,24 +17,43 @@ def bounded(name,limit,*argv):
     if measured(name,limit,list(map(str,argv))):
         raise RuntimeError(name+' failed. Check corresponding log.')
 
-def preview(draft,slug,check):
-    project_id='cosmic-phase14c-phase16-original-'+slug
+def creative_runtime_sha():
+    digest=hashlib.sha256()
+    groups=('phase14b','phase14c','phase14d','phase15')
+    for p in sorted(p for name in groups for p in (HERE.parent/name).rglob('*')
+                    if p.is_file() and p.suffix in ('.mjs','.tsx','.ts','.json') and '.test.' not in p.name and 'episodes' not in p.parts):
+        digest.update((p.relative_to(ROOT).as_posix()+':'+sha(p)+'\n').encode())
+    for p in [HERE/'page.tsx',HERE/'teaching-layer.tsx',HERE/'tunnel-motion.mjs',HERE/'direction.mjs',HERE/'certify.py']:
+        digest.update((p.name+':'+sha(p)+'\n').encode())
+    return digest.hexdigest()
+
+def preview(draft,slug,check,channel=None):
+    project_id='cosmic-tomhung-'+slug
     project=ROOT/'projects'/project_id
     source=ROOT/'out'/project_id
-    folder=CACHE/'planning'/slug if check else STUDIO/'out/deliveries'/('phase16-'+slug)
+    folder=CACHE/'planning'/slug if check else OUT/project_id
     output_name=slug+'-preview'
     video=folder/(output_name+'.mp4')
     inputs={k:draft/(slug+'-'+k+'.json') for k in ['card','research','spec','sound']}
     folder.mkdir(parents=True,exist_ok=True)
     phase=folder/'checkpoint.json'
     hashes={k:sha(v) for k,v in inputs.items()}
+    hashes['creativeRuntime']=creative_runtime_sha()
+    hashes['authoringRuntime']={p.relative_to(ROOT).as_posix():sha(p) for p in
+        [HERE/'display-captions.mjs',HERE/'originate.py',HERE/'sound/direct.py',HERE/'sound/score.py',HERE/'sound/voice.py',
+         HERE/'compile-topic.mjs',HERE.parent/'phase14c/voice-bridge.py',ROOT/'assets/audio.registry.json',ROOT/'package-lock.json']}
+    if (draft/'recipes').is_dir():hashes['factoryRecipes']={p.name:sha(p) for p in sorted((draft/'recipes').glob('*.json'))}
     if phase.exists():
         old=read(phase)
         if old.get('stage')=='RENDERED' and old['inputHashes']==hashes and not check:
-            if video.exists() and old['previewSha256']==sha(video):
+            evidence_files=['resolved-spec.json','aligned-timeline.json','music-license-gate.json','VOICE_LICENSE.json',output_name+'-render.json',
+                            'subtitles.srt','display-captions.srt','subtitle-qa.json','voice-transcript.txt','master-audio.m4a','audio-qa-v2-report.json']
+            if video.exists() and old['previewSha256']==sha(video) and all((folder/p).is_file() and
+                    old.get('artifactSha256',{}).get(p)==sha(folder/p) for p in evidence_files):
                 print('Preview checkpoint hit')
-                return
-    bounded(slug+'-decision',45,'node',HERE/'select-direction.mjs',inputs['card'],folder/'originality.json',OUT/'CHANNEL_MEMORY.json')
+                return folder
+    (folder/'approval.json').unlink(missing_ok=True)
+    bounded(slug+'-decision',45,'node',HERE/'select-direction.mjs',inputs['card'],folder/'originality.json',channel or CACHE/'channel-index.json')
     planned=read(inputs['spec'])
     if planned.get('creativeRoute')!=read(folder/'originality.json')['selected']:
         raise ValueError('The authored storyboard needs the winning creativeRoute from originality.json')
@@ -43,29 +63,37 @@ def preview(draft,slug,check):
     bounded(slug+'-assets',240,*args)
     receipt={'stage':'PLANNED','inputHashes':hashes,'autoPublishAllowed':False,'humanApproval':'HUMAN_REVIEW_PENDING','master':'NOT_RUN'}
     save(phase,receipt)
-    if check:return
+    if check:return folder
 
     locked.HERE=draft
-    locked.BACKEND='cosmic-phase14c-phase16-original-'
+    locked.BACKEND='cosmic-tomhung-'
     locked.CACHE=CACHE
     locked.resource_links()
     locked.run(slug)
     for f in ['script.md','source-ledger.json','claim-ledger.json','hook-plan.json','comprehension-questions.json']:
         shutil.copy2(project/f,folder/f)
-    bounded(slug+'-captions',55,'node',HERE/'captions.mjs',source/'timeline.json',folder/'resolved-spec.json',folder)
+    bounded(slug+'-captions',55,'node',HERE/'display-captions.mjs',source/'timeline.json',folder/'resolved-spec.json',folder)
+    lines=[row['text'] for row in read(inputs['research'])['script']]
+    (folder/'voice-transcript.txt').write_text('\n\n'.join(lines)+'\n',encoding='utf8')
+    shutil.copy2(source/'audio-qa-v2-report.json',folder/'audio-qa-v2-report.json')
     bounded(slug+'-voice-license',110,sys.executable,'-X','utf8',HERE/'sound/voice.py','--output',folder/'VOICE_LICENSE.json',
             project/'vo.manifest.json')
-    if not (STUDIO/'out/phase16-review/music/score-registry.json').exists():
-        bounded('phase16-original-scores',420,sys.executable,'-X','utf8',HERE/'sound/direct.py','audition')
+    if not (Path(os.environ['TOMHUNG_SCORE_ROOT'])/'score-registry.json').exists():
+        with route_lock('music-registry'):
+            if not (Path(os.environ['TOMHUNG_SCORE_ROOT'])/'score-registry.json').exists():
+                bounded('original-score-registry',420,sys.executable,'-X','utf8',HERE/'sound/direct.py','audition')
     bounded(slug+'-music',370,sys.executable,'-X','utf8',HERE/'sound/direct.py','mix','--donor',source,
            '--plan',inputs['sound'],'--out',folder,'--public-root',ROOT/'public')
     if render(output_name,folder/'resolved-spec.json',folder/'aligned-timeline.json',folder/'master-audio.m4a',folder):
         raise RuntimeError('Preview failed')
     bounded(slug+'-license',110,sys.executable,'-X','utf8',HERE/'sound/direct.py','bind','--out',folder,'--preview',video)
     voice=read(folder/'VOICE_LICENSE.json')['episodes'][project_id]['status']
-    receipt.update(stage='RENDERED',previewSha256=sha(video),voiceRights=voice,
+    evidence_files=['resolved-spec.json','aligned-timeline.json','music-license-gate.json','VOICE_LICENSE.json',output_name+'-render.json',
+                    'subtitles.srt','display-captions.srt','subtitle-qa.json','voice-transcript.txt','master-audio.m4a','audio-qa-v2-report.json']
+    receipt.update(stage='RENDERED',previewSha256=sha(video),voiceRights=voice,artifactSha256={p:sha(folder/p) for p in evidence_files},
                    productionReport='The skill completes visual/science review and review packaging before handoff.')
     save(phase,receipt)
+    return folder
 
 if __name__=='__main__':
     p=argparse.ArgumentParser()
@@ -74,5 +102,6 @@ if __name__=='__main__':
     p.add_argument('--plan-only',action='store_true')
     args=p.parse_args()
     if not re.fullmatch('[a-z][a-z0-9-]{2,60}',args.slug):p.error('Invalid slug')
+    os.environ.setdefault('TOMHUNG_SCORE_ROOT',str(CACHE/'music'))
     with route_lock('topic-'+args.slug):preview(args.draft.resolve(),args.slug,args.plan_only)
 
