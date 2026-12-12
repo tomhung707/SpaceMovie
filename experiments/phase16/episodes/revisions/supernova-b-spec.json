@@ -815,7 +815,7 @@
       "id": "s04_ozone",
       "visualIntent": "before-after",
       "layout": "anchored",
-      "environment": "atmosphere",
+      "environment": "space",
       "composition": "causePath",
       "objective": "Đưa sát tới rìa khí quyển. Tia năng lượng cao đến từ phía sao khác. Giữ dải xanh nhạt của khí quyển và chỉ làm suy giảm dải tím chú giải cho ôzôn.",
       "camera": {
@@ -1428,7 +1428,7 @@
       "id": "s06_payoff",
       "visualIntent": "surface-perspective",
       "layout": "pov",
-      "environment": "atmosphere",
+      "environment": "space",
       "composition": "revealPayoff",
       "captionAnchor": "upper",
       "objective": "Kết từ ngay dưới đường chân trời, nhìn lớp bảo vệ chứ không nhìn vụ nổ. Chỉ báo có thể suy giảm khép lại điều kiện, TomHưng lùi sang bên để nhường hình.",
@@ -1566,8 +1566,8 @@
           "type": "settle",
           "value": "Chỉ khi đủ gần",
           "position": [
-            180,
-            268
+            155,
+            418
           ],
           "start": 0.67,
           "end": 1,
