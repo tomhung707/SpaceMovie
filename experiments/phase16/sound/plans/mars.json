@@ -1,0 +1,30 @@
+{
+  "route": "mars",
+  "mood": "scientific discovery",
+  "events": [
+    {
+      "shot": "s03_grain",
+      "asset": "tomhung-compass-click",
+      "at": 0.22,
+      "gain": 0.55,
+      "pan": -0.22,
+      "motivation": "A material inspection begins"
+    },
+    {
+      "shot": "s04_wind",
+      "asset": "cosmic-whoosh",
+      "at": 0.31,
+      "gain": 0.3,
+      "pan": 0.27,
+      "motivation": "Wind lifts the first particles past the dune"
+    },
+    {
+      "shot": "s05_lab",
+      "asset": "cosmic-orbit-chime",
+      "at": 0.68,
+      "gain": 0.42,
+      "pan": 0.02,
+      "motivation": "The strongest spectral match is highlighted"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "route": "venus",
+  "mood": "adventure",
+  "events": [
+    {
+      "shot": "s01_landing",
+      "asset": "cinematic-threshold-whoosh",
+      "at": 0.68,
+      "gain": 0.36,
+      "pan": -0.17,
+      "motivation": "View passes from orbit behind the visor into the cloud layer"
+    },
+    {
+      "shot": "s02_ground",
+      "asset": "cosmic-impact-soft",
+      "at": 0.26,
+      "gain": 0.43,
+      "pan": 0.12,
+      "motivation": "Surface contact establishes the low camera position"
+    },
+    {
+      "shot": "s03_thermal",
+      "asset": "tomhung-compass-click",
+      "at": 0.41,
+      "gain": 0.38,
+      "pan": 0.24,
+      "motivation": "Reading on the temperature instrument becomes legible"
+    },
+    {
+      "shot": "s05_probe",
+      "asset": "cosmic-orbit-chime",
+      "at": 0.2,
+      "gain": 0.48,
+      "pan": 0,
+      "motivation": "Probe measurement is revealed"
+    }
+  ]
+}

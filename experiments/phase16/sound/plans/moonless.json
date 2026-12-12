@@ -1,0 +1,22 @@
+{
+  "route": "moonless",
+  "mood": "calm wonder",
+  "events": [
+    {
+      "shot": "s06_coast_measure",
+      "asset": "tomhung-compass-click",
+      "at": 0.27,
+      "gain": 0.3,
+      "pan": -0.18,
+      "motivation": "Gauge draws attention to the coastline measurement"
+    },
+    {
+      "shot": "s08_return",
+      "asset": "cosmic-orbit-chime",
+      "at": 0.33,
+      "gain": 0.29,
+      "pan": 0.18,
+      "motivation": "Return to the still rotating Earth, with a restrained tonal answer"
+    }
+  ]
+}

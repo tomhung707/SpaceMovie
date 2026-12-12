@@ -1,0 +1,30 @@
+{
+  "route": "supernova",
+  "mood": "tension and danger",
+  "events": [
+    {
+      "shot": "s02_core",
+      "asset": "cinematic-impact",
+      "at": 0.57,
+      "gain": 0.56,
+      "pan": 0,
+      "motivation": "Core collapse transitions to expanding ejecta"
+    },
+    {
+      "shot": "s03_distance",
+      "asset": "cinematic-threshold-whoosh",
+      "at": 0.29,
+      "gain": 0.37,
+      "pan": 0.24,
+      "motivation": "The radiation front moves between two distance markers"
+    },
+    {
+      "shot": "s04_ozone",
+      "asset": "cosmic-impact-soft",
+      "at": 0.52,
+      "gain": 0.33,
+      "pan": -0.18,
+      "motivation": "The atmospheric ring visibly loses emphasis at the consequence beat"
+    }
+  ]
+}

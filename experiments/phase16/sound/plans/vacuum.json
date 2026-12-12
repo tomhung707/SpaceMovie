@@ -1,0 +1,48 @@
+{
+  "route": "vacuum",
+  "mood": "mystery",
+  "muteScoreShots": [
+    {
+      "shot": "s04_vacuum_trial",
+      "range": [
+        0.37,
+        0.86
+      ]
+    }
+  ],
+  "muteAmbienceShots": [
+    {
+      "shot": "s04_vacuum_trial",
+      "range": [
+        0.37,
+        0.86
+      ]
+    }
+  ],
+  "events": [
+    {
+      "shot": "s02_air_trial",
+      "asset": "tomhung-compass-click",
+      "at": 0.64,
+      "gain": 0.24,
+      "pan": 0.22,
+      "motivation": "Receiver meter reacts after the disturbance reaches it"
+    },
+    {
+      "shot": "s05_solid_path",
+      "asset": "cosmic-impact-soft",
+      "at": 0.22,
+      "gain": 0.36,
+      "pan": -0.25,
+      "motivation": "Bench contact introduces the solid transmission path"
+    },
+    {
+      "shot": "s06_radio",
+      "asset": "cosmic-orbit-chime",
+      "at": 0.57,
+      "gain": 0.4,
+      "pan": 0.34,
+      "motivation": "Radio arrives at the receiver. The cue represents a device output, not sound through vacuum"
+    }
+  ]
+}

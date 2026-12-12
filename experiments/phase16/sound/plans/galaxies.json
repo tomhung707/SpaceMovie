@@ -1,0 +1,30 @@
+{
+  "route": "galaxies",
+  "mood": "cosmic curiosity",
+  "events": [
+    {
+      "shot": "s03_tide",
+      "asset": "cosmic-orbit-chime",
+      "at": 0.29,
+      "gain": 0.5,
+      "pan": 0.2,
+      "motivation": "Tidal material visibly stretches away from the disk"
+    },
+    {
+      "shot": "s04_compress",
+      "asset": "tomhung-compass-click",
+      "at": 0.63,
+      "gain": 0.5,
+      "pan": 0,
+      "motivation": "Two clouds overlap into one compression region"
+    },
+    {
+      "shot": "s05_birth",
+      "asset": "tomhung-science-reveal",
+      "at": 0.55,
+      "gain": 0.43,
+      "pan": -0.13,
+      "motivation": "Young clusters become legible in the compressed gas"
+    }
+  ]
+}
