@@ -12,7 +12,7 @@ import time
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-STUDIO = Path(os.environ.get('TOMHUNG_RESOURCE_ROOT',ROOT.parents[1])).resolve()
+STUDIO = Path(os.environ.get('TOMHUNG_RESOURCE_ROOT') or ROOT.parent.parent).resolve()
 CACHE = STUDIO / '.cache/phase15-run/episodes'
 ROUTES = ('galaxies','mars','supernova')
 BACKEND = 'cosmic-phase14c-phase15-'
