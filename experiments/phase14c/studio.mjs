@@ -145,12 +145,13 @@ async function render(data,name,audio){
     }
   }finally{await Promise.all(pages.map(({page})=>page.close()));}
   const frameCaptureMs=elapsed(started);
-  const concat=path.join(cache,`${name}-frames.txt`);
+  const runKey=process.env.PHASE_SCENE_RUN_KEY??name;
+  const concat=path.join(cache,`${runKey}-frames.txt`);
   const files=scenes.flatMap(s=>s.files);
   const frameLines=files.map(f=>`file '${f.replaceAll('\\','/').replaceAll("'","'\\''")}'\noption framerate 30\nduration 0.033333333\n`);
   await fs.writeFile(concat,frameLines.join(''),'utf8');
   const encoding=clock(),output=path.join(out,`${name}.mp4`),pending=path.join(out,`${name}.pending.mp4`);
-  const picture=audio?path.join(cache,`${name}-${hash(files.join('\n')).slice(0,16)}-picture.mp4`):pending;
+  const picture=audio?path.join(cache,`${runKey}-${hash(files.join('\n')).slice(0,16)}-picture.mp4`):pending;
   let pictureCached=Boolean(audio)&&await exists(picture);
   if(pictureCached){
     try{await call('ffmpeg',['-v','error','-nostdin','-xerror','-i',picture,'-map','0:v:0','-f','null','-'],45000);}
