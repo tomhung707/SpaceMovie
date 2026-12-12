@@ -48,6 +48,16 @@ def review_episode(source):
     semantic={'previewSha256':proof['sha256'],'baselineSha256':sha(before),'status':'PASS_SAMPLED_REVIEW','method':limits,'reviewedShots':scenes}
     if key==TUNNEL:semantic['tunnelTransition']=tunnel_transition(folder,video)
     save(folder/'semantic-qa.json',semantic)
+    caption_samples={}
+    for edit in proof['caption']['changes']:
+        if edit['shot'] not in caption_samples:
+            caption_samples[edit['shot']]=(edit['startFrame']+edit['endFrame'])//2
+    if caption_samples:
+        tiles=[]
+        for frame in caption_samples.values():
+            tiles.extend([(f'16B · {frame/30:.2f} s',thumbnail(before,frame,156)),
+                          (f'16C · {frame/30:.2f} s',thumbnail(video,frame,156))])
+        grid(tiles,4,(170,278),folder/'subtitle-before-after.webp',78)
     if key in SELECTED:
         tiles=[]
         for time in SELECTED[key]:
@@ -113,7 +123,7 @@ if __name__=='__main__':
       'Cả chín tập giữ nguyên các gói AAC từ bản B. SRT đầy đủ và lời đọc nguyên văn được giao riêng với phụ đề trên hình.\n\n'+
       '\n'.join(f'- {r["preview"]} · {r["frames"]} frame · {r["cachedFramesFinalPass"]} frame dùng lại ở lượt cuối' for r in rows)+'\n',encoding='utf8')
     lite=[];full=[]
-    skip={'aligned-timeline.json','resolved-spec.json','science-visual-evidence.json','editorial-caption-review.json'}
+    skip={'aligned-timeline.json','resolved-spec.json','baseline-science-visual-evidence.json','editorial-caption-review.json'}
     for path in sorted(REVIEW.rglob('*')):
         if not path.is_file() or path.suffix=='.zip' or path.name.endswith('.private.json') or path.name=='delivery-manifest.json':continue
         full.append(path)
