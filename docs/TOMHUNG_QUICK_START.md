@@ -1,4 +1,6 @@
-# Hướng dẫn TomHưng Production Studio (`tomhung-production-v1.1`)
+# Hướng dẫn TomHưng Production Studio
+
+Shorts mới dùng [TomHưng Production v2.0](../experiments/phase16/TOMHUNG_QUICK_START.md). Trong Codex, nhập `$tomhung-production Làm Short về [chủ đề]` hoặc đưa danh sách chủ đề để agent chạy lần lượt. Phần dưới đây là hướng dẫn vận hành dự án đang dùng `tomhung-production-v1.1`.
 
 Tài liệu vận hành chính thức để sản xuất YouTube Shorts khoa học vũ trụ TomHưng (`9:16`, `30 FPS`, tiếng Việt, runtime `cosmic-motion-1.5.0`) ngay trong **Codex Extension (Antigravity)** tại `D:\animation-studio`.
 

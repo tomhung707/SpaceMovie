@@ -41,8 +41,10 @@ def resource_links():
         target,link=STUDIO/rel,ROOT/rel
         if link.exists():
             continue
-        if not target.exists():
+        if not target.exists() and rel in ('node_modules','.venv-audio'):
             raise RuntimeError(f'Missing local production dependency {target}. See TOMHUNG_QUICK_START.md.')
+        if not target.exists():
+            continue
         link.parent.mkdir(parents=True,exist_ok=True)
         subprocess.run(['powershell','-NoProfile','-Command',
                         f"New-Item -Type Junction -Path '{link}' -Target '{target}' | Out-Null"],

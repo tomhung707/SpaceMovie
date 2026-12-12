@@ -5,6 +5,8 @@ from unittest.mock import patch
 
 from paths import save, sha
 from topic import approval_preflight, release_preflight, technical_preflight, topic_id
+from delivery import PREVIEW, duration_policy, zip_review
+from semantic_qa import unexpected_steps
 
 
 class ReleaseGateTest(unittest.TestCase):
@@ -13,7 +15,7 @@ class ReleaseGateTest(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.folder=Path(self.temp.name)
         self.slug=topic_id('Một tiêu đề?')
-        self.video=self.folder/(self.slug+'-preview.mp4')
+        self.video=self.folder/PREVIEW
         self.video.write_bytes(b'dummy preview identifier for gate unit test')
         self.digest=sha(self.video)
         self.put('resolved-spec.json',{'fixture':True})
@@ -23,6 +25,7 @@ class ReleaseGateTest(unittest.TestCase):
         self.put('preview-evidence.json',{'sha256':self.digest,'musicGate':'PASS','visualWarnings':{}})
         self.put('audio-qa-v2-report.json',{'mixQualityStatus':'PASS','alignmentConfidenceStatus':'AUDIO_QA_INCOMPLETE'})
         self.put('semantic-qa.json',{'previewSha256':self.digest,'status':'PASS'})
+        self.put('qa-report.json',{'previewSha256':self.digest,'overallStatus':'AUDIO_QA_INCOMPLETE'})
 
     def put(self,name,data):
         save(self.folder/name,data)
@@ -57,6 +60,27 @@ class ReleaseGateTest(unittest.TestCase):
         self.put('audio-qa-v2-report.json',{'mixQualityStatus':'FAIL','alignmentConfidenceStatus':'AUDIO_QA_INCOMPLETE'})
         with self.assertRaisesRegex(ValueError,'technical preflight'):
             technical_preflight(self.folder,self.slug)
+
+    def test_adjacent_object_jump_detected_unless_the_transition_is_declared(self):
+        points=[(1060,82.43),(1061,85.01),(1062,456.42),(1063,454.03)]
+        self.assertEqual(unexpected_steps(points,40),[{'fromFrame':1061,'toFrame':1062,'deltaPx':371.41}])
+        self.assertEqual(unexpected_steps(points,40,cuts=[1062]),[])
+        self.assertEqual(unexpected_steps([(1060,82.43),(1061,85.01),(1062,92.68),(1063,105.06)],40),[])
+
+    def test_duration_exception_preserves_short_editorial_cut(self):
+        defaults={'targetDurationSec':{'min':20,'defaultMin':40,'defaultMax':60}}
+        self.assertEqual(duration_policy(44,defaults)['status'],'WITHIN_TARGET')
+        self.assertEqual(duration_policy(31,defaults)['status'],'EDIT_REQUIRED')
+        self.assertEqual(duration_policy(31,defaults,'Demonstration complete')['status'],'FORMAT_EXCEPTION')
+        self.assertEqual(duration_policy(65,defaults,'Demonstration complete')['status'],'EDIT_REQUIRED')
+
+    def test_archive_failure_preserves_existing_verified_bundle(self):
+        target=self.folder/'review-lite.zip'
+        zip_review(target,{'qa-report.json':self.folder/'qa-report.json'})
+        digest=sha(target)
+        with self.assertRaisesRegex(ValueError,'review limit'):
+            zip_review(target,{'qa-report.json':self.folder/'qa-report.json'},1)
+        self.assertEqual(sha(target),digest)
 
 
 if __name__=='__main__':

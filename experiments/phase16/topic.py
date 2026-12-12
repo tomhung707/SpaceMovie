@@ -7,11 +7,10 @@ from pathlib import Path
 import shutil
 import sys
 import unicodedata
-import zipfile
 
-from paths import CACHE,HERE,ROOT,OUT,read,save,sha,run
-from benchmark import route_lock
+from paths import CACHE,HERE,ROOT,OUT,read,save,sha,run,route_lock
 from originate import bounded,preview
+from delivery import PREVIEW,batch_delivery,episode_delivery,duration_policy
 
 
 def topic_id(title):
@@ -31,23 +30,23 @@ def channel_index(folder,slug):
     return output
 
 
-def refresh_evidence(folder,slug):
-    from certify import verify,local_bundle
-    video=folder/(slug+'-preview.mp4')
+def delivery_status(folder,proof):
+    defaults=read(ROOT/'memory/production-defaults.json')
+    reason=read(folder/'editorial.json').get('durationExceptionReason','')
+    return duration_policy(proof['seconds'],defaults,reason)
+
+
+def refresh_evidence(folder):
+    from certify import verify
+    video=folder/PREVIEW
     proof=verify(folder,video)
     proof['audioAlignment']=read(folder/'audio-qa-v2-report.json')['alignmentConfidenceStatus']
     save(folder/'preview-evidence.json',proof)
-    local_bundle(folder)
-    full=folder/'full-archive.zip'
-    pending=folder/'full-archive.pending.zip'
-    with zipfile.ZipFile(pending,'w',zipfile.ZIP_DEFLATED) as archive:
-        for p in sorted(folder.rglob('*')):
-            if p.is_file() and p.suffix!='.zip' and p.name!='approval.json':archive.write(p,p.relative_to(folder))
-    pending.replace(full)
+    episode_delivery(folder,proof,delivery_status(folder,proof))
 
 
 def technical_preflight(folder,slug):
-    video=folder/(slug+'-preview.mp4')
+    video=folder/PREVIEW
     state=read(folder/'checkpoint.json')
     digest=sha(video)
     if state['stage']!='RENDERED' or state['previewSha256']!=digest:
@@ -79,8 +78,8 @@ def semantic_record(folder,slug,source):
     statuses={r['result'] for r in data['reviewedShots']}
     data['status']='FAIL' if 'FAIL' in statuses else 'PASS_WITH_WARNINGS' if 'PASS_WITH_WARNINGS' in statuses else 'PASS'
     save(folder/'semantic-qa.json',data)
-    from certify import local_bundle
-    local_bundle(folder)
+    proof=read(folder/'preview-evidence.json')
+    episode_delivery(folder,proof,delivery_status(folder,proof))
 
 
 def release_preflight(folder,slug):
@@ -90,7 +89,10 @@ def release_preflight(folder,slug):
     semantic=read(report)
     if semantic['status'] not in ('PASS','PASS_WITH_WARNINGS') or semantic['previewSha256']!=digest:
         raise ValueError('SEMANTIC_REVIEW_BLOCKED')
-    run(sys.executable,HERE/'sound/direct.py','bind','--out',folder,'--preview',folder/(slug+'-preview.mp4'),seconds=95)
+    qa=read(folder/'qa-report.json')
+    if qa['previewSha256']!=digest or qa['overallStatus'] in ('FAIL','NOT_RUN'):
+        raise ValueError('Release QA still requires a completed current episode')
+    run(sys.executable,HERE/'sound/direct.py','bind','--out',folder,'--preview',folder/PREVIEW,seconds=95)
     return {'previewSha256':digest,'semanticSha256':sha(report),'autoPublishAllowed':False}
 
 
@@ -154,16 +156,17 @@ def process(title,options):
         folder=preview(draft,slug,options.stage=='plan',index)
         if options.stage=='plan':return
         shutil.copy2(creative,folder/'editorial.json')
-        refresh_evidence(folder,slug)
+        refresh_evidence(folder)
         review=read(folder/'originality.json')
         chosen=next(x for x in review['alternatives'] if x['id']==review['selected'])
-        video=folder/(slug+'-preview.mp4')
+        video=folder/PREVIEW
         digest=sha(video)
         save(CACHE/'channel'/(slug+'.json'),{'id':slug,'topic':title,'status':'rendered','renderHash':digest,'lineage':slug,
             'structure':chosen['structure'],'demonstration':chosen['demonstration'],'takeaway':review['takeaway']})
         save(ticket,{'topic':title,'id':slug,'input':'topic-only','stage':'PREVIEW_RENDERED','autoPublishAllowed':False,
             'sha256':digest,'humanApproval':'HUMAN_REVIEW_PENDING','delivery':str(folder)})
         print(folder,flush=True)
+        return folder
 
 
 if __name__=='__main__':
@@ -179,6 +182,10 @@ if __name__=='__main__':
         parser.error('Approval requires one topic, --sha256 and --by')
     os.environ.setdefault('TOMHUNG_SCORE_ROOT',str(CACHE/'music'))
     os.environ.setdefault('TOMHUNG_MIX_STORAGE',str(CACHE/'mix-storage'))
+    folders=[]
     for topic in args.topics:
-        try:process(topic,args)
+        try:
+            result=process(topic,args)
+            if result:folders.append(result)
         except (OSError,RuntimeError,ValueError) as error:parser.exit(1,str(error)+'\n')
+    if len(folders)>1:print(batch_delivery(folders),flush=True)

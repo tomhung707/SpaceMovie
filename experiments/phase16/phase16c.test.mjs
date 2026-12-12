@@ -16,6 +16,14 @@ test('Phase 16B fault: no resistance label must disappear on the first spoken dr
   assert.ok(distance(drag+38)>distance(drag+76));
 });
 
+test('drag switch preserves both position and tangent without re-seeding the motion',()=>{
+  const start=965,drag=1062,step=1e-4;
+  const x=t=>tunnelMotion(t,start,drag).displacement;
+  assert.ok(Math.abs(x(drag)-x(drag-step))<1e-4);
+  assert.ok(Math.abs((x(drag+step)-x(drag))/step-(x(drag)-x(drag-step))/step)<1e-4);
+  assert.ok(Math.abs(187*(x(drag)-x(drag-1)))<40);
+});
+
 test('display quantities preserve scientific conditions and spoken timing and keep full accessibility',()=>{
   assert.equal(normalizeDisplay('Không quá chín mươi ba lần, khoảng một phẩy ba giây và bốn trăm sáu mươi bảy độ C.'),
     'Không quá 93 lần, khoảng 1,3 giây và 467°C.');

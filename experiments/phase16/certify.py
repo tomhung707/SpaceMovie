@@ -11,7 +11,7 @@ from paths import CACHE,read,sha,save,run
 from review_evidence import grid,loudness
 from review import box_intersection, label_box
 
-def verify(folder, video):
+def verify(folder, video, frames_cache=CACHE/'frames'):
     receipt=read(folder/(video.stem+'-render.json'))
     assert sha(video)==receipt['sha256']
     timed=read(folder/'aligned-timeline.json')
@@ -45,7 +45,7 @@ def verify(folder, video):
     image_points={}; scene_positions={}; warnings=Counter(); hook_frames=0
     for shot,scene in zip(timed['shots'],receipt['scenes'],strict=True):
         first,end=shot['globalStartFrame'],shot['globalEndFrame']
-        traces=CACHE/'frames'/scene['signature']
+        traces=frames_cache/scene['signature']
         for p in [0,.31,.62,.89]:
             frame=first+round((end-first-1)*p)
             image_points[frame]=shot['id']

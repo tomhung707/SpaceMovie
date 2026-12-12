@@ -42,6 +42,11 @@ export function compileDisplay(timeline,spec,edits={}){
         `Display merge must share a natural, contiguous alignment span ${s.id}:${i}`);
       const source=head.text+(tail!==head?' '+tail.text:'');
       if(edit)assert.equal(source,edit.before,`Editorial caption stale ${s.id}:${i}`);
+      if(!edit&&source==='Ví dụ,'&&(head.endFrame-head.startFrame)/access.fps<.65){
+        changes.push({shot:s.id,page:i,before:source,after:'',startFrame:s.globalStartFrame+head.startFrame,
+          endFrame:s.globalStartFrame+head.endFrame,reason:'Short discourse marker omitted from display only'});
+        continue;
+      }
       const newText=normalizeDisplay(edit?.after??source);
       if(newText===source&&tail===head){pages.push(head);continue;}
       assert.ok(newText.length>0,'An edit cannot remove a full spoken phrase');

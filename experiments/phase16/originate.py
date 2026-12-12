@@ -6,12 +6,12 @@ import re
 import shutil
 import sys
 from pathlib import Path
-from paths import HERE, ROOT, STUDIO, CACHE, OUT, read, save, sha, measured
+from paths import HERE, ROOT, STUDIO, CACHE, OUT, read, save, sha, measured, route_lock
 from render import render
 
 sys.path.insert(0,str(HERE.parent/'phase15/episodes'))
 import production as locked
-from benchmark import route_lock
+from delivery import PREVIEW
 
 def bounded(name,limit,*argv):
     if measured(name,limit,list(map(str,argv))):
@@ -32,8 +32,8 @@ def preview(draft,slug,check,channel=None):
     project=ROOT/'projects'/project_id
     source=ROOT/'out'/project_id
     folder=CACHE/'planning'/slug if check else OUT/project_id
-    output_name=slug+'-preview'
-    video=folder/(output_name+'.mp4')
+    output_name=Path(PREVIEW).stem
+    video=folder/PREVIEW
     inputs={k:draft/(slug+'-'+k+'.json') for k in ['card','research','spec','sound']}
     folder.mkdir(parents=True,exist_ok=True)
     phase=folder/'checkpoint.json'
@@ -52,7 +52,6 @@ def preview(draft,slug,check,channel=None):
                     old.get('artifactSha256',{}).get(p)==sha(folder/p) for p in evidence_files):
                 print('Preview checkpoint hit')
                 return folder
-    (folder/'approval.json').unlink(missing_ok=True)
     bounded(slug+'-decision',45,'node',HERE/'select-direction.mjs',inputs['card'],folder/'originality.json',channel or CACHE/'channel-index.json')
     planned=read(inputs['spec'])
     if planned.get('creativeRoute')!=read(folder/'originality.json')['selected']:

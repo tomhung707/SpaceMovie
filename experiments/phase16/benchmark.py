@@ -1,12 +1,10 @@
 """Stage researched episodes, reuse a donor VO timeline, and resume a SHA-bound preview."""
 import argparse
-from contextlib import contextmanager
-import msvcrt
 import os
 from pathlib import Path
 import shutil
 import time
-from paths import HERE,ROOT,STUDIO,OUT,PRIOR,CACHE,PREVIOUS,NEW,ROUTES,sha,read,save,measured
+from paths import HERE,ROOT,STUDIO,OUT,PRIOR,CACHE,PREVIOUS,NEW,ROUTES,sha,read,save,measured,route_lock
 from render import render
 
 def donor_paths(route):
@@ -26,28 +24,6 @@ def validate_ids(path):
     ids=[s['id'] for s in spec['scenes']]
     assert len(ids)==len(set(ids)) and 4<=len(ids)<=10
     assert len({s['layout'] for s in spec['scenes']})>=3
-
-@contextmanager
-def route_lock(route):
-    directory=CACHE/'locks'
-    directory.mkdir(parents=True,exist_ok=True)
-    with (directory/(route+'.lock')).open('a+b') as lock:
-        deadline=time.monotonic()+700
-        while True:
-            lock.seek(0)
-            try:
-                msvcrt.locking(lock.fileno(),msvcrt.LK_NBLCK,1)
-                break
-            except OSError:
-                if time.monotonic()>=deadline:
-                    raise RuntimeError('Another preview is still active for '+route)
-                print(route,'waiting for existing preview',flush=True)
-                time.sleep(8)
-        try:
-            yield
-        finally:
-            lock.seek(0)
-            msvcrt.locking(lock.fileno(),msvcrt.LK_UNLCK,1)
 
 def prepare(route):
     target=OUT/ROUTES[route]

@@ -1,10 +1,13 @@
 """Paths and bounded subprocess helpers for Phase 16."""
 from pathlib import Path
+from contextlib import contextmanager
 import hashlib
 import json
+import msvcrt
 import os
 import subprocess
 import sys
+import time
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
@@ -19,6 +22,27 @@ ROUTES={**PREVIOUS,**NEW}
 os.environ['PHASE_SCENE_CACHE']=str(CACHE)
 sys.path.insert(0,str(HERE.parent/'phase14c'))
 from measure import measured
+
+@contextmanager
+def route_lock(route):
+    directory=CACHE/'locks'
+    directory.mkdir(parents=True,exist_ok=True)
+    with (directory/(route+'.lock')).open('a+b') as lock:
+        deadline=time.monotonic()+700
+        while True:
+            lock.seek(0)
+            try:
+                msvcrt.locking(lock.fileno(),msvcrt.LK_NBLCK,1)
+                break
+            except OSError:
+                if time.monotonic()>=deadline:raise RuntimeError('Another preview is still active for '+route)
+                print(route,'waiting for existing preview',flush=True)
+                time.sleep(8)
+        try:
+            yield
+        finally:
+            lock.seek(0)
+            msvcrt.locking(lock.fileno(),msvcrt.LK_UNLCK,1)
 
 def sha(path):
     with path.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
