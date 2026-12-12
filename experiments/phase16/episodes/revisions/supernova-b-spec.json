@@ -1,0 +1,1565 @@
+{
+  "version": "14c.1",
+  "title": "Điều gì xảy ra nếu một ngôi sao phát nổ gần Trái Đất?",
+  "storyStructure": "reverse-explanation",
+  "storyEnding": "conditional-horizon-shield",
+  "musicMood": "tension-and-danger",
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "layout": "negative",
+      "environment": "observatory",
+      "grade": "plasma",
+      "composition": "perspectiveHandOff",
+      "objective": "Mở nhìn từ bên sát khí quyển Trái Đất. Sao phát sáng ở rìa xa, nhưng TomHưng dẫn mắt vào lớp mỏng bao quanh địa cầu nơi hệ quả có thể xảy ra.",
+      "camera": {
+        "mode": "path",
+        "recipe": "dolly-zoom",
+        "target": "earth",
+        "center": [
+          309,
+          480
+        ],
+        "subjectRadius": 1.35,
+        "rangeFactor": 1.15,
+        "yawBias": -13,
+        "pitchBias": 1,
+        "intent": "Giữ kích thước Trái Đất để người xem thấy lớp khí quyển, trong khi độ sâu của đốm phát sáng thay đổi."
+      },
+      "entities": [
+        {
+          "id": "earth",
+          "asset": "earth",
+          "position": [
+            0.58,
+            -0.34,
+            0
+          ],
+          "radius": 1.52,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "rotation",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": -10
+                },
+                {
+                  "t": 1,
+                  "value": -25
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "air",
+          "asset": "atmospheric-limb",
+          "position": [
+            0.58,
+            -0.34,
+            0
+          ],
+          "radius": 1.52,
+          "layer": 8,
+          "color": "#52DAEC",
+          "opacity": 0.72
+        },
+        {
+          "id": "source",
+          "asset": "red-giant",
+          "position": [
+            -1.55,
+            1.04,
+            -2.35
+          ],
+          "radius": 0.35
+        },
+        {
+          "id": "flash",
+          "asset": "shell-remnant",
+          "position": [
+            -1.55,
+            1.04,
+            -2.35
+          ],
+          "radius": 0.79,
+          "layer": 7,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "opacity",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 0
+                },
+                {
+                  "t": 0.35,
+                  "value": 0
+                },
+                {
+                  "t": 0.47,
+                  "value": 0.94
+                },
+                {
+                  "t": 0.77,
+                  "value": 0.57
+                }
+              ]
+            },
+            {
+              "type": "keys",
+              "property": "scale",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 0.45
+                },
+                {
+                  "t": 0.48,
+                  "value": 0.72
+                },
+                {
+                  "t": 1,
+                  "value": 1.3
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "host": {
+        "action": "follow-orbiter",
+        "target": "earth",
+        "side": "left",
+        "x": 120,
+        "y": 653,
+        "scale": 0.57,
+        "motion": "explain",
+        "screenPath": [
+          {
+            "t": 0,
+            "x": 112,
+            "y": 666,
+            "scale": 0.51
+          },
+          {
+            "t": 0.6,
+            "x": 116,
+            "y": 645,
+            "scale": 0.56
+          },
+          {
+            "t": 1,
+            "x": 139,
+            "y": 639,
+            "scale": 0.57
+          }
+        ],
+        "start": 0.36,
+        "end": 0.99
+      },
+      "sfx": [
+        {
+          "role": "hook",
+          "at": 0.08,
+          "action": "Câu hỏi giả định hiện cùng địa cầu."
+        },
+        {
+          "role": "reveal",
+          "at": 0.43,
+          "action": "Đốm phát sáng xa đổi độ sáng, không làm địa cầu nổ."
+        }
+      ]
+    },
+    {
+      "id": "s02_core",
+      "layout": "cutaway",
+      "environment": "space",
+      "grade": "plasma",
+      "composition": "mechanismDetail",
+      "objective": "Một mặt cắt giả lập cho thấy ba khoảng bán kính, lõi ở giữa co mạnh còn các lớp vật chất ngoài mới văng lên. Vỏ và lõi chuyển động ngược hướng.",
+      "camera": {
+        "mode": "path",
+        "recipe": "cross-section-reveal",
+        "target": "core",
+        "center": [
+          266,
+          446
+        ],
+        "subjectRadius": 1.1,
+        "rangeFactor": 1.35,
+        "yawBias": -9,
+        "pitchBias": -4,
+        "intent": "Dịch từ rìa vào lõi đủ gần để phân biệt các bán kính, rời phần cận trước khi thấy vỏ mở rộng."
+      },
+      "entities": [
+        {
+          "id": "core",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "inner",
+          "asset": "red-giant",
+          "position": [
+            0,
+            0,
+            0.16
+          ],
+          "radius": 0.83,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "scale",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 0.97
+                },
+                {
+                  "t": 0.4,
+                  "value": 0.97
+                },
+                {
+                  "t": 0.55,
+                  "value": 0.31
+                },
+                {
+                  "t": 1,
+                  "value": 0.29
+                }
+              ]
+            },
+            {
+              "type": "keys",
+              "property": "opacity",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 1
+                },
+                {
+                  "t": 0.57,
+                  "value": 0.87
+                },
+                {
+                  "t": 0.82,
+                  "value": 0.68
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "midShell",
+          "shape": "orbit",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "radius": 1.03,
+          "plane": "xy",
+          "color": "gold",
+          "lineWidth": 2.8,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "scale",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 1
+                },
+                {
+                  "t": 0.55,
+                  "value": 0.92
+                },
+                {
+                  "t": 1,
+                  "value": 1.58
+                }
+              ]
+            },
+            {
+              "type": "keys",
+              "property": "opacity",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 0.63
+                },
+                {
+                  "t": 0.54,
+                  "value": 0.8
+                },
+                {
+                  "t": 0.97,
+                  "value": 0.16
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "outerShell",
+          "shape": "orbit",
+          "position": [
+            0,
+            0,
+            -0.03
+          ],
+          "radius": 1.28,
+          "plane": "xy",
+          "color": "gold",
+          "lineWidth": 1.8,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "scale",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 1
+                },
+                {
+                  "t": 0.5,
+                  "value": 0.98
+                },
+                {
+                  "t": 1,
+                  "value": 1.89
+                }
+              ]
+            },
+            {
+              "type": "keys",
+              "property": "opacity",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 0.48
+                },
+                {
+                  "t": 0.54,
+                  "value": 0.83
+                },
+                {
+                  "t": 1,
+                  "value": 0.02
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ejecta",
+          "asset": "shell-remnant",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "radius": 1.39,
+          "layer": 3,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "opacity",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 0
+                },
+                {
+                  "t": 0.5,
+                  "value": 0
+                },
+                {
+                  "t": 0.7,
+                  "value": 0.92
+                },
+                {
+                  "t": 1,
+                  "value": 0.94
+                }
+              ]
+            },
+            {
+              "type": "keys",
+              "property": "scale",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 0.35
+                },
+                {
+                  "t": 0.55,
+                  "value": 0.64
+                },
+                {
+                  "t": 1,
+                  "value": 1.33
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "type": "anchor",
+          "target": "inner",
+          "value": "Lõi co sụp",
+          "position": [
+            117,
+            508
+          ],
+          "start": 0.43,
+          "end": 0.67,
+          "color": "gold",
+          "size": 19
+        },
+        {
+          "type": "anchor",
+          "target": "ejecta.rim",
+          "value": "Vật chất văng ra",
+          "position": [
+            384,
+            339
+          ],
+          "start": 0.61,
+          "end": 0.99,
+          "color": "white",
+          "size": 19
+        }
+      ],
+      "sfx": [
+        {
+          "role": "transformation",
+          "at": 0.55,
+          "action": "Lõi co trước khi lớp ngoài văng đi."
+        },
+        {
+          "role": "reveal",
+          "at": 0.65,
+          "action": "Vật chất ngoài hiện thành vệt hạt ở bán kính lớn hơn."
+        }
+      ]
+    },
+    {
+      "id": "s03_distance",
+      "layout": "wide",
+      "environment": "lab",
+      "composition": "parallelComparison",
+      "objective": "Dùng hai vùng hứng bức xạ cùng kích thước. Nguồn đến mốc xa dài gấp đôi mốc gần. Sau mỗi lần phát sáng vùng gần hiện bốn chấm, vùng xa một chấm để minh họa năng lượng trên cùng diện tích.",
+      "camera": {
+        "mode": "hold",
+        "target": "plane",
+        "offset": [
+          0,
+          0.25,
+          8.9
+        ],
+        "center": [
+          275,
+          405
+        ],
+        "focal": 550,
+        "intent": "Khóa máy để điểm gần/xa và diện tích hai vùng hứng giữ cùng hệ quy chiếu."
+      },
+      "entities": [
+        {
+          "id": "plane",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "source",
+          "asset": "red-giant",
+          "position": [
+            -2.48,
+            0.37,
+            0
+          ],
+          "radius": 0.28
+        },
+        {
+          "id": "wave",
+          "asset": "light-travel-front",
+          "position": [
+            -2.48,
+            0.37,
+            0
+          ],
+          "radius": 0.97,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "opacity",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 0.57
+                },
+                {
+                  "t": 0.61,
+                  "value": 0.85
+                },
+                {
+                  "t": 1,
+                  "value": 0.44
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "near",
+          "asset": "observer-marker",
+          "position": [
+            -0.39,
+            0.37,
+            0
+          ],
+          "radius": 0.41
+        },
+        {
+          "id": "far",
+          "asset": "observer-marker",
+          "position": [
+            1.7,
+            0.37,
+            0
+          ],
+          "radius": 0.41
+        },
+        {
+          "id": "nearRead",
+          "position": [
+            -0.39,
+            -0.32,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "farRead",
+          "position": [
+            1.7,
+            -0.32,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "nearDot0",
+          "asset": "sun",
+          "position": [
+            -0.62,
+            -0.11,
+            0.32
+          ],
+          "radius": 0.09,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "opacity",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 0
+                },
+                {
+                  "t": 0.47,
+                  "value": 0
+                },
+                {
+                  "t": 0.52,
+                  "value": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nearDot1",
+          "asset": "sun",
+          "position": [
+            -0.16,
+            -0.11,
+            0.32
+          ],
+          "radius": 0.09,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "opacity",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 0
+                },
+                {
+                  "t": 0.47,
+                  "value": 0
+                },
+                {
+                  "t": 0.52,
+                  "value": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nearDot2",
+          "asset": "sun",
+          "position": [
+            -0.62,
+            -0.53,
+            0.32
+          ],
+          "radius": 0.09,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "opacity",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 0
+                },
+                {
+                  "t": 0.47,
+                  "value": 0
+                },
+                {
+                  "t": 0.52,
+                  "value": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nearDot3",
+          "asset": "sun",
+          "position": [
+            -0.16,
+            -0.53,
+            0.32
+          ],
+          "radius": 0.09,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "opacity",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 0
+                },
+                {
+                  "t": 0.47,
+                  "value": 0
+                },
+                {
+                  "t": 0.52,
+                  "value": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "farDot",
+          "asset": "sun",
+          "position": [
+            1.7,
+            -0.32,
+            0.32
+          ],
+          "radius": 0.09,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "opacity",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 0
+                },
+                {
+                  "t": 0.6,
+                  "value": 0
+                },
+                {
+                  "t": 0.68,
+                  "value": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "source",
+          "to": "near",
+          "color": "gold",
+          "pulse": true,
+          "cycles": 1,
+          "start": 0.22,
+          "width": 1.8
+        },
+        {
+          "from": "near",
+          "to": "far",
+          "color": "gold",
+          "pulse": true,
+          "cycles": 1,
+          "start": 0.34,
+          "width": 1.8
+        }
+      ],
+      "annotations": [
+        {
+          "type": "settle",
+          "value": "Cùng diện tích hứng",
+          "position": [
+            268,
+            245
+          ],
+          "start": 0.37,
+          "end": 1,
+          "color": "white",
+          "size": 24
+        },
+        {
+          "type": "settle",
+          "value": "Gần",
+          "position": [
+            241,
+            510
+          ],
+          "start": 0.49,
+          "end": 1,
+          "color": "gold",
+          "size": 21
+        },
+        {
+          "type": "settle",
+          "value": "Xa gấp đôi",
+          "position": [
+            378,
+            510
+          ],
+          "start": 0.49,
+          "end": 1,
+          "color": "cyan",
+          "size": 21
+        },
+        {
+          "type": "settle",
+          "value": "Còn ¼ năng lượng",
+          "position": [
+            270,
+            588
+          ],
+          "start": 0.67,
+          "end": 1,
+          "color": "gold",
+          "size": 23
+        }
+      ],
+      "sfx": [
+        {
+          "role": "reveal",
+          "at": 0.61,
+          "action": "Điểm hứng xa nhận ít dấu năng lượng hơn điểm hứng gần."
+        }
+      ]
+    },
+    {
+      "id": "s04_ozone",
+      "layout": "anchored",
+      "environment": "atmosphere",
+      "composition": "causePath",
+      "objective": "Đưa sát tới rìa khí quyển. Tia năng lượng cao đến từ phía sao khác. Giữ dải xanh nhạt của khí quyển và chỉ làm suy giảm dải tím chú giải cho ôzôn.",
+      "camera": {
+        "mode": "path",
+        "recipe": "planet-to-structure",
+        "target": "earth",
+        "center": [
+          291,
+          527
+        ],
+        "stops": [
+          "earth.rim"
+        ],
+        "subjectRadius": 1.08,
+        "rangeFactor": 1.67,
+        "yawBias": -47,
+        "pitchBias": 7,
+        "intent": "Dịch mốc từ tâm sang mặt rìa để tách ôzôn khỏi toàn bộ khí quyển."
+      },
+      "entities": [
+        {
+          "id": "earth",
+          "asset": "earth",
+          "position": [
+            0.31,
+            -0.25,
+            0
+          ],
+          "radius": 1.41,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "rotation",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": -5
+                },
+                {
+                  "t": 1,
+                  "value": -16
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "blast",
+          "asset": "shell-remnant",
+          "position": [
+            -2.26,
+            0.98,
+            -0.79
+          ],
+          "radius": 0.59,
+          "opacity": 0.62
+        },
+        {
+          "id": "hit",
+          "position": [
+            -0.47,
+            0.85,
+            0.54
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "air",
+          "asset": "atmospheric-limb",
+          "position": [
+            0.31,
+            -0.25,
+            0
+          ],
+          "radius": 1.41,
+          "layer": 6,
+          "color": "#4FCBDD",
+          "opacity": 0.51
+        },
+        {
+          "id": "ozone",
+          "asset": "atmospheric-limb",
+          "position": [
+            0.31,
+            -0.25,
+            0
+          ],
+          "radius": 1.45,
+          "layer": 7,
+          "color": "#D391FC",
+          "motion": [
+            {
+              "type": "keys",
+              "property": "opacity",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 1
+                },
+                {
+                  "t": 0.55,
+                  "value": 1
+                },
+                {
+                  "t": 0.93,
+                  "value": 0.12
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "molecules",
+          "asset": "ozone-molecule",
+          "position": [
+            -0.2,
+            0.82,
+            0.85
+          ],
+          "radius": 0.22,
+          "layer": 9,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "opacity",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 0
+                },
+                {
+                  "t": 0.53,
+                  "value": 0
+                },
+                {
+                  "t": 0.67,
+                  "value": 0.8
+                },
+                {
+                  "t": 0.88,
+                  "value": 0.29
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "blast",
+          "to": "hit",
+          "kind": "arrow",
+          "color": "ice",
+          "pulse": true,
+          "cycles": 1.55,
+          "start": 0.17,
+          "width": 1.9
+        }
+      ],
+      "annotations": [
+        {
+          "type": "anchor",
+          "target": "hit",
+          "value": "Bức xạ năng lượng cao",
+          "position": [
+            148,
+            333
+          ],
+          "start": 0.1,
+          "end": 0.58,
+          "color": "ice",
+          "size": 18
+        },
+        {
+          "type": "anchor",
+          "target": "ozone.rim",
+          "value": "Ôzôn có thể suy giảm",
+          "position": [
+            367,
+            601
+          ],
+          "start": 0.63,
+          "end": 1,
+          "color": "white",
+          "size": 19
+        }
+      ],
+      "sfx": [
+        {
+          "role": "reveal",
+          "at": 0.6,
+          "action": "Dải tím giảm, dải xanh đại diện khí quyển vẫn giữ."
+        }
+      ]
+    },
+    {
+      "id": "s05_uv",
+      "layout": "split",
+      "environment": "space",
+      "composition": "parallelComparison",
+      "objective": "Nhìn trên là tia cực tím đi từ Mặt Trời tới bề mặt. Nhìn dưới là vật chất siêu tân tinh gặp khí ở quanh sao và phát tia X về sau. Hai nguồn sáng tách khỏi nhau.",
+      "camera": {
+        "mode": "hold",
+        "target": "diagram",
+        "offset": [
+          0,
+          0.3,
+          7
+        ],
+        "center": [
+          270,
+          437
+        ],
+        "intent": "Giữ thẳng mặt phẳng giải thích hai loại bức xạ và các nguồn tương ứng."
+      },
+      "panels": [
+        {
+          "label": "TIA CỰC TÍM TỪ MẶT TRỜI",
+          "color": "gold",
+          "camera": {
+            "mode": "hold",
+            "target": "uv",
+            "offset": [
+              0.02,
+              0.09,
+              5.54
+            ],
+            "center": [
+              271,
+              439
+            ]
+          },
+          "mute": [
+            "shell",
+            "gas",
+            "impactGlow"
+          ]
+        },
+        {
+          "label": "TIA X TỪ VẬT CHẤT SIÊU TÂN TINH",
+          "color": "cyan",
+          "camera": {
+            "mode": "hold",
+            "target": "xray",
+            "offset": [
+              0.09,
+              0.18,
+              6.24
+            ],
+            "center": [
+              272,
+              438
+            ]
+          },
+          "mute": [
+            "sun",
+            "earth",
+            "rim",
+            "beam1",
+            "beam2",
+            "beam3",
+            "beam4",
+            "beam5"
+          ]
+        }
+      ],
+      "entities": [
+        {
+          "id": "diagram",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "uv",
+          "position": [
+            0,
+            10,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "xray",
+          "position": [
+            0,
+            -10,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "sun",
+          "asset": "sun",
+          "position": [
+            -1.28,
+            10.22,
+            -0.17
+          ],
+          "radius": 0.6
+        },
+        {
+          "id": "earth",
+          "asset": "earth",
+          "position": [
+            1.07,
+            9.8,
+            0.1
+          ],
+          "radius": 0.67
+        },
+        {
+          "id": "rim",
+          "asset": "atmospheric-limb",
+          "position": [
+            1.07,
+            9.8,
+            0.1
+          ],
+          "radius": 0.67,
+          "color": "#8959C5",
+          "layer": 5,
+          "opacity": 0.76
+        },
+        {
+          "id": "beam1",
+          "asset": "light-probe",
+          "position": [
+            -0.71,
+            10.115,
+            -0.07
+          ],
+          "radius": 0.18,
+          "flatRotation": 9,
+          "layer": 3,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "opacity",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 0.14
+                },
+                {
+                  "t": 0.19,
+                  "value": 1
+                },
+                {
+                  "t": 0.52,
+                  "value": 0.49
+                },
+                {
+                  "t": 1,
+                  "value": 0.33
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "beam2",
+          "asset": "light-probe",
+          "position": [
+            -0.5,
+            10.075000000000001,
+            -0.07
+          ],
+          "radius": 0.18,
+          "flatRotation": 9,
+          "layer": 3,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "opacity",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 0.14
+                },
+                {
+                  "t": 0.217,
+                  "value": 1
+                },
+                {
+                  "t": 0.52,
+                  "value": 0.49
+                },
+                {
+                  "t": 1,
+                  "value": 0.33
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "beam3",
+          "asset": "light-probe",
+          "position": [
+            -0.29,
+            10.035,
+            -0.07
+          ],
+          "radius": 0.18,
+          "flatRotation": 9,
+          "layer": 3,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "opacity",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 0.14
+                },
+                {
+                  "t": 0.244,
+                  "value": 1
+                },
+                {
+                  "t": 0.52,
+                  "value": 0.49
+                },
+                {
+                  "t": 1,
+                  "value": 0.33
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "beam4",
+          "asset": "light-probe",
+          "position": [
+            -0.07999999999999996,
+            9.995000000000001,
+            -0.07
+          ],
+          "radius": 0.18,
+          "flatRotation": 9,
+          "layer": 3,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "opacity",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 0.14
+                },
+                {
+                  "t": 0.271,
+                  "value": 1
+                },
+                {
+                  "t": 0.52,
+                  "value": 0.49
+                },
+                {
+                  "t": 1,
+                  "value": 0.33
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "beam5",
+          "asset": "light-probe",
+          "position": [
+            0.13,
+            9.955,
+            -0.07
+          ],
+          "radius": 0.18,
+          "flatRotation": 9,
+          "layer": 3,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "opacity",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 0.14
+                },
+                {
+                  "t": 0.298,
+                  "value": 1
+                },
+                {
+                  "t": 0.52,
+                  "value": 0.49
+                },
+                {
+                  "t": 1,
+                  "value": 0.33
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "shell",
+          "asset": "shell-remnant",
+          "position": [
+            -0.78,
+            -9.94,
+            0.16
+          ],
+          "radius": 0.69,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "scale",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 0.57
+                },
+                {
+                  "t": 0.47,
+                  "value": 0.59
+                },
+                {
+                  "t": 1,
+                  "value": 1.58
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gas",
+          "asset": "molecular-filament",
+          "position": [
+            0.75,
+            -10.18,
+            0.38
+          ],
+          "radius": 0.83,
+          "rotation": 29,
+          "opacity": 0.94
+        },
+        {
+          "id": "impactGlow",
+          "asset": "coma-glow",
+          "position": [
+            0.13,
+            -10.03,
+            0.33
+          ],
+          "radius": 0.45,
+          "layer": 5,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "opacity",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 0
+                },
+                {
+                  "t": 0.55,
+                  "value": 0
+                },
+                {
+                  "t": 0.75,
+                  "value": 0.88
+                },
+                {
+                  "t": 1,
+                  "value": 0.83
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "type": "settle",
+          "value": "Nguồn tạo bức xạ khác nhau",
+          "position": [
+            269,
+            167
+          ],
+          "start": 0.63,
+          "end": 1,
+          "color": "white",
+          "size": 21
+        }
+      ],
+      "sfx": [
+        {
+          "role": "reveal",
+          "at": 0.67,
+          "action": "Khí xung quanh sáng lên khi vật chất văng ra gặp nó."
+        }
+      ]
+    },
+    {
+      "id": "s06_payoff",
+      "layout": "pov",
+      "environment": "atmosphere",
+      "composition": "revealPayoff",
+      "captionAnchor": "upper",
+      "objective": "Kết từ ngay dưới đường chân trời, nhìn lớp bảo vệ chứ không nhìn vụ nổ. Chỉ báo có thể suy giảm khép lại điều kiện, TomHưng lùi sang bên để nhường hình.",
+      "camera": {
+        "mode": "path",
+        "recipe": "horizon-reveal",
+        "target": "earth",
+        "center": [
+          287,
+          672
+        ],
+        "subjectRadius": 1.85,
+        "rangeFactor": 1.08,
+        "yawBias": -15,
+        "pitchBias": 5,
+        "intent": "Lật từ mặt gần lên đường chân trời và giữ dải khí quyển dưới vùng phụ đề cao."
+      },
+      "entities": [
+        {
+          "id": "earth",
+          "asset": "earth",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "radius": 3.4,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "rotation",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 7
+                },
+                {
+                  "t": 1,
+                  "value": -14
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sky",
+          "asset": "atmospheric-limb",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "radius": 3.4,
+          "layer": 5,
+          "color": "#58CDE5",
+          "opacity": 0.63
+        },
+        {
+          "id": "layer",
+          "asset": "atmospheric-limb",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "radius": 3.48,
+          "layer": 6,
+          "color": "#D391FC",
+          "motion": [
+            {
+              "type": "keys",
+              "property": "opacity",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 0.75
+                },
+                {
+                  "t": 0.73,
+                  "value": 0.76
+                },
+                {
+                  "t": 1,
+                  "value": 0.32
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "distant",
+          "asset": "shell-remnant",
+          "position": [
+            -2.19,
+            2,
+            -3.5
+          ],
+          "radius": 0.67,
+          "opacity": 0.54
+        }
+      ],
+      "host": {
+        "action": "think-then-explain",
+        "target": "earth",
+        "side": "right",
+        "x": 408,
+        "y": 579,
+        "scale": 0.51,
+        "motion": "explain",
+        "screenPath": [
+          {
+            "t": 0,
+            "x": 363,
+            "y": 567,
+            "scale": 0.43
+          },
+          {
+            "t": 0.51,
+            "x": 409,
+            "y": 590,
+            "scale": 0.54
+          },
+          {
+            "t": 1,
+            "x": 433,
+            "y": 623,
+            "scale": 0.47
+          }
+        ],
+        "start": 0.15,
+        "end": 0.96
+      },
+      "annotations": [
+        {
+          "type": "settle",
+          "value": "Chỉ khi đủ gần",
+          "position": [
+            180,
+            268
+          ],
+          "start": 0.67,
+          "end": 1,
+          "color": "white",
+          "size": 24
+        }
+      ],
+      "sfx": [
+        {
+          "role": "payoff",
+          "at": 0.83,
+          "action": "Lớp ôzôn mờ đi dưới điều kiện giả định đủ gần."
+        }
+      ]
+    }
+  ]
+}
