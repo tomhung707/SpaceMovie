@@ -11,12 +11,14 @@ import tempfile
 import numpy as np
 
 from score import SCORES, MOODS, RATE, wav, synthesize
+from masking import duck_conflicts
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[2]
 STUDIO=ROOT.parents[1]
 DEST=STUDIO/'out/phase16-review/music'
 SOURCES=DEST/'private-sources'
+MIX_STORAGE=Path(os.environ.get('TOMHUNG_MIX_STORAGE',SOURCES/'mixes'))
 MUSIC={'galaxies':'cosmic curiosity','mars':'scientific discovery','supernova':'tension and danger',
        'venus':'adventure','vacuum':'mystery','sound':'mystery','moon':'calm wonder','moonless':'calm wonder'}
 DYNAMICS={
@@ -230,6 +232,7 @@ def mix(donor,plan,out,public_root):
     muted_ambience=[*plan.get('muteAmbienceSec',[]),*shot_mutes(timeline,plan.get('muteAmbienceShots',[]))]
     mute_ranges(bed,muted_score)
     mute_ranges(ambience,muted_ambience)
+    local_report=duck_conflicts(voice,{'music':bed,'sfx':fx,'ambience':ambience},plan.get('maskingWindows',[]),RATE)
     dialogue_peak=float(np.max(np.abs(voice)))
     assert 0<dialogue_peak<1
     gap=relative(bed[mask],voice[mask])
@@ -240,6 +243,7 @@ def mix(donor,plan,out,public_root):
     proof={'schemaVersion':'phase16-audio-1','score':asset,'arc':arc,'sfx':cues,
         'sampleRate':RATE,'durationSec':length/RATE,'sourceTimelineSha256':sha(donor/'timeline.json'),'voiceSha256':sha(donor/'stems/dialogue.wav'),
         'voicePolicyStatus':'See VOICE_LICENSE.json','soundDirection':'Motivated per-shot cues; original signature; independent BGM envelope',
+        'localMasking':local_report,
         'ducking':{'attackMsApprox':20,'releaseMsApprox':110,'meanDuckedGain':float(duck[mask].mean()),
             'voiceActiveScoreRelativeDb':gap,'voiceActiveOtherBusesRelativeDb':round(masking,2),
             'scoreDuckingMeanDeltaDb':relative(bed[mask],before[mask])},
@@ -252,7 +256,7 @@ def mix(donor,plan,out,public_root):
     out.mkdir(parents=True,exist_ok=True)
     route=plan.get('route','episode')
     key=hashlib.sha256(json.dumps(proof,sort_keys=True,ensure_ascii=False).encode('utf-8')).hexdigest()
-    stash=SOURCES/'mixes'/key
+    stash=MIX_STORAGE/key
     stash.mkdir(parents=True,exist_ok=True)
     master=stash/'master.wav'
     aac=out/'master-audio.m4a'
@@ -263,7 +267,7 @@ def mix(donor,plan,out,public_root):
        f":measured_thresh={stats['input_thresh']}:offset={stats['target_offset']}")
     ff('-loglevel','error','-i',stash/'input.wav','-af',correction,'-ar',RATE,'-t',f'{length/RATE:.9f}',
        '-c:a','pcm_s24le',master)
-    ff('-loglevel','error','-i',master,'-ar',RATE,'-c:a','aac','-b:a','192k','-movflags','+faststart',aac)
+    ff('-loglevel','error','-i',master,'-af','apad','-t',f'{length/RATE:.9f}','-ar',RATE,'-c:a','aac','-b:a','192k','-movflags','+faststart',aac)
     audio=loudness(aac)
     proof['audio']={'inputI':float(audio['input_i']),'truePeakDbtp':float(audio['input_tp']),'lraLu':float(audio['input_lra']),
                     'aacPayloadSha256':pcm_hash(aac),'aacFileSha256':sha(aac),'masterSha256':sha(master)}
@@ -275,7 +279,10 @@ def mix(donor,plan,out,public_root):
     proof['route']=route
     proof['mixStatus']='AUTOMATED_PASS'
     save(out/'music-qa.json',proof)
-    save(SOURCES/'gate-registry.json',callback_compat(index))
+    registry_file=SOURCES/'gate-registry.json'
+    registry_data=callback_compat(index)
+    if not registry_file.exists() or load(registry_file)!=registry_data:
+        save(registry_file,registry_data)
     print('MIX',route,asset['id'],proof['audio'],'duck',proof['ducking'],flush=True)
 
 def bind(out, preview):
@@ -283,7 +290,7 @@ def bind(out, preview):
     aac=out/'master-audio.m4a'
     key=proof['privateMixKey']
     if not key.isascii() or len(key)!=64 or any(c not in '0123456789abcdef' for c in key):raise ValueError('Bad mix key')
-    stash=SOURCES/'mixes'/key
+    stash=MIX_STORAGE/key
     decoded=pcm_hash(preview)
     if decoded!=proof['audio']['aacPayloadSha256'] or decoded!=pcm_hash(aac) or sha(aac)!=proof['audio']['aacFileSha256']:
         raise ValueError('Video AAC does not match mixed preview')

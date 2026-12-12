@@ -115,6 +115,14 @@ async function render(data,name,audio){
           const base=path.join(dir,frameId(f)),jpg=base+'.jpg',metadata=base+'.json';
           list[f-shot.globalStartFrame]=jpg;
           if(await exists(jpg)&&await exists(metadata)){cached++;continue;}
+          if(process.env.PHASE_SCENE_EXISTING_FRAMES){
+            const lookup=path.join(process.env.PHASE_SCENE_EXISTING_FRAMES,signature,frameId(f));
+            if(await exists(lookup+'.jpg')&&await exists(lookup+'.json')){
+              await fs.copyFile(lookup+'.jpg',jpg);
+              await fs.copyFile(lookup+'.json',metadata);
+              cached++;continue;
+            }
+          }
           const temp=base+'.pending.jpg';
           const trace=await capture(page,errors,f,temp);
           await fs.rename(temp,jpg);await save(metadata,trace);captured++;

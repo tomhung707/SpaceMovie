@@ -7,6 +7,7 @@ export const protectedNames = [
   'Hệ Mặt Trời','Mặt Trời','Trái Đất','Mặt Trăng','Sao Hỏa','Sao Kim','Sao Mộc',
   'Sao Thổ','Sao Thủy','Sao Thiên Vương','Sao Hải Vương','Ngân Hà','Hệ Ngân Hà',
   'Râu Ăng-ten','Xuân Vĩnh','siêu tân tinh','chân không','khí quyển','ôxít sắt','âm thanh','sóng vô tuyến',
+  'nước lạnh','đám mây','tán xạ Rayleigh','lực hấp dẫn','năm ánh sáng','gia tốc trọng trường','tốc độ ánh sáng',
 ];
 const clean = value => value.normalize('NFC').replace(/\s+/gu,' ').trim();
 const words = value => clean(value).toLocaleLowerCase('vi').replace(/[^\p{L}\p{N}]+/gu,' ').trim().split(' ').filter(Boolean);
@@ -56,19 +57,39 @@ export function makePages(captions,{fps=30,frames,cap=31}){
       'Invalid or nonmonotonic aligned caption tokens');
     previous=t.endMs;
   }
-  const pages=[];
-  for(let i=0;i<tokens.length;i++){
-    let {text,startMs,endMs}=tokens[i];
-    while(i+1<tokens.length){
-      const next=tokens[i+1], candidate=text+' '+next.text;
-      if(fullStop.test(text)&&charCount(text)>=14||endMs-startMs>=2200&&pauseMark.test(text)||
-         next.startMs-endMs>340||next.endMs-startMs>3600||
-         linesFor(candidate,cap).some(l=>charCount(l)>cap))break;
-      i++;text=candidate;endMs=next.endMs;
+  const choices=Array(tokens.length+1);
+  choices[tokens.length]={cost:0};
+  for(let i=tokens.length-1;i>=0;i--){
+    const startMs=tokens[i].startMs;
+    let text='';
+    for(let j=i;j<tokens.length;j++){
+      const endMs=tokens[j].endMs;
+      const gap=j===i?0:tokens[j].startMs-tokens[j-1].endMs;
+      const shortClause=j>i&&!fullStop.test(text)&&
+        (tokens[j-1].endMs-startMs<650||tokens[j].endMs-tokens[j].startMs<650);
+      if(gap>(shortClause?550:380)||endMs-startMs>4000&&j>i)break;
+      text+=(j===i?'':' ')+tokens[j].text;
+      const lines=linesFor(text,cap);
+      const overflow=Math.max(0,...lines.map(l=>charCount(l)-cap));
+      if(j>i&&overflow)break;
+      const startFrame=Math.max(0,frameAt(startMs,fps)),endFrame=Math.min(frames,frameAt(endMs,fps));
+      if(endFrame<=startFrame||!choices[j+1])continue;
+      const duration=(endFrame-startFrame)/fps;
+      const rate=charCount(text)/duration;
+      const last=j===tokens.length-1||tokens[j+1].startMs-endMs>380;
+      const breakCost=last||fullStop.test(text)?0:pauseMark.test(text)?2:7;
+      const tiny=duration<.65?65+(.65-duration)*100:0;
+      const isolated=words(text).length<=1&&tokens.length>1?26:0;
+      const cost=choices[j+1].cost+12+tiny+isolated+breakCost+overflow*35+Math.max(0,rate-21)*.75;
+      if(!choices[i]||cost<choices[i].cost)choices[i]={cost,next:j+1,page:{text,lines,startFrame,endFrame,
+        observedStartMs:startMs,observedEndMs:endMs,source:'aligned-phrase'}};
     }
-    const startFrame=Math.max(0,frameAt(startMs,fps)),endFrame=Math.min(frames,frameAt(endMs,fps));
-    assert.ok(endFrame>startFrame,'Aligned caption cannot occupy a rendered frame');
-    pages.push({text,lines:linesFor(text,cap),startFrame,endFrame,observedStartMs:startMs,observedEndMs:endMs,source:'aligned-phrase'});
+  }
+  const pages=[];
+  for(let i=0;i<tokens.length;){
+    assert.ok(choices[i],'Aligned caption cannot occupy a rendered frame');
+    pages.push(choices[i].page);
+    i=choices[i].next;
   }
   return pages;
 }
@@ -90,7 +111,7 @@ export function compilePages(timeline,spec){
     const captionPages=makePages(shot.captions??[],{fps,frames:shot.globalEndFrame-shot.globalStartFrame,cap:31});
     return {...shot,captionAnchor,captionPages};
   })};
-  const metrics={pages:0,overlap:[],duplicates:[],overWidth:[],shortDwell:[],wordsCutAcrossPages:[],missingCaptionShots:[],
+  const metrics={pages:0,overlap:[],duplicates:[],overWidth:[],shortDwell:[],isolated:[],fastReading:[],wordsCutAcrossPages:[],missingCaptionShots:[],
     source:'Locked Vietnamese VO alignment, same source for burn-in and SRT; no inferred word timestamps'};
   const master=[];
   for(const shot of prepared.shots){
@@ -102,14 +123,17 @@ export function compilePages(timeline,spec){
       if(prior&&start<prior.end)metrics.overlap.push(key);
       if(prior&&page.text===prior.text)metrics.duplicates.push(key);
       if(page.lines.some(l=>charCount(l)>31))metrics.overWidth.push(key);
-      if(end-start<10)metrics.shortDwell.push(key);
+      if((end-start)/fps<.65)metrics.shortDwell.push(key);
+      if(words(page.text).length===1)metrics.isolated.push(key);
+      const cps=charCount(page.text)*fps/(end-start);
+      if(cps>23)metrics.fastReading.push({key,cps:Math.round(cps*10)/10});
       if(prior&&blocked(words(prior.text),words(page.text)))metrics.wordsCutAcrossPages.push(key);
       metrics.pages++;
     }
   }
   const srt=master.map((p,i)=>[i+1,stamp(toMs(p.start,fps))+' --> '+stamp(toMs(p.end,fps)),...p.lines].join('\n')).join('\n\n')+'\n';
   const failure=metrics.overlap.length||metrics.duplicates.length||metrics.wordsCutAcrossPages.length||metrics.missingCaptionShots.length;
-  return {prepared,srt,metrics:{...metrics,status:failure?'FAIL':metrics.overWidth.length||metrics.shortDwell.length?'PASS_WITH_WARNINGS':'PASS'}};
+  return {prepared,srt,metrics:{...metrics,status:failure?'FAIL':metrics.overWidth.length||metrics.shortDwell.length||metrics.fastReading.length||metrics.isolated.length?'PASS_WITH_WARNINGS':'PASS'}};
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   const [timeline,spec,out]=process.argv.slice(2);

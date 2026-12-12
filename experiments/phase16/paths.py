@@ -9,9 +9,9 @@ import sys
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 STUDIO=ROOT.parents[1]
-OUT=STUDIO/'out/phase16-review'
+OUT=STUDIO/'out/phase16b-review'
 PRIOR=STUDIO/'out/phase15-review'
-CACHE=STUDIO/'.cache/phase16-run'
+CACHE=STUDIO/'.cache/phase16b-run'
 PREVIOUS={'galaxies':'01-galaxies','mars':'02-mars','supernova':'03-supernova'}
 NEW={'venus':'04-venus','vacuum':'05-vacuum','moonless':'06-moonless'}
 ROUTES={**PREVIOUS,**NEW}
