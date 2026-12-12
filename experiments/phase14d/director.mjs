@@ -5,6 +5,7 @@ import { cameraAt } from '../phase14c/camera.mjs';
 import { compose,validate } from '../phase14c/composer.mjs';
 import { keyframe } from '../phase14c/motion.mjs';
 import { asset,space } from './premium.mjs';
+import { extensions } from './extensions.mjs';
 
 export const layouts={hero:[292,420],asymmetric:[342,415],macro:[299,448],wide:[264,434],split:[270,410],
   foreground:[305,419],pov:[263,367],cutaway:[265,411],negative:[340,417],typography:[267,454],anchored:[246,405],reveal:[286,414]};
@@ -17,7 +18,7 @@ export function validateDirection(spec,timeline){
     if(!layouts[s.layout??'hero'])throw new Error(`Layout ${s.layout} in ${s.id}`);
     if(s.bridge){
       const previous=spec.scenes[i-1];
-      if(!previous||!transitions.includes(s.bridge.type)||s.bridge.frames<2)throw new Error(`Invalid bridge ${s.id}`);
+      if(!previous||!(transitions.includes(s.bridge.type)||extensions.transitionIds?.includes(s.bridge.type))||s.bridge.frames<2)throw new Error(`Invalid bridge ${s.id}`);
       for(const scene of [previous,s])if(!scene.entities.some(x=>x.id===s.bridge.anchor.split('.')[0]))throw new Error(`Bridge missing shared anchor in ${scene.id}`);
     }
     if(s.layout==='split'&&!s.panels?.length)throw new Error(`Split ${s.id} needs panels`);
@@ -29,7 +30,7 @@ const clamp=(v,low,high)=>Math.max(low,Math.min(high,v));
 function camera(scene,override){
   return (rig,p,anchor)=>{
     const adjusted=override?.camera??rig;
-    let eye=cameraAt(adjusted,p,anchor);
+    let eye=extensions.camera?.(adjusted,p,anchor)??cameraAt(adjusted,p,anchor);
     const base=layouts[scene.layout??'hero'];
     const center=keyframe(adjusted.centerKeys,p,adjusted.center??base);
     const incoming=override?.incoming;
@@ -75,7 +76,7 @@ function annotate({scene,p,projected}){
 }
 
 function layer(spec,scene,local,duration,frame,options={}){
-  return compose(spec,scene,local,duration,frame,{environment:space,asset,camera:camera(scene,options),
+  return compose(spec,scene,local,duration,frame,{environment:space,asset:extensions.asset??asset,camera:camera(scene,options),
     annotations:options.annotations??annotate,transition:true,anchors:options.anchors??[]});
 }
 
@@ -106,6 +107,8 @@ export function presentation(data,i,frame){
     {anchors:[bridge.anchor],annotations:()=>({art:'',labels:[]})});
   if(previous.layout==='split')old=split(data.spec,previous,previousDuration-1,previousDuration,last,old);
   const a=old.anchors?.[0]?.[1]??b;
+  const mixed=extensions.transition?.(bridge.type,u,{oldArt:old.art,newArt:result.art,anchor:b,id:current.id});
+  if(mixed!=null)return {...result,art:mixed};
   if(bridge.type==='match-anchor'){
     const shift=[(a[0]-b[0])*(1-u),(a[1]-b[1])*(1-u)];
     return layer(data.spec,current,local,span,frame,{anchors:keyed,shift});
