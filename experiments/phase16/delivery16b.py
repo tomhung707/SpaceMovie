@@ -76,7 +76,7 @@ def reports(clips):
     main=ref(STUDIO,'main');lock=ref(STUDIO,'tomhung-production-v1.1^{commit}')
     assert main==lock and main.startswith('ad33c74')
     regress={}
-    for name in ['regression','experimental','typecheck','explorer','polish-tests','sound-tests']:
+    for name in ['regression','experimental','typecheck','explorer','polish-tests','sound-tests','inherited-sound-tests']:
         e=read(CACHE/(name+'.json'))
         assert e['exitCode']==0
         e['logSha256']=sha(CACHE/e['log'])
@@ -104,6 +104,7 @@ def reports(clips):
             if 'wallSec' in e:measured[task.stem]={k:e[k] for k in ['wallSec','exitCode','timedOut']}
         stages[label]={'stageMeasurements':measured,'renderFrames':{k:c['render'][k] for k in ['captured','cached','wallMs']}}
     save(OUT/'performance-report.json',{'measuredStages':stages,'externalApiCallsDuringLocalRenderAndQa':0,
+         'batchResumption':read(CACHE/'topic-resume.json'),
          'wallScope':'Individual local subprocesses, including retries. Authoring time and gaps between stages are excluded.'})
     save(OUT/'token-benchmark.json',{'status':'NOT_AVAILABLE_FOR_INDEPENDENT_TOPIC_ATTRIBUTION','coordinator':'NOT_AVAILABLE',
         'workers':{'count':0,'usage':'NOT_APPLICABLE'},'cachedInput':None,'uncachedInput':None,'output':None,'reasoning':None,
