@@ -131,7 +131,12 @@ async function render(data,name,audio){
   await fs.writeFile(concat,frameLines.join(''),'utf8');
   const encoding=clock(),output=path.join(out,`${name}.mp4`),pending=path.join(out,`${name}.pending.mp4`);
   const picture=audio?path.join(cache,`${name}-${hash(files.join('\n')).slice(0,16)}-picture.mp4`):pending;
-  if(!audio||!await exists(picture)){
+  let pictureCached=Boolean(audio)&&await exists(picture);
+  if(pictureCached){
+    try{await call('ffmpeg',['-v','error','-nostdin','-xerror','-i',picture,'-map','0:v:0','-f','null','-'],45000);}
+    catch{pictureCached=false;}
+  }
+  if(!pictureCached){
     const picPending=audio?picture.replace(/\.mp4$/,'.pending.mp4'):picture;
     await call('ffmpeg',['-hide_banner','-v','error','-nostdin','-y','-f','concat','-safe','0','-i',concat,'-map','0:v:0','-vf','fps=30',
       '-frames:v',String(layout.totalFrames),'-c:v','libx264','-crf','22','-preset','fast','-pix_fmt','yuv420p','-movflags','+faststart',picPending]);
