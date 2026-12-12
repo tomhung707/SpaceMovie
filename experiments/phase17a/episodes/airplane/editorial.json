@@ -1,0 +1,186 @@
+{
+  "audience": "Người xem phổ thông từng đi máy bay",
+  "misconception": "Trong lúc quả bóng rời tay, máy bay lao tới trước còn quả bóng đứng yên theo phương ngang.",
+  "takeaway": "Quả bóng mang theo vận tốc ngang của cabin. Quỹ đạo khác nhau theo góc quan sát và gia tốc cabin.",
+  "legacyHero": "earth",
+  "durationExceptionReason": "Hai hệ quy chiếu và đối chứng tăng tốc hoàn tất trong sáu nhịp. Không thêm khoảng chờ sau cú bắt.",
+  "mood": "calm wonder",
+  "verifiedAt": "2026-12-13",
+  "terms": [
+    "máy bay"
+  ],
+  "hook": [
+    "TRÊN MÁY BAY",
+    "BÓNG RƠI VỀ ĐÂU?"
+  ],
+  "altTitles": [
+    "Vì sao tung bóng trong máy bay vẫn bắt được?",
+    "Bóng tung thẳng trong máy bay đi đường nào?"
+  ],
+  "sources": [
+    {
+      "id": "reference",
+      "publisher": "OpenStax",
+      "title": "Relative Motion in One and Two Dimensions",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/4-5-relative-motion-in-one-and-two-dimensions",
+      "httpStatus": 200,
+      "facts": [
+        "Vận tốc của bóng so với đất bằng vận tốc bóng so với cabin cộng vận tốc cabin so với đất.",
+        "Với cabin tịnh tiến đều, cùng một vật có thể được thấy theo hai quỹ đạo."
+      ]
+    },
+    {
+      "id": "projectile",
+      "publisher": "OpenStax",
+      "title": "Projectile Motion",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/4-3-projectile-motion",
+      "httpStatus": 200,
+      "facts": [
+        "Khi bỏ qua lực cản, vận tốc ngang của vật tự do giữ nguyên; trọng lực đổi vận tốc đứng."
+      ]
+    },
+    {
+      "id": "inertia",
+      "publisher": "OpenStax",
+      "title": "Newton’s First Law",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/5-2-newtons-first-law",
+      "httpStatus": 200,
+      "facts": [
+        "Vật giữ vận tốc theo phương không chịu hợp lực. Khi khoang tăng tốc trước, nó tiến xa hơn bóng theo phương ngang."
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "two-cameras",
+      "structure": "visual-comparison",
+      "angle": "Theo một cú tung bằng hai camera",
+      "demonstration": "Cabin khóa trục đứng, mặt đất thấy cung parabol, rồi thử tăng tốc.",
+      "discovery": "Bóng có sẵn vận tốc ngang.",
+      "emotion": "À ra vậy",
+      "ending": "Bắt lại đúng vị trí khi bay đều.",
+      "rationale": "Một thí nghiệm, hai hệ quy chiếu, cùng thời điểm.",
+      "scores": {
+        "curiosity": 5,
+        "clarity": 5,
+        "accuracy": 5,
+        "visual": 5,
+        "difference": 5,
+        "reuse": 5
+      }
+    },
+    {
+      "id": "setup",
+      "structure": "scientific-experiment",
+      "angle": "Bay đều rồi tăng tốc",
+      "demonstration": "Thay trạng thái bay trong cùng cabin.",
+      "discovery": "Gia tốc cabin làm đổi vị trí tương đối.",
+      "emotion": "Khám phá",
+      "ending": "So lệch về sau.",
+      "rationale": "Đổi một biến.",
+      "scores": {
+        "curiosity": 4,
+        "clarity": 4,
+        "accuracy": 5,
+        "visual": 4,
+        "difference": 5,
+        "reuse": 4
+      }
+    },
+    {
+      "id": "found",
+      "structure": "mystery-discovery",
+      "angle": "Bóng không bị bỏ lại",
+      "demonstration": "Theo vật từ lúc còn trong tay.",
+      "discovery": "Ban đầu vật và máy bay cùng tốc độ.",
+      "emotion": "Bất ngờ",
+      "ending": "Dấu vết vận tốc.",
+      "rationale": "Đặt câu hỏi trực giác.",
+      "scores": {
+        "curiosity": 4,
+        "clarity": 5,
+        "accuracy": 5,
+        "visual": 4,
+        "difference": 4,
+        "reuse": 4
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "hook",
+      "nativeActing": true,
+      "speech": "Vì sao khi ngồi trên máy bay đang bay chúng ta vẫn có thể tung bóng lên và bắt lại? Nhìn kỹ lúc bóng còn trong tay nhé.",
+      "claim": "Điều kiện chính là chuyến bay thẳng đều.",
+      "question": "Bóng rời tay có mất vận tốc ngang không?",
+      "sources": [
+        "reference"
+      ],
+      "objective": "Khung cửa sổ và bóng lên xuống ngay trước tay TomHưng.",
+      "limits": "Bỏ qua luồng gió trong khoang, xét đoạn bay thẳng với mặt đất làm hệ quy chiếu gần đúng.",
+      "kind": "fact"
+    },
+    {
+      "id": "carry",
+      "nativeActing": true,
+      "speech": "Trước khi tung, bạn, quả bóng và cả khoang đã cùng lao về trước với một tốc độ. Quả bóng mang sẵn chuyển động đó.",
+      "claim": "Tung thẳng trong cabin không tạo chênh lệch vận tốc ngang ban đầu.",
+      "question": "Những gì đang có cùng vận tốc ngang?",
+      "sources": [
+        "reference"
+      ],
+      "objective": "Đặt ba vector ngang cùng độ dài cạnh người, bóng và ghế.",
+      "limits": "Bỏ qua luồng gió trong khoang, xét đoạn bay thẳng với mặt đất làm hệ quy chiếu gần đúng.",
+      "kind": "fact"
+    },
+    {
+      "id": "cabin",
+      "speech": "Khi máy bay bay thẳng đều, trọng lực kéo bóng xuống nhưng gần như không đổi tốc độ ngang của nó. Từ ghế của bạn, bóng lên rồi xuống thẳng.",
+      "claim": "Bỏ qua luồng gió trong khoang; gia tốc trọng trường hướng xuống.",
+      "question": "Một người trong khoang thấy đường bóng ra sao?",
+      "sources": [
+        "projectile"
+      ],
+      "objective": "Dùng camera cabin và vạch dọc qua bàn tay.",
+      "limits": "Bỏ qua luồng gió trong khoang, xét đoạn bay thẳng với mặt đất làm hệ quy chiếu gần đúng.",
+      "kind": "fact"
+    },
+    {
+      "id": "ground",
+      "speech": "Còn người dưới đất sẽ thấy bóng đi theo một đường cong tới trước. Cùng một cú tung, hai đường nhìn khác nhau vì hai người đứng ở hai hệ quy chiếu.",
+      "claim": "Trong mô hình phẳng, hướng ngang đều và hướng dọc gia tốc cho cung parabol.",
+      "question": "Vì sao người dưới đất thấy đường cong?",
+      "sources": [
+        "reference"
+      ],
+      "objective": "Chia khung và đánh dấu vị trí bóng tại cùng thời điểm.",
+      "limits": "Bỏ qua luồng gió trong khoang, xét đoạn bay thẳng với mặt đất làm hệ quy chiếu gần đúng.",
+      "kind": "fact"
+    },
+    {
+      "id": "accelerate",
+      "speech": "Nếu máy bay bất ngờ tăng tốc trong lúc bóng đang bay, sàn và tay bạn tiến thêm. Trong khoang, quả bóng sẽ lệch về phía đuôi.",
+      "claim": "Cabin có gia tốc lên trước; vật thả tự do giữ thành phần vận tốc ngang gần như cũ.",
+      "question": "Bóng lệch về phía nào khi máy bay tăng tốc về trước?",
+      "sources": [
+        "inertia"
+      ],
+      "objective": "Giữ đường tăng tốc, làm lộ khe lệch giữa tay và bóng.",
+      "limits": "Bỏ qua luồng gió trong khoang, xét đoạn bay thẳng với mặt đất làm hệ quy chiếu gần đúng.",
+      "kind": "fact"
+    },
+    {
+      "id": "payoff",
+      "nativeActing": true,
+      "speech": "Vậy trên đoạn bay thẳng đều, bóng không bị bỏ lại. Bạn bắt được nó vì cả hai vẫn tiến về trước cùng nhau.",
+      "claim": "Với hình chiếu ngang bằng nhau, bóng về lại bàn tay lúc trở về cùng cao độ.",
+      "question": "Điều kiện nào làm bóng trở lại bàn tay?",
+      "sources": [
+        "reference"
+      ],
+      "objective": "Quay lại cú bắt và đường ngoài máy bay.",
+      "limits": "Bỏ qua luồng gió trong khoang, xét đoạn bay thẳng với mặt đất làm hệ quy chiếu gần đúng.",
+      "kind": "fact"
+    }
+  ]
+}

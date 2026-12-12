@@ -27,7 +27,7 @@ def creative_runtime_sha():
         digest.update((p.name+':'+sha(p)+'\n').encode())
     return digest.hexdigest()
 
-def preview(draft,slug,check,channel=None):
+def preview(draft,slug,check,channel=None,*,native=False):
     project_id='cosmic-tomhung-'+slug
     project=ROOT/'projects'/project_id
     source=ROOT/'out'/project_id
@@ -38,7 +38,14 @@ def preview(draft,slug,check,channel=None):
     folder.mkdir(parents=True,exist_ok=True)
     phase=folder/'checkpoint.json'
     hashes={k:sha(v) for k,v in inputs.items()}
-    hashes['creativeRuntime']=creative_runtime_sha()
+    if native:
+        from native_backend import NativeFilm
+        film=NativeFilm(draft/'film.mjs',CACHE/'native')
+        hashes['native']=film.identity()
+        evidence_files_native=['native-events.json','native-visual-qa.json','asset-resolution.json','film.mjs']
+    else:
+        hashes['creativeRuntime']=creative_runtime_sha()
+        evidence_files_native=[]
     hashes['authoringRuntime']={p.relative_to(ROOT).as_posix():sha(p) for p in
         [HERE/'display-captions.mjs',HERE/'originate.py',HERE/'sound/direct.py',HERE/'sound/score.py',HERE/'sound/voice.py',
          HERE/'compile-topic.mjs',HERE.parent/'phase14c/voice-bridge.py',ROOT/'assets/audio.registry.json',ROOT/'package-lock.json']}
@@ -47,7 +54,7 @@ def preview(draft,slug,check,channel=None):
         old=read(phase)
         if old.get('stage')=='RENDERED' and old['inputHashes']==hashes and not check:
             evidence_files=['resolved-spec.json','aligned-timeline.json','music-license-gate.json','VOICE_LICENSE.json',output_name+'-render.json',
-                            'subtitles.srt','display-captions.srt','subtitle-qa.json','voice-transcript.txt','master-audio.m4a','audio-qa-v2-report.json']
+                            'subtitles.srt','display-captions.srt','subtitle-qa.json','voice-transcript.txt','master-audio.m4a','audio-qa-v2-report.json']+evidence_files_native
             if video.exists() and old['previewSha256']==sha(video) and all((folder/p).is_file() and
                     old.get('artifactSha256',{}).get(p)==sha(folder/p) for p in evidence_files):
                 print('Preview checkpoint hit')
@@ -56,10 +63,13 @@ def preview(draft,slug,check,channel=None):
     planned=read(inputs['spec'])
     if planned.get('creativeRoute')!=read(folder/'originality.json')['selected']:
         raise ValueError('The authored storyboard needs the winning creativeRoute from originality.json')
-    os.environ['TOMHUNG_FACTORY_REVIEW']=str(folder/'asset-gallery')
-    args=['node',HERE.parent/'phase15/plan-spec.mjs',inputs['spec'],folder]
-    if (draft/'recipes').is_dir():args.append(draft/'recipes')
-    bounded(slug+'-assets',240,*args)
+    if native:
+        save(folder/'resolved-spec.json',{**planned,'visualBackend':'lemo-native'})
+    else:
+        os.environ['TOMHUNG_FACTORY_REVIEW']=str(folder/'asset-gallery')
+        args=['node',HERE.parent/'phase15/plan-spec.mjs',inputs['spec'],folder]
+        if (draft/'recipes').is_dir():args.append(draft/'recipes')
+        bounded(slug+'-assets',240,*args)
     receipt={'stage':'PLANNED','inputHashes':hashes,'autoPublishAllowed':False,'humanApproval':'HUMAN_REVIEW_PENDING','master':'NOT_RUN'}
     save(phase,receipt)
     if check:return folder
@@ -72,6 +82,11 @@ def preview(draft,slug,check,channel=None):
     for f in ['script.md','source-ledger.json','claim-ledger.json','hook-plan.json','comprehension-questions.json']:
         shutil.copy2(project/f,folder/f)
     bounded(slug+'-captions',55,'node',HERE/'display-captions.mjs',source/'timeline.json',folder/'resolved-spec.json',folder)
+    mix_plan=inputs['sound']
+    if native:
+        scene=film.prepare(read(folder/'aligned-timeline.json'),folder)
+        mix_plan=folder/'native-sound-plan.json'
+        save(mix_plan,{**read(inputs['sound']),'events':scene['cues']})
     lines=[row['text'] for row in read(inputs['research'])['script']]
     (folder/'voice-transcript.txt').write_text('\n\n'.join(lines)+'\n',encoding='utf8')
     shutil.copy2(source/'audio-qa-v2-report.json',folder/'audio-qa-v2-report.json')
@@ -82,13 +97,15 @@ def preview(draft,slug,check,channel=None):
             if not (Path(os.environ['TOMHUNG_SCORE_ROOT'])/'score-registry.json').exists():
                 bounded('original-score-registry',420,sys.executable,'-X','utf8',HERE/'sound/direct.py','audition')
     bounded(slug+'-music',370,sys.executable,'-X','utf8',HERE/'sound/direct.py','mix','--donor',source,
-           '--plan',inputs['sound'],'--out',folder,'--public-root',ROOT/'public')
-    if render(output_name,folder/'resolved-spec.json',folder/'aligned-timeline.json',folder/'master-audio.m4a',folder):
+           '--plan',mix_plan,'--out',folder,'--public-root',ROOT/'public')
+    if native:
+        film.render(scene,folder/'master-audio.m4a',video)
+    elif render(output_name,folder/'resolved-spec.json',folder/'aligned-timeline.json',folder/'master-audio.m4a',folder):
         raise RuntimeError('Preview failed')
     bounded(slug+'-license',110,sys.executable,'-X','utf8',HERE/'sound/direct.py','bind','--out',folder,'--preview',video)
     voice=read(folder/'VOICE_LICENSE.json')['episodes'][project_id]['status']
     evidence_files=['resolved-spec.json','aligned-timeline.json','music-license-gate.json','VOICE_LICENSE.json',output_name+'-render.json',
-                    'subtitles.srt','display-captions.srt','subtitle-qa.json','voice-transcript.txt','master-audio.m4a','audio-qa-v2-report.json']
+                    'subtitles.srt','display-captions.srt','subtitle-qa.json','voice-transcript.txt','master-audio.m4a','audio-qa-v2-report.json']+evidence_files_native
     receipt.update(stage='RENDERED',previewSha256=sha(video),voiceRights=voice,artifactSha256={p:sha(folder/p) for p in evidence_files},
                    productionReport='The skill completes visual/science review and review packaging before handoff.')
     save(phase,receipt)

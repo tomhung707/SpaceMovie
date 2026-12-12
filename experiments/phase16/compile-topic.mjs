@@ -4,7 +4,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import {choose,related} from './story.mjs';
 
-const [ticket,editorial,channel]=process.argv.slice(2);
+const [ticket,editorial,channel,backend]=process.argv.slice(2);
 const load=async p=>JSON.parse((await fs.readFile(p,'utf8')).replace(/^\uFEFF/,''));
 const input=await load(ticket);
 const request=await load(editorial);
@@ -25,6 +25,11 @@ const composition={hero:'revealPayoff',split:'parallelComparison',pov:'perspecti
 const layouts=['hero','wide','macro','reveal','asymmetric','pov'];
 const scenes=request.beats.map((b,i)=>{
   const id='s'+String(i+1).padStart(2,'0')+'_'+b.id;
+  // The Native film owns staging. The legacy audio carrier only needs shot IDs.
+  if(backend==='lemo-native')return {id,composition:'causePath',objective:b.objective,
+    captionAnchor:b.captionAnchor??'bottom',sfx:[],...(b.nativeActing?{
+      host:{motion:i===0?'surprise':i===request.beats.length-1?'brand-signature':'explain',side:'left'}
+    }:{})};
   const layout=b.layout??layouts[i%layouts.length];
   const focus=b.objects[b.focus??0][0];
   const entities=b.objects.map(([id,asset,position,radius,settings={}])=>({id,asset,position,radius,...settings}));

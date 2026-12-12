@@ -108,14 +108,16 @@ def approval_preflight(folder,slug):
 
 def process(title,options):
     title=unicodedata.normalize('NFC',title.strip())
-    slug=topic_id(title)
+    native=options.visual_backend=='lemo-native'
+    slug=topic_id(title)+('-lemo' if native else '')
     draft=CACHE/'topics'/slug
     dest=OUT/('cosmic-tomhung-'+slug)
     ticket=draft/'topic.json'
     with route_lock(slug):
         if options.stage=='init':
             if not ticket.exists():
-                save(ticket,{'topic':title,'id':slug,'input':'topic-only','stage':'RESEARCH_PENDING','autoPublishAllowed':False})
+                save(ticket,{'topic':title,'id':slug,'input':'topic-only','stage':'RESEARCH_PENDING',
+                    'visualBackend':options.visual_backend,'autoPublishAllowed':False})
             print(slug,ticket.parent,flush=True)
             return
         if not ticket.exists():raise ValueError(f'Initialize {title} first')
@@ -133,6 +135,8 @@ def process(title,options):
             return
         if options.stage in ('master-preflight','master'):
             release=approval_preflight(dest,slug)
+            if native:
+                raise ValueError('Phase 17A is preview-only; Native 1080p master is unavailable')
             if options.stage=='master':
                 from render import render
                 os.environ['TOMHUNG_RENDER_SCALE']='2'
@@ -152,8 +156,8 @@ def process(title,options):
         if not creative.exists():raise ValueError(f'The skill completes research and editorial for {title} in {draft}')
         index=channel_index(draft,slug)
         os.environ['TOMHUNG_RENDER_SCALE']='1'
-        bounded(slug+'-direction',75,'node',HERE/'compile-topic.mjs',ticket,creative,index)
-        folder=preview(draft,slug,options.stage=='plan',index)
+        bounded(slug+'-direction',75,'node',HERE/'compile-topic.mjs',ticket,creative,index,options.visual_backend)
+        folder=preview(draft,slug,options.stage=='plan',index,native=native)
         if options.stage=='plan':return
         shutil.copy2(creative,folder/'editorial.json')
         refresh_evidence(folder)
@@ -164,7 +168,7 @@ def process(title,options):
         save(CACHE/'channel'/(slug+'.json'),{'id':slug,'topic':title,'status':'rendered','renderHash':digest,'lineage':slug,
             'structure':chosen['structure'],'demonstration':chosen['demonstration'],'takeaway':review['takeaway']})
         save(ticket,{'topic':title,'id':slug,'input':'topic-only','stage':'PREVIEW_RENDERED','autoPublishAllowed':False,
-            'sha256':digest,'humanApproval':'HUMAN_REVIEW_PENDING','delivery':str(folder)})
+            'sha256':digest,'visualBackend':options.visual_backend,'humanApproval':'HUMAN_REVIEW_PENDING','delivery':str(folder)})
         print(folder,flush=True)
         return folder
 
@@ -176,6 +180,7 @@ if __name__=='__main__':
     parser.add_argument('--evidence',type=Path)
     parser.add_argument('--sha256')
     parser.add_argument('--by')
+    parser.add_argument('--visual-backend',choices=['lemo-native','tomhung-v2'],default='lemo-native')
     args=parser.parse_args()
     if args.stage=='semantic-review' and (not args.evidence or len(args.topics)!=1):parser.error('Supply one topic and --evidence')
     if args.stage=='approve' and (not args.sha256 or not (args.by or '').strip() or len(args.topics)!=1):

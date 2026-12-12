@@ -10,8 +10,8 @@ PREVIEW='preview.mp4'
 LITE={ 'contact-sheet.webp','voice-transcript.txt','subtitles.srt','display-captions.srt','title-options.md',
     'description.md','sources.json','asset-resolution.json','qa-report.json','semantic-qa.json','subtitle-qa.json',
     'hook-plan.json','claim-ledger.json','comprehension-questions.json','script.md','music-license-gate.json','music-qa.json',
-    'audio-qa-v2-report.json','originality.json','before-after.webp'}
-FULL=LITE|{PREVIEW,'preview-render.json','preview-evidence.json','resolved-spec.json','aligned-timeline.json'}
+    'audio-qa-v2-report.json','originality.json','before-after.webp','native-events.json','native-visual-qa.json'}
+FULL=LITE|{PREVIEW,'preview-render.json','preview-evidence.json','resolved-spec.json','aligned-timeline.json','film.mjs'}
 
 
 def file_record(file):
@@ -65,6 +65,7 @@ def episode_delivery(folder, proof, duration):
                  *[f'- {s["publisher"]} · {s["title"]} · {s["url"]}' for s in sources],score['attribution']]
     (folder/'description.md').write_text('\n\n'.join(description)+'\n',encoding='utf8')
     members={name:folder/name for name in sorted(FULL) if (folder/name).is_file()}
+    members.update({f'film-modules/{p.name}':p for p in (folder/'film-modules').glob('*.mjs')})
     zip_review(folder/'review-lite.zip',{n:f for n,f in members.items() if n in LITE},5_000_000)
     zip_review(folder/'full-archive.zip',members)
     for name in ('review-lite.zip','full-archive.zip'):members[name]=folder/name

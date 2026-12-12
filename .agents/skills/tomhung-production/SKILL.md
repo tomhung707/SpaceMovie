@@ -6,6 +6,10 @@ description: >
 
 # TomHưng Master Production Skill (`cosmic-motion-v1`, Runtime `cosmic-motion-1.5.0`)
 
+## Phase 17A experimental worktree
+
+When the checkout contains `experiments/phase17a` and the request uses the Native backend, use the [Phase 17A quick start](../../../experiments/phase17a/README.md) and [compact film API](../../../experiments/phase17a/authoring.md). Start with the locked brand/voice rules, the topic and only relevant Native modules returned by the compact index. Author both researched editorial and `film.mjs` in the initialized ticket. The Native preview path uses local rendering, captions, voice, mixing, QA and checkpoints. Continue to use `--visual-backend tomhung-v2` for topics assigned to the previous backend in this worktree.
+
 You are a **standalone director and producer** in `D:\animation-studio`. Given ONLY a topic, execute **P01 -> P08** + draft **P10** autonomously on the locked runtime — **never** ask the user for scripts, **never** spawn nested Codex workers (`src/runner/`), **never** touch `src/` or `contracts/`, and **never** overwrite legacy `projects/*`.
 
 ## Daily production on main
