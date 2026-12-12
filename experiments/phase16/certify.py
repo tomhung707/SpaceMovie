@@ -1,0 +1,88 @@
+"""Rendered-frame, SRT, motion and audio verification for any Phase 16B preview folder."""
+from collections import Counter
+import json
+import math
+import re
+from pathlib import Path
+import sys
+import zipfile
+import cv2
+from PIL import Image
+from paths import CACHE,OUT,read,sha,save,run
+from review_evidence import grid,loudness
+from review import box_intersection, label_box
+
+def verify(folder, video):
+    receipt=read(folder/(video.stem+'-render.json'))
+    assert sha(video)==receipt['sha256']
+    timed=read(folder/'aligned-timeline.json')
+    run('ffmpeg','-v','error','-nostdin','-xerror','-i',video,'-f','null','-',seconds=110)
+    streams=json.loads(run('ffprobe','-v','error','-show_streams','-of','json',video,seconds=20))['streams']
+    assert streams[0]['codec_name']=='h264' and streams[1]['codec_name']=='aac'
+    assert (streams[0]['width'],streams[0]['height'],streams[0]['r_frame_rate'])==(540,960,'30/1')
+    gate=read(folder/'music-license-gate.json')
+    assert gate['status']=='PASS' and gate['previewSha256']==sha(video)
+    q=read(folder/'subtitle-qa.json')
+    expected_lines=[x for s in timed['shots'] for x in s['captionPages']]
+    srt=folder/'subtitles.srt'
+    chunks=re.split(r'\r?\n\s*\r?\n',srt.read_text(encoding='utf8').strip())
+    assert len(chunks)==len(expected_lines)
+    assert all(b.splitlines()[2:]==e['lines'] for b,e in zip(chunks,expected_lines,strict=True))
+    image_points={}; scene_positions={}; warnings=Counter()
+    for shot,scene in zip(timed['shots'],receipt['scenes'],strict=True):
+        first,end=shot['globalStartFrame'],shot['globalEndFrame']
+        traces=CACHE/'frames'/scene['signature']
+        for p in [0,.31,.62,.89]:
+            frame=first+round((end-first-1)*p)
+            image_points[frame]=shot['id']
+        for f in range(first,end):
+            meta=read(traces/f'{f:05d}.json')
+            local=f-first
+            expected=next((p for p in shot['captionPages'] if p['startFrame']<=local<p['endFrame']),None)
+            shown=meta.get('caption')
+            assert bool(shown)==bool(expected) and (not shown or shown['lines']==expected['lines'])
+            scene_positions[f]=shot['id']
+            if shown:
+                box=shown['box']
+                if box['x']<18 or box['x']+box['w']>522:warnings['captionOverflow']+=1
+                if any(box_intersection(box,label_box(l))>80 for l in meta['labels']):warnings['captionLabelIntersection']+=1
+            host=meta.get('hostBounds')
+            if host and any(box_intersection(b,label_box(l))>90 for b in host.values() for l in meta['labels']):
+                warnings['hostLabelIntersection']+=1
+    capture=cv2.VideoCapture(str(video))
+    frame=0;thumbs=[];prior=None;moving=Counter();diff_sum=Counter()
+    while True:
+        ok,a=capture.read()
+        if not ok:break
+        gray=cv2.cvtColor(cv2.resize(a,(84,148)),cv2.COLOR_BGR2GRAY)
+        sid=scene_positions[frame]
+        if prior is not None and sid==scene_positions[frame-1]:
+            diff=float(cv2.absdiff(gray,prior).mean())
+            diff_sum[sid]+=diff
+            if diff>.16:moving[sid]+=1
+        prior=gray
+        if frame in image_points:
+            tile=cv2.resize(a,(145,258),interpolation=cv2.INTER_AREA)
+            thumbs.append((f'{frame/30:.2f} s · {sid}',Image.fromarray(cv2.cvtColor(tile,cv2.COLOR_BGR2RGB))))
+        frame+=1
+    capture.release()
+    assert frame==receipt['totalFrames']==timed['totalFrames']
+    grid(thumbs,4,(154,260),folder/'contact-sheet.webp',79)
+    levels=loudness(video)
+    assert -15.2<=levels['integratedLufs']<=-12.8 and levels['truePeakDbtp']<-1
+    return {'file':video.name,'sha256':sha(video),'bytes':video.stat().st_size,'decodedFrames':frame,'seconds':round(frame/30,3),
+      'musicGate':'PASS','caption':q,'captionFrameAndSrtMatch':True,'render':receipt,'audio':levels,
+      'motion':{s:{'movingFrames':int(moving[s]),'pixelChangeSum':round(diff_sum[s],3)} for s in set(scene_positions.values())},
+      'visualWarnings':dict(warnings),'unmeasured':'Human viewing and listening', 'reviewStatus':'HUMAN_REVIEW_PENDING'}
+
+def local_bundle(folder):
+    files=[p for p in folder.iterdir() if p.is_file() and p.suffix in ('.json','.md','.webp','.srt') and p.name not in ('aligned-timeline.json','resolved-spec.json')]
+    with zipfile.ZipFile(folder/'review-lite.zip','w',zipfile.ZIP_DEFLATED) as z:
+        z.writestr('manifest.json',json.dumps({p.name:{'bytes':p.stat().st_size,'sha256':sha(p)} for p in files},indent=2))
+        for p in files:z.write(p,p.name)
+
+if __name__=='__main__':
+    folder=Path(sys.argv[1]);v=folder/sys.argv[2]
+    save(folder/'preview-evidence.json',verify(folder,v))
+    local_bundle(folder)
+

@@ -55,7 +55,7 @@ def preview(draft,slug,check):
     bounded(slug+'-captions',55,'node',HERE/'captions.mjs',source/'timeline.json',folder/'resolved-spec.json',folder)
     bounded(slug+'-voice-license',110,sys.executable,'-X','utf8',HERE/'sound/voice.py','--output',folder/'VOICE_LICENSE.json',
             project/'vo.manifest.json')
-    if not (OUT/'music/score-registry.json').exists():
+    if not (STUDIO/'out/phase16-review/music/score-registry.json').exists():
         bounded('phase16-original-scores',420,sys.executable,'-X','utf8',HERE/'sound/direct.py','audition')
     bounded(slug+'-music',370,sys.executable,'-X','utf8',HERE/'sound/direct.py','mix','--donor',source,
            '--plan',inputs['sound'],'--out',folder,'--public-root',ROOT/'public')
