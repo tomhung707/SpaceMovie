@@ -1,0 +1,66 @@
+[
+  {
+    "id": "oxide-coated-grain",
+    "wave": "H",
+    "tags": [
+      "oxide",
+      "coating",
+      "grain",
+      "dust",
+      "iron"
+    ],
+    "intent": "Show a partial iron-rich rind around a darker mineral grain, then expose the interior.",
+    "model": "assembly",
+    "parts": [
+      {
+        "shape": "grain",
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.83,
+          0.64,
+          0.7
+        ],
+        "color": [
+          101,
+          98,
+          102
+        ],
+        "coating": false
+      },
+      {
+        "shape": "grain",
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.87,
+          0.67,
+          0.74
+        ],
+        "color": [
+          206,
+          112,
+          69
+        ],
+        "coating": true
+      }
+    ],
+    "variants": [
+      "exterior",
+      "section"
+    ],
+    "limits": "Schematic color and material contrast; a coating illustrates one configuration. Martian dust mineralogy is heterogeneous.",
+    "scienceSource": "https://www.esa.int/media/how-mars-turned-red",
+    "version": "15.1",
+    "license": "ORIGINAL-INTERNAL",
+    "provenance": "Original Studio procedural assembly",
+    "geometrySha256": "144da9be064b25caa010d22f480281a609ffa25dc1b8e1c9df7a6818dd312136",
+    "evidence": "factory-oxide-coated-grain-registry.json"
+  }
+]
