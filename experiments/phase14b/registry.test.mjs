@@ -10,7 +10,7 @@ import { bindWorld, depthSorted, interpolateTrack, lod, pose, project, projectPo
 import { compose, validateSpec } from './shots.mjs';
 
 const noInvalid=/\b(?:NaN|Infinity|undefined)\b/;
-const run=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../../../.cache/phase14b-run');
+const run=process.env.TOMHUNG_CINEMATIC_FIXTURES??path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../.cache/phase14b-run');
 
 test('all asset families have a distinct valid rendered gallery specimen', () => {
   const specimens=new Set(), ids=new Set();
