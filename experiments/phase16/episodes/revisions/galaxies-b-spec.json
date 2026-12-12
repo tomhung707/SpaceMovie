@@ -1,12 +1,13 @@
 {
   "version": "14c.1",
   "title": "Điều gì xảy ra khi hai thiên hà va chạm?",
-  "storyStructure": "mystery-and-discovery",
+  "storyStructure": "mystery-discovery",
   "storyEnding": "conditional-observation-notes",
   "musicMood": "cosmic-curiosity",
   "scenes": [
     {
       "id": "s01_hook",
+      "visualIntent": "pov-exploration",
       "layout": "pov",
       "environment": "observatory",
       "composition": "perspectiveHandOff",
@@ -180,6 +181,7 @@
     },
     {
       "id": "s02_spacing",
+      "visualIntent": "split-comparison",
       "layout": "split",
       "environment": "space",
       "composition": "parallelComparison",
@@ -419,6 +421,7 @@
     },
     {
       "id": "s03_tide",
+      "visualIntent": "orbital-perspective",
       "layout": "foreground",
       "environment": "space",
       "composition": "causePath",
@@ -581,6 +584,7 @@
     },
     {
       "id": "s04_compress",
+      "visualIntent": "multi-scale",
       "layout": "macro",
       "environment": "space",
       "composition": "mechanismDetail",
@@ -826,6 +830,7 @@
     },
     {
       "id": "s05_birth",
+      "visualIntent": "extreme-close-up",
       "layout": "anchored",
       "environment": "space",
       "composition": "anchoredOrbit",
@@ -979,6 +984,7 @@
     },
     {
       "id": "s06_payoff",
+      "visualIntent": "continuous-transformation",
       "layout": "negative",
       "environment": "observatory",
       "composition": "revealPayoff",

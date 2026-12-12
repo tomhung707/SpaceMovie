@@ -1,0 +1,87 @@
+{
+  "lineage": "GAL-A",
+  "purpose": "Additional visual-science evidence linked to the unchanged spoken claim ledger.",
+  "sources": "galaxies-b-direction.json",
+  "claims": [
+    {
+      "shotId": "s01_hook",
+      "type": "simulation",
+      "statement": "Các thiên hà tương tác qua hấp dẫn.",
+      "pictureEvidence": "Hai đĩa có tâm riêng tiến gần trong khi nhìn qua kính.",
+      "sourceIds": [
+        "NASA-EVO"
+      ],
+      "condition": "Khung câu hỏi. Không phải ảnh quan sát một vụ đang xảy ra.",
+      "narration": "Phase 15 aligned voice",
+      "captionEvidence": "Phase 16 canonical caption compilation",
+      "visualVerification": "MANUAL_FRAME_SAMPLE_REQUIRED"
+    },
+    {
+      "shotId": "s02_spacing",
+      "type": "fact",
+      "statement": "Va chạm trực tiếp giữa sao với sao hiếm khi thiên hà va chạm.",
+      "pictureEvidence": "Hai phép chiếu đồng thời giữ cùng sao vàng, sao xanh và thời gian.",
+      "sourceIds": [
+        "NASA-EVO"
+      ],
+      "condition": "Hai điểm đại diện minh họa khả năng đi lệch nhau, không phải dự đoán quỹ đạo quan sát.",
+      "narration": "Phase 15 aligned voice",
+      "captionEvidence": "Phase 16 canonical caption compilation",
+      "visualVerification": "MANUAL_FRAME_SAMPLE_REQUIRED"
+    },
+    {
+      "shotId": "s03_tide",
+      "type": "fact",
+      "statement": "Tương tác hấp dẫn có thể rút các đuôi sao, khí và bụi khỏi đĩa.",
+      "pictureEvidence": "Một quỹ đạo máy vòng từ mép sang góc nghiêng. Đuôi kéo dài bên cạnh đĩa khi câu thoại nói về mép.",
+      "sourceIds": [
+        "NASA-ANT"
+      ],
+      "condition": "Quỹ đạo và tốc độ minh họa.",
+      "narration": "Phase 15 aligned voice",
+      "captionEvidence": "Phase 16 canonical caption compilation",
+      "visualVerification": "MANUAL_FRAME_SAMPLE_REQUIRED"
+    },
+    {
+      "shotId": "s04_compress",
+      "type": "fact",
+      "statement": "Khí bị nén trong vùng tương tác có thể tạo điều kiện cho hình thành sao.",
+      "pictureEvidence": "Các vùng đám khí hợp vào vùng đặc. Zoom kết thúc ở một lớp hạt khác.",
+      "sourceIds": [
+        "NASA-EVO",
+        "NASA-ANT"
+      ],
+      "condition": "Không phải mô phỏng thủy động lực học. Thay độ sáng để chỉ chọn vùng nhìn.",
+      "narration": "Phase 15 aligned voice",
+      "captionEvidence": "Phase 16 canonical caption compilation",
+      "visualVerification": "MANUAL_FRAME_SAMPLE_REQUIRED"
+    },
+    {
+      "shotId": "s05_birth",
+      "type": "fact",
+      "statement": "Hubble quan sát nhiều cụm sao trẻ trong cặp Râu Ăng-ten.",
+      "pictureEvidence": "Một cụm sao trẻ trước nền hai tâm đĩa, kèm tên đối tượng.",
+      "sourceIds": [
+        "NASA-ANT"
+      ],
+      "condition": "Mô hình gốc studio. Không chép ảnh, màu trong mô hình không có giá trị định lượng.",
+      "narration": "Phase 15 aligned voice",
+      "captionEvidence": "Phase 16 canonical caption compilation",
+      "visualVerification": "MANUAL_FRAME_SAMPLE_REQUIRED"
+    },
+    {
+      "shotId": "s06_payoff",
+      "type": "scientific-uncertainty",
+      "statement": "Nếu cặp vẫn liên kết hấp dẫn, nhiều lần tới gần có thể dẫn tới hợp nhất.",
+      "pictureEvidence": "Dạng chung xuất hiện trong khi còn vệt sao cũ và nút sao mới.",
+      "sourceIds": [
+        "NASA-EVO",
+        "NASA-ANT"
+      ],
+      "condition": "Kết cục có điều kiện, không áp cho mọi đường đi ban đầu.",
+      "narration": "Phase 15 aligned voice",
+      "captionEvidence": "Phase 16 canonical caption compilation",
+      "visualVerification": "MANUAL_FRAME_SAMPLE_REQUIRED"
+    }
+  ]
+}

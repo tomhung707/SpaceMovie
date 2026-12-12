@@ -1,0 +1,89 @@
+{
+  "lineage": "MARS-A",
+  "purpose": "Additional visual-science evidence linked to the unchanged spoken claim ledger.",
+  "sources": "mars-b-direction.json",
+  "claims": [
+    {
+      "shotId": "s01_hook",
+      "type": "fact",
+      "statement": "Từ xa, Sao Hỏa có sắc đỏ dễ nhận ra.",
+      "pictureEvidence": "Địa mạo đỏ đến nâu trên một đĩa hành tinh xoay.",
+      "sourceIds": [
+        "NASA-MARS"
+      ],
+      "condition": "Giả hình hành tinh dựng trong studio.",
+      "narration": "Phase 15 aligned voice",
+      "captionEvidence": "Phase 16 canonical caption compilation",
+      "visualVerification": "MANUAL_FRAME_SAMPLE_REQUIRED"
+    },
+    {
+      "shotId": "s02_surface",
+      "type": "fact",
+      "statement": "Đá có thể tối nhưng bụi bề mặt chứa khoáng giàu sắt đã ôxy hóa.",
+      "pictureEvidence": "Đá basalt tối hiện trước mảng bụi vàng đỏ khi máy lướt ngang.",
+      "sourceIds": [
+        "NASA-MARS",
+        "ESA-RUST"
+      ],
+      "condition": "Không ngụ ý mọi địa mạo Sao Hỏa đồng màu.",
+      "narration": "Phase 15 aligned voice",
+      "captionEvidence": "Phase 16 canonical caption compilation",
+      "visualVerification": "MANUAL_FRAME_SAMPLE_REQUIRED"
+    },
+    {
+      "shotId": "s03_grain",
+      "type": "analogy",
+      "statement": "Đinh gỉ là ví dụ dễ thấy khi sắt phản ứng và tạo sản phẩm màu đỏ nâu.",
+      "pictureEvidence": "Bắt đầu trên đinh có cả thân trần và mảng gỉ. Sau đó chuyển tiêu điểm tới khoáng đỏ.",
+      "sourceIds": [
+        "NASA-MARS",
+        "ESA-RUST"
+      ],
+      "condition": "Đinh là ví dụ trên Trái Đất. Bụi sao Hỏa không phải mạt đinh.",
+      "narration": "Phase 15 aligned voice",
+      "captionEvidence": "Phase 16 canonical caption compilation",
+      "visualVerification": "MANUAL_FRAME_SAMPLE_REQUIRED"
+    },
+    {
+      "shotId": "s04_wind",
+      "type": "fact",
+      "statement": "Gió phát tán hạt bụi trên Sao Hỏa.",
+      "pictureEvidence": "Các hạt đi cùng gió từ sườn lên đỉnh rồi lắng xuống.",
+      "sourceIds": [
+        "NASA-MARS",
+        "ESA-RUST"
+      ],
+      "condition": "Quỹ đạo hạt biểu diễn định tính. Vật thể được phóng lớn so với địa hình.",
+      "narration": "Phase 15 aligned voice",
+      "captionEvidence": "Phase 16 canonical caption compilation",
+      "visualVerification": "MANUAL_FRAME_SAMPLE_REQUIRED"
+    },
+    {
+      "shotId": "s05_lab",
+      "type": "fact",
+      "statement": "Ở các mẫu trong nghiên cứu này, ferrihydrit pha basalt khớp hơn với phổ phản xạ của bụi.",
+      "pictureEvidence": "Hai khung phân biệt đo từ quỹ đạo và so mẫu thử. Màu sắc nhắc lại vai trò phản xạ.",
+      "sourceIds": [
+        "VAL-2025"
+      ],
+      "condition": "Không tái tạo phổ định lượng. Tiêu đề nêu phạm vi nghiên cứu.",
+      "narration": "Phase 15 aligned voice",
+      "captionEvidence": "Phase 16 canonical caption compilation",
+      "visualVerification": "MANUAL_FRAME_SAMPLE_REQUIRED"
+    },
+    {
+      "shotId": "s06_payoff",
+      "type": "hypothesis",
+      "statement": "Khoáng giàu nước có thể lưu dấu môi trường ẩm lạnh cổ.",
+      "pictureEvidence": "Đĩa mẫu gần cảnh, ký hiệu giọt nước có nhãn thời quá khứ.",
+      "sourceIds": [
+        "VAL-2025",
+        "ESA-RUST"
+      ],
+      "condition": "Không khẳng định có nước lỏng tại vị trí hiển thị ngày nay.",
+      "narration": "Phase 15 aligned voice",
+      "captionEvidence": "Phase 16 canonical caption compilation",
+      "visualVerification": "MANUAL_FRAME_SAMPLE_REQUIRED"
+    }
+  ]
+}

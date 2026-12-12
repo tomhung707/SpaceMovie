@@ -1,0 +1,88 @@
+{
+  "lineage": "SN-A",
+  "purpose": "Additional visual-science evidence linked to the unchanged spoken claim ledger.",
+  "sources": "supernova-b-direction.json",
+  "claims": [
+    {
+      "shotId": "s01_hook",
+      "type": "hypothesis",
+      "statement": "Xét một ngôi sao nổ đủ gần Trái Đất và hệ quả khí quyển có thể có.",
+      "pictureEvidence": "Trái Đất và lớp viền giữ hình, một đốm sáng xa hiện rõ.",
+      "sourceIds": [
+        "CHANDRA-2023",
+        "GEH-2003"
+      ],
+      "condition": "Hook là tình huống giả định, không phải tin báo sự kiện.",
+      "narration": "Phase 15 aligned voice",
+      "captionEvidence": "Phase 16 canonical caption compilation",
+      "visualVerification": "MANUAL_FRAME_SAMPLE_REQUIRED"
+    },
+    {
+      "shotId": "s02_core",
+      "type": "simulation",
+      "statement": "Trong một siêu tân tinh sụp lõi, trung tâm co sụp rồi vật chất ngoài bị thổi văng.",
+      "pictureEvidence": "Lõi co khi vòng ngoài bán kính lớn bắt đầu giãn và thành vệt vật chất.",
+      "sourceIds": [
+        "NASA-CORE"
+      ],
+      "condition": "Sơ đồ các lớp, không đại diện cơ chế của tất cả loại siêu tân tinh.",
+      "narration": "Phase 15 aligned voice",
+      "captionEvidence": "Phase 16 canonical caption compilation",
+      "visualVerification": "MANUAL_FRAME_SAMPLE_REQUIRED"
+    },
+    {
+      "shotId": "s03_distance",
+      "type": "estimate",
+      "statement": "Với nguồn đẳng hướng và hai diện tích hứng bằng nhau, vị trí 2r nhận 1/4 so với r.",
+      "pictureEvidence": "Hai vùng hứng bằng nhau trên cùng trục, mốc 2r gấp đôi khoảng cách, bốn dấu so với một dấu.",
+      "sourceIds": [
+        "NASA-SPREAD"
+      ],
+      "condition": "Chuẩn hóa theo vị trí gần. Không phải xác suất sống sót, cũng không giả định năng lượng cụ thể.",
+      "narration": "Phase 15 aligned voice",
+      "captionEvidence": "Phase 16 canonical caption compilation",
+      "visualVerification": "MANUAL_FRAME_SAMPLE_REQUIRED"
+    },
+    {
+      "shotId": "s04_ozone",
+      "type": "hypothesis",
+      "statement": "Liều bức xạ đủ lớn có thể làm giảm ôzôn.",
+      "pictureEvidence": "Giảm dải tím còn dải khí quyển xanh vẫn tồn tại.",
+      "sourceIds": [
+        "GEH-2003"
+      ],
+      "condition": "Bề dày, màu và độ trong dải không theo số đo hóa học.",
+      "narration": "Phase 15 aligned voice",
+      "captionEvidence": "Phase 16 canonical caption compilation",
+      "visualVerification": "MANUAL_FRAME_SAMPLE_REQUIRED"
+    },
+    {
+      "shotId": "s05_uv",
+      "type": "fact",
+      "statement": "UV Mặt Trời có thể tới mặt đất nhiều hơn nếu ôzôn giảm. Một số tàn dư phát tia X khi gặp môi trường khí đặc.",
+      "pictureEvidence": "Khung trên có Mặt Trời và Trái Đất. Khung dưới riêng có vỏ văng và khí làm sáng vùng giao.",
+      "sourceIds": [
+        "GEH-2003",
+        "CHANDRA-2023"
+      ],
+      "condition": "Không gộp hai nguồn. Hiệu ứng tia X về sau phụ thuộc mật độ khí và loại vụ nổ.",
+      "narration": "Phase 15 aligned voice",
+      "captionEvidence": "Phase 16 canonical caption compilation",
+      "visualVerification": "MANUAL_FRAME_SAMPLE_REQUIRED"
+    },
+    {
+      "shotId": "s06_payoff",
+      "type": "scientific-uncertainty",
+      "statement": "Hệ quả không diễn ra giống nhau ở mọi khoảng cách và mọi dạng bức xạ.",
+      "pictureEvidence": "Trả về đường chân trời Trái Đất với dải khí quyển nhìn rõ và ghi điều kiện đủ gần.",
+      "sourceIds": [
+        "GEH-2003",
+        "CHANDRA-2023"
+      ],
+      "condition": "Không có một ngưỡng nguy hiểm áp chung. Không dự đoán sự kiện cụ thể.",
+      "narration": "Phase 15 aligned voice",
+      "captionEvidence": "Phase 16 canonical caption compilation",
+      "visualVerification": "MANUAL_FRAME_SAMPLE_REQUIRED"
+    }
+  ]
+}

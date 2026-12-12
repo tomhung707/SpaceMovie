@@ -1,0 +1,85 @@
+{
+  "topic": "Siêu tân tinh gần Trái Đất",
+  "question": "Điều gì xảy ra nếu một ngôi sao phát nổ gần Trái Đất?",
+  "audience": "Người xem biết siêu tân tinh có thể rất sáng và biết UV từ Mặt Trời, chưa phân biệt nguồn của các bức xạ.",
+  "misconception": "Nguồn tia cực tím nhiều hơn ở mặt đất là chính vụ nổ, hoặc bất kỳ siêu tân tinh trông sáng nào cũng đe dọa Trái Đất.",
+  "takeaway": "Một vụ đủ gần có thể làm suy giảm tầng ôzôn, khiến nhiều UV Mặt Trời tới mặt đất hơn. Độ lớn tác động còn phụ thuộc phổ bức xạ và môi trường quanh sao.",
+  "sources": [
+    {
+      "id": "NASA-CORE",
+      "url": "https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-stellar-explosions/",
+      "claim": "Lõi sao khối lượng lớn có thể co sụp và đẩy vật chất lớp ngoài đi."
+    },
+    {
+      "id": "NASA-SPREAD",
+      "url": "https://imagine.gsfc.nasa.gov/science/activities/try_l2/supernovae.html",
+      "claim": "Nguồn bức xạ đều theo mọi hướng cho lượng năng lượng trên một diện tích giảm theo bình phương khoảng cách."
+    },
+    {
+      "id": "GEH-2003",
+      "url": "https://acd-ext.gsfc.nasa.gov/People/Jackman/Gehrels_2003.pdf",
+      "claim": "Mô hình hóa học khí quyển khảo sát mức suy giảm ôzôn và mức UV sinh học hoạt tính tại mặt đất theo liều bức xạ."
+    },
+    {
+      "id": "CHANDRA-2023",
+      "url": "https://chandra.si.edu/press/23_releases/press_042023.html",
+      "claim": "Vật chất văng ra đụng khí đặc quanh sao có thể gây tia X đến trễ và kéo dài ở một số siêu tân tinh."
+    }
+  ],
+  "alternatives": [
+    {
+      "id": "shield-first",
+      "structure": "reverse-explanation",
+      "angle": "Bắt đầu từ lớp bảo vệ mỏng nhìn ở rìa Trái Đất rồi truy theo nguồn bức xạ.",
+      "demonstration": "So hai bộ hứng cùng diện tích ở r và 2r, phóng đến lớp khí quyển, sau đó tách bức xạ Mặt Trời và tia X của siêu tân tinh trong hai khung.",
+      "discovery": "Tầng ôzôn là mắt xích. Lượng UV tăng là UV của Mặt Trời đến mặt đất sau thay đổi khí quyển.",
+      "emotion": "Căng nhẹ → hiểu nguồn → yên tĩnh và có điều kiện.",
+      "ending": "Trở về đường chân trời với khí quyển vẫn có mặt; dải ôzôn thay đổi nếu vụ nổ đủ gần.",
+      "rationale": "Bám đúng câu mở đầu nhấn khí quyển và dùng đồ họa để làm rõ hai nguồn dễ bị lẫn trong bản A.",
+      "scores": {
+        "curiosity": 5,
+        "clarity": 5,
+        "accuracy": 5,
+        "visual": 5,
+        "difference": 5,
+        "reuse": 5
+      }
+    },
+    {
+      "id": "follow-the-radiation",
+      "structure": "cause-effect",
+      "angle": "Đi theo lõi sao rồi theo vật chất phát xạ tới Trái Đất.",
+      "demonstration": "Các mặt sóng có mốc khoảng cách cố định nối lại ở lớp khí quyển.",
+      "discovery": "Năng lượng loãng theo khoảng cách và tương tác với khí quyển.",
+      "emotion": "Đột ngột → có trật tự → hiểu cơ chế.",
+      "ending": "Giữ sơ đồ nguồn tới Trái Đất ở góc rộng.",
+      "rationale": "Dùng nhiều tài sản cũ nhưng gần cấu trúc bản A, và theo một đường bức xạ lâu có thể gây nhầm khi chuyển sang tia UV Mặt Trời.",
+      "scores": {
+        "curiosity": 4,
+        "clarity": 4,
+        "accuracy": 5,
+        "visual": 5,
+        "difference": 3,
+        "reuse": 5
+      }
+    },
+    {
+      "id": "two-distances-only",
+      "structure": "what-if-simulation",
+      "angle": "Thay duy nhất khoảng cách, so một vụ xa và một vụ đủ gần.",
+      "demonstration": "Dùng hai mô hình giống nhau, chỉ thay khoảng cách tới cùng lớp ôzôn.",
+      "discovery": "Một khoảng cách có tác dụng minh họa không phải ngưỡng chung cho mọi vụ nổ.",
+      "emotion": "Đặt giả định → quan sát hai khả năng → trở về điều kiện.",
+      "ending": "Giữ hai trường hợp đồng thời.",
+      "rationale": "Có ích cho một clip ngắn về khoảng cách nhưng trùng ý kết bản A và thiếu nhịp cho đoạn mô tả tia X đến muộn.",
+      "scores": {
+        "curiosity": 4,
+        "clarity": 4,
+        "accuracy": 5,
+        "visual": 4,
+        "difference": 3,
+        "reuse": 5
+      }
+    }
+  ]
+}

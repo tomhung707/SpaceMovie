@@ -1,0 +1,75 @@
+{
+  "topic": "Hai thiên hà va chạm",
+  "question": "Điều gì xảy ra khi hai thiên hà va chạm?",
+  "audience": "Người xem đã biết thiên hà là tập hợp rất nhiều sao, nhưng chưa hình dung được khoảng cách giữa chúng.",
+  "misconception": "Hai đĩa thiên hà va chạm thì phần lớn các ngôi sao của chúng đâm vào nhau.",
+  "takeaway": "Lực hấp dẫn kéo đĩa thành đuôi. Va chạm trực tiếp giữa các sao hiếm, nhưng khí có thể bị nén và tạo cụm sao mới.",
+  "sources": [
+    {
+      "id": "NASA-EVO",
+      "url": "https://science.nasa.gov/universe/galaxies/evolution/",
+      "claim": "Va chạm làm các đĩa biến dạng. Các sao ít chạm nhau còn khí có thể bị nén."
+    },
+    {
+      "id": "NASA-ANT",
+      "url": "https://science.nasa.gov/asset/hubble/antennae-galaxies/",
+      "claim": "Cặp Râu Ăng-ten có đuôi vật chất và các cụm sao mới ở vùng khí bị nén."
+    }
+  ],
+  "alternatives": [
+    {
+      "id": "track-two-stars",
+      "structure": "mystery-discovery",
+      "angle": "Theo dõi hai ngôi sao qua hai hình chiếu trước khi tìm phần thật sự va chạm.",
+      "demonstration": "Chồng hình nhìn thẳng rồi tách độ sâu dưới góc khác. Bám mép đĩa thành đuôi rồi lặn vào khí và sao mới.",
+      "discovery": "Chỗ giao trong hình không đồng nghĩa hai sao ở cùng vị trí trong không gian.",
+      "emotion": "Kỳ vọng va chạm → bất ngờ vì khoảng trống → ngạc nhiên vì cụm sao mới.",
+      "ending": "Ghi quan sát khi hình dạng chung xuất hiện có điều kiện và sao mới còn sáng.",
+      "rationale": "Giải được khúc mắc trong lời đọc, tận dụng hai lớp tài sản thiên hà và dữ liệu pha 15, có cảnh split tạo bằng chứng mới.",
+      "scores": {
+        "curiosity": 5,
+        "clarity": 5,
+        "accuracy": 5,
+        "visual": 5,
+        "difference": 5,
+        "reuse": 5
+      }
+    },
+    {
+      "id": "tidal-tails-first",
+      "structure": "reverse-explanation",
+      "angle": "Mở ngay trên chiếc đuôi và suy từ dấu vết trở về đĩa bị kéo.",
+      "demonstration": "Dùng cùng một vùng rìa thiên hà trong thí nghiệm quỹ đạo và ảnh cận đuôi sao.",
+      "discovery": "Cặp đuôi là dấu vết tương tác hấp dẫn.",
+      "emotion": "Tò mò → nhận ra hình → chấp nhận diễn tiến dài.",
+      "ending": "Trở lại toàn cảnh cặp Râu Ăng-ten.",
+      "rationale": "Khả thi bằng thư viện, nhưng hình chiếc đuôi xuất hiện trước phần phóng chiếu sao trong VO đã chốt.",
+      "scores": {
+        "curiosity": 4,
+        "clarity": 4,
+        "accuracy": 5,
+        "visual": 5,
+        "difference": 4,
+        "reuse": 5
+      }
+    },
+    {
+      "id": "two-fluid-plates",
+      "structure": "visual-comparison",
+      "angle": "Chia thành hai thí nghiệm song song, nhóm sao so với khí.",
+      "demonstration": "Duy trì hai khung sao và khí để so tăng mật độ khi hai đĩa qua nhau.",
+      "discovery": "Khí phản ứng khác các ngôi sao, dù cùng tham gia tương tác.",
+      "emotion": "Dự đoán → phản ví dụ → rõ cơ chế.",
+      "ending": "Giữ hai cơ chế cùng lúc trên màn hình.",
+      "rationale": "Giải thích tốt nhưng khung đôi dài khó đọc với kích thước video dọc và che mất phần đuôi.",
+      "scores": {
+        "curiosity": 4,
+        "clarity": 4,
+        "accuracy": 5,
+        "visual": 4,
+        "difference": 5,
+        "reuse": 5
+      }
+    }
+  ]
+}

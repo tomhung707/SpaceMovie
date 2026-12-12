@@ -1,0 +1,80 @@
+{
+  "topic": "Sao Hỏa có màu đỏ",
+  "question": "Vì sao Sao Hỏa có màu đỏ?",
+  "audience": "Người xem nhận ra Sao Hỏa có sắc đỏ và biết hình ảnh gỉ sắt thường gặp.",
+  "misconception": "Toàn bộ đá Sao Hỏa vốn đỏ, hoặc hạt bụi là sắt kim loại nguyên chất.",
+  "takeaway": "Màu đỏ chủ yếu là màu khoáng giàu sắt đã ôxy hóa trong bụi. So phổ phản xạ cho thấy dấu vết có thể liên quan đến nước cổ.",
+  "sources": [
+    {
+      "id": "NASA-MARS",
+      "url": "https://science.nasa.gov/mars/facts/",
+      "claim": "Ôxy hóa sắt trong đá, đất và bụi góp sắc đỏ quan sát được. Bụi có thể bị gió nhấc lên."
+    },
+    {
+      "id": "ESA-RUST",
+      "url": "https://www.esa.int/media/how-mars-turned-red",
+      "claim": "Gỉ trên vật liệu giàu sắt là phép tương tự. Gió phát tán bụi từ quá trình bào mòn và nét ẩm ướt cổ."
+    },
+    {
+      "id": "VAL-2025",
+      "url": "https://www.nature.com/articles/s41467-025-56970-z",
+      "claim": "So phổ phản xạ của mẫu với quan sát từ tàu quỹ đạo và trên mặt đất cho thấy ferrihydrit trong hỗn hợp ferrihydrit–basalt là khớp nhất trong các mẫu nghiên cứu."
+    }
+  ],
+  "alternatives": [
+    {
+      "id": "trace-material-in-lab",
+      "structure": "scientific-experiment",
+      "angle": "Đi từ đồng bằng vào bàn thí nghiệm, dùng đinh gỉ làm ví dụ và kiểm tra vì sao phổ phản xạ phù hợp.",
+      "demonstration": "Đổi tầm nhìn từ đinh gỉ qua hạt khoáng rồi mở hai khung cùng kích thước cho phép đo quỹ đạo và mẫu trong phòng thí nghiệm.",
+      "discovery": "Độ phù hợp quang phổ gợi ý ferrihydrit, một khoáng chứa nước thường hình thành trong điều kiện ẩm lạnh.",
+      "emotion": "Tò mò vì màu → nhận ra từ vật quen → tò mò về nước cổ.",
+      "ending": "Giữ hạt bụi trên đĩa kính cạnh biểu tượng giọt nước cổ, địa cầu Sao Hỏa lùi về hậu cảnh.",
+      "rationale": "Phép thử trực tiếp phục vụ VO, nêu được dữ liệu thật mà không bịa số liệu. Chỉ cần thêm một cấu kiện chưa có.",
+      "scores": {
+        "curiosity": 5,
+        "clarity": 5,
+        "accuracy": 5,
+        "visual": 5,
+        "difference": 5,
+        "reuse": 4
+      }
+    },
+    {
+      "id": "dune-to-mineral",
+      "structure": "scale-journey",
+      "angle": "Một cú nhìn liên tục từ cực xa đến từng hạt bụi.",
+      "demonstration": "Di chuyển máy theo địa hình rồi từng mặt khoáng bám gờ đá.",
+      "discovery": "Toàn hành tinh đỏ do một lớp vật chất rất nhỏ.",
+      "emotion": "Choáng ngợp → thu nhỏ → nhận ra hiện tượng.",
+      "ending": "Dolly ngược về toàn cầu.",
+      "rationale": "Tương thích với tài sản, nhưng trùng vòng tiến-lùi của bản A và khó làm nổi bật phổ phản xạ.",
+      "scores": {
+        "curiosity": 4,
+        "clarity": 4,
+        "accuracy": 5,
+        "visual": 5,
+        "difference": 3,
+        "reuse": 5
+      }
+    },
+    {
+      "id": "red-rock-control",
+      "structure": "common-misconception",
+      "angle": "Tách phần bụi bám khỏi mẫu đá tối để kiểm chứng phần nào đỏ.",
+      "demonstration": "Chuyển giữa mẫu phủ bụi và một bề mặt basalt lộ ra.",
+      "discovery": "Bụi và đá tối cùng tồn tại, không phải cả bề mặt là cùng một màu.",
+      "emotion": "Bất ngờ → thấy bằng mắt → giải thích.",
+      "ending": "Đặt hai mẫu trên bàn để phân biệt.",
+      "rationale": "Rõ cơ chế cơ bản nhưng không dùng tốt lời thoại về lịch sử nước ở cuối.",
+      "scores": {
+        "curiosity": 4,
+        "clarity": 5,
+        "accuracy": 5,
+        "visual": 4,
+        "difference": 4,
+        "reuse": 5
+      }
+    }
+  ]
+}

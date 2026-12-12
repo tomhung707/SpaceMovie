@@ -7,6 +7,7 @@
   "scenes": [
     {
       "id": "s01_hook",
+      "visualIntent": "orbital-perspective",
       "layout": "hero",
       "environment": "space",
       "composition": "perspectiveHandOff",
@@ -133,6 +134,7 @@
     },
     {
       "id": "s02_surface",
+      "visualIntent": "surface-perspective",
       "layout": "foreground",
       "environment": "surface",
       "composition": "anchoredOrbit",
@@ -272,6 +274,7 @@
     },
     {
       "id": "s03_grain",
+      "visualIntent": "macro-material",
       "layout": "macro",
       "environment": "lab",
       "composition": "perspectiveHandOff",
@@ -417,6 +420,7 @@
     },
     {
       "id": "s04_wind",
+      "visualIntent": "environmental-story",
       "layout": "pov",
       "environment": "surface",
       "composition": "causePath",
@@ -985,6 +989,7 @@
     },
     {
       "id": "s05_lab",
+      "visualIntent": "science-lab",
       "layout": "split",
       "environment": "lab",
       "composition": "parallelComparison",
@@ -1172,6 +1177,7 @@
     },
     {
       "id": "s06_payoff",
+      "visualIntent": "multi-scale",
       "layout": "cutaway",
       "environment": "lab",
       "composition": "revealPayoff",
