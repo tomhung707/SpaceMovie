@@ -4,7 +4,7 @@
   "scenes": [
     {
       "id": "s01_lab_question",
-      "objective": "Mặt kính hai bên cho thấy cùng một bộ phát rung và đầu thu. TomHưng chỉ vào khe giữa chúng.",
+      "objective": "Cửa quan sát cho thấy bộ phát và đầu thu tách rời. Những đường cong chỉ làm nổi vùng có dao động.",
       "layout": "asymmetric",
       "camera": {
         "mode": "path",
@@ -59,15 +59,16 @@
         },
         {
           "id": "wave",
-          "asset": "longitudinal-wave-spring",
+          "asset": "wavefronts",
           "position": [
             0.01,
-            -0.04,
-            0.27
+            -0.01,
+            0.43
           ],
-          "radius": 1.01,
+          "radius": 0.67,
           "layer": 2,
-          "opacity": 0.74
+          "opacity": 0.74,
+          "color": "cyan"
         }
       ],
       "composition": "mechanismDetail",
@@ -148,13 +149,13 @@
         },
         {
           "id": "wave",
-          "asset": "longitudinal-wave-spring",
+          "asset": "wavefronts",
           "position": [
-            0.02,
-            -0.06,
-            0.36
+            0.01,
+            -0.01,
+            0.43
           ],
-          "radius": 1.16,
+          "radius": 0.67,
           "layer": 2,
           "opacity": 0,
           "motion": [
@@ -180,7 +181,8 @@
                 }
               ]
             }
-          ]
+          ],
+          "color": "cyan"
         },
         {
           "id": "arrival",
@@ -241,6 +243,16 @@
           ],
           "start": 0.56,
           "size": 26
+        },
+        {
+          "type": "comparison",
+          "value": "NGUỒN RUNG",
+          "position": [
+            135,
+            620
+          ],
+          "start": 0.54,
+          "size": 23
         }
       ],
       "sfx": [
@@ -283,7 +295,7 @@
       "annotations": [
         {
           "type": "comparison",
-          "value": "DAO ĐỘNG LAN ĐI",
+          "value": "MÔ HÌNH LÒ XO",
           "position": [
             278,
             368
@@ -296,7 +308,7 @@
     },
     {
       "id": "s04_vacuum_trial",
-      "objective": "Hai nửa giữ bộ phát và đầu thu cùng vị trí. Tầng có khí hiện lò xo và tín hiệu; tầng chân không cho thấy bộ phát vẫn rung mà sóng và tín hiệu không xuất hiện.",
+      "objective": "Hai nửa giữ hai thiết bị tách rời. Đường cong minh họa chỉ xuất hiện trong vùng không khí; thiết bị phát vẫn rung ở cả hai nửa.",
       "layout": "split",
       "camera": {
         "mode": "hold",
@@ -353,14 +365,15 @@
         },
         {
           "id": "wave",
-          "asset": "longitudinal-wave-spring",
+          "asset": "wavefronts",
           "position": [
-            0,
-            -0.09,
-            0.89
+            0.01,
+            -0.01,
+            0.43
           ],
-          "radius": 1.17,
-          "layer": 1
+          "radius": 0.67,
+          "layer": 1,
+          "color": "cyan"
         },
         {
           "id": "arrival",
