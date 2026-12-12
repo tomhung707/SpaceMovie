@@ -1,6 +1,7 @@
 import {certifyBatch} from '../gallery.mjs';
 import {globeRecords,drawGlobe} from './globes.mjs';
-const packs={'solar-globes':[globeRecords,drawGlobe]};
+import {engineeringRecords,drawEngineering} from './exploration.mjs';
+const packs={'solar-globes':[globeRecords,drawGlobe],'space-instruments':[engineeringRecords,drawEngineering]};
 for(const batch of process.argv.slice(2)){
   if(!packs[batch])throw new Error('Unknown asset pack '+batch);
   await certifyBatch(batch,...packs[batch]);
