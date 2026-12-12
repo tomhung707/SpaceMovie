@@ -19,7 +19,7 @@ function glass(x,y,tilt=0,flux=0){
   stroke('M-28 -40L28 '+(-40+flux),'#D4F6E5',4)+oval(0,-82,35,6,'none','stroke="#D9EFF0" stroke-width="3"'),x,y,1,tilt);
 }
 function street(t){
- return rect(0,0,540,960,'#203C65')+oval(433,272,52,52,'#F2BB79')+
+ return rect(0,0,540,960,'#203C65')+oval(437,314,46,46,'#F2BB79')+
   path('M0 509L108 389L173 458L288 378L399 434L540 376V591H0Z','#3F5274')+
   building(68,580,5,.73)+building(150,580,8,.53)+building(424,584,6,.73)+building(520,587,4,.65)+
   path('M0 583H540V960H0Z','#546786')+stroke('M0 583H540','#BBC4CD',4)+stroke('M0 648H540','#BBA89C',5,'stroke-dasharray="24 19"')+

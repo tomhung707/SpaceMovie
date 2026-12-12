@@ -103,7 +103,8 @@ def preview(draft,slug,check,channel=None,*,native=False):
         strong={'impact','landing','reveal','zoom'}
         local_windows=sorted({0.0,.2,*[round(max(0.,event['frame']/30-.15),3)
                            for event in markers if event['kind'] in strong]})
-        save(mix_plan,{**read(inputs['sound']),'maskingWindows':local_windows,**settings,'events':scene['cues']})
+        save(mix_plan,{**read(inputs['sound']),'maskingWindows':local_windows,**settings,
+                       'events':scene['cues'],'detectLocalMasking':True})
     lines=[row['text'] for row in read(inputs['research'])['script']]
     (folder/'voice-transcript.txt').write_text('\n\n'.join(lines)+'\n',encoding='utf8')
     shutil.copy2(source/'audio-qa-v2-report.json',folder/'audio-qa-v2-report.json')
