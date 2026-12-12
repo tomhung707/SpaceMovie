@@ -1,0 +1,12 @@
+{
+  "fps": 30,
+  "captionMode": "off",
+  "totalFrames": 90,
+  "shots": [
+    {
+      "id": "p01_material",
+      "globalStartFrame": 0,
+      "globalEndFrame": 90
+    }
+  ]
+}

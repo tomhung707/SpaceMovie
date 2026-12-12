@@ -1,0 +1,643 @@
+{
+  "version": "14c.1",
+  "title": "Vì sao Sao Hỏa có màu đỏ?",
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "layout": "hero",
+      "composition": "mechanismDetail",
+      "objective": "Quả cầu đỏ sẫm lấp đầy góc phải. Góc nhìn từ quỹ đạo tiến xuống một mảng bụi sáng.",
+      "camera": {
+        "mode": "macro",
+        "target": "mars",
+        "offset": [
+          0.5,
+          0.65,
+          5.5
+        ],
+        "center": [
+          312,
+          438
+        ],
+        "from": 1.3,
+        "to": 1
+      },
+      "entities": [
+        {
+          "id": "mars",
+          "asset": "mars-globe",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "radius": 1.62,
+          "motion": [
+            {
+              "type": "rotation",
+              "from": 0,
+              "to": 20
+            }
+          ]
+        }
+      ],
+      "annotations": [],
+      "host": {
+        "motion": "thinking",
+        "target": "mars",
+        "side": "left",
+        "y": 669,
+        "scale": 0.59
+      },
+      "sfx": [
+        {
+          "role": "hook",
+          "at": 0.08
+        }
+      ]
+    },
+    {
+      "id": "s02_surface",
+      "layout": "foreground",
+      "composition": "parallelComparison",
+      "objective": "Lướt sát rìa cao nguyên, cho thấy đá sẫm nhô qua các cồn bụi đỏ.",
+      "camera": {
+        "mode": "path",
+        "offset": [
+          0,
+          0,
+          7
+        ],
+        "center": [
+          270,
+          430
+        ],
+        "keys": [
+          {
+            "t": 0,
+            "position": [
+              -1.4,
+              1.85,
+              4.85
+            ]
+          },
+          {
+            "t": 1,
+            "position": [
+              0.9,
+              1.43,
+              4.32
+            ]
+          }
+        ]
+      },
+      "entities": [
+        {
+          "id": "dunes",
+          "asset": "barchan-dunes",
+          "position": [
+            0.12,
+            -0.45,
+            0.04
+          ],
+          "radius": 2
+        },
+        {
+          "id": "rock",
+          "asset": "basalt-columns",
+          "position": [
+            -0.62,
+            0.04,
+            0.37
+          ],
+          "radius": 0.84
+        },
+        {
+          "id": "ridge",
+          "asset": "rift-escarpment",
+          "position": [
+            0.81,
+            0.14,
+            -1.44
+          ],
+          "radius": 1.24
+        }
+      ],
+      "annotations": [
+        {
+          "type": "mask",
+          "value": "ĐÁ BÊN DƯỚI",
+          "start": 0.12,
+          "end": 0.49,
+          "position": [
+            270,
+            185
+          ],
+          "size": 28
+        },
+        {
+          "type": "mask",
+          "value": "BỤI MỊN BÊN TRÊN",
+          "start": 0.53,
+          "end": 1,
+          "position": [
+            270,
+            185
+          ],
+          "size": 28
+        }
+      ],
+      "sfx": [
+        {
+          "role": "transition",
+          "at": 0.18
+        }
+      ]
+    },
+    {
+      "id": "s03_grain",
+      "layout": "macro",
+      "composition": "mechanismDetail",
+      "objective": "Một hạt minh họa có mảng ôxít sắt đỏ nâu trên nền vật liệu tối.",
+      "camera": {
+        "mode": "orbit",
+        "target": "grain",
+        "offset": null,
+        "center": [
+          270,
+          432
+        ],
+        "distance": 4.35,
+        "latitude": 14,
+        "endLatitude": 23,
+        "longitude": -16,
+        "endLongitude": 24
+      },
+      "entities": [
+        {
+          "id": "grain",
+          "asset": "oxide-coated-grain",
+          "position": [
+            0,
+            0.08,
+            0
+          ],
+          "radius": 1.44,
+          "variant": "section",
+          "motion": [
+            {
+              "type": "rotation",
+              "from": -9,
+              "to": 23
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "type": "mask",
+          "value": "ÔXÍT SẮT",
+          "start": 0.2,
+          "end": 1,
+          "position": [
+            270,
+            185
+          ],
+          "size": 28
+        },
+        {
+          "type": "anchor",
+          "target": "grain",
+          "position": [
+            404,
+            548
+          ],
+          "value": "HẠT BỤI",
+          "start": 0.59,
+          "size": 20
+        }
+      ],
+      "host": {
+        "motion": "explain",
+        "target": "grain",
+        "side": "left",
+        "y": 669,
+        "scale": 0.59
+      },
+      "sfx": [
+        {
+          "role": "reveal",
+          "at": 0.23
+        }
+      ]
+    },
+    {
+      "id": "s04_wind",
+      "layout": "wide",
+      "composition": "causePath",
+      "objective": "Các hạt có mặt vỡ minh họa bay qua sống cồn rồi hạ xuống phía sau.",
+      "camera": {
+        "mode": "path",
+        "offset": [
+          0,
+          0,
+          7
+        ],
+        "center": [
+          270,
+          430
+        ],
+        "keys": [
+          {
+            "t": 0,
+            "position": [
+              -0.77,
+              2.15,
+              5.85
+            ]
+          },
+          {
+            "t": 1,
+            "position": [
+              0.66,
+              1.72,
+              5.9
+            ]
+          }
+        ]
+      },
+      "entities": [
+        {
+          "id": "sand",
+          "asset": "barchan-dunes",
+          "position": [
+            0,
+            -0.53,
+            -0.1
+          ],
+          "radius": 2.15
+        },
+        {
+          "id": "g1",
+          "asset": "abraded-oxide-grain",
+          "position": [
+            -1.6,
+            0,
+            0.4
+          ],
+          "radius": 0.17,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "position",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": [
+                    -1.6,
+                    0,
+                    0.4
+                  ]
+                },
+                {
+                  "t": 0.54,
+                  "value": [
+                    -0.20000000000000018,
+                    0.8,
+                    0.46
+                  ]
+                },
+                {
+                  "t": 1,
+                  "value": [
+                    1.1999999999999997,
+                    -0.12,
+                    0.34
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "g2",
+          "asset": "abraded-oxide-grain",
+          "position": [
+            -1.18,
+            0,
+            0.4
+          ],
+          "radius": 0.14,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "position",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": [
+                    -1.18,
+                    0,
+                    0.4
+                  ]
+                },
+                {
+                  "t": 0.54,
+                  "value": [
+                    0.1200000000000001,
+                    0.8,
+                    0.46
+                  ]
+                },
+                {
+                  "t": 1,
+                  "value": [
+                    1.4200000000000002,
+                    -0.12,
+                    0.34
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "g3",
+          "asset": "abraded-oxide-grain",
+          "position": [
+            -1.98,
+            0,
+            0.4
+          ],
+          "radius": 0.13,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "position",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": [
+                    -1.98,
+                    0,
+                    0.4
+                  ]
+                },
+                {
+                  "t": 0.54,
+                  "value": [
+                    -0.855,
+                    0.8,
+                    0.46
+                  ]
+                },
+                {
+                  "t": 1,
+                  "value": [
+                    0.27,
+                    -0.12,
+                    0.34
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "type": "mask",
+          "value": "GIÓ PHÂN TÁN BỤI",
+          "start": 0.22,
+          "end": 1,
+          "position": [
+            270,
+            185
+          ],
+          "size": 28
+        }
+      ],
+      "sfx": [
+        {
+          "role": "transition",
+          "at": 0.36
+        }
+      ]
+    },
+    {
+      "id": "s05_lab",
+      "layout": "asymmetric",
+      "composition": "parallelComparison",
+      "objective": "Quả cầu Sao Hỏa và mẫu bụi được chiếu sáng cạnh nhau, dùng đường nối để so màu phản xạ.",
+      "camera": {
+        "mode": "dolly",
+        "offset": [
+          0,
+          0.45,
+          6.1
+        ],
+        "center": [
+          270,
+          432
+        ],
+        "from": 1.07,
+        "to": 0.94
+      },
+      "entities": [
+        {
+          "id": "mars",
+          "asset": "mars-globe",
+          "position": [
+            -1.05,
+            0.25,
+            -0.14
+          ],
+          "radius": 0.96,
+          "motion": [
+            {
+              "type": "rotation",
+              "from": 0,
+              "to": 45
+            }
+          ]
+        },
+        {
+          "id": "sample",
+          "asset": "abraded-oxide-grain",
+          "position": [
+            1.16,
+            -0.14,
+            0.18
+          ],
+          "radius": 0.69,
+          "motion": [
+            {
+              "type": "rotation",
+              "from": 0,
+              "to": 45
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "type": "mask",
+          "value": "SO ÁNH SÁNG PHẢN XẠ",
+          "start": 0.2,
+          "end": 0.61,
+          "position": [
+            270,
+            185
+          ],
+          "size": 28
+        },
+        {
+          "type": "mask",
+          "value": "KHOÁNG SẮT NGẬM NƯỚC",
+          "start": 0.66,
+          "end": 1,
+          "position": [
+            270,
+            185
+          ],
+          "size": 28
+        }
+      ],
+      "links": [
+        {
+          "from": "mars",
+          "to": "sample",
+          "color": "gold",
+          "start": 0.24,
+          "pulse": true,
+          "cycles": 1.6
+        }
+      ],
+      "sfx": [
+        {
+          "role": "transformation",
+          "at": 0.65
+        }
+      ]
+    },
+    {
+      "id": "s06_payoff",
+      "layout": "reveal",
+      "composition": "revealPayoff",
+      "objective": "Rút từ hạt bụi tiền cảnh về toàn quả cầu. Màu bề mặt và màu hạt liên hệ với nhau.",
+      "camera": {
+        "mode": "path",
+        "offset": [
+          0,
+          0,
+          7
+        ],
+        "center": [
+          270,
+          430
+        ],
+        "keys": [
+          {
+            "t": 0,
+            "position": [
+              0.17,
+              0.22,
+              4.1
+            ]
+          },
+          {
+            "t": 0.58,
+            "position": [
+              0.3,
+              0.52,
+              5.5
+            ]
+          },
+          {
+            "t": 1,
+            "position": [
+              0.15,
+              0.69,
+              7.75
+            ]
+          }
+        ]
+      },
+      "entities": [
+        {
+          "id": "mars",
+          "asset": "mars-globe",
+          "position": [
+            0.12,
+            0.08,
+            -0.52
+          ],
+          "radius": 1.55,
+          "motion": [
+            {
+              "type": "rotation",
+              "from": 0,
+              "to": 45
+            }
+          ]
+        },
+        {
+          "id": "grain",
+          "asset": "oxide-coated-grain",
+          "position": [
+            -0.55,
+            -0.41,
+            1.45
+          ],
+          "radius": 0.37,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "opacity",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 1
+                },
+                {
+                  "t": 0.55,
+                  "value": 0.96
+                },
+                {
+                  "t": 0.95,
+                  "value": 0
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "type": "mask",
+          "value": "BỤI ĐỎ, DẤU VẾT NƯỚC XƯA",
+          "start": 0.58,
+          "end": 1,
+          "position": [
+            270,
+            185
+          ],
+          "size": 28
+        }
+      ],
+      "host": {
+        "motion": "brand-signature",
+        "target": "mars",
+        "side": "right",
+        "y": 669,
+        "scale": 0.59
+      },
+      "sfx": [
+        {
+          "role": "payoff",
+          "at": 0.58
+        }
+      ]
+    }
+  ]
+}

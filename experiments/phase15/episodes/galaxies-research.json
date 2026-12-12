@@ -1,0 +1,145 @@
+{
+  "verifiedAt": "2026-12-12",
+  "legacyHero": "galaxy",
+  "hook": {
+    "preset": "cosmic-impact",
+    "curiosityGap": "Thiên hà va chạm có thể tạo sao mới dù sao cũ hiếm khi đâm nhau.",
+    "displayLines": [
+      "HAI THIÊN HÀ",
+      "VA CHẠM",
+      "THÌ SAO?"
+    ],
+    "accentLine": 0,
+    "alternateTitles": [
+      "Hai thiên hà va chạm, các ngôi sao sẽ ra sao?",
+      "Vì sao va chạm thiên hà có thể tạo thêm sao?"
+    ],
+    "thumbnailHeadline": "HAI THIÊN HÀ VA CHẠM THÌ SAO?",
+    "subjectTerms": [
+      "thiên hà"
+    ],
+    "visualTransformation": "Hai đĩa chồng lên nhau, các chấm sao đi ngang qua và vùng khí chung sáng lên.",
+    "candidates": [
+      {
+        "id": "c1",
+        "type": "direct-question",
+        "displayLines": [
+          "HAI THIÊN HÀ",
+          "VA CHẠM",
+          "THÌ SAO?"
+        ],
+        "scores": {
+          "clarity": 5,
+          "curiosity": 5,
+          "science": 5,
+          "visual": 5,
+          "payoff": 5
+        }
+      },
+      {
+        "id": "c2",
+        "type": "scientific-mystery",
+        "displayLines": [
+          "SAO CÓ ĐÂM",
+          "VÀO NHAU?"
+        ],
+        "scores": {
+          "clarity": 4,
+          "curiosity": 5,
+          "science": 5,
+          "visual": 4,
+          "payoff": 5
+        }
+      },
+      {
+        "id": "c3",
+        "type": "counterintuitive-fact",
+        "displayLines": [
+          "VA CHẠM",
+          "ĐỂ SINH SAO?"
+        ],
+        "scores": {
+          "clarity": 4,
+          "curiosity": 4,
+          "science": 5,
+          "visual": 5,
+          "payoff": 5
+        }
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "NASA-EVO",
+      "publisher": "NASA Science",
+      "title": "Galaxy Evolution",
+      "url": "https://science.nasa.gov/universe/galaxies/evolution/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Khoảng trống giữa các sao khiến va chạm trực tiếp hiếm. Hai thiên hà có thể hợp nhất nếu không thoát khỏi nhau."
+      ]
+    },
+    {
+      "id": "NASA-ANT",
+      "publisher": "NASA Hubble",
+      "title": "Antennae Galaxies",
+      "url": "https://science.nasa.gov/asset/hubble/antennae-galaxies/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Các dải sao, bụi và khí bị kéo ra. Khí nén làm xuất hiện nhiều sao trẻ trong vùng tương tác."
+      ]
+    }
+  ],
+  "script": [
+    {
+      "text": "Điều gì xảy ra khi hai thiên hà va chạm? Hãy theo dõi hai chấm sáng lúc hai dải xoắn tiến vào nhau.",
+      "claim": "Quỹ đạo sao đổi trong hai thiên hà tương tác.",
+      "question": "Vật nào trong hai đĩa sẽ đâm vào nhau?",
+      "sourceIds": [
+        "NASA-EVO"
+      ]
+    },
+    {
+      "text": "Mỗi chấm là một ngôi sao. Khoảng trống giữa các sao lớn đến mức hai thiên hà có thể xuyên qua nhau mà rất ít sao đâm trúng nhau.",
+      "claim": "Trong thiên hà, va chạm sao với sao hiếm.",
+      "question": "Vì sao sao ít đâm trúng nhau?",
+      "sourceIds": [
+        "NASA-EVO"
+      ]
+    },
+    {
+      "text": "Lực hấp dẫn vẫn kéo lệch đường đi của chúng. Ở mép đĩa, cả một dải sao có thể bị kéo dài ra như chiếc đuôi.",
+      "claim": "Tương tác thủy triều kéo vật chất ra thành các đuôi dài.",
+      "question": "Đuôi của hai thiên hà đến từ đâu?",
+      "sourceIds": [
+        "NASA-ANT"
+      ]
+    },
+    {
+      "text": "Các đám khí lại khác. Chúng trải rộng, gặp nhau và bị nén. Ở những chỗ đủ đặc, chính lực hấp dẫn kéo khí tụ thêm.",
+      "claim": "Va chạm có thể nén đám khí và khơi mào sự hình thành sao.",
+      "question": "Điều gì xảy ra trong các đám khí?",
+      "sourceIds": [
+        "NASA-ANT",
+        "NASA-EVO"
+      ]
+    },
+    {
+      "text": "Nhìn vùng sáng mới giữa hai dải xoắn. Trong cặp thiên hà Râu Ăng-ten mà kính Hubble quan sát, nhiều cụm sao trẻ đã ra đời như thế.",
+      "claim": "Các vùng sao mới của Antennae liên quan tới những đám khí bị nén.",
+      "question": "Vùng sáng mới cho biết điều gì?",
+      "sourceIds": [
+        "NASA-ANT"
+      ]
+    },
+    {
+      "text": "Nếu lực hấp dẫn giữ được cả cặp, qua nhiều lần lướt sát chúng có thể nhập làm một. Những ngôi sao cũ đổi đường đi, còn những ngôi sao mới bắt đầu tỏa sáng.",
+      "claim": "Hai thiên hà có thể hợp nhất và quá trình tương tác có thể tạo sao mới.",
+      "question": "Kết cục có thể là gì?",
+      "sourceIds": [
+        "NASA-EVO",
+        "NASA-ANT"
+      ]
+    }
+  ]
+}

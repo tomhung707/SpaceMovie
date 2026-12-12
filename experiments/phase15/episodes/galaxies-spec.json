@@ -1,0 +1,669 @@
+{
+  "version": "14c.1",
+  "title": "Điều gì xảy ra khi hai thiên hà va chạm?",
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "layout": "wide",
+      "composition": "parallelComparison",
+      "objective": "Hai đĩa sao xoắn nghiêng tiến sát với hai tâm sáng vẫn phân biệt được.",
+      "camera": {
+        "mode": "path",
+        "offset": [
+          0,
+          0,
+          7
+        ],
+        "center": [
+          270,
+          430
+        ],
+        "keys": [
+          {
+            "t": 0,
+            "position": [
+              0.3,
+              3.6,
+              7.8
+            ]
+          },
+          {
+            "t": 1,
+            "position": [
+              0.6,
+              3.2,
+              6.9
+            ]
+          }
+        ]
+      },
+      "entities": [
+        {
+          "id": "a",
+          "asset": "spiral-galaxy",
+          "position": [
+            -1.55,
+            0.19,
+            0.25
+          ],
+          "radius": 1.27,
+          "motion": [
+            {
+              "type": "tracking",
+              "delta": [
+                0.8,
+                0.15,
+                0
+              ],
+              "easing": "smooth"
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "asset": "barred-galaxy",
+          "position": [
+            1.52,
+            -0.38,
+            -0.43
+          ],
+          "radius": 1.12,
+          "motion": [
+            {
+              "type": "tracking",
+              "delta": [
+                -0.86,
+                0.28,
+                0
+              ],
+              "easing": "smooth"
+            }
+          ]
+        }
+      ],
+      "annotations": [],
+      "host": {
+        "motion": "surprise",
+        "target": "a",
+        "side": "left",
+        "y": 669,
+        "scale": 0.59
+      },
+      "sfx": [
+        {
+          "role": "hook",
+          "at": 0.12
+        }
+      ]
+    },
+    {
+      "id": "s02_spacing",
+      "layout": "wide",
+      "composition": "parallelComparison",
+      "objective": "Hai nhóm sao lướt qua nhau trên hai làn lệch nhau. Giữa chúng còn một khoảng rộng.",
+      "camera": {
+        "mode": "tracking",
+        "offset": [
+          -0.15,
+          0.32,
+          5.4
+        ],
+        "center": [
+          270,
+          432
+        ]
+      },
+      "entities": [
+        {
+          "id": "l1",
+          "asset": "sun",
+          "position": [
+            -2.1,
+            0.48,
+            0.05
+          ],
+          "radius": 0.21,
+          "motion": [
+            {
+              "type": "tracking",
+              "delta": [
+                4,
+                0,
+                0
+              ],
+              "easing": "smooth"
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "asset": "sun",
+          "position": [
+            -2.2,
+            0.96,
+            -1.3
+          ],
+          "radius": 0.14,
+          "motion": [
+            {
+              "type": "tracking",
+              "delta": [
+                3.3,
+                0.05,
+                0
+              ],
+              "easing": "smooth"
+            }
+          ]
+        },
+        {
+          "id": "r1",
+          "asset": "white-dwarf",
+          "position": [
+            2.1,
+            -0.42,
+            0
+          ],
+          "radius": 0.44,
+          "motion": [
+            {
+              "type": "tracking",
+              "delta": [
+                -4,
+                0,
+                0
+              ],
+              "easing": "smooth"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "asset": "white-dwarf",
+          "position": [
+            2.5,
+            -0.91,
+            -0.7
+          ],
+          "radius": 0.31,
+          "motion": [
+            {
+              "type": "tracking",
+              "delta": [
+                -3.6,
+                0.13,
+                0
+              ],
+              "easing": "smooth"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "type": "mask",
+          "value": "QUA NHAU",
+          "start": 0.2,
+          "end": 0.58,
+          "position": [
+            270,
+            185
+          ],
+          "size": 28
+        },
+        {
+          "type": "mask",
+          "value": "KHOẢNG TRỐNG GIỮA CÁC SAO",
+          "start": 0.63,
+          "end": 1,
+          "position": [
+            270,
+            185
+          ],
+          "size": 28
+        }
+      ],
+      "sfx": [
+        {
+          "role": "transition",
+          "at": 0.17
+        }
+      ]
+    },
+    {
+      "id": "s03_tide",
+      "layout": "anchored",
+      "composition": "causePath",
+      "objective": "Đuôi sao mảnh kéo dài khỏi rìa một đĩa trong khi bạn đồng hành dịch qua phía đối diện.",
+      "camera": {
+        "mode": "orbit",
+        "target": "a",
+        "offset": null,
+        "center": [
+          270,
+          432
+        ],
+        "distance": 5.8,
+        "latitude": 28,
+        "endLatitude": 37,
+        "longitude": -13,
+        "endLongitude": 15
+      },
+      "entities": [
+        {
+          "id": "a",
+          "asset": "spiral-galaxy",
+          "position": [
+            -0.38,
+            -0.12,
+            0
+          ],
+          "radius": 1.17,
+          "motion": [
+            {
+              "type": "rotation",
+              "from": 0,
+              "to": 32
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "asset": "barred-galaxy",
+          "position": [
+            1.94,
+            0.51,
+            -0.65
+          ],
+          "radius": 0.67,
+          "motion": [
+            {
+              "type": "rotation",
+              "from": 0,
+              "to": -32
+            }
+          ]
+        },
+        {
+          "id": "tail",
+          "asset": "tidal-tail",
+          "position": [
+            -1.18,
+            0.11,
+            0.18
+          ],
+          "radius": 1.2,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "scale",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 0.32
+                },
+                {
+                  "t": 0.62,
+                  "value": 1.07
+                },
+                {
+                  "t": 1,
+                  "value": 1.2
+                }
+              ]
+            },
+            {
+              "type": "rotation",
+              "from": -12,
+              "to": 8
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "type": "mask",
+          "value": "ĐUÔI THỦY TRIỀU",
+          "start": 0.26,
+          "end": 1,
+          "position": [
+            270,
+            185
+          ],
+          "size": 28
+        }
+      ],
+      "host": {
+        "motion": "point-right",
+        "target": "tail",
+        "side": "right",
+        "y": 669,
+        "scale": 0.59
+      },
+      "sfx": [
+        {
+          "role": "reveal",
+          "at": 0.28
+        }
+      ]
+    },
+    {
+      "id": "s04_compress",
+      "layout": "macro",
+      "composition": "mechanismDetail",
+      "objective": "Hai vùng khí đi vào nhau, co đặc rồi nhường tâm khung cho cụm khí sáng.",
+      "camera": {
+        "mode": "path",
+        "offset": [
+          0,
+          0,
+          7
+        ],
+        "center": [
+          270,
+          430
+        ],
+        "keys": [
+          {
+            "t": 0,
+            "position": [
+              0.3,
+              0.42,
+              6.5
+            ]
+          },
+          {
+            "t": 0.7,
+            "position": [
+              0.27,
+              0.37,
+              4.7
+            ]
+          },
+          {
+            "t": 1,
+            "position": [
+              0.29,
+              0.39,
+              4.5
+            ]
+          }
+        ]
+      },
+      "entities": [
+        {
+          "id": "gasA",
+          "asset": "molecular-filament",
+          "position": [
+            -0.94,
+            0.2,
+            0
+          ],
+          "radius": 1.22,
+          "motion": [
+            {
+              "type": "tracking",
+              "delta": [
+                0.65,
+                -0.13,
+                0
+              ],
+              "easing": "smooth"
+            }
+          ]
+        },
+        {
+          "id": "gasB",
+          "asset": "molecular-filament",
+          "position": [
+            1.03,
+            -0.21,
+            -0.24
+          ],
+          "radius": 1.11,
+          "motion": [
+            {
+              "type": "tracking",
+              "delta": [
+                -0.68,
+                0.22,
+                0
+              ],
+              "easing": "smooth"
+            }
+          ]
+        },
+        {
+          "id": "knot",
+          "asset": "stellar-nursery-knot",
+          "position": [
+            0.07,
+            0,
+            0.15
+          ],
+          "radius": 0.94,
+          "motion": [
+            {
+              "type": "reveal",
+              "start": 0.45,
+              "end": 0.8
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "type": "mask",
+          "value": "KHÍ BỊ NÉN",
+          "start": 0.15,
+          "end": 0.62,
+          "position": [
+            270,
+            185
+          ],
+          "size": 28
+        },
+        {
+          "type": "mask",
+          "value": "KHÍ ĐẶC TỤ LẠI",
+          "start": 0.66,
+          "end": 1,
+          "position": [
+            270,
+            185
+          ],
+          "size": 28
+        }
+      ],
+      "sfx": [
+        {
+          "role": "transformation",
+          "at": 0.51
+        }
+      ]
+    },
+    {
+      "id": "s05_birth",
+      "layout": "reveal",
+      "composition": "mechanismDetail",
+      "objective": "Tiến vào vùng khí rồi nhiều điểm sao trẻ xuất hiện thành nhóm.",
+      "camera": {
+        "mode": "macro",
+        "target": "knot",
+        "offset": [
+          0.3,
+          0.57,
+          5.6
+        ],
+        "center": [
+          270,
+          432
+        ],
+        "from": 1.24,
+        "to": 0.82
+      },
+      "entities": [
+        {
+          "id": "knot",
+          "asset": "stellar-nursery-knot",
+          "position": [
+            0,
+            0.03,
+            0
+          ],
+          "radius": 1.38,
+          "motion": [
+            {
+              "type": "rotation",
+              "from": 0,
+              "to": 45
+            }
+          ]
+        },
+        {
+          "id": "young",
+          "asset": "open-star-cluster",
+          "position": [
+            0.15,
+            0.04,
+            0.45
+          ],
+          "radius": 0.94,
+          "motion": [
+            {
+              "type": "reveal",
+              "start": 0.19,
+              "end": 0.68
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "type": "mask",
+          "value": "CỤM SAO TRẺ",
+          "start": 0.38,
+          "end": 1,
+          "position": [
+            270,
+            185
+          ],
+          "size": 28
+        }
+      ],
+      "sfx": [
+        {
+          "role": "reveal",
+          "at": 0.37
+        }
+      ]
+    },
+    {
+      "id": "s06_payoff",
+      "layout": "asymmetric",
+      "composition": "revealPayoff",
+      "objective": "Hai tâm tiến gần nhau trong quầng sao chung rồi khối sáng rộng sáng dần.",
+      "camera": {
+        "mode": "dolly",
+        "offset": [
+          0.35,
+          1.56,
+          6.8
+        ],
+        "center": [
+          270,
+          432
+        ],
+        "from": 1.13,
+        "to": 1.33
+      },
+      "entities": [
+        {
+          "id": "a",
+          "asset": "spiral-galaxy",
+          "position": [
+            -0.88,
+            0.09,
+            0.15
+          ],
+          "radius": 0.99,
+          "motion": [
+            {
+              "type": "tracking",
+              "delta": [
+                0.78,
+                -0.06,
+                -0.15
+              ],
+              "easing": "smooth"
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "asset": "barred-galaxy",
+          "position": [
+            0.89,
+            -0.11,
+            0
+          ],
+          "radius": 0.9,
+          "motion": [
+            {
+              "type": "tracking",
+              "delta": [
+                -0.78,
+                0.11,
+                0
+              ],
+              "easing": "smooth"
+            }
+          ]
+        },
+        {
+          "id": "merged",
+          "asset": "elliptical-galaxy",
+          "position": [
+            0,
+            0,
+            0.2
+          ],
+          "radius": 1.43,
+          "motion": [
+            {
+              "type": "reveal",
+              "start": 0.47,
+              "end": 0.96
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "type": "mask",
+          "value": "CÓ THỂ HỢP NHẤT",
+          "start": 0.49,
+          "end": 1,
+          "position": [
+            270,
+            185
+          ],
+          "size": 28
+        }
+      ],
+      "host": {
+        "motion": "brand-signature",
+        "target": "merged",
+        "side": "left",
+        "y": 669,
+        "scale": 0.59
+      },
+      "sfx": [
+        {
+          "role": "payoff",
+          "at": 0.57
+        }
+      ]
+    }
+  ]
+}

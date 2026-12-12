@@ -1,0 +1,145 @@
+{
+  "verifiedAt": "2026-12-12",
+  "legacyHero": "particle-field",
+  "hook": {
+    "preset": "scientific-mystery",
+    "curiosityGap": "Một hạt bụi có thể giải thích sắc đỏ của cả Sao Hỏa.",
+    "displayLines": [
+      "VÌ SAO",
+      "SAO HỎA",
+      "CÓ MÀU ĐỎ?"
+    ],
+    "accentLine": 1,
+    "alternateTitles": [
+      "Lớp bụi nào làm Sao Hỏa có màu đỏ?",
+      "Dấu vết nước xưa nằm trong màu đỏ của Sao Hỏa?"
+    ],
+    "thumbnailHeadline": "VÌ SAO SAO HỎA CÓ MÀU ĐỎ?",
+    "subjectTerms": [
+      "sao hỏa"
+    ],
+    "visualTransformation": "Tiến từ quả cầu xuống hạt bụi, rồi trở lại nhìn lớp bụi phủ mặt đất.",
+    "candidates": [
+      {
+        "id": "c1",
+        "type": "direct-question",
+        "displayLines": [
+          "VÌ SAO",
+          "SAO HỎA",
+          "CÓ MÀU ĐỎ?"
+        ],
+        "scores": {
+          "clarity": 5,
+          "curiosity": 5,
+          "science": 5,
+          "visual": 5,
+          "payoff": 5
+        }
+      },
+      {
+        "id": "c2",
+        "type": "scientific-mystery",
+        "displayLines": [
+          "DƯỚI BỤI ĐỎ",
+          "LÀ GÌ?"
+        ],
+        "scores": {
+          "clarity": 4,
+          "curiosity": 5,
+          "science": 5,
+          "visual": 4,
+          "payoff": 5
+        }
+      },
+      {
+        "id": "c3",
+        "type": "counterintuitive-fact",
+        "displayLines": [
+          "SAO HỎA ĐỎ",
+          "TỪNG CÓ NƯỚC?"
+        ],
+        "scores": {
+          "clarity": 4,
+          "curiosity": 4,
+          "science": 5,
+          "visual": 5,
+          "payoff": 5
+        }
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "ESA-DUST",
+      "publisher": "ESA",
+      "title": "How Mars turned red",
+      "url": "https://www.esa.int/media/how-mars-turned-red",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Bụi từ đá chứa sắt bị ôxy hóa được gió phân tán trên bề mặt."
+      ]
+    },
+    {
+      "id": "ESA-LAB",
+      "publisher": "ESA Mars Express",
+      "title": "Have we been wrong about why Mars is red?",
+      "url": "https://blogs.esa.int/to-mars-and-back/2025/02/25/have-we-been-wrong-about-why-mars-is-red/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Phép so sánh phổ năm 2025 phù hợp nhất với mẫu ferrihydrite trộn bazan trong các mẫu đã thử. Đây là bằng chứng cho giả thuyết nguồn gốc ẩm lạnh."
+      ]
+    }
+  ],
+  "script": [
+    {
+      "text": "Vì sao Sao Hỏa có màu đỏ? Hãy tiến từ quả cầu màu gạch xuống một hạt bụi nhỏ đến mức mắt thường khó nhìn thấy.",
+      "claim": "Màu đỏ của Sao Hỏa đến từ bụi có chứa sản phẩm ôxy hóa sắt.",
+      "question": "Khi tiến gần, màu đỏ nằm ở đâu?",
+      "sourceIds": [
+        "ESA-DUST"
+      ]
+    },
+    {
+      "text": "Sao Hỏa có đá núi lửa sẫm màu. Thứ phủ lên nhiều bề mặt là bụi mịn chứa những khoáng vật giàu sắt đã bị ôxy hóa.",
+      "claim": "Đá tối và bụi chứa ôxít sắt có thể cùng tồn tại.",
+      "question": "Toàn bộ lớp đá có đỏ như nhau không?",
+      "sourceIds": [
+        "ESA-LAB",
+        "ESA-DUST"
+      ]
+    },
+    {
+      "text": "Hãy nghĩ đến chiếc đinh để lâu bị gỉ. Khi sắt phản ứng với môi trường xung quanh, nó có thể tạo ra khoáng vật màu đỏ nâu.",
+      "claim": "Màu đỏ nâu liên quan đến sự ôxy hóa sắt.",
+      "question": "Khoáng vật màu đỏ nâu hình thành như thế nào?",
+      "sourceIds": [
+        "ESA-LAB"
+      ]
+    },
+    {
+      "text": "Đá bị bào mòn thành những hạt nhỏ. Gió nhấc bụi lên, cuốn qua những cồn cát rồi rải xuống nơi khác, như một lớp phấn mỏng.",
+      "claim": "Gió phân tán bụi hình thành do phong hóa và bào mòn.",
+      "question": "Bụi đỏ lan rộng bằng cách nào?",
+      "sourceIds": [
+        "ESA-DUST"
+      ]
+    },
+    {
+      "text": "Một nhóm nghiên cứu đã so ánh sáng từ Sao Hỏa với các mẫu bụi trong phòng thí nghiệm. Mẫu khớp nhất chứa một khoáng sắt thường hình thành trong nước lạnh.",
+      "claim": "Mẫu ferrihydrite và bazan phù hợp nhất với phổ quan sát trong nghiên cứu năm 2025.",
+      "question": "Nhóm nghiên cứu tìm thấy manh mối gì?",
+      "sourceIds": [
+        "ESA-LAB"
+      ]
+    },
+    {
+      "text": "Vậy màu đỏ ta thấy từ xa đến từ lớp bụi giàu sắt. Và một hạt bụi hôm nay có thể còn giữ dấu vết của một Sao Hỏa ẩm ướt ngày xưa.",
+      "claim": "Bụi sắt là nguồn gốc màu đỏ và có thể lưu dấu giai đoạn ẩm trong quá khứ.",
+      "question": "Màu đỏ kể gì về lịch sử Sao Hỏa?",
+      "sourceIds": [
+        "ESA-DUST",
+        "ESA-LAB"
+      ]
+    }
+  ]
+}

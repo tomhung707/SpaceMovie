@@ -1,0 +1,143 @@
+{
+  "verifiedAt": "2026-12-12",
+  "legacyHero": "earth",
+  "hook": {
+    "preset": "catastrophe",
+    "curiosityGap": "Tia cực tím từ Mặt Trời có thể tăng trên bề mặt Trái Đất sau một vụ nổ của sao khác.",
+    "displayLines": [
+      "SAO PHÁT NỔ",
+      "GẦN TRÁI ĐẤT",
+      "THÌ SAO?"
+    ],
+    "accentLine": 1,
+    "alternateTitles": [
+      "Siêu tân tinh gần có thể làm gì với khí quyển Trái Đất?",
+      "Nếu một ngôi sao gần nổ, Trái Đất có bị ảnh hưởng?"
+    ],
+    "thumbnailHeadline": "SAO PHÁT NỔ GẦN TRÁI ĐẤT THÌ SAO?",
+    "subjectTerms": [
+      "trái đất"
+    ],
+    "visualTransformation": "Sóng phát xạ vượt khoảng cách đến khí quyển rồi chuyển sang mũi tên từ Mặt Trời tới bề mặt.",
+    "candidates": [
+      {
+        "id": "c1",
+        "type": "direct-question",
+        "displayLines": [
+          "SAO PHÁT NỔ",
+          "GẦN TRÁI ĐẤT",
+          "THÌ SAO?"
+        ],
+        "scores": {
+          "clarity": 5,
+          "curiosity": 5,
+          "science": 5,
+          "visual": 5,
+          "payoff": 5
+        }
+      },
+      {
+        "id": "c2",
+        "type": "scientific-mystery",
+        "displayLines": [
+          "LỚP ÔZÔN",
+          "GẶP CHUYỆN GÌ?"
+        ],
+        "scores": {
+          "clarity": 4,
+          "curiosity": 5,
+          "science": 5,
+          "visual": 4,
+          "payoff": 5
+        }
+      },
+      {
+        "id": "c3",
+        "type": "counterintuitive-fact",
+        "displayLines": [
+          "NGÔI SAO NỔ",
+          "TIA NÀO TỚI ĐẤT?"
+        ],
+        "scores": {
+          "clarity": 4,
+          "curiosity": 4,
+          "science": 5,
+          "visual": 5,
+          "payoff": 5
+        }
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "NASA-XRAY",
+      "publisher": "NASA Chandra",
+      "title": "New Stellar Danger to Planets Identified by NASA’s Chandra",
+      "url": "https://www.nasa.gov/image-article/new-stellar-danger-to-planets-identified-by-nasas-chandra/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Bức xạ từ siêu tân tinh đủ gần có thể làm suy giảm ôzôn và tăng mức tia cực tím từ sao chủ. Một số vụ nổ tương tác khí dày tạo tia X kéo dài sau đó. Không có tiền thân đã biết ở cự ly nguy hiểm được bàn trong nghiên cứu này."
+      ]
+    },
+    {
+      "id": "NASA-STARS",
+      "publisher": "NASA Science",
+      "title": "Stars",
+      "url": "https://science.nasa.gov/universe/stars/",
+      "httpStatus": 200,
+      "factsSupported": [
+        "Một sao khối lượng lớn có thể sụp lõi rồi nổ dưới dạng siêu tân tinh."
+      ]
+    }
+  ],
+  "script": [
+    {
+      "text": "Điều gì xảy ra nếu một ngôi sao phát nổ gần Trái Đất? Sau đốm sáng rực ấy, điều đáng chú ý lại nằm trong bầu khí quyển của chúng ta.",
+      "claim": "Bức xạ từ một vụ nổ đủ gần có thể ảnh hưởng tới khí quyển của một hành tinh kiểu Trái Đất.",
+      "question": "Ta cần nhìn vào đâu để hiểu tác động?",
+      "sourceIds": [
+        "NASA-XRAY"
+      ]
+    },
+    {
+      "text": "Hãy lấy một ngôi sao nặng hơn Mặt Trời nhiều lần. Cuối đời nó, lõi sao có thể sụp xuống, còn những lớp ngoài bị hất tung ra không gian.",
+      "claim": "Một số sao khối lượng lớn kết thúc bằng siêu tân tinh sụp lõi.",
+      "question": "Một vụ nổ kiểu này bắt đầu ra sao?",
+      "sourceIds": [
+        "NASA-STARS"
+      ]
+    },
+    {
+      "text": "Ánh sáng từ vụ nổ tỏa ra mọi phía. Cùng một lượng năng lượng phải trải trên diện tích ngày càng lớn, nên hành tinh càng xa thì nhận càng ít.",
+      "claim": "Với phát xạ đẳng hướng và không hấp thụ, năng lượng trên đơn vị diện tích giảm theo bình phương khoảng cách.",
+      "question": "Vì sao khoảng cách quan trọng?",
+      "sourceIds": [
+        "NASA-XRAY"
+      ]
+    },
+    {
+      "text": "Ở đủ gần, tia năng lượng cao có thể làm thay đổi hóa học khí quyển. Một phần lớp ôzôn, vốn hấp thụ tia cực tím, có thể bị mất.",
+      "claim": "Bức xạ có thể làm suy giảm một phần ôzôn.",
+      "question": "Bức xạ tác động lên lá chắn nào?",
+      "sourceIds": [
+        "NASA-XRAY"
+      ]
+    },
+    {
+      "text": "Lúc đó, nhiều tia cực tím từ chính Mặt Trời có thể tới mặt đất hơn. Với một số vụ nổ, tia X còn kéo dài khi vật chất văng ra đâm vào khí xung quanh.",
+      "claim": "Hậu quả gián tiếp gồm UV từ sao chủ tăng và ở một số vụ nổ có thêm pha tia X kéo dài.",
+      "question": "Tia cực tím tăng lên đến từ đâu?",
+      "sourceIds": [
+        "NASA-XRAY"
+      ]
+    },
+    {
+      "text": "Vậy chữ gần mới quyết định câu chuyện. Một siêu tân tinh xa có thể cho ta một cảnh tượng rực rỡ. Một vụ đủ gần lại có thể làm yếu lá chắn trên đầu ta.",
+      "claim": "Mức ảnh hưởng phụ thuộc khoảng cách và loại vụ nổ.",
+      "question": "Điều gì quyết định tác động của siêu tân tinh?",
+      "sourceIds": [
+        "NASA-XRAY"
+      ]
+    }
+  ]
+}
