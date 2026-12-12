@@ -1,0 +1,189 @@
+{
+  "topic": "Nếu bạn có thể chạy nhanh bằng tốc độ âm thanh thì sao?",
+  "audience": "Người Việt Nam tò mò về khoa học và giả định",
+  "misconception": "Chạm Mach 1 là lập tức có một tiếng nổ giống mọi vật chạy nhanh.",
+  "takeaway": "Sóng dồn phía trước ở Mach 1 trong mô hình, vượt ngưỡng tạo mặt bao phía sau và tác động còn tùy hình dạng.",
+  "legacyHero": "earth",
+  "mood": "tension and danger",
+  "verifiedAt": "2026-12-13",
+  "hook": [
+    "CHẠY NHANH BẰNG",
+    "TỐC ĐỘ ÂM THANH?"
+  ],
+  "terms": [
+    "âm thanh"
+  ],
+  "altTitles": [
+    "Khi bạn chạy nhanh bằng âm thanh, sóng đi đâu?",
+    "Chạy bằng tốc độ âm thanh và điều xảy ra ở Mach một"
+  ],
+  "durationExceptionReason": "Kịch bản khép kín bằng mô hình và đáp án trong sáu cảnh, không kéo khoảng chờ.",
+  "sources": [
+    {
+      "id": "mach",
+      "publisher": "NASA Glenn",
+      "title": "Mach Number",
+      "url": "https://www.grc.nasa.gov/www/k-12/airplane/mach.html",
+      "httpStatus": 200,
+      "facts": [
+        "Mach là tỷ số vận tốc vật so với vận tốc âm thanh địa phương; vận tốc âm phụ thuộc nhiệt độ."
+      ]
+    },
+    {
+      "id": "waves",
+      "publisher": "NASA Glenn",
+      "title": "Sound Waves Interactive",
+      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/sound-waves/",
+      "httpStatus": 200,
+      "facts": [
+        "Sóng chồng sát nguồn tại Mach 1 trong mô hình; trên Mach 1 có mặt bao hình nón phía sau nguồn."
+      ]
+    },
+    {
+      "id": "trans",
+      "publisher": "NASA Glenn",
+      "title": "Transonic",
+      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/transonic/",
+      "httpStatus": 200,
+      "facts": [
+        "Vùng gần Mach 1 có dòng nén được, có thể có sốc cục bộ và thay đổi lực cản."
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "film",
+      "structure": "scientific-experiment",
+      "angle": "Theo TomHưng trên một đường chạy duy nhất qua ba chế độ sóng, rồi đổi sang góc người nghe.",
+      "demonstration": "Theo TomHưng trên một đường chạy duy nhất qua ba chế độ sóng, rồi đổi sang góc người nghe.",
+      "discovery": "Sóng dồn phía trước ở Mach 1 trong mô hình, vượt ngưỡng tạo mặt bao phía sau và tác động còn tùy hình dạng.",
+      "emotion": "Tò mò và nhận ra cơ chế",
+      "ending": "Trở lại hình ảnh đầu với lời giải",
+      "rationale": "Mỗi cảnh thêm một bằng chứng quan sát được.",
+      "scores": {
+        "curiosity": 5,
+        "clarity": 5,
+        "accuracy": 5,
+        "visual": 5,
+        "difference": 5,
+        "reuse": 5
+      }
+    },
+    {
+      "id": "model",
+      "structure": "visual-comparison",
+      "angle": "Cô lập biến bằng hai phép so sánh trực tiếp.",
+      "demonstration": "Cô lập biến bằng hai phép so sánh trực tiếp.",
+      "discovery": "Sóng dồn phía trước ở Mach 1 trong mô hình, vượt ngưỡng tạo mặt bao phía sau và tác động còn tùy hình dạng.",
+      "emotion": "Tò mò và nhận ra cơ chế",
+      "ending": "Trở lại hình ảnh đầu với lời giải",
+      "rationale": "Mỗi cảnh thêm một bằng chứng quan sát được.",
+      "scores": {
+        "curiosity": 4,
+        "clarity": 4,
+        "accuracy": 5,
+        "visual": 4,
+        "difference": 4,
+        "reuse": 4
+      }
+    },
+    {
+      "id": "discover",
+      "structure": "mystery-discovery",
+      "angle": "Theo chi tiết bất thường rồi hé lộ cơ chế.",
+      "demonstration": "Theo chi tiết bất thường rồi hé lộ cơ chế.",
+      "discovery": "Sóng dồn phía trước ở Mach 1 trong mô hình, vượt ngưỡng tạo mặt bao phía sau và tác động còn tùy hình dạng.",
+      "emotion": "Tò mò và nhận ra cơ chế",
+      "ending": "Trở lại hình ảnh đầu với lời giải",
+      "rationale": "Mỗi cảnh thêm một bằng chứng quan sát được.",
+      "scores": {
+        "curiosity": 4,
+        "clarity": 4,
+        "accuracy": 5,
+        "visual": 4,
+        "difference": 4,
+        "reuse": 4
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "hook",
+      "speech": "Nếu bạn có thể chạy nhanh bằng tốc độ âm thanh thì sao? Trong không khí khoảng hai mươi độ, đó là hơn một nghìn hai trăm cây số mỗi giờ. Hãy nhìn thứ chạy cùng bạn: những gợn áp suất.",
+      "claim": "Âm thanh trong không khí ~343 m/s tại 20 °C, khoảng 1.235 km/h.",
+      "question": "Cần biết gì ngoài tốc độ người chạy để xác định Mach?",
+      "sources": [
+        "mach"
+      ],
+      "nativeActing": true,
+      "objective": "TomHưng bật khỏi vạch, parallax đường chạy và vệt áp suất bắt đầu xuất hiện.",
+      "limits": "Không khí đứng yên, xấp xỉ 20 °C, c≈343 m/s từ công thức khí lý tưởng. Minh họa các mặt sóng lý tưởng, không tính ồn/áp lực cụ thể hoặc hướng dẫn thử nghiệm.",
+      "kind": "hypothesis"
+    },
+    {
+      "id": "slow",
+      "speech": "Khi chạy chậm hơn âm thanh, mỗi gợn lan ra mọi phía. Gợn trước mặt vẫn chạy thoát bạn, nên người phía trước có thể nghe âm thanh đến trước khi bạn tới.",
+      "claim": "Mô hình nguồn chuyển động dưới âm; sóng truyền với c trong môi trường đứng yên.",
+      "question": "Ở dưới Mach một, gợn có thoát lên trước không?",
+      "sources": [
+        "waves"
+      ],
+      "nativeActing": true,
+      "objective": "Camera bên chạy cùng TomHưng; vòng tròn phát từ các vị trí đã qua.",
+      "limits": "Không khí đứng yên, xấp xỉ 20 °C, c≈343 m/s từ công thức khí lý tưởng. Minh họa các mặt sóng lý tưởng, không tính ồn/áp lực cụ thể hoặc hướng dẫn thử nghiệm.",
+      "kind": "hypothesis"
+    },
+    {
+      "id": "exact",
+      "speech": "Đến đúng tốc độ âm thanh, trong mô hình đơn giản, bạn bắt kịp mép trước của những gợn do mình tạo. Các gợn chen sát nhau ngay phía trước. Đó là Mach một.",
+      "claim": "Các wavefront lý tưởng tiếp xúc mép phía trước khi v=c; dòng thực có thể có sốc cục bộ.",
+      "question": "Vì sao các vòng sóng chồng sát ở Mach một?",
+      "sources": [
+        "waves"
+      ],
+      "nativeActing": true,
+      "objective": "Cùng góc bám người, vòng cung nối tiếp hội tụ tại đầu hướng chạy.",
+      "limits": "Không khí đứng yên, xấp xỉ 20 °C, c≈343 m/s từ công thức khí lý tưởng. Minh họa các mặt sóng lý tưởng, không tính ồn/áp lực cụ thể hoặc hướng dẫn thử nghiệm.",
+      "kind": "hypothesis"
+    },
+    {
+      "id": "over",
+      "speech": "Nếu còn nhanh hơn nữa, bạn vượt qua các gợn. Chúng tạo một mặt bao hình nón phía sau. Người đứng bên đường có thể nghe tiếng nổ khi sóng xung kích quét qua, dù bạn đã chạy vượt họ.",
+      "claim": "M>1, nón Mach lý tưởng; sonic boom nghe khi shock tới, không phải đúng một lúc vượt ngưỡng.",
+      "question": "Người quan sát nghe khi nào?",
+      "sources": [
+        "waves"
+      ],
+      "nativeActing": false,
+      "objective": "Đổi sang góc trên và người đứng sau nón cắt tới, flash mốc thời gian nhận.",
+      "limits": "Không khí đứng yên, xấp xỉ 20 °C, c≈343 m/s từ công thức khí lý tưởng. Minh họa các mặt sóng lý tưởng, không tính ồn/áp lực cụ thể hoặc hướng dẫn thử nghiệm.",
+      "kind": "hypothesis"
+    },
+    {
+      "id": "air",
+      "speech": "Ngay quanh Mach một, không khí bị nén rõ hơn, lực cản thay đổi và có thể xuất hiện sóng xung kích cục bộ. Độ mạnh còn phụ thuộc hình dạng và cách bạn di chuyển.",
+      "claim": "Định tính vùng transonic; chưa xác định biên độ hay hư hại của nguồn người.",
+      "question": "Vì sao không thể suy độ lớn tiếng nổ chỉ từ Mach?",
+      "sources": [
+        "trans"
+      ],
+      "nativeActing": false,
+      "objective": "Macro nhìn dải khí hội tụ trước thân, phía sau tách dòng.",
+      "limits": "Không khí đứng yên, xấp xỉ 20 °C, c≈343 m/s từ công thức khí lý tưởng. Minh họa các mặt sóng lý tưởng, không tính ồn/áp lực cụ thể hoặc hướng dẫn thử nghiệm.",
+      "kind": "hypothesis"
+    },
+    {
+      "id": "payoff",
+      "speech": "Vậy đạt tốc độ âm thanh và vượt nó là hai chuyện khác nhau. Một bên bắt kịp gợn sóng của mình. Bên kia để lại mặt sóng quét qua người nghe phía sau.",
+      "claim": "Tổng kết chính xác sự khác nhau của hình học sóng tại và trên Mach 1.",
+      "question": "Chế độ nào cho mặt bao hình nón?",
+      "sources": [
+        "waves"
+      ],
+      "nativeActing": true,
+      "objective": "TomHưng dừng, kẻ vạch tách mốc Mach 1 và hai đường quỹ tích.",
+      "limits": "Không khí đứng yên, xấp xỉ 20 °C, c≈343 m/s từ công thức khí lý tưởng. Minh họa các mặt sóng lý tưởng, không tính ồn/áp lực cụ thể hoặc hướng dẫn thử nghiệm.",
+      "kind": "hypothesis"
+    }
+  ]
+}

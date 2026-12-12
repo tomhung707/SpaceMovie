@@ -2,6 +2,22 @@
   "schemaVersion": 1,
   "entries": [
     {
+      "id": "teaching-earth",
+      "module": "lib/world.mjs",
+      "export": "planet",
+      "category": "objects",
+      "tags": ["earth", "ocean", "rotation", "planetary-scale"],
+      "license": "ORIGINAL-INTERNAL"
+    },
+    {
+      "id": "contact-pulse",
+      "module": "lib/world.mjs",
+      "export": "contactPulse",
+      "category": "visual effects",
+      "tags": ["landing", "contact", "impact", "ripple"],
+      "license": "ORIGINAL-INTERNAL"
+    },
+    {
       "id": "tomhung",
       "module": "lib/tomhung.mjs",
       "export": "tomhung",

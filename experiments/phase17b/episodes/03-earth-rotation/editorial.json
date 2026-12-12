@@ -1,0 +1,179 @@
+{
+  "topic": "Tại sao chúng ta không cảm thấy Trái Đất đang quay?",
+  "audience": "Người Việt Nam tò mò về khoa học và giả định",
+  "misconception": "Cứ có vận tốc lớn thì con người phải cảm thấy chuyển động.",
+  "takeaway": "Chúng ta cùng quay với mặt đất, gia tốc hướng tâm do quay nhỏ so với trọng lực.",
+  "legacyHero": "earth",
+  "mood": "scientific discovery",
+  "verifiedAt": "2026-12-13",
+  "hook": [
+    "TRÁI ĐẤT QUAY",
+    "SAO TA KHÔNG THẤY?"
+  ],
+  "terms": [
+    "quay"
+  ],
+  "altTitles": [
+    "Vì sao Trái Đất quay mà ta không thấy chóng mặt?",
+    "Trái Đất quay rất nhanh, sao ta vẫn thấy yên?"
+  ],
+  "durationExceptionReason": "Kịch bản khép kín bằng mô hình và đáp án trong sáu cảnh, không kéo khoảng chờ.",
+  "sources": [
+    {
+      "id": "rot",
+      "publisher": "NASA GSFC",
+      "title": "The Rotating Earth",
+      "url": "https://pwg.gsfc.nasa.gov/stargaze/Srotfram1.htm",
+      "httpStatus": 200,
+      "facts": [
+        "Xích đạo quay khoảng 465 m/s, gia tốc hướng tâm khoảng 0,034 m/s²."
+      ]
+    },
+    {
+      "id": "inertia",
+      "publisher": "OpenStax",
+      "title": "Newton’s First Law",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/5-2-newtons-first-law",
+      "httpStatus": 200,
+      "facts": [
+        "Chuyển động tịnh tiến thẳng đều không tạo lực quán tính gia tốc; quay vẫn có gia tốc vì đổi hướng."
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "film",
+      "structure": "common-misconception",
+      "angle": "Ghế xe, mặt đường và hành tinh là ba góc của một phép đo gia tốc.",
+      "demonstration": "Ghế xe, mặt đường và hành tinh là ba góc của một phép đo gia tốc.",
+      "discovery": "Chúng ta cùng quay với mặt đất, gia tốc hướng tâm do quay nhỏ so với trọng lực.",
+      "emotion": "Tò mò và nhận ra cơ chế",
+      "ending": "Trở lại hình ảnh đầu với lời giải",
+      "rationale": "Mỗi cảnh thêm một bằng chứng quan sát được.",
+      "scores": {
+        "curiosity": 5,
+        "clarity": 5,
+        "accuracy": 5,
+        "visual": 5,
+        "difference": 5,
+        "reuse": 5
+      }
+    },
+    {
+      "id": "model",
+      "structure": "visual-comparison",
+      "angle": "Cô lập biến bằng hai phép so sánh trực tiếp.",
+      "demonstration": "Cô lập biến bằng hai phép so sánh trực tiếp.",
+      "discovery": "Chúng ta cùng quay với mặt đất, gia tốc hướng tâm do quay nhỏ so với trọng lực.",
+      "emotion": "Tò mò và nhận ra cơ chế",
+      "ending": "Trở lại hình ảnh đầu với lời giải",
+      "rationale": "Mỗi cảnh thêm một bằng chứng quan sát được.",
+      "scores": {
+        "curiosity": 4,
+        "clarity": 4,
+        "accuracy": 5,
+        "visual": 4,
+        "difference": 4,
+        "reuse": 4
+      }
+    },
+    {
+      "id": "discover",
+      "structure": "mystery-discovery",
+      "angle": "Theo chi tiết bất thường rồi hé lộ cơ chế.",
+      "demonstration": "Theo chi tiết bất thường rồi hé lộ cơ chế.",
+      "discovery": "Chúng ta cùng quay với mặt đất, gia tốc hướng tâm do quay nhỏ so với trọng lực.",
+      "emotion": "Tò mò và nhận ra cơ chế",
+      "ending": "Trở lại hình ảnh đầu với lời giải",
+      "rationale": "Mỗi cảnh thêm một bằng chứng quan sát được.",
+      "scores": {
+        "curiosity": 4,
+        "clarity": 4,
+        "accuracy": 5,
+        "visual": 4,
+        "difference": 4,
+        "reuse": 4
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "hook",
+      "speech": "Tại sao chúng ta không cảm thấy Trái Đất đang quay? Ở xích đạo, mặt đất chạy về phía đông gần một nghìn bảy trăm cây số mỗi giờ. Thế mà ly nước vẫn yên.",
+      "claim": "Tốc độ xích đạo khoảng 1.674 km/h; mặt đất, ly và người cùng chuyển động.",
+      "question": "Vì sao ly nước không bị bỏ lại?",
+      "sources": [
+        "rot"
+      ],
+      "nativeActing": true,
+      "objective": "Đường phố và ly nước đứng trên bệ, camera nhìn ngang qua bóng TomHưng.",
+      "limits": "So sánh xe đi thẳng đều trong thời gian ngắn. Trái Đất quay thật và có gia tốc hướng tâm ω²R cos(vĩ độ); ở xích đạo ~0,034 m/s².",
+      "kind": "fact"
+    },
+    {
+      "id": "ride",
+      "speech": "Trong một chiếc xe chạy thẳng và đều, nhắm mắt lại, bạn khó biết xe đang chạy nhanh bao nhiêu. Khi xe phanh, cơ thể mới chúi về trước.",
+      "claim": "So sánh trong hệ tịnh tiến. Phanh tạo gia tốc và khiến cơ thể chuyển động tương đối với xe.",
+      "question": "Khi nào bạn thấy người chúi về trước?",
+      "sources": [
+        "inertia"
+      ],
+      "nativeActing": false,
+      "objective": "Match cut mặt nước trong cabin; cảnh phanh làm ly nghiêng và người chúi.",
+      "limits": "So sánh xe đi thẳng đều trong thời gian ngắn. Trái Đất quay thật và có gia tốc hướng tâm ω²R cos(vĩ độ); ở xích đạo ~0,034 m/s².",
+      "kind": "fact"
+    },
+    {
+      "id": "ground",
+      "speech": "Trên Trái Đất, bạn, nhà cửa và phần lớn không khí quanh bạn đã cùng quay từ trước. Mặt đường không hề lao qua chân bạn với tốc độ ở xích đạo.",
+      "claim": "Tốc độ so với tâm quay khác với tốc độ so với mặt đất; gió địa phương vẫn có thể xuất hiện.",
+      "question": "Vì sao mặt đường không trượt dưới chân?",
+      "sources": [
+        "rot"
+      ],
+      "nativeActing": true,
+      "objective": "TomHưng đứng trên một phố, camera lùi qua mây, phố vẫn gắn cùng điểm địa cầu.",
+      "limits": "So sánh xe đi thẳng đều trong thời gian ngắn. Trái Đất quay thật và có gia tốc hướng tâm ω²R cos(vĩ độ); ở xích đạo ~0,034 m/s².",
+      "kind": "fact"
+    },
+    {
+      "id": "curve",
+      "speech": "Có một khác biệt với chiếc xe đi thẳng. Quay nghĩa là hướng chuyển động luôn đổi. Ở xích đạo, gia tốc hướng vào trục quay chỉ khoảng ba phần nghìn trọng lực.",
+      "claim": "ω²R≈0,0339 m/s²; khoảng 0,35% của 9,81 m/s², hướng vào trục; ở xích đạo trùng hướng vào tâm.",
+      "question": "Quay có gia tốc dù tốc độ không đổi không?",
+      "sources": [
+        "rot"
+      ],
+      "nativeActing": false,
+      "objective": "Nhìn dọc trục, một chấm có hai vectơ tiếp tuyến và hướng tâm.",
+      "limits": "So sánh xe đi thẳng đều trong thời gian ngắn. Trái Đất quay thật và có gia tốc hướng tâm ω²R cos(vĩ độ); ở xích đạo ~0,034 m/s².",
+      "kind": "fact"
+    },
+    {
+      "id": "measure",
+      "speech": "Hiệu ứng ấy có thật: nếu chỉ tính phần quay, bạn cân nhẹ hơn một chút ở xích đạo. Dụng cụ như con lắc còn có thể cho thấy mặt đất xoay bên dưới.",
+      "claim": "Quay làm giảm gia tốc hiệu dụng ở xích đạo; độ dẹt/g thay đổi riêng. Mặt phẳng dao động Foucault là ví dụ, hiệu ứng lệ thuộc vĩ độ.",
+      "question": "Dấu hiệu đo được nào cho thấy có quay?",
+      "sources": [
+        "rot"
+      ],
+      "nativeActing": false,
+      "objective": "Mô hình mặt cân và con lắc, tránh minh họa tốc độ Foucault chung mọi vĩ độ.",
+      "limits": "So sánh xe đi thẳng đều trong thời gian ngắn. Trái Đất quay thật và có gia tốc hướng tâm ω²R cos(vĩ độ); ở xích đạo ~0,034 m/s².",
+      "kind": "fact"
+    },
+    {
+      "id": "payoff",
+      "speech": "Điều bạn cảm thấy rõ là sự thay đổi chuyển động, chẳng hạn lúc xe phanh. Còn dưới chân mình, Trái Đất vẫn quay đều, và phần gia tốc do quay quá nhỏ bên cạnh trọng lực.",
+      "claim": "Gia tốc quay nhỏ so với g trong điều kiện bình thường; không khẳng định không thể cảm nhận mọi chuyển động quay.",
+      "question": "Vì sao chuyển động nhanh vẫn có thể khó cảm thấy?",
+      "sources": [
+        "rot"
+      ],
+      "nativeActing": true,
+      "objective": "Từ không gian hạ xuống ly nước và bóng phố, trả lời hook.",
+      "limits": "So sánh xe đi thẳng đều trong thời gian ngắn. Trái Đất quay thật và có gia tốc hướng tâm ω²R cos(vĩ độ); ở xích đạo ~0,034 m/s².",
+      "kind": "fact"
+    }
+  ]
+}

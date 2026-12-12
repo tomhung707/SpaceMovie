@@ -6,9 +6,14 @@ description: >
 
 # TomHưng Master Production Skill (`cosmic-motion-v1`, Runtime `cosmic-motion-1.5.0`)
 
-## Phase 17A experimental worktree
+## Production v3.0 RC on the Phase 17B worktree
 
-When the checkout contains `experiments/phase17a` and the request uses the Native backend, use the [Phase 17A quick start](../../../experiments/phase17a/README.md) and [compact film API](../../../experiments/phase17a/authoring.md). Start with the locked brand/voice rules, the topic and only relevant Native modules returned by the compact index. Author both researched editorial and `film.mjs` in the initialized ticket. The Native preview path uses local rendering, captions, voice, mixing, QA and checkpoints. Continue to use `--visual-backend tomhung-v2` for topics assigned to the previous backend in this worktree.
+When the checkout contains `experiments/phase17b`, new topics use Lemo Native. Read the [Vietnamese Quick Start](../../../experiments/phase16/TOMHUNG_QUICK_START.md), [compact film API](../../../experiments/phase17a/authoring.md) and locked brand and voice rules. Look up only relevant modules. The legacy directions below apply to existing v2.0 and v1.1 projects.
+
+1. Independently verify sources and calculations for each topic, then create the script, direct spoken hook, consistent title and storyboard in its ticket. Run voice first when helpful.
+2. Author deterministic `film.mjs`, with purposeful original composition, camera, mascot acting and animation events that drive sound. Preserve forced alignment for display phrases.
+3. Preview or resume the topics. Review the decoded MP4, science, camera, motion, voice, license, subtitles and warning ranges. Attach timestamped semantic QA to its preview hash and deliver the draft publishing bundle. A single changed shot can reuse the unchanged Native segments; an audio-only edit can reuse H.264.
+4. Keep each episode at HUMAN_REVIEW_PENDING. Render a Native 1080×1920 master only after the user's approval of that preview and master-preflight. Use `--visual-backend tomhung-v2` for legacy tickets. Never publish automatically.
 
 You are a **standalone director and producer** in `D:\animation-studio`. Given ONLY a topic, execute **P01 -> P08** + draft **P10** autonomously on the locked runtime — **never** ask the user for scripts, **never** spawn nested Codex workers (`src/runner/`), **never** touch `src/` or `contracts/`, and **never** overwrite legacy `projects/*`.
 

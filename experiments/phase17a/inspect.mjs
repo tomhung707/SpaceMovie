@@ -8,7 +8,7 @@ const {openDemo,closeServer}=await import(pathToFileURL(path.join(lemo,'core/ren
 const timing=JSON.parse(await fs.readFile(path.join(scene,'timing.json'),'utf8'));
 const {browser,page}=await openDemo(scene,{w:540,h:960,gl:false});
 try{
-  const result=await page.evaluate(({fps,totalFrames,shots})=>{
+  const result=await page.evaluate(async ({fps,totalFrames,shots})=>{
     const root=document.querySelector('#picture');
     const bounds=node=>{
       const r=node.getBoundingClientRect();
@@ -16,11 +16,15 @@ try{
     };
     const overlap=(a,b)=>Math.max(0,Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x))
       *Math.max(0,Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y));
-    const traces=[], issues=[], hostActions={}, labelsByShot={};
+    const traces=[], issues=[], hostActions={}, labelsByShot={}, shotHashes={};
     for(const shot of shots){
-      const acts=new Set(), seenLabels=new Set();
+      const acts=new Set(), seenLabels=new Set(), frames=[];
       for(let f=shot.globalStartFrame;f<shot.globalEndFrame;f++){
         window.render(f/fps);
+        const markup=root.innerHTML;
+        if (/(?:transform|d|x|y|width|height)="[^"]*\b(?:NaN|Infinity|undefined)\b/.test(markup))
+          issues.push({frame:f,reason:'nonfinite-geometry'});
+        frames.push(markup);
         const cap=root.querySelector('[data-caption]');
         const hosts=[...root.querySelectorAll('[data-tomhung]')];
         hosts.forEach(h=>acts.add(h.dataset.tomhung));
@@ -40,6 +44,8 @@ try{
         if(JSON.stringify(lines)!==JSON.stringify(wanted?.lines??null))issues.push({frame:f,reason:'caption-mismatch'});
         if(cap){
           const capBox=bounds(cap);
+          if(hosts.some(host=>overlap(capBox,bounds(host))>100))
+            issues.push({frame:f,reason:'caption-character-overlap'});
           if([...cap.querySelectorAll('text')].some(node=>{
             const b=bounds(node);return b.x<capBox.x+6||b.x+b.w>capBox.x+capBox.w-6;
           })) issues.push({frame:f,reason:'caption-glyph-overflow'});
@@ -51,12 +57,15 @@ try{
       }
       hostActions[shot.id]=[...acts];
       labelsByShot[shot.id]=[...seenLabels];
+      const bytes=new TextEncoder().encode(frames.join('\u0000'));
+      shotHashes[shot.id]=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),
+        n=>n.toString(16).padStart(2,'0')).join('');
     }
     window.render(0);
     const first=root.innerHTML;
     window.render((totalFrames-1)/fps);
     window.render(0);
-    return {traces, issues,hostActions,labelsByShot,deterministicSeek:first===root.innerHTML,equalDuration:Math.round(window.DUR*fps)===totalFrames,
+    return {traces, issues,hostActions,labelsByShot,shotHashes,deterministicSeek:first===root.innerHTML,equalDuration:Math.round(window.DUR*fps)===totalFrames,
             events:window.EV,assets:window.TOMHUNG_ASSETS};
   },timing);
   assert.equal(result.traces.length,timing.totalFrames);

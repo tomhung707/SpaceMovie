@@ -27,6 +27,14 @@ def creative_runtime_sha():
         digest.update((p.name+':'+sha(p)+'\n').encode())
     return digest.hexdigest()
 
+
+def prepare_voice(draft,slug):
+    locked.HERE=draft
+    locked.BACKEND='cosmic-tomhung-'
+    locked.CACHE=CACHE
+    locked.resource_links()
+    locked.run(slug)
+
 def preview(draft,slug,check,channel=None,*,native=False):
     project_id='cosmic-tomhung-'+slug
     project=ROOT/'projects'/project_id
@@ -50,6 +58,10 @@ def preview(draft,slug,check,channel=None,*,native=False):
         [HERE/'display-captions.mjs',HERE/'originate.py',HERE/'sound/direct.py',HERE/'sound/score.py',HERE/'sound/voice.py',
          HERE/'compile-topic.mjs',HERE.parent/'phase14c/voice-bridge.py',ROOT/'assets/audio.registry.json',ROOT/'package-lock.json']}
     if (draft/'recipes').is_dir():hashes['factoryRecipes']={p.name:sha(p) for p in sorted((draft/'recipes').glob('*.json'))}
+    override=draft/'sound-override.json'
+    if native and override.is_file():hashes['soundOverride']=sha(override)
+    caption_edits=draft/'display-caption-edits.json'
+    if native and caption_edits.is_file():hashes['displayCaptionEdits']=sha(caption_edits)
     if phase.exists():
         old=read(phase)
         if old.get('stage')=='RENDERED' and old['inputHashes']==hashes and not check:
@@ -74,19 +86,24 @@ def preview(draft,slug,check,channel=None,*,native=False):
     save(phase,receipt)
     if check:return folder
 
-    locked.HERE=draft
-    locked.BACKEND='cosmic-tomhung-'
-    locked.CACHE=CACHE
-    locked.resource_links()
-    locked.run(slug)
+    prepare_voice(draft,slug)
     for f in ['script.md','source-ledger.json','claim-ledger.json','hook-plan.json','comprehension-questions.json']:
         shutil.copy2(project/f,folder/f)
-    bounded(slug+'-captions',55,'node',HERE/'display-captions.mjs',source/'timeline.json',folder/'resolved-spec.json',folder)
+    caption_args=[source/'timeline.json',folder/'resolved-spec.json',folder]
+    if native and caption_edits.is_file():caption_args.append(caption_edits)
+    bounded(slug+'-captions',55,'node',HERE/'display-captions.mjs',*caption_args)
     mix_plan=inputs['sound']
     if native:
         scene=film.prepare(read(folder/'aligned-timeline.json'),folder)
         mix_plan=folder/'native-sound-plan.json'
-        save(mix_plan,{**read(inputs['sound']),'events':scene['cues']})
+        settings=read(override) if override.is_file() else {}
+        if set(settings)-{'mood','score','arc','muteScoreShots','muteAmbienceShots','maskingWindows'}:
+            raise ValueError('Unsupported Native sound override field')
+        markers=read(folder/'native-events.json')['events']
+        strong={'impact','landing','reveal','zoom'}
+        local_windows=sorted({0.0,.2,*[round(max(0.,event['frame']/30-.15),3)
+                           for event in markers if event['kind'] in strong]})
+        save(mix_plan,{**read(inputs['sound']),'maskingWindows':local_windows,**settings,'events':scene['cues']})
     lines=[row['text'] for row in read(inputs['research'])['script']]
     (folder/'voice-transcript.txt').write_text('\n\n'.join(lines)+'\n',encoding='utf8')
     shutil.copy2(source/'audio-qa-v2-report.json',folder/'audio-qa-v2-report.json')

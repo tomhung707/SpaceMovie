@@ -1,49 +1,39 @@
-# TomHưng Production v2.0
+# Quick Start TomHưng Production v3.0 RC
 
-Trong Codex, nhập một chủ đề hoặc cả danh sách. Agent tự tìm nguồn, chọn Hook, viết lời đọc và storyboard, tạo bản xem trước rồi đối chiếu hình với từng ý trong lời thoại.
+Mở checkout nhánh `experiment/phase17b-production-v3` trong Codex Extension. Bản này dùng Lemo Native ghim và giọng Xuân Vĩnh. Production v2.0 tiếp tục có trên main.
+
+## Gõ một yêu cầu trong Codex
 
 ```text
-$tomhung-production Làm Short về Vì sao bầu trời ban ngày có màu xanh?
-$tomhung-production Sản xuất lần lượt 3 Shorts về [chủ đề 1], [chủ đề 2], [chủ đề 3]
+$tomhung-production Làm Short về:
+Nếu Trái Đất có hai Mặt Trời thì sao?
 ```
 
-Mỗi tập có thư mục `out/deliveries/cosmic-tomhung-topic-<id>/`, kèm `preview.mp4`, Review ZIP Lite và Full Archive cục bộ. Kiểm tra SHA-256 trong `delivery-manifest.json` và cảnh báo trong `qa-report.json`. Một batch có thêm Review ZIP Lite tổng hợp trong `out/deliveries/batches/`. Duyệt và xuất master theo từng tập.
-
-## Lệnh dành cho agent và người vận hành
-
-Agent chạy từ thư mục gốc của studio trên `main`. Môi trường máy cần Node 22, `npm.cmd ci`, Chrome, FFmpeg/FFprobe và VieNeu-TTS Xuân Vĩnh đã khóa. Python điều phối cần `psutil`, `numpy`, `opencv-python` và `Pillow`. Tài nguyên giọng nói và căn lời nằm trong `.venv-audio` và `.cache` của studio. Một checkout riêng có thể đặt `TOMHUNG_RESOURCE_ROOT` trỏ tới thư mục studio chứa bộ tài nguyên địa phương. `PHASE14C_CHROME` cho phép dùng đường dẫn Chrome đã cài nếu nằm ngoài vị trí mặc định.
-
-```powershell
-npm.cmd run tomhung -- init "Chủ đề A?" "Chủ đề B?" "Chủ đề C?"
-npm.cmd run tomhung -- plan "Chủ đề A?" "Chủ đề B?" "Chủ đề C?"
-npm.cmd run tomhung -- preview "Chủ đề A?" "Chủ đề B?" "Chủ đề C?"
-npm.cmd run tomhung -- status "Chủ đề A?"
-npm.cmd run tomhung -- resume "Chủ đề A?" "Chủ đề B?" "Chủ đề C?"
+```text
+$tomhung-production Sản xuất lần lượt 3 Shorts:
+1. Chủ đề A
+2. Chủ đề B
+3. Chủ đề C
 ```
 
-Sau `init`, agent đọc nguồn và tự ghi `editorial.json` vào thư mục ticket được in ra. Tệp gồm `audience`, `misconception`, `takeaway`, `legacyHero`, `mood`, `hook`, `terms`, `altTitles`, `verifiedAt`, `sources`, `routes` và `beats`. Mỗi nguồn cần `id`, `title`, `publisher`, `url`, `facts` và `httpStatus` được quan sát. Mỗi route cần `id`, `structure`, `angle`, `demonstration`, `discovery`, `emotion`, `ending`, `rationale` và `scores`. Mỗi beat cần `id`, `speech`, `claim`, `question`, `objective`, `sources` và danh sách `objects` có dạng `[id, asset, [x,y,z], radius, settings]`. Dùng `story.mjs` và các catalog trong skill để chọn cấu trúc, camera, hành động và vật chứng. Chỉ thêm tệp `recipes/<asset-id>.json` vào ticket khi `plan` báo thiếu một năng lực cần thiết của asset.
+Agent tự nghiên cứu, xác minh nguồn, viết hook, script và storyboard, rồi dựng phim Native, phối âm và chạy QA. Mỗi tập có preview, gói review và bản nháp phát hành. Bạn chỉ cần duyệt preview.
 
-Khi hết quota trong lúc viết, tiếp tục từ ticket và tài liệu đã lưu ở `.cache/tomhung-production/topics/<id>/`. Khi phối hoặc render bị gián đoạn, dùng `resume` với các tiêu đề cũ theo đúng thứ tự. Work item đã hoàn tất và khớp hash dùng lại preview. Lời đọc và căn lời được lưu theo nội dung và phiên bản giọng. Dùng `status` để xem mục nào đã đến `PREVIEW_RENDERED`.
+## Tiếp tục hoặc sửa
 
-Mục tiêu 40–60 giây. Với tập dưới 40 giây đã đủ nội dung, agent ghi lý do cụ thể ở `durationExceptionReason` và QA ghi `FORMAT_EXCEPTION`. Ba lớp chữ được giao riêng. `voice-transcript.txt` chứa lời đọc nguyên văn. `subtitles.srt` là bản đầy đủ cho accessibility. `display-captions.srt` mô tả cụm chữ trên hình trong MP4. Đọc cảnh báo còn lại trong `subtitle-qa.json` và `audio-qa-v2-report.json`.
+Gõ «Tiếp tục các video đang làm» trong cùng workspace. Agent dùng lại các checkpoint hợp lệ kể cả sau khi khởi động lại máy. Khi đổi một cảnh hoặc hook, nêu tên video và phần cần sửa. Lời chưa đổi dùng lại TTS và alignment. Cảnh có chuỗi SVG giống hệt dùng lại bản render. Khi đổi nhạc hoặc gain, bộ phối có thể giữ nguyên H.264.
 
 ## Duyệt master
 
-Agent so sánh MP4 với nguồn và lời thoại, nhập một nhận xét cho từng cảnh, rồi lưu bằng chứng theo đúng SHA-256. Mỗi dòng `reviewedShots` có `shot`, `observation` và `result` (`PASS`, `PASS_WITH_WARNINGS` hoặc `FAIL`).
+Nói rõ bạn duyệt tập nào và preview nào. Agent kiểm SHA-256, lưu duyệt riêng cho một tập, chạy master preflight và mới dựng thật 1080×1920, 30 fps. Một phiên bản preview mới cần duyệt lại. Tệp master và bản nháp ở workspace; `autoPublishAllowed: false`.
 
-```powershell
-npm.cmd run tomhung -- semantic-review "Chủ đề A?" --evidence "duong-dan-semantic-review.json"
-npm.cmd run tomhung -- approve "Chủ đề A?" --sha256 "SHA-256-PREVIEW-ĐÃ-DUYỆT" --by "Tên người duyệt"
-npm.cmd run tomhung -- master-preflight "Chủ đề A?"
-npm.cmd run tomhung -- master "Chủ đề A?"
-```
+## Lệnh nội bộ dành cho agent
 
-Chỉ chạy `approve` sau khi người dùng đã duyệt đúng preview đó. Preflight kiểm tra lại checkpoint, QA hình, audio, Music License Gate và chính tệp phê duyệt. Master xuất 1080×1920 từ các cảnh đã duyệt vào thư mục của tập. `autoPublishAllowed` là `false`.
+- `npm.cmd run tomhung -- init "Chủ đề?"` mở ticket.
+- `npm.cmd run tomhung -- voice "Chủ đề?"` chuẩn bị giọng và mốc căn lời trước phần hình khi cần.
+- `npm.cmd run tomhung -- preview "Chủ đề?"` hoặc `resume` nhận một hoặc nhiều chủ đề. Sau khi xem video giải mã, dùng semantic-review với SHA của preview.
+- `npm.cmd run tomhung -- master-preflight "Chủ đề?"` và `master` dùng sau khi người dùng đã duyệt đúng SHA.
+- Dự án v2.0 dùng `--visual-backend tomhung-v2` ở mọi lệnh. Khi dùng Native, lỗi được báo theo tập.
 
-## Rollback về v1.1
+Setup Native và voice theo [cài đặt đã ghim](../phase17a/README.md). Dùng [film API](../phase17a/authoring.md) và compact lookup theo chủ đề. Ticket có thể thêm `sound-override.json` cho mood, score đã xác minh, arc, vùng mute hoặc masking windows rồi resume. Phụ đề hiển thị có thể dùng `display-caption-edits.json` để chỉnh câu trong mốc căn lời đã quan sát.
 
-Tạo một worktree riêng từ tag `tomhung-production-v1.1` để vận hành tạm bằng lệnh `npm.cmd run produce`. Tag chỉ mốc `ad33c74`, cũng là checkpoint `rollback/tomhung-production-v1.1-before-v2.0`. Dữ liệu sản xuất v2.0 vẫn nằm trong workspace hiện tại.
-
-```powershell
-git worktree add --detach out/tomhung-v11-rollback tomhung-production-v1.1
-```
+Ticket batch nghiệm thu ở `D:/animation-studio/.cache/phase17b-runtime`. Khi tiếp tục đúng batch này, agent dùng thư mục đó làm `TOMHUNG_TOPIC_CACHE`, gọi từ worktree Phase 17B và đặt `TOMHUNG_RESOURCE_ROOT` là workspace gốc. Dự án mới dùng profile cục bộ của checkout. Giữ nguyên đường dẫn cache giữa các lượt resume.

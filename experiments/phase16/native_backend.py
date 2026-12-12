@@ -3,10 +3,11 @@ from pathlib import Path
 import hashlib
 import json
 import os
+import re
 import shutil
 import time
 
-from paths import HERE, STUDIO, read, save, sha, run, route_lock
+from paths import HERE, STUDIO, measured, read, save, sha, run, route_lock
 
 NATIVE = HERE.parent / 'phase17a'
 LOCK = read(NATIVE / 'lemo-lock.json')
@@ -116,7 +117,8 @@ class NativeFilm:
             inspection=scene/'inspection.json'
             if not inspection.exists() or not (scene/'traces'/f"{timing['totalFrames']-1:05d}.json").is_file():
                 started=time.perf_counter()
-                run('node',NATIVE/'inspect.mjs',self.lemo,scene,seconds=150)
+                if measured('native-inspect-'+key,150,['node',str(NATIVE/'inspect.mjs'),str(self.lemo),str(scene)]):
+                    raise RuntimeError('Lemo Native inspection failed. See native-inspect-'+key+'.log')
                 save(scene/'inspection-time.json',{'wallSeconds':round(time.perf_counter()-started,3)})
             proof=read(inspection)
             index={p['id']:p for p in read(NATIVE/'asset-index.json')['entries']}
@@ -134,28 +136,72 @@ class NativeFilm:
                     shutil.copy2(path,local)
         return {'key':key,'path':scene,'timeline':timing,'cues':cues}
 
-    def render(self, scene, audio, output, *, workers=4):
-        picture=scene['path']/'picture.mp4'
+    def render(self, scene, audio, output, *, workers=4, resolution=(540,960)):
+        if resolution not in ((540,960),(1080,1920)):
+            raise ValueError('Native production supports portrait preview or Full HD only')
+        size=f'{resolution[0]}x{resolution[1]}'
+        picture=scene['path']/f'picture-{size}.mp4'
         elapsed=0
+        shot_results=[]
         with route_lock('lemo-'+scene['key']):
-            receipt=scene['path']/'picture.json'
+            receipt=picture.with_suffix('.json')
             cached=picture.is_file() and receipt.is_file() and read(receipt)['sha256']==sha(picture)
             if not cached:
                 started=time.perf_counter()
-                run('node',self.lemo/'core/render/video.mjs',scene['path'],'--fps','30','--workers',workers,
-                    '--size','540x960','--out',picture,seconds=420)
+                pending=picture.with_suffix('.pending.mp4')
+                shot_results=self.render_shots(scene,size,pending,workers)
+                pending.replace(picture)
                 elapsed=round(time.perf_counter()-started,3)
-                save(receipt,{'sha256':sha(picture),'wallSeconds':elapsed})
+                save(receipt,{'sha256':sha(picture),'wallSeconds':elapsed,'shots':shot_results})
             mux=time.perf_counter()
             mux_native(picture,audio,output)
             mux_seconds=round(time.perf_counter()-mux,3)
         save(output.with_name(output.stem+'-render.json'),{
             'sha256':sha(output),'bytes':output.stat().st_size,'visualBackend':'lemo-native','revision':LOCK['revision'],
             'totalFrames':scene['timeline']['totalFrames'],'nativeSceneKey':scene['key'],'samePictureSha256':sha(picture),
-            'audioSha256':sha(audio),'workers':workers,'pictureCacheHit':cached,'renderWallSeconds':elapsed,
+            'audioSha256':sha(audio),'resolution':list(resolution),'workers':workers,'pictureCacheHit':cached,'renderWallSeconds':elapsed,
+            'shotCache':shot_results or read(receipt)['shots'],
             'inspectionColdWallSeconds':read(scene['path']/'inspection-time.json')['wallSeconds'],
             'muxWallSeconds':mux_seconds,'scenes':[{'id':s['id'],'signature':scene['key']} for s in scene['timeline']['shots']]})
         return picture
+
+    def render_shots(self,scene,size,output,workers):
+        proof=read(scene['path']/'inspection.json')['shotHashes']
+        index=[]
+        lines=['ffconcat version 1.0']
+        for shot in scene['timeline']['shots']:
+            id_=shot['id']
+            if not re.fullmatch(r'[A-Za-z0-9_-]+',id_):raise ValueError('Invalid Native shot ID')
+            frames=shot['globalEndFrame']-shot['globalStartFrame']
+            settings=[self.runtime,size,workers,sha(NATIVE/'index.html'),sha(NATIVE/'stage.mjs'),proof[id_],frames]
+            key=hashlib.sha256(json.dumps(settings,sort_keys=True).encode()).hexdigest()
+            directory=self.storage/'shots'/key
+            segment=directory/'shot.mp4'
+            receipt=directory/'shot.json'
+            name='native-shot-'+key
+            with route_lock(name):
+                hit=receipt.is_file() and segment.is_file() and read(receipt)['sha256']==sha(segment)
+                attempts=0
+                if not hit:
+                    directory.mkdir(parents=True,exist_ok=True)
+                    staged=directory/'shot.pending.mp4'
+                    for attempts in (1,2):
+                        command=['node',self.lemo/'core/render/video.mjs',scene['path'],'--q','shot='+id_,
+                                 '--fps','30','--workers',workers,'--size',size,'--out',staged]
+                        with route_lock('native-render-device'):
+                            status=measured(name+f'-{attempts}',240,list(map(str,command)))
+                        if not status:break
+                    else:
+                        raise RuntimeError('Lemo Native shot render failed. See '+name+'-2.log')
+                    staged.replace(segment)
+                    save(receipt,{'sha256':sha(segment),'frames':frames})
+            # All paths below point into this adapter's content-addressed store.
+            lines.extend(['file ../shots/'+key+'/shot.mp4',f'duration {frames/30:.9f}'])
+            index.append({'shot':id_,'sha256':read(receipt)['sha256'],'cacheHit':hit,'attempts':attempts})
+        listing=scene['path']/(output.stem+'.ffconcat')
+        listing.write_text('\n'.join(lines)+'\n',encoding='utf8')
+        run('ffmpeg','-v','error','-nostdin','-y','-f','concat','-safe','0','-i',listing,'-c','copy',output,seconds=120)
+        return index
 
 
 def mux_native(picture,audio,output):
