@@ -94,6 +94,6 @@ def duration_policy(seconds, defaults, reason=''):
     target=defaults['targetDurationSec']
     if target['defaultMin']<=seconds<=target['defaultMax']:
         return {'seconds':seconds,'status':'WITHIN_TARGET'}
-    if target['min']<=seconds<target['defaultMin'] and reason.strip():
+    if 0<seconds<target['defaultMin'] and reason.strip():
         return {'seconds':seconds,'status':'FORMAT_EXCEPTION','reason':reason.strip()}
     return {'seconds':seconds,'status':'EDIT_REQUIRED','reason':'Short episodes require a concrete editorial reason. Long episodes need a shorter edit.'}

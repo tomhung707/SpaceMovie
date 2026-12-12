@@ -72,6 +72,7 @@ class ReleaseGateTest(unittest.TestCase):
         self.assertEqual(duration_policy(44,defaults)['status'],'WITHIN_TARGET')
         self.assertEqual(duration_policy(31,defaults)['status'],'EDIT_REQUIRED')
         self.assertEqual(duration_policy(31,defaults,'Demonstration complete')['status'],'FORMAT_EXCEPTION')
+        self.assertEqual(duration_policy(18,defaults,'Demonstration complete')['status'],'FORMAT_EXCEPTION')
         self.assertEqual(duration_policy(65,defaults,'Demonstration complete')['status'],'EDIT_REQUIRED')
 
     def test_archive_failure_preserves_existing_verified_bundle(self):
