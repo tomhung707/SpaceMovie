@@ -20,7 +20,12 @@ globals.render=(frame:number)=>{
   const index=data.timeline.shots.findIndex((s:any)=>frame>=s.globalStartFrame&&frame<s.globalEndFrame);
   if(index<0)throw new RangeError(`Frame ${frame} outside timeline`);
   const shot=data.timeline.shots[index],local=frame-shot.globalStartFrame;
-  const {art,host,labels,camera,anchors}=presentation(data,index,frame);
+  const result=presentation(data,index,frame);
+  const {art,labels,camera,anchors}=result;
+  const direction=data.spec.scenes[index];
+  const duration=shot.globalEndFrame-shot.globalStartFrame;
+  const host=extensions.positionHost?.(result.host,direction,local,duration,labels)??result.host;
+  const activeCaption=extensions.activeCaption?.(shot,local);
   const hooks=(shot.motionScene?.textCues??[]).filter((c:any)=>c.id.startsWith('hook-title-')&&local<c.endFrame);
   const stage={viewport:{width:1080,height:1920},objectsMap:new Map()} as Parameters<typeof KineticText>[0]['scene'];
   const motion=host?.move==='thinking'?'look-at':host?.move==='explain'?'talk-gesture':host?.move;
@@ -28,7 +33,7 @@ globals.render=(frame:number)=>{
   const basePose=host&&evaluateTomHungPose({frame:local,ambientFrame:frame,fps:30,seed:301,
     states:[{frame:0,motion,emotion,facing:host.x<270?'three-quarter-right':'three-quarter-left',safeMarginPx:96}],
     fallbackTarget:{x:(host.target.x-host.x)/host.scale,y:(host.target.y-host.y)/host.scale}});
-  const actor=host&&extensions.actor?.(data.spec.scenes[index].host,basePose,local,shot.globalEndFrame-shot.globalStartFrame);
+  const actor=host&&extensions.actor?.(direction.host,basePose,local,duration);
   const pose=actor?.pose??basePose;
   flushSync(()=>mount.render(<>
     <svg width="540" height="960" viewBox="0 0 540 960" fontFamily={fontFamily}>
@@ -40,8 +45,8 @@ globals.render=(frame:number)=>{
       </defs>
       <g clipPath="url(#world-stage)" dangerouslySetInnerHTML={{__html:art}}/>
       {hooks.length>0&&<rect width="540" height="303" fill="url(#head)"/>}
-      {data.timeline.captionMode!=='off'&&<rect y="704" width="540" height="256" fill="url(#foot)"/>}
-      {host&&pose&&<g transform={`translate(${host.x+(actor?.dx??0)} ${host.y+(actor?.dy??0)}) scale(${host.scale*(actor?.scale??1)})`} opacity={host.opacity}>
+      {data.timeline.captionMode!=='off'&&direction.captionAnchor!=='upper'&&<rect y="704" width="540" height="256" fill="url(#foot)"/>}
+      {host&&pose&&<g data-frame-host="1" transform={`translate(${host.x+(actor?.dx??0)} ${host.y+(actor?.dy??0)}) scale(${host.scale*(actor?.scale??1)})`} opacity={host.opacity}>
         <TomHungCosmic id="phase14d-host" pose={pose} seed={87} seconds={frame/30}/>
         {actor?.prop&&<g dangerouslySetInnerHTML={{__html:actor.prop}}/>}
         {actor?.tool&&<g transform={`translate(${actor.hand.x} ${actor.hand.y}) rotate(${actor.toolTilt})`}><TomHungInstrument kind={actor.tool} spec={{} as any}/></g>}
@@ -53,12 +58,15 @@ globals.render=(frame:number)=>{
           color="#FFF6E8" accent="#FFD42A" fontFamily={fontFamily} outline={{color:'#071322',width:4}}
           visibilityPolicy={DEFAULT_PRODUCTION_VISIBILITY_POLICY}/>)}
       </svg>}
-      {data.timeline.captionMode!=='off'&&<CaptionLayer captions={shot.captions??[]} localFrame={local} fps={30} style={data.timeline.captionStyle}
-        mode={shot.captionMode??data.timeline.captionMode??'off'} width={1080} height={1920}/>}
+      {data.timeline.captionMode!=='off'&&(extensions.caption
+        ?extensions.caption(activeCaption,shot,data.timeline.captionStyle)
+        :<CaptionLayer captions={shot.captions??[]} localFrame={local} fps={30} style={data.timeline.captionStyle}
+          mode={shot.captionMode??data.timeline.captionMode??'off'} width={1080} height={1920}/>)}
     </div>
   </>));
-  return {frame,scene:shot.id,layout:data.spec.scenes[index].layout,camera,labels,anchors,
-    host:host&&{x:host.x,y:host.y,scale:host.scale},hookCues:hooks.map((c:any)=>c.id)};
+  return {frame,scene:shot.id,layout:direction.layout,camera,labels,anchors,
+    host:host&&{x:host.x,y:host.y,scale:host.scale},hookCues:hooks.map((c:any)=>c.id),
+    ...extensions.trace?.(activeCaption)};
 };
 await document.fonts.ready;
 globals.ready=true;

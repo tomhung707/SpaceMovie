@@ -76,7 +76,7 @@ function annotate({scene,p,projected}){
 }
 
 function layer(spec,scene,local,duration,frame,options={}){
-  return compose(spec,scene,local,duration,frame,{environment:space,asset:extensions.asset??asset,camera:camera(scene,options),
+  return compose(spec,scene,local,duration,frame,{environment:extensions.environment??space,asset:extensions.asset??asset,camera:camera(scene,options),
     annotations:options.annotations??annotate,transition:true,anchors:options.anchors??[]});
 }
 
