@@ -194,11 +194,13 @@ function blackHole(e,ctx,b){
 const galaxyStars=arr(276,i=>({r:.11+Math.sqrt(rng())*2.05,jitter:(rng()-.5)*.56,arm:i%4,a:rng(),z:(rng()-.5)*.23}));
 function galaxy(e,ctx,b){
   const {center:[x,y],c,size,r}=b, id=`gal-${ctx.scene.id}-${e.id}`;
-  return `<defs>${grad(id,'#9870CE')}</defs>`+oval(x,y,r*2.8,r*1.65,`url(#${id})`)+galaxyStars.map(s=>{
+  const tilt=rad(e.inclination??0),cos=Math.cos(tilt),sin=Math.sin(tilt);
+  return `<g opacity="${n(e.opacity??1)}"><defs>${grad(id,e.tint??'#9870CE')}</defs>`+oval(x,y,r*2.8,r*1.65,`url(#${id})`)+galaxyStars.map(s=>{
     const a=s.r*1.41+s.arm*tau/4+s.jitter+angles(e)+ctx.frame*.0009;
-    const pos=add(e.position,mul([Math.cos(a)*s.r,s.z+Math.sin(a)*s.r*.28,Math.sin(a)*s.r],size));
+    const z=Math.sin(a)*s.r,y=s.z+z*.28;
+    const pos=add(e.position,mul([Math.cos(a)*s.r,y*cos-z*sin,y*sin+z*cos],size));
     const p=project(pos,c);return p?cell(...p,.55+s.a*2.55,s.a>.74?'#FDE1C1':s.a>.30?'#C1A3F2':'#74B1F0',.25+s.a*.65):'';
-  }).join('')+oval(x,y,r*.21,r*.16,'#FFE8D0','opacity=".79"');
+  }).join('')+oval(x,y,r*.21,r*.16,'#FFE8D0','opacity=".79"')+'</g>';
 }
 
 function flow(e,ctx,b){

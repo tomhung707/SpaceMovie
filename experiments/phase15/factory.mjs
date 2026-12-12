@@ -39,6 +39,7 @@ export function validateDesign(b){
   }
 }
 export async function fulfill(req){
+  assert.match(req.id,/^[a-z0-9-]{2,75}$/);
   await fs.mkdir(out,{recursive:true});
   const guard=catalog+'.lock',lock=await fs.open(guard,'wx');
   try{

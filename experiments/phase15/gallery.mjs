@@ -24,7 +24,8 @@ export async function certifyBatch(batch,records,draw){
       const make=(j,frame)=>{
         const camera=orbitPose({distance:[8,4.4,3.6,2.8][j],longitude:[0,-35,72,23][j],latitude:[14,20,38,17][j],focal:440});
         camera.cx=240;camera.cy=135;
-        const e={id:'subject',asset:rec.id,position:[0,0,0],rotation:frame*.38,scale:1,radius:1,phase:frame/119,light:1,opacity:1};
+        const e={id:'subject',asset:rec.id,position:[0,0,0],rotation:frame*.38,scale:1,radius:1,phase:frame/119,light:1,
+          opacity:rec.motion.includes('rotation')?1:frame/119};
         const ctx={scene:{id:'g'},camera,frame,p:frame/119,anchor:()=>[0,0,0]};
         const art=draw(e,ctx);
         assert.ok(art&&art.length>100&&!/NaN|Infinity|undefined/.test(art),rec.id);

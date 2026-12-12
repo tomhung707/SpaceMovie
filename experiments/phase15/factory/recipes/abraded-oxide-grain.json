@@ -1,0 +1,114 @@
+{
+  "id": "abraded-oxide-grain",
+  "extend": "oxide-coated-grain",
+  "tags": [
+    "oxide",
+    "abrasion",
+    "grain"
+  ],
+  "camera": [
+    "macro"
+  ],
+  "blueprint": {
+    "id": "abraded-oxide-grain",
+    "wave": "H",
+    "model": "assembly",
+    "tags": [
+      "oxide",
+      "abrasion",
+      "grain",
+      "fracture"
+    ],
+    "intent": "A dark chipped facet and small splinters interrupt the red-brown surface.",
+    "limits": "A schematic mineral sample. The exposed mineral and the shape of the scar are illustrative. Natural Martian dust can contain mixed minerals.",
+    "scienceSource": "https://www.esa.int/media/how-mars-turned-red",
+    "variants": [
+      "exterior",
+      "section"
+    ],
+    "parts": [
+      {
+        "shape": "grain",
+        "at": [
+          0.22,
+          0.04,
+          0.64
+        ],
+        "size": [
+          0.42,
+          0.31,
+          0.145
+        ],
+        "color": [
+          81,
+          84,
+          94
+        ]
+      },
+      {
+        "shape": "grain",
+        "at": [
+          0.41,
+          0.14,
+          0.7
+        ],
+        "size": [
+          0.14,
+          0.08,
+          0.085
+        ],
+        "color": [
+          132,
+          113,
+          105
+        ]
+      },
+      {
+        "shape": "rod",
+        "at": [
+          0.06,
+          -0.05,
+          0.765
+        ],
+        "end": [
+          0.21,
+          0.083,
+          0.795
+        ],
+        "size": [
+          0.014,
+          0.014,
+          0.014
+        ],
+        "color": [
+          159,
+          141,
+          126
+        ]
+      },
+      {
+        "shape": "rod",
+        "at": [
+          0.21,
+          0.083,
+          0.795
+        ],
+        "end": [
+          0.32,
+          0.09,
+          0.79
+        ],
+        "size": [
+          0.012,
+          0.012,
+          0.012
+        ],
+        "color": [
+          177,
+          155,
+          138
+        ]
+      }
+    ]
+  }
+}

@@ -20,6 +20,7 @@ export async function plan(source,destination,options={}){
       for(const m of e.motion??[])if(!motion.has(m.type))throw new Error('Unregistered motion '+m.type);
       if(!e.asset&&!e.request)continue;
       const req=e.request??{id:e.asset},site={scene:scene.id,entity:e.id};
+      if(!/^[a-z0-9-]{2,75}$/.test(req.id))throw new Error('Invalid registered asset id '+req.id);
       let decision=resolve(req,rows);
       if(decision.kind==='gap'){
         await fs.mkdir(destination,{recursive:true});

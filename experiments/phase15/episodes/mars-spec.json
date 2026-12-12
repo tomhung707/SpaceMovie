@@ -170,8 +170,8 @@
         "distance": 4.35,
         "latitude": 14,
         "endLatitude": 23,
-        "longitude": -16,
-        "endLongitude": 24
+        "longitude": 6,
+        "endLongitude": 32
       },
       "entities": [
         {
@@ -190,13 +190,21 @@
               "from": -9,
               "to": 23
             }
-          ]
+          ],
+          "rotation": -37,
+          "anchors": {
+            "coating": [
+              -0.53,
+              0.28,
+              0.6
+            ]
+          }
         }
       ],
       "annotations": [
         {
           "type": "mask",
-          "value": "ÔXÍT SẮT",
+          "value": "HẠT BỤI",
           "start": 0.2,
           "end": 1,
           "position": [
@@ -207,12 +215,12 @@
         },
         {
           "type": "anchor",
-          "target": "grain",
+          "target": "grain.coating",
           "position": [
             404,
             548
           ],
-          "value": "HẠT BỤI",
+          "value": "ÔXÍT SẮT",
           "start": 0.59,
           "size": 20
         }

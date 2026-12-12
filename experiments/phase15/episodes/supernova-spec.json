@@ -426,15 +426,40 @@
         },
         {
           "id": "stratosphere",
-          "asset": "upper-atmosphere",
+          "asset": "atmospheric-limb",
           "position": [
-            0.55,
-            -0.23,
-            -0.12
+            0.62,
+            -0.17,
+            0
           ],
-          "radius": 1.48,
-          "opacity": 0.55,
-          "layer": -2
+          "radius": 1.32,
+          "opacity": 1,
+          "layer": 3,
+          "color": "#65DCEB",
+          "motion": [
+            {
+              "type": "keys",
+              "property": "opacity",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 1
+                },
+                {
+                  "t": 0.38,
+                  "value": 1
+                },
+                {
+                  "t": 0.82,
+                  "value": 0.31
+                },
+                {
+                  "t": 1,
+                  "value": 0.31
+                }
+              ]
+            }
+          ]
         }
       ],
       "annotations": [

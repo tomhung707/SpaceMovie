@@ -1,5 +1,5 @@
-import {add, mul, project, toCamera, smooth} from '../phase14b/world-camera.mjs';
-import {cell, n, random} from '../phase14b/geometry.mjs';
+import {add, mul, len, project, sub, toCamera, smooth} from '../phase14b/world-camera.mjs';
+import {cell, oval, n, random} from '../phase14b/geometry.mjs';
 
 // Positions are local world coordinates. Seed and point order stay fixed as detail fades in.
 const tau = 2 * Math.PI;
@@ -15,7 +15,7 @@ const recipes = {
   'globular-star-cluster': {wave:'F',tags:'cluster spherical old stars',intent:'A dense spherical population with a strong central concentration.',
     point:(u,v,w)=>ball(.08+1.17*u**1.8,v*2-1,w)},
   'barred-galaxy': {wave:'F',tags:'galaxy bar spiral disk',intent:'A straight stellar bar joins two winding arms.',
-    point:(u,v,w,t,i)=>i%3===0?[(u-.5)*1.35,(w-.5)*.13,(v-.5)*.2]:arc(.54+.68*u,(i%2)*Math.PI+u*2.9+(v-.5)*.28,(w-.5)*.13)},
+    point:(u,v,w,t,i)=>i%3===0?[(u-.5)*1.35,(w-.5)*.13,(v-.5)*.15]:arc(.54+.68*u,(i%2)*Math.PI+u*2.9+(v-.5)*.28,(w-.5)*.13)},
   'irregular-dwarf-galaxy': {wave:'F',tags:'galaxy irregular gas asymmetric',intent:'A displaced distribution of stars with patchy star-forming complexes.',
     point:(u,v,w,t,i)=>add(ball(.56*Math.cbrt(u),v*2-1,w),[[.64,.11,0],[-.38,.26,.36],[-.18,-.22,-.6],[.11,-.08,-.2]][i%4])},
   'molecular-filament': {wave:'F',tags:'molecular gas filament star formation',intent:'Dense knots sit on a narrow winding gas ridge.',
@@ -33,6 +33,7 @@ const recipes = {
 };
 const palettes={
   'tidal-tail':['#fbd393','#d2b4ad','#aac5eb'], 'stellar-nursery-knot':['#ffbd97','#d886ac','#77c5eb'],
+  'barred-galaxy':['#ffe2a4','#ffc894','#ffd4bd'],
   'molecular-filament':['#a5d8dc','#69a9c8','#fbc8a2'],'bipolar-outflow':['#8cd4f1','#f4c8ab','#d78bb6'],
   'shell-remnant':['#fbaf79','#80cfe2','#dc8db3'],'protostellar-disc':['#ffe7a6','#ed997b','#b47793'],
 };
@@ -48,13 +49,28 @@ export const cloudRecords = Object.entries(recipes).map(([id,r])=>({id,wave:r.wa
   camera:['orbit','dolly','tracking','perspective'],motion:['rotation','floating','reveal'],lod:['silhouette','distribution','fine-grains'],
   anchors:{center:[0,0,0],rim:[.9,0,0],north:[0,.9,0]},limits:'Qualitative spatial distribution. Populations, distances and evolution are illustrative.',
   source:'experiments/phase15/clouds.mjs',model:'volume'}));
+cloudRecords.push({id:'atmospheric-limb',wave:'C',tags:['atmosphere','limb','shell','ozone','planet'],
+  intent:'Show a thin, concentric atmospheric band around a spherical body and animate its visual emphasis.',
+  camera:['orbit','dolly','tracking','perspective'],motion:['reveal','light-pulse'],lod:['limb','banded-limb'],
+  anchors:{center:[0,0,0],rim:[1,0,0],north:[0,1,0]},limits:'Band thickness and color are exaggerated to keep the layer visible. Opacity relates to the stated comparison only.',
+  source:'experiments/phase15/clouds.mjs',model:'volume'});
+function limb(e,camera,depth){
+  const point=project(e.position,camera), size=(e.radius??1)*e.scale, range=len(sub(camera.pos,e.position));
+  if(!point||depth<=camera.near||range<=size)return '';
+  const r=camera.focal*size/Math.sqrt(range*range-size*size), tint=e.color??'#65DCEB';
+  const bands=[[1.025,.035,.15],[1.048,.033,.63],[1.082,.021,.19]];
+  return '<g opacity="'+n(e.opacity??1)+'">'+bands.map(([k,width,a])=>
+    oval(...point,r*k,r*k,'none','stroke="'+tint+'" opacity="'+n(a)+'" stroke-width="'+n(Math.max(1,width*r))+'"')).join('')+'</g>';
+}
 export function drawCloud(e,ctx) {
+  const eye=ctx.camera, depth=toCamera(e.position,eye)[2];
+  if(e.asset==='atmospheric-limb')return limb(e,eye,depth);
   const recipe=recipes[e.asset];
   if(!recipe)return null;
-  const eye=ctx.camera, depth=toCamera(e.position,eye)[2];
   if(depth<=eye.near)return '';
   const radius=(e.radius??1)*e.scale, px=eye.focal*radius/depth;
   const turn=(e.rotation??0)*Math.PI/180, co=Math.cos(turn),si=Math.sin(turn);
+  const incline=(e.inclination??0)*Math.PI/180, ci=Math.cos(incline), sa=Math.sin(incline);
   const shades=palettes[e.asset]??['#ffe2b5','#bbd6f3','#98a9df'];
   const detail=smooth((px-28)/44), fine=smooth((px-85)/85), dots=[];
   const samples=particles(e.asset);
@@ -64,14 +80,24 @@ export function drawCloud(e,ctx) {
     const level=i<84?1:i<233?detail:fine;
     if(level<.001)break;
     const [u,v,w,k]=samples[i];
-    const [x,y,z]=recipe.point(u,v,w,e.phase??0,i);
+    const [x,h,d]=recipe.point(u,v,w,e.phase??0,i);
+    const y=h*ci-d*sa,z=h*sa+d*ci;
     const world=add(e.position,mul([x*co+z*si,y,z*co-x*si],radius));
     const proj=project(world,eye);
     if(!proj)continue;
-    const size=Math.max(.49,Math.min(5.4,px*(.0029+.011*k*k)));
+    const size=Math.max(.53,Math.min(5.4,px*(.0045+.014*k*k)));
     const shade=shades[i%shades.length], a=level*(.39+.59*k)*(e.opacity??1);
     if((fog&&i%4===0)||k>.96)dots.push(cell(...proj,size*(fog?6:3.3),shade,a*(fog?.073:.11)));
+    if(e.asset==='barred-galaxy'&&i%3===0)dots.push(cell(...proj,size*4.4,shade,a*.12));
     dots.push(cell(...proj,size,shade,a));
+  }
+  const center=project(e.position,eye);
+  if(center&&e.asset==='barred-galaxy'){
+    const id='bar-haze-'+ctx.scene.id+'-'+e.id;
+    const glow='<defs><radialGradient id="'+id+'"><stop stop-color="#ffd398" stop-opacity=".58"/>'+
+      '<stop offset="1" stop-color="#d8a783" stop-opacity="0"/></radialGradient></defs>';
+    dots.unshift(glow+cell(...center,Math.max(2,px*.56),'url(#'+id+')',.79*(e.opacity??1)));
+    dots.push(cell(...center,Math.max(1,px*.061),'#ffe5bd',.91*(e.opacity??1)));
   }
   return '<g data-model="volume" opacity="'+n(Math.min(1,Math.max(.1,e.light??1)))+'">'+dots.join('')+'</g>';
 }

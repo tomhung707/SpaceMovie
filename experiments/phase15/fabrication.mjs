@@ -52,7 +52,8 @@ function facesOf(part,detail,variant){
   }
   faces.push([...rings[0]].reverse(),rings.at(-1));
   for(let j=0;j<rings.length-1;j++)for(let i=0;i<sides;i++){
-    if(part.coating&&(Math.sin(i*.37+j*.55)>(variant==='section'?-.15:.72)||variant==='section'&&i<sides/2))continue;
+    // Leave one broad window toward the front of the sample in section view.
+    if(part.coating&&(variant==='section'?i>=Math.ceil(sides*.965)||i<=Math.floor(sides*.24):Math.sin(i*.37+j*.55)>.72))continue;
     const k=(i+1)%sides;
     faces.push([rings[j][i],rings[j][k],rings[j+1][k],rings[j+1][i]]);
   }

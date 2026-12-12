@@ -62,5 +62,151 @@
     "provenance": "Original Studio procedural assembly",
     "geometrySha256": "144da9be064b25caa010d22f480281a609ffa25dc1b8e1c9df7a6818dd312136",
     "evidence": "factory-oxide-coated-grain-registry.json"
+  },
+  {
+    "id": "abraded-oxide-grain",
+    "wave": "H",
+    "model": "assembly",
+    "tags": [
+      "oxide",
+      "abrasion",
+      "grain",
+      "fracture"
+    ],
+    "intent": "A dark chipped facet and small splinters interrupt the red-brown surface.",
+    "limits": "A schematic mineral sample. The exposed mineral and the shape of the scar are illustrative. Natural Martian dust can contain mixed minerals.",
+    "scienceSource": "https://www.esa.int/media/how-mars-turned-red",
+    "variants": [
+      "exterior",
+      "section"
+    ],
+    "parts": [
+      {
+        "shape": "grain",
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.83,
+          0.64,
+          0.7
+        ],
+        "color": [
+          101,
+          98,
+          102
+        ],
+        "coating": false
+      },
+      {
+        "shape": "grain",
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.87,
+          0.67,
+          0.74
+        ],
+        "color": [
+          206,
+          112,
+          69
+        ],
+        "coating": true
+      },
+      {
+        "shape": "grain",
+        "at": [
+          0.22,
+          0.04,
+          0.64
+        ],
+        "size": [
+          0.42,
+          0.31,
+          0.145
+        ],
+        "color": [
+          81,
+          84,
+          94
+        ]
+      },
+      {
+        "shape": "grain",
+        "at": [
+          0.41,
+          0.14,
+          0.7
+        ],
+        "size": [
+          0.14,
+          0.08,
+          0.085
+        ],
+        "color": [
+          132,
+          113,
+          105
+        ]
+      },
+      {
+        "shape": "rod",
+        "at": [
+          0.06,
+          -0.05,
+          0.765
+        ],
+        "end": [
+          0.21,
+          0.083,
+          0.795
+        ],
+        "size": [
+          0.014,
+          0.014,
+          0.014
+        ],
+        "color": [
+          159,
+          141,
+          126
+        ]
+      },
+      {
+        "shape": "rod",
+        "at": [
+          0.21,
+          0.083,
+          0.795
+        ],
+        "end": [
+          0.32,
+          0.09,
+          0.79
+        ],
+        "size": [
+          0.012,
+          0.012,
+          0.012
+        ],
+        "color": [
+          177,
+          155,
+          138
+        ]
+      }
+    ],
+    "derivedFrom": "oxide-coated-grain",
+    "version": "15.1",
+    "license": "ORIGINAL-INTERNAL",
+    "provenance": "Original Studio procedural assembly",
+    "geometrySha256": "e5211c7f3df71f5efe5c55f11a17eb92b44a00f754dc8f41be5c4acb3504636f",
+    "evidence": "factory-abraded-oxide-grain-registry.json"
   }
 ]
