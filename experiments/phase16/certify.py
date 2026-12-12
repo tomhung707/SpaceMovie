@@ -1,14 +1,13 @@
 """Rendered-frame, SRT, motion and audio verification for any Phase 16B preview folder."""
 from collections import Counter
 import json
-import math
 import re
 from pathlib import Path
 import sys
 import zipfile
 import cv2
 from PIL import Image
-from paths import CACHE,OUT,read,sha,save,run
+from paths import CACHE,read,sha,save,run
 from review_evidence import grid,loudness
 from review import box_intersection, label_box
 
