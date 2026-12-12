@@ -49,13 +49,13 @@ test('camera, surface mesh, geological detail and registered extra layers respon
   }
   assert.throws(()=>semanticLayers({entities:[]},[{id:'unknown',at:.4}]));
   const shots=reels()['zoom-semantic'].spec.scenes;
-  assert.ok(shots.filter(s=>s.entities.some(e=>e.motion?.some(m=>m.property==='opacity'))).length>=8);
+  assert.ok(shots.filter(s=>s.entities.some(e=>e.motion?.some(m=>m.property==='opacity'))).length>=5);
 });
 test('all six reels match the standard scene timeline and pose continuity throughout each shot',()=>{
   for(const {spec,timeline} of Object.values(reels())){
     validate(spec,timeline);
     for(const scene of spec.scenes){
-      const current=id=>scene.entities.find(e=>e.id===id).position;
+      const current=id=>{const [entity,key]=id.split('.');const e=scene.entities.find(e=>e.id===entity);return key?add(e.position,mul(e.anchors[key],e.radius??1)):e.position;};
       let prev;
       for(let f=0;f<scene.duration;f++){
         const p=f/(scene.duration-1),eye=advancedCamera(scene.camera,p,current);

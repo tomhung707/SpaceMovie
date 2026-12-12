@@ -90,7 +90,8 @@ export function advancedCamera(rig,p,anchor){
   const offset=sphere(pitch+(rig.pitchBias??0),yaw+(rig.yawBias??0),distance*s*range);
   if(d.lateral)offset[0]+=(mix(...d.lateral,u)+(d.bow??0)*Math.sin(TAU*u))*s;
   const eye=add(eyeBase,offset);
-  return pose(eye,target,focal*lens,roll);
+  const sight=rig.surfaceAim?add(target,[0,rig.surfaceAim*s,0]):target;
+  return pose(eye,sight,focal*lens,roll);
 }
 export const cameraRecords=definitions.map(d=>{
   const start=components(d,0),end=components(d,1);

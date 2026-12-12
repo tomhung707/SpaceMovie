@@ -50,11 +50,18 @@ function semantic(row,index){
       body('close',wide?'spiral-galaxy':'earth',[.88,.13,.42],wide?.77:.39)];
     if(wide)base.entities.push(body('neighbour','elliptical-galaxy',[-1.55,.48,-1],.57));
     base.camera.stops=['middle','close'];
-    return semanticLayers(base,[{id:'hero',at:0,leave:.35,span:.17},{id:'middle',at:.22,span:.14},{id:'close',at:.51,span:.14}]);
+    return semanticLayers(base,[{id:'hero',at:0,leave:.35,span:.17},{id:'middle',at:.22,span:.14,leave:.61},{id:'close',at:.55,span:.16}]);
   }
   // Rotate around actual 14D surface relief, then expose the material/flow local to the chosen hero.
   const kind=obj.asset;
-  const sample=kind==='comet'?'gas-jet':kind==='moon'?'lunar-highlands':'asteroid';
+  if(kind==='moon'||kind==='asteroid'){
+    // Keep the same curved/fragmented surface under the camera as the real material LOD emerges.
+    obj.anchors={detail:[.26,.12,.87]};
+    base.entities=[obj];
+    base.camera.stops=['hero.detail'];
+    return base;
+  }
+  const sample='gas-jet';
   base.entities=[obj,body('sample',sample,[.21,.03,.79],kind==='comet'?.31:.39,{seed:419,spin:-37,layer:2}),
     body('grain',kind==='comet'?'coma-glow':'asteroid',[.33,.09,.99],.16,{seed:813,spin:56,layer:3})];
   base.camera.stops=['sample','grain'];
@@ -66,7 +73,16 @@ function demonstration(row,i){
   if(['pan','handoff','levels'].includes(row.technique))s.camera.endTarget='secondary';
   if(['truck','corridor','compensated'].includes(row.technique))s.entities.push(body('occluder','asteroid',[-.77,-.26,2.45],.47,{layer:2,spin:-35}));
   if(row.id==='tracking-zoom')s.entities[0].motion=[timed('hero','position',[-1.2,-.36,-.3],[1.12,.48,.35])];
-  if(row.technique==='descent'){s.entities[0].asset='moon';s.camera.rangeFactor=1.69;}
+  if(row.technique==='descent'){
+    s.entities[0].asset=row.id==='atmospheric-descent'?'earth':'moon';
+    s.camera.rangeFactor=1.3;
+    s.camera.surfaceAim=.67;
+  }
+  if(row.id==='horizon-reveal'){
+    s.entities[0].asset='earth';s.entities[0].radius=1.76;
+    s.camera.surfaceAim=1.44;s.camera.rangeFactor=.71;
+  }
+  if(row.id==='pedestal-inspection')s.entities[0].asset='saturn';
   return s;
 }
 const build=(id,scenes)=>{
