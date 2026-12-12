@@ -1,0 +1,1225 @@
+{
+  "version": "14c.1",
+  "title": "Điều gì xảy ra khi hai thiên hà va chạm?",
+  "storyStructure": "mystery-and-discovery",
+  "storyEnding": "conditional-observation-notes",
+  "musicMood": "cosmic-curiosity",
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "layout": "pov",
+      "environment": "observatory",
+      "composition": "perspectiveHandOff",
+      "objective": "Đặt hai thiên hà trên đường chéo để hai vùng tâm sáng phân biệt ngay từ khung đầu. TomHưng bước vào ngắm qua kính trong lúc hai đĩa tiến gần.",
+      "camera": {
+        "mode": "path",
+        "recipe": "parallax-reveal",
+        "target": "frame",
+        "center": [
+          265,
+          438
+        ],
+        "rangeFactor": 1.28,
+        "pitchBias": 5,
+        "intent": "Lướt qua vành kính tiền cảnh để phân biệt hai mặt phẳng thiên hà."
+      },
+      "entities": [
+        {
+          "id": "frame",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "galaxyA",
+          "asset": "spiral-galaxy",
+          "position": [
+            -1.22,
+            -0.48,
+            0.2
+          ],
+          "radius": 1.14,
+          "inclination": 39,
+          "rotation": -12,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "position",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": [
+                    -1.22,
+                    -0.48,
+                    0.2
+                  ]
+                },
+                {
+                  "t": 1,
+                  "value": [
+                    -0.81,
+                    -0.25,
+                    0.2
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "galaxyB",
+          "asset": "barred-galaxy",
+          "position": [
+            1.06,
+            0.64,
+            -0.54
+          ],
+          "radius": 1.23,
+          "inclination": -31,
+          "rotation": 68,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "position",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": [
+                    1.06,
+                    0.64,
+                    -0.54
+                  ]
+                },
+                {
+                  "t": 1,
+                  "value": [
+                    0.68,
+                    0.48,
+                    -0.43
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lensRim",
+          "shape": "orbit",
+          "position": [
+            0,
+            0,
+            1.4
+          ],
+          "radius": 2.03,
+          "plane": "xy",
+          "color": "cyan",
+          "opacity": 0.16,
+          "lineWidth": 1.05
+        },
+        {
+          "id": "lensInner",
+          "shape": "orbit",
+          "position": [
+            0,
+            0,
+            1.42
+          ],
+          "radius": 1.95,
+          "plane": "xy",
+          "color": "white",
+          "opacity": 0.12,
+          "lineWidth": 0.85
+        }
+      ],
+      "host": {
+        "action": "observe-telescope",
+        "target": "frame",
+        "side": "right",
+        "x": 415,
+        "y": 652,
+        "scale": 0.56,
+        "motion": "explain",
+        "screenPath": [
+          {
+            "t": 0,
+            "x": 426,
+            "y": 640,
+            "scale": 0.52
+          },
+          {
+            "t": 0.44,
+            "x": 402,
+            "y": 623,
+            "scale": 0.62
+          },
+          {
+            "t": 1,
+            "x": 399,
+            "y": 626,
+            "scale": 0.59
+          }
+        ],
+        "start": 0.3,
+        "end": 0.97
+      },
+      "sfx": [
+        {
+          "role": "hook",
+          "at": 0.1,
+          "action": "Câu hỏi xuất hiện khi hai tâm sáng cùng có mặt."
+        },
+        {
+          "role": "reveal",
+          "at": 0.45,
+          "action": "Kính bắt được hai thiên hà."
+        }
+      ]
+    },
+    {
+      "id": "s02_spacing",
+      "layout": "split",
+      "environment": "space",
+      "composition": "parallelComparison",
+      "objective": "Theo cùng hai ngôi sao vàng và xanh trong hình chiếu nhìn thẳng lẫn nhìn nghiêng. Khi hình chiếu chồng, góc nghiêng vẫn giữ khoảng cách theo chiều sâu.",
+      "camera": {
+        "mode": "hold",
+        "target": "center",
+        "offset": [
+          0,
+          0,
+          7
+        ],
+        "center": [
+          270,
+          430
+        ],
+        "intent": "Giữ hệ tọa độ trong lúc hai đường đi được đối chiếu."
+      },
+      "panels": [
+        {
+          "label": "NHÌN THẲNG",
+          "color": "gold",
+          "camera": {
+            "mode": "hold",
+            "target": "center",
+            "offset": [
+              0,
+              0,
+              6.35
+            ],
+            "center": [
+              270,
+              432
+            ]
+          }
+        },
+        {
+          "label": "NHÌN NGHIÊNG",
+          "color": "cyan",
+          "camera": {
+            "mode": "hold",
+            "target": "center",
+            "offset": [
+              2.45,
+              4.28,
+              4.1
+            ],
+            "center": [
+              270,
+              436
+            ]
+          }
+        }
+      ],
+      "entities": [
+        {
+          "id": "center",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "A",
+          "asset": "sun",
+          "position": [
+            -1.13,
+            0.13,
+            0.5
+          ],
+          "radius": 0.13,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "position",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": [
+                    -1.13,
+                    0.13,
+                    0.5
+                  ]
+                },
+                {
+                  "t": 0.45,
+                  "value": [
+                    -0.06,
+                    0.11,
+                    0.5
+                  ]
+                },
+                {
+                  "t": 1,
+                  "value": [
+                    1.21,
+                    0.17,
+                    0.39
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "asset": "white-dwarf",
+          "position": [
+            1.19,
+            -0.1,
+            -0.86
+          ],
+          "radius": 0.35,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "position",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": [
+                    1.19,
+                    -0.1,
+                    -0.86
+                  ]
+                },
+                {
+                  "t": 0.45,
+                  "value": [
+                    0.03,
+                    -0.11,
+                    -0.86
+                  ]
+                },
+                {
+                  "t": 1,
+                  "value": [
+                    -1.15,
+                    -0.17,
+                    -0.76
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "field0",
+          "asset": "sun",
+          "position": [
+            -1.12,
+            0.62,
+            -0.1
+          ],
+          "radius": 0.049,
+          "opacity": 0.38
+        },
+        {
+          "id": "field1",
+          "asset": "white-dwarf",
+          "position": [
+            -0.56,
+            -0.75,
+            -0.83
+          ],
+          "radius": 0.049,
+          "opacity": 0.38
+        },
+        {
+          "id": "field2",
+          "asset": "sun",
+          "position": [
+            0.62,
+            0.71,
+            -1.8
+          ],
+          "radius": 0.049,
+          "opacity": 0.38
+        },
+        {
+          "id": "field3",
+          "asset": "white-dwarf",
+          "position": [
+            1.47,
+            -0.66,
+            0.29
+          ],
+          "radius": 0.049,
+          "opacity": 0.38
+        },
+        {
+          "id": "field4",
+          "asset": "sun",
+          "position": [
+            -1.59,
+            -0.18,
+            -1.39
+          ],
+          "radius": 0.049,
+          "opacity": 0.38
+        },
+        {
+          "id": "field5",
+          "asset": "white-dwarf",
+          "position": [
+            0.19,
+            0.4,
+            -1.74
+          ],
+          "radius": 0.049,
+          "opacity": 0.38
+        }
+      ],
+      "annotations": [
+        {
+          "type": "settle",
+          "value": "Khoảng trống giữa các sao",
+          "position": [
+            269,
+            164
+          ],
+          "start": 0.48,
+          "end": 1,
+          "color": "white",
+          "size": 22
+        }
+      ],
+      "sfx": [
+        {
+          "role": "transition",
+          "at": 0.48,
+          "action": "Hai ngôi sao chồng hướng nhìn nhưng đi lệch lớp."
+        }
+      ]
+    },
+    {
+      "id": "s03_tide",
+      "layout": "foreground",
+      "environment": "space",
+      "composition": "causePath",
+      "objective": "Bay từ đĩa sao dẹt sang góc nhìn nghiêng và mở hai đuôi nối trực tiếp với mép đĩa khi lực hấp dẫn làm lệch quỹ đạo.",
+      "camera": {
+        "mode": "path",
+        "recipe": "orbital-zoom",
+        "target": "encounter",
+        "center": [
+          277,
+          428
+        ],
+        "rangeFactor": 1.5,
+        "pitchBias": 14,
+        "yawBias": -15,
+        "intent": "Vòng qua mặt đĩa để thấy chiều dài đuôi thay cho hình chiếu ngắn."
+      },
+      "entities": [
+        {
+          "id": "encounter",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "bodyA",
+          "asset": "spiral-galaxy",
+          "position": [
+            -0.65,
+            0.1,
+            0.12
+          ],
+          "radius": 1.03,
+          "inclination": 20
+        },
+        {
+          "id": "bodyB",
+          "asset": "barred-galaxy",
+          "position": [
+            1.23,
+            0.21,
+            -0.57
+          ],
+          "radius": 0.89,
+          "rotation": 80,
+          "inclination": -18
+        },
+        {
+          "id": "tailA",
+          "asset": "tidal-tail",
+          "position": [
+            -1.33,
+            -0.29,
+            0.51
+          ],
+          "radius": 0.92,
+          "rotation": 42,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "scale",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 0.32
+                },
+                {
+                  "t": 0.4,
+                  "value": 0.55
+                },
+                {
+                  "t": 1,
+                  "value": 1.08
+                }
+              ]
+            },
+            {
+              "type": "keys",
+              "property": "opacity",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 0.22
+                },
+                {
+                  "t": 0.7,
+                  "value": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tailB",
+          "asset": "tidal-tail",
+          "position": [
+            1.68,
+            0.57,
+            -0.4
+          ],
+          "radius": 0.69,
+          "rotation": 160,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "scale",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 0.33
+                },
+                {
+                  "t": 1,
+                  "value": 1.04
+                }
+              ]
+            },
+            {
+              "type": "keys",
+              "property": "opacity",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 0.2
+                },
+                {
+                  "t": 0.84,
+                  "value": 0.83
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "type": "anchor",
+          "target": "tailA",
+          "value": "Đuôi thủy triều",
+          "position": [
+            127,
+            563
+          ],
+          "start": 0.46,
+          "end": 1,
+          "color": "gold",
+          "size": 20
+        }
+      ],
+      "sfx": [
+        {
+          "role": "transformation",
+          "at": 0.52,
+          "action": "Dải sao bị kéo dài từ mép đĩa."
+        }
+      ]
+    },
+    {
+      "id": "s04_compress",
+      "layout": "macro",
+      "environment": "space",
+      "composition": "mechanismDetail",
+      "objective": "Cho máy nhìn vào nơi hai đám khí rộng chồng lên nhau. Lớp khí loãng giảm sáng khi vùng khí nén đặc dần hiện ra, với TomHưng chỉ đúng vào chỗ giao.",
+      "camera": {
+        "mode": "path",
+        "recipe": "continuous-semantic-zoom",
+        "target": "gasFrame",
+        "center": [
+          282,
+          447
+        ],
+        "stops": [
+          "dense"
+        ],
+        "subjectRadius": 0.8,
+        "rangeFactor": 1.84,
+        "pitchBias": -17,
+        "intent": "Đổi cấp quan sát từ hai đám mây sang các nút khí đặc đã đăng ký."
+      },
+      "entities": [
+        {
+          "id": "gasFrame",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "gasL",
+          "asset": "molecular-filament",
+          "position": [
+            -1.39,
+            0.14,
+            0.09
+          ],
+          "radius": 1.16,
+          "rotation": -18,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "position",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": [
+                    -1.39,
+                    0.14,
+                    0.09
+                  ]
+                },
+                {
+                  "t": 0.6,
+                  "value": [
+                    -0.53,
+                    0.07,
+                    0.22
+                  ]
+                },
+                {
+                  "t": 1,
+                  "value": [
+                    -0.49,
+                    0.07,
+                    0.22
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "keys",
+              "property": "opacity",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 0.95
+                },
+                {
+                  "t": 0.7,
+                  "value": 0.93
+                },
+                {
+                  "t": 1,
+                  "value": 0.25
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gasR",
+          "asset": "molecular-filament",
+          "position": [
+            1.25,
+            -0.31,
+            -0.14
+          ],
+          "radius": 1.11,
+          "rotation": 167,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "position",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": [
+                    1.25,
+                    -0.31,
+                    -0.14
+                  ]
+                },
+                {
+                  "t": 0.63,
+                  "value": [
+                    0.52,
+                    -0.17,
+                    -0.03
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "keys",
+              "property": "opacity",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 0.95
+                },
+                {
+                  "t": 0.7,
+                  "value": 0.93
+                },
+                {
+                  "t": 1,
+                  "value": 0.25
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dense",
+          "asset": "stellar-nursery-knot",
+          "position": [
+            0.09,
+            -0.04,
+            0.34
+          ],
+          "radius": 0.67,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "opacity",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 0
+                },
+                {
+                  "t": 0.39,
+                  "value": 0.06
+                },
+                {
+                  "t": 0.78,
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "type": "keys",
+              "property": "scale",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 0.65
+                },
+                {
+                  "t": 1,
+                  "value": 1.14
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "host": {
+        "action": "plot-trajectory",
+        "target": "gasFrame",
+        "side": "left",
+        "x": 115,
+        "y": 537,
+        "scale": 0.68,
+        "motion": "explain",
+        "screenPath": [
+          {
+            "t": 0,
+            "x": 124,
+            "y": 551,
+            "scale": 0.63
+          },
+          {
+            "t": 0.55,
+            "x": 118,
+            "y": 541,
+            "scale": 0.69
+          },
+          {
+            "t": 1,
+            "x": 112,
+            "y": 527,
+            "scale": 0.7
+          }
+        ],
+        "start": 0.2,
+        "end": 0.68
+      },
+      "annotations": [
+        {
+          "type": "anchor",
+          "target": "dense",
+          "value": "Khí bị nén",
+          "position": [
+            390,
+            558
+          ],
+          "start": 0.47,
+          "end": 0.83,
+          "color": "cyan",
+          "size": 20
+        }
+      ],
+      "sfx": [
+        {
+          "role": "transformation",
+          "at": 0.44,
+          "action": "Hai đám khí va vào nhau, nén vùng ở giữa."
+        }
+      ]
+    },
+    {
+      "id": "s05_birth",
+      "layout": "anchored",
+      "environment": "space",
+      "composition": "anchoredOrbit",
+      "objective": "Đặt đối tượng gần là cụm sao trẻ màu xanh nhạt và để hai tâm thiên hà ở hai lớp sau. Nhãn cặp Râu Ăng-ten bám mốc chú giải thay vì giả ảnh Hubble.",
+      "camera": {
+        "mode": "path",
+        "recipe": "object-to-object",
+        "target": "dense",
+        "center": [
+          275,
+          468
+        ],
+        "endTarget": "young",
+        "subjectRadius": 0.85,
+        "rangeFactor": 1.34,
+        "yawBias": 8,
+        "pitchBias": 9,
+        "intent": "Bám cùng nút khí từ cảnh trước, rồi chuyển vào cụm sao trẻ nằm trước nền hai đĩa."
+      },
+      "bridge": {
+        "type": "lens-hexagon",
+        "anchor": "dense",
+        "frames": 20
+      },
+      "entities": [
+        {
+          "id": "dense",
+          "asset": "stellar-nursery-knot",
+          "position": [
+            0.11,
+            -0.07,
+            0.16
+          ],
+          "radius": 0.88,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "opacity",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 0.95
+                },
+                {
+                  "t": 1,
+                  "value": 0.74
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "young",
+          "asset": "open-star-cluster",
+          "position": [
+            0.36,
+            0.34,
+            0.62
+          ],
+          "radius": 0.47,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "opacity",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 0.22
+                },
+                {
+                  "t": 0.72,
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "type": "keys",
+              "property": "scale",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 0.63
+                },
+                {
+                  "t": 1,
+                  "value": 1.03
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "armL",
+          "asset": "spiral-galaxy",
+          "position": [
+            -1.73,
+            -0.06,
+            -1.45
+          ],
+          "radius": 0.91,
+          "inclination": 10,
+          "opacity": 0.65
+        },
+        {
+          "id": "armR",
+          "asset": "barred-galaxy",
+          "position": [
+            1.69,
+            0.51,
+            -1.56
+          ],
+          "radius": 1.13,
+          "inclination": -20,
+          "opacity": 0.61
+        }
+      ],
+      "annotations": [
+        {
+          "type": "anchor",
+          "target": "young",
+          "value": "Cụm sao trẻ",
+          "position": [
+            397,
+            506
+          ],
+          "start": 0.39,
+          "end": 1,
+          "color": "cyan",
+          "size": 21
+        },
+        {
+          "type": "settle",
+          "value": "Cặp Râu Ăng-ten",
+          "position": [
+            266,
+            171
+          ],
+          "start": 0.31,
+          "end": 0.8,
+          "color": "gold",
+          "size": 26
+        }
+      ],
+      "sfx": [
+        {
+          "role": "reveal",
+          "at": 0.57,
+          "action": "Tách cụm sao trẻ khỏi đám khí sáng."
+        }
+      ]
+    },
+    {
+      "id": "s06_payoff",
+      "layout": "negative",
+      "environment": "observatory",
+      "composition": "revealPayoff",
+      "objective": "Trở lại ô quan sát di động. Hai đĩa mờ dần khi một tàn dư chung có thể xuất hiện. Các điểm sao cũ vẫn dời quỹ đạo trong khi một cụm sao mới sáng riêng ở mép.",
+      "camera": {
+        "mode": "path",
+        "recipe": "reveal-pull-back",
+        "target": "merge",
+        "center": [
+          280,
+          444
+        ],
+        "subjectRadius": 1.1,
+        "rangeFactor": 1.12,
+        "yawBias": 7,
+        "intent": "Lùi khỏi lõi chung để nhìn đồng thời đuôi sao cũ và cụm sao mới, cho thấy điều kiện hợp nhất."
+      },
+      "entities": [
+        {
+          "id": "merge",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "oldA",
+          "asset": "spiral-galaxy",
+          "position": [
+            -0.79,
+            -0.24,
+            0
+          ],
+          "radius": 0.96,
+          "inclination": 14,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "opacity",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 0.8
+                },
+                {
+                  "t": 0.47,
+                  "value": 0.61
+                },
+                {
+                  "t": 0.74,
+                  "value": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "oldB",
+          "asset": "barred-galaxy",
+          "position": [
+            0.78,
+            0.37,
+            -0.17
+          ],
+          "radius": 0.87,
+          "inclination": -18,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "opacity",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 0.81
+                },
+                {
+                  "t": 0.45,
+                  "value": 0.72
+                },
+                {
+                  "t": 0.74,
+                  "value": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "remnant",
+          "asset": "elliptical-galaxy",
+          "position": [
+            0,
+            0,
+            0.02
+          ],
+          "radius": 1.15,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "opacity",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 0
+                },
+                {
+                  "t": 0.42,
+                  "value": 0
+                },
+                {
+                  "t": 0.75,
+                  "value": 0.88
+                }
+              ]
+            },
+            {
+              "type": "keys",
+              "property": "rotation",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": -17
+                },
+                {
+                  "t": 1,
+                  "value": 5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "new",
+          "asset": "stellar-nursery-knot",
+          "position": [
+            0.95,
+            -0.49,
+            0.26
+          ],
+          "radius": 0.56,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "opacity",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 0.04
+                },
+                {
+                  "t": 0.61,
+                  "value": 0.08
+                },
+                {
+                  "t": 1,
+                  "value": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "oldTail",
+          "asset": "tidal-tail",
+          "position": [
+            -1.14,
+            0.47,
+            -0.36
+          ],
+          "radius": 0.63,
+          "rotation": 30,
+          "opacity": 0.63
+        }
+      ],
+      "host": {
+        "action": "take-field-notes",
+        "target": "merge",
+        "side": "left",
+        "x": 123,
+        "y": 622,
+        "scale": 0.63,
+        "motion": "explain",
+        "screenPath": [
+          {
+            "t": 0,
+            "x": 118,
+            "y": 647,
+            "scale": 0.54
+          },
+          {
+            "t": 0.55,
+            "x": 122,
+            "y": 641,
+            "scale": 0.62
+          },
+          {
+            "t": 1,
+            "x": 126,
+            "y": 620,
+            "scale": 0.66
+          }
+        ],
+        "start": 0.29,
+        "end": 0.97
+      },
+      "annotations": [
+        {
+          "type": "settle",
+          "value": "Có thể hợp nhất",
+          "position": [
+            277,
+            272
+          ],
+          "start": 0.3,
+          "end": 0.74,
+          "color": "gold",
+          "size": 26
+        },
+        {
+          "type": "anchor",
+          "target": "new",
+          "value": "Sao mới",
+          "position": [
+            421,
+            521
+          ],
+          "start": 0.73,
+          "end": 1,
+          "color": "cyan",
+          "size": 20
+        }
+      ],
+      "sfx": [
+        {
+          "role": "payoff",
+          "at": 0.72,
+          "action": "Dạng chung hiện ra, bụi và cụm sao trẻ vẫn đọc được."
+        }
+      ]
+    }
+  ]
+}

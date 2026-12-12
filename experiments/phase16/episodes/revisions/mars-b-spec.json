@@ -1,0 +1,1351 @@
+{
+  "version": "14c.1",
+  "title": "Vì sao Sao Hỏa có màu đỏ?",
+  "storyStructure": "scientific-experiment",
+  "storyEnding": "specimen-with-water-history",
+  "musicMood": "scientific-discovery",
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "layout": "hero",
+      "environment": "space",
+      "composition": "perspectiveHandOff",
+      "grade": "plasma",
+      "objective": "Bắt đầu bằng địa mạo đỏ trên cả hành tinh. Trượt theo rìa sáng rồi đưa khối cảnh xuống đồng bằng, với TomHưng cầm mô hình quả cầu cùng trục quan sát.",
+      "camera": {
+        "mode": "path",
+        "recipe": "orbital-zoom",
+        "target": "mars",
+        "center": [
+          289,
+          492
+        ],
+        "subjectRadius": 1.13,
+        "rangeFactor": 1.2,
+        "pitchBias": 1,
+        "yawBias": 28,
+        "intent": "Lõi hành tinh xoay ra trước và làm lộ vệt địa hình sáng thấp trước khi sang bề mặt."
+      },
+      "entities": [
+        {
+          "id": "mars",
+          "asset": "mars-globe",
+          "position": [
+            0,
+            0.02,
+            0
+          ],
+          "radius": 1.57,
+          "rotation": 18,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "rotation",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 14
+                },
+                {
+                  "t": 1,
+                  "value": 42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "highlands",
+          "asset": "martian-escarpment",
+          "position": [
+            0.09,
+            -0.88,
+            0.3
+          ],
+          "radius": 0.75,
+          "opacity": 0,
+          "layer": 3,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "opacity",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 0
+                },
+                {
+                  "t": 0.83,
+                  "value": 0
+                },
+                {
+                  "t": 1,
+                  "value": 0.13
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "host": {
+        "action": "present-planet",
+        "target": "mars",
+        "side": "left",
+        "x": 125,
+        "y": 639,
+        "scale": 0.64,
+        "motion": "explain",
+        "screenPath": [
+          {
+            "t": 0,
+            "x": 127,
+            "y": 645,
+            "scale": 0.56
+          },
+          {
+            "t": 0.48,
+            "x": 117,
+            "y": 633,
+            "scale": 0.63
+          },
+          {
+            "t": 1,
+            "x": 119,
+            "y": 641,
+            "scale": 0.58
+          }
+        ],
+        "start": 0.26,
+        "end": 0.98
+      },
+      "sfx": [
+        {
+          "role": "hook",
+          "at": 0.07,
+          "action": "Câu hỏi mở ngay trên đĩa Sao Hỏa."
+        },
+        {
+          "role": "transition",
+          "at": 0.92,
+          "action": "Lướt sát vạt sáng trước khi mở phối cảnh bề mặt."
+        }
+      ]
+    },
+    {
+      "id": "s02_surface",
+      "layout": "foreground",
+      "environment": "surface",
+      "composition": "anchoredOrbit",
+      "grade": "plasma",
+      "captionAnchor": "upper",
+      "objective": "Từ ngang mặt đất, lớp bụi đỏ kéo qua một mặt basalt tối chưa bị phủ. Các mẫu nằm thấp trong khung để phụ đề phía trên đọc rõ.",
+      "camera": {
+        "mode": "path",
+        "recipe": "foreground-fly-by",
+        "target": "floor",
+        "center": [
+          276,
+          558
+        ],
+        "subjectRadius": 1.4,
+        "rangeFactor": 1.15,
+        "pitchBias": 4,
+        "intent": "Lướt từ sau một tảng đá sẫm để lộ vùng cát phủ ở độ sâu khác."
+      },
+      "entities": [
+        {
+          "id": "floor",
+          "position": [
+            0,
+            0,
+            0.25
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "ground",
+          "asset": "yardang-field",
+          "position": [
+            0.02,
+            -0.93,
+            -0.64
+          ],
+          "radius": 2.37,
+          "rotation": 19
+        },
+        {
+          "id": "dune",
+          "asset": "barchan-dunes",
+          "position": [
+            0.61,
+            -1.02,
+            1.38
+          ],
+          "radius": 2.13,
+          "rotation": -27
+        },
+        {
+          "id": "basalt",
+          "asset": "basalt-chip",
+          "position": [
+            -0.87,
+            -0.3,
+            1.15
+          ],
+          "radius": 0.8,
+          "rotation": 12
+        },
+        {
+          "id": "coated",
+          "asset": "abraded-oxide-grain",
+          "position": [
+            0.51,
+            -0.75,
+            1.09
+          ],
+          "radius": 0.69,
+          "rotation": -21,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "opacity",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 0.62
+                },
+                {
+                  "t": 1,
+                  "value": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "remote",
+          "asset": "martian-escarpment",
+          "position": [
+            0,
+            -0.76,
+            -3.4
+          ],
+          "radius": 2.73,
+          "rotation": -17
+        }
+      ],
+      "annotations": [
+        {
+          "type": "anchor",
+          "target": "basalt",
+          "value": "Đá núi lửa sẫm",
+          "position": [
+            129,
+            610
+          ],
+          "start": 0.14,
+          "end": 0.55,
+          "color": "white",
+          "size": 19
+        },
+        {
+          "type": "anchor",
+          "target": "coated",
+          "value": "Bụi phủ",
+          "position": [
+            412,
+            683
+          ],
+          "start": 0.57,
+          "end": 1,
+          "color": "gold",
+          "size": 20
+        }
+      ],
+      "sfx": [
+        {
+          "role": "transition",
+          "at": 0.14,
+          "action": "Basalt ló ra khỏi sống cát."
+        }
+      ]
+    },
+    {
+      "id": "s03_grain",
+      "layout": "macro",
+      "environment": "lab",
+      "composition": "perspectiveHandOff",
+      "objective": "Nhìn rõ mũ đinh, thân thép và mảng gỉ trên cùng một vật cụ thể. Chuyển tiêu điểm sang hạt khoáng đỏ như một phép tương tự, không gắn cấu trúc cái đinh lên mẫu Sao Hỏa.",
+      "camera": {
+        "mode": "path",
+        "recipe": "focus-transfer",
+        "target": "nail",
+        "center": [
+          274,
+          456
+        ],
+        "endTarget": "grain",
+        "subjectRadius": 0.86,
+        "rangeFactor": 1.03,
+        "yawBias": 1,
+        "pitchBias": 5,
+        "intent": "Lấy mảng gỉ làm mốc trước, đổi tầm chú ý sang hạt bụi mà không giả phóng lớn cùng một vật."
+      },
+      "entities": [
+        {
+          "id": "nail",
+          "asset": "iron-nail-sample",
+          "request": {
+            "id": "iron-nail-sample",
+            "variant": "patchy-rust",
+            "camera": [
+              "macro",
+              "orbit",
+              "dolly"
+            ]
+          },
+          "position": [
+            -0.84,
+            0.04,
+            0.2
+          ],
+          "radius": 0.88,
+          "rotation": -14
+        },
+        {
+          "id": "grain",
+          "asset": "oxide-coated-grain",
+          "position": [
+            0.74,
+            -0.14,
+            0.29
+          ],
+          "radius": 0.79,
+          "variant": "exterior",
+          "rotation": 20
+        },
+        {
+          "id": "slide",
+          "asset": "microscope-slide",
+          "position": [
+            0.66,
+            -0.72,
+            0.31
+          ],
+          "radius": 0.89,
+          "rotation": -20,
+          "opacity": 0.66
+        },
+        {
+          "id": "vial",
+          "asset": "sample-vial",
+          "position": [
+            -0.84,
+            -0.63,
+            -0.54
+          ],
+          "radius": 0.5,
+          "opacity": 0.72
+        }
+      ],
+      "host": {
+        "action": "inspect-sample",
+        "target": "nail",
+        "side": "right",
+        "x": 413,
+        "y": 617,
+        "scale": 0.63,
+        "motion": "explain",
+        "screenPath": [
+          {
+            "t": 0,
+            "x": 426,
+            "y": 633,
+            "scale": 0.5
+          },
+          {
+            "t": 0.4,
+            "x": 414,
+            "y": 620,
+            "scale": 0.58
+          },
+          {
+            "t": 1,
+            "x": 404,
+            "y": 614,
+            "scale": 0.61
+          }
+        ],
+        "start": 0.09,
+        "end": 0.72
+      },
+      "annotations": [
+        {
+          "type": "anchor",
+          "target": "nail",
+          "value": "Gỉ sắt",
+          "position": [
+            138,
+            338
+          ],
+          "start": 0.09,
+          "end": 0.58,
+          "color": "gold",
+          "size": 20
+        },
+        {
+          "type": "anchor",
+          "target": "grain",
+          "value": "Hạt khoáng đỏ",
+          "position": [
+            380,
+            516
+          ],
+          "start": 0.64,
+          "end": 1,
+          "color": "gold",
+          "size": 20
+        }
+      ],
+      "sfx": [
+        {
+          "role": "reveal",
+          "at": 0.63,
+          "action": "Chuyển mốc từ đinh gỉ rõ nét sang hạt khoáng."
+        }
+      ]
+    },
+    {
+      "id": "s04_wind",
+      "layout": "pov",
+      "environment": "surface",
+      "composition": "causePath",
+      "grade": "plasma",
+      "captionAnchor": "upper",
+      "objective": "Bám ngang mặt cồn. Một dòng hạt bật lên ở mặt đón gió, đi qua đỉnh và lắng xuống phía khuất, theo đường cong khác nhau tùy vị trí.",
+      "camera": {
+        "mode": "path",
+        "recipe": "tracking-zoom",
+        "target": "gust",
+        "center": [
+          276,
+          556
+        ],
+        "subjectRadius": 1.4,
+        "rangeFactor": 1.16,
+        "pitchBias": 3,
+        "yawBias": -15,
+        "intent": "Kéo máy đi ngang cùng quỹ đạo cao của bụi, nền cồn và địa mạo xa chuyển thị sai."
+      },
+      "entities": [
+        {
+          "id": "gust",
+          "position": [
+            -0.33,
+            0,
+            0
+          ],
+          "opacity": 0,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "position",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": [
+                    -0.33,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "t": 1,
+                  "value": [
+                    1.08,
+                    0.04,
+                    0
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "crest",
+          "asset": "barchan-dunes",
+          "position": [
+            0.3,
+            -0.6,
+            -0.06
+          ],
+          "radius": 2.13,
+          "rotation": -25
+        },
+        {
+          "id": "rear",
+          "asset": "yardang-field",
+          "position": [
+            0.33,
+            -0.84,
+            -3.1
+          ],
+          "radius": 3.07,
+          "rotation": 23
+        },
+        {
+          "id": "dust0",
+          "asset": "oxide-coated-grain",
+          "position": [
+            -1.66,
+            -0.31,
+            0.48
+          ],
+          "radius": 0.058,
+          "rotation": 0,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "position",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": [
+                    -1.66,
+                    -0.31,
+                    0.48
+                  ]
+                },
+                {
+                  "t": 0.27,
+                  "value": [
+                    -0.6,
+                    0.35,
+                    0.66
+                  ]
+                },
+                {
+                  "t": 0.57,
+                  "value": [
+                    0.96,
+                    0.41,
+                    0.64
+                  ]
+                },
+                {
+                  "t": 1,
+                  "value": [
+                    1.95,
+                    -0.49,
+                    0.54
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "keys",
+              "property": "rotation",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 0
+                },
+                {
+                  "t": 1,
+                  "value": 96
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dust1",
+          "asset": "abraded-oxide-grain",
+          "position": [
+            -1.63,
+            -0.31,
+            0.54
+          ],
+          "radius": 0.07200000000000001,
+          "rotation": 19,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "position",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": [
+                    -1.63,
+                    -0.31,
+                    0.54
+                  ]
+                },
+                {
+                  "t": 0.28200000000000003,
+                  "value": [
+                    -0.47,
+                    0.39699999999999996,
+                    0.66
+                  ]
+                },
+                {
+                  "t": 0.592,
+                  "value": [
+                    1.045,
+                    0.431,
+                    0.64
+                  ]
+                },
+                {
+                  "t": 1,
+                  "value": [
+                    2.059,
+                    -0.472,
+                    0.54
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "keys",
+              "property": "rotation",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 0
+                },
+                {
+                  "t": 1,
+                  "value": 120
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dust2",
+          "asset": "abraded-oxide-grain",
+          "position": [
+            -1.5999999999999999,
+            -0.31,
+            0.6
+          ],
+          "radius": 0.08600000000000001,
+          "rotation": 38,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "position",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": [
+                    -1.5999999999999999,
+                    -0.31,
+                    0.6
+                  ]
+                },
+                {
+                  "t": 0.29400000000000004,
+                  "value": [
+                    -0.33999999999999997,
+                    0.44399999999999995,
+                    0.66
+                  ]
+                },
+                {
+                  "t": 0.614,
+                  "value": [
+                    1.13,
+                    0.45199999999999996,
+                    0.64
+                  ]
+                },
+                {
+                  "t": 1,
+                  "value": [
+                    2.168,
+                    -0.454,
+                    0.54
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "keys",
+              "property": "rotation",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 0
+                },
+                {
+                  "t": 1,
+                  "value": 144
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dust3",
+          "asset": "oxide-coated-grain",
+          "position": [
+            -1.5699999999999998,
+            -0.31,
+            0.6599999999999999
+          ],
+          "radius": 0.1,
+          "rotation": 57,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "position",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": [
+                    -1.5699999999999998,
+                    -0.31,
+                    0.6599999999999999
+                  ]
+                },
+                {
+                  "t": 0.30600000000000005,
+                  "value": [
+                    -0.20999999999999996,
+                    0.491,
+                    0.66
+                  ]
+                },
+                {
+                  "t": 0.6359999999999999,
+                  "value": [
+                    1.2149999999999999,
+                    0.473,
+                    0.64
+                  ]
+                },
+                {
+                  "t": 1,
+                  "value": [
+                    2.277,
+                    -0.436,
+                    0.54
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "keys",
+              "property": "rotation",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 0
+                },
+                {
+                  "t": 1,
+                  "value": 168
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dust4",
+          "asset": "abraded-oxide-grain",
+          "position": [
+            -1.54,
+            -0.31,
+            0.72
+          ],
+          "radius": 0.114,
+          "rotation": 76,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "position",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": [
+                    -1.54,
+                    -0.31,
+                    0.72
+                  ]
+                },
+                {
+                  "t": 0.318,
+                  "value": [
+                    -0.07999999999999996,
+                    0.538,
+                    0.66
+                  ]
+                },
+                {
+                  "t": 0.6579999999999999,
+                  "value": [
+                    1.3,
+                    0.494,
+                    0.64
+                  ]
+                },
+                {
+                  "t": 1,
+                  "value": [
+                    2.386,
+                    -0.418,
+                    0.54
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "keys",
+              "property": "rotation",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 0
+                },
+                {
+                  "t": 1,
+                  "value": 192
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dust5",
+          "asset": "abraded-oxide-grain",
+          "position": [
+            -1.51,
+            -0.31,
+            0.78
+          ],
+          "radius": 0.128,
+          "rotation": 95,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "position",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": [
+                    -1.51,
+                    -0.31,
+                    0.78
+                  ]
+                },
+                {
+                  "t": 0.33,
+                  "value": [
+                    0.050000000000000044,
+                    0.585,
+                    0.66
+                  ]
+                },
+                {
+                  "t": 0.6799999999999999,
+                  "value": [
+                    1.385,
+                    0.515,
+                    0.64
+                  ]
+                },
+                {
+                  "t": 1,
+                  "value": [
+                    2.495,
+                    -0.4,
+                    0.54
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "keys",
+              "property": "rotation",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 0
+                },
+                {
+                  "t": 1,
+                  "value": 216
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dust6",
+          "asset": "oxide-coated-grain",
+          "position": [
+            -1.48,
+            -0.31,
+            0.84
+          ],
+          "radius": 0.14200000000000002,
+          "rotation": 114,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "position",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": [
+                    -1.48,
+                    -0.31,
+                    0.84
+                  ]
+                },
+                {
+                  "t": 0.342,
+                  "value": [
+                    0.18000000000000005,
+                    0.632,
+                    0.66
+                  ]
+                },
+                {
+                  "t": 0.702,
+                  "value": [
+                    1.47,
+                    0.536,
+                    0.64
+                  ]
+                },
+                {
+                  "t": 1,
+                  "value": [
+                    2.604,
+                    -0.382,
+                    0.54
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "keys",
+              "property": "rotation",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 0
+                },
+                {
+                  "t": 1,
+                  "value": 240
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "type": "settle",
+          "value": "Gió nhấc bụi",
+          "position": [
+            131,
+            427
+          ],
+          "start": 0.23,
+          "end": 0.57,
+          "color": "cyan",
+          "size": 20
+        },
+        {
+          "type": "settle",
+          "value": "Bụi lắng xuống",
+          "position": [
+            354,
+            667
+          ],
+          "start": 0.65,
+          "end": 0.99,
+          "color": "gold",
+          "size": 20
+        }
+      ],
+      "sfx": [
+        {
+          "role": "transformation",
+          "at": 0.36,
+          "action": "Gió cuốn những hạt nhỏ qua đỉnh cồn."
+        }
+      ]
+    },
+    {
+      "id": "s05_lab",
+      "layout": "split",
+      "environment": "lab",
+      "composition": "parallelComparison",
+      "objective": "Dùng hai khung cùng kích thước để đối chiếu ánh sáng phản xạ thu từ quỹ đạo với ánh sáng phản xạ của mẫu basalt pha ferrihydrit. Đây là minh họa quy trình đo, không vẽ phổ quan sát giả.",
+      "camera": {
+        "mode": "hold",
+        "target": "origin",
+        "offset": [
+          0,
+          2.1,
+          6.9
+        ],
+        "center": [
+          264,
+          434
+        ],
+        "intent": "Giữ góc quan sát ổn định và cho cùng vật liệu đỏ lưu lại khi giải thích kết quả."
+      },
+      "panels": [
+        {
+          "label": "QUAN SÁT TỪ QUỸ ĐẠO",
+          "color": "cyan",
+          "mute": [
+            "grain",
+            "slide",
+            "lamp",
+            "detector"
+          ],
+          "camera": {
+            "mode": "hold",
+            "target": "orbit",
+            "offset": [
+              0.14,
+              0.51,
+              6.22
+            ],
+            "center": [
+              295,
+              458
+            ]
+          }
+        },
+        {
+          "label": "MẪU TRONG PHÒNG THÍ NGHIỆM",
+          "color": "gold",
+          "mute": [
+            "mars",
+            "orbiter"
+          ],
+          "camera": {
+            "mode": "hold",
+            "target": "origin",
+            "offset": [
+              1.09,
+              1.26,
+              5.07
+            ],
+            "center": [
+              283,
+              451
+            ]
+          }
+        }
+      ],
+      "entities": [
+        {
+          "id": "origin",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "orbit",
+          "position": [
+            0,
+            0,
+            -1.02
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "mars",
+          "asset": "mars-globe",
+          "position": [
+            0.61,
+            -0.26,
+            -1.31
+          ],
+          "radius": 0.97,
+          "rotation": 27
+        },
+        {
+          "id": "orbiter",
+          "asset": "orbital-observatory",
+          "position": [
+            -0.9,
+            0.46,
+            -0.38
+          ],
+          "radius": 0.66,
+          "rotation": 30
+        },
+        {
+          "id": "grain",
+          "asset": "abraded-oxide-grain",
+          "position": [
+            0.48,
+            -0.27,
+            0.09
+          ],
+          "radius": 0.45,
+          "rotation": -4
+        },
+        {
+          "id": "slide",
+          "asset": "microscope-slide",
+          "position": [
+            0.35,
+            -0.54,
+            0.1
+          ],
+          "radius": 0.96,
+          "rotation": -13
+        },
+        {
+          "id": "lamp",
+          "asset": "light-probe",
+          "position": [
+            -0.94,
+            0.44,
+            -0.09
+          ],
+          "radius": 0.35,
+          "orientation": "screen",
+          "flatRotation": -14
+        },
+        {
+          "id": "detector",
+          "asset": "star-tracker",
+          "position": [
+            1.2,
+            0.59,
+            -0.12
+          ],
+          "radius": 0.4,
+          "rotation": 32
+        }
+      ],
+      "annotations": [
+        {
+          "type": "settle",
+          "value": "So ánh sáng phản xạ",
+          "position": [
+            267,
+            172
+          ],
+          "start": 0.15,
+          "end": 0.6,
+          "color": "white",
+          "size": 25
+        },
+        {
+          "type": "settle",
+          "value": "Ferrihydrit khớp hơn",
+          "position": [
+            270,
+            690
+          ],
+          "start": 0.7,
+          "end": 1,
+          "color": "gold",
+          "size": 22
+        }
+      ],
+      "sfx": [
+        {
+          "role": "reveal",
+          "at": 0.7,
+          "action": "Tên hợp chất hiện khi lời đọc nói đến mẫu khớp nhất."
+        }
+      ]
+    },
+    {
+      "id": "s06_payoff",
+      "layout": "cutaway",
+      "environment": "lab",
+      "composition": "revealPayoff",
+      "objective": "Kết ở bàn mẫu, không lặp lại góc toàn hành tinh. Hạt đỏ trên kính hiển vi giữ tiền cảnh còn đĩa Sao Hỏa thu nhỏ lùi phía sau. Giọt nước trong nhãn nêu dấu vết cổ, không mô tả nước lỏng hiện nay.",
+      "camera": {
+        "mode": "path",
+        "recipe": "rack-and-retreat",
+        "target": "grain",
+        "center": [
+          279,
+          444
+        ],
+        "endTarget": "field",
+        "subjectRadius": 0.89,
+        "rangeFactor": 1.07,
+        "yawBias": 7,
+        "pitchBias": 11,
+        "intent": "Từ hạt khoáng mở khoảng nhìn để thấy liên hệ với quy mô hành tinh nhưng chủ thể cuối vẫn là mẫu vật."
+      },
+      "entities": [
+        {
+          "id": "field",
+          "position": [
+            0.09,
+            0,
+            -0.07
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "plate",
+          "asset": "microscope-slide",
+          "position": [
+            0.14,
+            -0.68,
+            0.41
+          ],
+          "radius": 1.2,
+          "rotation": -16
+        },
+        {
+          "id": "grain",
+          "asset": "oxide-coated-grain",
+          "position": [
+            -0.38,
+            -0.18,
+            0.52
+          ],
+          "radius": 0.66,
+          "variant": "exterior",
+          "rotation": 20,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "rotation",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": -24
+                },
+                {
+                  "t": 1,
+                  "value": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "globe",
+          "asset": "mars-globe",
+          "position": [
+            1.12,
+            0.42,
+            -1.2
+          ],
+          "radius": 0.9,
+          "rotation": 26
+        },
+        {
+          "id": "water",
+          "asset": "liquid-droplet",
+          "position": [
+            0.65,
+            -0.44,
+            0.48
+          ],
+          "radius": 0.28,
+          "motion": [
+            {
+              "type": "keys",
+              "property": "opacity",
+              "keys": [
+                {
+                  "t": 0,
+                  "value": 0
+                },
+                {
+                  "t": 0.57,
+                  "value": 0
+                },
+                {
+                  "t": 0.79,
+                  "value": 0.77
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "case",
+          "asset": "sample-return-canister",
+          "position": [
+            -0.96,
+            -0.67,
+            -0.45
+          ],
+          "radius": 0.78,
+          "rotation": 22,
+          "opacity": 0.48
+        }
+      ],
+      "host": {
+        "action": "lift-specimen",
+        "target": "field",
+        "side": "left",
+        "x": 127,
+        "y": 624,
+        "scale": 0.68,
+        "motion": "explain",
+        "screenPath": [
+          {
+            "t": 0,
+            "x": 134,
+            "y": 642,
+            "scale": 0.6
+          },
+          {
+            "t": 0.62,
+            "x": 124,
+            "y": 625,
+            "scale": 0.68
+          },
+          {
+            "t": 1,
+            "x": 119,
+            "y": 641,
+            "scale": 0.63
+          }
+        ],
+        "start": 0.18,
+        "end": 0.98
+      },
+      "annotations": [
+        {
+          "type": "settle",
+          "value": "Dấu vết nước xưa",
+          "position": [
+            345,
+            603
+          ],
+          "start": 0.64,
+          "end": 1,
+          "color": "cyan",
+          "size": 22
+        }
+      ],
+      "sfx": [
+        {
+          "role": "payoff",
+          "at": 0.73,
+          "action": "Giọt nước là ký hiệu cho môi trường cổ, không phải nước hiện tại."
+        }
+      ]
+    }
+  ]
+}
