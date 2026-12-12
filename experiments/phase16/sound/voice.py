@@ -65,6 +65,7 @@ def voice_identity():
 def main():
     arguments=argparse.ArgumentParser()
     arguments.add_argument('manifests',type=Path,nargs='*')
+    arguments.add_argument('--output',type=Path,default=DEST/'VOICE_LICENSE.json')
     args=arguments.parse_args()
     review=voice_identity()
     row={}
@@ -88,8 +89,8 @@ def main():
         row[p.parent.name]={**voice_gate(utterances,review),'utteranceCount':len(utterances),'manifestSha256':sha(p),
             'cacheReceiptSha256ByShot':{u['shotId']:u.get('voiceCacheReceiptSha256') for u in utterances}}
     result={**review,'episodes':row,'humanApproval':'HUMAN_REVIEW_PENDING','autoPublishAllowed':False}
-    DEST.mkdir(parents=True,exist_ok=True)
-    save(DEST/'VOICE_LICENSE.json',result)
+    args.output.parent.mkdir(parents=True,exist_ok=True)
+    save(args.output,result)
     print({k:v['status'] for k,v in row.items()},flush=True)
 if __name__=='__main__':main()
 

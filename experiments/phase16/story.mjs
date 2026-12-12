@@ -57,7 +57,10 @@ function sequence(a=[],b=[]){
   return dp.at(-1)/Math.max(a.length,b.length);
 }
 export function similarity(a,b){
-  const script=jaccard(shingles(a.script),shingles(b.script));
+  const phrasesA=shingles(a.script),phrasesB=shingles(b.script);
+  const script=jaccard(phrasesA,phrasesB);
+  const common=[...phrasesA].filter(s=>phrasesB.has(s)).length;
+  const containment=common/Math.max(1,Math.min(phrasesA.size,phrasesB.size));
   const scene=sequence(a.scenes,b.scenes);
   const visuals=sequence(a.compositions,b.compositions);
   const camera=sequence(a.cameras,b.cameras);
@@ -68,11 +71,11 @@ export function similarity(a,b){
   const sameRevision=Boolean(a.lineage&&a.lineage===b.lineage);
   const flags=[];
   if(topic&&!sameRevision)flags.push('RELATED_TOPIC');
-  if(script>=.82&&!sameRevision)flags.push('SCRIPT_COPY_REVIEW');
+  if(common>=6&&(script>=.82||script>=.65&&containment>=.93)&&!sameRevision)flags.push('SCRIPT_COPY_REVIEW');
   if(visuals>=.83&&camera>=.83&&Math.max(acting,sound)>=.8&&a.scenes.length>=4&&b.scenes.length>=4)flags.push('TEMPLATE_REPEATED_REVIEW');
   if(scene>=.83)flags.push('SCENE_SEQUENCE_REVIEW');
   if(sameRevision)flags.push('KNOWN_REVISION');
-  return {a:a.id,b:b.id,script,scene,visuals,camera,acting,sound,topic,ending,sameRevision,flags,
+  return {a:a.id,b:b.id,script,containment,scene,visuals,camera,acting,sound,topic,ending,sameRevision,flags,
     education:a.takeaway===b.takeaway?'same-stated-takeaway':'different-stated-takeaways'};
 }
 export function related(memory,topic,tags=[],limit=5){

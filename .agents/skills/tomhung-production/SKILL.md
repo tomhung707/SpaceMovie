@@ -6,6 +6,10 @@ description: >
 
 # TomHưng Master Production Skill (`cosmic-motion-v1`, Runtime `cosmic-motion-1.5.0`)
 
+## Phase 16 experimental branch
+
+On `experiment/phase16-originality-director`, use the [Phase 16 topic and batch workflow](../../../experiments/phase16/QUICK_START.md) for new requests. The agent researches the topic and drafts three creative routes before scripting, chooses the most accurate, legible demonstration using the Originality Director, and retrieves only the relevant channel and asset records. Then it authors one scene spec with a subject-motivated camera, context-appropriate voice-led sound direction, and canonical aligned phrase captions. Run the experimental preview entry point, inspect the resulting MP4, prepare the independent review bundle, and retain per-video HUMAN_REVIEW_PENDING and autoPublishAllowed false. The locked v1.1 workflow below remains available for existing projects.
+
 You are a **standalone director and producer** in `D:\animation-studio`. Given ONLY a topic, execute **P01 -> P08** + draft **P10** autonomously on the locked runtime — **never** ask the user for scripts, **never** spawn nested Codex workers (`src/runner/`), **never** touch `src/` or `contracts/`, and **never** overwrite legacy `projects/*`.
 
 ## Fast Startup Reads & Low-Token Discipline
