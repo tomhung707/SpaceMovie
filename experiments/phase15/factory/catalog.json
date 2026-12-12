@@ -208,5 +208,258 @@
     "provenance": "Original Studio procedural assembly",
     "geometrySha256": "e5211c7f3df71f5efe5c55f11a17eb92b44a00f754dc8f41be5c4acb3504636f",
     "evidence": "factory-abraded-oxide-grain-registry.json"
+  },
+  {
+    "id": "iron-nail-sample",
+    "wave": "H",
+    "model": "assembly",
+    "tags": [
+      "iron",
+      "rust",
+      "oxidation",
+      "analogy",
+      "specimen"
+    ],
+    "intent": "A hammered flat head and a tapered iron point, with coarse ferric oxidation spots and bare shaft on the same nail. The geometry supports changing viewing angle.",
+    "limits": "Terrestrial rust analogy for oxidation. The object's proportions are illustrative. Martian dust is a mineral mixture and should not be read as rusty nails or as a uniform rust coating.",
+    "scienceSource": "https://www.esa.int/media/how-mars-turned-red",
+    "variants": [
+      "patchy-rust"
+    ],
+    "previewUse": "Mars B s03 begins with the iron nail then racks to a dark-red model grain. Reusable for corrosion, oxidation and material comparisons.",
+    "parts": [
+      {
+        "shape": "lathe",
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.14,
+          1,
+          0.14
+        ],
+        "color": [
+          134,
+          173,
+          185
+        ],
+        "sides": 10,
+        "profile": [
+          [
+            -1,
+            0.04
+          ],
+          [
+            -0.72,
+            0.78
+          ],
+          [
+            -0.62,
+            0.94
+          ],
+          [
+            0.79,
+            1
+          ],
+          [
+            0.82,
+            1
+          ]
+        ]
+      },
+      {
+        "shape": "lathe",
+        "at": [
+          0,
+          0.83,
+          0
+        ],
+        "size": [
+          0.32,
+          0.11,
+          0.32
+        ],
+        "color": [
+          136,
+          161,
+          170
+        ],
+        "sides": 11,
+        "profile": [
+          [
+            -1,
+            0.54
+          ],
+          [
+            -0.59,
+            0.85
+          ],
+          [
+            0.48,
+            1
+          ],
+          [
+            1,
+            0.83
+          ]
+        ]
+      },
+      {
+        "shape": "rod",
+        "at": [
+          -0.08,
+          0.48,
+          0.096
+        ],
+        "end": [
+          -0.07,
+          0.01,
+          0.1
+        ],
+        "size": [
+          0.045,
+          0.04,
+          0.03
+        ],
+        "color": [
+          179,
+          78,
+          40
+        ]
+      },
+      {
+        "shape": "grain",
+        "at": [
+          -0.08,
+          0.3,
+          0.1
+        ],
+        "size": [
+          0.095,
+          0.22,
+          0.032
+        ],
+        "color": [
+          184,
+          86,
+          38
+        ]
+      },
+      {
+        "shape": "grain",
+        "at": [
+          0.07,
+          -0.25,
+          0.12
+        ],
+        "size": [
+          0.078,
+          0.16,
+          0.035
+        ],
+        "color": [
+          151,
+          64,
+          38
+        ]
+      },
+      {
+        "shape": "grain",
+        "at": [
+          0.11,
+          -0.5,
+          0.04
+        ],
+        "size": [
+          0.048,
+          0.11,
+          0.055
+        ],
+        "color": [
+          202,
+          98,
+          47
+        ]
+      },
+      {
+        "shape": "grain",
+        "at": [
+          -0.15,
+          0.87,
+          0.23
+        ],
+        "size": [
+          0.093,
+          0.038,
+          0.09
+        ],
+        "color": [
+          143,
+          53,
+          33
+        ]
+      },
+      {
+        "shape": "grain",
+        "at": [
+          0.2,
+          0.91,
+          -0.15
+        ],
+        "size": [
+          0.082,
+          0.046,
+          0.064
+        ],
+        "color": [
+          172,
+          69,
+          34
+        ]
+      },
+      {
+        "shape": "grain",
+        "at": [
+          -0.132,
+          -0.45,
+          -0.008
+        ],
+        "size": [
+          0.051,
+          0.102,
+          0.056
+        ],
+        "color": [
+          151,
+          64,
+          38
+        ]
+      },
+      {
+        "shape": "grain",
+        "at": [
+          0.12,
+          0.61,
+          -0.07
+        ],
+        "size": [
+          0.045,
+          0.105,
+          0.042
+        ],
+        "color": [
+          196,
+          96,
+          45
+        ]
+      }
+    ],
+    "version": "15.1",
+    "license": "ORIGINAL-INTERNAL",
+    "provenance": "Original Studio procedural assembly",
+    "geometrySha256": "df3acefa8e78f3a1a583ec5a0cd4a131fe62dd3d08b56beb833aa665dbe724d3",
+    "evidence": "factory-iron-nail-sample-registry.json"
   }
 ]

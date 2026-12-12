@@ -7,7 +7,7 @@ import {records} from './registry.mjs';
 import {drawAssembly,record,oxideBlueprint} from './fabrication.mjs';
 import {certifyBatch} from './gallery.mjs';
 const here=path.dirname(fileURLToPath(import.meta.url));
-const out=path.resolve(here,'../../../../out/phase15-review');
+const out=process.env.TOMHUNG_FACTORY_REVIEW??path.resolve(here,'../../../../out/phase15-review');
 const catalog=path.join(here,'factory/catalog.json');
 const hash=x=>createHash('sha256').update(x).digest('hex');
 const matches=(values,needs)=>(needs??[]).every(key=>values?.includes(key));

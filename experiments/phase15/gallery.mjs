@@ -9,7 +9,7 @@ import {cloudRecords,drawCloud} from './clouds.mjs';
 
 const here=path.dirname(fileURLToPath(import.meta.url));
 const studio=path.resolve(here,'../../../..');
-const out=path.join(studio,'out/phase15-review');
+const out=process.env.TOMHUNG_FACTORY_REVIEW??path.join(studio,'out/phase15-review');
 const sha=text=>createHash('sha256').update(text).digest('hex');
 export async function certifyBatch(batch,records,draw){
   const {chromium}=await import(pathToFileURL(path.join(studio,'.cache/phase14a-lemo-native/lemo-opuscar/node_modules/playwright-core/index.mjs')));

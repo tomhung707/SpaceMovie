@@ -17,7 +17,7 @@ const studio=path.resolve(here,'../../../..');
 const cache=process.env.PHASE_SCENE_CACHE??path.join(studio,'.cache','phase14c-run');
 const browserRoot=process.env.PHASE_SCENE_BROWSER_ROOT??here;
 const out=process.env.PHASE14C_OUT??path.join(studio,'out','phase14c-review');
-const dist=process.env.PHASE14C_WEB??path.join(cache,'web');
+const dist=path.resolve(process.env.PHASE14C_WEB??path.join(cache,'web'));
 const workers=4;
 const args=process.argv.slice(2);
 const clock=()=>performance.now();
