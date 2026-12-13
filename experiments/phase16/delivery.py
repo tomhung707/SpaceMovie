@@ -78,8 +78,17 @@ def episode_delivery(folder, proof, duration):
         members['publish-package/status.json']=publish/'status.json'
     members.update({f'film-modules/{p.name}':p for p in (folder/'film-modules').glob('*.mjs')})
     for directory in ('thumbnail','thumbnail-2160'):
-        members.update({f'{directory}/{p.name}':p for p in (folder/directory).glob('*')
-                        if p.is_file() and p.suffix in ('.png','.jpg','.json')})
+        image_folder=folder/directory
+        thumbnail_report=image_folder/'thumbnail-qa.json'
+        if not thumbnail_report.is_file():
+            continue
+        thumbnail_qa=read(thumbnail_report)
+        if thumbnail_qa.get('previewSha256')!=proof['sha256']:
+            continue
+        accepted={'thumbnail-spec.json','thumbnail-qa.json','cover-frame.json'}
+        accepted.update(item['id']+suffix for item in thumbnail_qa['rendered'] for suffix in ('.png','.jpg'))
+        members.update({f'{directory}/{name}':image_folder/name for name in sorted(accepted)
+                        if (image_folder/name).is_file()})
     zip_review(folder/'review-lite.zip',{n:f for n,f in members.items() if n in LITE|THUMB_LITE},5_000_000)
     zip_review(folder/'full-archive.zip',members)
     for name in ('review-lite.zip','full-archive.zip'):members[name]=folder/name

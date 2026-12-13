@@ -66,6 +66,10 @@ def verify(resource, report):
         assert all(read(folder/'thumbnail/thumbnail-qa.json')['cacheHit'] is True for folder in artifacts)
         invoke('thumbnail-variants',titles[0])
         assert len(list((artifacts[0]/'thumbnail').glob('*.png')))==3
+        assert 'thumbnail/variant-2.png' in read(artifacts[0]/'delivery-manifest.json')['files']
+        invoke('thumbnail-only',titles[0])
+        assert (artifacts[0]/'thumbnail/variant-2.png').is_file()
+        assert 'thumbnail/variant-2.png' not in read(artifacts[0]/'delivery-manifest.json')['files']
         invoke('thumbnail',titles[0],'--thumbnail-2160')
         with Image.open(artifacts[0]/'thumbnail-2160/thumbnail.png') as image:
             assert image.size==(2160,3840)
@@ -83,7 +87,8 @@ def verify(resource, report):
         result={'status':'PASS','batchSize':2,'newTicketDefaults':True,'candidateIsOptIn':True,
                 'thumbnailCacheColdSeconds':round(cold,3),'thumbnailCacheWarmSeconds':round(warm,3),
                 'batchZipBytes':batch[0].stat().st_size,'Native2160x3840':True,'variants':3,
-                'audioPreviewCaptionsCheckpointPreserved':True,'approvalGate':'HUMAN_REVIEW_PENDING','autoPublishAllowed':False}
+                'audioPreviewCaptionsCheckpointPreserved':True,'onlyCurrentThumbnailEvidenceInManifest':True,
+                'approvalGate':'HUMAN_REVIEW_PENDING','autoPublishAllowed':False}
         report.parent.mkdir(parents=True,exist_ok=True)
         report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
         print(json.dumps(result,ensure_ascii=False))
