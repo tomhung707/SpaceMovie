@@ -6,7 +6,6 @@ import shutil
 
 from typography import HERE, read, run, save, sha
 from delivery import file_record, zip_review
-from review import EPISODES
 
 
 def package(studio):
@@ -14,6 +13,8 @@ def package(studio):
     final=studio/'out/deliveries/batches/vu-tru-bi-an-batch-01-final'
     masters=studio/'out/deliveries/batches/vu-tru-bi-an-batch-01-master'
     manifest=read(masters/'MASTER_MANIFEST.json')
+    episodes=[row['episode'] for row in manifest['masters']]
+    assert len(episodes)==len(set(episodes))==5
     assert sha(final/'vu-tru-bi-an-batch-01-final-review.zip')==manifest['approvedBatchReviewSha256']
     for row in manifest['masters']:
         e=row['episode']
@@ -38,7 +39,7 @@ def package(studio):
     for size,count in [('full',20),('phone',20),('small',20)]:
         qa=read(folder/f'font-qa-{size}.json')
         assert len(qa)==count and all(q['status']=='PASS' and q['fontLoaded'] for q in qa)
-    for e in EPISODES:
+    for e in episodes:
         sub=folder/'thumbnails'/e
         for name in ('A.png','B.png','C.png','B.jpg','C.jpg','thumbnail-spec.json','thumbnail-qa.json'): add(sub/name)
     for e in ('03-sao-thien-vuong','04-sao-thuy'):
