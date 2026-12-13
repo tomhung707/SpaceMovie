@@ -35,7 +35,13 @@ def prepare_voice(draft,slug):
     locked.resource_links()
     locked.run(slug)
 
-def preview(draft,slug,check,channel=None,*,native=False):
+V3_ORIGINATE_DIGESTS={
+    'b4104980afffd2071c628b7af9ce3bbc645178e1fdf5c1e83767c594f47aeb44',
+    '95db7cd503b1980bf974321ccf94c711774043b399cce0bc12c2d2643ed9d3e3',
+}
+
+
+def preview(draft,slug,check,channel=None,*,native=False,typography=None):
     project_id='cosmic-tomhung-'+slug
     project=ROOT/'projects'/project_id
     source=ROOT/'out'/project_id
@@ -48,7 +54,8 @@ def preview(draft,slug,check,channel=None,*,native=False):
     hashes={k:sha(v) for k,v in inputs.items()}
     if native:
         from native_backend import NativeFilm
-        film=NativeFilm(draft/'film.mjs',CACHE/'native')
+        renderer=typography or NativeFilm
+        film=renderer(draft/'film.mjs',CACHE/'native')
         hashes['native']=film.identity()
         evidence_files_native=['native-events.json','native-visual-qa.json','asset-resolution.json','film.mjs']
     else:
@@ -64,7 +71,14 @@ def preview(draft,slug,check,channel=None,*,native=False):
     if native and caption_edits.is_file():hashes['displayCaptionEdits']=sha(caption_edits)
     if phase.exists():
         old=read(phase)
-        if old.get('stage')=='RENDERED' and old['inputHashes']==hashes and not check:
+        previous=old.get('inputHashes',{})
+        previous_originate=previous.get('authoringRuntime',{}).get('experiments/phase16/originate.py')
+        comparable=hashes
+        if typography is None and previous_originate in V3_ORIGINATE_DIGESTS:
+            # The v3.0 renderer path is unchanged when no typography candidate is selected.
+            comparable={**hashes,'authoringRuntime':{**hashes['authoringRuntime'],
+                        'experiments/phase16/originate.py':previous_originate}}
+        if old.get('stage')=='RENDERED' and previous==comparable and not check:
             evidence_files=['resolved-spec.json','aligned-timeline.json','music-license-gate.json','VOICE_LICENSE.json',output_name+'-render.json',
                             'subtitles.srt','display-captions.srt','subtitle-qa.json','voice-transcript.txt','master-audio.m4a','audio-qa-v2-report.json']+evidence_files_native
             if video.exists() and old['previewSha256']==sha(video) and all((folder/p).is_file() and

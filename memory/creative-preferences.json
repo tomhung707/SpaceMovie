@@ -16,6 +16,12 @@
     "showEducationalCallouts": true,
     "showScaleDisclaimerWhenRequired": false
   },
+  "phase19Candidate": {
+    "status": "HUMAN_REVIEW_PENDING",
+    "direction": "Ch? d?y, vi?n bo, d? ??c tr?n m?n h?nh ?i?n tho?i. ?u ti?n Anton cho Hook, thumbnail v? s?; Paytone One cho ph? ??; Be Vietnam Pro Bold cho nh?n khoa h?c. Duy?t b?ng h?nh th?c t? tr??c khi kh?a.",
+    "thumbnail": "D?ng h?nh Native v? nh?n v?t TomH?ng ?? thi?t k? ri?ng theo n?i dung; ??i chi?u b? c?c g?n ??y, gi?i h?n m?t ??n hai c?m m?u v? tr?nh props c? s? ?ang ch?y.",
+    "displayCaptions": "T? c?m c? ngh?a theo trang l?i ?? c?n ch?nh. Gi? m?c g?c v? ph? ?? accessibility."
+  },
   "typographyHierarchy": {
     "level1Primary": [
       "Curiosity hook question or surprise discovery headline (1-6 concise words)",

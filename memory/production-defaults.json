@@ -59,6 +59,14 @@
     "qaReport": "hook-qa-report.json"
   },
   "defaultMode": "quality",
+  "phase19ThumbnailTypography": {
+    "status": "HUMAN_REVIEW_PENDING",
+    "thumbnailDirectorForNewNativeTickets": true,
+    "defaultInVideoTypography": "v3.0",
+    "candidateOptIn": "--typography-candidate",
+    "candidateFontRegistry": "assets/fonts/phase19/registry.json",
+    "thumbnailPath": "thumbnail/thumbnail.png"
+  },
   "audioMixPresetDefault": "cinematic-balanced",
   "audioMixPresetsAllowed": ["cinematic-balanced", "cinematic-energetic", "original-soft"],
   "audioPresetLockStatus": "locked",
