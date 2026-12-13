@@ -9,6 +9,7 @@ import type { ProductionMode } from '../../contracts/memory.schema.ts';
 import { MOTION_RUNTIME_VERSION } from '../../contracts/motion.schema.ts';
 import { AudioRegistrySchema, VisualRegistrySchema } from '../../contracts/registry.schema.ts';
 import { DEFAULT_PRODUCTION_VISIBILITY_POLICY } from '../../contracts/visibility.ts';
+import { CompiledTimelineSchema } from '../../contracts/timeline.schema.ts';
 import { generateVoManifest } from '../../scripts/audio/manifest.ts';
 import { createReviewBundleZip } from '../../scripts/qa/package-review-bundle.ts';
 import { AUDIO_MIX_PRESETS } from '../audio/mix/audio-presets.ts';
@@ -46,6 +47,7 @@ import { generatePublishPackage } from './publish-package.ts';
 import { assertReleaseMusic, musicMixIsCurrent, musicReleaseReadiness, recordMusicMix, recordMusicPreview,
   TOMHUNG_RELEASE_BGM } from './music-license.ts';
 import { assertCurrentPreviewQa, previewQaEvidenceFile, writePreviewQaEvidence } from './preview-evidence.ts';
+import { nativeStemProfileMatches } from './native-stem-cache.ts';
 
 const DEFAULT_CHROME = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const TOMHUNG_PRODUCTION_LOCK = 'tomhung-production-v1.1';
@@ -867,13 +869,6 @@ export function compileAndMixProject(options: ProductionStageOptions) {
   const audioQaV2Path = path.join(outDir, 'audio-qa-v2-report.json');
   const stemsDir = path.join(outDir, 'stems');
   const nativeDonorStems = brief.id.endsWith('-lemo') && options.nativeDonorStems;
-  // A cached full export can satisfy a Native donor request. A later request
-  // for the full export of the same Native project must have its raw stems.
-  const cachedStemProfileAvailable = !brief.id.endsWith('-lemo') ||
-    (nativeDonorStems ? ['dialogue.wav', 'ambience.wav', 'bgm.wav', 'background.wav',
-      'sfx.wav', 'underscore.wav', 'sfx-post-duck.wav'] :
-      ['narration.wav', 'dialogue-track.wav', 'foley.wav', 'score.wav', 'cinematicSfx.wav'])
-      .every((name) => (fs.statSync(path.join(stemsDir, name), { throwIfNoEntry: false })?.size ?? 0) > 0);
 
   const isCosmic = brief.style === 'cosmic-motion-v1';
   const effectivePreset: AudioMixPreset | undefined = isCosmic
@@ -905,17 +900,21 @@ export function compileAndMixProject(options: ProductionStageOptions) {
     !options.force &&
     canSkipStage(state, 'compile', inputHash, root) &&
     canSkipStage(state, 'mix', inputHash, root) &&
-    cachedStemProfileAvailable &&
     (!isCosmic || musicMixIsCurrent(root, outDir, audioMasterWav, audioRegistry))
   ) {
-    return {
-      storyboard: readJson(storyboardPath),
-      timeline: readJson(timelinePath),
-      compileTimeMs: 0,
-      mixWallMs: 0,
-      cacheStatus: 'hit' as const,
-      outDir,
-    };
+    const savedTimeline = readJson(timelinePath);
+    const nativeTimeline = brief.id.endsWith('-lemo') ? CompiledTimelineSchema.safeParse(savedTimeline) : undefined;
+    if (!nativeTimeline || (nativeTimeline.success &&
+      nativeStemProfileMatches(stemsDir, nativeTimeline.data, nativeDonorStems === true))) {
+      return {
+        storyboard: readJson(storyboardPath),
+        timeline: savedTimeline,
+        compileTimeMs: 0,
+        mixWallMs: 0,
+        cacheStatus: 'hit' as const,
+        outDir,
+      };
+    }
   }
 
   fs.mkdirSync(outDir, { recursive: true });

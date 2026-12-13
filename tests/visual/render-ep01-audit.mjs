@@ -11,7 +11,7 @@ import { compileTimeline } from '../../src/compiler/timeline-compiler.ts';
 import { actionTiming } from '../../src/visual/hd2d/motion.ts';
 import { extractMotionContacts } from '../../src/visual/motions/contacts.ts';
 
-const output = resolve('out/tomhung-ep01-last-guest/ab-phase7');
+const output = resolve(process.env.EP01_WEBGL_OUTPUT ?? 'out/tomhung-ep01-last-guest/ab-phase7');
 const sheetIds = ['s01', 's02', 's03', 's04', 's05', 's06', 's07', 's10', 's19', 's21', 's22', 's28'];
 const requested = process.argv.find((arg) => arg.startsWith('--shots='))?.slice(8).split(',') ?? sheetIds;
 const repeatIds = new Set(['s02', 's04', 's10', 's19', 's22']);

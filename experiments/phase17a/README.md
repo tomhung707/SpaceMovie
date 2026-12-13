@@ -1,10 +1,10 @@
-# TomHưng × Lemo Native · Phase 17A
+# Lemo Native cho TomHưng Production v3.0
 
-Nhánh thử nghiệm dùng Lemo Native mặc định cho preview TomHưng. Production Lock v2.0 vẫn dùng được bằng lựa chọn visual backend tomhung-v2. Preview và checkpoint Native có hậu tố -lemo để không đè tập v2.0 trùng chủ đề. Tập Native đang ở HUMAN_REVIEW_PENDING và giữ autoPublishAllowed false.
+Production v3.0 dùng Lemo Native cho chủ đề mới. Preview và checkpoint Native có hậu tố `-lemo`. Ticket v2 dùng `tomhung-v2`. Mỗi tập giữ `HUMAN_REVIEW_PENDING` cho đến khi chủ dự án duyệt và giữ `autoPublishAllowed: false`.
 
 ## Chuẩn bị
 
-Cần workspace TomHưng có sẵn môi trường voice local, FFmpeg, Chrome, Node, npm và phụ thuộc dự án. Ghim Lemo bằng lemo-lock.json. Có thể dùng checkout đã ghim từ benchmark hoặc clone từ repo chính thức rồi checkout đúng commit 439b98af08b04400f8fd8a8dd19cd773c0c96532. Cài dependency bằng npm.cmd ci tại checkout Lemo. Đặt LEMO_OPUSCAR_HOME trỏ tới checkout này. Nếu Chrome ở vị trí khác mặc định, đặt PLAYWRIGHT_CHROME tới executable. Khi dùng worktree riêng, TOMHUNG_RESOURCE_ROOT có thể trỏ về workspace lưu voice và tài nguyên hiện có.
+Cần môi trường giọng local, FFmpeg, Chrome, Node, npm và phụ thuộc đã cài. Workspace chính dùng checkout Lemo ở `.cache/lemo-opuscar` theo [lemo-lock.json](lemo-lock.json). Trên máy mới, checkout đúng commit `439b98af08b04400f8fd8a8dd19cd773c0c96532` rồi chạy `npm.cmd ci` tại checkout Lemo. Nếu tài nguyên nằm ở vị trí khác, `LEMO_OPUSCAR_HOME` trỏ đến checkout ghim, `PLAYWRIGHT_CHROME` chọn Chrome và `TOMHUNG_RESOURCE_ROOT` chọn workspace tài nguyên.
 
 Lemo được đọc trực tiếp từ checkout đã ghim. Nhánh chứa code cầu nối và hình gốc của TomHưng. Tài liệu, demo, font, soundtrack và media của Lemo không thuộc gói tích hợp. Đọc thông báo bản quyền và các phân lớp giấy phép tại [LICENSE của bản ghim](https://github.com/lemomo-ai/lemo-opuscar/blob/439b98af08b04400f8fd8a8dd19cd773c0c96532/LICENSE).
 
@@ -15,6 +15,6 @@ Lemo được đọc trực tiếp từ checkout đã ghim. Nhánh chứa code c
 3. Chạy npm.cmd run tomhung -- plan "Chủ đề?" và npm.cmd run tomhung -- preview "Chủ đề?". Có thể đưa nhiều chủ đề làm các đối số riêng để chạy batch, hoặc dùng resume với cùng lựa chọn backend.
 4. Đọc preview MP4 và contact sheet. Lưu các quan sát theo từng shot cùng previewSha256 hiện tại, rồi đưa vào lệnh semantic-review như v2.0. Tập đã xong nằm ở out/deliveries/cosmic-tomhung-topic-<id>-lemo/. Con người duyệt từng preview.
 
-CLI cache theo nội dung film, module, trình render ghim và timeline đã căn lời. Có thể phối lại âm thanh từ ảnh đã cache nếu đầu vào hình không đổi. Voice và alignment tiếp tục dùng cache hiện có. Phase 17A kiểm chứng 540×960, 30 fps; Native master nằm ngoài bản thử nghiệm.
+CLI cache theo nội dung film, module, renderer ghim và timeline đã căn lời. Có thể phối lại âm thanh từ ảnh đã cache nếu đầu vào hình không đổi. Preview Native 540×960 và master Native 1080×1920 cùng 30 fps. Master cần phê duyệt theo SHA-256 và qua preflight.
 
-Để dùng lại v2.0 trong nhánh này, thêm --visual-backend tomhung-v2 vào mọi lệnh tomhung của tập, kể cả status và resume. Quy trình local được mô tả ở [Quick Start v2.0](../phase16/TOMHUNG_QUICK_START.md).
+Với ticket v2.0, thêm `--visual-backend tomhung-v2` vào mọi lệnh của tập, kể cả status và resume. [Quick Start v3.0](../../docs/TOMHUNG_QUICK_START.md) · [Quick Start v2.0](../../docs/TOMHUNG_V2_QUICK_START.md)

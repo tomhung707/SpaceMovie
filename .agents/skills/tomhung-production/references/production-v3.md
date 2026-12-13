@@ -1,6 +1,6 @@
-# Production v3.0 RC
+# Production v3.0
 
-The maintenance checkout inherits the unreleased v3.0 RC. Git `main` and tag `tomhung-production-v2.0` identify the released version. `npm.cmd run tomhung -- init` in this checkout selects `lemo-native`. Use the ticket's backend for every command when resuming older work.
+Git `main` runs Production v3.0. `npm.cmd run tomhung -- init` selects `lemo-native` for a new topic. Use the ticket's backend when resuming. Tag `tomhung-production-v2.0` is the separate rollback checkpoint.
 
 1. Initialize the ticket with `npm.cmd run tomhung -- init "<topic>"`. Research primary sources, resolve claims and assumptions, choose a distinct story route and author `editorial.json`. Use [editorial guidance](research-and-editorial.md) at this stage.
 2. Run `voice` for aligned narration, then author the film and display phrases. Use [Native authoring](lemo-authoring.md) and [audio and subtitles](audio-and-subtitles.md) as needed.

@@ -23,16 +23,24 @@
   "runtimeVersion": "cosmic-motion-1.5.0",
   "productionLockTag": "tomhung-production-v1.1",
   "productionRelease": {
-    "version": "2.0",
-    "tag": "tomhung-production-v2.0",
+    "version": "3.0.0",
+    "status": "RELEASED",
+    "tag": "tomhung-production-v3.0",
     "entrypoint": "npm.cmd run tomhung",
+    "defaultVisualBackend": "lemo-native",
+    "legacyV2VisualBackend": "tomhung-v2",
+    "voiceId": "voice-tomhung",
+    "voicePreset": "Xuân Vĩnh",
+    "characterId": "tomhung-cosmic-v1",
+    "audioMixPreset": "cinematic-balanced",
+    "automaticSoundDirection": true,
     "deliveryRoot": "out/deliveries",
     "preview": {"width": 540, "height": 960, "fps": 30},
     "master": {"width": 1080, "height": 1920, "fps": 30},
     "statusPerVideo": "HUMAN_REVIEW_PENDING",
     "masterApprovalPerPreviewSha256": true,
     "autoPublishAllowed": false,
-    "capabilities": ["Hook Director", "Signature Sound", "Originality Director", "Scientific Fact Checking", "Universal Scene Composer", "Cinematic Camera", "Character Director", "Channel Memory", "Asset Retrieval", "Asset Factory", "Automatic Music Director", "Automatic SFX Direction", "Semantic QA", "Subtitle Readability QA", "Music License Gate", "Human Approval"]
+    "capabilities": ["Hook Director", "Signature Sound", "Originality Director", "Scientific Fact Checking", "Lemo Native Animation", "Cinematic Camera", "Character Director", "Channel Memory", "Asset Retrieval", "Automatic Music Director", "Automatic Sound Direction", "Editorial QA", "Semantic QA", "Subtitle Readability QA", "Music License Gate", "Native HD Master", "Batch Production", "Cache and Resume", "Human Approval"]
   },
   "releaseLock": {
     "tag": "tomhung-production-v1.1",
@@ -41,13 +49,6 @@
     "defaultBgmAssetId": "tomhung-nebula-reverie",
     "deliveryRoot": "out/deliveries",
     "musicLicenseGate": "required-for-master-and-public-release"
-  },
-  "releaseCandidate": {
-    "version": "3.0",
-    "status": "RC_UNRELEASED",
-    "checkoutNote": "On Native RC and maintenance checkouts, experiments/phase16/topic.py defaults to lemo-native. The productionRelease above describes the released v2.0 checkout.",
-    "defaultVisualBackend": "lemo-native",
-    "legacyV2VisualBackend": "tomhung-v2"
   },
   "hookDirector": {
     "enabledForNewShorts": true,

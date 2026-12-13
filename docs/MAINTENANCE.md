@@ -1,6 +1,6 @@
 # Bảo trì Animation Studio
 
-`maintenance/phase18-cleanup` kế thừa RC Phase 17C. Release trên `main` là v2.0. Xem [đường gọi runtime](RUNTIME_DEPENDENCY_MAP.md) để kiểm tra consumer và [inventory gốc](../PROJECT_INVENTORY.md) để hiểu bố cục.
+Production v3.0 chạy từ `main`. [Inventory gốc](../PROJECT_INVENTORY.md) chụp lại workspace thời Phase 17C. Xem [đường gọi runtime](RUNTIME_DEPENDENCY_MAP.md) trước khi đánh giá consumer và kế hoạch bảo trì.
 
 Chạy từ checkout có script maintenance. Khi đang ở worktree bảo trì, chỉ định root đã kiểm kê qua `--workspace`.
 
