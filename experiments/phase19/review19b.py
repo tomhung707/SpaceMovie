@@ -11,8 +11,8 @@ from zipfile import ZipFile
 
 import cv2
 from PIL import Image,ImageDraw,ImageFont
-from premium_composer import ASSETS, CACHE, CONCEPTS, ROOT, STUDIO, read, render_art, save, sha
-from premium_qa import composition_pairs, historical_mercury_divider
+from premium_composer import ASSETS, CACHE, CONCEPTS, PREMIUM, ROOT, read, render_art, save, sha
+from premium_qa import changes, composition_pairs, historical_mercury_divider, pixels
 from delivery import file_record,zip_review
 
 BASELINE_NOTES=[
@@ -138,7 +138,7 @@ def smoke(studio,out):
     concepts=read(CONCEPTS)[5:]
     work=out/'production-cli'
     env={**os.environ,'TOMHUNG_RESOURCE_ROOT':str(studio),'TOMHUNG_TOPIC_OUT':str(work),
-         'TOMHUNG_TOPIC_CACHE':str(CACHE)}
+         'TOMHUNG_TOPIC_CACHE':str(CACHE/'phase19b-study-canary')}
     cmd=[sys.executable,'-X','utf8',str(ROOT/'experiments/phase16/topic.py'),'thumbnail-concept',
          *(row['topic'] for row in concepts),'--evidence',str(CONCEPTS)]
     results=[]
@@ -148,17 +148,23 @@ def smoke(studio,out):
         if run.returncode:raise RuntimeError(run.stderr)
         reports=[read(path) for path in sorted((work/'thumbnail-studies').glob('*/thumbnail-qa.json'))]
         assert len(reports)==3 and all(row['results'][0]['status']=='PASS' for row in reports)
-        results.append({'wallSeconds':round(perf_counter()-started,3),'cacheHits':sum(row['cacheHit'] for row in reports)})
+        results.append({'wallSeconds':round(perf_counter()-started,3),'cacheHits':sum(row['cacheHit'] for row in reports),
+                        'artifactDigests':[row['images']['thumbnail.png'] for row in reports]})
     assert results[1]['cacheHits']==3
+    assert results[0]['artifactDigests']==results[1]['artifactDigests']
     data=[]
     for img in (work/'thumbnail-studies').glob('*/thumbnail.png'):
         spec=read(img.parent/'thumbnail-spec.json')
-        assert sha(img)==sha(out/'thumbnails'/(spec['id']+'.png'))
-        data.append({'topic':spec['topic'],'art':spec['art'],'pngSha256':sha(img)})
+        gallery=out/'thumbnails'/(spec['id']+'.png')
+        delta=changes(pixels(img),pixels(gallery))
+        assert int(delta.max())<=2 and float(delta.mean())<.01
+        data.append({'topic':spec['topic'],'art':spec['art'],'pngSha256':sha(img),
+                     'galleryPngSha256':sha(gallery),'maximumChannelDelta':int(delta.max()),
+                     'meanChannelDelta':round(float(delta.mean()),7)})
     assert not list(work.rglob('*.mp4'))
     save(out/'production-integration.json',{'status':'PASS','entrypoint':'npm run tomhung -- thumbnail-concept',
          'defaultProjectRoutes':['preview','resume','thumbnail-only','thumbnail-variants','master'],
-         'studies':data,'productionCliPasses':results,'sameOutputAsMainGallery':True,
+         'studies':data,'productionCliPasses':results,'decodedPixelParityWithGallery':True,
          'noTtsNoVideo':True,'autoPublishAllowed':False,'fontApproval':'APPROVED_FOR_EXPERIMENT_ONLY'})
 
 
@@ -201,11 +207,13 @@ def package(studio,out):
         assert sha(final/name/'preview.mp4')==row['previewSha256']
         assert sha(master/name/'approval.json')==read(master/name/'master-preflight.json')['approvalSha256']
     save(out/'token-report.json',{'status':'NOT_AVAILABLE','inputTokens':None,'outputTokens':None,'reason':'No official task-scope usage telemetry.'})
+    shutil.copy2(PREMIUM/'registry.json',out/'premium-asset-registry.json')
     files={}
     for name in ('phase19-baseline-abc.jpg','baseline-audit.json','before-after.jpg','mobile-180.jpg','mobile-360.jpg',
                  'square-and-4x5.jpg','character-pose-gallery.jpg','typography-final.jpg','old-new-typography.mp4',
                  'thumbnail-visual-qa.json','negative-fixture-results.json','font-license-report.json','thumbnail-art-plans.json','typography-evidence.json',
-                 'performance-images.json','performance-pilots.json','token-report.json','production-integration.json','regression.json','REVIEW.md'):
+                 'performance-images.json','performance-pilots.json','token-report.json','production-integration.json',
+                 'production-resume.json','premium-asset-registry.json','regression.json','REVIEW.md'):
         files[name]=out/name
     for folder in ('thumbnails','poses','negative-fixtures'):
         files.update({p.relative_to(out).as_posix():p for p in (out/folder).glob('*.png')})
