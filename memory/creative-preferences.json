@@ -18,9 +18,9 @@
   },
   "phase19Candidate": {
     "status": "HUMAN_REVIEW_PENDING",
-    "direction": "Ch? d?y, vi?n bo, d? ??c tr?n m?n h?nh ?i?n tho?i. ?u ti?n Anton cho Hook, thumbnail v? s?; Paytone One cho ph? ??; Be Vietnam Pro Bold cho nh?n khoa h?c. Duy?t b?ng h?nh th?c t? tr??c khi kh?a.",
-    "thumbnail": "V? b? c?c thumbnail ri?ng b?ng asset Native; ?u ti?n mascot l?n, t? th? k? chuy?n, n?t m?t v? v??ng mi?n s?ch. D?ng m?t ?i?m nh?n ch?nh, ??i chi?u b? c?c g?n ??y, tr?nh chia ch?o m?c ??nh v? gi? ph?n ??c ???c khi crop.",
-    "displayCaptions": "T? c?m c? ngh?a theo trang l?i ?? c?n ch?nh. Gi? m?c g?c v? ph? ?? accessibility."
+    "direction": "Chữ dày, viền bo, dễ đọc trên điện thoại. Anton cho Hook, thumbnail và số lớn, Paytone One cho phụ đề, Be Vietnam Pro Bold cho nhãn khoa học, Bungee cho hiệu ứng tùy chọn. Cấu hình được duyệt cho bản thử nghiệm.",
+    "thumbnail": "Vẽ bố cục thumbnail riêng bằng asset Native. Dùng mascot lớn, tư thế kể chuyện và giữ rõ mặt, chữ T, vương miện. Kiểm tra bố cục gần đây và khả năng nhận diện khi crop.",
+    "displayCaptions": "Tô cụm có nghĩa theo trang lời đã căn chỉnh, dùng ngữ cảnh của cảnh để chọn ý mới. Giữ mốc gốc và phụ đề accessibility."
   },
   "typographyHierarchy": {
     "level1Primary": [
