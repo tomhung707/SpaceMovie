@@ -5,11 +5,12 @@ import hashlib
 import os
 from pathlib import Path
 import shutil
+import subprocess
 import sys
 import unicodedata
 
 from paths import CACHE,HERE,ROOT,OUT,read,save,sha,run,route_lock
-from originate import bounded,preview
+from originate import bounded,preview,prepare_voice
 from delivery import PREVIEW,batch_delivery,episode_delivery,duration_policy
 
 
@@ -38,9 +39,12 @@ def delivery_status(folder,proof):
 
 def refresh_evidence(folder):
     from certify import verify
+    from time import perf_counter
+    started=perf_counter()
     video=folder/PREVIEW
     proof=verify(folder,video)
     proof['audioAlignment']=read(folder/'audio-qa-v2-report.json')['alignmentConfidenceStatus']
+    proof['previewQaWallSeconds']=round(perf_counter()-started,3)
     save(folder/'preview-evidence.json',proof)
     episode_delivery(folder,proof,delivery_status(folder,proof))
 
@@ -106,16 +110,27 @@ def approval_preflight(folder,slug):
     return release
 
 
+def approved_native_scene(folder):
+    from native_backend import NativeFilm
+    film=NativeFilm(folder/'film.mjs',CACHE/'native')
+    expected=read(folder/'checkpoint.json')['inputHashes'].get('native')
+    if film.identity()!=expected:
+        raise ValueError('Native film or runtime differs from the approved preview. Rebuild preview and obtain approval.')
+    return film
+
+
 def process(title,options):
     title=unicodedata.normalize('NFC',title.strip())
-    slug=topic_id(title)
+    native=options.visual_backend=='lemo-native'
+    slug=topic_id(title)+('-lemo' if native else '')
     draft=CACHE/'topics'/slug
     dest=OUT/('cosmic-tomhung-'+slug)
     ticket=draft/'topic.json'
     with route_lock(slug):
         if options.stage=='init':
             if not ticket.exists():
-                save(ticket,{'topic':title,'id':slug,'input':'topic-only','stage':'RESEARCH_PENDING','autoPublishAllowed':False})
+                save(ticket,{'topic':title,'id':slug,'input':'topic-only','stage':'RESEARCH_PENDING',
+                    'visualBackend':options.visual_backend,'autoPublishAllowed':False})
             print(slug,ticket.parent,flush=True)
             return
         if not ticket.exists():raise ValueError(f'Initialize {title} first')
@@ -133,18 +148,31 @@ def process(title,options):
             return
         if options.stage in ('master-preflight','master'):
             release=approval_preflight(dest,slug)
+            film=approved_native_scene(dest) if native else None
             if options.stage=='master':
-                from render import render
-                os.environ['TOMHUNG_RENDER_SCALE']='2'
-                os.environ.pop('TOMHUNG_REVIEW_FRAME_DONOR',None)
                 name=slug+'-1080x1920'
-                if render(name,dest/'resolved-spec.json',dest/'aligned-timeline.json',dest/'master-audio.m4a',dest):
-                    raise RuntimeError('Master render failed')
                 video=dest/(name+'.mp4')
-                size=run('ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=width,height','-of','csv=p=0',video)
-                if size.strip()!=b'1080,1920':raise ValueError('Master resolution mismatch')
+                if film:
+                    # prepare() writes review artifacts. Keep the approved preview's folder intact.
+                    private=CACHE/'master'/slug
+                    private.mkdir(parents=True,exist_ok=True)
+                    scene=film.prepare(read(dest/'aligned-timeline.json'),private)
+                    film.render(scene,dest/'master-audio.m4a',video,resolution=(1080,1920))
+                    for f in ('music-qa.json','master-audio.m4a'):
+                        shutil.copy2(dest/f,private/f)
+                    run(sys.executable,HERE/'sound/direct.py','bind','--out',private,'--preview',video,seconds=95)
+                    shutil.copy2(private/'music-license-gate.json',dest/'master-music-license-gate.json')
+                else:
+                    from render import render
+                    os.environ['TOMHUNG_RENDER_SCALE']='2'
+                    os.environ.pop('TOMHUNG_REVIEW_FRAME_DONOR',None)
+                    if render(name,dest/'resolved-spec.json',dest/'aligned-timeline.json',dest/'master-audio.m4a',dest):
+                        raise RuntimeError('Master render failed')
+                size=run('ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=width,height,r_frame_rate','-of','csv=p=0',video)
+                if size.strip()!=b'1080,1920,30/1':raise ValueError('Master resolution or rate mismatch')
                 run('ffmpeg','-v','error','-xerror','-i',video,'-f','null','-',seconds=150)
-                save(dest/'master-receipt.json',{**release,'masterSha256':sha(video),'bytes':video.stat().st_size})
+                save(dest/'master-receipt.json',{**release,'masterSha256':sha(video),'bytes':video.stat().st_size,
+                     'visualBackend':options.visual_backend,'resolution':[1080,1920],'fps':30})
             print(release,flush=True)
             return
 
@@ -152,8 +180,14 @@ def process(title,options):
         if not creative.exists():raise ValueError(f'The skill completes research and editorial for {title} in {draft}')
         index=channel_index(draft,slug)
         os.environ['TOMHUNG_RENDER_SCALE']='1'
-        bounded(slug+'-direction',75,'node',HERE/'compile-topic.mjs',ticket,creative,index)
-        folder=preview(draft,slug,options.stage=='plan',index)
+        bounded(slug+'-direction',75,'node',HERE/'compile-topic.mjs',ticket,creative,index,options.visual_backend)
+        if options.stage=='voice':
+            prepare_voice(draft,slug)
+            old=read(ticket)
+            if old['stage']!='PREVIEW_RENDERED':save(ticket,{**old,'stage':'VOICE_PREPARED'})
+            print(draft,flush=True)
+            return
+        folder=preview(draft,slug,options.stage=='plan',index,native=native)
         if options.stage=='plan':return
         shutil.copy2(creative,folder/'editorial.json')
         refresh_evidence(folder)
@@ -164,18 +198,21 @@ def process(title,options):
         save(CACHE/'channel'/(slug+'.json'),{'id':slug,'topic':title,'status':'rendered','renderHash':digest,'lineage':slug,
             'structure':chosen['structure'],'demonstration':chosen['demonstration'],'takeaway':review['takeaway']})
         save(ticket,{'topic':title,'id':slug,'input':'topic-only','stage':'PREVIEW_RENDERED','autoPublishAllowed':False,
-            'sha256':digest,'humanApproval':'HUMAN_REVIEW_PENDING','delivery':str(folder)})
+            'sha256':digest,'visualBackend':options.visual_backend,'humanApproval':'HUMAN_REVIEW_PENDING','delivery':str(folder)})
+        if native:
+            save(folder/'production-state.json',{k:v for k,v in read(ticket).items() if k!='delivery'})
         print(folder,flush=True)
         return folder
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
-    parser.add_argument('stage',choices=['init','plan','preview','resume','status','semantic-review','approve','master-preflight','master'])
+    parser.add_argument('stage',choices=['init','plan','voice','preview','resume','status','semantic-review','approve','master-preflight','master'])
     parser.add_argument('topics',nargs='+')
     parser.add_argument('--evidence',type=Path)
     parser.add_argument('--sha256')
     parser.add_argument('--by')
+    parser.add_argument('--visual-backend',choices=['lemo-native','tomhung-v2'],default='lemo-native')
     args=parser.parse_args()
     if args.stage=='semantic-review' and (not args.evidence or len(args.topics)!=1):parser.error('Supply one topic and --evidence')
     if args.stage=='approve' and (not args.sha256 or not (args.by or '').strip() or len(args.topics)!=1):
@@ -183,9 +220,16 @@ if __name__=='__main__':
     os.environ.setdefault('TOMHUNG_SCORE_ROOT',str(CACHE/'music'))
     os.environ.setdefault('TOMHUNG_MIX_STORAGE',str(CACHE/'mix-storage'))
     folders=[]
+    failures=[]
     for topic in args.topics:
         try:
             result=process(topic,args)
             if result:folders.append(result)
-        except (OSError,RuntimeError,ValueError) as error:parser.exit(1,str(error)+'\n')
+        except (OSError,RuntimeError,ValueError,AssertionError,subprocess.CalledProcessError) as error:
+            detail=error.stderr.decode(errors='replace').strip()[-450:] if getattr(error,'stderr',None) else str(error)
+            failures.append({'topic':topic,'error':detail or type(error).__name__})
+            print(f'{topic} · {failures[-1]["error"]}',file=sys.stderr,flush=True)
     if len(folders)>1:print(batch_delivery(folders),flush=True)
+    if failures:
+        save(CACHE/'last-batch-failures.json',{'backend':args.visual_backend,'stage':args.stage,'failures':failures})
+        raise SystemExit(1)

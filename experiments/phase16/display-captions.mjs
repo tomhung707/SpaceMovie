@@ -3,6 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {compilePages,linesFor} from './captions.mjs';
+import {compileNativePhrases,readingSummary,NATIVE_READING} from './native-subtitles.mjs';
 
 const quantities=[['bốn trăm sáu mươi bảy độ C','467°C'],['chín mươi ba lần','93 lần'],['một cây số','1 km'],
   ['năm mươi cây số','50 km'],['năm mươi ba phút','53 phút'],['ba mươi tám phút','38 phút'],['một phẩy ba giây','1,3 giây'],
@@ -32,7 +33,16 @@ export function compileDisplay(timeline,spec,edits={}){
   const {prepared:access,srt:accessibilitySrt,metrics:accessibility}=compilePages(timeline,spec);
   assert.notEqual(accessibility.status,'FAIL','Accessibility alignment QA failed');
   const changes=[];
-  const shots=access.shots.map(s=>{
+  const native=spec.visualBackend==='lemo-native';
+  const shots=access.shots.map((s,index)=>{
+    const planned=spec.scenes[index].displayPhrases;
+    if(native&&planned){
+      assert.ok(!edits[s.id],s.id+' has both a Native phrase plan and legacy display edits.');
+      const captionPages=compileNativePhrases(s,planned,access.fps);
+      for(const page of captionPages)if(page.text!==page.verbatim)changes.push({shot:s.id,before:page.verbatim,after:page.text,
+        startFrame:s.globalStartFrame+page.startFrame,endFrame:s.globalStartFrame+page.endFrame});
+      return {...s,captionPages};
+    }
     const pages=[];
     for(let i=0;i<s.captionPages.length;i++){
       const head=s.captionPages[i],edit=edits[s.id]?.[i];
@@ -64,9 +74,12 @@ export function compileDisplay(timeline,spec,edits={}){
     assert.ok(shot&&Object.keys(rows).every(i=>shot.captionPages[i]),`Unknown caption edit ${id}`);
   }
   const prepared={...access,shots};
-  const final=summarize(shots,access.fps);
+  const final=native?readingSummary(shots,access.fps):summarize(shots,access.fps);
   const baseline=summarize(access.shots,access.fps);
   const report={...final,baseline,changes,accessibility,thresholdCps:23,minDwellSeconds:.65,
+    ...(native?{targetCps:[NATIVE_READING.targetMinCps,NATIVE_READING.targetMaxCps],
+      nativePhrasePlanShots:spec.scenes.filter(scene=>scene.displayPhrases).map(scene=>scene.id),
+      nativeFallbackShots:spec.scenes.filter(scene=>!scene.displayPhrases).map(scene=>scene.id)}:{}),
     measurement:'NFC Unicode code points including spaces and punctuation / actual displayed frames × 30 fps. Phase 16B threshold unchanged.',
     timing:'Forced alignment outer phrase frames. Editorial display changes preserve these frames. No inferred word timings.'};
   return {prepared,report,accessibilitySrt,displaySrt:srt(prepared)};

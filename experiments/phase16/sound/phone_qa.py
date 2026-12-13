@@ -18,10 +18,11 @@ def speech_band(clip):
     sub=(frequency>=300)&(frequency<=3500)
     return float(np.sqrt(np.sum(np.abs(spectrum[sub])**2)*2/len(mono)/sum(taper*taper)))
 
-def measure(route,donor):
-    p=DEST/'mixes'/route
+def measure(route,donor,folder=None,storage=None):
+    p=folder if folder is not None else DEST/'mixes'/route
+    mix_storage=storage if storage is not None else SOURCES/'mixes'
     proof=load(p/'music-qa.json')
-    raw=read_audio(SOURCES/'mixes'/proof['privateMixKey']/'input.wav')
+    raw=read_audio(mix_storage/proof['privateMixKey']/'input.wav')
     voice_path=donor/'stems/dialogue.wav'
     if sha(voice_path)!=proof['voiceSha256']:raise ValueError('Voice stem changed after mixing')
     voice=read_audio(voice_path)[:len(raw)]
@@ -56,6 +57,14 @@ def measure(route,donor):
       'trimmedMixTailRmsDbfs':round(tail,2) if tail is not None else None,
       'status':'PASS_SIGNAL_CHECK' if min(ratios)>=4 else 'REVIEW_LOCAL_MASKING',
       'humanPhoneListening':'HUMAN_REVIEW_PENDING'}
+    if folder is not None:
+        value['eventWindows']=[
+            {'frame':cue['frame'],'asset':cue.get('asset'),
+             'nearestSpeechWindow':{'timeSec':round(t,3),'voiceMarginDb':round(r,2)} if abs(t-time)<=.25 else None}
+            for cue in proof['sfx']
+            for time in [cue['frame']/30]
+            for t,r in [min(active,key=lambda row:abs(row[0]+.2-time))]
+        ]
     if sha(p/'master-audio.m4a')!=proof['audio']['aacFileSha256']:raise ValueError('AAC changed since mix')
     return value
 

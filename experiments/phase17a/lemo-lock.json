@@ -1,0 +1,17 @@
+{
+  "repository": "https://github.com/lemomo-ai/lemo-opuscar",
+  "revision": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
+  "packageVersion": "2.0.0",
+  "runtime": {
+    "LICENSE": "9b0870119553f7228ecdad8879ab622a8750da779b18214b59e3981ae8686d93",
+    "REUSE.toml": "aff2bdac10123fbbe14a9fceb39621b93da8e0da9077f0e5f8b098545ffac992",
+    "package-lock.json": "e9c9815a7d92eed8b0268e66e9c35f78fdd05de51c9bef7cff972e027e3affcf",
+    "core/lib.js": "35445fff0111d5589819b9a91efd2bf5ba930549a819477e522c77ac8ada2b32",
+    "core/render/video.mjs": "df1c1fc9ae2df1d6cf97d1975f9c28cce906f5ea1ebbac165522450530fa30ea",
+    "core/render/page.mjs": "62df3cac7aea35d7602506968d84d2a3f302fbdd9c1afc74b1025aa9bd0ed8ec",
+    "core/render/serve.mjs": "4764ed58d6b42186b42ab1e6a576bc6b4df3a8e4e04fa576f2c8548e29348a3a",
+    "core/render/browser.mjs": "6b55138fac219c407a2cf79960784364be74b46b19f25c4b297d9c5595b3b08f",
+    "core/render/events.mjs": "002bc4635d0bfdc48f27854f3d1e93ab3273f01f8973f196a3c42c9f7be3e638",
+    "node_modules/playwright-core/package.json": "f061c58427e47e843e26d201f0a57076c734e57c734ecbbd87d4a23b7a20db9b"
+  }
+}

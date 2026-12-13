@@ -1,13 +1,13 @@
 import { Player, type PlayerRef } from '@remotion/player';
 import React, { useMemo, useRef, useState } from 'react';
-import audioRegistryJson from '../../assets/audio.registry.json';
 import visualRegistryJson from '../../assets/visual.registry.json';
 import {
   BriefSchema, CameraPresetSchema, CaptionModeSchema, CosmicSceneSpecSchema, LightingPresetSchema, VfxPresetSchema,
   type BriefShot, type CaptionMode, type CaptionStyle,
 } from '../../contracts/brief.schema.ts';
 import { BrandSignatureVariantSchema, ColorMoodSchema, CompositionFamilySchema, type ExplorerDebugOverlay } from '../../contracts/motion.schema.ts';
-import { AudioRegistrySchema, VisualRegistrySchema } from '../../contracts/registry.schema.ts';
+import { VisualRegistrySchema } from '../../contracts/registry.schema.ts';
+import { explorerAudioRegistry as audioRegistry, explorerAuditionAssets as previewSounds } from './audio-assets.ts';
 import { StylePackSchema, type StyleDimension } from '../../contracts/style.schema.ts';
 import { Film } from '../composition/Film.tsx';
 import benchmarkBriefJson from '../visual/benchmark.brief.json';
@@ -31,8 +31,6 @@ import { KeyframeStrip, SelectField } from './SceneControls.tsx';
 import './explorer.css';
 
 const visualRegistry = VisualRegistrySchema.parse(visualRegistryJson);
-const audioRegistry = AudioRegistrySchema.parse(audioRegistryJson);
-const previewSounds = [...audioRegistry.sfx, ...audioRegistry.ambience];
 const soundOptions = [
   { value: '', label: 'Chọn âm thanh' },
   ...previewSounds.map(({ id }) => ({ value: id, label: id })),

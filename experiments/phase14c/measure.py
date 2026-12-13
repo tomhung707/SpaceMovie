@@ -20,6 +20,7 @@ def measured(name, seconds, argv):
     start = time.perf_counter()
     peak = 0
     timed_out = False
+    heartbeat = start + 15
     path = CACHE / (name + '.log')
     temp = CACHE / 'temp'
     temp.mkdir(exist_ok=True)
@@ -44,7 +45,11 @@ def measured(name, seconds, argv):
                 except psutil.Error:
                     continue
             peak = max(peak, rss)
-            if time.perf_counter() - start > seconds:
+            now = time.perf_counter()
+            if now >= heartbeat:
+                print(f'{name} running · {now-start:.0f}s · {path.stat().st_size} logged bytes', flush=True)
+                heartbeat = now + 15
+            if now - start > seconds:
                 timed_out = True
                 for p in reversed(processes):
                     try:

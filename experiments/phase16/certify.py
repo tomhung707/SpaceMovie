@@ -22,6 +22,15 @@ def verify(folder, video, frames_cache=CACHE/'frames'):
     gate=read(folder/'music-license-gate.json')
     assert gate['status']=='PASS' and gate['previewSha256']==sha(video)
     q=read(folder/'subtitle-qa.json')
+    native=receipt.get('visualBackend')=='lemo-native'
+    if native:
+        frames_cache=CACHE/'native'
+        dom=read(folder/'native-visual-qa.json')
+        assert dom['checkedFrames']==timed['totalFrames'] and dom['deterministicSeek'] and not dom['issues']
+        acts=[dom['hostActions'][shot['id']] for shot in timed['shots']]
+        if len(acts)>=4:
+            assert acts[0] and acts[-1] and any(acts[1:-1]), 'Missing Native hook, explanation or payoff acting'
+            assert len({action for shot in acts for action in shot})>=2, 'Native visual needs distinct host actions'
     voice=folder/'voice-transcript.txt'
     access=folder/'subtitles.srt'
     if voice.exists():
@@ -46,6 +55,8 @@ def verify(folder, video, frames_cache=CACHE/'frames'):
     for shot,scene in zip(timed['shots'],receipt['scenes'],strict=True):
         first,end=shot['globalStartFrame'],shot['globalEndFrame']
         traces=frames_cache/scene['signature']
+        if native:
+            traces=traces/'traces'
         for p in [0,.31,.62,.89]:
             frame=first+round((end-first-1)*p)
             image_points[frame]=shot['id']
@@ -94,7 +105,8 @@ def verify(folder, video, frames_cache=CACHE/'frames'):
       'musicGate':'PASS','caption':q,'captionFrameAndSrtMatch':True,'render':receipt,'audio':levels,
       'hook':{'status':'PASS','renderTraceFrames':hook_frames,'signatureCue':signatures[0]},
       'motion':{s:{'movingFrames':int(moving[s]),'pixelChangeSum':round(diff_sum[s],3)} for s in set(scene_positions.values())},
-      'visualWarnings':dict(warnings),'unmeasured':'Human viewing and listening', 'reviewStatus':'HUMAN_REVIEW_PENDING'}
+      'visualWarnings':dict(warnings),'unmeasured':'Human viewing and listening', 'reviewStatus':'HUMAN_REVIEW_PENDING',
+      **({'visualBackend':'lemo-native','nativeVisualQa':dom} if native else {})}
 
 def local_bundle(folder):
     files=[p for p in folder.iterdir() if p.is_file() and p.suffix in ('.json','.md','.webp','.srt','.txt') and

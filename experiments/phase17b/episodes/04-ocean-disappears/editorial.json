@@ -1,0 +1,275 @@
+{
+  "topic": "Nếu toàn bộ đại dương đột nhiên biến mất thì sao?",
+  "audience": "Người Việt Nam tò mò về khoa học và giả định",
+  "misconception": "Hành tinh chỉ mất màu xanh, các chu trình trên đất vẫn diễn ra như cũ.",
+  "takeaway": "Đại dương là nơi sống, nguồn bay hơi lớn và bể nhiệt; mất nước kéo theo thay đổi khí hậu và hệ sinh thái.",
+  "legacyHero": "earth",
+  "mood": "mystery",
+  "verifiedAt": "2026-12-13",
+  "hook": [
+    "ĐẠI DƯƠNG",
+    "BIẾN MẤT?"
+  ],
+  "terms": [
+    "đại dương"
+  ],
+  "altTitles": [
+    "Nếu đại dương biến mất, Trái Đất sẽ lộ ra điều gì?",
+    "Đại dương biến mất và cái giá của hành tinh khô"
+  ],
+  "durationExceptionReason": "Kịch bản khép kín bằng mô hình và đáp án trong sáu cảnh, không kéo khoảng chờ.",
+  "sources": [
+    {
+      "id": "ocean",
+      "publisher": "NOAA Ocean Service",
+      "title": "How much water is in the ocean?",
+      "url": "https://oceanservice.noaa.gov/facts/oceanwater.html",
+      "httpStatus": 200,
+      "facts": [
+        "Đại dương phủ trên 70% diện tích mặt đất và chứa khoảng 97% lượng nước."
+      ]
+    },
+    {
+      "id": "ridge",
+      "publisher": "NOAA Ocean Service",
+      "title": "What is the longest mountain range on earth?",
+      "url": "https://oceanservice.noaa.gov/facts/midoceanridge.html",
+      "httpStatus": 200,
+      "facts": [
+        "Sống núi giữa đại dương là hệ thống núi lớn; phần lớn nằm dưới nước."
+      ]
+    },
+    {
+      "id": "cycle",
+      "publisher": "USGS",
+      "title": "The Water Cycle",
+      "url": "https://www.usgs.gov/special-topics/water-science-school/science/water-cycle",
+      "httpStatus": 200,
+      "facts": [
+        "Bay hơi, ngưng tụ, mưa và dòng chảy là các nhánh của chu trình nước."
+      ]
+    },
+    {
+      "id": "heat",
+      "publisher": "NOAA Climate.gov",
+      "title": "Climate Change: Ocean Heat Content",
+      "url": "https://prod-01-alb-www-climate.woc.noaa.gov/news-features/understanding-climate/climate-change-ocean-heat-content",
+      "httpStatus": 200,
+      "facts": [
+        "Nước biển lưu trữ nhiệt; mất bể chứa này bỏ đi khả năng đệm nhiệt của đại dương."
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "film",
+      "structure": "cause-effect",
+      "angle": "Một phao rơi khỏi mực biển, theo nó xuống bồn sâu rồi trở lại hành tinh thiếu bể nhiệt.",
+      "demonstration": "Một phao rơi khỏi mực biển, theo nó xuống bồn sâu rồi trở lại hành tinh thiếu bể nhiệt.",
+      "discovery": "Đại dương là nơi sống, nguồn bay hơi lớn và bể nhiệt; mất nước kéo theo thay đổi khí hậu và hệ sinh thái.",
+      "emotion": "Tò mò và nhận ra cơ chế",
+      "ending": "Trở lại hình ảnh đầu với lời giải",
+      "rationale": "Mỗi cảnh thêm một bằng chứng quan sát được.",
+      "scores": {
+        "curiosity": 5,
+        "clarity": 5,
+        "accuracy": 5,
+        "visual": 5,
+        "difference": 5,
+        "reuse": 5
+      }
+    },
+    {
+      "id": "model",
+      "structure": "visual-comparison",
+      "angle": "Cô lập biến bằng hai phép so sánh trực tiếp.",
+      "demonstration": "Cô lập biến bằng hai phép so sánh trực tiếp.",
+      "discovery": "Đại dương là nơi sống, nguồn bay hơi lớn và bể nhiệt; mất nước kéo theo thay đổi khí hậu và hệ sinh thái.",
+      "emotion": "Tò mò và nhận ra cơ chế",
+      "ending": "Trở lại hình ảnh đầu với lời giải",
+      "rationale": "Mỗi cảnh thêm một bằng chứng quan sát được.",
+      "scores": {
+        "curiosity": 4,
+        "clarity": 4,
+        "accuracy": 5,
+        "visual": 4,
+        "difference": 4,
+        "reuse": 4
+      }
+    },
+    {
+      "id": "discover",
+      "structure": "mystery-discovery",
+      "angle": "Theo chi tiết bất thường rồi hé lộ cơ chế.",
+      "demonstration": "Theo chi tiết bất thường rồi hé lộ cơ chế.",
+      "discovery": "Đại dương là nơi sống, nguồn bay hơi lớn và bể nhiệt; mất nước kéo theo thay đổi khí hậu và hệ sinh thái.",
+      "emotion": "Tò mò và nhận ra cơ chế",
+      "ending": "Trở lại hình ảnh đầu với lời giải",
+      "rationale": "Mỗi cảnh thêm một bằng chứng quan sát được.",
+      "scores": {
+        "curiosity": 4,
+        "clarity": 4,
+        "accuracy": 5,
+        "visual": 4,
+        "difference": 4,
+        "reuse": 4
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "hook",
+      "speech": "Nếu toàn bộ đại dương đột nhiên biến mất thì sao? Giả sử nước biển biến mất mà không hóa thành hơi. Chiếc phao ngoài khơi mất sức nâng và rơi xuống.",
+      "claim": "Thiết lập điều kiện đầu mô hình, chỉ mất nước biển.",
+      "question": "Phao còn gì nâng khi mất nước?",
+      "sources": [
+        "ocean"
+      ],
+      "nativeActing": true,
+      "objective": "Quả địa cầu hiện rõ biển rồi camera lao tới một phao ngoài vách bờ.",
+      "limits": "Giả định nước biển duy nhất bị loại bỏ tức thời; không biến thành hơi, sông hồ và khí quyển vẫn tồn tại ban đầu. Không mô phỏng thời gian và mức độ khí hậu cụ thể.",
+      "kind": "hypothesis",
+      "displayPhrases": [
+        {
+          "spoken": "Nếu toàn bộ đại dương đột nhiên biến mất thì sao?",
+          "text": "Nếu đại dương đột ngột biến mất?"
+        },
+        {
+          "spoken": "Giả sử nước biển biến mất mà không hóa thành hơi.",
+          "text": "Nước biển biến mất, không hóa hơi."
+        },
+        {
+          "spoken": "Chiếc phao ngoài khơi mất sức nâng và rơi xuống.",
+          "text": "Phao mất sức nâng rồi rơi xuống."
+        }
+      ]
+    },
+    {
+      "id": "basin",
+      "speech": "Nơi từng xanh thẳm lộ ra những đồng bằng sâu, các rãnh và cả dãy núi dài chạy giữa đáy biển. Bờ biển cũ sẽ treo phía trên một địa hình ta ít khi nhìn thấy.",
+      "claim": "Thềm, bồn, rãnh và sống núi giữa đại dương là các dạng địa hình thật, hình minh họa dạng lát cắt.",
+      "question": "Bên dưới biển có gì ngoài một hố phẳng?",
+      "sources": [
+        "ridge"
+      ],
+      "nativeActing": true,
+      "objective": "Máy quay lao dọc vách rồi trượt qua sống núi, lộ địa hình từng bị nước phủ.",
+      "limits": "Giả định nước biển duy nhất bị loại bỏ tức thời; không biến thành hơi, sông hồ và khí quyển vẫn tồn tại ban đầu. Không mô phỏng thời gian và mức độ khí hậu cụ thể.",
+      "kind": "hypothesis",
+      "displayPhrases": [
+        {
+          "spoken": "Nơi từng xanh thẳm lộ ra những đồng bằng sâu, các rãnh và cả dãy núi dài chạy giữa đáy biển.",
+          "text": "Đáy biển lộ đồng bằng sâu, rãnh và những dãy núi."
+        },
+        {
+          "spoken": "Bờ biển cũ sẽ treo phía trên một địa hình ta ít khi nhìn thấy.",
+          "text": "Bờ biển cũ nằm cao hơn địa hình vừa lộ ra."
+        }
+      ]
+    },
+    {
+      "id": "habitat",
+      "speech": "Sinh vật biển mất môi trường nước gần như ngay lập tức. Sông hồ trên đất chưa biến mất cùng lúc. Nước còn lại vẫn có thể chảy xuống những bồn trũng thấp hơn.",
+      "claim": "Mất môi trường biển; dòng nước lục địa còn lại phụ thuộc địa hình, không suy biến lịch thời gian.",
+      "question": "Nước ngọt và môi trường biển có biến mất y hệt nhau không?",
+      "sources": [
+        "ocean"
+      ],
+      "nativeActing": false,
+      "objective": "Cá ở cột nước chuyển từ màu sang nét trống, còn dòng sông hẹp đổ vào bồn lớn.",
+      "limits": "Giả định nước biển duy nhất bị loại bỏ tức thời; không biến thành hơi, sông hồ và khí quyển vẫn tồn tại ban đầu. Không mô phỏng thời gian và mức độ khí hậu cụ thể.",
+      "kind": "hypothesis",
+      "displayPhrases": [
+        {
+          "spoken": "Sinh vật biển mất môi trường nước gần như ngay lập tức.",
+          "text": "Sinh vật biển lập tức mất nơi ở."
+        },
+        {
+          "spoken": "Sông hồ trên đất chưa biến mất cùng lúc.",
+          "text": "Sông hồ vẫn còn nước."
+        },
+        {
+          "spoken": "Nước còn lại vẫn có thể chảy xuống những bồn trũng thấp hơn.",
+          "text": "Nước còn lại có thể chảy xuống chỗ thấp."
+        }
+      ]
+    },
+    {
+      "id": "rain",
+      "speech": "Rồi vòng tuần hoàn nước đổi hẳn. Hơi nước sẵn trong không khí chưa mất ngay. Nhưng thiếu nguồn bay hơi rộng nhất, cách mây và mưa được nuôi dưỡng sẽ thay đổi.",
+      "claim": "Đại dương là nguồn bay hơi lớn. Khí quyển còn hơi nước ở thời điểm đầu; không kết luận mưa dừng tức thì.",
+      "question": "Vì sao mưa không nhất thiết tắt ngay?",
+      "sources": [
+        "cycle"
+      ],
+      "nativeActing": false,
+      "objective": "Cùng một dải mây qua biển biến thành vùng bốc hơi ít, mũi tên nước ngắn dần.",
+      "limits": "Giả định nước biển duy nhất bị loại bỏ tức thời; không biến thành hơi, sông hồ và khí quyển vẫn tồn tại ban đầu. Không mô phỏng thời gian và mức độ khí hậu cụ thể.",
+      "kind": "hypothesis",
+      "displayPhrases": [
+        {
+          "spoken": "Rồi vòng tuần hoàn nước đổi hẳn. Hơi nước sẵn trong không khí chưa mất ngay.",
+          "text": "Vòng tuần hoàn nước đổi hẳn. Hơi nước vẫn còn."
+        },
+        {
+          "spoken": "Nhưng thiếu nguồn bay hơi rộng nhất, cách mây và mưa được nuôi dưỡng sẽ thay đổi.",
+          "text": "Thiếu phần lớn nguồn bay hơi, mây và mưa sẽ thay đổi."
+        }
+      ]
+    },
+    {
+      "id": "heat",
+      "speech": "Đại dương còn tích trữ và vận chuyển nhiệt. Mất bể đệm ấy, lục địa dễ nóng lên hoặc nguội đi nhanh hơn. Mức đổi cụ thể tùy nơi và tùy thời gian.",
+      "claim": "So sánh khả năng đệm nhiệt, không quy định nhiệt độ tương lai toàn cầu.",
+      "question": "Đại dương giữ chức năng gì ngoài chu trình nước?",
+      "sources": [
+        "heat"
+      ],
+      "nativeActing": false,
+      "objective": "Ánh sáng quét địa cầu và mô hình đường truyền nhiệt biến mất khỏi vùng đáy khô.",
+      "limits": "Giả định nước biển duy nhất bị loại bỏ tức thời; không biến thành hơi, sông hồ và khí quyển vẫn tồn tại ban đầu. Không mô phỏng thời gian và mức độ khí hậu cụ thể.",
+      "kind": "hypothesis",
+      "displayPhrases": [
+        {
+          "spoken": "Đại dương còn tích trữ và vận chuyển nhiệt.",
+          "text": "Biển giữ và chuyển nhiệt."
+        },
+        {
+          "spoken": "Mất bể đệm ấy, lục địa dễ nóng lên hoặc nguội đi nhanh hơn.",
+          "text": "Mất biển, lục địa có thể nóng hoặc nguội nhanh hơn."
+        },
+        {
+          "spoken": "Mức đổi cụ thể tùy nơi và tùy thời gian.",
+          "text": "Mức thay đổi còn tùy nơi và lúc."
+        }
+      ]
+    },
+    {
+      "id": "payoff",
+      "speech": "Trái Đất không chỉ đổi từ xanh sang nâu. Cùng với nước biển, ta mất một nơi ở khổng lồ và một hệ thống giúp điều hòa cả nước lẫn nhiệt. Cái phao trống mới chỉ là dấu hiệu đầu tiên.",
+      "claim": "Kết nối địa hình, môi trường sống, nước và nhiệt theo giả định.",
+      "question": "Màu thay đổi mới chỉ cho thấy mặt nào của thí nghiệm?",
+      "sources": [
+        "heat"
+      ],
+      "nativeActing": true,
+      "objective": "Phao nằm trong sân đá khô, pull-out cho thấy bồn, châu lục và lớp mây còn lại.",
+      "limits": "Giả định nước biển duy nhất bị loại bỏ tức thời; không biến thành hơi, sông hồ và khí quyển vẫn tồn tại ban đầu. Không mô phỏng thời gian và mức độ khí hậu cụ thể.",
+      "kind": "hypothesis",
+      "displayPhrases": [
+        {
+          "spoken": "Trái Đất không chỉ đổi từ xanh sang nâu.",
+          "text": "Trái Đất đổi từ xanh sang nâu."
+        },
+        {
+          "spoken": "Cùng với nước biển, ta mất một nơi ở khổng lồ và một hệ thống giúp điều hòa cả nước lẫn nhiệt.",
+          "text": "Ta mất nơi ở của sinh vật biển và hệ điều hòa nước, nhiệt."
+        },
+        {
+          "spoken": "Cái phao trống mới chỉ là dấu hiệu đầu tiên.",
+          "text": "Cái phao chỉ là dấu hiệu đầu tiên."
+        }
+      ]
+    }
+  ]
+}

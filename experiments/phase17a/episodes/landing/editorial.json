@@ -1,0 +1,177 @@
+{
+  "audience": "Người xem phổ thông tò mò về cơ thể và chuyển động",
+  "misconception": "Bật nhảy rất cao đồng nghĩa với khả năng tiếp đất an toàn.",
+  "takeaway": "Độ cao quyết định tốc độ khi trở lại. Quãng hãm và thời gian dừng ảnh hưởng lực va chạm.",
+  "legacyHero": "earth",
+  "durationExceptionReason": "Sáu nhịp đã giải thích đủ độ cao, tốc độ và lực hãm. Giữ mạch liền thay vì lặp lại kết luận.",
+  "mood": "tension and danger",
+  "verifiedAt": "2026-12-13",
+  "terms": [
+    "nhảy"
+  ],
+  "hook": [
+    "NHẢY CAO",
+    "BẰNG TÒA NHÀ?"
+  ],
+  "altTitles": [
+    "Nhảy cao 30 mét rồi tiếp đất sẽ ra sao?",
+    "Cú nhảy bằng tòa nhà và cú đáp gần 90 km/h"
+  ],
+  "sources": [
+    {
+      "id": "motion",
+      "publisher": "OpenStax",
+      "title": "Projectile Motion",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/4-3-projectile-motion",
+      "httpStatus": 200,
+      "facts": [
+        "Bỏ qua lực cản, gia tốc rơi là g hướng xuống, độ lớn vận tốc khi trở lại cùng cao độ bằng vận tốc ban đầu.",
+        "Từ đỉnh h=30 m, mô hình cho v=sqrt(2gh)=24,26 m/s, khoảng 87,3 km/h."
+      ]
+    },
+    {
+      "id": "impulse",
+      "publisher": "OpenStax",
+      "title": "Impulse and Collisions",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/9-2-impulse-and-collisions",
+      "httpStatus": 200,
+      "facts": [
+        "Với cùng biến thiên động lượng, thời gian tác dụng lực dài hơn làm giảm độ lớn lực trung bình.",
+        "Mô hình chất điểm chỉ so sánh va chạm, không dự báo chấn thương cụ thể."
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "street",
+      "structure": "what-if-simulation",
+      "angle": "Một cú nhảy từ sân cạnh tòa nhà",
+      "demonstration": "Bật, đảo chiều, va chạm và so sánh thời gian hãm.",
+      "discovery": "Lúc đáp mới là giới hạn.",
+      "emotion": "Bất ngờ",
+      "ending": "Trở lại chân tòa nhà.",
+      "rationale": "Một nhân vật nối liền các mốc kèm giả thiết rõ.",
+      "scores": {
+        "curiosity": 5,
+        "clarity": 5,
+        "accuracy": 5,
+        "visual": 5,
+        "difference": 5,
+        "reuse": 5
+      }
+    },
+    {
+      "id": "gauges",
+      "structure": "scale-journey",
+      "angle": "Thước từ mặt đất tới nóc",
+      "demonstration": "Thước đứng và đồng hồ tốc độ.",
+      "discovery": "Độ cao chuyển thành tốc độ.",
+      "emotion": "Tò mò",
+      "ending": "Chốt bằng số đo.",
+      "rationale": "Số đo nhất quán.",
+      "scores": {
+        "curiosity": 4,
+        "clarity": 5,
+        "accuracy": 5,
+        "visual": 4,
+        "difference": 4,
+        "reuse": 4
+      }
+    },
+    {
+      "id": "maker",
+      "structure": "scientific-experiment",
+      "angle": "So sánh hai bề mặt hãm",
+      "demonstration": "Cùng quả bóng trên hai bệ.",
+      "discovery": "Thời gian thay đổi lực.",
+      "emotion": "Khám phá",
+      "ending": "So lực trung bình.",
+      "rationale": "Giữ biến điều khiển.",
+      "scores": {
+        "curiosity": 4,
+        "clarity": 4,
+        "accuracy": 5,
+        "visual": 4,
+        "difference": 4,
+        "reuse": 4
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "hook",
+      "nativeActing": true,
+      "speech": "Nếu bạn có thể nhảy cao bằng một tòa nhà thì chuyện gì xảy ra khi tiếp đất? Điều đáng ngại nhất nằm ở chiều rơi.",
+      "claim": "Khảo sát cú nhảy giả định trên Trái Đất.",
+      "question": "Vì sao phải nhìn cả chiều rơi?",
+      "sources": [
+        "motion"
+      ],
+      "objective": "Tòa nhà cùng mặt sân tham chiếu, TomHưng bật lên.",
+      "limits": "Giả định 30 m, gia tốc gần mặt đất, bỏ qua lực cản; sơ đồ bệ là mô hình định tính.",
+      "kind": "hypothesis"
+    },
+    {
+      "id": "rise",
+      "speech": "Giả sử mái nhà cao ba mươi mét. Lúc chạm độ cao đó, bạn chậm dần đến khi đứng yên trong chớp mắt.",
+      "claim": "Vận tốc thẳng đứng bằng không ở đỉnh; gia tốc còn hướng xuống.",
+      "question": "Tốc độ ở đỉnh bằng bao nhiêu?",
+      "sources": [
+        "motion"
+      ],
+      "objective": "Camera theo độ cao, dừng ngang mái ở đỉnh.",
+      "limits": "Giả định 30 m, gia tốc gần mặt đất, bỏ qua lực cản; sơ đồ bệ là mô hình định tính.",
+      "kind": "hypothesis"
+    },
+    {
+      "id": "fall",
+      "speech": "Sau đó trọng lực kéo bạn xuống. Bỏ qua sức cản không khí, ngay trước khi chạm đất, bạn lao gần chín mươi cây số một giờ.",
+      "claim": "30 m ở g gần 9,81 m/s² cho khoảng 87 km/h.",
+      "question": "Vật nhanh lên hay chậm đi khi rơi?",
+      "sources": [
+        "motion"
+      ],
+      "objective": "Dò chiều rơi và vận tốc trên thước đứng.",
+      "limits": "Giả định 30 m, gia tốc gần mặt đất, bỏ qua lực cản; sơ đồ bệ là mô hình định tính.",
+      "kind": "hypothesis"
+    },
+    {
+      "id": "brake",
+      "speech": "Vấn đề là chân và mặt đất phải hãm tốc độ đó trong một khoảng rất ngắn. Cùng tốc độ đáp, dừng càng nhanh thì lực trung bình càng lớn.",
+      "claim": "Lực trung bình gắn với Δp/Δt.",
+      "question": "Tại sao dừng nhanh làm tăng lực trung bình?",
+      "sources": [
+        "impulse"
+      ],
+      "objective": "Cùng quả bóng, thử bệ cứng và bệ biến dạng.",
+      "limits": "Giả định 30 m, gia tốc gần mặt đất, bỏ qua lực cản; sơ đồ bệ là mô hình định tính.",
+      "kind": "hypothesis"
+    },
+    {
+      "id": "force",
+      "nativeActing": true,
+      "speech": "Hãy so hai quả bóng giống hệt nhau. Bệ cứng dừng quả bóng gần như tức thì, còn bệ mềm biến dạng, kéo dài thời gian hãm.",
+      "claim": "Biểu diễn một mô hình định tính với bóng không nảy lại.",
+      "question": "Bệ nào kéo dài thời gian dừng?",
+      "sources": [
+        "impulse"
+      ],
+      "objective": "Đo thời gian hãm qua hai bộ đếm và biến dạng.",
+      "limits": "Giả định 30 m, gia tốc gần mặt đất, bỏ qua lực cản; sơ đồ bệ là mô hình định tính.",
+      "kind": "hypothesis"
+    },
+    {
+      "id": "payoff",
+      "nativeActing": true,
+      "speech": "Sức bật phi thường chỉ đưa bạn lên cao. Trong giả định này, muốn sống sót khi tiếp đất, bạn còn cần một cách hãm rất khác.",
+      "claim": "Bật mạnh và sống sót khi đáp là các điều kiện riêng; không dự đoán ngưỡng an toàn.",
+      "question": "Sức bật có tự giảm tốc độ đáp không?",
+      "sources": [
+        "impulse"
+      ],
+      "objective": "TomHưng cạnh sân và mốc đáp; đối chiếu hành trình.",
+      "limits": "Giả định 30 m, gia tốc gần mặt đất, bỏ qua lực cản; sơ đồ bệ là mô hình định tính.",
+      "kind": "hypothesis"
+    }
+  ]
+}

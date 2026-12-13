@@ -42,6 +42,13 @@
     "deliveryRoot": "out/deliveries",
     "musicLicenseGate": "required-for-master-and-public-release"
   },
+  "releaseCandidate": {
+    "version": "3.0",
+    "status": "RC_UNRELEASED",
+    "checkoutNote": "On Native RC and maintenance checkouts, experiments/phase16/topic.py defaults to lemo-native. The productionRelease above describes the released v2.0 checkout.",
+    "defaultVisualBackend": "lemo-native",
+    "legacyV2VisualBackend": "tomhung-v2"
+  },
   "hookDirector": {
     "enabledForNewShorts": true,
     "approval": "DESIGN_APPROVED",

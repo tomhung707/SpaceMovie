@@ -15,6 +15,7 @@
     "qa:report": "node scripts/qa/run-qa.ts",
     "produce": "node scripts/production/studio-cli.ts",
     "tomhung": "python -X utf8 experiments/phase16/topic.py",
+    "maintenance": "python -X utf8 scripts/maintenance/audit.py",
     "runner": "node scripts/runner/codex-runner.ts",
     "ref:analyze": "node scripts/reference/run-reference-pipeline.ts",
     "brief:generate": "node scripts/reference/generate-brief.ts",

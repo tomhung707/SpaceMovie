@@ -1,0 +1,278 @@
+{
+  "topic": "Nếu toàn bộ con người trên Trái Đất cùng nhảy một lúc thì sao?",
+  "audience": "Người Việt Nam tò mò về khoa học và giả định",
+  "misconception": "Tám tỷ người đồng loạt bật có thể đẩy hành tinh khỏi quỹ đạo.",
+  "takeaway": "Lực quanh địa cầu không cộng cùng hướng; ngay cả cùng hướng cũng chỉ tạo dịch chuyển tạm thời cực nhỏ.",
+  "legacyHero": "earth",
+  "mood": "cosmic curiosity",
+  "verifiedAt": "2026-12-13",
+  "hook": [
+    "CẢ THẾ GIỚI",
+    "CÙNG NHẢY?"
+  ],
+  "terms": [
+    "nhảy"
+  ],
+  "altTitles": [
+    "Cả thế giới cùng nhảy thì Trái Đất có lệch không?",
+    "Nếu tám tỷ người cùng nhảy và tiếp đất"
+  ],
+  "durationExceptionReason": "Kịch bản khép kín bằng mô hình và đáp án trong sáu cảnh, không kéo khoảng chờ.",
+  "sources": [
+    {
+      "id": "mass",
+      "publisher": "OpenStax",
+      "title": "Center of Mass",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/9-6-center-of-mass",
+      "httpStatus": 200,
+      "facts": [
+        "Lực nội không đổi chuyển động khối tâm của hệ cô lập. Dịch chuyển do vật khối lượng nhỏ bị hạn chế bởi tỷ lệ khối lượng."
+      ]
+    },
+    {
+      "id": "earth",
+      "publisher": "NASA",
+      "title": "Earth Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+      "httpStatus": 200,
+      "facts": [
+        "Khối lượng khoảng 5,972×10²⁴ kg; bán kính xích đạo 6.378 km; chu kỳ sao khoảng 23 giờ 56 phút."
+      ]
+    },
+    {
+      "id": "pop",
+      "publisher": "United Nations",
+      "title": "World Population Prospects 2024",
+      "url": "https://population.un.org/wpp",
+      "httpStatus": 200,
+      "facts": [
+        "Khoảng tám tỷ người là mốc dân số tròn dùng làm đầu vào giả định."
+      ]
+    },
+    {
+      "id": "atom",
+      "publisher": "OpenStax",
+      "title": "Atomic Structure: The Nucleus",
+      "url": "https://openstax.org/books/organic-chemistry/pages/1-1-atomic-structure-the-nucleus",
+      "httpStatus": 200,
+      "facts": [
+        "Đường kính điển hình khoảng 2×10⁻¹⁰ m, lớn hơn nhiều so với độ lùi ước tính."
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "film",
+      "structure": "what-if-simulation",
+      "angle": "Mở ở sân đông người, cắt ra các pháp tuyến quanh Trái Đất rồi thử dồn cùng hướng.",
+      "demonstration": "Mở ở sân đông người, cắt ra các pháp tuyến quanh Trái Đất rồi thử dồn cùng hướng.",
+      "discovery": "Lực quanh địa cầu không cộng cùng hướng; ngay cả cùng hướng cũng chỉ tạo dịch chuyển tạm thời cực nhỏ.",
+      "emotion": "Tò mò và nhận ra cơ chế",
+      "ending": "Trở lại hình ảnh đầu với lời giải",
+      "rationale": "Mỗi cảnh thêm một bằng chứng quan sát được.",
+      "scores": {
+        "curiosity": 5,
+        "clarity": 5,
+        "accuracy": 5,
+        "visual": 5,
+        "difference": 5,
+        "reuse": 5
+      }
+    },
+    {
+      "id": "model",
+      "structure": "visual-comparison",
+      "angle": "Cô lập biến bằng hai phép so sánh trực tiếp.",
+      "demonstration": "Cô lập biến bằng hai phép so sánh trực tiếp.",
+      "discovery": "Lực quanh địa cầu không cộng cùng hướng; ngay cả cùng hướng cũng chỉ tạo dịch chuyển tạm thời cực nhỏ.",
+      "emotion": "Tò mò và nhận ra cơ chế",
+      "ending": "Trở lại hình ảnh đầu với lời giải",
+      "rationale": "Mỗi cảnh thêm một bằng chứng quan sát được.",
+      "scores": {
+        "curiosity": 4,
+        "clarity": 4,
+        "accuracy": 5,
+        "visual": 4,
+        "difference": 4,
+        "reuse": 4
+      }
+    },
+    {
+      "id": "discover",
+      "structure": "mystery-discovery",
+      "angle": "Theo chi tiết bất thường rồi hé lộ cơ chế.",
+      "demonstration": "Theo chi tiết bất thường rồi hé lộ cơ chế.",
+      "discovery": "Lực quanh địa cầu không cộng cùng hướng; ngay cả cùng hướng cũng chỉ tạo dịch chuyển tạm thời cực nhỏ.",
+      "emotion": "Tò mò và nhận ra cơ chế",
+      "ending": "Trở lại hình ảnh đầu với lời giải",
+      "rationale": "Mỗi cảnh thêm một bằng chứng quan sát được.",
+      "scores": {
+        "curiosity": 4,
+        "clarity": 4,
+        "accuracy": 5,
+        "visual": 4,
+        "difference": 4,
+        "reuse": 4
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "hook",
+      "speech": "Nếu toàn bộ con người trên Trái Đất cùng nhảy một lúc thì sao? TomHưng đếm ba, hai, một. Cả quảng trường bật lên, nhưng hành tinh có nhúc nhích không?",
+      "claim": "Trong mô hình, người và đất trao đổi động lượng khi lực bật xuất hiện.",
+      "question": "Trái Đất có nhận lực từ người nhảy không?",
+      "sources": [
+        "mass"
+      ],
+      "nativeActing": true,
+      "objective": "Sân đông người cúi đồng loạt rồi bật; phông lưu dấu đất.",
+      "limits": "Xấp xỉ 8 tỷ người, 60 kg/người, nhảy cao 0,3 m. Bỏ qua ngoại lực trong thời gian cú nhảy, dùng mô hình nền cứng. Ước tính dịch chuyển tương đối của tâm Trái Đất khi tất cả cùng hướng.",
+      "kind": "hypothesis",
+      "displayPhrases": [
+        {
+          "spoken": "Nếu toàn bộ con người trên Trái Đất cùng nhảy một lúc thì sao?",
+          "text": "Nếu cả nhân loại cùng nhảy một lúc?"
+        },
+        {
+          "spoken": "TomHưng đếm ba, hai, một.",
+          "text": "TomHưng đếm ngược: ba, hai, một."
+        },
+        {
+          "spoken": "Cả quảng trường bật lên, nhưng hành tinh có nhúc nhích không?",
+          "text": "Cả sân bật lên. Trái Đất có nhúc nhích?"
+        }
+      ]
+    },
+    {
+      "id": "spread",
+      "speech": "Nếu mỗi người nhảy tại chỗ mình đang đứng, hướng lên của họ khác nhau. Người bên kia hành tinh đẩy theo hướng gần đối diện với bạn. Các cú đẩy triệt bớt nhau.",
+      "claim": "Pháp tuyến bề mặt khác nhau. Phân bố đều lý tưởng cho tổng vectơ bằng 0, phân bố thực chỉ triệt một phần.",
+      "question": "Vì sao không cộng thẳng tám tỷ cú đẩy?",
+      "sources": [
+        "mass"
+      ],
+      "nativeActing": false,
+      "objective": "Pull-out từ quảng trường ra các mũi tên pháp tuyến trên địa cầu.",
+      "limits": "Xấp xỉ 8 tỷ người, 60 kg/người, nhảy cao 0,3 m. Bỏ qua ngoại lực trong thời gian cú nhảy, dùng mô hình nền cứng. Ước tính dịch chuyển tương đối của tâm Trái Đất khi tất cả cùng hướng.",
+      "kind": "hypothesis",
+      "displayPhrases": [
+        {
+          "spoken": "Nếu mỗi người nhảy tại chỗ mình đang đứng, hướng lên của họ khác nhau.",
+          "text": "Nhảy tại chỗ: mỗi người bật theo một hướng."
+        },
+        {
+          "spoken": "Người bên kia hành tinh đẩy theo hướng gần đối diện với bạn.",
+          "text": "Ở phía đối diện, cú đẩy gần như ngược hướng."
+        },
+        {
+          "spoken": "Các cú đẩy triệt bớt nhau.",
+          "text": "Lực đẩy triệt bớt."
+        }
+      ]
+    },
+    {
+      "id": "gather",
+      "speech": "Giờ tưởng tượng gom tất cả vào cùng một vùng nhỏ. Khi họ bật lên cùng hướng, đất lùi một chút để khối tâm chung của người và Trái Đất gần như đứng yên.",
+      "claim": "Mô hình cùng vùng, lực nội không đổi khối tâm; các vectơ cùng hướng.",
+      "question": "Khi tất cả cùng hướng, đất đi theo chiều nào?",
+      "sources": [
+        "mass"
+      ],
+      "nativeActing": true,
+      "objective": "Cùng một chấm đất nhìn nghiêng, đám đông lên và nền chỉ dịch trong ô phóng đại.",
+      "limits": "Xấp xỉ 8 tỷ người, 60 kg/người, nhảy cao 0,3 m. Bỏ qua ngoại lực trong thời gian cú nhảy, dùng mô hình nền cứng. Ước tính dịch chuyển tương đối của tâm Trái Đất khi tất cả cùng hướng.",
+      "kind": "hypothesis",
+      "displayPhrases": [
+        {
+          "spoken": "Giờ tưởng tượng gom tất cả vào cùng một vùng nhỏ.",
+          "text": "Gom tất cả vào cùng một vùng."
+        },
+        {
+          "spoken": "Khi họ bật lên cùng hướng, đất lùi một chút để khối tâm chung của người và Trái Đất gần như đứng yên.",
+          "text": "Đất lùi nhẹ, khối tâm chung gần như đứng yên."
+        }
+      ]
+    },
+    {
+      "id": "mass",
+      "speech": "Tám tỷ người, mỗi người sáu mươi ký, vẫn nhẹ hơn Trái Đất hơn mười nghìn tỷ lần. Nếu họ nhảy cao ba mươi xăng ti mét, Trái Đất chỉ lùi một khoảng nhỏ hơn bề rộng một nguyên tử.",
+      "claim": "8e9×60=4,8e11 kg; tỷ lệ 8,04e-14; độ lùi gần 2,4e-14 m, nhỏ hơn đường kính nguyên tử điển hình.",
+      "question": "Tỷ lệ khối lượng quyết định độ lùi thế nào?",
+      "sources": [
+        "earth",
+        "pop",
+        "mass",
+        "atom"
+      ],
+      "nativeActing": false,
+      "objective": "Khối người và địa cầu trên thước lũy thừa, sau đó thấy vạch độ lùi.",
+      "limits": "Xấp xỉ 8 tỷ người, 60 kg/người, nhảy cao 0,3 m. Bỏ qua ngoại lực trong thời gian cú nhảy, dùng mô hình nền cứng. Ước tính dịch chuyển tương đối của tâm Trái Đất khi tất cả cùng hướng.",
+      "kind": "hypothesis",
+      "displayPhrases": [
+        {
+          "spoken": "Tám tỷ người, mỗi người sáu mươi ký, vẫn nhẹ hơn Trái Đất hơn mười nghìn tỷ lần.",
+          "text": "8 tỷ người × 60 kg: nhẹ hơn Trái Đất trên 10 nghìn tỷ lần."
+        },
+        {
+          "spoken": "Nếu họ nhảy cao ba mươi xăng ti mét, Trái Đất chỉ lùi một khoảng nhỏ hơn bề rộng một nguyên tử.",
+          "text": "Nhảy 30 cm: Trái Đất lùi chưa bằng bề rộng một nguyên tử."
+        }
+      ]
+    },
+    {
+      "id": "land",
+      "speech": "Rồi trọng lực kéo mọi người trở xuống. Khi cùng chạm đất, xung lực lại truyền vào nền. Trong mô hình này, dịch chuyển nhỏ ấy không tích lũy thành thay đổi quỹ đạo.",
+      "claim": "Nếu tất cả về gần vị trí đầu, vị trí tương đối trở lại gần cũ; động lượng hệ bảo toàn trong khoảng ngắn.",
+      "question": "Chuyện gì xảy ra sau khi tiếp đất?",
+      "sources": [
+        "mass"
+      ],
+      "nativeActing": false,
+      "objective": "Mốc bật/đáp khớp, vòng rung chạy ra trên nền.",
+      "limits": "Xấp xỉ 8 tỷ người, 60 kg/người, nhảy cao 0,3 m. Bỏ qua ngoại lực trong thời gian cú nhảy, dùng mô hình nền cứng. Ước tính dịch chuyển tương đối của tâm Trái Đất khi tất cả cùng hướng.",
+      "kind": "hypothesis",
+      "displayPhrases": [
+        {
+          "spoken": "Rồi trọng lực kéo mọi người trở xuống.",
+          "text": "Trọng lực kéo họ xuống."
+        },
+        {
+          "spoken": "Khi cùng chạm đất, xung lực lại truyền vào nền.",
+          "text": "Khi tiếp đất, xung lực truyền vào nền."
+        },
+        {
+          "spoken": "Trong mô hình này, dịch chuyển nhỏ ấy không tích lũy thành thay đổi quỹ đạo.",
+          "text": "Dịch chuyển ấy quá nhỏ và không làm đổi quỹ đạo."
+        }
+      ]
+    },
+    {
+      "id": "payoff",
+      "speech": "Bạn có thể nghe một tiếng rầm ở nơi mọi người tiếp đất. Nhưng nhìn từ xa, Trái Đất gần như vẫn đi đường cũ. Cú nhảy lớn nhất là đối với người đang đứng trong đám đông.",
+      "claim": "Rung cục bộ và quỹ đạo của khối tâm là hai hiệu ứng ở hai cấp độ.",
+      "question": "Hiệu ứng nào dễ nhận ra: rung tại chỗ hay đổi quỹ đạo?",
+      "sources": [
+        "mass"
+      ],
+      "nativeActing": true,
+      "objective": "TomHưng cúi cảm nhận nền rồi cảnh ra xa qua hàng người.",
+      "limits": "Xấp xỉ 8 tỷ người, 60 kg/người, nhảy cao 0,3 m. Bỏ qua ngoại lực trong thời gian cú nhảy, dùng mô hình nền cứng. Ước tính dịch chuyển tương đối của tâm Trái Đất khi tất cả cùng hướng.",
+      "kind": "hypothesis",
+      "displayPhrases": [
+        {
+          "spoken": "Bạn có thể nghe một tiếng rầm ở nơi mọi người tiếp đất.",
+          "text": "Khi hạ xuống, cả sân vang một tiếng rầm."
+        },
+        {
+          "spoken": "Nhưng nhìn từ xa, Trái Đất gần như vẫn đi đường cũ.",
+          "text": "Nhìn từ xa, Trái Đất vẫn đi đường cũ."
+        },
+        {
+          "spoken": "Cú nhảy lớn nhất là đối với người đang đứng trong đám đông.",
+          "text": "Ở giữa đám đông mới thấy cú nhảy lớn đến đâu."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# Lemo Native authoring
+
+Use the [film API](../../../../experiments/phase17a/authoring.md) and [pinned setup](../../../../experiments/phase17a/README.md). Start from the scientific object, then resolve assets from the [Native asset index](../../../../experiments/phase17a/asset-index.json) or the compact digest for the specific shot. Reuse existing modules and register genuinely missing reusable assets. Keep all motion deterministic from frame/progress and align action and camera throughout the voiced shot. Choose 4–9 scenes according to the story, with a distinct purpose for each.
+
+TomHưng appears at the hook, a useful mid-video reaction or action, and the payoff, with at least two distinct motions on Shorts of four or more shots. Keep the locked mascot and safe margins. Use full-frame diagrams when the character steps aside. Give the viewer a clean hero and a motivated camera move. Place sources and technical metadata in the publishing evidence and follow the [clean visual standard](clean-visual-standard.md).

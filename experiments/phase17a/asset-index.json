@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "teaching-earth",
+      "module": "lib/world.mjs",
+      "export": "planet",
+      "category": "objects",
+      "tags": ["earth", "ocean", "rotation", "planetary-scale"],
+      "license": "ORIGINAL-INTERNAL"
+    },
+    {
+      "id": "contact-pulse",
+      "module": "lib/world.mjs",
+      "export": "contactPulse",
+      "category": "visual effects",
+      "tags": ["landing", "contact", "impact", "ripple"],
+      "license": "ORIGINAL-INTERNAL"
+    },
+    {
+      "id": "tomhung",
+      "module": "lib/tomhung.mjs",
+      "export": "tomhung",
+      "category": "characters",
+      "tags": [
+        "host",
+        "mascot",
+        "jump",
+        "landing",
+        "telescope",
+        "explain"
+      ],
+      "license": "ORIGINAL-INTERNAL"
+    },
+    {
+      "id": "court",
+      "module": "lib/props.mjs",
+      "export": "court",
+      "category": "environments",
+      "tags": [
+        "jump",
+        "outdoors",
+        "sports"
+      ],
+      "license": "ORIGINAL-INTERNAL"
+    },
+    {
+      "id": "backpack",
+      "module": "lib/props.mjs",
+      "export": "backpack",
+      "category": "objects",
+      "tags": [
+        "mass",
+        "weight",
+        "gravity",
+        "strap"
+      ],
+      "license": "ORIGINAL-INTERNAL"
+    },
+    {
+      "id": "practice-ball",
+      "module": "lib/props.mjs",
+      "export": "ball",
+      "category": "objects",
+      "tags": [
+        "ball",
+        "toss",
+        "projectile",
+        "drop"
+      ],
+      "license": "ORIGINAL-INTERNAL"
+    },
+    {
+      "id": "demonstrator",
+      "module": "lib/props.mjs",
+      "export": "human",
+      "category": "characters",
+      "tags": [
+        "human",
+        "jump",
+        "landing",
+        "throw"
+      ],
+      "license": "ORIGINAL-INTERNAL"
+    },
+    {
+      "id": "tower",
+      "module": "lib/props.mjs",
+      "export": "building",
+      "category": "objects",
+      "tags": [
+        "height",
+        "building",
+        "scale"
+      ],
+      "license": "ORIGINAL-INTERNAL"
+    },
+    {
+      "id": "airliner",
+      "module": "lib/props.mjs",
+      "export": "plane",
+      "category": "objects",
+      "tags": [
+        "flight",
+        "inertia",
+        "motion"
+      ],
+      "license": "ORIGINAL-INTERNAL"
+    },
+    {
+      "id": "cabin",
+      "module": "lib/props.mjs",
+      "export": "cabin",
+      "category": "environments",
+      "tags": [
+        "flight",
+        "interior",
+        "reference-frame"
+      ],
+      "license": "ORIGINAL-INTERNAL"
+    },
+    {
+      "id": "ruler",
+      "module": "lib/art.mjs",
+      "export": "ruler",
+      "category": "scientific diagrams",
+      "tags": [
+        "height",
+        "length",
+        "scale"
+      ],
+      "license": "ORIGINAL-INTERNAL"
+    },
+    {
+      "id": "flat-camera",
+      "module": "lib/art.mjs",
+      "export": "camera",
+      "category": "camera",
+      "tags": [
+        "zoom",
+        "dolly",
+        "reframe"
+      ],
+      "license": "ORIGINAL-INTERNAL"
+    },
+    {
+      "id": "comparison-meter",
+      "module": "lib/art.mjs",
+      "export": "meter",
+      "category": "scientific diagrams",
+      "tags": [
+        "time",
+        "relative",
+        "duration"
+      ],
+      "license": "ORIGINAL-INTERNAL"
+    }
+  ]
+}

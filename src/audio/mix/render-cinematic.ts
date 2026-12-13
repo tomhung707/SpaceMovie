@@ -108,7 +108,7 @@ async function publish(source: string, output: string) {
 
 export async function mixCinematic(input: {
   timeline: CompiledTimeline; registry: CinematicAudioRegistry; publicDir: string; output: string;
-  encodedOutput?: string; video?: string; stemsDir?: string;
+  encodedOutput?: string; video?: string; stemsDir?: string; nativeDonorStems?: boolean;
 }) {
   const { timeline, registry, publicDir, output, encodedOutput, video, stemsDir } = input;
   const plan = await buildAvailableCinematicPlan(timeline, registry, publicDir);
@@ -190,6 +190,8 @@ export async function mixCinematic(input: {
       if (qc.pass) {
         if (stemsDir) {
           for (const [i, track] of cinematicTracks.entries()) {
+            // The Native mix uses ambience plus the audited dialogue and QA stems below.
+            if (input.nativeDonorStems && track !== 'ambience') continue;
             const name = track === 'dialogue' ? 'dialogue-track' : track;
             await publish(stems[i], path.join(stemsDir, `${name}.wav`));
           }

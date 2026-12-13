@@ -16,6 +16,17 @@ def meters(voice,others,rate):
       'monoDb':round(db(rms(voice.mean(axis=1)))-db(rms(others.mean(axis=1))),2),
       'phoneDb':round(db(phone(voice,rate))-db(phone(others,rate)),2)}
 
+def find_masked_windows(voice,buses,rate):
+    """Find active phone-band windows where the backing still masks consonants."""
+    backing=buses['music']+buses['sfx']+buses['ambience']*.68
+    span,hop=round(.4*rate),round(.2*rate)
+    result=[]
+    for i in range(0,len(voice)-span,hop):
+        lead=phone(voice[i:i+span],rate)
+        if db(lead)>-33 and db(lead)-db(phone(backing[i:i+span],rate))<4.5:
+            result.append(i/rate)
+    return result
+
 def duck_conflicts(voice,buses,windows,rate):
     if not windows:return []
     weights={'music':1.,'sfx':1.,'ambience':.68}

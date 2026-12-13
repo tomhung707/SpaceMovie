@@ -11,7 +11,7 @@ import tempfile
 import numpy as np
 
 from score import SCORES, MOODS, RATE, wav, synthesize
-from masking import duck_conflicts
+from masking import duck_conflicts, find_masked_windows
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[2]
@@ -233,7 +233,11 @@ def mix(donor,plan,out,public_root):
     muted_ambience=[*plan.get('muteAmbienceSec',[]),*shot_mutes(timeline,plan.get('muteAmbienceShots',[]))]
     mute_ranges(bed,muted_score)
     mute_ranges(ambience,muted_ambience)
-    local_report=duck_conflicts(voice,{'music':bed,'sfx':fx,'ambience':ambience},plan.get('maskingWindows',[]),RATE)
+    masking_buses={'music':bed,'sfx':fx,'ambience':ambience}
+    local_report=duck_conflicts(voice,masking_buses,plan.get('maskingWindows',[]),RATE)
+    if plan.get('detectLocalMasking'):
+        detected=find_masked_windows(voice,masking_buses,RATE)
+        local_report.extend(duck_conflicts(voice,masking_buses,detected,RATE))
     dialogue_peak=float(np.max(np.abs(voice)))
     assert 0<dialogue_peak<1
     gap=relative(bed[mask],voice[mask])
