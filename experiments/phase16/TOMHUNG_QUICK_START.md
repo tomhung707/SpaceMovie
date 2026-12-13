@@ -1,6 +1,6 @@
 # Quick Start TomHưng Production v3.0 RC
 
-Mở checkout nhánh `experiment/phase17c-editorial-release` trong Codex Extension. Bản này dùng Lemo Native ghim và giọng Xuân Vĩnh. Production v2.0 tiếp tục có trên main.
+Mở checkout v3.0 RC trong Codex Extension, từ nhánh thử nghiệm Phase 17C hoặc nhánh bảo trì kế thừa. Bản RC mặc định dùng Lemo Native ghim và giọng Xuân Vĩnh. Checkout `main` dùng [Quick Start v2.0](../../docs/TOMHUNG_QUICK_START.md).
 
 ## Gõ một yêu cầu trong Codex
 
