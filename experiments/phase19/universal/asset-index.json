@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "assetLicense": "ORIGINAL-INTERNAL",
+  "builtins": {
+    "earth": "Earth globe from the Native world library",
+    "moon": "Cratered Moon from the Phase 19B poster library",
+    "venus": "Banded Venus globe from the Phase 19B poster library",
+    "jupiter": "Banded planet and Great Red Spot",
+    "uranus": "Blue-green planet with soft atmospheric bands",
+    "sun": "Bright local light source",
+    "ripple": "Three concentric propagating rings",
+    "beam": "Light cone for ray paths and instruments",
+    "grid": "Lab or engineering grid",
+    "orbit": "Tilted orbital arc",
+    "spark": "Four-point marker for a brief flash",
+    "rock": "Faceted sample or terrain fragment",
+    "cloud": "Layered rounded silhouette",
+    "droplet": "Water marker for macro views",
+    "surface": "Curved terrain edge with a foreground band"
+  },
+  "poseIds": [
+    "shocked", "confused", "terrified", "surprised", "curious", "pulling-hard",
+    "being-dragged", "falling", "floating", "holding-giant-object", "pointing",
+    "running-away", "sweating", "freezing", "sleeping", "aging", "celebrating",
+    "looking-through-telescope", "holding-head", "losing-crown"
+  ],
+  "backgrounds": ["sky", "abyss", "laboratory", "sunset", "space", "terrain"],
+  "compositions": ["close-up", "depth-stack", "view-through", "cause-and-effect", "asymmetric", "cross-section", "low-angle", "comparison"],
+  "elements": ["background", "subject", "support", "character", "foreground"],
+  "registeredDirectory": "registered",
+  "assetShapeGrammar": "Declarative SVG path, ellipse, rectangle, line and polygon in a 200×200 asset-local coordinate frame. Optional linear or radial gradients. No remote images or scripts."
+}

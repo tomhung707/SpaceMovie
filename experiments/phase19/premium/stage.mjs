@@ -1,6 +1,7 @@
 import {design} from './premium-artwork.mjs';
 import {portrait} from './premium-poses.mjs';
 import {keywords,styleText,colorText} from './phase19-type.mjs';
+import {geometry,universalArt} from './universal-art.mjs';
 
 const registry=await (await fetch('./phase19-registry.json')).json();
 const {faces,tokens,candidateRoles}=registry;
@@ -32,13 +33,14 @@ function renderType(node,face,text,marks,lineWeight=8.3) {
   colorText(node,text,marks,tokens);
 }
 
-function headline(concept,spacing=8) {
+function headline(concept,spacing=8,typography=null) {
   const texts=element('g',{'data-headline':''});
   const lines=concept.lines;
-  const positions=concept.titleY??(lines.length===1?[206]:[162,274]);
-  const sizes=concept.titleSizes??(lines.length===1?[106]:[94,107]);
+  const positions=typography?.y??concept.titleY??(lines.length===1?[206]:[162,274]);
+  const sizes=typography?.sizes??concept.titleSizes??(lines.length===1?[106]:[94,107]);
+  const maxWidth=typography?.width??462;
   lines.forEach((line,i)=>{
-    const node=element('text',{x:concept.titleX??270,y:positions[i],fill:tokens.white,
+    const node=element('text',{x:typography?.x??concept.titleX??270,y:positions[i],fill:tokens.white,
         'text-anchor':'middle','font-size':sizes[i],'letter-spacing':'.7'},texts);
     const words=concept.marks?.[i];
     const spans=words ? words.map(({text,color})=>{
@@ -48,7 +50,7 @@ function headline(concept,spacing=8) {
     }) : keywords(line,1);
     renderType(node,concept.face??candidateRoles.thumbnail,line,spans,spacing);
     const width=node.getBBox().width;
-    if(width>462) node.setAttribute('font-size',sizes[i]*462/width);
+    if(width>maxWidth) node.setAttribute('font-size',sizes[i]*maxWidth/width);
   });
   return texts;
 }
@@ -90,14 +92,17 @@ function mutate(concept,text) {
 }
 
 window.premiumRender=(concept)=>{
+  const universal=concept.art==='universal-thumbnail-v1';
+  const layout=universal?geometry(concept.aspect):null;
+  picture.setAttribute('viewBox',layout?`0 0 ${layout.w} ${layout.h}`:'0 0 540 960');
   if(concept.poseGallery) {
     picture.innerHTML='<rect width="540" height="960" fill="#27345A"/>'+
       '<circle cx="270" cy="484" r="205" fill="#435768"/>'+
       portrait(concept.poseGallery,270,502,1.56,{tilt:concept.poseGallery==='falling'?116:undefined});
   } else {
-    picture.innerHTML=design(concept);
+    picture.innerHTML=universal?universalArt(concept,concept.aspect,layout):design(concept);
     for(const node of picture.querySelectorAll('[data-type]')) renderType(node,'science',node.textContent,[],3);
-    const text=headline(concept);
+    const text=headline(concept,layout&&layout.h<700?6.4:8,layout?.title);
     mutate(concept,text);
   }
   const chars=[...picture.querySelectorAll('[data-character]')];

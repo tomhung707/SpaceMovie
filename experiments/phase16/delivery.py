@@ -77,7 +77,7 @@ def episode_delivery(folder, proof, duration):
                                   'reviewStatus':'HUMAN_REVIEW_PENDING','autoPublishAllowed':False})
         members['publish-package/status.json']=publish/'status.json'
     members.update({f'film-modules/{p.name}':p for p in (folder/'film-modules').glob('*.mjs')})
-    for directory in ('thumbnail','thumbnail-2160'):
+    for directory in ('thumbnail','thumbnail-2160','thumbnail-4x5','thumbnail-1x1','thumbnail-16x9'):
         image_folder=folder/directory
         thumbnail_report=image_folder/'thumbnail-qa.json'
         if not thumbnail_report.is_file():

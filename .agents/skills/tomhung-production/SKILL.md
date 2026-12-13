@@ -7,7 +7,7 @@ description: Produce or resume Vietnamese TomHưng science Shorts from a topic, 
 
 For new topics on `main`, read [the Production v3.0 route](references/production-v3.md), [brand memory](../../../memory/brand-memory.json) and [production defaults](../../../memory/production-defaults.json). Open references at the stage that needs them. Retrieve individual registry entries for the chosen scenes.
 
-On the Phase 19 review branch, Native tickets include an independently composed thumbnail. Use the [Phase 19B guide](../../../experiments/phase19/PHASE19B.md) for art direction, mobile review, and thumbnail-only commands. Use Anton, Paytone One and Be Vietnam Pro Bold roles on opted-in private typography tickets. Keep publication approvals tied to the viewed SHA.
+On the v3.1 RC branch, new Native tickets get candidate typography and independently composed thumbnails by default. While authoring editorial and before voice, fill the thumbnailArt field using the [Universal Thumbnail Director](references/thumbnail-art-v31.md). Reuse the current script, storyboard and claims. Read the compact asset index first and register new art where the story needs it. Existing ticket profiles stay tied to their production checkpoint and viewed SHA.
 
 Use the ticket backend when resuming. Follow [legacy v2](references/legacy-v2.md) for a v2 ticket and [legacy v1](references/legacy-v1.md) for a classic `tomhung-production-v1.1` brief/project. The classic preset choices are `cinematic-balanced`, `cinematic-energetic` and `original-soft`.
 

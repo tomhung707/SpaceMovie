@@ -59,6 +59,19 @@
     "qaReport": "hook-qa-report.json"
   },
   "defaultMode": "quality",
+  "productionReleaseCandidate": {
+    "version": "3.1.0-rc",
+    "status": "RELEASE_CANDIDATE",
+    "visualBackend": "lemo-native",
+    "typographyProfile": "v3.1-rc",
+    "thumbnailArtProfile": "universal-thumbnail-v1",
+    "thumbnailAspect": "9:16",
+    "thumbnailAspectsSupported": ["9:16", "4:5", "1:1", "16:9"],
+    "useTypographyForNewNativeTickets": true,
+    "sourceFontRegistry": "assets/fonts/phase19/registry.json",
+    "autoPublishAllowed": false,
+    "masterApprovalPerPreviewSha256": true
+  },
   "phase19ThumbnailTypography": {
     "status": "HUMAN_REVIEW_PENDING",
     "thumbnailDirectorForNewNativeTickets": true,

@@ -11,6 +11,7 @@ from typography import ASSETS, CACHE, HERE, REGISTRY, ROOT, identity, verify_fon
 from paths import STUDIO, read, run, save, sha, route_lock
 from native_backend import LOCK
 from premium_qa import assess
+from universal.director import SCHEMA as UNIVERSAL_SCHEMA,STUDY_SIZES,aspect_name,resolve,validate
 
 PREMIUM=HERE/'premium'
 LIBRARY=HERE.parent/'phase17a/lib'
@@ -21,7 +22,8 @@ SCHEMA='phase19b-independent-art'
 def resource_files(registry):
     sources={'index.html':PREMIUM/'index.html','premium-stage.mjs':PREMIUM/'stage.mjs',
              'premium-artwork.mjs':PREMIUM/'artwork.mjs','premium-poses.mjs':PREMIUM/'poses.mjs',
-             'phase19-type.mjs':HERE/'type.mjs','phase19-registry.json':REGISTRY}
+             'phase19-type.mjs':HERE/'type.mjs','phase19-registry.json':REGISTRY,
+             'universal-art.mjs':HERE/'universal/art.mjs'}
     sources.update({'lib/'+name:LIBRARY/name for name in ('art.mjs','world.mjs','tomhung.mjs')})
     sources.update({'phase19-fonts/'+font['file']:ASSETS/font['file'] for font in registry['faces'].values()})
     return sources
@@ -39,11 +41,15 @@ def native_configuration():
 
 
 def render_art(concepts,output,size=(1080,1920),*,allow_negative=False):
-    if size not in ((1080,1920),(2160,3840),(360,640),(180,320)):
-        raise ValueError('Unrecognized portrait thumbnail dimensions')
+    if size not in STUDY_SIZES:
+        raise ValueError('Unrecognized thumbnail dimensions')
     if len({item['id'] for item in concepts})!=len(concepts) or any(not re.fullmatch('[A-Za-z0-9_-]+',item['id']) for item in concepts):
         raise ValueError('Thumbnail ids must be unique safe filenames')
     registry=verify_fonts()
+    aspect=aspect_name(size)
+    concepts=[{**resolve(concept),'aspect':aspect} for concept in concepts]
+    if aspect!='9:16' and any(concept.get('schema')!=UNIVERSAL_SCHEMA for concept in concepts):
+        raise ValueError('Non-portrait publishing requires a universal thumbnailArt plan')
     files=resource_files(registry)
     lemo,runtime=native_configuration()
     key=identity([SCHEMA,concepts,size,runtime,{name:sha(source) for name,source in files.items()},
@@ -70,7 +76,7 @@ def render_art(concepts,output,size=(1080,1920),*,allow_negative=False):
             results=[assess(store,item,row) for item,row in zip(concepts,visual,strict=True) if not item.get('poseGallery')]
             products=[item['id']+ext for item in concepts for ext in (('.png',) if item.get('poseGallery') else ('.png','.jpg'))]
             receipt={'schema':SCHEMA,'cacheKey':key,'results':results,'assetRegistrySha256':sha(PREMIUM/'registry.json'),
-                     'images':{name:sha(store/name) for name in products}}
+                     'aspect':aspect,'images':{name:sha(store/name) for name in products}}
         failures={row['id']:row['failures'] for row in receipt['results'] if row['status']!='PASS'}
         if failures and not allow_negative:
             raise ValueError('Premium Thumbnail QA failed: '+json.dumps(failures,ensure_ascii=False))
@@ -97,6 +103,9 @@ def topic_art(title):
 def choose_art(hook,base,editorial,recent):
     authored=editorial.get('thumbnailArt')
     if authored:
+        if authored.get('schema')==UNIVERSAL_SCHEMA:
+            validate(authored,editorial if editorial.get('sources') else None)
+            return {**base,**authored,'art':UNIVERSAL_SCHEMA,'layout':authored['composition']}
         if not isinstance(authored,dict) or set(authored)-{'art','lines','marks','arrangement','pose','world','science','sceneIntent'}:
             raise ValueError('Thumbnail art plan contains unsupported parameters')
         return {**base,**authored,'layout':authored.get('arrangement',authored.get('art','generic'))}

@@ -14,6 +14,7 @@ from originate import bounded,preview,prepare_voice
 from delivery import PREVIEW,batch_delivery,episode_delivery,duration_policy
 sys.path.insert(0,str(HERE.parent/'phase19'))
 from typography import TypographyFilm, render_thumbnail
+from universal.director import ASPECTS as THUMBNAIL_ASPECTS,SCHEMA as UNIVERSAL_ART,validate as validate_thumbnail_art
 
 
 def topic_id(title):
@@ -129,14 +130,19 @@ def process(title,options):
     draft=CACHE/'topics'/slug
     dest=OUT/('cosmic-tomhung-'+slug)
     ticket=draft/'topic.json'
+    thumbnail_size=(2160,3840) if getattr(options,'thumbnail_2160',False) else THUMBNAIL_ASPECTS[getattr(options,'thumbnail_aspect','9:16')]
     with route_lock(slug):
         if options.stage=='init':
             if not ticket.exists():
-                profile=read(ROOT/'memory/production-defaults.json')['phase19ThumbnailTypography']
+                defaults=read(ROOT/'memory/production-defaults.json')
+                profile=defaults['phase19ThumbnailTypography']
+                rc=defaults.get('productionReleaseCandidate',{})
                 save(ticket,{'topic':title,'id':slug,'input':'topic-only','stage':'RESEARCH_PENDING',
                     'visualBackend':options.visual_backend,'autoPublishAllowed':False,
                     **({'thumbnailDirector':profile['thumbnailDirectorForNewNativeTickets'],
-                    'typographyProfile':'phase19-candidate' if getattr(options,'typography_candidate',False) else 'v3.0'}
+                    'typographyProfile':rc['typographyProfile'] if rc.get('useTypographyForNewNativeTickets') else
+                    'phase19-candidate' if getattr(options,'typography_candidate',False) else 'v3.0',
+                    **({'thumbnailArtProfile':rc['thumbnailArtProfile']} if rc.get('thumbnailArtProfile') else {})}
                     if native else {})})
             print(slug,ticket.parent,flush=True)
             return
@@ -147,7 +153,7 @@ def process(title,options):
             if not native or concept is None:
                 raise ValueError('Thumbnail studies require a Native topic and matching artist brief')
             study=OUT/'thumbnail-studies'/slug
-            size=(2160,3840) if options.thumbnail_2160 else (1080,1920)
+            size=thumbnail_size
             result=render_art([{**concept,'id':'thumbnail'}],study,size)
             save(study/'thumbnail-spec.json',{**concept,'output':'thumbnail.png','size':list(size),
                  'reviewStatus':'HUMAN_REVIEW_PENDING','autoPublishAllowed':False})
@@ -164,7 +170,7 @@ def process(title,options):
                 raise ValueError('Thumbnail commands require a rendered Native episode')
             target=render_thumbnail(dest,force=options.stage=='regenerate-thumbnail',
                 variants=options.stage=='thumbnail-variants',
-                size=(2160,3840) if getattr(options,'thumbnail_2160',False) else (1080,1920),
+                size=thumbnail_size,
                 channel=channel_index(draft,slug))
             proof=read(dest/'preview-evidence.json')
             episode_delivery(dest,proof,delivery_status(dest,proof))
@@ -215,6 +221,9 @@ def process(title,options):
 
         creative=draft/'editorial.json'
         if not creative.exists():raise ValueError(f'The skill completes research and editorial for {title} in {draft}')
+        if native and current.get('thumbnailArtProfile')==UNIVERSAL_ART:
+            editorial=read(creative)
+            validate_thumbnail_art(editorial.get('thumbnailArt'),editorial)
         index=channel_index(draft,slug)
         os.environ['TOMHUNG_RENDER_SCALE']='1'
         bounded(slug+'-direction',75,'node',HERE/'compile-topic.mjs',ticket,creative,index,options.visual_backend)
@@ -224,7 +233,7 @@ def process(title,options):
             if old['stage']!='PREVIEW_RENDERED':save(ticket,{**old,'stage':'VOICE_PREPARED'})
             print(draft,flush=True)
             return
-        typography=TypographyFilm if native and current.get('typographyProfile')=='phase19-candidate' else None
+        typography=TypographyFilm if native and current.get('typographyProfile') in ('phase19-candidate','v3.1-rc') else None
         folder=preview(draft,slug,options.stage=='plan',index,native=native,typography=typography)
         if options.stage=='plan':return
         shutil.copy2(creative,folder/'editorial.json')
@@ -259,7 +268,9 @@ if __name__=='__main__':
     parser.add_argument('--visual-backend',choices=['lemo-native','tomhung-v2'],default='lemo-native')
     parser.add_argument('--typography-candidate',action='store_true',help='Opt in at init for private Phase 19 tests')
     parser.add_argument('--thumbnail-2160',action='store_true',help='Render a thumbnail at 2160×3840')
+    parser.add_argument('--thumbnail-aspect',choices=tuple(THUMBNAIL_ASPECTS),default='9:16')
     args=parser.parse_args()
+    if args.thumbnail_2160 and args.thumbnail_aspect!='9:16':parser.error('--thumbnail-2160 requires 9:16')
     if args.typography_candidate and (args.stage!='init' or args.visual_backend!='lemo-native'):
         parser.error('--typography-candidate requires Native init')
     if args.stage=='semantic-review' and (not args.evidence or len(args.topics)!=1):parser.error('Supply one topic and --evidence')

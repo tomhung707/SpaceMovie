@@ -26,14 +26,14 @@ const hero=(content,role)=>group(content,'data-hero="'+role+'"');
 const asset=(id,content)=>group(content,'data-asset="'+id+'"');
 const join=(...parts)=>parts.join('');
 
-function sun(id,x,y,r,palette) {
+export function sun(id,x,y,r,palette) {
   const [light,body,glow]=palette;
   return halo(id+'-halo',x+17,y+14,r*3.2,glow,.95)+
     gradient(id,[[0,'#FFFBD9'],[.48,light],[1,body]],true)+disc(x,y,r,fill(id))+
     rim(x,y,r,light,2)+stroke(`M${x-r*.55} ${y-r*.52}q${r*.56} ${-r*.40} ${r*1.08} ${-r*.1}`,'#FFFED4',3,'opacity=".7"');
 }
 
-function globe(id,x,y,r,kind) {
+export function globe(id,x,y,r,kind) {
   const palettes={
     venus:['#FFE5A1','#E99B52','#9C4A50','#FFBA62'],
     jupiter:['#FFDEAE','#CB774A','#673B49','#F4B07C'],

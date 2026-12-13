@@ -153,16 +153,23 @@ def choose_concepts(folder, channel=None):
 
 def render_thumbnail(folder, *, force=False, variants=False, size=(1080,1920), channel=None, master=None):
     from premium_composer import SCHEMA,choose_art,render_art
-    if size not in ((1080,1920),(2160,3840)):
+    from universal.director import ASPECTS,SCHEMA as universal_schema,aspect_name
+    if size not in {*ASPECTS.values(),(2160,3840)}:
         raise ValueError('Thumbnails use 1080x1920 or 2160x3840')
     concepts=choose_concepts(folder,channel)
-    target=folder/'thumbnail' if size==(1080,1920) else folder/'thumbnail-2160'
+    target=folder/('thumbnail' if size==(1080,1920) else 'thumbnail-2160' if size==(2160,3840) else
+                   'thumbnail-'+aspect_name(size).replace(':','x'))
     editorial_file=folder/'editorial.json'
     hook=read(folder/'hook-plan.json')
     editorial=read(editorial_file) if editorial_file.is_file() else {}
     entries=read(channel).get('entries',[]) if channel else []
     recent={entry.get('thumbnailLayout') for entry in sorted(entries,key=lambda row:row.get('renderedAt',''))[-6:]}
-    concepts=[choose_art(hook,base,editorial if i==0 else {},recent) for i,base in enumerate(concepts)]
+    universal=editorial.get('thumbnailArt',{}).get('schema')==universal_schema
+    concepts=[choose_art(hook,base,editorial if i==0 or universal else {},recent) for i,base in enumerate(concepts)]
+    if universal and variants:
+        for variant,offset in zip(concepts[1:],(-.075,.075),strict=True):
+            variant['layers']=[{**layer,'x':max(-.28,min(1.28,layer['x']+offset))}
+                               for layer in variant['layers']]
     if force:
         for concept in concepts: concept['regenerate']=os.urandom(8).hex()
     preview=folder/'preview.mp4'
@@ -184,6 +191,7 @@ def render_thumbnail(folder, *, force=False, variants=False, size=(1080,1920), c
         scale=w/size[0]
         phone.append({'size':[w,h],'smallestHeadlineBoxPx':round(primary['minTitleBoxHeightPx']*scale,2)})
     save(spec,{'status':'HUMAN_REVIEW_PENDING','previewSha256':digest,'composer':SCHEMA,'editorialSha256':art_input,
+        'artPlanProfile':universal_schema if universal else 'legacy-template',
         'concepts':concepts,'selected':concepts[0]['id'],'size':list(size),'typographyRegistrySha256':sha(REGISTRY)})
     save(target/'thumbnail-qa.json',{'status':'PASS','reviewStatus':'HUMAN_REVIEW_PENDING',
         'previewSha256':digest,'rendered':qa,'mobileMetrics':phone,**rendered,
