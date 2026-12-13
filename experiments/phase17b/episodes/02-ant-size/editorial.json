@@ -108,11 +108,21 @@
       "nativeActing": true,
       "objective": "TomHưng đứng sát mũi giày, một chấm kiến dẫn camera vào vườn.",
       "limits": "Thí nghiệm tưởng tượng cho phép cơ thể tiếp tục hoạt động ở 5 mm, không dự báo sinh lý một người thật; giữ trọng lực và tính chất nước. Mô hình co đồng dạng, cùng mật độ.",
-      "kind": "hypothesis"
+      "kind": "hypothesis",
+      "displayPhrases": [
+        {
+          "spoken": "Nếu bạn bị thu nhỏ bằng một con kiến thì sao?",
+          "text": "Nếu bạn nhỏ bằng con kiến?"
+        },
+        {
+          "spoken": "Chỉ vài giây nữa, một giọt sương có thể thành trở ngại to hơn cả bạn.",
+          "text": "Một giọt sương có thể thành vật cản lớn hơn bạn."
+        }
+      ]
     },
     {
       "id": "dive",
-      "speech": "Giả sử bạn cao đúng năm milimét. Camera lướt qua mũi giày, bám vào con kiến. Vạch cỏ dưới chân bỗng dựng lên thành cả một rừng.",
+      "speech": "Giờ bạn chỉ cao năm milimét. Con kiến cạnh mũi giày đã to bằng bạn. Nhìn xuống chân xem, những ngọn cỏ giờ cao như cả một khu rừng.",
       "claim": "Cùng một điểm neo dưới đất cho phép chuyển liên tục giữa hai tỷ lệ.",
       "question": "Vì sao cỏ nhìn như rừng?",
       "sources": [
@@ -121,7 +131,21 @@
       "nativeActing": false,
       "objective": "Cú dolly log theo một điểm, gần dần lộ gân lá, hạt đất và con kiến.",
       "limits": "Thí nghiệm tưởng tượng cho phép cơ thể tiếp tục hoạt động ở 5 mm, không dự báo sinh lý một người thật; giữ trọng lực và tính chất nước. Mô hình co đồng dạng, cùng mật độ.",
-      "kind": "hypothesis"
+      "kind": "hypothesis",
+      "displayPhrases": [
+        {
+          "spoken": "Giờ bạn chỉ cao năm milimét.",
+          "text": "Bạn chỉ cao 5 mm."
+        },
+        {
+          "spoken": "Con kiến cạnh mũi giày đã to bằng bạn.",
+          "text": "Con kiến to bằng bạn."
+        },
+        {
+          "spoken": "Nhìn xuống chân xem, những ngọn cỏ giờ cao như cả một khu rừng.",
+          "text": "Những ngọn cỏ giờ cao như cả một khu rừng."
+        }
+      ]
     },
     {
       "id": "forest",
@@ -134,7 +158,17 @@
       "nativeActing": true,
       "objective": "POV ở đất, rễ tiền cảnh, giọt đọng trên lá nghiêng.",
       "limits": "Thí nghiệm tưởng tượng cho phép cơ thể tiếp tục hoạt động ở 5 mm, không dự báo sinh lý một người thật; giữ trọng lực và tính chất nước. Mô hình co đồng dạng, cùng mật độ.",
-      "kind": "hypothesis"
+      "kind": "hypothesis",
+      "displayPhrases": [
+        {
+          "spoken": "Ở tầm mắt mới, một lá cỏ cao năm xăng ti mét đã gấp mười lần chiều cao của bạn.",
+          "text": "Lá cỏ cao 5 cm đã gấp 10 lần chiều cao của bạn."
+        },
+        {
+          "spoken": "Giữa hai cọng cỏ, một giọt nước chặn lối.",
+          "text": "Một giọt nước chặn lối giữa hai cọng cỏ."
+        }
+      ]
     },
     {
       "id": "drop",
@@ -147,7 +181,21 @@
       "nativeActing": true,
       "objective": "Góc macro giọt và mép tiếp xúc võng nhẹ khi một chân chạm.",
       "limits": "Thí nghiệm tưởng tượng cho phép cơ thể tiếp tục hoạt động ở 5 mm, không dự báo sinh lý một người thật; giữ trọng lực và tính chất nước. Mô hình co đồng dạng, cùng mật độ.",
-      "kind": "hypothesis"
+      "kind": "hypothesis",
+      "displayPhrases": [
+        {
+          "spoken": "Giọt nước co tròn nhờ sức căng bề mặt.",
+          "text": "Sức căng làm giọt tròn."
+        },
+        {
+          "spoken": "Với cơ thể bé xíu, lực ở đường tiếp xúc đáng kể hơn so với trọng lượng.",
+          "text": "Lực ở mép giọt đáng kể hơn so với trọng lượng."
+        },
+        {
+          "spoken": "Bạn có thể bị giữ ở mép giọt.",
+          "text": "Bạn có thể mắc lại."
+        }
+      ]
     },
     {
       "id": "ratio",
@@ -160,7 +208,21 @@
       "nativeActing": false,
       "objective": "Hai bản sao cùng hình co; tách mặt và thể tích bằng khối ô.",
       "limits": "Thí nghiệm tưởng tượng cho phép cơ thể tiếp tục hoạt động ở 5 mm, không dự báo sinh lý một người thật; giữ trọng lực và tính chất nước. Mô hình co đồng dạng, cùng mật độ.",
-      "kind": "hypothesis"
+      "kind": "hypothesis",
+      "displayPhrases": [
+        {
+          "spoken": "Khi chiều dài giảm, diện tích giảm theo bình phương,",
+          "text": "Diện tích giảm theo bình phương."
+        },
+        {
+          "spoken": "còn khối lượng giảm nhanh hơn, theo lập phương.",
+          "text": "Khối lượng giảm theo lập phương."
+        },
+        {
+          "spoken": "Cùng một hình dáng, đó là lý do tỷ lệ giữa lực bề mặt và trọng lượng đổi.",
+          "text": "Cùng hình dáng, trọng lượng giảm nhanh hơn lực bề mặt."
+        }
+      ]
     },
     {
       "id": "payoff",
@@ -173,7 +235,17 @@
       "nativeActing": true,
       "objective": "TomHưng leo lá khô bắc cầu; cú kéo ra trở về dấu giày và hạt sương.",
       "limits": "Thí nghiệm tưởng tượng cho phép cơ thể tiếp tục hoạt động ở 5 mm, không dự báo sinh lý một người thật; giữ trọng lực và tính chất nước. Mô hình co đồng dạng, cùng mật độ.",
-      "kind": "hypothesis"
+      "kind": "hypothesis",
+      "displayPhrases": [
+        {
+          "spoken": "Một người thật không thể chỉ co lại mà vẫn hoạt động như cũ.",
+          "text": "Người thật co nhỏ sẽ không hoạt động như cũ."
+        },
+        {
+          "spoken": "Nhưng nếu phép màu cho phép, khu vườn quen thuộc sẽ biến thành nơi một giọt sương cũng đủ đổi đường đi.",
+          "text": "Nếu co được, một giọt sương cũng đủ khiến bạn đổi đường."
+        }
+      ]
     }
   ]
 }

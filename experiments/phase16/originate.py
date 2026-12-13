@@ -55,7 +55,7 @@ def preview(draft,slug,check,channel=None,*,native=False):
         hashes['creativeRuntime']=creative_runtime_sha()
         evidence_files_native=[]
     hashes['authoringRuntime']={p.relative_to(ROOT).as_posix():sha(p) for p in
-        [HERE/'display-captions.mjs',HERE/'originate.py',HERE/'sound/direct.py',HERE/'sound/score.py',HERE/'sound/voice.py',
+        [HERE/'display-captions.mjs',HERE/'native-subtitles.mjs',HERE/'editorial-qa.mjs',HERE/'originate.py',HERE/'sound/direct.py',HERE/'sound/score.py',HERE/'sound/voice.py',
          HERE/'compile-topic.mjs',HERE.parent/'phase14c/voice-bridge.py',ROOT/'assets/audio.registry.json',ROOT/'package-lock.json']}
     if (draft/'recipes').is_dir():hashes['factoryRecipes']={p.name:sha(p) for p in sorted((draft/'recipes').glob('*.json'))}
     override=draft/'sound-override.json'
@@ -92,6 +92,8 @@ def preview(draft,slug,check,channel=None,*,native=False):
     caption_args=[source/'timeline.json',folder/'resolved-spec.json',folder]
     if native and caption_edits.is_file():caption_args.append(caption_edits)
     bounded(slug+'-captions',55,'node',HERE/'display-captions.mjs',*caption_args)
+    if read(folder/'subtitle-qa.json')['status']=='FAIL':
+        raise ValueError('Display subtitle QA failed. Review subtitle-qa.json before rendering.')
     mix_plan=inputs['sound']
     if native:
         scene=film.prepare(read(folder/'aligned-timeline.json'),folder)

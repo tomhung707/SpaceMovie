@@ -118,7 +118,21 @@
       "nativeActing": true,
       "objective": "TomHưng bật khỏi vạch, parallax đường chạy và vệt áp suất bắt đầu xuất hiện.",
       "limits": "Không khí đứng yên, xấp xỉ 20 °C, c≈343 m/s từ công thức khí lý tưởng. Minh họa các mặt sóng lý tưởng, không tính ồn/áp lực cụ thể hoặc hướng dẫn thử nghiệm.",
-      "kind": "hypothesis"
+      "kind": "hypothesis",
+      "displayPhrases": [
+        {
+          "spoken": "Nếu bạn có thể chạy nhanh bằng tốc độ âm thanh thì sao?",
+          "text": "Nếu bạn chạy nhanh bằng tốc độ âm thanh?"
+        },
+        {
+          "spoken": "Trong không khí khoảng hai mươi độ, đó là hơn một nghìn hai trăm cây số mỗi giờ.",
+          "text": "Trong không khí 20°C: trên 1.200 km/h."
+        },
+        {
+          "spoken": "Hãy nhìn thứ chạy cùng bạn: những gợn áp suất.",
+          "text": "Nhìn những gợn áp suất chạy cùng bạn."
+        }
+      ]
     },
     {
       "id": "slow",
@@ -131,7 +145,17 @@
       "nativeActing": true,
       "objective": "Camera bên chạy cùng TomHưng; vòng tròn phát từ các vị trí đã qua.",
       "limits": "Không khí đứng yên, xấp xỉ 20 °C, c≈343 m/s từ công thức khí lý tưởng. Minh họa các mặt sóng lý tưởng, không tính ồn/áp lực cụ thể hoặc hướng dẫn thử nghiệm.",
-      "kind": "hypothesis"
+      "kind": "hypothesis",
+      "displayPhrases": [
+        {
+          "spoken": "Khi chạy chậm hơn âm thanh, mỗi gợn lan ra mọi phía.",
+          "text": "Chậm hơn âm thanh: gợn lan ra mọi hướng."
+        },
+        {
+          "spoken": "Gợn trước mặt vẫn chạy thoát bạn, nên người phía trước có thể nghe âm thanh đến trước khi bạn tới.",
+          "text": "Gợn vượt lên trước: người nghe thấy bạn trước khi bạn tới."
+        }
+      ]
     },
     {
       "id": "exact",
@@ -144,7 +168,17 @@
       "nativeActing": true,
       "objective": "Cùng góc bám người, vòng cung nối tiếp hội tụ tại đầu hướng chạy.",
       "limits": "Không khí đứng yên, xấp xỉ 20 °C, c≈343 m/s từ công thức khí lý tưởng. Minh họa các mặt sóng lý tưởng, không tính ồn/áp lực cụ thể hoặc hướng dẫn thử nghiệm.",
-      "kind": "hypothesis"
+      "kind": "hypothesis",
+      "displayPhrases": [
+        {
+          "spoken": "Đến đúng tốc độ âm thanh, trong mô hình đơn giản, bạn bắt kịp mép trước của những gợn do mình tạo.",
+          "text": "Đúng tốc độ âm thanh, bạn bắt kịp mép trước các gợn."
+        },
+        {
+          "spoken": "Các gợn chen sát nhau ngay phía trước. Đó là Mach một.",
+          "text": "Ở Mach 1, các gợn dồn phía trước."
+        }
+      ]
     },
     {
       "id": "over",
@@ -157,7 +191,21 @@
       "nativeActing": false,
       "objective": "Đổi sang góc trên và người đứng sau nón cắt tới, flash mốc thời gian nhận.",
       "limits": "Không khí đứng yên, xấp xỉ 20 °C, c≈343 m/s từ công thức khí lý tưởng. Minh họa các mặt sóng lý tưởng, không tính ồn/áp lực cụ thể hoặc hướng dẫn thử nghiệm.",
-      "kind": "hypothesis"
+      "kind": "hypothesis",
+      "displayPhrases": [
+        {
+          "spoken": "Nếu còn nhanh hơn nữa, bạn vượt qua các gợn.",
+          "text": "Chạy nhanh hơn âm thanh, bạn vượt các gợn."
+        },
+        {
+          "spoken": "Chúng tạo một mặt bao hình nón phía sau.",
+          "text": "Mặt sóng hình nón ở sau."
+        },
+        {
+          "spoken": "Người đứng bên đường có thể nghe tiếng nổ khi sóng xung kích quét qua, dù bạn đã chạy vượt họ.",
+          "text": "Tiếng nổ đến khi sóng xung kích quét qua người bên đường."
+        }
+      ]
     },
     {
       "id": "air",
@@ -170,7 +218,21 @@
       "nativeActing": false,
       "objective": "Macro nhìn dải khí hội tụ trước thân, phía sau tách dòng.",
       "limits": "Không khí đứng yên, xấp xỉ 20 °C, c≈343 m/s từ công thức khí lý tưởng. Minh họa các mặt sóng lý tưởng, không tính ồn/áp lực cụ thể hoặc hướng dẫn thử nghiệm.",
-      "kind": "hypothesis"
+      "kind": "hypothesis",
+      "displayPhrases": [
+        {
+          "spoken": "Ngay quanh Mach một, không khí bị nén rõ hơn,",
+          "text": "Quanh Mach 1, không khí bị nén rõ hơn."
+        },
+        {
+          "spoken": "lực cản thay đổi và có thể xuất hiện sóng xung kích cục bộ.",
+          "text": "Lực cản đổi, có thể có sóng xung kích cục bộ."
+        },
+        {
+          "spoken": "Độ mạnh còn phụ thuộc hình dạng và cách bạn di chuyển.",
+          "text": "Độ mạnh tùy hình dáng và cách di chuyển."
+        }
+      ]
     },
     {
       "id": "payoff",
@@ -183,7 +245,21 @@
       "nativeActing": true,
       "objective": "TomHưng dừng, kẻ vạch tách mốc Mach 1 và hai đường quỹ tích.",
       "limits": "Không khí đứng yên, xấp xỉ 20 °C, c≈343 m/s từ công thức khí lý tưởng. Minh họa các mặt sóng lý tưởng, không tính ồn/áp lực cụ thể hoặc hướng dẫn thử nghiệm.",
-      "kind": "hypothesis"
+      "kind": "hypothesis",
+      "displayPhrases": [
+        {
+          "spoken": "Vậy đạt tốc độ âm thanh và vượt nó là hai chuyện khác nhau.",
+          "text": "Đạt và vượt tốc độ âm thanh khác nhau."
+        },
+        {
+          "spoken": "Một bên bắt kịp gợn sóng của mình.",
+          "text": "Ở Mach 1, bạn bắt kịp gợn."
+        },
+        {
+          "spoken": "Bên kia để lại mặt sóng quét qua người nghe phía sau.",
+          "text": "Vượt Mach 1, mặt sóng quét qua sau lưng."
+        }
+      ]
     }
   ]
 }

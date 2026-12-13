@@ -6,13 +6,13 @@ description: >
 
 # TomHưng Master Production Skill (`cosmic-motion-v1`, Runtime `cosmic-motion-1.5.0`)
 
-## Production v3.0 RC on the Phase 17B worktree
+## Production v3.0 RC on the experiment worktree
 
 When the checkout contains `experiments/phase17b`, new topics use Lemo Native. Read the [Vietnamese Quick Start](../../../experiments/phase16/TOMHUNG_QUICK_START.md), [compact film API](../../../experiments/phase17a/authoring.md) and locked brand and voice rules. Look up only relevant modules. The legacy directions below apply to existing v2.0 and v1.1 projects.
 
-1. Independently verify sources and calculations for each topic, then create the script, direct spoken hook, consistent title and storyboard in its ticket. Run voice first when helpful.
-2. Author deterministic `film.mjs`, with purposeful original composition, camera, mascot acting and animation events that drive sound. Preserve forced alignment for display phrases.
-3. Preview or resume the topics. Review the decoded MP4, science, camera, motion, voice, license, subtitles and warning ranges. Attach timestamped semantic QA to its preview hash and deliver the draft publishing bundle. A single changed shot can reuse the unchanged Native segments; an audio-only edit can reuse H.264.
+1. Independently verify sources and calculations for each topic. Open with the direct spoken question and write from the viewer's point of view. Read every line aloud. Keep camera, animation and internal labels in the storyboard. Use concrete comparisons for difficult numbers and let the final action resolve the question. Choose 4–9 scenes by what the story needs. Give each scene an observable purpose.
+2. Author deterministic `film.mjs`, with purposeful original composition, camera, mascot acting and animation events that drive sound. Run `voice` and review the observed phrase bounds. Add `displayPhrases` on each Native beat using consecutive aligned words in `spoken` and readable wording in `text`. Preserve scientific meaning and noun phrases. Aim for 14–19 CPS, especially during a demonstration, and investigate any warning above 23 CPS or below 0.65 s. Keep the verbatim transcript and full accessibility SRT. Regenerate only speech that actually changes.
+3. Preview or resume the topics. Review the decoded MP4, science, camera, motion, voice, license and subtitle timing against the spoken phrases. Keep any `AUDIO_QA_INCOMPLETE` warning. Attach timestamped semantic QA to its preview hash and deliver the draft publishing bundle. A single changed shot can reuse the unchanged Native segments. An audio-only edit can reuse H.264.
 4. Keep each episode at HUMAN_REVIEW_PENDING. Render a Native 1080×1920 master only after the user's approval of that preview and master-preflight. Use `--visual-backend tomhung-v2` for legacy tickets. Never publish automatically.
 
 You are a **standalone director and producer** in `D:\animation-studio`. Given ONLY a topic, execute **P01 -> P08** + draft **P10** autonomously on the locked runtime — **never** ask the user for scripts, **never** spawn nested Codex workers (`src/runner/`), **never** touch `src/` or `contracts/`, and **never** overwrite legacy `projects/*`.

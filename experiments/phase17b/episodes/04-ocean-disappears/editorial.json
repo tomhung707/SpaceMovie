@@ -119,7 +119,7 @@
   "beats": [
     {
       "id": "hook",
-      "speech": "Nếu toàn bộ đại dương đột nhiên biến mất thì sao? Hãy giả sử nước biển biến mất thật, không hóa thành hơi. Chiếc phao ngoài khơi bỗng nằm trên một khoảng trống.",
+      "speech": "Nếu toàn bộ đại dương đột nhiên biến mất thì sao? Giả sử nước biển biến mất mà không hóa thành hơi. Chiếc phao ngoài khơi mất sức nâng và rơi xuống.",
       "claim": "Thiết lập điều kiện đầu mô hình, chỉ mất nước biển.",
       "question": "Phao còn gì nâng khi mất nước?",
       "sources": [
@@ -128,7 +128,21 @@
       "nativeActing": true,
       "objective": "Quả địa cầu hiện rõ biển rồi camera lao tới một phao ngoài vách bờ.",
       "limits": "Giả định nước biển duy nhất bị loại bỏ tức thời; không biến thành hơi, sông hồ và khí quyển vẫn tồn tại ban đầu. Không mô phỏng thời gian và mức độ khí hậu cụ thể.",
-      "kind": "hypothesis"
+      "kind": "hypothesis",
+      "displayPhrases": [
+        {
+          "spoken": "Nếu toàn bộ đại dương đột nhiên biến mất thì sao?",
+          "text": "Nếu đại dương đột ngột biến mất?"
+        },
+        {
+          "spoken": "Giả sử nước biển biến mất mà không hóa thành hơi.",
+          "text": "Nước biển biến mất, không hóa hơi."
+        },
+        {
+          "spoken": "Chiếc phao ngoài khơi mất sức nâng và rơi xuống.",
+          "text": "Phao mất sức nâng rồi rơi xuống."
+        }
+      ]
     },
     {
       "id": "basin",
@@ -141,7 +155,17 @@
       "nativeActing": true,
       "objective": "Máy quay lao dọc vách rồi trượt qua sống núi, lộ địa hình từng bị nước phủ.",
       "limits": "Giả định nước biển duy nhất bị loại bỏ tức thời; không biến thành hơi, sông hồ và khí quyển vẫn tồn tại ban đầu. Không mô phỏng thời gian và mức độ khí hậu cụ thể.",
-      "kind": "hypothesis"
+      "kind": "hypothesis",
+      "displayPhrases": [
+        {
+          "spoken": "Nơi từng xanh thẳm lộ ra những đồng bằng sâu, các rãnh và cả dãy núi dài chạy giữa đáy biển.",
+          "text": "Đáy biển lộ đồng bằng sâu, rãnh và những dãy núi."
+        },
+        {
+          "spoken": "Bờ biển cũ sẽ treo phía trên một địa hình ta ít khi nhìn thấy.",
+          "text": "Bờ biển cũ nằm cao hơn địa hình vừa lộ ra."
+        }
+      ]
     },
     {
       "id": "habitat",
@@ -154,7 +178,21 @@
       "nativeActing": false,
       "objective": "Cá ở cột nước chuyển từ màu sang nét trống, còn dòng sông hẹp đổ vào bồn lớn.",
       "limits": "Giả định nước biển duy nhất bị loại bỏ tức thời; không biến thành hơi, sông hồ và khí quyển vẫn tồn tại ban đầu. Không mô phỏng thời gian và mức độ khí hậu cụ thể.",
-      "kind": "hypothesis"
+      "kind": "hypothesis",
+      "displayPhrases": [
+        {
+          "spoken": "Sinh vật biển mất môi trường nước gần như ngay lập tức.",
+          "text": "Sinh vật biển lập tức mất nơi ở."
+        },
+        {
+          "spoken": "Sông hồ trên đất chưa biến mất cùng lúc.",
+          "text": "Sông hồ vẫn còn nước."
+        },
+        {
+          "spoken": "Nước còn lại vẫn có thể chảy xuống những bồn trũng thấp hơn.",
+          "text": "Nước còn lại có thể chảy xuống chỗ thấp."
+        }
+      ]
     },
     {
       "id": "rain",
@@ -167,7 +205,17 @@
       "nativeActing": false,
       "objective": "Cùng một dải mây qua biển biến thành vùng bốc hơi ít, mũi tên nước ngắn dần.",
       "limits": "Giả định nước biển duy nhất bị loại bỏ tức thời; không biến thành hơi, sông hồ và khí quyển vẫn tồn tại ban đầu. Không mô phỏng thời gian và mức độ khí hậu cụ thể.",
-      "kind": "hypothesis"
+      "kind": "hypothesis",
+      "displayPhrases": [
+        {
+          "spoken": "Rồi vòng tuần hoàn nước đổi hẳn. Hơi nước sẵn trong không khí chưa mất ngay.",
+          "text": "Vòng tuần hoàn nước đổi hẳn. Hơi nước vẫn còn."
+        },
+        {
+          "spoken": "Nhưng thiếu nguồn bay hơi rộng nhất, cách mây và mưa được nuôi dưỡng sẽ thay đổi.",
+          "text": "Thiếu phần lớn nguồn bay hơi, mây và mưa sẽ thay đổi."
+        }
+      ]
     },
     {
       "id": "heat",
@@ -180,7 +228,21 @@
       "nativeActing": false,
       "objective": "Ánh sáng quét địa cầu và mô hình đường truyền nhiệt biến mất khỏi vùng đáy khô.",
       "limits": "Giả định nước biển duy nhất bị loại bỏ tức thời; không biến thành hơi, sông hồ và khí quyển vẫn tồn tại ban đầu. Không mô phỏng thời gian và mức độ khí hậu cụ thể.",
-      "kind": "hypothesis"
+      "kind": "hypothesis",
+      "displayPhrases": [
+        {
+          "spoken": "Đại dương còn tích trữ và vận chuyển nhiệt.",
+          "text": "Biển giữ và chuyển nhiệt."
+        },
+        {
+          "spoken": "Mất bể đệm ấy, lục địa dễ nóng lên hoặc nguội đi nhanh hơn.",
+          "text": "Mất biển, lục địa có thể nóng hoặc nguội nhanh hơn."
+        },
+        {
+          "spoken": "Mức đổi cụ thể tùy nơi và tùy thời gian.",
+          "text": "Mức thay đổi còn tùy nơi và lúc."
+        }
+      ]
     },
     {
       "id": "payoff",
@@ -193,7 +255,21 @@
       "nativeActing": true,
       "objective": "Phao nằm trong sân đá khô, pull-out cho thấy bồn, châu lục và lớp mây còn lại.",
       "limits": "Giả định nước biển duy nhất bị loại bỏ tức thời; không biến thành hơi, sông hồ và khí quyển vẫn tồn tại ban đầu. Không mô phỏng thời gian và mức độ khí hậu cụ thể.",
-      "kind": "hypothesis"
+      "kind": "hypothesis",
+      "displayPhrases": [
+        {
+          "spoken": "Trái Đất không chỉ đổi từ xanh sang nâu.",
+          "text": "Trái Đất đổi từ xanh sang nâu."
+        },
+        {
+          "spoken": "Cùng với nước biển, ta mất một nơi ở khổng lồ và một hệ thống giúp điều hòa cả nước lẫn nhiệt.",
+          "text": "Ta mất nơi ở của sinh vật biển và hệ điều hòa nước, nhiệt."
+        },
+        {
+          "spoken": "Cái phao trống mới chỉ là dấu hiệu đầu tiên.",
+          "text": "Cái phao chỉ là dấu hiệu đầu tiên."
+        }
+      ]
     }
   ]
 }

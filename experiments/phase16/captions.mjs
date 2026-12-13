@@ -22,6 +22,7 @@ const blocked = (before, after) => names.some(name=>{
   }
   return false;
 });
+export const splitsProtectedPhrase = (before,after) => blocked(words(before),words(after));
 function units(captions) {
   const values=captions.map(c=>({...c,text:clean(c.text)})).filter(c=>c.text);
   const merged=[];

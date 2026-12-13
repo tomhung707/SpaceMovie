@@ -108,7 +108,21 @@
       "nativeActing": true,
       "objective": "Đường phố và ly nước đứng trên bệ, camera nhìn ngang qua bóng TomHưng.",
       "limits": "So sánh xe đi thẳng đều trong thời gian ngắn. Trái Đất quay thật và có gia tốc hướng tâm ω²R cos(vĩ độ); ở xích đạo ~0,034 m/s².",
-      "kind": "fact"
+      "kind": "fact",
+      "displayPhrases": [
+        {
+          "spoken": "Tại sao chúng ta không cảm thấy Trái Đất đang quay?",
+          "text": "Sao ta không cảm thấy Trái Đất quay?"
+        },
+        {
+          "spoken": "Ở xích đạo, mặt đất chạy về phía đông gần một nghìn bảy trăm cây số mỗi giờ.",
+          "text": "Ở xích đạo, mặt đất quay về đông gần 1.700 km/h."
+        },
+        {
+          "spoken": "Thế mà ly nước vẫn yên.",
+          "text": "Ly nước vẫn yên."
+        }
+      ]
     },
     {
       "id": "ride",
@@ -121,7 +135,17 @@
       "nativeActing": false,
       "objective": "Match cut mặt nước trong cabin; cảnh phanh làm ly nghiêng và người chúi.",
       "limits": "So sánh xe đi thẳng đều trong thời gian ngắn. Trái Đất quay thật và có gia tốc hướng tâm ω²R cos(vĩ độ); ở xích đạo ~0,034 m/s².",
-      "kind": "fact"
+      "kind": "fact",
+      "displayPhrases": [
+        {
+          "spoken": "Trong một chiếc xe chạy thẳng và đều, nhắm mắt lại, bạn khó biết xe đang chạy nhanh bao nhiêu.",
+          "text": "Xe chạy thẳng và đều: khó nhận ra tốc độ khi nhắm mắt."
+        },
+        {
+          "spoken": "Khi xe phanh, cơ thể mới chúi về trước.",
+          "text": "Khi xe phanh, người mới chúi về trước."
+        }
+      ]
     },
     {
       "id": "ground",
@@ -134,11 +158,21 @@
       "nativeActing": true,
       "objective": "TomHưng đứng trên một phố, camera lùi qua mây, phố vẫn gắn cùng điểm địa cầu.",
       "limits": "So sánh xe đi thẳng đều trong thời gian ngắn. Trái Đất quay thật và có gia tốc hướng tâm ω²R cos(vĩ độ); ở xích đạo ~0,034 m/s².",
-      "kind": "fact"
+      "kind": "fact",
+      "displayPhrases": [
+        {
+          "spoken": "Trên Trái Đất, bạn, nhà cửa và phần lớn không khí quanh bạn đã cùng quay từ trước.",
+          "text": "Bạn, nhà cửa và phần lớn không khí cùng quay với Trái Đất."
+        },
+        {
+          "spoken": "Mặt đường không hề lao qua chân bạn với tốc độ ở xích đạo.",
+          "text": "Mặt đường không lao qua dưới chân bạn."
+        }
+      ]
     },
     {
       "id": "curve",
-      "speech": "Có một khác biệt với chiếc xe đi thẳng. Quay nghĩa là hướng chuyển động luôn đổi. Ở xích đạo, gia tốc hướng vào trục quay chỉ khoảng ba phần nghìn trọng lực.",
+      "speech": "Xe đi thẳng, còn Trái Đất đổi hướng liên tục khi quay. Ở xích đạo, gia tốc do quay chỉ bằng khoảng không phẩy ba phần trăm gia tốc rơi tự do.",
       "claim": "ω²R≈0,0339 m/s²; khoảng 0,35% của 9,81 m/s², hướng vào trục; ở xích đạo trùng hướng vào tâm.",
       "question": "Quay có gia tốc dù tốc độ không đổi không?",
       "sources": [
@@ -147,7 +181,17 @@
       "nativeActing": false,
       "objective": "Nhìn dọc trục, một chấm có hai vectơ tiếp tuyến và hướng tâm.",
       "limits": "So sánh xe đi thẳng đều trong thời gian ngắn. Trái Đất quay thật và có gia tốc hướng tâm ω²R cos(vĩ độ); ở xích đạo ~0,034 m/s².",
-      "kind": "fact"
+      "kind": "fact",
+      "displayPhrases": [
+        {
+          "spoken": "Xe đi thẳng, còn Trái Đất đổi hướng liên tục khi quay.",
+          "text": "Xe đi thẳng. Trái Đất quay, luôn đổi hướng."
+        },
+        {
+          "spoken": "Ở xích đạo, gia tốc do quay chỉ bằng khoảng không phẩy ba phần trăm gia tốc rơi tự do.",
+          "text": "Ở xích đạo, gia tốc do quay ≈ 0,3% gia tốc rơi tự do."
+        }
+      ]
     },
     {
       "id": "measure",
@@ -160,7 +204,17 @@
       "nativeActing": false,
       "objective": "Mô hình mặt cân và con lắc, tránh minh họa tốc độ Foucault chung mọi vĩ độ.",
       "limits": "So sánh xe đi thẳng đều trong thời gian ngắn. Trái Đất quay thật và có gia tốc hướng tâm ω²R cos(vĩ độ); ở xích đạo ~0,034 m/s².",
-      "kind": "fact"
+      "kind": "fact",
+      "displayPhrases": [
+        {
+          "spoken": "Hiệu ứng ấy có thật: nếu chỉ tính phần quay, bạn cân nhẹ hơn một chút ở xích đạo.",
+          "text": "Chỉ tính phần quay, bạn cân nhẹ hơn ở xích đạo."
+        },
+        {
+          "spoken": "Dụng cụ như con lắc còn có thể cho thấy mặt đất xoay bên dưới.",
+          "text": "Con lắc cho thấy mặt đất xoay bên dưới."
+        }
+      ]
     },
     {
       "id": "payoff",
@@ -173,7 +227,17 @@
       "nativeActing": true,
       "objective": "Từ không gian hạ xuống ly nước và bóng phố, trả lời hook.",
       "limits": "So sánh xe đi thẳng đều trong thời gian ngắn. Trái Đất quay thật và có gia tốc hướng tâm ω²R cos(vĩ độ); ở xích đạo ~0,034 m/s².",
-      "kind": "fact"
+      "kind": "fact",
+      "displayPhrases": [
+        {
+          "spoken": "Điều bạn cảm thấy rõ là sự thay đổi chuyển động, chẳng hạn lúc xe phanh.",
+          "text": "Ta dễ cảm nhận thay đổi chuyển động, như khi xe phanh."
+        },
+        {
+          "spoken": "Còn dưới chân mình, Trái Đất vẫn quay đều, và phần gia tốc do quay quá nhỏ bên cạnh trọng lực.",
+          "text": "Trái Đất vẫn quay, nhưng gia tốc do quay rất nhỏ."
+        }
+      ]
     }
   ]
 }
