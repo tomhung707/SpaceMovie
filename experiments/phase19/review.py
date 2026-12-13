@@ -212,12 +212,13 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('studio',type=Path)
     parser.add_argument('--part',choices=['images','demos','pilots'],required=True)
+    parser.add_argument('--output',type=Path)
     args=parser.parse_args()
     studio=args.studio.resolve()
     batches=studio/'out/deliveries/batches'
     final=batches/'vu-tru-bi-an-batch-01-final'
     old=batches/'vu-tru-bi-an-batch-01-master'
-    out=studio/'out/phase19-review'
+    out=args.output.resolve() if args.output else studio/'out/phase19-review'
     out.mkdir(parents=True,exist_ok=True)
     started=perf_counter()
     registry=verify_fonts()

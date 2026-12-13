@@ -38,6 +38,7 @@ class TypographyFilm(NativeFilm):
         files = super().sources()
         files['base-stage.mjs'] = files['stage.mjs']
         files.update({'stage.mjs':HERE/'stage.mjs','phase19-type.mjs':HERE/'type.mjs',
+                      'phase19-semantic.mjs':HERE/'semantic.mjs',
                       'phase19-registry.json':REGISTRY})
         for font in self.typography['faces'].values():
             files['phase19-fonts/'+font['file']] = ASSETS/font['file']
@@ -151,32 +152,38 @@ def choose_concepts(folder, channel=None):
 
 
 def render_thumbnail(folder, *, force=False, variants=False, size=(1080,1920), channel=None, master=None):
+    from premium_composer import SCHEMA,choose_art,render_art
     if size not in ((1080,1920),(2160,3840)):
         raise ValueError('Thumbnails use 1080x1920 or 2160x3840')
     concepts=choose_concepts(folder,channel)
-    timeline=read(folder/'aligned-timeline.json')
-    film=TypographyFilm(folder/'film.mjs',CACHE/'native')
     target=folder/'thumbnail' if size==(1080,1920) else folder/'thumbnail-2160'
+    editorial_file=folder/'editorial.json'
+    hook=read(folder/'hook-plan.json')
+    editorial=read(editorial_file) if editorial_file.is_file() else {}
+    entries=read(channel).get('entries',[]) if channel else []
+    recent={entry.get('thumbnailLayout') for entry in sorted(entries,key=lambda row:row.get('renderedAt',''))[-6:]}
+    concepts=[choose_art(hook,base,editorial if i==0 else {},recent) for i,base in enumerate(concepts)]
     if force:
-        # A nonce bypasses the thumbnail render cache alone.
         for concept in concepts: concept['regenerate']=os.urandom(8).hex()
     preview=folder/'preview.mp4'
     digest=sha(preview)
     if read(folder/'checkpoint.json')['previewSha256']!=digest:
         raise ValueError('Thumbnail source does not match the current preview checkpoint')
     spec=target/'thumbnail-spec.json'
+    art_input=identity([hook,editorial.get('thumbnailArt')])
     if spec.is_file() and not force:
         previous=read(spec)
-        if previous['previewSha256']==digest and previous['typographyRegistrySha256']==sha(REGISTRY):
+        if (previous.get('composer')==SCHEMA and previous.get('editorialSha256')==art_input
+                and previous['previewSha256']==digest and previous['typographyRegistrySha256']==sha(REGISTRY)):
             concepts=previous['concepts']
-    rendered=capture(film,timeline,concepts if variants else concepts[:1],target,size)
-    qa=read(target/'native-capture-qa.json')
+    rendered=render_art(concepts if variants else concepts[:1],target,size)
+    qa=rendered['results']
     primary=qa[0]
     phone=[]
     for w,h in ((360,640),(180,320)):
-        scale=w/primary['width']
-        phone.append({'size':[w,h],'smallestHeadlineBoxPx':round(min(b['height']*scale for b in primary['boxes']),2)})
-    save(spec,{'status':'HUMAN_REVIEW_PENDING','previewSha256':digest,
+        scale=w/size[0]
+        phone.append({'size':[w,h],'smallestHeadlineBoxPx':round(primary['minTitleBoxHeightPx']*scale,2)})
+    save(spec,{'status':'HUMAN_REVIEW_PENDING','previewSha256':digest,'composer':SCHEMA,'editorialSha256':art_input,
         'concepts':concepts,'selected':concepts[0]['id'],'size':list(size),'typographyRegistrySha256':sha(REGISTRY)})
     save(target/'thumbnail-qa.json',{'status':'PASS','reviewStatus':'HUMAN_REVIEW_PENDING',
         'previewSha256':digest,'rendered':qa,'mobileMetrics':phone,**rendered,
@@ -184,5 +191,4 @@ def render_thumbnail(folder, *, force=False, variants=False, size=(1080,1920), c
     save(target/'cover-frame.json',{'previewSha256':digest,'recommendedCoverFrame':concepts[0]['frame'],
         'timestampSeconds':round(concepts[0]['frame']/30,3),'draftFromNativeHook':True,
         **({'masterSha256':sha(master)} if master else {})})
-    (target/'native-capture-qa.json').unlink()
     return target

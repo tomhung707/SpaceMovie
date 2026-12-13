@@ -140,6 +140,20 @@ def process(title,options):
                     if native else {})})
             print(slug,ticket.parent,flush=True)
             return
+        if options.stage=='thumbnail-concept':
+            from premium_composer import render_art
+            concepts=read(options.evidence)
+            concept=next((row for row in concepts if row.get('topic')==title),None)
+            if not native or concept is None:
+                raise ValueError('Thumbnail studies require a Native topic and matching artist brief')
+            study=OUT/'thumbnail-studies'/slug
+            size=(2160,3840) if options.thumbnail_2160 else (1080,1920)
+            result=render_art([{**concept,'id':'thumbnail'}],study,size)
+            save(study/'thumbnail-spec.json',{**concept,'output':'thumbnail.png','size':list(size),
+                 'reviewStatus':'HUMAN_REVIEW_PENDING','autoPublishAllowed':False})
+            save(study/'thumbnail-qa.json',result)
+            print(study,flush=True)
+            return
         if not ticket.exists():raise ValueError(f'Initialize {title} first')
         if options.stage=='status':
             print(read(ticket),flush=True)
@@ -237,7 +251,7 @@ def process(title,options):
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('stage',choices=['init','plan','voice','preview','resume','status','semantic-review','approve','master-preflight','master',
-                                       'thumbnail','thumbnail-only','regenerate-thumbnail','thumbnail-variants'])
+                                       'thumbnail','thumbnail-only','regenerate-thumbnail','thumbnail-variants','thumbnail-concept'])
     parser.add_argument('topics',nargs='+')
     parser.add_argument('--evidence',type=Path)
     parser.add_argument('--sha256')
@@ -249,6 +263,7 @@ if __name__=='__main__':
     if args.typography_candidate and (args.stage!='init' or args.visual_backend!='lemo-native'):
         parser.error('--typography-candidate requires Native init')
     if args.stage=='semantic-review' and (not args.evidence or len(args.topics)!=1):parser.error('Supply one topic and --evidence')
+    if args.stage=='thumbnail-concept' and not args.evidence:parser.error('Supply the concept list with --evidence')
     if args.stage=='approve' and (not args.sha256 or not (args.by or '').strip() or len(args.topics)!=1):
         parser.error('Approval requires one topic, --sha256 and --by')
     os.environ.setdefault('TOMHUNG_SCORE_ROOT',str(CACHE/'music'))

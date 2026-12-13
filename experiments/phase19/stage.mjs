@@ -1,6 +1,7 @@
 import {esc,rect,place,oval} from './lib/art.mjs';
 import {tomhung} from './lib/tomhung.mjs';
 import {keywords,motion,motionLibrary,styleText,colorText} from './phase19-type.mjs';
+import {semanticEmphasis} from './phase19-semantic.mjs';
 
 const registry=await (await fetch('./phase19-registry.json')).json();
 const {faces,tokens,candidateRoles:roles}=registry;
@@ -20,6 +21,7 @@ const offset=timing.shots.find(s=>s.id===query.get('shot'))?.globalStartFrame??0
 const mode=query.get('mode')??'candidate';
 const faceOverride=query.get('face');
 const characters=new Set();
+const captionHighlights=new Map();
 const measures=document.createElement('canvas').getContext('2d');
 const bounds=(node)=>node.getBBox();
 const safeText=text=>text.normalize('NFC');
@@ -55,7 +57,7 @@ function adaptLabels() {
     const fill=node.getAttribute('fill');
     const kind=/^\s*[\d+−±.,]+(?:\s|$|°|%)/u.test(text)?'number':hook?'hook':'science';
     const spans=hook?keywords(text):[];
-    setType(node,roles[kind],text,hook?5:science?2:0,hook?2.4:0,spans);
+    setType(node,roles[kind],text,hook?5.8:science?2:0,hook?2.6:0,spans);
     if (!hook) node.setAttribute('fill',fill??tokens.white);
     const measured=node.getBoundingClientRect();
     if(n&&old.width&&old.height&&measured.width&&measured.height) {
@@ -85,16 +87,18 @@ function adaptCaptions(t) {
   const size=Math.min(30,Math.floor(418*30/Math.max(1,widest)));
   if(size<21) throw new Error('Caption too wide in the selected font: '+lines.join(' '));
   let start=0;
-  const spans=keywords(lines.join(' '));
+  const pageKey=shot?.id+'-'+page?.startFrame;
+  if(!captionHighlights.has(pageKey)) captionHighlights.set(pageKey,semanticEmphasis({...page,lines},shot));
+  const spans=captionHighlights.get(pageKey);
   const time=frame-(shot?.globalStartFrame??0)-(page?.startFrame??0);
-  const {dy}=motion('slide-up',time,{duration:5,strength:.18});
+  const {dy}=motion('slide-up',time,{duration:5,strength:.14});
   background.setAttribute('fill','#0E1428');
   background.setAttribute('opacity','0');
   let minimumY=Infinity, maximumY=-Infinity, minimumX=Infinity, maximumX=-Infinity;
   for (const [i,node] of nodes.entries()) {
     const line=lines[i];
     const clipped=spans.map(s=>({...s,start:Math.max(0,s.start-start),end:Math.min(line.length,s.end-start)})).filter(s=>s.start<s.end);
-    setType(node,face,line,3.1,1.8,clipped);
+    setType(node,face,line,3.65,1.8,clipped);
     node.setAttribute('font-size',size);
     node.setAttribute('y',String(y+(i-(nodes.length-1)/2)*36+size*.30+dy));
     start+=line.length+1;

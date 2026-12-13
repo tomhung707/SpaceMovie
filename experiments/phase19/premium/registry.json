@@ -1,0 +1,15 @@
+{
+  "schema": "phase19b-native-art",
+  "approval": "HUMAN_REVIEW_PENDING",
+  "license": "ORIGINAL-INTERNAL",
+  "sources": ["artwork.mjs", "poses.mjs", "../../phase17a/lib/tomhung.mjs", "../../phase17a/lib/world.mjs"],
+  "reusableAssets": {
+    "native-cinematic-globe": ["venus", "jupiter", "moon", "uranus", "abstract"],
+    "native-birthday-table": ["frosted cakes", "candle", "calendar"],
+    "native-sun-and-horizon": ["directional glow", "dual shadows", "layered terrain"],
+    "native-time-porthole": ["night window", "dawn window", "aging prop"],
+    "native-crater-cutaway": ["shaded basin", "ice crystals", "bright rim"],
+    "native-tape-and-reel": ["measurement tape", "reel", "motion lines"],
+    "native-thumbnail-character": ["locked TomHưng silhouette", "articulated poses", "helmet", "beard", "loose crown"]
+  }
+}

@@ -65,6 +65,8 @@
     "defaultInVideoTypography": "v3.0",
     "candidateOptIn": "--typography-candidate",
     "candidateFontRegistry": "assets/fonts/phase19/registry.json",
+    "experimentalTypefaceDecision": "APPROVED_FOR_EXPERIMENT_ONLY",
+    "thumbnailComposer": "phase19b-independent-art",
     "thumbnailPath": "thumbnail/thumbnail.png"
   },
   "audioMixPresetDefault": "cinematic-balanced",
