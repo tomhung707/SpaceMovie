@@ -1,0 +1,16 @@
+{
+  "id":"water-tumbler",
+  "description":"Transparent glass of water with a bright meniscus so floating and submerged objects share the same waterline.",
+  "license":"ORIGINAL-INTERNAL",
+  "gradients":{
+    "liquid":{"kind":"linear","stops":[[0,"#58B9E3"],[1,"#205185"]]}
+  },
+  "shapes":[
+    {"kind":"ellipse","x":0,"y":91,"rx":87,"ry":15,"fill":"#14284D","alpha":0.7},
+    {"kind":"path","d":"M-79-70L-62 71Q0 110 62 71L79-70Z","fill":"#44698E","stroke":"#AEF1FE","strokeWidth":5,"alpha":0.84},
+    {"kind":"path","d":"M-72-12L-60 67Q0 98 60 67L72-12Z","fill":"liquid"},
+    {"kind":"ellipse","x":0,"y":-12,"rx":72,"ry":20,"fill":"#66D8F5","stroke":"#B5F1FF","strokeWidth":4},
+    {"kind":"ellipse","x":0,"y":-70,"rx":79,"ry":21,"fill":"none","stroke":"#D2FAFF","strokeWidth":4,"alpha":0.8},
+    {"kind":"path","d":"M-58-46L-48 35m96 8l7-63","stroke":"#ECFDFF","strokeWidth":5,"alpha":0.74}
+  ]
+}

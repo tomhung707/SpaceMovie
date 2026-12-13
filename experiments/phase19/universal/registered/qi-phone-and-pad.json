@@ -1,0 +1,17 @@
+{
+  "id":"qi-phone-and-pad","description":"Exploded phone, inductive charging pad and two copper coil loops in facing planes.",
+  "license":"ORIGINAL-INTERNAL",
+  "gradients":{"screen-fill":{"kind":"linear","stops":[[0,"#80CEF3"],[0.58,"#3882A7"],[1,"#39477C"]]}},
+  "shapes":[
+    {"kind":"path","d":"M-87-30Q-102-41-86-53L41-103Q57-109 73-99L94-81Q104-68 92-58L-36-5Z","fill":"#23364F","stroke":"#C2EAFA","strokeWidth":5},
+    {"kind":"path","d":"M-77-33Q-84-38-76-43L48-92Q59-95 67-89L86-75Q93-68 84-64L-33-15Z","fill":"screen-fill"},
+    {"kind":"path","d":"M0-69l18-13-4 14 15-4-24 25 4-16Z","fill":"#A7FF91"},
+    {"kind":"ellipse","x":13,"y":-17,"rx":62,"ry":20,"fill":"none","stroke":"#FFB267","strokeWidth":5},
+    {"kind":"ellipse","x":13,"y":-17,"rx":44,"ry":13,"fill":"none","stroke":"#FFD487","strokeWidth":4},
+    {"kind":"path","d":"M-40-5Q-28 29-41 61M-17-1Q-7 31-19 63M13 0Q18 26 13 66M42-2Q48 25 46 65M65-8Q78 23 65 60","stroke":"#72DEFD","strokeWidth":3,"alpha":0.8},
+    {"kind":"ellipse","x":13,"y":71,"rx":80,"ry":29,"fill":"#293556","stroke":"#789AC6","strokeWidth":6},
+    {"kind":"ellipse","x":13,"y":63,"rx":75,"ry":23,"fill":"#404D66","stroke":"#BAE5F3","strokeWidth":4},
+    {"kind":"ellipse","x":13,"y":62,"rx":48,"ry":15,"fill":"none","stroke":"#FFB267","strokeWidth":4},
+    {"kind":"ellipse","x":13,"y":62,"rx":34,"ry":9,"fill":"none","stroke":"#FFD487","strokeWidth":3}
+  ]
+}

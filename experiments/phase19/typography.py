@@ -155,7 +155,7 @@ def render_thumbnail(folder, *, force=False, variants=False, size=(1080,1920), c
     from premium_composer import SCHEMA,choose_art,render_art
     from universal.director import ASPECTS,SCHEMA as universal_schema,aspect_name
     if size not in {*ASPECTS.values(),(2160,3840)}:
-        raise ValueError('Thumbnails use 1080x1920 or 2160x3840')
+        raise ValueError('Select a supported thumbnail aspect or portrait 2160p')
     concepts=choose_concepts(folder,channel)
     target=folder/('thumbnail' if size==(1080,1920) else 'thumbnail-2160' if size==(2160,3840) else
                    'thumbnail-'+aspect_name(size).replace(':','x'))
@@ -166,7 +166,7 @@ def render_thumbnail(folder, *, force=False, variants=False, size=(1080,1920), c
     recent={entry.get('thumbnailLayout') for entry in sorted(entries,key=lambda row:row.get('renderedAt',''))[-6:]}
     universal=editorial.get('thumbnailArt',{}).get('schema')==universal_schema
     concepts=[choose_art(hook,base,editorial if i==0 or universal else {},recent) for i,base in enumerate(concepts)]
-    if universal and variants:
+    if universal:
         for variant,offset in zip(concepts[1:],(-.075,.075),strict=True):
             variant['layers']=[{**layer,'x':max(-.28,min(1.28,layer['x']+offset))}
                                for layer in variant['layers']]
@@ -180,7 +180,7 @@ def render_thumbnail(folder, *, force=False, variants=False, size=(1080,1920), c
     art_input=identity([hook,editorial.get('thumbnailArt')])
     if spec.is_file() and not force:
         previous=read(spec)
-        if (previous.get('composer')==SCHEMA and previous.get('editorialSha256')==art_input
+        if (previous.get('composer')==SCHEMA and not universal and previous.get('editorialSha256')==art_input
                 and previous['previewSha256']==digest and previous['typographyRegistrySha256']==sha(REGISTRY)):
             concepts=previous['concepts']
     rendered=render_art(concepts if variants else concepts[:1],target,size)

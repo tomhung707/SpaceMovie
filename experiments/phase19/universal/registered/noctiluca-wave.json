@@ -1,0 +1,14 @@
+{
+  "id":"noctiluca-wave","description":"Curling moonless wave with a narrow blue bioluminescent crest and brief wake flashes.",
+  "license":"ORIGINAL-INTERNAL",
+  "gradients":{"sea-fill":{"kind":"linear","stops":[[0,"#43D6FA"],[0.43,"#148EAA"],[1,"#183773"]]},
+               "wake-fill":{"kind":"linear","stops":[[0,"#D9FFFF"],[0.67,"#72F6FF"],[1,"#319DCC"]]}},
+  "shapes":[
+    {"kind":"path","d":"M-116 25Q-86-53-36-70Q24-112 78-70Q112-43 75-23Q62-15 52-28Q75-32 67-48Q39-75 13-43Q-8-16 40 5Q70 28 116 5V88H-116Z","fill":"sea-fill","stroke":"#71DFEE","strokeWidth":3},
+    {"kind":"path","d":"M-101 4Q-61-67-18-87Q34-101 74-70Q115-46 77-27Q63-20 56-26Q76-30 73-45Q62-61 38-61Q-1-57-14-29Q-52-32-84 14Z","fill":"wake-fill"},
+    {"kind":"path","d":"M-107 43Q-74 5-47 12T-1 36T51 43T104 25M-103 72Q-68 41-29 54T40 72T106 58","stroke":"#7EE7FC","strokeWidth":4,"alpha":0.71},
+    {"kind":"path","d":"M-93-16l7-6m14-23l8-8m36-26l9-9m57-5l10 3m45 31l9 9m-4 26l-4 7m-63 32l8 5","stroke":"#D3FFFF","strokeWidth":4},
+    {"kind":"ellipse","x":-53,"y":-57,"rx":3,"ry":3,"fill":"#CDFBFF"},
+    {"kind":"ellipse","x":91,"y":-36,"rx":3,"ry":3,"fill":"#CDFBFF"}
+  ]
+}

@@ -47,7 +47,7 @@ function registered(asset,id) {
 }
 
 export function geometry(aspect) {
-  if(aspect==='16:9')return {w:960,h:540,box:[432,21,511,491],title:{x:215,y:[212,335],sizes:[86,94],width:391}};
+  if(aspect==='16:9')return {w:960,h:540,box:[432,21,511,491],title:{x:222,y:[212,335],sizes:[86,94],width:376}};
   if(aspect==='1:1')return {w:540,h:540,box:[9,183,522,339],title:{x:270,y:[76,162],sizes:[61,68],width:477}};
   if(aspect==='4:5')return {w:540,h:675,box:[12,214,516,438],title:{x:270,y:[93,193],sizes:[74,82],width:472}};
   return {w:540,h:960,box:[12,283,516,614],title:{x:270,y:[151,273],sizes:[94,109],width:460}};

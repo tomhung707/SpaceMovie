@@ -105,7 +105,7 @@ def choose_art(hook,base,editorial,recent):
     if authored:
         if authored.get('schema')==UNIVERSAL_SCHEMA:
             validate(authored,editorial if editorial.get('sources') else None)
-            return {**base,**authored,'art':UNIVERSAL_SCHEMA,'layout':authored['composition']}
+            return {**base,**authored,'id':base['id'],'art':UNIVERSAL_SCHEMA,'layout':authored['composition']}
         if not isinstance(authored,dict) or set(authored)-{'art','lines','marks','arrangement','pose','world','science','sceneIntent'}:
             raise ValueError('Thumbnail art plan contains unsupported parameters')
         return {**base,**authored,'layout':authored.get('arrangement',authored.get('art','generic'))}

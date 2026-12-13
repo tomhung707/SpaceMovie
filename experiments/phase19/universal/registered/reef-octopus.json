@@ -1,0 +1,12 @@
+{
+  "id":"reef-octopus","description":"Original rounded octopus silhouette with eight tapered arms and bright suction accents.",
+  "license":"ORIGINAL-INTERNAL",
+  "gradients":{"mantle-fill":{"kind":"linear","stops":[[0,"#FFABC4"],[0.55,"#CE5C9C"],[1,"#763B8E"]]}},
+  "shapes":[
+    {"kind":"path","d":"M-36-16C-17-62 44-61 60-25C102-40 118-17 90 11Q71 7 65 26Q93 29 105 52Q104 69 76 65Q57 51 51 52Q48 79 82 95Q62 108 44 91Q30 82 25 59Q17 91 45 104Q16 112 8 90L-3 63Q-10 89-40 104Q-59 96-37 85Q-20 67-22 56Q-39 72-72 74Q-97 72-91 57Q-55 60-48 40Q-86 45-112 23Q-121 2-97 8Q-79 32-55 25Q-72-12-109-14Q-114-36-91-30Q-57-24-36-16Z","fill":"mantle-fill","stroke":"#47254E","strokeWidth":5},
+    {"kind":"ellipse","x":6,"y":-32,"rx":57,"ry":55,"fill":"mantle-fill","stroke":"#522751","strokeWidth":4},
+    {"kind":"ellipse","x":-11,"y":-26,"rx":8,"ry":12,"fill":"#241638"},
+    {"kind":"ellipse","x":36,"y":-27,"rx":8,"ry":12,"fill":"#241638"},
+    {"kind":"path","d":"M-35-57Q-17-75 4-74M-96 19l8 7m15 4l10 1m-16 32l9-1m50 16l8-9m38 21l-5-6m46-24l6 5m16-27l6 2","stroke":"#F7A7D2","strokeWidth":5}
+  ]
+}

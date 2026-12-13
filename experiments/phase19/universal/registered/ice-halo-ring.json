@@ -1,0 +1,9 @@
+{
+  "id":"ice-halo-ring","description":"Subtle circular ice-crystal halo. Pale inner warm band and cool exterior around a separately staged light source.",
+  "license":"ORIGINAL-INTERNAL",
+  "shapes":[
+    {"kind":"ellipse","x":0,"y":0,"rx":92,"ry":92,"fill":"none","stroke":"#99A8DD","strokeWidth":13,"alpha":0.64},
+    {"kind":"ellipse","x":0,"y":0,"rx":88,"ry":88,"fill":"none","stroke":"#F2CDDA","strokeWidth":5,"alpha":0.75},
+    {"kind":"ellipse","x":0,"y":0,"rx":84,"ry":84,"fill":"none","stroke":"#FADED1","strokeWidth":2,"alpha":0.77}
+  ]
+}
