@@ -318,7 +318,8 @@ async function main() {
     }
     case 'compile': {
       const projectDir = arg1 ?? getFlag('--project=') ?? 'projects/cosmic-ep02-black-hole';
-      const res = compileAndMixProject({ root, projectDir, outDir, force, audioPreset, preferredBgmAssetId });
+      const res = compileAndMixProject({ root, projectDir, outDir, force, audioPreset, preferredBgmAssetId,
+        nativeDonorStems: hasFlag('--native-donor-stems') });
       console.log(JSON.stringify({ cacheStatus: res.cacheStatus, compileTimeMs: res.compileTimeMs, mixWallMs: res.mixWallMs, outDir: res.outDir }, null, 2));
       return;
     }

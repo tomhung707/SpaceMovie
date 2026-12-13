@@ -16,7 +16,7 @@ const { positionals: [timelineFile, output, ...extra], values } = parseArgs({
   allowPositionals: true,
   options: {
     aac: { type: 'string' }, video: { type: 'string' }, stems: { type: 'string' }, subtitles: { type: 'string' },
-    manifest: { type: 'string' }, 'repeat-mix': { type: 'string' },
+    manifest: { type: 'string' }, 'repeat-mix': { type: 'string' }, 'native-donor-stems': { type: 'boolean' },
     'sfx-timeline': { type: 'string' }, 'audio-qa-v2': { type: 'string' },
   },
 });
@@ -36,6 +36,7 @@ const publicDir = path.join(root, 'public');
 const result = await mixCinematic({
   timeline, registry, publicDir, output,
   encodedOutput: values.aac, video: values.video, stemsDir: values.stems,
+  nativeDonorStems: values['native-donor-stems'],
 });
 const subtitles = values.subtitles && await exportSubtitles(timeline, values.subtitles);
 const level6 = manifest || repeatMixPath ? await auditLevel6Audio(buildLevel6AudioAuditInput({

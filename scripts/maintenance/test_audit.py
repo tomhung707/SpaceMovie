@@ -54,3 +54,19 @@ class MaintenanceSafetyTest(TestCase):
         self.assertEqual(result['redundantLogicalBytes'], 65536)
         self.assertEqual(len(result['groups']), 1)
         self.assertEqual({x['path'] for x in result['groups'][0]['copies']}, {'out/a.mp4', 'out/b.mp4'})
+
+    def test_worktree_attribution_uses_specific_path_without_global_busy_flag(self):
+        roots = [('d:/studio', '.'), ('d:/studio/out/first', 'out/first'),
+                 ('d:/studio/out/second', 'out/second')]
+        self.assertEqual(audit.matching_checkouts('D:\\studio\\out\\first', [], roots), {'out/first'})
+        self.assertEqual(audit.matching_checkouts('C:/Programs', ['--root=D:/studio/out/second/index.js'], roots),
+                         {'out/second'})
+        self.assertEqual(audit.matching_checkouts('D:/StudioBackup', [], roots), set())
+        self.assertEqual(audit.matching_checkouts('D:/studio', ['D:/studio/public/audio/x.wav'], roots), {'.'})
+
+    def test_git_classification_counts_rename_once_and_preserves_unknown(self):
+        status = 'R  src/new.py\0src/old.py\0!! node_modules/\0?? projects/demo/\0!! out/\0?? other.wav\0'
+        self.assertEqual(audit.checkout_entries(status), {
+            'UNCOMMITTED_SOURCE': 1, 'REINSTALLABLE_DEPENDENCY': 1,
+            'POTENTIALLY_UNIQUE_PROJECT_DATA': 1, 'USER_OUTPUT_OR_MIXED_ARTIFACTS': 1, 'UNKNOWN': 1,
+        })

@@ -56,11 +56,12 @@ def inside(root, relative, missing=False):
     return path
 
 
-def git(root, *args):
-    return subprocess.check_output(
+def git(root, *args, strip=True):
+    result = subprocess.check_output(
         ['git', '--no-optional-locks', '-c', f'safe.directory={root.as_posix()}', *args],
-        cwd=root, stderr=subprocess.DEVNULL,
-    ).decode('utf8').strip()
+        cwd=root, stderr=subprocess.DEVNULL, timeout=45,
+    ).decode('utf8', errors='replace')
+    return result.strip() if strip else result
 
 
 def worktree_paths(root):
@@ -76,12 +77,57 @@ def worktree_paths(root):
     return paths, external
 
 
-def worktree_plan(root, workspace_jobs):
+def entry_class(relative, flags):
+    name = relative.casefold().rstrip('/')
+    if flags not in {'??', '!!'}:
+        return 'UNCOMMITTED_SOURCE'
+    if name == 'node_modules':
+        return 'REINSTALLABLE_DEPENDENCY'
+    if name in {'dist', 'out/explorer', 'out/explorer-before', 'out/explorer-after'}:
+        return 'REPRODUCIBLE_BUILD'
+    if name in {'.cache', '.venv-audio', '.venv-reference'} or name.startswith('.cache/'):
+        return 'CACHE_OR_LOCAL_RUNTIME'
+    if name.startswith(('out/', 'public/audio/vo/')) or name == 'out':
+        return 'USER_OUTPUT_OR_MIXED_ARTIFACTS'
+    if name.startswith(('projects/', 'public/', 'assets/')):
+        return 'POTENTIALLY_UNIQUE_PROJECT_DATA'
+    return 'UNKNOWN'
+
+
+def checkout_entries(status):
+    counts = defaultdict(int)
+    items = iter(status.rstrip('\0').split('\0') if status else ())
+    for item in items:
+        flags, relative = item[:2], item[3:]
+        counts[entry_class(relative, flags)] += 1
+        if 'R' in flags or 'C' in flags:
+            next(items, None)  # porcelain -z puts the original path in the next field
+    return dict(counts)
+
+
+def upstream_snapshot(root, live):
+    if not live:
+        return 'Local origin tracking refs', set(git(root, 'rev-list', '--remotes=origin').splitlines())
+    refs = git(root, 'ls-remote', '--heads', '--tags', 'origin')
+    commits = []
+    for line in refs.splitlines():
+        sha, ref = line.split('\t')
+        if ref.startswith('refs/heads/') or ref.endswith('^{}'):
+            try:
+                git(root, 'cat-file', '-e', sha + '^{commit}')
+            except subprocess.CalledProcessError:
+                continue
+            commits.append(sha)
+    reachable = set(git(root, 'rev-list', *commits).splitlines()) if commits else set()
+    return 'Live GitHub refs whose commit objects are available locally', reachable
+
+
+def worktree_plan(root, workspace_jobs, live_remote=False):
     """Report only; a dirty, ignored, detached-risk or active tree stays on hold."""
     blocks = git(root, 'worktree', 'list', '--porcelain').split('\n\n')
-    known_remote = set(git(root, 'rev-list', '--remotes=origin').splitlines())
+    remote_basis, known_remote = upstream_snapshot(root, live_remote)
     result = []
-    workspace_busy = workspace_jobs['related'] or workspace_jobs['inspectionUnavailable']
+    activity = workspace_jobs.get('worktreeActivity', {})
     for block in blocks:
         lines = block.splitlines()
         path = Path(lines[0][9:])
@@ -96,52 +142,99 @@ def worktree_plan(root, workspace_jobs):
             continue
         relative = path.relative_to(root).as_posix()
         row['path'] = relative
+        row['directRuntimeProcesses'] = activity.get(relative, {})
+        row['remoteReachable'] = head in known_remote
+        row['activity'] = 'ACTIVE' if row['directRuntimeProcesses'] else (
+            'UNKNOWN' if workspace_jobs['inspectionUnavailable'] else 'NO_DIRECT_MATCH')
         if relative == '.' or branch in {'refs/heads/main', 'refs/heads/maintenance/phase18-cleanup',
+                                        'refs/heads/maintenance/phase18b-storage-release',
                                         'refs/heads/experiment/phase17c-editorial-release'}:
             reasons.append('Active release or maintenance checkout')
         elif 'rollback' in relative.casefold() or any(line.startswith('locked') for line in lines):
             reasons.append('Rollback or locked checkout')
-        else:
-            try:
-                same = inside(root, relative)
-                status = git(same, 'status', '--porcelain=v1', '--untracked-files=normal', '--ignored=matching')
-                if status:
-                    reasons.append('Tracked, untracked or ignored entries need owner review')
-            except (OSError, ValueError, subprocess.CalledProcessError):
-                reasons.append('Status unavailable within workspace')
-            if head not in known_remote:
-                reasons.append('Commit not reachable from local origin tracking refs')
-        if workspace_busy:
-            reasons.append('Workspace process activity or incomplete process inspection')
+        try:
+            same = root if relative == '.' else inside(root, relative)
+            status = git(same, 'status', '--porcelain=v1', '-z', '--untracked-files=normal',
+                         '--ignored=matching', strip=False)
+            row['gitEntryClasses'] = checkout_entries(status)
+            if row['gitEntryClasses']:
+                reasons.append('Tracked, untracked or ignored entries need owner review')
+        except (OSError, ValueError, subprocess.SubprocessError):
+            reasons.append('Status unavailable within workspace')
+        if not row['remoteReachable']:
+            reasons.append('Commit not reachable from verified ref objects')
+        if row['activity'] == 'ACTIVE':
+            reasons.append('Observed process activity in this checkout')
+        elif row['activity'] == 'UNKNOWN':
+            reasons.append('Process inspection incomplete')
         if not reasons:
             row['removalEligible'] = True
             row['recovery'] = {'branch': branch, 'pinnedCommit': head,
                                'method': 'Recreate with git worktree add and retained branch or detached commit'}
         result.append(row)
-    return {'mode': 'DRY_RUN', 'remoteBasis': 'Local origin tracking refs; recheck live remote before any removal',
-            'worktrees': result}
+    return {'mode': 'DRY_RUN', 'remoteBasis': remote_basis, 'worktrees': result,
+            'sharedRuntimeMatches': workspace_jobs.get('sharedRuntimeMatches', 0),
+            'uninspectableProcesses': workspace_jobs['inspectionUnavailable'],
+            'processEvidence': 'Process cwd and absolute command argument paths; no complete Windows open-handle census'}
+
+
+def matching_checkouts(cwd, args, roots):
+    """Attribute each path to its most specific checkout, not to parent checkouts."""
+    seen = set()
+    for value in [cwd, *args]:
+        normalized = value.replace('\\', '/').casefold()
+        matches = {}
+        for absolute, relative in roots:
+            for match in re.finditer(re.escape(absolute) + r"(?=$|[/\s\"'])", normalized):
+                old = matches.get(match.start())
+                if old is None or len(absolute) > old[0]:
+                    matches[match.start()] = (len(absolute), relative)
+        seen.update(relative for _, relative in matches.values())
+    return seen
 
 
 def running_jobs(root):
     ancestors = {proc.pid for proc in psutil.Process().parents()} | {os.getpid()}
+    worktrees, _ = worktree_paths(root)
     prefix = root.as_posix().casefold()
+    roots = [(prefix, '.')] + [(prefix+'/'+path, path) for path in worktrees]
     related = defaultdict(int)
+    activity = defaultdict(lambda: defaultdict(int))
     unavailable = 0
+    shared = 0
+    independent = 0
+    excluded = 0
     for proc in psutil.process_iter(['name'], ad_value=None):
         name = proc.info['name']
-        if proc.pid in ancestors or not JOB.fullmatch(name or ''):
+        if not JOB.fullmatch(name or ''):
+            continue
+        if proc.pid in ancestors:
+            excluded += 1
             continue
         try:
-            cwd = proc.cwd().replace('\\', '/').casefold()
-            command = ' '.join(proc.cmdline()).replace('\\', '/').casefold()
+            cwd = proc.cwd()
+            args = proc.cmdline()
         except (psutil.ZombieProcess, psutil.NoSuchProcess):
             continue
         except psutil.AccessDenied:
             unavailable += 1
             continue
-        if under(cwd, prefix) or prefix + '/' in command or prefix + '"' in command:
+        normalized = [arg.replace('\\', '/').casefold() for arg in args]
+        if any('scripts/maintenance/audit.py' in arg for arg in normalized):
+            excluded += 1
+            continue
+        matches = matching_checkouts(cwd, args, roots)
+        if matches:
             related[name] += 1
-    return {'related': dict(related), 'inspectionUnavailable': unavailable}
+            for key in matches:
+                activity[key][name] += 1
+            shared += int(any(any(prefix+'/'+p in a for p in ('node_modules/', 'public/', '.cache/speech-models/'))
+                              for a in normalized))
+        else:
+            independent += 1
+    return {'related': dict(related), 'inspectionUnavailable': unavailable,
+            'worktreeActivity': {name:dict(entries) for name,entries in activity.items()},
+            'sharedRuntimeMatches': shared, 'unrelatedProcesses': independent, 'auditProcessesExcluded': excluded}
 
 
 def category(relative, worktrees):
@@ -259,7 +352,7 @@ def bytecode(root, relative, worktrees):
 
 def duplicates(root, groups):
     result = []
-    errors = 0
+    errors = []
     for size, items in groups.items():
         if len(items) < 2:
             continue
@@ -267,14 +360,14 @@ def duplicates(root, groups):
         for path, kind in items:
             try:
                 by_hash[digest(root, path)].append({'path': path, 'category': kind})
-            except (OSError, ValueError):
-                errors += 1
+            except (OSError, ValueError) as error:
+                errors.append({'path': path, 'errorType': type(error).__name__})
         for sha, files in by_hash.items():
             if len(files) > 1:
                 result.append({'sha256': sha, 'bytesPerFile': size, 'copies': files,
                                'estimatedReclaimableLogicalBytes': 0, 'risk': 'NEEDS_CONSUMER_REVIEW'})
     return {'scope': 'Media/archive files ≥64 KiB under out and .cache, excluding reparse points and hardlink aliases',
-            'hashErrors': errors, 'groups': result,
+            'hashErrors': len(errors), 'unhashed': errors, 'groups': result,
             'redundantLogicalBytes': sum(x['bytesPerFile']*(len(x['copies'])-1) for x in result)}
 
 
@@ -325,6 +418,7 @@ def main():
     parser.add_argument('--workspace', type=Path, default=Path.cwd())
     parser.add_argument('--report-dir', default='out/maintenance-audit')
     parser.add_argument('--verify-plan')
+    parser.add_argument('--check-remote', action='store_true', help='Check live origin refs for the worktree report')
     args = parser.parse_args()
     if not args.report_dir.startswith('out/') or (args.verify_plan and args.action != 'cleanup'):
         parser.error('Reports and plan verification require workspace-relative paths under out/')
@@ -348,7 +442,7 @@ def main():
              'accounting': 'Logical file sizes, each observed file identity counted once; reparse targets excluded'})
         proposed = plan(root, candidates, worktrees)
         save(directory, 'SAFE_CLEANUP_PLAN.json', proposed)
-        save(directory, 'WORKTREE_DRY_RUN.json', worktree_plan(root, proposed['activeJobs']))
+        save(directory, 'WORKTREE_DRY_RUN.json', worktree_plan(root, proposed['activeJobs'], args.check_remote))
         if args.action == 'audit':
             save(directory, 'DUPLICATE_REPORT.json', duplicates(root, media))
     print(f'Maintenance reports written to {args.report_dir}')

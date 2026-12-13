@@ -17,6 +17,8 @@
 
 - `TOMHUNG_RESOURCE_ROOT`, `TOMHUNG_TOPIC_CACHE`, `TOMHUNG_TOPIC_OUT`, `TOMHUNG_SCORE_ROOT`, `TOMHUNG_MIX_STORAGE` phân biệt tài nguyên, ticket/checkpoint, delivery và mix. `LEMO_OPUSCAR_HOME` trỏ checkout Lemo ghim. `PLAYWRIGHT_CHROME` chọn Chrome local. `measure.py` truyền `HF_HOME`, thư mục tạm và cache đo thời gian cho subprocess.
 - TTS đã căn lời, Native segment, model, asset, nhạc và license cùng checkpoint cần giữ để resume. Phase 17A C2, 17B và 17C là evidence bảo toàn. Fixtures regression tham chiếu trực tiếp `out/demo-preview.mp4`, `out/phase12/`, dữ liệu video Trái Đất ngừng quay, vo manifest và WAV của các dự án fixture. Thư mục `out/` vừa có đầu ra vừa có đầu vào kiểm thử.
+- Build Explorer phát hành các SFX/ambience trong registry mà UI nghe thử, ở đúng URL công khai. Dev server đọc `public/` theo cơ chế Vite thông thường. Render production có bước staging riêng cho tập.
+- Compile donor Native giữ WAV đối thoại, ambience và mọi WAV mà Level 6/Audio QA v2 đọc. Bản xuất đầy đủ của Classic/v2 vẫn có các track thô và alias chẩn đoán. Cache full trước đó có thể thỏa yêu cầu donor mà không cần ghi lại; yêu cầu full chỉ trúng cache khi các track thô có mặt.
 - Startup Codex đọc [skill chủ](../.agents/skills/tomhung-production/SKILL.md), route của checkout và memory tối thiểu. Tài liệu chuyên môn, logo/mascot, digest asset và rules legacy được mở theo công đoạn, không cần load toàn bộ danh mục.
 
 ## Công cụ riêng và ranh giới cleanup

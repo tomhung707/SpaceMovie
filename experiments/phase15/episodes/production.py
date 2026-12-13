@@ -87,7 +87,10 @@ def run(route):
     checkpoints['preflight']=call(route,'preflight',90,npm+['--preflight','--project='+relative])
     checkpoints['speech']=call(route,'speech',720,npm+['speech',relative])
     load_module('apply-events').events(spec,project)
-    checkpoints['mix']=call(route,'compile',450,npm+['compile',relative,'--audio-preset=cinematic-balanced','--bgm=tomhung-nebula-reverie'])
+    compile_args=npm+['compile',relative,'--audio-preset=cinematic-balanced','--bgm=tomhung-nebula-reverie']
+    if route.endswith('-lemo'):
+        compile_args.append('--native-donor-stems')
+    checkpoints['mix']=call(route,'compile',450,compile_args)
     out=ROOT/'out'/name
     timeline=read(out/'timeline.json')
     voice=read(project/'vo.manifest.json')

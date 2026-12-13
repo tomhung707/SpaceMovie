@@ -143,6 +143,7 @@ export function buildCompactQaSummary(input: {
 }
 
 export interface ProductionStageOptions {
+  nativeDonorStems?: boolean;
   root?: string;
   projectDir: string;
   outDir?: string;
@@ -864,6 +865,15 @@ export function compileAndMixProject(options: ProductionStageOptions) {
   const srtPath = path.join(outDir, 'subtitles.srt');
   const sfxTimelinePath = path.join(outDir, 'sfx-event-timeline.json');
   const audioQaV2Path = path.join(outDir, 'audio-qa-v2-report.json');
+  const stemsDir = path.join(outDir, 'stems');
+  const nativeDonorStems = brief.id.endsWith('-lemo') && options.nativeDonorStems;
+  // A cached full export can satisfy a Native donor request. A later request
+  // for the full export of the same Native project must have its raw stems.
+  const cachedStemProfileAvailable = !brief.id.endsWith('-lemo') ||
+    (nativeDonorStems ? ['dialogue.wav', 'ambience.wav', 'bgm.wav', 'background.wav',
+      'sfx.wav', 'underscore.wav', 'sfx-post-duck.wav'] :
+      ['narration.wav', 'dialogue-track.wav', 'foley.wav', 'score.wav', 'cinematicSfx.wav'])
+      .every((name) => (fs.statSync(path.join(stemsDir, name), { throwIfNoEntry: false })?.size ?? 0) > 0);
 
   const isCosmic = brief.style === 'cosmic-motion-v1';
   const effectivePreset: AudioMixPreset | undefined = isCosmic
@@ -895,6 +905,7 @@ export function compileAndMixProject(options: ProductionStageOptions) {
     !options.force &&
     canSkipStage(state, 'compile', inputHash, root) &&
     canSkipStage(state, 'mix', inputHash, root) &&
+    cachedStemProfileAvailable &&
     (!isCosmic || musicMixIsCurrent(root, outDir, audioMasterWav, audioRegistry))
   ) {
     return {
@@ -999,12 +1010,13 @@ export function compileAndMixProject(options: ProductionStageOptions) {
     '--aac',
     audioMasterM4a,
     '--stems',
-    path.join(outDir, 'stems'),
+    stemsDir,
     '--subtitles',
     path.join(outDir, 'subtitles'),
     '--repeat-mix',
     repeatMixWav,
   ];
+  if (nativeDonorStems) mixArgs.push('--native-donor-stems');
   if (fs.existsSync(voManifestPath)) {
     mixArgs.push('--manifest', voManifestPath);
   }
