@@ -1,0 +1,16 @@
+{
+  "id":"faceted-ice-cube",
+  "description":"Translucent cut ice cube with cold specular highlights and faceted sides.",
+  "license":"ORIGINAL-INTERNAL",
+  "gradients":{
+    "ice-fill":{"kind":"linear","stops":[[0,"#F5FFFF"],[0.47,"#85E7F8"],[1,"#327BAD"]]},
+    "ice-side":{"kind":"linear","stops":[[0,"#69CDE9"],[1,"#344A87"]]}
+  },
+  "shapes":[
+    {"kind":"path","d":"M-85-37L-48-78 45-84 87-46 83 44 30 82-57 62-89 21Z","fill":"ice-fill","stroke":"#D0F6FF","strokeWidth":5},
+    {"kind":"path","d":"M-85-37L0-15 87-46 83 44 30 82 0 57-57 62-89 21Z","fill":"ice-side","alpha":0.77},
+    {"kind":"path","d":"M0-15L30 82M-85-37L0-15 87-46M-48-78L-23-56 38-58","stroke":"#C8FBFF","strokeWidth":4},
+    {"kind":"path","d":"M-61-9L-46 12-47 39M40-5L58-16 70-9M14 29L31 16 38 25","stroke":"#EBFCFF","strokeWidth":5},
+    {"kind":"ellipse","x":-30,"y":-34,"rx":8,"ry":4,"fill":"#F2FFFF"}
+  ]
+}

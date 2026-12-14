@@ -13,6 +13,7 @@ LITE={ 'contact-sheet.webp','voice-transcript.txt','subtitles.srt','display-capt
     'audio-qa-v2-report.json','originality.json','before-after.webp','native-events.json','native-visual-qa.json',
     'alignment-review.json','phone-band-qa.json','production-state.json'}
 FULL=LITE|{PREVIEW,'preview-render.json','preview-evidence.json','resolved-spec.json','aligned-timeline.json','film.mjs'}
+THUMB_LITE={'thumbnail/thumbnail.jpg','thumbnail/thumbnail-spec.json','thumbnail/thumbnail-qa.json','thumbnail/cover-frame.json'}
 
 
 def file_record(file):
@@ -76,7 +77,19 @@ def episode_delivery(folder, proof, duration):
                                   'reviewStatus':'HUMAN_REVIEW_PENDING','autoPublishAllowed':False})
         members['publish-package/status.json']=publish/'status.json'
     members.update({f'film-modules/{p.name}':p for p in (folder/'film-modules').glob('*.mjs')})
-    zip_review(folder/'review-lite.zip',{n:f for n,f in members.items() if n in LITE},5_000_000)
+    for directory in ('thumbnail','thumbnail-2160','thumbnail-4x5','thumbnail-1x1','thumbnail-16x9'):
+        image_folder=folder/directory
+        thumbnail_report=image_folder/'thumbnail-qa.json'
+        if not thumbnail_report.is_file():
+            continue
+        thumbnail_qa=read(thumbnail_report)
+        if thumbnail_qa.get('previewSha256')!=proof['sha256']:
+            continue
+        accepted={'thumbnail-spec.json','thumbnail-qa.json','cover-frame.json'}
+        accepted.update(item['id']+suffix for item in thumbnail_qa['rendered'] for suffix in ('.png','.jpg'))
+        members.update({f'{directory}/{name}':image_folder/name for name in sorted(accepted)
+                        if (image_folder/name).is_file()})
+    zip_review(folder/'review-lite.zip',{n:f for n,f in members.items() if n in LITE|THUMB_LITE},5_000_000)
     zip_review(folder/'full-archive.zip',members)
     for name in ('review-lite.zip','full-archive.zip'):members[name]=folder/name
     save(folder/'delivery-manifest.json',{'projectId':folder.name,'previewSha256':proof['sha256'],
@@ -88,7 +101,7 @@ def batch_delivery(folders):
     key=hashlib.sha256('\n'.join(ids).encode()).hexdigest()[:12]
     batch=OUT/'batches'/('batch-'+key)
     batch.mkdir(parents=True,exist_ok=True)
-    members={f'{folder.name}/{file.name}':file for folder in folders for name in sorted(LITE|{'delivery-manifest.json'})
+    members={f'{folder.name}/{name}':file for folder in folders for name in sorted(LITE|THUMB_LITE|{'delivery-manifest.json'})
              if (file:=folder/name).is_file()}
     target=batch/'review-lite.zip'
     # Prioritize evidence for every episode even when a large batch exceeds the contact sheet budget.

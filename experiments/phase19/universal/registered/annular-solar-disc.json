@@ -1,0 +1,19 @@
+{
+  "id": "annular-solar-disc",
+  "description": "Apparent annular eclipse disk with bright uncovered photosphere. Warm bloom and a dark central silhouette.",
+  "license": "ORIGINAL-INTERNAL",
+  "gradients": {
+    "bloom": {"kind":"radial","stops":[[0,"#FFCE56"],[0.48,"#EC753D"],[1,"#5E2855"]]},
+    "limb": {"kind":"linear","stops":[[0,"#FFF5AE"],[0.61,"#FFD549"],[1,"#F16339"]]},
+    "shade": {"kind":"linear","stops":[[0,"#170E23"],[1,"#452241"]]}
+  },
+  "shapes": [
+    {"kind":"ellipse","x":0,"y":0,"rx":112,"ry":112,"fill":"bloom","alpha":0.63},
+    {"kind":"path","d":"M-97-39Q-113-81-54-93Q-33-108-21-107M48-96Q87-82 100-50M98 30Q92 78 51 94M-48 95Q-89 78-102 45","stroke":"#ED713E","strokeWidth":4,"alpha":0.74},
+    {"kind":"ellipse","x":0,"y":0,"rx":95,"ry":95,"fill":"limb","stroke":"#FFE899","strokeWidth":2},
+    {"kind":"ellipse","x":1,"y":0,"rx":78,"ry":78,"fill":"shade"},
+    {"kind":"path","d":"M-70 31Q-31 62 31 41T68-2Q48 50 28 59Q-35 82-70 31Z","fill":"#562C51","alpha":0.45},
+    {"kind":"path","d":"M-73-9Q-67-46-24-69M42 62Q71 41 75 11","stroke":"#FFD765","strokeWidth":3},
+    {"kind":"path","d":"M-55-85l-14-17m92 10l5-20m49 48l22-10M-82 58l-20 11m143 18l12 13","stroke":"#FFAD4B","strokeWidth":3}
+  ]
+}

@@ -1,0 +1,11 @@
+# Universal Thumbnail Director · v3.1
+
+Author `editorial.thumbnailArt` before the voice or preview stage for new Native tickets. The agent completes it as part of the script and storyboard, using the same verified claim and source IDs. The delivery CLI validates it before TTS and produces `thumbnail/thumbnail.png` with the preview. The production user starts from a topic.
+
+Read the [compact asset index](../../../../experiments/phase19/universal/asset-index.json) and scan filenames under universal/registered. Choose the event or contrast the viewer should understand while muted. Write a short headline, decide what the mascot does, and place the subject, props and background in layers. Choose any of the 20 poses. Search and reuse assets first. When an object is missing, make an original local vector and register its reusable geometry under universal/registered with an id, description, ORIGINAL-INTERNAL license, optional gradients and shapes. Keep the specialized Phase 19B portrait compositions available on legacy tickets.
+
+The plan includes schema universal-thumbnail-v1, sourceIds, subject, phenomenon, curiosity, visualContrast, characterIntent, camera, foreground, backgroundIntent, scaleRelationship, metaphor, science, composition, background, palette, lines, marks, and layers. Palette colors are top, bottom and accent. Marks follow the headline lines with at most two text/color pairs using yellow, red, cyan or green.
+
+Layer x and y are relative to the artwork area. Use 0–1 for on-screen placement. Scale acts on the 200×200 asset-local art frame or original TomHưng rig. Allow a prop to extend past the frame when the design calls for it. Map an optional aspects entry such as 1:1 to x, y and scale to adjust an individual layer. Roles are background, subject, support, character and foreground. Give each object an asset ID and each character a pose. Include at least one subject and one character.
+
+After preview, run npm.cmd run tomhung -- thumbnail-only "<topic>" --thumbnail-aspect 4:5 for a platform variant. Choices are 9:16, 4:5, 1:1 and 16:9. The renderer reflows the headline and artwork at the requested size. Run thumbnail-concept "<topic>" --evidence <plan-list> for a standalone study backed by verified research. Review the decoded poster and preview and preserve per-preview human approval.

@@ -5,7 +5,13 @@ description: Produce or resume Vietnamese TomHưng science Shorts from a topic, 
 
 # TomHưng Production
 
-For new topics on `main`, read [the Production v3.0 route](references/production-v3.md), [brand memory](../../../memory/brand-memory.json) and [production defaults](../../../memory/production-defaults.json). Open references at the stage that needs them. Retrieve individual registry entries for the chosen scenes.
+For new topics on `main`, read [the Production v3.1 route](references/production-v3.md), [brand memory](../../../memory/brand-memory.json) and [production defaults](../../../memory/production-defaults.json). Open references at the stage that needs them. Retrieve individual registry entries for the chosen scenes.
+
+New Native tickets use Production v3.1 typography and generate a composed thumbnail with the preview. While authoring editorial and before voice, fill `thumbnailArt` using the [Universal Thumbnail Director](references/thumbnail-art-v31.md). Reuse the current script, storyboard and claims. Read the compact asset index first and register new art where the story needs it. Existing ticket profiles stay tied to their production checkpoint and viewed SHA.
+
+For the VŨ TRỤ BÍ ẨN series, apply the [audience retention editorial standard](references/audience-retention.md) before recording and review it again on decoded previews.
+
+For future shorts, ground the science in a human-scale experience and choose a visual idea specific to the topic. Use the [creative memory](../../../memory/creative-preferences.json) and compare recent Channel Memory entries for the hook staging, TomHưng's role, camera viewpoint and ending. Let the topic determine the composition and whether the ending uses humor, a new discovery or a question.
 
 Use the ticket backend when resuming. Follow [legacy v2](references/legacy-v2.md) for a v2 ticket and [legacy v1](references/legacy-v1.md) for a classic `tomhung-production-v1.1` brief/project. The classic preset choices are `cinematic-balanced`, `cinematic-energetic` and `original-soft`.
 

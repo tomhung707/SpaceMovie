@@ -12,6 +12,9 @@ import unicodedata
 from paths import CACHE,HERE,ROOT,OUT,read,save,sha,run,route_lock
 from originate import bounded,preview,prepare_voice
 from delivery import PREVIEW,batch_delivery,episode_delivery,duration_policy
+sys.path.insert(0,str(HERE.parent/'phase19'))
+from typography import TypographyFilm, render_thumbnail
+from universal.director import ASPECTS as THUMBNAIL_ASPECTS,SCHEMA as UNIVERSAL_ART,validate as validate_thumbnail_art
 
 
 def topic_id(title):
@@ -112,8 +115,9 @@ def approval_preflight(folder,slug):
 
 def approved_native_scene(folder):
     from native_backend import NativeFilm
-    film=NativeFilm(folder/'film.mjs',CACHE/'native')
     expected=read(folder/'checkpoint.json')['inputHashes'].get('native')
+    renderer=TypographyFilm if 'phase19-registry.json' in (expected or {}).get('source',{}) else NativeFilm
+    film=renderer(folder/'film.mjs',CACHE/'native')
     if film.identity()!=expected:
         raise ValueError('Native film or runtime differs from the approved preview. Rebuild preview and obtain approval.')
     return film
@@ -126,17 +130,46 @@ def process(title,options):
     draft=CACHE/'topics'/slug
     dest=OUT/('cosmic-tomhung-'+slug)
     ticket=draft/'topic.json'
+    thumbnail_size=(2160,3840) if getattr(options,'thumbnail_2160',False) else THUMBNAIL_ASPECTS[getattr(options,'thumbnail_aspect','9:16')]
     with route_lock(slug):
         if options.stage=='init':
             if not ticket.exists():
+                release=read(ROOT/'memory/production-defaults.json')['productionRelease']
                 save(ticket,{'topic':title,'id':slug,'input':'topic-only','stage':'RESEARCH_PENDING',
-                    'visualBackend':options.visual_backend,'autoPublishAllowed':False})
+                    'visualBackend':options.visual_backend,'autoPublishAllowed':False,
+                    **(release['nativeTicketProfiles'] if native else {})})
             print(slug,ticket.parent,flush=True)
+            return
+        if options.stage=='thumbnail-concept':
+            from premium_composer import render_art
+            concepts=read(options.evidence)
+            concept=next((row for row in concepts if row.get('topic')==title),None)
+            if not native or concept is None:
+                raise ValueError('Thumbnail studies require a Native topic and matching artist brief')
+            study=OUT/'thumbnail-studies'/slug
+            size=thumbnail_size
+            result=render_art([{**concept,'id':'thumbnail'}],study,size)
+            save(study/'thumbnail-spec.json',{**concept,'output':'thumbnail.png','size':list(size),
+                 'reviewStatus':'HUMAN_REVIEW_PENDING','autoPublishAllowed':False})
+            save(study/'thumbnail-qa.json',result)
+            print(study,flush=True)
             return
         if not ticket.exists():raise ValueError(f'Initialize {title} first')
         if options.stage=='status':
             print(read(ticket),flush=True)
             return
+        current=read(ticket)
+        if options.stage in ('thumbnail','thumbnail-only','regenerate-thumbnail','thumbnail-variants'):
+            if not native or not (dest/PREVIEW).is_file():
+                raise ValueError('Thumbnail commands require a rendered Native episode')
+            target=render_thumbnail(dest,force=options.stage=='regenerate-thumbnail',
+                variants=options.stage=='thumbnail-variants',
+                size=thumbnail_size,
+                channel=channel_index(draft,slug))
+            proof=read(dest/'preview-evidence.json')
+            episode_delivery(dest,proof,delivery_status(dest,proof))
+            print(target,flush=True)
+            return dest
         if options.stage=='semantic-review':
             semantic_record(dest,slug,options.evidence)
             return
@@ -171,6 +204,10 @@ def process(title,options):
                 size=run('ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=width,height,r_frame_rate','-of','csv=p=0',video)
                 if size.strip()!=b'1080,1920,30/1':raise ValueError('Master resolution or rate mismatch')
                 run('ffmpeg','-v','error','-xerror','-i',video,'-f','null','-',seconds=150)
+                if native and current.get('thumbnailDirector'):
+                    render_thumbnail(dest,channel=channel_index(draft,slug),master=video)
+                    proof=read(dest/'preview-evidence.json')
+                    episode_delivery(dest,proof,delivery_status(dest,proof))
                 save(dest/'master-receipt.json',{**release,'masterSha256':sha(video),'bytes':video.stat().st_size,
                      'visualBackend':options.visual_backend,'resolution':[1080,1920],'fps':30})
             print(release,flush=True)
@@ -178,6 +215,9 @@ def process(title,options):
 
         creative=draft/'editorial.json'
         if not creative.exists():raise ValueError(f'The skill completes research and editorial for {title} in {draft}')
+        if native and current.get('thumbnailArtProfile')==UNIVERSAL_ART:
+            editorial=read(creative)
+            validate_thumbnail_art(editorial.get('thumbnailArt'),editorial)
         index=channel_index(draft,slug)
         os.environ['TOMHUNG_RENDER_SCALE']='1'
         bounded(slug+'-direction',75,'node',HERE/'compile-topic.mjs',ticket,creative,index,options.visual_backend)
@@ -187,17 +227,23 @@ def process(title,options):
             if old['stage']!='PREVIEW_RENDERED':save(ticket,{**old,'stage':'VOICE_PREPARED'})
             print(draft,flush=True)
             return
-        folder=preview(draft,slug,options.stage=='plan',index,native=native)
+        typography=TypographyFilm if native and current.get('typographyProfile') in ('phase19-candidate','v3.1-rc','v3.1') else None
+        folder=preview(draft,slug,options.stage=='plan',index,native=native,typography=typography)
         if options.stage=='plan':return
         shutil.copy2(creative,folder/'editorial.json')
+        thumbnail=None
+        if native and current.get('thumbnailDirector'):
+            thumbnail=render_thumbnail(folder,channel=index)
         refresh_evidence(folder)
         review=read(folder/'originality.json')
         chosen=next(x for x in review['alternatives'] if x['id']==review['selected'])
         video=folder/PREVIEW
         digest=sha(video)
         save(CACHE/'channel'/(slug+'.json'),{'id':slug,'topic':title,'status':'rendered','renderHash':digest,'lineage':slug,
-            'structure':chosen['structure'],'demonstration':chosen['demonstration'],'takeaway':review['takeaway']})
-        save(ticket,{'topic':title,'id':slug,'input':'topic-only','stage':'PREVIEW_RENDERED','autoPublishAllowed':False,
+            'structure':chosen['structure'],'demonstration':chosen['demonstration'],'takeaway':review['takeaway'],
+            'renderedAt':datetime.now(timezone.utc).isoformat(),
+            **({'thumbnailLayout':read(thumbnail/'thumbnail-spec.json')['concepts'][0]['layout']} if thumbnail else {})})
+        save(ticket,{**current,'topic':title,'id':slug,'input':'topic-only','stage':'PREVIEW_RENDERED','autoPublishAllowed':False,
             'sha256':digest,'visualBackend':options.visual_backend,'humanApproval':'HUMAN_REVIEW_PENDING','delivery':str(folder)})
         if native:
             save(folder/'production-state.json',{k:v for k,v in read(ticket).items() if k!='delivery'})
@@ -207,14 +253,22 @@ def process(title,options):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
-    parser.add_argument('stage',choices=['init','plan','voice','preview','resume','status','semantic-review','approve','master-preflight','master'])
+    parser.add_argument('stage',choices=['init','plan','voice','preview','resume','status','semantic-review','approve','master-preflight','master',
+                                       'thumbnail','thumbnail-only','regenerate-thumbnail','thumbnail-variants','thumbnail-concept'])
     parser.add_argument('topics',nargs='+')
     parser.add_argument('--evidence',type=Path)
     parser.add_argument('--sha256')
     parser.add_argument('--by')
     parser.add_argument('--visual-backend',choices=['lemo-native','tomhung-v2'],default='lemo-native')
+    parser.add_argument('--typography-candidate',action='store_true',help=argparse.SUPPRESS)
+    parser.add_argument('--thumbnail-2160',action='store_true',help='Render a thumbnail at 2160×3840')
+    parser.add_argument('--thumbnail-aspect',choices=tuple(THUMBNAIL_ASPECTS),default='9:16')
     args=parser.parse_args()
+    if args.thumbnail_2160 and args.thumbnail_aspect!='9:16':parser.error('--thumbnail-2160 requires 9:16')
+    if args.typography_candidate and (args.stage!='init' or args.visual_backend!='lemo-native'):
+        parser.error('--typography-candidate requires Native init')
     if args.stage=='semantic-review' and (not args.evidence or len(args.topics)!=1):parser.error('Supply one topic and --evidence')
+    if args.stage=='thumbnail-concept' and not args.evidence:parser.error('Supply the concept list with --evidence')
     if args.stage=='approve' and (not args.sha256 or not (args.by or '').strip() or len(args.topics)!=1):
         parser.error('Approval requires one topic, --sha256 and --by')
     os.environ.setdefault('TOMHUNG_SCORE_ROOT',str(CACHE/'music'))

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "01-sao-kim", "topic": "Tại sao một ngày trên Sao Kim còn dài hơn một năm?",
+    "art": "venus-birthday", "layout": "birthday-table-and-planet",
+    "lines": ["1 NGÀY", "> 1 NĂM?!"], "marks": [[], [{"text": "1 NĂM", "color": "yellow"}]],
+    "titleX": 239, "titleY": [157, 280], "titleSizes": [102, 117],
+    "sceneIntent": "TomHưng bối rối giữa hai chiếc bánh. Sao Kim và lịch đủ lớn để hiểu đây là ví von về chu kỳ thiên văn.",
+    "science": "1 ngày trong tiêu đề là chu kỳ tự quay khoảng 243 ngày Trái Đất. Một năm khoảng 225 ngày, ngày Mặt Trời khoảng 117 ngày.",
+    "source": "https://science.nasa.gov/venus/venus-facts/"
+  },
+  {
+    "id": "02-sao-hoa", "topic": "Tại sao hoàng hôn trên Sao Hỏa lại có màu xanh?",
+    "art": "mars-sunset", "layout": "paired-horizons-and-pointing-host",
+    "lines": ["HOÀNG HÔN", "XANH?!"], "marks": [[], [{"text": "XANH", "color": "cyan"}]],
+    "titleY": [143, 272], "titleSizes": [83, 131],
+    "sceneIntent": "Hoàng hôn ấm ở Trái Đất và quầng xanh quanh Mặt Trời trên Sao Hỏa. TomHưng đứng trọn vẹn ở tiền cảnh và chỉ lên.",
+    "science": "Hai hoàng hôn được đặt cạnh nhau để so sánh. Hiện tượng xanh tập trung quanh Mặt Trời trên Sao Hỏa.",
+    "source": "https://science.nasa.gov/solar-system/planets/mars/what-does-a-sunrise-sunset-look-like-on-mars/"
+  },
+  {
+    "id": "03-sao-thien-vuong", "topic": "Bạn sẽ làm gì nếu một đêm kéo dài 42 năm?",
+    "art": "uranus-time-window", "layout": "paired-time-portholes",
+    "lines": ["MỘT ĐÊM", "42 NĂM?!"], "marks": [[], [{"text": "42 NĂM", "color": "cyan"}]],
+    "titleY": [145, 281], "titleSizes": [93, 116],
+    "sceneIntent": "Hai ô cửa của một trạm giả tưởng ở vùng cực. TomHưng 18 tuổi ở bên đêm và 60 tuổi khi bình minh.",
+    "science": "42 năm Trái Đất là xấp xỉ nửa quỹ đạo tại vùng cực trong tình huống giả tưởng. Hai độ tuổi minh họa thời gian chờ, không hàm ý ngủ liên tục.",
+    "source": "https://science.nasa.gov/uranus/facts/"
+  },
+  {
+    "id": "04-sao-thuy", "topic": "Hành tinh gần Mặt Trời nhất lại có băng?",
+    "art": "mercury-shadow-crater", "layout": "continuous-polar-crater-cutaway",
+    "lines": ["430°C", "VẪN CÓ BĂNG?!"], "marks": [[{"text": "430°C", "color": "red"}], [{"text": "BĂNG", "color": "cyan"}]],
+    "titleY": [164, 280], "titleSizes": [111, 87],
+    "sceneIntent": "Hai TomHưng nguyên vẹn đứng ở hai độ sâu. Nắng chiếu mép hố, băng hiện ở đáy khuất sáng.",
+    "science": "430°C thuộc bề mặt hứng nắng. Băng nước ở các hố cực tối vĩnh viễn.",
+    "source": "https://science.nasa.gov/mercury/facts/"
+  },
+  {
+    "id": "05-mat-trang", "topic": "Tại sao Mặt Trăng đang dần rời xa chúng ta?",
+    "art": "moon-tape", "layout": "tape-pull-with-diagonal-action",
+    "lines": ["MẶT TRĂNG", "BỎ ĐI?!"], "marks": [[{"text": "MẶT TRĂNG", "color": "cyan"}], [{"text": "BỎ ĐI", "color": "yellow"}]],
+    "titleX": 241, "titleY": [142, 284], "titleSizes": [90, 123],
+    "sceneIntent": "Moon sáng phía trên phải. TomHưng chống lại lực kéo của thước, vương miện rời đầu. Trái Đất lấn khung ở trái dưới.",
+    "science": "Thước dây và phản ứng phóng đại để kể chuyện. Ghi 3,8 cm/năm để chỉ tốc độ lùi xa hiện nay.",
+    "source": "https://science.nasa.gov/learn/basics-of-space-flight/chapter1-2/"
+  },
+  {
+    "id": "06-hai-mat-troi", "topic": "Nếu Trái Đất có hai Mặt Trời?",
+    "art": "binary-dusk", "layout": "two-light-sources-and-shadows",
+    "lines": ["HAI MẶT", "TRỜI?!"], "marks": [[{"text": "HAI", "color": "yellow"}], []],
+    "titleY": [148, 272], "titleSizes": [99, 121],
+    "sceneIntent": "Hai sao sáng khác cỡ và hai bóng trên mặt đất đặt TomHưng vào đúng giả định.",
+    "science": "Đây là Trái Đất giả định. Hệ Kepler-16 chứng minh có hành tinh quanh hai sao, không chứng minh Trái Đất như vậy sẽ ở được.",
+    "source": "https://science.nasa.gov/exoplanets/other-stars-other-worlds/kepler-16-b-almost-a-real-life-tatooine/"
+  },
+  {
+    "id": "07-roi-vao-sao-moc", "topic": "Điều gì xảy ra nếu bạn rơi vào Sao Mộc?",
+    "art": "jupiter-descent", "layout": "close-descent-into-clouds",
+    "lines": ["RƠI VÀO", "SAO MỘC?!"], "marks": [[], [{"text": "SAO MỘC", "color": "yellow"}]],
+    "titleY": [152, 275], "titleSizes": [102, 115],
+    "sceneIntent": "TomHưng lao đầu về biển mây với một cơn bão lớn làm mốc độ sâu.",
+    "science": "Sao Mộc không có bề mặt rắn để người rơi có thể đáp xuống.",
+    "source": "https://science.nasa.gov/jupiter/jupiter-facts/"
+  },
+  {
+    "id": "08-nhay-nhu-mat-trang", "topic": "Nếu con người có thể nhảy cao như trên Mặt Trăng?",
+    "art": "lunar-jump", "layout": "low-gravity-jump-arc",
+    "lines": ["NHẢY CAO", "NHƯ TRÊN TRĂNG?!"], "marks": [[{"text": "NHẢY CAO", "color": "yellow"}], [{"text": "TRĂNG", "color": "cyan"}]],
+    "titleY": [153, 265], "titleSizes": [105, 92],
+    "sceneIntent": "Vẽ đà bật theo một cung dài trên mặt trăng, Trái Đất ở xa giúp xác định bối cảnh.",
+    "science": "Trọng lực trên Mặt Trăng bằng khoảng một phần sáu Trái Đất. Độ cao cụ thể phụ thuộc vận tốc bật.",
+    "source": "https://science.nasa.gov/moon/facts/"
+  }
+]

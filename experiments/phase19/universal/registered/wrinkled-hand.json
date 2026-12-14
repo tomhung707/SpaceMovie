@@ -1,0 +1,11 @@
+{
+  "id":"wrinkled-hand","description":"Five-finger palm close-up with prominent curved skin folds in the wet fingertips.",
+  "license":"ORIGINAL-INTERNAL",
+  "gradients":{"skin-fill":{"kind":"linear","stops":[[0,"#FFE5C1"],[0.52,"#F2A27F"],[1,"#AD5C72"]]}},
+  "shapes":[
+    {"kind":"path","d":"M-29 97L-39 58Q-59 40-76 5Q-88-14-74-25Q-58-28-40 3L-47-71Q-50-92-36-95Q-20-98-18-76L-11-40 -8-90Q-7-115 9-115Q26-111 21-89L19-40 31-76Q41-98 55-87Q62-79 55-60L43-27 62-45Q80-58 91-46Q100-28 69-3L59 39Q51 65 35 74L35 98Z","fill":"skin-fill","stroke":"#54313F","strokeWidth":5},
+    {"kind":"path","d":"M-44-78q10-8 20 0m-21 7q9-6 20 0m-19 7q9-6 19 0M-6-96q12-8 23-1m-24 9q13-5 24 0m-24 8q11-6 24 0M38-78q9-3 15 3m-18 4q11-3 17 4m-23 4q13-4 20 5M72-43q8-1 14 8m-20-3q10-1 16 6M-72-15q12 3 14 10m-13-5q12 6 15 15","stroke":"#A9546B","strokeWidth":3},
+    {"kind":"path","d":"M-19 7Q12-16 40 5M-10 23Q20 14 35 24M-28 13Q-20 30-2 51","stroke":"#BB6C6C","strokeWidth":4},
+    {"kind":"path","d":"M-30 87l-6-28Q-50 47-52 24M-1-107q5-3 10-2","stroke":"#FFF2D5","strokeWidth":5,"alpha":0.8}
+  ]
+}

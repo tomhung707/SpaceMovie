@@ -1,0 +1,88 @@
+{
+  "checkpointBeforeDraw": "d08db20282aeb80a1a27eec1fa1c6493c1539209",
+  "drawnAt": "2026-12-13T16:12:29.173670+00:00",
+  "randomSeed": 12321705894122207766,
+  "method": "Uniform one draw in each recorded topic pool",
+  "topics": [
+    {
+      "id": "01-astronomy",
+      "domain": "astronomy",
+      "topic": "Vì sao nhật thực có khi tạo ra một vòng lửa?",
+      "pool": [
+        "Tại sao các ngôi sao lấp lánh?",
+        "Vì sao nhật thực có khi tạo ra một vòng lửa?",
+        "Vì sao các sao chổi có đuôi?"
+      ]
+    },
+    {
+      "id": "02-everyday-physics",
+      "domain": "everyday-physics",
+      "topic": "Vì sao đá nổi trên nước?",
+      "pool": [
+        "Vì sao đá nổi trên nước?",
+        "Vì sao thìa kim loại có vẻ lạnh hơn thìa gỗ?",
+        "Vì sao kính mờ khi ta thở vào?"
+      ]
+    },
+    {
+      "id": "03-ocean",
+      "domain": "ocean",
+      "topic": "Vì sao biển phát sáng vào ban đêm?",
+      "pool": [
+        "Vì sao biển phát sáng vào ban đêm?",
+        "Vì sao nước biển mặn?",
+        "Vì sao nước biển không đóng băng ở đúng 0°C?"
+      ]
+    },
+    {
+      "id": "04-animals",
+      "domain": "animals",
+      "topic": "Vì sao bạch tuộc có máu xanh?",
+      "pool": [
+        "Vì sao bạch tuộc có máu xanh?",
+        "Vì sao cú bay rất êm?",
+        "Vì sao tắc kè có thể leo tường?"
+      ]
+    },
+    {
+      "id": "05-human-body",
+      "domain": "human-body",
+      "topic": "Vì sao ngón tay nhăn khi ngâm nước?",
+      "pool": [
+        "Vì sao ngón tay nhăn khi ngâm nước?",
+        "Vì sao tai có cảm giác bị bịt khi máy bay hạ cánh?",
+        "Vì sao cơ thể nổi da gà khi trời lạnh?"
+      ]
+    },
+    {
+      "id": "06-natural-phenomena",
+      "domain": "natural-phenomena",
+      "topic": "Vì sao có quầng sáng quanh Mặt Trăng?",
+      "pool": [
+        "Vì sao ta thấy chớp trước khi nghe sấm?",
+        "Vì sao cực quang hay có màu xanh?",
+        "Vì sao có quầng sáng quanh Mặt Trăng?"
+      ]
+    },
+    {
+      "id": "07-technology",
+      "domain": "technology",
+      "topic": "Vì sao sạc không dây truyền được điện?",
+      "pool": [
+        "Vì sao sạc không dây truyền được điện?",
+        "Vì sao mã QR vẫn đọc được khi bị che một phần?",
+        "Vì sao camera nhiệt nhìn được trong bóng tối?"
+      ]
+    },
+    {
+      "id": "08-hypothetical",
+      "domain": "hypothetical",
+      "topic": "Nếu băng chìm thay vì nổi thì sao?",
+      "pool": [
+        "Nếu lực ma sát biến mất thì chuyện gì xảy ra?",
+        "Nếu băng chìm thay vì nổi thì sao?",
+        "Nếu âm thanh truyền nhanh bằng ánh sáng thì sao?"
+      ]
+    }
+  ]
+}

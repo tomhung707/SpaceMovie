@@ -16,6 +16,12 @@
     "showEducationalCallouts": true,
     "showScaleDisclaimerWhenRequired": false
   },
+  "productionTypography": {
+    "status": "APPROVED",
+    "direction": "Chữ dày, viền bo, dễ đọc trên điện thoại. Anton cho Hook, thumbnail và số lớn, Paytone One cho phụ đề, Be Vietnam Pro Bold cho nhãn khoa học, Bungee cho hiệu ứng tùy chọn.",
+    "thumbnail": "Lập art plan riêng theo câu chuyện. Tìm và kết hợp asset hoặc pose đã đăng ký trước, bổ sung asset khi còn thiếu. Dùng TomHưng để thể hiện tình huống và giữ rõ mặt, chữ T, vương miện. So sánh bố cục với Channel Memory. Kiểm tra khả năng đọc trên điện thoại và sắp xếp lại bố cục theo từng tỷ lệ.",
+    "displayCaptions": "Tô cụm có nghĩa theo trang lời đã căn chỉnh, dùng ngữ cảnh của cảnh để chọn ý mới. Giữ mốc gốc và phụ đề accessibility."
+  },
   "typographyHierarchy": {
     "level1Primary": [
       "Curiosity hook question or surprise discovery headline (1-6 concise words)",
@@ -42,7 +48,7 @@
     { "id": "L08", "sourcePhase": "10B-10C", "rule": "Text entrances must use anticipation/easing and hold >= 3.5 words/sec + 0.55s effective readable dwell." },
     { "id": "L09", "sourcePhase": "10C-10D", "rule": "Motion and characters must never occlude hero data or diagram evidence." },
     { "id": "L10", "sourcePhase": "10C-10D", "rule": "Never pad pauses or shots merely to hit a duration target; cut dynamically to VO timing." },
-    { "id": "L11", "sourcePhase": "10D", "rule": "The final shot must deliver a visual payoff answering the opening hook on an active scientific scene (no empty backdrop)." },
+    { "id": "L11", "sourcePhase": "10D", "rule": "Answer the opening hook with a readable visual payoff. The ending can then add a new discovery, a joke or a question with a reason to answer." },
     { "id": "L12", "sourcePhase": "10B-10D", "rule": "Never fabricate citations, URLs, or quantitative statistics; report source gaps explicitly." },
     { "id": "L13", "sourcePhase": "10C-10D", "rule": "Never pass a simplified non-proportional schematic off as true-to-scale simulation; label simplified models truthfully." },
     { "id": "L14", "sourcePhase": "10C-10D", "rule": "Never equate automated QA numbers with human creative approval." },
@@ -72,6 +78,10 @@
     { "id": "L38", "sourcePhase": "13B", "rule": "Audio QA 2.0 must measure individual post-master stems and keep mixQualityStatus strictly separate from CTC alignmentConfidenceStatus (AUDIO_QA_INCOMPLETE) and unexecuted humanListeningTest (PENDING_HUMAN_REVIEW)." },
     { "id": "L39", "sourcePhase": "13B-lock", "rule": "Use locked Shorts voice voice-tomhung (VieNeu-TTS V3 Turbo preset 'Xuân Vĩnh' #14) across all future TomHưng YouTube Shorts." },
     { "id": "L40", "sourcePhase": "13B-lock", "rule": "Apply Production Lock defaults: cinematic-balanced as default audio mix preset, cinematic-energetic for action/hypothetical/catastrophe/climax topics, original-soft for gentle calm topics, with Automatic Sound Direction and Audio QA 2.0 active by default and per-video checkpoints for sequential multi-topic batches." },
-    { "id": "L41", "sourcePhase": "2026-12-11 user preference", "rule": "Ưu tiên giọng > SFX > nhạc nền. Đánh giá độ nổi của SFX trên các đoạn hiệu ứng thực sự phát. Giữ cảm giác Dreamcore bằng Nebula Reverie. Bản In this town [ZFwBUTOrJwc] chỉ dùng làm tham chiếu riêng tư khi quyền thương mại chưa xác minh." }
+    { "id": "L41", "sourcePhase": "2026-12-11 user preference", "rule": "Ưu tiên giọng > SFX > nhạc nền. Đánh giá độ nổi của SFX trên các đoạn hiệu ứng thực sự phát. Giữ cảm giác Dreamcore bằng Nebula Reverie. Bản In this town [ZFwBUTOrJwc] chỉ dùng làm tham chiếu riêng tư khi quyền thương mại chưa xác minh." },
+    { "id": "L42", "sourcePhase": "Vũ trụ bí ẩn Batch 01 editorial", "rule": "Ưu tiên kể ở quy mô con người. Chuyển kiến thức trừu tượng thành trải nghiệm đời thường, để TomHưng trực tiếp tham gia khi phù hợp. Dùng hành động, đạo cụ và nhịp phản ứng cho visual comedy. Hook phải lớn, rõ và hiểu được khi tắt âm." },
+    { "id": "L43", "sourcePhase": "Vũ trụ bí ẩn Batch 01 editorial", "rule": "Sau payoff, ending thêm giá trị bằng chi tiết mới, bất ngờ, hài hước hoặc câu hỏi đáng suy nghĩ. Tránh lặp payoff. Dùng kết A/B khi lựa chọn có ý nghĩa với nội dung." },
+    { "id": "L44", "sourcePhase": "Vũ trụ bí ẩn Batch 01 editorial", "rule": "Dàn TomHưng và vật thể theo hành động. Có thể đổi góc đứng, lệch tâm hoặc để vật thể vượt mép khung. Chọn POV, cực cận, macro zoom, chuyển tỉ lệ, tiền cảnh che một phần, parallax, camera tracking hoặc đổi phối cảnh khi giúp thấy cơ chế. Giữ nhãn, phụ đề và bằng chứng hình ảnh đọc được." },
+    { "id": "L45", "sourcePhase": "Vũ trụ bí ẩn Batch 01 editorial", "rule": "Chọn ý tưởng thị giác riêng theo hiện tượng khoa học. Dùng Channel Memory để đối chiếu cách mở, vai TomHưng, bố cục và kiểu kết với các tập gần nhất. Áp dụng linh hoạt theo từng chuyện, tránh biến hướng dẫn thành một mẫu lặp lại." }
   ]
 }
