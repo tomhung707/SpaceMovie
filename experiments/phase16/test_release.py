@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from paths import save, sha
+from paths import checkout_text_fingerprints, save, sha
 from topic import approval_preflight, release_preflight, technical_preflight, topic_id, verify_master_dimensions
 from delivery import PREVIEW, duration_policy, zip_review
 from semantic_qa import unexpected_steps
@@ -71,6 +71,17 @@ class ReleaseGateTest(unittest.TestCase):
             with patch('topic.run',return_value=json.dumps({'streams':[incorrect]}).encode()):
                 with self.assertRaisesRegex(ValueError,'Master resolution or rate mismatch'):
                     verify_master_dimensions(self.video)
+
+    def test_checkout_fingerprints_preserve_only_identical_text(self):
+        file=self.folder/'world.mjs'
+        key='lib/world.mjs'
+        file.write_bytes(b'const x = 42;\r\n')
+        expected={key:sha(file)}
+        file.write_bytes(b'const x = 42;\n')
+        self.assertEqual(checkout_text_fingerprints(expected,{key:sha(file)},{key:file}),expected)
+        file.write_bytes(b'const x = 18;\n')
+        actual={key:sha(file)}
+        self.assertEqual(checkout_text_fingerprints(expected,actual,{key:file}),actual)
 
     def test_adjacent_object_jump_detected_unless_the_transition_is_declared(self):
         points=[(1060,82.43),(1061,85.01),(1062,456.42),(1063,454.03)]

@@ -6,7 +6,7 @@ import re
 import shutil
 import sys
 from pathlib import Path
-from paths import HERE, ROOT, STUDIO, CACHE, OUT, read, save, sha, measured, route_lock
+from paths import HERE, ROOT, STUDIO, CACHE, OUT, checkout_text_fingerprints, read, save, sha, measured, route_lock
 from render import render
 
 sys.path.insert(0,str(HERE.parent/'phase15/episodes'))
@@ -41,6 +41,12 @@ V3_ORIGINATE_DIGESTS={
 }
 
 
+# This prior implementation generated the same artifacts. Only checkpoint matching changed.
+V31_ORIGINATE_DIGEST='7dd4a2539f9cb3c016e620b4f3fca8efbbc0041ba6d3313cd99924bc2a1a5ed2'
+CHECKOUT_AUTHORING_FILES={p.relative_to(ROOT).as_posix():p for p in
+                         [HERE/'native-subtitles.mjs',HERE/'editorial-qa.mjs']}
+
+
 def preview(draft,slug,check,channel=None,*,native=False,typography=None):
     project_id='cosmic-tomhung-'+slug
     project=ROOT/'projects'/project_id
@@ -73,11 +79,16 @@ def preview(draft,slug,check,channel=None,*,native=False,typography=None):
         old=read(phase)
         previous=old.get('inputHashes',{})
         previous_originate=previous.get('authoringRuntime',{}).get('experiments/phase16/originate.py')
-        comparable=hashes
-        if typography is None and previous_originate in V3_ORIGINATE_DIGESTS:
-            # The v3.0 renderer path is unchanged when no typography candidate is selected.
-            comparable={**hashes,'authoringRuntime':{**hashes['authoringRuntime'],
-                        'experiments/phase16/originate.py':previous_originate}}
+        authoring=checkout_text_fingerprints(previous.get('authoringRuntime',{}),hashes['authoringRuntime'],
+                                              CHECKOUT_AUTHORING_FILES)
+        comparable={**hashes,'authoringRuntime':authoring}
+        if native:
+            scene=hashes['native']
+            sources=checkout_text_fingerprints(previous.get('native',{}).get('source',{}),scene['source'],
+                                                {'lib/world.mjs':film.sources()['lib/world.mjs']})
+            comparable['native']={**scene,'source':sources}
+        if previous_originate==V31_ORIGINATE_DIGEST or (typography is None and previous_originate in V3_ORIGINATE_DIGESTS):
+            authoring['experiments/phase16/originate.py']=previous_originate
         if old.get('stage')=='RENDERED' and previous==comparable and not check:
             evidence_files=['resolved-spec.json','aligned-timeline.json','music-license-gate.json','VOICE_LICENSE.json',output_name+'-render.json',
                             'subtitles.srt','display-captions.srt','subtitle-qa.json','voice-transcript.txt','master-audio.m4a','audio-qa-v2-report.json']+evidence_files_native

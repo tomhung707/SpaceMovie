@@ -47,6 +47,20 @@ def route_lock(route):
 def sha(path):
     with path.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 
+def checkout_text_fingerprints(expected, actual, files):
+    matched=dict(actual)
+    for key,path in files.items():
+        wanted=expected.get(key)
+        current=actual.get(key)
+        if not wanted or not current or wanted==current:
+            continue
+        raw=path.read_bytes()
+        lf=raw.replace(b'\r\n',b'\n')
+        forms=(lf,lf.replace(b'\n',b'\r\n'))
+        if hashlib.sha256(raw).hexdigest()==current and any(hashlib.sha256(form).hexdigest()==wanted for form in forms):
+            matched[key]=wanted
+    return matched
+
 def read(path):
     return json.loads(path.read_text(encoding='utf-8-sig'))
 

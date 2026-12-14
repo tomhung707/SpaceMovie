@@ -10,7 +10,7 @@ import subprocess
 import sys
 import unicodedata
 
-from paths import CACHE,HERE,ROOT,OUT,read,save,sha,run,route_lock
+from paths import CACHE,HERE,ROOT,OUT,checkout_text_fingerprints,read,save,sha,run,route_lock
 from originate import bounded,preview,prepare_voice
 from delivery import PREVIEW,batch_delivery,episode_delivery,duration_policy
 sys.path.insert(0,str(HERE.parent/'phase19'))
@@ -119,7 +119,10 @@ def approved_native_scene(folder):
     expected=read(folder/'checkpoint.json')['inputHashes'].get('native')
     renderer=TypographyFilm if 'phase19-registry.json' in (expected or {}).get('source',{}) else NativeFilm
     film=renderer(folder/'film.mjs',CACHE/'native')
-    if film.identity()!=expected:
+    identity=film.identity()
+    sources=checkout_text_fingerprints((expected or {}).get('source',{}),identity['source'],
+                                       {'lib/world.mjs':film.sources()['lib/world.mjs']})
+    if {**identity,'source':sources}!=expected:
         raise ValueError('Native film or runtime differs from the approved preview. Rebuild preview and obtain approval.')
     return film
 
