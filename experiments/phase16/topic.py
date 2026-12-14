@@ -134,16 +134,10 @@ def process(title,options):
     with route_lock(slug):
         if options.stage=='init':
             if not ticket.exists():
-                defaults=read(ROOT/'memory/production-defaults.json')
-                profile=defaults['phase19ThumbnailTypography']
-                rc=defaults.get('productionReleaseCandidate',{})
+                release=read(ROOT/'memory/production-defaults.json')['productionRelease']
                 save(ticket,{'topic':title,'id':slug,'input':'topic-only','stage':'RESEARCH_PENDING',
                     'visualBackend':options.visual_backend,'autoPublishAllowed':False,
-                    **({'thumbnailDirector':profile['thumbnailDirectorForNewNativeTickets'],
-                    'typographyProfile':rc['typographyProfile'] if rc.get('useTypographyForNewNativeTickets') else
-                    'phase19-candidate' if getattr(options,'typography_candidate',False) else 'v3.0',
-                    **({'thumbnailArtProfile':rc['thumbnailArtProfile']} if rc.get('thumbnailArtProfile') else {})}
-                    if native else {})})
+                    **(release['nativeTicketProfiles'] if native else {})})
             print(slug,ticket.parent,flush=True)
             return
         if options.stage=='thumbnail-concept':
@@ -233,7 +227,7 @@ def process(title,options):
             if old['stage']!='PREVIEW_RENDERED':save(ticket,{**old,'stage':'VOICE_PREPARED'})
             print(draft,flush=True)
             return
-        typography=TypographyFilm if native and current.get('typographyProfile') in ('phase19-candidate','v3.1-rc') else None
+        typography=TypographyFilm if native and current.get('typographyProfile') in ('phase19-candidate','v3.1-rc','v3.1') else None
         folder=preview(draft,slug,options.stage=='plan',index,native=native,typography=typography)
         if options.stage=='plan':return
         shutil.copy2(creative,folder/'editorial.json')
@@ -266,7 +260,7 @@ if __name__=='__main__':
     parser.add_argument('--sha256')
     parser.add_argument('--by')
     parser.add_argument('--visual-backend',choices=['lemo-native','tomhung-v2'],default='lemo-native')
-    parser.add_argument('--typography-candidate',action='store_true',help='Opt in at init for private Phase 19 tests')
+    parser.add_argument('--typography-candidate',action='store_true',help=argparse.SUPPRESS)
     parser.add_argument('--thumbnail-2160',action='store_true',help='Render a thumbnail at 2160×3840')
     parser.add_argument('--thumbnail-aspect',choices=tuple(THUMBNAIL_ASPECTS),default='9:16')
     args=parser.parse_args()

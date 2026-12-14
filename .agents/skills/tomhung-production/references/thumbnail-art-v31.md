@@ -1,6 +1,6 @@
-# Universal Thumbnail Director · v3.1 RC
+# Universal Thumbnail Director · v3.1
 
-Author editorial.thumbnailArt before the voice or preview stage on the RC branch. The agent completes it as part of the script and storyboard, using the same verified claim and source IDs. The delivery CLI validates it before TTS. The production user starts from a topic.
+Author `editorial.thumbnailArt` before the voice or preview stage for new Native tickets. The agent completes it as part of the script and storyboard, using the same verified claim and source IDs. The delivery CLI validates it before TTS and produces `thumbnail/thumbnail.png` with the preview. The production user starts from a topic.
 
 Read the [compact asset index](../../../../experiments/phase19/universal/asset-index.json) and scan filenames under universal/registered. Choose the event or contrast the viewer should understand while muted. Write a short headline, decide what the mascot does, and place the subject, props and background in layers. Choose any of the 20 poses. Search and reuse assets first. When an object is missing, make an original local vector and register its reusable geometry under universal/registered with an id, description, ORIGINAL-INTERNAL license, optional gradients and shapes. Keep the specialized Phase 19B portrait compositions available on legacy tickets.
 

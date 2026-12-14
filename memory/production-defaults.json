@@ -23,9 +23,9 @@
   "runtimeVersion": "cosmic-motion-1.5.0",
   "productionLockTag": "tomhung-production-v1.1",
   "productionRelease": {
-    "version": "3.0.0",
+    "version": "3.1.0",
     "status": "RELEASED",
-    "tag": "tomhung-production-v3.0",
+    "tag": "tomhung-production-v3.1",
     "entrypoint": "npm.cmd run tomhung",
     "defaultVisualBackend": "lemo-native",
     "legacyV2VisualBackend": "tomhung-v2",
@@ -34,13 +34,35 @@
     "characterId": "tomhung-cosmic-v1",
     "audioMixPreset": "cinematic-balanced",
     "automaticSoundDirection": true,
+    "nativeTicketProfiles": {
+      "thumbnailDirector": true,
+      "typographyProfile": "v3.1",
+      "thumbnailArtProfile": "universal-thumbnail-v1"
+    },
+    "typography": {
+      "hook": "Anton",
+      "thumbnail": "Anton",
+      "importantNumbers": "Anton",
+      "subtitles": "Paytone One",
+      "scientificLabels": "Be Vietnam Pro Bold",
+      "optionalEffect": "Bungee",
+      "textOutline": true,
+      "semanticKeywordHighlighting": true,
+      "fontRegistry": "assets/fonts/phase19/registry.json"
+    },
+    "thumbnail": {
+      "defaultAspect": "9:16",
+      "supportedAspects": ["9:16", "4:5", "1:1", "16:9"],
+      "reuseRegisteredAssetsFirst": true,
+      "output": "thumbnail/thumbnail.png"
+    },
     "deliveryRoot": "out/deliveries",
     "preview": {"width": 540, "height": 960, "fps": 30},
     "master": {"width": 1080, "height": 1920, "fps": 30},
     "statusPerVideo": "HUMAN_REVIEW_PENDING",
     "masterApprovalPerPreviewSha256": true,
     "autoPublishAllowed": false,
-    "capabilities": ["Hook Director", "Signature Sound", "Originality Director", "Scientific Fact Checking", "Lemo Native Animation", "Cinematic Camera", "Character Director", "Channel Memory", "Asset Retrieval", "Automatic Music Director", "Automatic Sound Direction", "Editorial QA", "Semantic QA", "Subtitle Readability QA", "Music License Gate", "Native HD Master", "Batch Production", "Cache and Resume", "Human Approval"]
+    "capabilities": ["Hook Director", "Signature Sound", "Originality Director", "Scientific Fact Checking", "Lemo Native Animation", "Cinematic Camera", "Character Director", "Channel Memory", "Asset Retrieval", "Universal Thumbnail Director", "Multi-aspect Thumbnail", "Production Typography", "Automatic Music Director", "Automatic Sound Direction", "Editorial QA", "Semantic QA", "Subtitle Readability QA", "Music License Gate", "Native HD Master", "Batch Production", "Cache and Resume", "Human Approval"]
   },
   "releaseLock": {
     "tag": "tomhung-production-v1.1",
@@ -59,29 +81,6 @@
     "qaReport": "hook-qa-report.json"
   },
   "defaultMode": "quality",
-  "productionReleaseCandidate": {
-    "version": "3.1.0-rc",
-    "status": "RELEASE_CANDIDATE",
-    "visualBackend": "lemo-native",
-    "typographyProfile": "v3.1-rc",
-    "thumbnailArtProfile": "universal-thumbnail-v1",
-    "thumbnailAspect": "9:16",
-    "thumbnailAspectsSupported": ["9:16", "4:5", "1:1", "16:9"],
-    "useTypographyForNewNativeTickets": true,
-    "sourceFontRegistry": "assets/fonts/phase19/registry.json",
-    "autoPublishAllowed": false,
-    "masterApprovalPerPreviewSha256": true
-  },
-  "phase19ThumbnailTypography": {
-    "status": "HUMAN_REVIEW_PENDING",
-    "thumbnailDirectorForNewNativeTickets": true,
-    "defaultInVideoTypography": "v3.0",
-    "candidateOptIn": "--typography-candidate",
-    "candidateFontRegistry": "assets/fonts/phase19/registry.json",
-    "experimentalTypefaceDecision": "APPROVED_FOR_EXPERIMENT_ONLY",
-    "thumbnailComposer": "phase19b-independent-art",
-    "thumbnailPath": "thumbnail/thumbnail.png"
-  },
   "audioMixPresetDefault": "cinematic-balanced",
   "audioMixPresetsAllowed": ["cinematic-balanced", "cinematic-energetic", "original-soft"],
   "audioPresetLockStatus": "locked",
