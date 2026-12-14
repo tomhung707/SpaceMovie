@@ -2,6 +2,7 @@
 import argparse
 from datetime import datetime, timezone
 import hashlib
+import json
 import os
 from pathlib import Path
 import shutil
@@ -123,6 +124,14 @@ def approved_native_scene(folder):
     return film
 
 
+def verify_master_dimensions(video):
+    report=json.loads(run('ffprobe','-v','error','-select_streams','v:0','-show_entries',
+                          'stream=width,height,r_frame_rate','-of','json',video))
+    stream=next(iter(report.get('streams',[])),{})
+    if (stream.get('width'),stream.get('height'),stream.get('r_frame_rate'))!=(1080,1920,'30/1'):
+        raise ValueError('Master resolution or rate mismatch')
+
+
 def process(title,options):
     title=unicodedata.normalize('NFC',title.strip())
     native=options.visual_backend=='lemo-native'
@@ -201,8 +210,7 @@ def process(title,options):
                     os.environ.pop('TOMHUNG_REVIEW_FRAME_DONOR',None)
                     if render(name,dest/'resolved-spec.json',dest/'aligned-timeline.json',dest/'master-audio.m4a',dest):
                         raise RuntimeError('Master render failed')
-                size=run('ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=width,height,r_frame_rate','-of','csv=p=0',video)
-                if size.strip()!=b'1080,1920,30/1':raise ValueError('Master resolution or rate mismatch')
+                verify_master_dimensions(video)
                 run('ffmpeg','-v','error','-xerror','-i',video,'-f','null','-',seconds=150)
                 if native and current.get('thumbnailDirector'):
                     render_thumbnail(dest,channel=channel_index(draft,slug),master=video)

@@ -1,10 +1,11 @@
+import json
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
 from paths import save, sha
-from topic import approval_preflight, release_preflight, technical_preflight, topic_id
+from topic import approval_preflight, release_preflight, technical_preflight, topic_id, verify_master_dimensions
 from delivery import PREVIEW, duration_policy, zip_review
 from semantic_qa import unexpected_steps
 
@@ -60,6 +61,16 @@ class ReleaseGateTest(unittest.TestCase):
         self.put('audio-qa-v2-report.json',{'mixQualityStatus':'FAIL','alignmentConfidenceStatus':'AUDIO_QA_INCOMPLETE'})
         with self.assertRaisesRegex(ValueError,'technical preflight'):
             technical_preflight(self.folder,self.slug)
+
+    def test_master_probe_ignores_extra_stream_side_data(self):
+        stream={'width':1080,'height':1920,'r_frame_rate':'30/1','side_data_list':[{}]}
+        with patch('topic.run',return_value=json.dumps({'streams':[stream]}).encode()) as probe:
+            verify_master_dimensions(self.video)
+            self.assertIn('json',probe.call_args.args)
+        for incorrect in ({**stream,'width':540},{**stream,'r_frame_rate':'24/1'}):
+            with patch('topic.run',return_value=json.dumps({'streams':[incorrect]}).encode()):
+                with self.assertRaisesRegex(ValueError,'Master resolution or rate mismatch'):
+                    verify_master_dimensions(self.video)
 
     def test_adjacent_object_jump_detected_unless_the_transition_is_declared(self):
         points=[(1060,82.43),(1061,85.01),(1062,456.42),(1063,454.03)]
