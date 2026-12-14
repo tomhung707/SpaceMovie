@@ -1,0 +1,23 @@
+{
+  "status": "PASS_WITH_DOCUMENTED_WARNINGS",
+  "scope": "Opt-in experiment, unchanged Production v3.1 code and tag",
+  "checks": [
+    { "name": "Prototype Python tests", "command": "python -X utf8 -m unittest discover -s experiments/phase20a -p test_*.py", "passed": 4, "failed": 0 },
+    { "name": "Production release, Native and Universal Thumbnail tests", "command": "python -X utf8 -m unittest discover -s <experiment> -p test_*.py", "suites": ["phase16", "phase17a", "phase19/universal"], "passed": 20, "failed": 0 },
+    { "name": "Compact log, production queue, music license and typography", "command": "node --test tests/phase13a-compact-log-and-qa-summary.test.ts tests/phase10-production.test.ts tests/tomhung-music-release.test.ts experiments/phase19/typography.test.mjs", "passed": 11, "failed": 0 },
+    { "name": "Typecheck", "command": "npm.cmd run typecheck", "status": "PASS" },
+    { "name": "Explorer build", "command": "npm.cmd run explorer:build", "status": "PASS", "warnings": ["Rollup removes Zod pure annotations at unsupported positions", "Explorer bundle chunk exceeds 500 kB"] },
+    { "name": "Film syntax", "command": "node --check experiments/phase20a/film.mjs", "status": "PASS" },
+    { "name": "A/B preview", "status": "HUMAN_REVIEW_PENDING", "fullFramesCheckedPerSide": 1188, "masterPreflight": "BLOCKED_FOR_HUMAN_REVIEW", "musicGate": "PASS", "semantic": "PASS_WITH_WARNINGS", "audioAlignment": "AUDIO_QA_INCOMPLETE" }
+  ],
+  "productionProtection": {
+    "main": "2e10ad31debacd60efbad1ac1179a74d3c07cee1",
+    "tagTarget": "d24dafae544847a34494684007d3e74629978c8c",
+    "sourcePreviewsChecked": 15,
+    "sourceMastersChecked": 15,
+    "sourceThumbnailsChecked": 15,
+    "approvalReceiptsChecked": 15,
+    "exportedFilesChecked": 45,
+    "status": "PASS"
+  }
+}

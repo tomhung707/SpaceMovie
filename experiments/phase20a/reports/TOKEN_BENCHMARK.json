@@ -1,0 +1,140 @@
+{
+  "status": "NOT_AVAILABLE",
+  "reason": "Coordinator has no per-arm usage. No independent model session in this controlled pair.",
+  "sameModelAndEffort": "NOT_AVAILABLE",
+  "coordinator": "NOT_AVAILABLE",
+  "worker": "NOT_AVAILABLE",
+  "quotaBefore": "NOT_AVAILABLE",
+  "quotaAfter": "NOT_AVAILABLE",
+  "reasoningIncludedInOutput": true,
+  "mediaReviewEstimatesAreNotTokens": true,
+  "perSide": {
+    "A": {
+      "cold": {
+        "status": "NO_MODEL_IN_SCOPED_SCRIPT",
+        "usage": {
+          "input_tokens": 0,
+          "cached_input_tokens": 0,
+          "output_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "uncached_input_tokens": 0
+        },
+        "modelCalls": 0,
+        "model": null,
+        "reasoningEffort": null,
+        "modelToolCalls": 0,
+        "quotaBefore": "NOT_AVAILABLE",
+        "quotaAfter": "NOT_AVAILABLE",
+        "wallSeconds": 66.399,
+        "stdoutBytes": 6080,
+        "fileReads": "NOT_AVAILABLE",
+        "toolCalls": "NOT_AVAILABLE",
+        "retries": 0,
+        "renderSeconds": 41.546
+      },
+      "warm": {
+        "status": "NO_MODEL_IN_SCOPED_SCRIPT",
+        "usage": {
+          "input_tokens": 0,
+          "cached_input_tokens": 0,
+          "output_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "uncached_input_tokens": 0
+        },
+        "modelCalls": 0,
+        "model": null,
+        "reasoningEffort": null,
+        "modelToolCalls": 0,
+        "quotaBefore": "NOT_AVAILABLE",
+        "quotaAfter": "NOT_AVAILABLE",
+        "wallSeconds": 4.015,
+        "stdoutBytes": 500,
+        "fileReads": "NOT_AVAILABLE",
+        "toolCalls": "NOT_AVAILABLE",
+        "retries": 0,
+        "renderSeconds": 0
+      }
+    },
+    "B": {
+      "cold": {
+        "status": "NO_MODEL_IN_SCOPED_SCRIPT",
+        "usage": {
+          "input_tokens": 0,
+          "cached_input_tokens": 0,
+          "output_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "uncached_input_tokens": 0
+        },
+        "modelCalls": 0,
+        "model": null,
+        "reasoningEffort": null,
+        "modelToolCalls": 0,
+        "quotaBefore": "NOT_AVAILABLE",
+        "quotaAfter": "NOT_AVAILABLE",
+        "wallSeconds": 63.683,
+        "stdoutBytes": 6078,
+        "fileReads": "NOT_AVAILABLE",
+        "toolCalls": "NOT_AVAILABLE",
+        "retries": 0,
+        "renderSeconds": 39.44
+      },
+      "warm": {
+        "status": "NO_MODEL_IN_SCOPED_SCRIPT",
+        "usage": {
+          "input_tokens": 0,
+          "cached_input_tokens": 0,
+          "output_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "uncached_input_tokens": 0
+        },
+        "modelCalls": 0,
+        "model": null,
+        "reasoningEffort": null,
+        "modelToolCalls": 0,
+        "quotaBefore": "NOT_AVAILABLE",
+        "quotaAfter": "NOT_AVAILABLE",
+        "wallSeconds": 0.025,
+        "stdoutBytes": 77,
+        "fileReads": "NOT_AVAILABLE",
+        "toolCalls": "NOT_AVAILABLE",
+        "retries": 0,
+        "renderSeconds": 0
+      }
+    }
+  },
+  "historicalOnly": {
+    "scope": "One topic, art authoring and native preview. Shared research/script/voice is not billed to either independent worker. No whole-production coordinator attribution.",
+    "modelEffort": {
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    "comparison": {
+      "input_tokens": {
+        "lemo": 346848,
+        "tomhung": 1160348,
+        "lemoMinusTomHung": -813500
+      },
+      "cached_input_tokens": {
+        "lemo": 322816,
+        "tomhung": 1083392,
+        "lemoMinusTomHung": -760576
+      },
+      "uncached_input_tokens": {
+        "lemo": 24032,
+        "tomhung": 76956,
+        "lemoMinusTomHung": -52924
+      },
+      "output_tokens": {
+        "lemo": 12167,
+        "tomhung": 12175,
+        "lemoMinusTomHung": -8
+      },
+      "reasoning_output_tokens": {
+        "lemo": 1331,
+        "tomhung": 2569,
+        "lemoMinusTomHung": -1238
+      }
+    },
+    "source": "Prior v2 vs Lemo token-comparison.json. Different experiment and topic."
+  }
+}
