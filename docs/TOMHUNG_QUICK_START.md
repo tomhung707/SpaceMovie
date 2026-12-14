@@ -30,7 +30,11 @@ Mở cùng workspace rồi nhập `$tomhung-production Tiếp tục các video �
 
 ## Duyệt và xuất Full HD
 
-Xem `preview.mp4` của tập cần xuất rồi nói rõ «Tôi duyệt preview này của [tên tập], hãy xuất master Full HD». Agent đối chiếu SHA-256 của preview, kiểm Music License Gate và chạy preflight trước khi xuất Native master 1080×1920, 30 fps. Mỗi tập và mỗi bản preview mới có phê duyệt riêng. `autoPublishAllowed: false`.
+Xem `preview.mp4`, thumbnail 9:16 và tiêu đề của tập cần xuất rồi nói «Tôi duyệt preview, thumbnail và tiêu đề này của [tên tập], hãy xuất master Full HD». Agent ghi SHA-256 của preview và thumbnail cùng tiêu đề đã duyệt, rồi chạy preflight và Music License Gate trước khi xuất Native master 1080×1920, 30 fps. Nếu đổi thumbnail, duyệt lại ảnh mới trước khi xuất.
+
+Sau khi master đạt QA, agent tự động bàn giao vào `D:\TomHung-Videos\Video\<Tên tiêu đề video>\`. Mỗi thư mục có đúng `video.mp4`, `thumbnail.png` và `title.txt`. MP4 sao chép nguyên byte. Tiêu đề trong `title.txt` là một dòng UTF-8 giữ nguyên dấu câu. Tên thư mục giữ dấu tiếng Việt và bỏ ký tự Windows cấm. Khi hai video khác nhau trùng tên thư mục, video sau dùng hậu tố `(2)`, `(3)`…
+
+Nếu bước sao chép bị gián đoạn, yêu cầu tiếp tục bàn giao master của tập đó. Agent chạy lại `master`, dùng master đã xác minh và kiểm SHA-256 của ba tệp ở đích. Bản gốc, biên nhận và QA lưu trong workspace. `autoPublishAllowed: false`.
 
 Giọng `voice-tomhung` dùng preset Xuân Vĩnh. Audio mặc định `cinematic-balanced`. Các cảnh báo như `AUDIO_QA_INCOMPLETE` có trong báo cáo QA. Lời đọc nguyên văn, SRT đầy đủ và SRT hiển thị được bàn giao riêng.
 

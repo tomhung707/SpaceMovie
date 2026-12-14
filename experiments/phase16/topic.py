@@ -13,6 +13,7 @@ import unicodedata
 from paths import CACHE,HERE,ROOT,OUT,checkout_text_fingerprints,read,save,sha,run,route_lock
 from originate import bounded,preview,prepare_voice
 from delivery import PREVIEW,batch_delivery,episode_delivery,duration_policy
+from master_delivery import export_master, library_root, single_title, thumbnail_approval, verify_master_music
 sys.path.insert(0,str(HERE.parent/'phase19'))
 from typography import TypographyFilm, render_thumbnail
 from universal.director import ASPECTS as THUMBNAIL_ASPECTS,SCHEMA as UNIVERSAL_ART,validate as validate_thumbnail_art
@@ -135,6 +136,58 @@ def verify_master_dimensions(video):
         raise ValueError('Master resolution or rate mismatch')
 
 
+def approved_upload(folder, release):
+    approval = read(folder/'approval.json')
+    current = thumbnail_approval(folder, release['previewSha256'])
+    if approval.get('thumbnailSha256') != current or not approval.get('title'):
+        raise ValueError('Approve the current 9:16 thumbnail and final title before exporting the master')
+    return single_title(approval['title']), current
+
+
+def reusable_master(folder, video, release, backend):
+    receipt = folder/'master-receipt.json'
+    if not receipt.is_file() or not video.is_file():
+        return None
+    record = read(receipt)
+    if (any(record.get(key) != value for key, value in release.items())
+            or record.get('visualBackend') != backend or record.get('resolution') != [1080,1920]
+            or record.get('fps') != 30 or record.get('bytes') != video.stat().st_size
+            or record.get('masterSha256') != sha(video)):
+        return None
+    if backend == 'lemo-native':
+        verify_master_music(folder, record['masterSha256'])
+    return record
+
+
+def render_verified_master(folder, slug, video, release, backend):
+    if backend == 'lemo-native':
+        film = approved_native_scene(folder)
+        # Keep the reviewed preview artifacts intact while preparing the master.
+        private = CACHE/'master'/slug
+        private.mkdir(parents=True, exist_ok=True)
+        scene = film.prepare(read(folder/'aligned-timeline.json'), private)
+        film.render(scene, folder/'master-audio.m4a', video, resolution=(1080,1920))
+        for name in ('music-qa.json','master-audio.m4a'):
+            shutil.copy2(folder/name, private/name)
+        run(sys.executable,HERE/'sound/direct.py','bind','--out',private,'--preview',video,seconds=95)
+        shutil.copy2(private/'music-license-gate.json',folder/'master-music-license-gate.json')
+    else:
+        from render import render
+        os.environ['TOMHUNG_RENDER_SCALE'] = '2'
+        os.environ.pop('TOMHUNG_REVIEW_FRAME_DONOR', None)
+        if render(video.stem,folder/'resolved-spec.json',folder/'aligned-timeline.json',folder/'master-audio.m4a',folder):
+            raise RuntimeError('Master render failed')
+    verify_master_dimensions(video)
+    run('ffmpeg','-v','error','-xerror','-i',video,'-f','null','-',seconds=150)
+    digest = sha(video)
+    if backend == 'lemo-native':
+        verify_master_music(folder, digest)
+    receipt = {**release,'masterSha256':digest,'bytes':video.stat().st_size,
+               'visualBackend':backend,'resolution':[1080,1920],'fps':30}
+    save(folder/'master-receipt.json',receipt)
+    return receipt
+
+
 def process(title,options):
     title=unicodedata.normalize('NFC',title.strip())
     native=options.visual_backend=='lemo-native'
@@ -189,38 +242,40 @@ def process(title,options):
             release=release_preflight(dest,slug)
             if options.sha256!=release['previewSha256']:
                 raise ValueError('Explicit approval must name the SHA-256 of the viewed preview')
-            save(dest/'approval.json',{**release,'approvedBy':options.by,'approvedAt':datetime.now(timezone.utc).isoformat()})
+            artwork = {}
+            if native and current.get('thumbnailDirector'):
+                digest = thumbnail_approval(dest, release['previewSha256'])
+                if options.thumbnail_sha256 != digest:
+                    raise ValueError('Explicit approval must name the SHA-256 of the viewed 9:16 thumbnail')
+                artwork = {'thumbnailSha256': digest, 'title': single_title(options.title or read(dest/'hook-plan.json')['title'])}
+            save(dest/'approval.json',{**release,**artwork,'approvedBy':options.by,'approvedAt':datetime.now(timezone.utc).isoformat()})
             return
         if options.stage in ('master-preflight','master'):
             release=approval_preflight(dest,slug)
-            film=approved_native_scene(dest) if native else None
+            upload = approved_upload(dest, release) if native and current.get('thumbnailDirector') else None
+            video = dest/(slug+'-1080x1920.mp4')
+            receipt = reusable_master(dest, video, release, options.visual_backend)
+            if options.stage=='master-preflight' and native and receipt is None:
+                approved_native_scene(dest)
             if options.stage=='master':
-                name=slug+'-1080x1920'
-                video=dest/(name+'.mp4')
-                if film:
-                    # prepare() writes review artifacts. Keep the approved preview's folder intact.
-                    private=CACHE/'master'/slug
-                    private.mkdir(parents=True,exist_ok=True)
-                    scene=film.prepare(read(dest/'aligned-timeline.json'),private)
-                    film.render(scene,dest/'master-audio.m4a',video,resolution=(1080,1920))
-                    for f in ('music-qa.json','master-audio.m4a'):
-                        shutil.copy2(dest/f,private/f)
-                    run(sys.executable,HERE/'sound/direct.py','bind','--out',private,'--preview',video,seconds=95)
-                    shutil.copy2(private/'music-license-gate.json',dest/'master-music-license-gate.json')
-                else:
-                    from render import render
-                    os.environ['TOMHUNG_RENDER_SCALE']='2'
-                    os.environ.pop('TOMHUNG_REVIEW_FRAME_DONOR',None)
-                    if render(name,dest/'resolved-spec.json',dest/'aligned-timeline.json',dest/'master-audio.m4a',dest):
-                        raise RuntimeError('Master render failed')
-                verify_master_dimensions(video)
-                run('ffmpeg','-v','error','-xerror','-i',video,'-f','null','-',seconds=150)
-                if native and current.get('thumbnailDirector'):
-                    render_thumbnail(dest,channel=channel_index(draft,slug),master=video)
-                    proof=read(dest/'preview-evidence.json')
-                    episode_delivery(dest,proof,delivery_status(dest,proof))
-                save(dest/'master-receipt.json',{**release,'masterSha256':sha(video),'bytes':video.stat().st_size,
-                     'visualBackend':options.visual_backend,'resolution':[1080,1920],'fps':30})
+                if receipt is None:
+                    receipt = render_verified_master(dest, slug, video, release, options.visual_backend)
+                if upload:
+                    final_title, thumbnail_sha = upload
+                    artwork = dest/'thumbnail'
+                    cover = artwork/'cover-frame.json'
+                    cover_record = read(cover)
+                    if cover_record.get('masterSha256') != receipt['masterSha256']:
+                        save(cover,{**cover_record,'masterSha256':receipt['masterSha256']})
+                    manifest = dest/'delivery-manifest.json'
+                    files = read(manifest).get('files',{}) if manifest.is_file() else {}
+                    if files.get('thumbnail/cover-frame.json',{}).get('sha256') != sha(cover):
+                        proof=read(dest/'preview-evidence.json')
+                        episode_delivery(dest,proof,delivery_status(dest,proof))
+                    package = export_master(library_root(),video,artwork/'thumbnail.png',final_title,
+                                            master_sha=receipt['masterSha256'],thumbnail_sha=thumbnail_sha)
+                    save(dest/'master-export.json',{**receipt,**package,'approvalSha256':sha(dest/'approval.json')})
+                    print(package['folder'],flush=True)
             print(release,flush=True)
             return
 
@@ -269,6 +324,8 @@ if __name__=='__main__':
     parser.add_argument('topics',nargs='+')
     parser.add_argument('--evidence',type=Path)
     parser.add_argument('--sha256')
+    parser.add_argument('--thumbnail-sha256', help='SHA-256 of the approved 9:16 thumbnail')
+    parser.add_argument('--title', help='Final approved title, defaulting to the primary title shown for review')
     parser.add_argument('--by')
     parser.add_argument('--visual-backend',choices=['lemo-native','tomhung-v2'],default='lemo-native')
     parser.add_argument('--typography-candidate',action='store_true',help=argparse.SUPPRESS)

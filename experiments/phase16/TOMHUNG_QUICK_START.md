@@ -17,7 +17,7 @@ Bản bàn giao mặc định nằm ở `out/deliveries/cosmic-tomhung-topic-<id
 
 ```powershell
 npm.cmd run tomhung -- semantic-review "Chủ đề A?" --evidence "semantic-review.json"
-npm.cmd run tomhung -- approve "Chủ đề A?" --sha256 "SHA-256-cua-preview-da-duyet" --by "Nguoi-duyet"
+npm.cmd run tomhung -- approve "Chủ đề A?" --sha256 "SHA-256-cua-preview-da-duyet" --thumbnail-sha256 "SHA-256-cua-thumbnail-da-duyet" --by "Nguoi-duyet"
 npm.cmd run tomhung -- master-preflight "Chủ đề A?"
 npm.cmd run tomhung -- master "Chủ đề A?"
 ```
