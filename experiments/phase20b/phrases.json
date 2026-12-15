@@ -1,0 +1,82 @@
+{
+  "hook": [
+    {
+      "spoken": "Nếu bạn nhảy trên một tiểu hành tinh thì sao? Tôi vừa",
+      "text": "Nếu bạn nhảy trên một tiểu hành tinh thì sao?"
+    },
+    {
+      "spoken": "bật chân rất nhẹ. Sao cái mốc hạ cánh cứ ở xa thế này?",
+      "text": "Tôi bật rất nhẹ. Sao mốc đáp cứ xa vậy?"
+    }
+  ],
+  "world": [
+    {
+      "spoken": "Đây là Bennu. Nó chỉ rộng khoảng",
+      "text": "Đây là Bennu. Rộng khoảng"
+    },
+    {
+      "spoken": "nửa cây số. Lực hút yếu đến mức nó không giữ được một bầu",
+      "text": "500 m. Lực hút yếu đến mức gần như"
+    },
+    {
+      "spoken": "khí quyển đáng kể.",
+      "text": "không có khí quyển."
+    }
+  ],
+  "return": [
+    {
+      "spoken": "Trên Trái Đất, bạn trở lại mặt đất rất nhanh.",
+      "text": "Trên Trái Đất, bạn trở lại mặt đất rất nhanh."
+    },
+    {
+      "spoken": "Với cùng một cú bật nhẹ trên Bennu,",
+      "text": "Với cùng một cú bật nhẹ trên Bennu,"
+    },
+    {
+      "spoken": "lực kéo xuống yếu hơn nhiều. Bạn có thể lơ lửng lâu hơn.",
+      "text": "lực kéo xuống yếu hơn nhiều. Bạn có thể lơ lửng lâu hơn."
+    }
+  ],
+  "branch": [
+    {
+      "spoken": "Nhưng nhảy mạnh hơn thì sao? Quỹ đạo",
+      "text": "Nhưng nhảy mạnh hơn thì sao? Quỹ đạo"
+    },
+    {
+      "spoken": "còn phụ thuộc hướng và nơi bật. Đủ nhanh theo đường",
+      "text": "phụ thuộc hướng và chỗ bật."
+    },
+    {
+      "spoken": "thoát, bạn có thể bay xa mà không rơi trở lại.",
+      "text": "Đủ nhanh, bạn có thể bay xa và không trở lại."
+    }
+  ],
+  "evidence": [
+    {
+      "spoken": "Tàu của NASA từng thấy hạt đá bật ra khỏi Bennu. Có hạt",
+      "text": "Tàu thăm dò từng thấy đá bật khỏi Bennu."
+    },
+    {
+      "spoken": "rơi về. Có hạt tạm bay vòng quanh. Một số",
+      "text": "Có hạt rơi về, có hạt tạm quay quanh."
+    },
+    {
+      "spoken": "còn thoát hẳn ra ngoài.",
+      "text": "Vài hạt thoát hẳn."
+    }
+  ],
+  "ending": [
+    {
+      "spoken": "Cuối cùng cũng chạm đất! Nếu",
+      "text": "Cuối cùng cũng chạm đất!"
+    },
+    {
+      "spoken": "còn được chọn, lần tới tôi sẽ đi từng bước.",
+      "text": "Lần tới tôi sẽ đi từng bước."
+    },
+    {
+      "spoken": "Cái mốc hạ cánh đợi tôi lâu quá rồi.",
+      "text": "Mốc hạ cánh đợi tôi lâu quá rồi."
+    }
+  ]
+}

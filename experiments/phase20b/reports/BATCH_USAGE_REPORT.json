@@ -1,0 +1,29 @@
+{
+  "scope": "Two arms of one benchmark. Do not extrapolate to a production quota.",
+  "episodeCount": 2,
+  "attemptCoverage": {
+    "bennu-A": 2,
+    "bennu-B": 2
+  },
+  "usage": {
+    "input_tokens": 124621,
+    "cached_input_tokens": 76800,
+    "uncached_input_tokens": 47821,
+    "output_tokens": 12232,
+    "reasoning_output_tokens": 2968
+  },
+  "measuredAttempts": 4,
+  "totalAttempts": 4,
+  "completedTurnsWithUsage": 4,
+  "wallSecondsSum": 269.02,
+  "workerUsage": {
+    "input_tokens": 124621,
+    "cached_input_tokens": 76800,
+    "uncached_input_tokens": 47821,
+    "output_tokens": 12232,
+    "reasoning_output_tokens": 2968
+  },
+  "coordinatorUsage": "NOT_AVAILABLE",
+  "quotaConsumed": "NOT_AVAILABLE",
+  "reasoningIncludedInOutput": true
+}

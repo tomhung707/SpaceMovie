@@ -1,0 +1,234 @@
+{
+  "status": "PASS",
+  "sides": {
+    "A": {
+      "identicalCheckpoint": {
+        "cacheHit": true,
+        "reason": "Current input and full evidence hashes match",
+        "result": null
+      },
+      "modifiedRuntime": {
+        "cacheHit": false,
+        "reason": "Fingerprint mismatch",
+        "result": null
+      },
+      "fingerprintedFileCount": 34,
+      "fallbackInvoked": true,
+      "approvalGate": "UNCHANGED",
+      "previewSha256": "c05e7f212fec3689fb745b73538671fca794ffd8d84e0c3805b683a71e9ad124",
+      "editPlans": [
+        {
+          "change": "thumbnail",
+          "targetShots": [],
+          "stages": [
+            "thumbnail",
+            "thumbnail-qa",
+            "review-package"
+          ],
+          "approvalGate": "UNCHANGED",
+          "masterPreflight": "UNCHANGED"
+        },
+        {
+          "change": "title",
+          "targetShots": [],
+          "stages": [
+            "title",
+            "metadata",
+            "review-package"
+          ],
+          "approvalGate": "UNCHANGED",
+          "masterPreflight": "UNCHANGED"
+        },
+        {
+          "change": "music",
+          "targetShots": [],
+          "stages": [
+            "music-mix",
+            "mux",
+            "audio-qa",
+            "music-license",
+            "review-package"
+          ],
+          "approvalGate": "UNCHANGED",
+          "masterPreflight": "UNCHANGED"
+        },
+        {
+          "change": "caption",
+          "targetShots": [],
+          "stages": [
+            "caption-layout",
+            "picture-affected-shots",
+            "mux",
+            "visual-qa",
+            "review-package"
+          ],
+          "approvalGate": "UNCHANGED",
+          "masterPreflight": "UNCHANGED"
+        },
+        {
+          "change": "voice-line",
+          "targetShots": [],
+          "stages": [
+            "tts-changed-utterance",
+            "alignment-changed-utterance",
+            "timeline-and-dependent-shots",
+            "mix",
+            "mux",
+            "decoded-qa",
+            "music-license",
+            "review-package"
+          ],
+          "approvalGate": "UNCHANGED",
+          "masterPreflight": "UNCHANGED"
+        },
+        {
+          "change": "shot-motion",
+          "targetShots": [],
+          "stages": [
+            "picture-affected-shots",
+            "motion-and-visual-qa",
+            "event-audio-if-changed",
+            "mux",
+            "music-license",
+            "review-package"
+          ],
+          "approvalGate": "UNCHANGED",
+          "masterPreflight": "UNCHANGED"
+        }
+      ],
+      "testedWarmRuns": [
+        {
+          "wallSeconds": 0.135,
+          "logBytes": 231,
+          "privateReviewCacheHit": true,
+          "previewSha256": "c05e7f212fec3689fb745b73538671fca794ffd8d84e0c3805b683a71e9ad124",
+          "pictureReused": true,
+          "nativeRenderSeconds": 0
+        }
+      ]
+    },
+    "B": {
+      "identicalCheckpoint": {
+        "cacheHit": true,
+        "reason": "Current input and full evidence hashes match",
+        "result": null
+      },
+      "modifiedRuntime": {
+        "cacheHit": false,
+        "reason": "Fingerprint mismatch",
+        "result": null
+      },
+      "fingerprintedFileCount": 34,
+      "fallbackInvoked": true,
+      "approvalGate": "UNCHANGED",
+      "previewSha256": "4a9360b07ef9889f8d0b41d97625ab0dcfbdfba90856818d6661a1ec6f5b723e",
+      "editPlans": [
+        {
+          "change": "thumbnail",
+          "targetShots": [],
+          "stages": [
+            "thumbnail",
+            "thumbnail-qa",
+            "review-package"
+          ],
+          "approvalGate": "UNCHANGED",
+          "masterPreflight": "UNCHANGED"
+        },
+        {
+          "change": "title",
+          "targetShots": [],
+          "stages": [
+            "title",
+            "metadata",
+            "review-package"
+          ],
+          "approvalGate": "UNCHANGED",
+          "masterPreflight": "UNCHANGED"
+        },
+        {
+          "change": "music",
+          "targetShots": [],
+          "stages": [
+            "music-mix",
+            "mux",
+            "audio-qa",
+            "music-license",
+            "review-package"
+          ],
+          "approvalGate": "UNCHANGED",
+          "masterPreflight": "UNCHANGED"
+        },
+        {
+          "change": "caption",
+          "targetShots": [],
+          "stages": [
+            "caption-layout",
+            "picture-affected-shots",
+            "mux",
+            "visual-qa",
+            "review-package"
+          ],
+          "approvalGate": "UNCHANGED",
+          "masterPreflight": "UNCHANGED"
+        },
+        {
+          "change": "voice-line",
+          "targetShots": [],
+          "stages": [
+            "tts-changed-utterance",
+            "alignment-changed-utterance",
+            "timeline-and-dependent-shots",
+            "mix",
+            "mux",
+            "decoded-qa",
+            "music-license",
+            "review-package"
+          ],
+          "approvalGate": "UNCHANGED",
+          "masterPreflight": "UNCHANGED"
+        },
+        {
+          "change": "shot-motion",
+          "targetShots": [],
+          "stages": [
+            "picture-affected-shots",
+            "motion-and-visual-qa",
+            "event-audio-if-changed",
+            "mux",
+            "music-license",
+            "review-package"
+          ],
+          "approvalGate": "UNCHANGED",
+          "masterPreflight": "UNCHANGED"
+        }
+      ],
+      "testedWarmRuns": [
+        {
+          "wallSeconds": 0.112,
+          "logBytes": 231,
+          "privateReviewCacheHit": true,
+          "previewSha256": "4a9360b07ef9889f8d0b41d97625ab0dcfbdfba90856818d6661a1ec6f5b723e",
+          "pictureReused": true,
+          "nativeRenderSeconds": 0
+        },
+        {
+          "wallSeconds": 7.302,
+          "logBytes": 696,
+          "privateReviewCacheHit": false,
+          "previewSha256": "4a9360b07ef9889f8d0b41d97625ab0dcfbdfba90856818d6661a1ec6f5b723e",
+          "pictureReused": true,
+          "nativeRenderSeconds": 0
+        }
+      ]
+    }
+  },
+  "invalidationsCoveredByUnitTests": [
+    "missing thumbnail",
+    "malformed checkpoint JSON",
+    "changed film",
+    "changed font",
+    "stale QA",
+    "changed QA runtime"
+  ],
+  "scope": "Private review only. Recovery invoked through explicit callback. No approval/master reuse."
+}

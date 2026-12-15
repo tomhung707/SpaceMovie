@@ -1,0 +1,40 @@
+{
+  "A": {
+    "previewSha256": "c05e7f212fec3689fb745b73538671fca794ffd8d84e0c3805b683a71e9ad124",
+    "qaStatus": "AUDIO_QA_INCOMPLETE",
+    "visualWarnings": {},
+    "captionStatus": "PASS",
+    "maxDisplayCps": 21.92,
+    "audio": {
+      "integratedLufs": -13.98,
+      "truePeakDbtp": -1.96
+    },
+    "alignment": "AUDIO_QA_INCOMPLETE",
+    "musicLicense": "PASS",
+    "semantic": "PASS",
+    "thumbnail": "PASS",
+    "frameCount": 1219,
+    "targetedCorrectionProposed": true,
+    "targetedCorrectionApplied": true,
+    "reviewStatus": "HUMAN_REVIEW_PENDING"
+  },
+  "B": {
+    "previewSha256": "4a9360b07ef9889f8d0b41d97625ab0dcfbdfba90856818d6661a1ec6f5b723e",
+    "qaStatus": "AUDIO_QA_INCOMPLETE",
+    "visualWarnings": {},
+    "captionStatus": "PASS",
+    "maxDisplayCps": 21.92,
+    "audio": {
+      "integratedLufs": -13.97,
+      "truePeakDbtp": -1.94
+    },
+    "alignment": "AUDIO_QA_INCOMPLETE",
+    "musicLicense": "PASS",
+    "semantic": "PASS_WITH_WARNINGS",
+    "thumbnail": "PASS",
+    "frameCount": 1219,
+    "targetedCorrectionProposed": true,
+    "targetedCorrectionApplied": true,
+    "reviewStatus": "HUMAN_REVIEW_PENDING"
+  }
+}
