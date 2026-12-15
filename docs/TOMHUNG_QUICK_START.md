@@ -26,6 +26,8 @@ $tomhung-production Sản xuất lần lượt 3 Shorts:
 
 Mỗi tập có ticket, checkpoint và thư mục bàn giao riêng trong `out/deliveries/`. Agent giữ kết quả của các tập đã hoàn thành và ghi lỗi theo tập.
 
+Khi người dùng chọn thử nghiệm Phase 22, agent dùng router opt-in cho các nhóm tác vụ phù hợp, kiểm tra JSON trả về rồi tích hợp kết quả vào ticket v3.2. [Quy trình và lệnh Phase 22](MODEL_ROUTING_POLICY.md)
+
 ## Tiếp tục sau quota hoặc gián đoạn
 
 Mở cùng workspace rồi nhập `$tomhung-production Tiếp tục các video đang làm`, thêm tên chủ đề nếu có nhiều batch. Agent đọc ticket và dùng lại preview, file giọng, căn lời và segment đã kiểm chứng. Giữ nguyên đường dẫn cache, backend và profile của ticket.
