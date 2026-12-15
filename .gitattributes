@@ -1,3 +1,6 @@
 # Native typography checkpoints identify these stage files by their exact bytes.
 /experiments/phase19/stage.mjs text eol=lf
 /experiments/phase19/semantic.mjs text eol=lf
+/scripts/production/typography-v2.mjs text eol=lf
+/scripts/production/typography-style.mjs text eol=lf
+/scripts/production/thumbnail-v2.mjs text eol=lf
