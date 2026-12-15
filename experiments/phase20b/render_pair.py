@@ -17,13 +17,18 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('stage',choices=('voice','preview','semantic-review','resume-review'))
     p.add_argument('--resources',type=Path,required=True)
-    p.add_argument('--side',choices=('A','B'),default='A')
+    p.add_argument('--side',choices=('A','B','C'),default='A')
+    p.add_argument('--work-root',type=Path,default=ROOT/'.cache/phase20b-production')
+    p.add_argument('--common',type=Path)
+    p.add_argument('--editorial',type=Path,help='Use a frozen common editorial brief for a new paired study')
     p.add_argument('--film',type=Path)
     p.add_argument('--phrases',type=Path)
     p.add_argument('--evidence',type=Path)
     args=p.parse_args()
-    root=ROOT/'.cache/phase20b-production'
-    common=root/'common'
+    root=args.work_root.resolve()
+    common=args.common.resolve() if args.common else root/'common'
+    if args.stage=='voice' and args.common:
+        p.error('Use a fresh local common directory for voice synthesis')
     case=root/args.side
     cache=common if args.stage=='voice' else case/'topic-cache'
     os.environ.update(TOMHUNG_RESOURCE_ROOT=str(args.resources.resolve()),TOMHUNG_TOPIC_CACHE=str(cache),
@@ -35,16 +40,19 @@ def main():
     from cache_review import production_inputs, stamp, use_or_recover
     import originate
 
-    slug=topic_id(TOPIC)+'-lemo'
+    editorial_input=read(args.editorial) if args.editorial else EDITORIAL
+    topic=editorial_input['topic'] if args.editorial else TOPIC
+
+    slug=topic_id(topic)+'-lemo'
     draft=cache/'topics'/slug
     folder_path=case/'deliveries'/('cosmic-tomhung-'+slug)
     snapshot=case/'review-fingerprint.json'
     def private_fingerprint():
         return TypographyFilm(draft/'film.mjs',cache/'native').identity()
     if args.stage=='semantic-review':
-        process(TOPIC,SimpleNamespace(stage=args.stage,visual_backend='lemo-native',evidence=args.evidence))
+        process(topic,SimpleNamespace(stage=args.stage,visual_backend='lemo-native',evidence=args.evidence))
         try:
-            process(TOPIC,SimpleNamespace(stage='master-preflight',visual_backend='lemo-native'))
+            process(topic,SimpleNamespace(stage='master-preflight',visual_backend='lemo-native'))
         except ValueError as error:
             if str(error)!='HUMAN_REVIEW_PENDING':
                 raise
@@ -63,10 +71,14 @@ def main():
     decision=None
     with log.open('w',encoding='utf8',buffering=1) as sink,contextlib.redirect_stdout(sink),contextlib.redirect_stderr(sink):
         try:
-            process(TOPIC,SimpleNamespace(stage='init',visual_backend='lemo-native'))
+            process(topic,SimpleNamespace(stage='init',visual_backend='lemo-native'))
             if args.stage=='voice':
-                save(draft/'editorial.json',EDITORIAL)
-                process(TOPIC,SimpleNamespace(stage='voice',visual_backend='lemo-native'))
+                save(draft/'editorial.json',editorial_input)
+                process(topic,SimpleNamespace(stage='voice',visual_backend='lemo-native'))
+                if args.editorial:
+                    donor=ROOT/'out'/('cosmic-tomhung-'+slug)
+                    save(common/(slug+'-audio-receipt.json'),{'timelineSha256':sha(donor/'timeline.json'),
+                         'audioSha256':sha(donor/'master-audio.m4a')})
             elif args.stage=='preview':
                 editorial=read(common/'topics'/slug/'editorial.json')
                 if args.phrases:
@@ -87,14 +99,14 @@ def main():
                         raise ValueError('The common voice, timing or research input changed')
                 originate.prepare_voice=use_donor
                 if args.stage=='preview':
-                    folder=process(TOPIC,SimpleNamespace(stage='preview',visual_backend='lemo-native'))
+                    folder=process(topic,SimpleNamespace(stage='preview',visual_backend='lemo-native'))
                 else:
                     try:
                         old=read(snapshot)
                     except (ValueError,OSError):
                         old=None
                     decision=use_or_recover(folder_path,old,production_inputs(draft),private_fingerprint(),
-                              lambda:process(TOPIC,SimpleNamespace(stage='resume',visual_backend='lemo-native')))
+                              lambda:process(topic,SimpleNamespace(stage='resume',visual_backend='lemo-native')))
                     folder=folder_path
                     print({'privateReviewCacheHit':decision['cacheHit'],'reason':decision['reason']},flush=True)
         except Exception as error:

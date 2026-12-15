@@ -1,0 +1,250 @@
+{
+  "topic": "Lên Sao Hỏa, chiếc cân sẽ chỉ bao nhiêu?",
+  "hook": [
+    "LÊN SAO HỎA",
+    "CÂN CÒN BAO NHIÊU?"
+  ],
+  "terms": [
+    "sao hỏa",
+    "cân"
+  ],
+  "mood": "scientific discovery",
+  "audience": "Người Việt xem Shorts khoa học trên điện thoại",
+  "verifiedAt": "2026-12-15",
+  "legacyHero": "earth",
+  "takeaway": "Một người có khối lượng 60 kg lên Sao Hỏa vẫn có khối lượng 60 kg. Cân lực giữ hiệu chuẩn Trái Đất sẽ chỉ tương đương khoảng 23 kg.",
+  "misconception": "Số chỉ giảm nghĩa là cơ thể mất khối lượng.",
+  "altTitles": [
+    "Cùng 60 ký, cân trên Sao Hỏa chỉ bao nhiêu?",
+    "Chiếc cân mang từ Trái Đất sẽ chỉ gì trên Sao Hỏa?"
+  ],
+  "durationExceptionReason": "Giữ nhịp phản ứng cuối ngay sau khi giải thích xong phép đo.",
+  "sources": [
+    {
+      "id": "mars",
+      "publisher": "NASA JPL",
+      "title": "InSight Mars at a Glance",
+      "url": "https://www.jpl.nasa.gov/news/press_kits/insight/launch/facts/mars-at-a-glance/",
+      "httpStatus": 200,
+      "facts": [
+        "Gia tốc hấp dẫn bề mặt Sao Hỏa khoảng 38% Trái Đất."
+      ]
+    },
+    {
+      "id": "weight",
+      "publisher": "NASA GSFC",
+      "title": "Universal Gravitation",
+      "url": "https://imagine.gsfc.nasa.gov/observatories/learning/swift/classroom/law_grav_guide.html",
+      "httpStatus": 200,
+      "facts": [
+        "Trọng lượng là lực hấp dẫn tác dụng lên vật có khối lượng."
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "episode-native",
+      "structure": "first-person-experience",
+      "angle": "TomHưng cân ngay trong trạm",
+      "demonstration": "Cân lực và cân đối trọng trong hai mức trọng lực.",
+      "discovery": "Một người có khối lượng 60 kg lên Sao Hỏa vẫn có khối lượng 60 kg. Cân lực giữ hiệu chuẩn Trái Đất sẽ chỉ tương đương khoảng 23 kg.",
+      "emotion": "bất ngờ",
+      "ending": "Giấu cân khi bạn chuẩn bị hỏi mượn.",
+      "rationale": "Minh họa 60 kg khối lượng và khoảng 23 kg số chỉ khi giữ hiệu chuẩn.",
+      "scores": {
+        "curiosity": 5,
+        "clarity": 5,
+        "accuracy": 5,
+        "visual": 5,
+        "difference": 5,
+        "reuse": 5
+      }
+    },
+    {
+      "id": "diagram",
+      "structure": "visual-comparison",
+      "angle": "Mũi tên lực ép",
+      "demonstration": "Cân lực và cân đối trọng trong hai mức trọng lực.",
+      "discovery": "Một người có khối lượng 60 kg lên Sao Hỏa vẫn có khối lượng 60 kg. Cân lực giữ hiệu chuẩn Trái Đất sẽ chỉ tương đương khoảng 23 kg.",
+      "emotion": "bất ngờ",
+      "ending": "Giấu cân khi bạn chuẩn bị hỏi mượn.",
+      "rationale": "Minh họa 60 kg khối lượng và khoảng 23 kg số chỉ khi giữ hiệu chuẩn.",
+      "scores": {
+        "curiosity": 3,
+        "clarity": 3,
+        "accuracy": 3,
+        "visual": 3,
+        "difference": 3,
+        "reuse": 3
+      }
+    },
+    {
+      "id": "narrate",
+      "structure": "mystery-discovery",
+      "angle": "Thử với đối trọng",
+      "demonstration": "Cân lực và cân đối trọng trong hai mức trọng lực.",
+      "discovery": "Một người có khối lượng 60 kg lên Sao Hỏa vẫn có khối lượng 60 kg. Cân lực giữ hiệu chuẩn Trái Đất sẽ chỉ tương đương khoảng 23 kg.",
+      "emotion": "bất ngờ",
+      "ending": "Giấu cân khi bạn chuẩn bị hỏi mượn.",
+      "rationale": "Minh họa 60 kg khối lượng và khoảng 23 kg số chỉ khi giữ hiệu chuẩn.",
+      "scores": {
+        "curiosity": 2,
+        "clarity": 2,
+        "accuracy": 2,
+        "visual": 2,
+        "difference": 2,
+        "reuse": 2
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "hook",
+      "speech": "Lên Sao Hỏa, chiếc cân sẽ chỉ bao nhiêu? Bạn nặng sáu mươi ký. Vừa bước lên cân ở Sao Hỏa, màn hình nhảy xuống còn khoảng hai mươi ba!",
+      "claim": "Số chỉ thay đổi khi cùng một cân lực giữ hiệu chuẩn Trái Đất.",
+      "question": "Chiếc cân chỉ bao nhiêu?",
+      "sources": [
+        "mars",
+        "weight"
+      ],
+      "objective": "Bước lên cân, mở bằng một câu hỏi lớn.",
+      "nativeActing": true,
+      "limits": "Cân lực lý tưởng, đứng yên, giữ hiệu chuẩn Trái Đất, bỏ qua ảnh hưởng nhỏ tại từng địa điểm. Tình huống trong trạm giả tưởng."
+    },
+    {
+      "id": "earth",
+      "speech": "Trên Trái Đất, cân cảm nhận lực bàn chân ép xuống. Nó đổi lực đó ra số ký theo mức trọng lực ở nhà.",
+      "claim": "Cân lực đo lực ép ở trạng thái đứng yên rồi quy đổi theo gia tốc địa phương dùng để hiệu chuẩn.",
+      "question": "Cân thực sự đo gì?",
+      "sources": [
+        "mars",
+        "weight"
+      ],
+      "objective": "Nhìn cận bàn cân lún và mũi tên chỉ lực ép.",
+      "nativeActing": true,
+      "limits": "Cân lực lý tưởng, đứng yên, giữ hiệu chuẩn Trái Đất, bỏ qua ảnh hưởng nhỏ tại từng địa điểm. Tình huống trong trạm giả tưởng."
+    },
+    {
+      "id": "mars",
+      "speech": "Trọng lực ở mặt Sao Hỏa chỉ khoảng ba mươi tám phần trăm của Trái Đất. Cùng một người đứng yên, lực ép lên cân cũng giảm theo.",
+      "claim": "Tỉ số gia tốc bề mặt khoảng 0,38. Lực ép đứng yên giảm theo cùng tỉ số.",
+      "question": "Lực ép giảm ra sao?",
+      "sources": [
+        "mars",
+        "weight"
+      ],
+      "objective": "Thay môi trường hoặc thay thang đo có chủ đích.",
+      "nativeActing": false,
+      "limits": "Cân lực lý tưởng, đứng yên, giữ hiệu chuẩn Trái Đất, bỏ qua ảnh hưởng nhỏ tại từng địa điểm. Tình huống trong trạm giả tưởng."
+    },
+    {
+      "id": "ref",
+      "speech": "Cơ thể bạn vẫn có khối lượng sáu mươi ký. Thử cân đối trọng với quả cân chuẩn. Hai bên cùng bị kéo yếu đi, nên cân vẫn thăng bằng.",
+      "claim": "Hai vật cùng khối lượng ở cùng nơi cân bằng trên cân đòn lý tưởng.",
+      "question": "Làm sao vẫn đo được 60 kg?",
+      "sources": [
+        "mars",
+        "weight"
+      ],
+      "objective": "Hai bên cân đối trọng cân bằng. Cùng giảm độ dài hai mũi tên.",
+      "nativeActing": true,
+      "limits": "Cân lực lý tưởng, đứng yên, giữ hiệu chuẩn Trái Đất, bỏ qua ảnh hưởng nhỏ tại từng địa điểm. Tình huống trong trạm giả tưởng."
+    },
+    {
+      "id": "payoff",
+      "speech": "Nếu chiếc cân điện tử được chỉnh riêng cho Sao Hỏa, nó sẽ báo lại sáu mươi ký. Con số hai mươi ba đến từ hiệu chuẩn mang theo từ Trái Đất.",
+      "claim": "Quy đổi theo gia tốc Sao Hỏa khôi phục số đo khối lượng, với một cân lực phù hợp.",
+      "question": "Khi nào số chỉ trở lại 60?",
+      "sources": [
+        "mars",
+        "weight"
+      ],
+      "objective": "Bấm hiệu chuẩn mới và số hiển thị đổi lại.",
+      "nativeActing": true,
+      "limits": "Cân lực lý tưởng, đứng yên, giữ hiệu chuẩn Trái Đất, bỏ qua ảnh hưởng nhỏ tại từng địa điểm. Tình huống trong trạm giả tưởng."
+    },
+    {
+      "id": "ending",
+      "speech": "Tôi vừa định khoe là mình giảm cân thần tốc. Thôi, cất chiếc cân Trái Đất đi trước khi bạn tôi xin mượn!",
+      "claim": "Câu đùa nhắc lại sự khác nhau giữa số chỉ lệch và khối lượng.",
+      "question": "Có thật là vừa giảm khối lượng không?",
+      "sources": [
+        "mars",
+        "weight"
+      ],
+      "objective": "Nét mặt và hành động cất cân chốt trò đùa.",
+      "nativeActing": true,
+      "limits": "Cân lực lý tưởng, đứng yên, giữ hiệu chuẩn Trái Đất, bỏ qua ảnh hưởng nhỏ tại từng địa điểm. Tình huống trong trạm giả tưởng."
+    }
+  ],
+  "thumbnailArt": {
+    "schema": "universal-thumbnail-v1",
+    "lines": [
+      "LÊN SAO HỎA",
+      "CÂN CÒN BAO NHIÊU?"
+    ],
+    "marks": [
+      [
+        {
+          "text": "SAO HỎA",
+          "color": "yellow"
+        }
+      ],
+      []
+    ],
+    "composition": "low-angle",
+    "background": "terrain",
+    "palette": {
+      "top": "#15223F",
+      "bottom": "#384D76",
+      "accent": "#84ECE5"
+    },
+    "sourceIds": [
+      "mars",
+      "weight"
+    ],
+    "subject": "TomHưng giật mình nhìn con số trên cân",
+    "phenomenon": "Lực ép yếu trên Sao Hỏa",
+    "curiosity": "Khối lượng có thật sự giảm không?",
+    "visualContrast": "Số 23 và mặt đỏ Sao Hỏa",
+    "characterIntent": "Ngạc nhiên khi nhìn chiếc cân",
+    "camera": "Cận thấp nhìn lên mặt TomHưng",
+    "foreground": "Mặt sàn trạm",
+    "backgroundIntent": "Đỏ hồng Sao Hỏa",
+    "scaleRelationship": "Cân quen thuộc so với TomHưng",
+    "metaphor": "Một cái cân hai kết quả",
+    "science": "Giữ khối lượng, đổi lực ép",
+    "layers": [
+      {
+        "role": "background",
+        "asset": "orbit",
+        "x": 0.52,
+        "y": 0.48,
+        "scale": 1.55,
+        "color": "#8178B0"
+      },
+      {
+        "role": "subject",
+        "asset": "rock",
+        "x": 0.57,
+        "y": 0.59,
+        "scale": 1.34
+      },
+      {
+        "role": "character",
+        "pose": "floating",
+        "x": 0.4,
+        "y": 0.52,
+        "scale": 1.12
+      },
+      {
+        "role": "foreground",
+        "asset": "surface",
+        "x": 0.53,
+        "y": 0.88,
+        "scale": 1.48,
+        "color": "#8A75A0"
+      }
+    ]
+  }
+}

@@ -1,0 +1,1536 @@
+{
+  "orders": [
+    "ABC",
+    "BCA",
+    "CAB"
+  ],
+  "notes": "Fresh CLI threads, one shared cwd, sequential; provider cache uncontrolled.",
+  "requestedModel": "gpt-6.2-sol",
+  "requestedReasoningEffort": "medium",
+  "reasoningIncludedInOutput": true,
+  "stableCoreSha256": "c89a5b2b3fa730a31a05756a170fc01e2f9a21418e6a7073dca57776d2d0e37a",
+  "coreUtf8Bytes": 1726,
+  "runs": [
+    {
+      "status": "MEASURED",
+      "usage": {
+        "input_tokens": 28253,
+        "cached_input_tokens": 13952,
+        "output_tokens": 395,
+        "reasoning_output_tokens": 0,
+        "uncached_input_tokens": 14301
+      },
+      "model": "NOT_AVAILABLE",
+      "reasoningEffort": "NOT_AVAILABLE",
+      "modelCalls": "NOT_AVAILABLE",
+      "completedTurnsWithUsage": 1,
+      "modelCallsBasis": "CLI emits turn completion. Internal model calls and failed attempts may be absent.",
+      "toolCalls": 0,
+      "failedToolCalls": "NOT_AVAILABLE",
+      "retryCount": "NOT_AVAILABLE",
+      "contextCompactions": "NOT_AVAILABLE",
+      "unparsedLines": 0,
+      "quotaBefore": "NOT_AVAILABLE",
+      "quotaAfter": "NOT_AVAILABLE",
+      "reasoningIncludedInOutput": true,
+      "attempt": "r1-author-A",
+      "wallSeconds": 15.405,
+      "cliExitCode": 0,
+      "modelRequested": "gpt-6.2-sol",
+      "reasoningEffortRequested": "medium",
+      "authMode": "ChatGPT",
+      "imageInputs": 0,
+      "promptUtf8Bytes": 18213,
+      "promptSha256": "606f26922f476f2d2799e574c56b41a3081f59268a8b59abfeed1ac1432519f3",
+      "rawEventBytes": 1895,
+      "explicitRetries": 0,
+      "events": {
+        "thread.started": 1,
+        "turn.started": 1,
+        "item.completed": 1,
+        "turn.completed": 1
+      },
+      "toolCallsByType": {},
+      "fileReads": "NOT_AVAILABLE",
+      "coordinatorUsage": "NOT_AVAILABLE",
+      "attribution": "Worker attempt only",
+      "officialFields": [
+        "input_tokens",
+        "cached_input_tokens",
+        "output_tokens",
+        "reasoning_output_tokens"
+      ],
+      "derivedFields": [
+        "uncached_input_tokens"
+      ],
+      "imageTokens": "NOT_AVAILABLE",
+      "stage": "author",
+      "side": "A",
+      "round": 1,
+      "position": 1,
+      "reportedModel": "NOT_AVAILABLE",
+      "retry": 0,
+      "qualityResult": "STRUCTURE_PASS",
+      "fixedCwd": true
+    },
+    {
+      "status": "MEASURED",
+      "usage": {
+        "input_tokens": 27500,
+        "cached_input_tokens": 13952,
+        "output_tokens": 405,
+        "reasoning_output_tokens": 0,
+        "uncached_input_tokens": 13548
+      },
+      "model": "NOT_AVAILABLE",
+      "reasoningEffort": "NOT_AVAILABLE",
+      "modelCalls": "NOT_AVAILABLE",
+      "completedTurnsWithUsage": 1,
+      "modelCallsBasis": "CLI emits turn completion. Internal model calls and failed attempts may be absent.",
+      "toolCalls": 0,
+      "failedToolCalls": "NOT_AVAILABLE",
+      "retryCount": "NOT_AVAILABLE",
+      "contextCompactions": "NOT_AVAILABLE",
+      "unparsedLines": 0,
+      "quotaBefore": "NOT_AVAILABLE",
+      "quotaAfter": "NOT_AVAILABLE",
+      "reasoningIncludedInOutput": true,
+      "attempt": "r1-author-B",
+      "wallSeconds": 14.485,
+      "cliExitCode": 0,
+      "modelRequested": "gpt-6.2-sol",
+      "reasoningEffortRequested": "medium",
+      "authMode": "ChatGPT",
+      "imageInputs": 0,
+      "promptUtf8Bytes": 4846,
+      "promptSha256": "1e0a776ea1cc5632d7a96e8d52ba2fa89610e3cbc54646ee715937cb8c0b78d6",
+      "rawEventBytes": 1967,
+      "explicitRetries": 0,
+      "events": {
+        "thread.started": 1,
+        "turn.started": 1,
+        "item.completed": 1,
+        "turn.completed": 1
+      },
+      "toolCallsByType": {},
+      "fileReads": "NOT_AVAILABLE",
+      "coordinatorUsage": "NOT_AVAILABLE",
+      "attribution": "Worker attempt only",
+      "officialFields": [
+        "input_tokens",
+        "cached_input_tokens",
+        "output_tokens",
+        "reasoning_output_tokens"
+      ],
+      "derivedFields": [
+        "uncached_input_tokens"
+      ],
+      "imageTokens": "NOT_AVAILABLE",
+      "stage": "author",
+      "side": "B",
+      "round": 1,
+      "position": 2,
+      "reportedModel": "NOT_AVAILABLE",
+      "retry": 0,
+      "qualityResult": "STRUCTURE_PASS",
+      "fixedCwd": true
+    },
+    {
+      "status": "MEASURED",
+      "usage": {
+        "input_tokens": 27588,
+        "cached_input_tokens": 13952,
+        "output_tokens": 433,
+        "reasoning_output_tokens": 0,
+        "uncached_input_tokens": 13636
+      },
+      "model": "NOT_AVAILABLE",
+      "reasoningEffort": "NOT_AVAILABLE",
+      "modelCalls": "NOT_AVAILABLE",
+      "completedTurnsWithUsage": 1,
+      "modelCallsBasis": "CLI emits turn completion. Internal model calls and failed attempts may be absent.",
+      "toolCalls": 0,
+      "failedToolCalls": "NOT_AVAILABLE",
+      "retryCount": "NOT_AVAILABLE",
+      "contextCompactions": "NOT_AVAILABLE",
+      "unparsedLines": 0,
+      "quotaBefore": "NOT_AVAILABLE",
+      "quotaAfter": "NOT_AVAILABLE",
+      "reasoningIncludedInOutput": true,
+      "attempt": "r1-author-C",
+      "wallSeconds": 16.164,
+      "cliExitCode": 0,
+      "modelRequested": "gpt-6.2-sol",
+      "reasoningEffortRequested": "medium",
+      "authMode": "ChatGPT",
+      "imageInputs": 0,
+      "promptUtf8Bytes": 5462,
+      "promptSha256": "41fc48714a754b35f15fd9c67405fd8b7e99421bf6e712af267f89fe6b41cb82",
+      "rawEventBytes": 2030,
+      "explicitRetries": 0,
+      "events": {
+        "thread.started": 1,
+        "turn.started": 1,
+        "item.completed": 1,
+        "turn.completed": 1
+      },
+      "toolCallsByType": {},
+      "fileReads": "NOT_AVAILABLE",
+      "coordinatorUsage": "NOT_AVAILABLE",
+      "attribution": "Worker attempt only",
+      "officialFields": [
+        "input_tokens",
+        "cached_input_tokens",
+        "output_tokens",
+        "reasoning_output_tokens"
+      ],
+      "derivedFields": [
+        "uncached_input_tokens"
+      ],
+      "imageTokens": "NOT_AVAILABLE",
+      "stage": "author",
+      "side": "C",
+      "round": 1,
+      "position": 3,
+      "reportedModel": "NOT_AVAILABLE",
+      "retry": 0,
+      "qualityResult": "STRUCTURE_PASS",
+      "fixedCwd": true
+    },
+    {
+      "status": "MEASURED",
+      "usage": {
+        "input_tokens": 33788,
+        "cached_input_tokens": 13952,
+        "output_tokens": 217,
+        "reasoning_output_tokens": 0,
+        "uncached_input_tokens": 19836
+      },
+      "model": "NOT_AVAILABLE",
+      "reasoningEffort": "NOT_AVAILABLE",
+      "modelCalls": "NOT_AVAILABLE",
+      "completedTurnsWithUsage": 1,
+      "modelCallsBasis": "CLI emits turn completion. Internal model calls and failed attempts may be absent.",
+      "toolCalls": 0,
+      "failedToolCalls": "NOT_AVAILABLE",
+      "retryCount": "NOT_AVAILABLE",
+      "contextCompactions": "NOT_AVAILABLE",
+      "unparsedLines": 0,
+      "quotaBefore": "NOT_AVAILABLE",
+      "quotaAfter": "NOT_AVAILABLE",
+      "reasoningIncludedInOutput": true,
+      "attempt": "r1-review-A",
+      "wallSeconds": 11.294,
+      "cliExitCode": 0,
+      "modelRequested": "gpt-6.2-sol",
+      "reasoningEffortRequested": "medium",
+      "authMode": "ChatGPT",
+      "imageInputs": 1,
+      "promptUtf8Bytes": 19976,
+      "promptSha256": "799ddb9a2b3fd4e148c10fe4aa04d19148f82715c52f225c2ddf9c329789049d",
+      "rawEventBytes": 1212,
+      "explicitRetries": 0,
+      "events": {
+        "thread.started": 1,
+        "turn.started": 1,
+        "item.completed": 1,
+        "turn.completed": 1
+      },
+      "toolCallsByType": {},
+      "fileReads": "NOT_AVAILABLE",
+      "coordinatorUsage": "NOT_AVAILABLE",
+      "attribution": "Worker attempt only",
+      "officialFields": [
+        "input_tokens",
+        "cached_input_tokens",
+        "output_tokens",
+        "reasoning_output_tokens"
+      ],
+      "derivedFields": [
+        "uncached_input_tokens"
+      ],
+      "imageTokens": "NOT_AVAILABLE",
+      "stage": "review",
+      "side": "A",
+      "round": 1,
+      "position": 1,
+      "reportedModel": "NOT_AVAILABLE",
+      "retry": 0,
+      "qualityResult": "STRUCTURE_PASS",
+      "fixedCwd": true
+    },
+    {
+      "status": "MEASURED",
+      "usage": {
+        "input_tokens": 29108,
+        "cached_input_tokens": 24448,
+        "output_tokens": 227,
+        "reasoning_output_tokens": 0,
+        "uncached_input_tokens": 4660
+      },
+      "model": "NOT_AVAILABLE",
+      "reasoningEffort": "NOT_AVAILABLE",
+      "modelCalls": "NOT_AVAILABLE",
+      "completedTurnsWithUsage": 1,
+      "modelCallsBasis": "CLI emits turn completion. Internal model calls and failed attempts may be absent.",
+      "toolCalls": 0,
+      "failedToolCalls": "NOT_AVAILABLE",
+      "retryCount": "NOT_AVAILABLE",
+      "contextCompactions": "NOT_AVAILABLE",
+      "unparsedLines": 0,
+      "quotaBefore": "NOT_AVAILABLE",
+      "quotaAfter": "NOT_AVAILABLE",
+      "reasoningIncludedInOutput": true,
+      "attempt": "r1-review-B",
+      "wallSeconds": 10.741,
+      "cliExitCode": 0,
+      "modelRequested": "gpt-6.2-sol",
+      "reasoningEffortRequested": "medium",
+      "authMode": "ChatGPT",
+      "imageInputs": 1,
+      "promptUtf8Bytes": 6119,
+      "promptSha256": "712ac9976a2ac3007c408372772487ee2d37f3242745dc4ecf177ef380bd6217",
+      "rawEventBytes": 1251,
+      "explicitRetries": 0,
+      "events": {
+        "thread.started": 1,
+        "turn.started": 1,
+        "item.completed": 1,
+        "turn.completed": 1
+      },
+      "toolCallsByType": {},
+      "fileReads": "NOT_AVAILABLE",
+      "coordinatorUsage": "NOT_AVAILABLE",
+      "attribution": "Worker attempt only",
+      "officialFields": [
+        "input_tokens",
+        "cached_input_tokens",
+        "output_tokens",
+        "reasoning_output_tokens"
+      ],
+      "derivedFields": [
+        "uncached_input_tokens"
+      ],
+      "imageTokens": "NOT_AVAILABLE",
+      "stage": "review",
+      "side": "B",
+      "round": 1,
+      "position": 2,
+      "reportedModel": "NOT_AVAILABLE",
+      "retry": 0,
+      "qualityResult": "STRUCTURE_PASS",
+      "fixedCwd": true
+    },
+    {
+      "status": "MEASURED",
+      "usage": {
+        "input_tokens": 28303,
+        "cached_input_tokens": 13952,
+        "output_tokens": 223,
+        "reasoning_output_tokens": 0,
+        "uncached_input_tokens": 14351
+      },
+      "model": "NOT_AVAILABLE",
+      "reasoningEffort": "NOT_AVAILABLE",
+      "modelCalls": "NOT_AVAILABLE",
+      "completedTurnsWithUsage": 1,
+      "modelCallsBasis": "CLI emits turn completion. Internal model calls and failed attempts may be absent.",
+      "toolCalls": 0,
+      "failedToolCalls": "NOT_AVAILABLE",
+      "retryCount": "NOT_AVAILABLE",
+      "contextCompactions": "NOT_AVAILABLE",
+      "unparsedLines": 0,
+      "quotaBefore": "NOT_AVAILABLE",
+      "quotaAfter": "NOT_AVAILABLE",
+      "reasoningIncludedInOutput": true,
+      "attempt": "r1-review-C",
+      "wallSeconds": 12.374,
+      "cliExitCode": 0,
+      "modelRequested": "gpt-6.2-sol",
+      "reasoningEffortRequested": "medium",
+      "authMode": "ChatGPT",
+      "imageInputs": 1,
+      "promptUtf8Bytes": 3567,
+      "promptSha256": "aa33f0021307a42029c30080a1865076a579fa5730890028c1c8affe9c8e4619",
+      "rawEventBytes": 1198,
+      "explicitRetries": 0,
+      "events": {
+        "thread.started": 1,
+        "turn.started": 1,
+        "item.completed": 1,
+        "turn.completed": 1
+      },
+      "toolCallsByType": {},
+      "fileReads": "NOT_AVAILABLE",
+      "coordinatorUsage": "NOT_AVAILABLE",
+      "attribution": "Worker attempt only",
+      "officialFields": [
+        "input_tokens",
+        "cached_input_tokens",
+        "output_tokens",
+        "reasoning_output_tokens"
+      ],
+      "derivedFields": [
+        "uncached_input_tokens"
+      ],
+      "imageTokens": "NOT_AVAILABLE",
+      "stage": "review",
+      "side": "C",
+      "round": 1,
+      "position": 3,
+      "reportedModel": "NOT_AVAILABLE",
+      "retry": 0,
+      "qualityResult": "STRUCTURE_PASS",
+      "fixedCwd": true
+    },
+    {
+      "status": "MEASURED",
+      "usage": {
+        "input_tokens": 30951,
+        "cached_input_tokens": 13952,
+        "output_tokens": 392,
+        "reasoning_output_tokens": 0,
+        "uncached_input_tokens": 16999
+      },
+      "model": "NOT_AVAILABLE",
+      "reasoningEffort": "NOT_AVAILABLE",
+      "modelCalls": "NOT_AVAILABLE",
+      "completedTurnsWithUsage": 1,
+      "modelCallsBasis": "CLI emits turn completion. Internal model calls and failed attempts may be absent.",
+      "toolCalls": 0,
+      "failedToolCalls": "NOT_AVAILABLE",
+      "retryCount": "NOT_AVAILABLE",
+      "contextCompactions": "NOT_AVAILABLE",
+      "unparsedLines": 0,
+      "quotaBefore": "NOT_AVAILABLE",
+      "quotaAfter": "NOT_AVAILABLE",
+      "reasoningIncludedInOutput": true,
+      "attempt": "r2-author-A",
+      "wallSeconds": 14.993,
+      "cliExitCode": 0,
+      "modelRequested": "gpt-6.2-sol",
+      "reasoningEffortRequested": "medium",
+      "authMode": "ChatGPT",
+      "imageInputs": 0,
+      "promptUtf8Bytes": 18217,
+      "promptSha256": "0abc14d4da93dc9d3805e28045361f5858db6617986a9fa3690b5ad9638e9f36",
+      "rawEventBytes": 1875,
+      "explicitRetries": 0,
+      "events": {
+        "thread.started": 1,
+        "turn.started": 1,
+        "item.completed": 1,
+        "turn.completed": 1
+      },
+      "toolCallsByType": {},
+      "fileReads": "NOT_AVAILABLE",
+      "coordinatorUsage": "NOT_AVAILABLE",
+      "attribution": "Worker attempt only",
+      "officialFields": [
+        "input_tokens",
+        "cached_input_tokens",
+        "output_tokens",
+        "reasoning_output_tokens"
+      ],
+      "derivedFields": [
+        "uncached_input_tokens"
+      ],
+      "imageTokens": "NOT_AVAILABLE",
+      "stage": "author",
+      "side": "A",
+      "round": 2,
+      "position": 3,
+      "reportedModel": "NOT_AVAILABLE",
+      "retry": 0,
+      "qualityResult": "STRUCTURE_PASS",
+      "fixedCwd": true
+    },
+    {
+      "status": "MEASURED",
+      "usage": {
+        "input_tokens": 27498,
+        "cached_input_tokens": 13952,
+        "output_tokens": 402,
+        "reasoning_output_tokens": 0,
+        "uncached_input_tokens": 13546
+      },
+      "model": "NOT_AVAILABLE",
+      "reasoningEffort": "NOT_AVAILABLE",
+      "modelCalls": "NOT_AVAILABLE",
+      "completedTurnsWithUsage": 1,
+      "modelCallsBasis": "CLI emits turn completion. Internal model calls and failed attempts may be absent.",
+      "toolCalls": 0,
+      "failedToolCalls": "NOT_AVAILABLE",
+      "retryCount": "NOT_AVAILABLE",
+      "contextCompactions": "NOT_AVAILABLE",
+      "unparsedLines": 0,
+      "quotaBefore": "NOT_AVAILABLE",
+      "quotaAfter": "NOT_AVAILABLE",
+      "reasoningIncludedInOutput": true,
+      "attempt": "r2-author-B",
+      "wallSeconds": 14.46,
+      "cliExitCode": 0,
+      "modelRequested": "gpt-6.2-sol",
+      "reasoningEffortRequested": "medium",
+      "authMode": "ChatGPT",
+      "imageInputs": 0,
+      "promptUtf8Bytes": 4850,
+      "promptSha256": "8825bb34ea5984f42b24ac79a55edcf45f6751ea7105b5caca5810980d3849af",
+      "rawEventBytes": 1976,
+      "explicitRetries": 0,
+      "events": {
+        "thread.started": 1,
+        "turn.started": 1,
+        "item.completed": 1,
+        "turn.completed": 1
+      },
+      "toolCallsByType": {},
+      "fileReads": "NOT_AVAILABLE",
+      "coordinatorUsage": "NOT_AVAILABLE",
+      "attribution": "Worker attempt only",
+      "officialFields": [
+        "input_tokens",
+        "cached_input_tokens",
+        "output_tokens",
+        "reasoning_output_tokens"
+      ],
+      "derivedFields": [
+        "uncached_input_tokens"
+      ],
+      "imageTokens": "NOT_AVAILABLE",
+      "stage": "author",
+      "side": "B",
+      "round": 2,
+      "position": 1,
+      "reportedModel": "NOT_AVAILABLE",
+      "retry": 0,
+      "qualityResult": "STRUCTURE_PASS",
+      "fixedCwd": true
+    },
+    {
+      "status": "MEASURED",
+      "usage": {
+        "input_tokens": 27586,
+        "cached_input_tokens": 13952,
+        "output_tokens": 425,
+        "reasoning_output_tokens": 0,
+        "uncached_input_tokens": 13634
+      },
+      "model": "NOT_AVAILABLE",
+      "reasoningEffort": "NOT_AVAILABLE",
+      "modelCalls": "NOT_AVAILABLE",
+      "completedTurnsWithUsage": 1,
+      "modelCallsBasis": "CLI emits turn completion. Internal model calls and failed attempts may be absent.",
+      "toolCalls": 0,
+      "failedToolCalls": "NOT_AVAILABLE",
+      "retryCount": "NOT_AVAILABLE",
+      "contextCompactions": "NOT_AVAILABLE",
+      "unparsedLines": 0,
+      "quotaBefore": "NOT_AVAILABLE",
+      "quotaAfter": "NOT_AVAILABLE",
+      "reasoningIncludedInOutput": true,
+      "attempt": "r2-author-C",
+      "wallSeconds": 17.808,
+      "cliExitCode": 0,
+      "modelRequested": "gpt-6.2-sol",
+      "reasoningEffortRequested": "medium",
+      "authMode": "ChatGPT",
+      "imageInputs": 0,
+      "promptUtf8Bytes": 5466,
+      "promptSha256": "e9b8ff780b514fa476496b63cd2f71d6db0e0da36f3796bd4653886715b9961a",
+      "rawEventBytes": 2042,
+      "explicitRetries": 0,
+      "events": {
+        "thread.started": 1,
+        "turn.started": 1,
+        "item.completed": 1,
+        "turn.completed": 1
+      },
+      "toolCallsByType": {},
+      "fileReads": "NOT_AVAILABLE",
+      "coordinatorUsage": "NOT_AVAILABLE",
+      "attribution": "Worker attempt only",
+      "officialFields": [
+        "input_tokens",
+        "cached_input_tokens",
+        "output_tokens",
+        "reasoning_output_tokens"
+      ],
+      "derivedFields": [
+        "uncached_input_tokens"
+      ],
+      "imageTokens": "NOT_AVAILABLE",
+      "stage": "author",
+      "side": "C",
+      "round": 2,
+      "position": 2,
+      "reportedModel": "NOT_AVAILABLE",
+      "retry": 0,
+      "qualityResult": "STRUCTURE_PASS",
+      "fixedCwd": true
+    },
+    {
+      "status": "MEASURED",
+      "usage": {
+        "input_tokens": 33787,
+        "cached_input_tokens": 13952,
+        "output_tokens": 219,
+        "reasoning_output_tokens": 0,
+        "uncached_input_tokens": 19835
+      },
+      "model": "NOT_AVAILABLE",
+      "reasoningEffort": "NOT_AVAILABLE",
+      "modelCalls": "NOT_AVAILABLE",
+      "completedTurnsWithUsage": 1,
+      "modelCallsBasis": "CLI emits turn completion. Internal model calls and failed attempts may be absent.",
+      "toolCalls": 0,
+      "failedToolCalls": "NOT_AVAILABLE",
+      "retryCount": "NOT_AVAILABLE",
+      "contextCompactions": "NOT_AVAILABLE",
+      "unparsedLines": 0,
+      "quotaBefore": "NOT_AVAILABLE",
+      "quotaAfter": "NOT_AVAILABLE",
+      "reasoningIncludedInOutput": true,
+      "attempt": "r2-review-A",
+      "wallSeconds": 11.259,
+      "cliExitCode": 0,
+      "modelRequested": "gpt-6.2-sol",
+      "reasoningEffortRequested": "medium",
+      "authMode": "ChatGPT",
+      "imageInputs": 1,
+      "promptUtf8Bytes": 19971,
+      "promptSha256": "30f7510477984b0cccccdb181d2deed8868b4e8bec2e49d6056bf78f50236ee3",
+      "rawEventBytes": 1270,
+      "explicitRetries": 0,
+      "events": {
+        "thread.started": 1,
+        "turn.started": 1,
+        "item.completed": 1,
+        "turn.completed": 1
+      },
+      "toolCallsByType": {},
+      "fileReads": "NOT_AVAILABLE",
+      "coordinatorUsage": "NOT_AVAILABLE",
+      "attribution": "Worker attempt only",
+      "officialFields": [
+        "input_tokens",
+        "cached_input_tokens",
+        "output_tokens",
+        "reasoning_output_tokens"
+      ],
+      "derivedFields": [
+        "uncached_input_tokens"
+      ],
+      "imageTokens": "NOT_AVAILABLE",
+      "stage": "review",
+      "side": "A",
+      "round": 2,
+      "position": 3,
+      "reportedModel": "NOT_AVAILABLE",
+      "retry": 0,
+      "qualityResult": "STRUCTURE_PASS",
+      "fixedCwd": true
+    },
+    {
+      "status": "MEASURED",
+      "usage": {
+        "input_tokens": 29107,
+        "cached_input_tokens": 13952,
+        "output_tokens": 180,
+        "reasoning_output_tokens": 0,
+        "uncached_input_tokens": 15155
+      },
+      "model": "NOT_AVAILABLE",
+      "reasoningEffort": "NOT_AVAILABLE",
+      "modelCalls": "NOT_AVAILABLE",
+      "completedTurnsWithUsage": 1,
+      "modelCallsBasis": "CLI emits turn completion. Internal model calls and failed attempts may be absent.",
+      "toolCalls": 0,
+      "failedToolCalls": "NOT_AVAILABLE",
+      "retryCount": "NOT_AVAILABLE",
+      "contextCompactions": "NOT_AVAILABLE",
+      "unparsedLines": 0,
+      "quotaBefore": "NOT_AVAILABLE",
+      "quotaAfter": "NOT_AVAILABLE",
+      "reasoningIncludedInOutput": true,
+      "attempt": "r2-review-B",
+      "wallSeconds": 10.378,
+      "cliExitCode": 0,
+      "modelRequested": "gpt-6.2-sol",
+      "reasoningEffortRequested": "medium",
+      "authMode": "ChatGPT",
+      "imageInputs": 1,
+      "promptUtf8Bytes": 6114,
+      "promptSha256": "59597a3851e096ceec6cb4d7b760f4baef0d27d113f54c78d10544f6b60773b4",
+      "rawEventBytes": 1182,
+      "explicitRetries": 0,
+      "events": {
+        "thread.started": 1,
+        "turn.started": 1,
+        "item.completed": 1,
+        "turn.completed": 1
+      },
+      "toolCallsByType": {},
+      "fileReads": "NOT_AVAILABLE",
+      "coordinatorUsage": "NOT_AVAILABLE",
+      "attribution": "Worker attempt only",
+      "officialFields": [
+        "input_tokens",
+        "cached_input_tokens",
+        "output_tokens",
+        "reasoning_output_tokens"
+      ],
+      "derivedFields": [
+        "uncached_input_tokens"
+      ],
+      "imageTokens": "NOT_AVAILABLE",
+      "stage": "review",
+      "side": "B",
+      "round": 2,
+      "position": 1,
+      "reportedModel": "NOT_AVAILABLE",
+      "retry": 0,
+      "qualityResult": "STRUCTURE_PASS",
+      "fixedCwd": true
+    },
+    {
+      "status": "MEASURED",
+      "usage": {
+        "input_tokens": 28302,
+        "cached_input_tokens": 27264,
+        "output_tokens": 238,
+        "reasoning_output_tokens": 0,
+        "uncached_input_tokens": 1038
+      },
+      "model": "NOT_AVAILABLE",
+      "reasoningEffort": "NOT_AVAILABLE",
+      "modelCalls": "NOT_AVAILABLE",
+      "completedTurnsWithUsage": 1,
+      "modelCallsBasis": "CLI emits turn completion. Internal model calls and failed attempts may be absent.",
+      "toolCalls": 0,
+      "failedToolCalls": "NOT_AVAILABLE",
+      "retryCount": "NOT_AVAILABLE",
+      "contextCompactions": "NOT_AVAILABLE",
+      "unparsedLines": 0,
+      "quotaBefore": "NOT_AVAILABLE",
+      "quotaAfter": "NOT_AVAILABLE",
+      "reasoningIncludedInOutput": true,
+      "attempt": "r2-review-C",
+      "wallSeconds": 10.786,
+      "cliExitCode": 0,
+      "modelRequested": "gpt-6.2-sol",
+      "reasoningEffortRequested": "medium",
+      "authMode": "ChatGPT",
+      "imageInputs": 1,
+      "promptUtf8Bytes": 3562,
+      "promptSha256": "d5935484a8d15eddef80f7ba6dac17b9f517b8c52fadb256e45b05b2a7399c4f",
+      "rawEventBytes": 1286,
+      "explicitRetries": 0,
+      "events": {
+        "thread.started": 1,
+        "turn.started": 1,
+        "item.completed": 1,
+        "turn.completed": 1
+      },
+      "toolCallsByType": {},
+      "fileReads": "NOT_AVAILABLE",
+      "coordinatorUsage": "NOT_AVAILABLE",
+      "attribution": "Worker attempt only",
+      "officialFields": [
+        "input_tokens",
+        "cached_input_tokens",
+        "output_tokens",
+        "reasoning_output_tokens"
+      ],
+      "derivedFields": [
+        "uncached_input_tokens"
+      ],
+      "imageTokens": "NOT_AVAILABLE",
+      "stage": "review",
+      "side": "C",
+      "round": 2,
+      "position": 2,
+      "reportedModel": "NOT_AVAILABLE",
+      "retry": 0,
+      "qualityResult": "STRUCTURE_PASS",
+      "fixedCwd": true
+    },
+    {
+      "status": "MEASURED",
+      "usage": {
+        "input_tokens": 30953,
+        "cached_input_tokens": 13952,
+        "output_tokens": 414,
+        "reasoning_output_tokens": 0,
+        "uncached_input_tokens": 17001
+      },
+      "model": "NOT_AVAILABLE",
+      "reasoningEffort": "NOT_AVAILABLE",
+      "modelCalls": "NOT_AVAILABLE",
+      "completedTurnsWithUsage": 1,
+      "modelCallsBasis": "CLI emits turn completion. Internal model calls and failed attempts may be absent.",
+      "toolCalls": 0,
+      "failedToolCalls": "NOT_AVAILABLE",
+      "retryCount": "NOT_AVAILABLE",
+      "contextCompactions": "NOT_AVAILABLE",
+      "unparsedLines": 0,
+      "quotaBefore": "NOT_AVAILABLE",
+      "quotaAfter": "NOT_AVAILABLE",
+      "reasoningIncludedInOutput": true,
+      "attempt": "r3-author-A",
+      "wallSeconds": 14.631,
+      "cliExitCode": 0,
+      "modelRequested": "gpt-6.2-sol",
+      "reasoningEffortRequested": "medium",
+      "authMode": "ChatGPT",
+      "imageInputs": 0,
+      "promptUtf8Bytes": 18216,
+      "promptSha256": "22f47d1b6276c34ac2bdc94eb9e108b0eab6beca5aeb8909fac69cee21b5f501",
+      "rawEventBytes": 1998,
+      "explicitRetries": 0,
+      "events": {
+        "thread.started": 1,
+        "turn.started": 1,
+        "item.completed": 1,
+        "turn.completed": 1
+      },
+      "toolCallsByType": {},
+      "fileReads": "NOT_AVAILABLE",
+      "coordinatorUsage": "NOT_AVAILABLE",
+      "attribution": "Worker attempt only",
+      "officialFields": [
+        "input_tokens",
+        "cached_input_tokens",
+        "output_tokens",
+        "reasoning_output_tokens"
+      ],
+      "derivedFields": [
+        "uncached_input_tokens"
+      ],
+      "imageTokens": "NOT_AVAILABLE",
+      "stage": "author",
+      "side": "A",
+      "round": 3,
+      "position": 2,
+      "reportedModel": "NOT_AVAILABLE",
+      "retry": 0,
+      "qualityResult": "STRUCTURE_PASS",
+      "fixedCwd": true
+    },
+    {
+      "status": "MEASURED",
+      "usage": {
+        "input_tokens": 27500,
+        "cached_input_tokens": 13952,
+        "output_tokens": 433,
+        "reasoning_output_tokens": 0,
+        "uncached_input_tokens": 13548
+      },
+      "model": "NOT_AVAILABLE",
+      "reasoningEffort": "NOT_AVAILABLE",
+      "modelCalls": "NOT_AVAILABLE",
+      "completedTurnsWithUsage": 1,
+      "modelCallsBasis": "CLI emits turn completion. Internal model calls and failed attempts may be absent.",
+      "toolCalls": 0,
+      "failedToolCalls": "NOT_AVAILABLE",
+      "retryCount": "NOT_AVAILABLE",
+      "contextCompactions": "NOT_AVAILABLE",
+      "unparsedLines": 0,
+      "quotaBefore": "NOT_AVAILABLE",
+      "quotaAfter": "NOT_AVAILABLE",
+      "reasoningIncludedInOutput": true,
+      "attempt": "r3-author-B",
+      "wallSeconds": 15.059,
+      "cliExitCode": 0,
+      "modelRequested": "gpt-6.2-sol",
+      "reasoningEffortRequested": "medium",
+      "authMode": "ChatGPT",
+      "imageInputs": 0,
+      "promptUtf8Bytes": 4849,
+      "promptSha256": "77f6f371858d267676b4804b56f83a657ca3647b3f8ece09bcdec52ee84a89fd",
+      "rawEventBytes": 2047,
+      "explicitRetries": 0,
+      "events": {
+        "thread.started": 1,
+        "turn.started": 1,
+        "item.completed": 1,
+        "turn.completed": 1
+      },
+      "toolCallsByType": {},
+      "fileReads": "NOT_AVAILABLE",
+      "coordinatorUsage": "NOT_AVAILABLE",
+      "attribution": "Worker attempt only",
+      "officialFields": [
+        "input_tokens",
+        "cached_input_tokens",
+        "output_tokens",
+        "reasoning_output_tokens"
+      ],
+      "derivedFields": [
+        "uncached_input_tokens"
+      ],
+      "imageTokens": "NOT_AVAILABLE",
+      "stage": "author",
+      "side": "B",
+      "round": 3,
+      "position": 3,
+      "reportedModel": "NOT_AVAILABLE",
+      "retry": 0,
+      "qualityResult": "STRUCTURE_PASS",
+      "fixedCwd": true
+    },
+    {
+      "status": "MEASURED",
+      "usage": {
+        "input_tokens": 27588,
+        "cached_input_tokens": 13952,
+        "output_tokens": 437,
+        "reasoning_output_tokens": 0,
+        "uncached_input_tokens": 13636
+      },
+      "model": "NOT_AVAILABLE",
+      "reasoningEffort": "NOT_AVAILABLE",
+      "modelCalls": "NOT_AVAILABLE",
+      "completedTurnsWithUsage": 1,
+      "modelCallsBasis": "CLI emits turn completion. Internal model calls and failed attempts may be absent.",
+      "toolCalls": 0,
+      "failedToolCalls": "NOT_AVAILABLE",
+      "retryCount": "NOT_AVAILABLE",
+      "contextCompactions": "NOT_AVAILABLE",
+      "unparsedLines": 0,
+      "quotaBefore": "NOT_AVAILABLE",
+      "quotaAfter": "NOT_AVAILABLE",
+      "reasoningIncludedInOutput": true,
+      "attempt": "r3-author-C",
+      "wallSeconds": 15.982,
+      "cliExitCode": 0,
+      "modelRequested": "gpt-6.2-sol",
+      "reasoningEffortRequested": "medium",
+      "authMode": "ChatGPT",
+      "imageInputs": 0,
+      "promptUtf8Bytes": 5465,
+      "promptSha256": "09ef0b9d017f9144a9b5139b36e8f7defc6d7b4f43bd249ebeb15b56658c330b",
+      "rawEventBytes": 2039,
+      "explicitRetries": 0,
+      "events": {
+        "thread.started": 1,
+        "turn.started": 1,
+        "item.completed": 1,
+        "turn.completed": 1
+      },
+      "toolCallsByType": {},
+      "fileReads": "NOT_AVAILABLE",
+      "coordinatorUsage": "NOT_AVAILABLE",
+      "attribution": "Worker attempt only",
+      "officialFields": [
+        "input_tokens",
+        "cached_input_tokens",
+        "output_tokens",
+        "reasoning_output_tokens"
+      ],
+      "derivedFields": [
+        "uncached_input_tokens"
+      ],
+      "imageTokens": "NOT_AVAILABLE",
+      "stage": "author",
+      "side": "C",
+      "round": 3,
+      "position": 1,
+      "reportedModel": "NOT_AVAILABLE",
+      "retry": 0,
+      "qualityResult": "STRUCTURE_PASS",
+      "fixedCwd": true
+    },
+    {
+      "status": "MEASURED",
+      "usage": {
+        "input_tokens": 33791,
+        "cached_input_tokens": 13952,
+        "output_tokens": 195,
+        "reasoning_output_tokens": 0,
+        "uncached_input_tokens": 19839
+      },
+      "model": "NOT_AVAILABLE",
+      "reasoningEffort": "NOT_AVAILABLE",
+      "modelCalls": "NOT_AVAILABLE",
+      "completedTurnsWithUsage": 1,
+      "modelCallsBasis": "CLI emits turn completion. Internal model calls and failed attempts may be absent.",
+      "toolCalls": 0,
+      "failedToolCalls": "NOT_AVAILABLE",
+      "retryCount": "NOT_AVAILABLE",
+      "contextCompactions": "NOT_AVAILABLE",
+      "unparsedLines": 0,
+      "quotaBefore": "NOT_AVAILABLE",
+      "quotaAfter": "NOT_AVAILABLE",
+      "reasoningIncludedInOutput": true,
+      "attempt": "r3-review-A",
+      "wallSeconds": 10.025,
+      "cliExitCode": 0,
+      "modelRequested": "gpt-6.2-sol",
+      "reasoningEffortRequested": "medium",
+      "authMode": "ChatGPT",
+      "imageInputs": 1,
+      "promptUtf8Bytes": 19988,
+      "promptSha256": "d6960053102b17199406ebc4f12a1e73b1481886ce4fbb38a258adc4f120a4f3",
+      "rawEventBytes": 1237,
+      "explicitRetries": 0,
+      "events": {
+        "thread.started": 1,
+        "turn.started": 1,
+        "item.completed": 1,
+        "turn.completed": 1
+      },
+      "toolCallsByType": {},
+      "fileReads": "NOT_AVAILABLE",
+      "coordinatorUsage": "NOT_AVAILABLE",
+      "attribution": "Worker attempt only",
+      "officialFields": [
+        "input_tokens",
+        "cached_input_tokens",
+        "output_tokens",
+        "reasoning_output_tokens"
+      ],
+      "derivedFields": [
+        "uncached_input_tokens"
+      ],
+      "imageTokens": "NOT_AVAILABLE",
+      "stage": "review",
+      "side": "A",
+      "round": 3,
+      "position": 2,
+      "reportedModel": "NOT_AVAILABLE",
+      "retry": 0,
+      "qualityResult": "STRUCTURE_PASS",
+      "fixedCwd": true
+    },
+    {
+      "status": "MEASURED",
+      "usage": {
+        "input_tokens": 29111,
+        "cached_input_tokens": 27264,
+        "output_tokens": 205,
+        "reasoning_output_tokens": 0,
+        "uncached_input_tokens": 1847
+      },
+      "model": "NOT_AVAILABLE",
+      "reasoningEffort": "NOT_AVAILABLE",
+      "modelCalls": "NOT_AVAILABLE",
+      "completedTurnsWithUsage": 1,
+      "modelCallsBasis": "CLI emits turn completion. Internal model calls and failed attempts may be absent.",
+      "toolCalls": 0,
+      "failedToolCalls": "NOT_AVAILABLE",
+      "retryCount": "NOT_AVAILABLE",
+      "contextCompactions": "NOT_AVAILABLE",
+      "unparsedLines": 0,
+      "quotaBefore": "NOT_AVAILABLE",
+      "quotaAfter": "NOT_AVAILABLE",
+      "reasoningIncludedInOutput": true,
+      "attempt": "r3-review-B",
+      "wallSeconds": 10.565,
+      "cliExitCode": 0,
+      "modelRequested": "gpt-6.2-sol",
+      "reasoningEffortRequested": "medium",
+      "authMode": "ChatGPT",
+      "imageInputs": 1,
+      "promptUtf8Bytes": 6131,
+      "promptSha256": "2b1217e9e3a37bff0d3ef11546feb4a0c7db93e014cb2f1462d2c04351afeb81",
+      "rawEventBytes": 1147,
+      "explicitRetries": 0,
+      "events": {
+        "thread.started": 1,
+        "turn.started": 1,
+        "item.completed": 1,
+        "turn.completed": 1
+      },
+      "toolCallsByType": {},
+      "fileReads": "NOT_AVAILABLE",
+      "coordinatorUsage": "NOT_AVAILABLE",
+      "attribution": "Worker attempt only",
+      "officialFields": [
+        "input_tokens",
+        "cached_input_tokens",
+        "output_tokens",
+        "reasoning_output_tokens"
+      ],
+      "derivedFields": [
+        "uncached_input_tokens"
+      ],
+      "imageTokens": "NOT_AVAILABLE",
+      "stage": "review",
+      "side": "B",
+      "round": 3,
+      "position": 3,
+      "reportedModel": "NOT_AVAILABLE",
+      "retry": 0,
+      "qualityResult": "STRUCTURE_PASS",
+      "fixedCwd": true
+    },
+    {
+      "status": "MEASURED",
+      "usage": {
+        "input_tokens": 28306,
+        "cached_input_tokens": 27264,
+        "output_tokens": 207,
+        "reasoning_output_tokens": 0,
+        "uncached_input_tokens": 1042
+      },
+      "model": "NOT_AVAILABLE",
+      "reasoningEffort": "NOT_AVAILABLE",
+      "modelCalls": "NOT_AVAILABLE",
+      "completedTurnsWithUsage": 1,
+      "modelCallsBasis": "CLI emits turn completion. Internal model calls and failed attempts may be absent.",
+      "toolCalls": 0,
+      "failedToolCalls": "NOT_AVAILABLE",
+      "retryCount": "NOT_AVAILABLE",
+      "contextCompactions": "NOT_AVAILABLE",
+      "unparsedLines": 0,
+      "quotaBefore": "NOT_AVAILABLE",
+      "quotaAfter": "NOT_AVAILABLE",
+      "reasoningIncludedInOutput": true,
+      "attempt": "r3-review-C",
+      "wallSeconds": 10.614,
+      "cliExitCode": 0,
+      "modelRequested": "gpt-6.2-sol",
+      "reasoningEffortRequested": "medium",
+      "authMode": "ChatGPT",
+      "imageInputs": 1,
+      "promptUtf8Bytes": 3579,
+      "promptSha256": "3fc5d36aec134187ffd75d6c5c378a8ed696f5538631a3d622aec402b095e452",
+      "rawEventBytes": 1151,
+      "explicitRetries": 0,
+      "events": {
+        "thread.started": 1,
+        "turn.started": 1,
+        "item.completed": 1,
+        "turn.completed": 1
+      },
+      "toolCallsByType": {},
+      "fileReads": "NOT_AVAILABLE",
+      "coordinatorUsage": "NOT_AVAILABLE",
+      "attribution": "Worker attempt only",
+      "officialFields": [
+        "input_tokens",
+        "cached_input_tokens",
+        "output_tokens",
+        "reasoning_output_tokens"
+      ],
+      "derivedFields": [
+        "uncached_input_tokens"
+      ],
+      "imageTokens": "NOT_AVAILABLE",
+      "stage": "review",
+      "side": "C",
+      "round": 3,
+      "position": 1,
+      "reportedModel": "NOT_AVAILABLE",
+      "retry": 0,
+      "qualityResult": "STRUCTURE_PASS",
+      "fixedCwd": true
+    }
+  ],
+  "statistics": {
+    "author": {
+      "A": {
+        "input_tokens": {
+          "median": 30951,
+          "min": 28253,
+          "max": 30953
+        },
+        "cached_input_tokens": {
+          "median": 13952,
+          "min": 13952,
+          "max": 13952
+        },
+        "uncached_input_tokens": {
+          "median": 16999,
+          "min": 14301,
+          "max": 17001
+        },
+        "output_tokens": {
+          "median": 395,
+          "min": 392,
+          "max": 414
+        },
+        "reasoning_output_tokens": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "cacheHitRate": {
+          "median": 0.450777,
+          "min": 0.450748,
+          "max": 0.493824
+        },
+        "wallSeconds": {
+          "median": 14.993,
+          "min": 14.631,
+          "max": 15.405
+        },
+        "promptUtf8Bytes": {
+          "median": 18216,
+          "min": 18213,
+          "max": 18217
+        },
+        "toolCalls": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "B": {
+        "input_tokens": {
+          "median": 27500,
+          "min": 27498,
+          "max": 27500
+        },
+        "cached_input_tokens": {
+          "median": 13952,
+          "min": 13952,
+          "max": 13952
+        },
+        "uncached_input_tokens": {
+          "median": 13548,
+          "min": 13546,
+          "max": 13548
+        },
+        "output_tokens": {
+          "median": 405,
+          "min": 402,
+          "max": 433
+        },
+        "reasoning_output_tokens": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "cacheHitRate": {
+          "median": 0.507345,
+          "min": 0.507345,
+          "max": 0.507382
+        },
+        "wallSeconds": {
+          "median": 14.485,
+          "min": 14.46,
+          "max": 15.059
+        },
+        "promptUtf8Bytes": {
+          "median": 4849,
+          "min": 4846,
+          "max": 4850
+        },
+        "toolCalls": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "C": {
+        "input_tokens": {
+          "median": 27588,
+          "min": 27586,
+          "max": 27588
+        },
+        "cached_input_tokens": {
+          "median": 13952,
+          "min": 13952,
+          "max": 13952
+        },
+        "uncached_input_tokens": {
+          "median": 13636,
+          "min": 13634,
+          "max": 13636
+        },
+        "output_tokens": {
+          "median": 433,
+          "min": 425,
+          "max": 437
+        },
+        "reasoning_output_tokens": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "cacheHitRate": {
+          "median": 0.505727,
+          "min": 0.505727,
+          "max": 0.505764
+        },
+        "wallSeconds": {
+          "median": 16.164,
+          "min": 15.982,
+          "max": 17.808
+        },
+        "promptUtf8Bytes": {
+          "median": 5465,
+          "min": 5462,
+          "max": 5466
+        },
+        "toolCalls": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    "review": {
+      "A": {
+        "input_tokens": {
+          "median": 33788,
+          "min": 33787,
+          "max": 33791
+        },
+        "cached_input_tokens": {
+          "median": 13952,
+          "min": 13952,
+          "max": 13952
+        },
+        "uncached_input_tokens": {
+          "median": 19836,
+          "min": 19835,
+          "max": 19839
+        },
+        "output_tokens": {
+          "median": 217,
+          "min": 195,
+          "max": 219
+        },
+        "reasoning_output_tokens": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "cacheHitRate": {
+          "median": 0.412928,
+          "min": 0.412891,
+          "max": 0.41294
+        },
+        "wallSeconds": {
+          "median": 11.259,
+          "min": 10.025,
+          "max": 11.294
+        },
+        "promptUtf8Bytes": {
+          "median": 19976,
+          "min": 19971,
+          "max": 19988
+        },
+        "toolCalls": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "B": {
+        "input_tokens": {
+          "median": 29108,
+          "min": 29107,
+          "max": 29111
+        },
+        "cached_input_tokens": {
+          "median": 24448,
+          "min": 13952,
+          "max": 27264
+        },
+        "uncached_input_tokens": {
+          "median": 4660,
+          "min": 1847,
+          "max": 15155
+        },
+        "output_tokens": {
+          "median": 205,
+          "min": 180,
+          "max": 227
+        },
+        "reasoning_output_tokens": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "cacheHitRate": {
+          "median": 0.839907,
+          "min": 0.479335,
+          "max": 0.936553
+        },
+        "wallSeconds": {
+          "median": 10.565,
+          "min": 10.378,
+          "max": 10.741
+        },
+        "promptUtf8Bytes": {
+          "median": 6119,
+          "min": 6114,
+          "max": 6131
+        },
+        "toolCalls": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "C": {
+        "input_tokens": {
+          "median": 28303,
+          "min": 28302,
+          "max": 28306
+        },
+        "cached_input_tokens": {
+          "median": 27264,
+          "min": 13952,
+          "max": 27264
+        },
+        "uncached_input_tokens": {
+          "median": 1042,
+          "min": 1038,
+          "max": 14351
+        },
+        "output_tokens": {
+          "median": 223,
+          "min": 207,
+          "max": 238
+        },
+        "reasoning_output_tokens": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "cacheHitRate": {
+          "median": 0.963188,
+          "min": 0.492951,
+          "max": 0.963324
+        },
+        "wallSeconds": {
+          "median": 10.786,
+          "min": 10.614,
+          "max": 12.374
+        },
+        "promptUtf8Bytes": {
+          "median": 3567,
+          "min": 3562,
+          "max": 3579
+        },
+        "toolCalls": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    }
+  },
+  "scope": "18 balanced tasks and one independent Mars preview pair. Coordinator and account quota are not attributed.",
+  "qualityScope": "Structured checks verified all small responses. See qualitative review in QUALITY_COMPARISON.md.",
+  "pairOrder": "C then A, one common research brief and frozen voice",
+  "productionPair": {
+    "A": {
+      "usage": {
+        "input_tokens": 30651,
+        "cached_input_tokens": 24448,
+        "output_tokens": 4582,
+        "reasoning_output_tokens": 1411,
+        "uncached_input_tokens": 6203
+      },
+      "completedTurnsWithUsage": 1,
+      "wallSeconds": 97.216,
+      "modelRequested": "gpt-6.2-sol",
+      "reasoningEffortRequested": "medium",
+      "model": "NOT_AVAILABLE",
+      "reasoningEffort": "NOT_AVAILABLE",
+      "toolCalls": 0,
+      "imageInputs": 0,
+      "promptUtf8Bytes": 17012,
+      "explicitRetries": 0,
+      "status": "MEASURED",
+      "preview": {
+        "previewSha256": "2120bb7a19f82a8298276b40fa7781d3d9208760ee3be1d9e16ce97a879ee0a0",
+        "bytes": 4392358,
+        "frames": 1164,
+        "seconds": 38.8,
+        "resolution": [
+          540,
+          960
+        ],
+        "renderWallSeconds": 58.909,
+        "cacheHits": [],
+        "pictureCacheHit": false,
+        "audioSha256": "f38e9f7b11c7a7859b9f7228e472052a4357022c7d99e9c4e6bcaf1e78b73a61",
+        "audio": {
+          "integratedLufs": -14.06,
+          "truePeakDbtp": -1.96
+        },
+        "audioMix": "PASS",
+        "alignment": "AUDIO_QA_INCOMPLETE",
+        "subtitle": {
+          "status": "PASS",
+          "maxCps": 17.31,
+          "fastReadingCount": 0,
+          "duplicates": 0
+        },
+        "visualWarnings": {},
+        "nativeCheckedFrames": 1164,
+        "nativeGeometryIssues": 0,
+        "deterministicSeek": true,
+        "semantic": "PASS",
+        "overall": "AUDIO_QA_INCOMPLETE",
+        "musicLicense": "PASS",
+        "thumbnail": "PASS",
+        "reviewStatus": "HUMAN_REVIEW_PENDING"
+      }
+    },
+    "C": {
+      "usage": {
+        "input_tokens": 28892,
+        "cached_input_tokens": 13952,
+        "output_tokens": 3753,
+        "reasoning_output_tokens": 720,
+        "uncached_input_tokens": 14940
+      },
+      "completedTurnsWithUsage": 1,
+      "wallSeconds": 80.919,
+      "modelRequested": "gpt-6.2-sol",
+      "reasoningEffortRequested": "medium",
+      "model": "NOT_AVAILABLE",
+      "reasoningEffort": "NOT_AVAILABLE",
+      "toolCalls": 0,
+      "imageInputs": 0,
+      "promptUtf8Bytes": 10839,
+      "explicitRetries": 0,
+      "status": "MEASURED",
+      "preview": {
+        "previewSha256": "b065a663927e525519722cf061ee4e307d040b2fc197e164bb5913da782a2bdb",
+        "bytes": 3128240,
+        "frames": 1164,
+        "seconds": 38.8,
+        "resolution": [
+          540,
+          960
+        ],
+        "renderWallSeconds": 73.285,
+        "cacheHits": [],
+        "pictureCacheHit": false,
+        "audioSha256": "57c55561e5e570b1bdc9468012442b862674c22df4b1acf41a44e17a4a16da16",
+        "audio": {
+          "integratedLufs": -14.07,
+          "truePeakDbtp": -1.97
+        },
+        "audioMix": "PASS",
+        "alignment": "AUDIO_QA_INCOMPLETE",
+        "subtitle": {
+          "status": "PASS",
+          "maxCps": 17.31,
+          "fastReadingCount": 0,
+          "duplicates": 0
+        },
+        "visualWarnings": {},
+        "nativeCheckedFrames": 1164,
+        "nativeGeometryIssues": 0,
+        "deterministicSeek": true,
+        "semantic": "PASS",
+        "overall": "AUDIO_QA_INCOMPLETE",
+        "musicLicense": "PASS",
+        "thumbnail": "PASS",
+        "reviewStatus": "HUMAN_REVIEW_PENDING"
+      }
+    }
+  },
+  "benchmarkModelCalls": 20,
+  "benchmarkModelCallsBasis": "Completed CLI turns. Provider internal calls may not be observable."
+}

@@ -33,13 +33,13 @@ def context_for(side, stage):
     return json.dumps({'taskCards':cards,'assets':shortlist['matches']},ensure_ascii=False,separators=(',',':')),1
 
 
-def cli(executable, prompt, case, label, *, images=(), quota_executable=None):
+def cli(executable, prompt, case, label, *, images=(), quota_executable=None, cwd=None):
     case.mkdir(parents=True,exist_ok=True)
     trace = case/(label+'.jsonl')
     if trace.exists():
         raise ValueError('This attempt ID already exists. Use a distinct explicit retry ID.')
     cmd = [executable,'exec','--ignore-user-config','--ephemeral','--skip-git-repo-check','--sandbox','read-only',
-           '--color','never','--json','-m',MODEL,'-c',f'model_reasoning_effort="{EFFORT}"','--cd',str(case)]
+           '--color','never','--json','-m',MODEL,'-c',f'model_reasoning_effort="{EFFORT}"','--cd',str((cwd or case).resolve())]
     for image in images:
         cmd.extend(['-i',str(image.resolve())])
     cmd.append('-')

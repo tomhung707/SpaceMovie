@@ -1,0 +1,78 @@
+{
+  "hook": [
+    {
+      "spoken": "Lên Sao Hỏa, chiếc cân sẽ chỉ bao nhiêu?",
+      "text": "Cân trên Sao Hỏa chỉ bao nhiêu?"
+    },
+    {
+      "spoken": "Bạn nặng sáu mươi ký.",
+      "text": "Bạn nặng 60 kg."
+    },
+    {
+      "spoken": "Vừa bước lên cân ở Sao Hỏa,",
+      "text": "Vừa bước lên cân,"
+    },
+    {
+      "spoken": "màn hình nhảy xuống còn khoảng hai mươi ba!",
+      "text": "cân chỉ khoảng 23 kg!"
+    }
+  ],
+  "earth": [
+    {
+      "spoken": "Trên Trái Đất, cân cảm nhận lực bàn chân ép xuống.",
+      "text": "Cân đo lực bàn chân ép xuống."
+    },
+    {
+      "spoken": "Nó đổi lực đó ra số ký theo mức trọng lực ở nhà.",
+      "text": "Nó đổi lực ra kg theo trọng lực."
+    }
+  ],
+  "mars": [
+    {
+      "spoken": "Trọng lực ở mặt Sao Hỏa chỉ khoảng ba mươi tám phần trăm của Trái Đất.",
+      "text": "Trọng lực Sao Hỏa ≈ 38% Trái Đất."
+    },
+    {
+      "spoken": "Cùng một người đứng yên, lực ép lên cân cũng giảm theo.",
+      "text": "Cùng một người, lực ép cũng giảm."
+    }
+  ],
+  "ref": [
+    {
+      "spoken": "Cơ thể bạn vẫn có khối lượng sáu mươi ký.",
+      "text": "Khối lượng vẫn là 60 kg."
+    },
+    {
+      "spoken": "Thử cân đối trọng với quả cân chuẩn.",
+      "text": "Thử cân với quả cân chuẩn."
+    },
+    {
+      "spoken": "Hai bên cùng bị kéo yếu đi, nên cân vẫn thăng bằng.",
+      "text": "Hai bên nhẹ đi, cân vẫn thăng bằng."
+    }
+  ],
+  "payoff": [
+    {
+      "spoken": "Nếu chiếc cân điện tử được chỉnh riêng cho Sao Hỏa,",
+      "text": "Nếu cân được chỉnh cho Sao Hỏa,"
+    },
+    {
+      "spoken": "nó sẽ báo lại sáu mươi ký.",
+      "text": "cân sẽ chỉ lại 60 kg."
+    },
+    {
+      "spoken": "Con số hai mươi ba đến từ hiệu chuẩn mang theo từ Trái Đất.",
+      "text": "Số 23 do giữ hiệu chuẩn Trái Đất."
+    }
+  ],
+  "ending": [
+    {
+      "spoken": "Tôi vừa định khoe là mình giảm cân thần tốc.",
+      "text": "Tôi định khoe vừa giảm cân!"
+    },
+    {
+      "spoken": "Thôi, cất chiếc cân Trái Đất đi trước khi bạn tôi xin mượn!",
+      "text": "Cất cân trước khi bạn xin mượn!"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+# TomHưng Production v3.1 / Stable shared context
+
+- Originate a Vietnamese science Short as a human-scale situation. TomHưng is the established character and Xuân Vĩnh is the fixed voice. Respect the approved style and human approval.
+- Use a large and readable muted hook at frame zero, a fresh mid-story reveal, a scientific payoff and an ending with its own contribution. Place the character where the story needs him. In four or more shots, include hook, mid-story action and payoff with at least two distinct poses.
+- Author Lemo Native deterministic SVG at 540×960, 9:16 and 30fps for preview. A shot function receives normalized progress p, local time t and duration. Export assets, events and scenes keyed by the supplied beat IDs. Use registered art, camera and motion helpers, with foreground/background separation and intentional reframing. Timing comes from the frozen voice manifest. No filesystem, state, network, random external calls or DOM from an authored shot.
+- Use Anton for hook, Paytone One for subtitles and Be Vietnam Pro Bold for scientific labels. Keep high-contrast type and figures in mobile safe zones. Use Vietnamese accents. Keep credits and technical metadata in delivery evidence.
+- Align illustrations with bounded scientific claims. Separate observations from hypothetical scenarios. Use qualitative diagrams when the source gives no exact trajectory or scale. Keep hook claims, metaphors and payoff consistent.
+- Review decoded evidence for narrative, composition, camera motivation, scientific meaning, clarity, acting and emotional payoff. Use deterministic QA for measurable constraints. Escalate uncertainty to targeted evidence. Keep all QA, licensing, and human approval gates.
