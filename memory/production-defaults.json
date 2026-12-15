@@ -24,7 +24,7 @@
   "productionLockTag": "tomhung-production-v1.1",
   "productionRelease": {
     "version": "3.2.0",
-    "status": "RELEASE_CANDIDATE",
+    "status": "RELEASED",
     "tag": "tomhung-production-v3.2",
     "entrypoint": "npm.cmd run tomhung",
     "defaultVisualBackend": "lemo-native",
