@@ -1,0 +1,36 @@
+{
+  "overallStatus": "AUDIO_QA_INCOMPLETE",
+  "previewSha256": "235eb0779831765085e4dbc1b1dcf1f6bcd4934cb04b7f6b0ebcaefae6756b86",
+  "reviewStatus": "HUMAN_REVIEW_PENDING",
+  "autoPublishAllowed": false,
+  "audioAlignment": "AUDIO_QA_INCOMPLETE",
+  "audioMix": "PASS",
+  "previewAudio": {
+    "integratedLufs": -13.97,
+    "truePeakDbtp": -1.96
+  },
+  "duration": {
+    "seconds": 32.433,
+    "status": "FORMAT_EXCEPTION",
+    "reason": "Kết ở phản ứng chạm đất. Giữ thời lượng theo lời đọc đã căn và khoảng nghỉ có chủ đích."
+  },
+  "subtitle": "PASS",
+  "semantic": "PASS_WITH_WARNINGS",
+  "hook": {
+    "status": "PASS",
+    "renderTraceFrames": 126,
+    "signatureCue": {
+      "asset": "tomhung-hook-mystery",
+      "frame": 4,
+      "motivation": "signature keyword hit",
+      "gain": 0.55,
+      "pan": 0,
+      "sourceSha256": "8ad061d4e73977d82fbd38fc5f77346fb858dc8db5364bc580c0e29c37cfecba",
+      "license": "ORIGINAL-INTERNAL",
+      "source": "scripts/audio/make_tomhung_hook_signature.py",
+      "credit": "Original procedural TomHưng signature, Animation Studio."
+    }
+  },
+  "musicLicense": "PASS",
+  "visualWarnings": {}
+}

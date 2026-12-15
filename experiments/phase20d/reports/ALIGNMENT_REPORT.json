@@ -1,0 +1,589 @@
+{
+  "reading": "Verbatim sentence CPS from forced alignment; no caption claim for audition cards.",
+  "method": "Locked Stable TS faster-whisper-base, fresh WAV, Vietnamese",
+  "cardsAreNotKaraoke": true,
+  "samples": [
+    {
+      "variant": "A",
+      "group": "Hook và hài",
+      "wavSha256": "7fca57562b6346f14b8618057e36673f8a1bcd340fb954c93957c0b538babc33",
+      "status": "AUDIO_QA_INCOMPLETE",
+      "phraseCount": 6,
+      "maxVerbatimPhraseCps": 25.88,
+      "over23Cps": 3,
+      "medianConfidence": 0.5628258287906647,
+      "under055": 24,
+      "observedSentenceRates": [
+        {
+          "text": "Nếu người yêu bạn sống trên Sao Hỏa thì sao?",
+          "startMs": 100,
+          "endMs": 1800,
+          "syllablesPerSecond": 5.882
+        },
+        {
+          "text": "Dù người ấy trả lời ngay, bạn vẫn có thể đợi khoảng bốn mươi bốn phút.",
+          "startMs": 2400,
+          "endMs": 5560,
+          "syllablesPerSecond": 5.063
+        },
+        {
+          "text": "Tôi chỉ định hỏi xem em ăn cơm chưa!",
+          "startMs": 6060,
+          "endMs": 7620,
+          "syllablesPerSecond": 5.769
+        },
+        {
+          "text": "Điện thoại rung rồi.",
+          "startMs": 8180,
+          "endMs": 9020,
+          "syllablesPerSecond": 4.762
+        },
+        {
+          "text": "Đã xem.",
+          "startMs": 9720,
+          "endMs": 10140,
+          "syllablesPerSecond": 4.762
+        },
+        {
+          "text": "Ờ, vậy là mình biết tín hiệu đã tới.",
+          "startMs": 10700,
+          "endMs": 12680,
+          "syllablesPerSecond": 4.545
+        }
+      ],
+      "cacheHit": false
+    },
+    {
+      "variant": "B",
+      "group": "Hook và hài",
+      "wavSha256": "2f548ac99f811c447d1571a6664aba71e7cda431e02f7e0d06a4e86840b8fcd8",
+      "status": "AUDIO_QA_INCOMPLETE",
+      "phraseCount": 6,
+      "maxVerbatimPhraseCps": 27.85,
+      "over23Cps": 4,
+      "medianConfidence": 0.49182564915099647,
+      "under055": 28,
+      "observedSentenceRates": [
+        {
+          "text": "Nếu người yêu bạn sống trên Sao Hỏa thì sao?",
+          "startMs": 80,
+          "endMs": 1660,
+          "syllablesPerSecond": 6.329
+        },
+        {
+          "text": "Dù người ấy trả lời ngay, bạn vẫn có thể đợi khoảng bốn mươi bốn phút.",
+          "startMs": 2180,
+          "endMs": 5060,
+          "syllablesPerSecond": 5.556
+        },
+        {
+          "text": "Tôi chỉ định hỏi xem em ăn cơm chưa!",
+          "startMs": 5540,
+          "endMs": 6940,
+          "syllablesPerSecond": 6.429
+        },
+        {
+          "text": "Điện thoại rung rồi.",
+          "startMs": 7440,
+          "endMs": 8200,
+          "syllablesPerSecond": 5.263
+        },
+        {
+          "text": "Đã xem.",
+          "startMs": 8780,
+          "endMs": 9240,
+          "syllablesPerSecond": 4.348
+        },
+        {
+          "text": "Ờ, vậy là mình biết tín hiệu đã tới.",
+          "startMs": 9740,
+          "endMs": 11540,
+          "syllablesPerSecond": 5.0
+        }
+      ],
+      "cacheHit": false
+    },
+    {
+      "variant": "C",
+      "group": "Hook và hài",
+      "wavSha256": "0d173116a9a3f791d470d1e25d03da6b7256ca2fe705d80c926827b5d56fe703",
+      "status": "AUDIO_QA_INCOMPLETE",
+      "phraseCount": 6,
+      "maxVerbatimPhraseCps": 29.33,
+      "over23Cps": 4,
+      "medianConfidence": 0.5404837032159169,
+      "under055": 25,
+      "observedSentenceRates": [
+        {
+          "text": "Nếu người yêu bạn sống trên Sao Hỏa thì sao?",
+          "startMs": 80,
+          "endMs": 1580,
+          "syllablesPerSecond": 6.667
+        },
+        {
+          "text": "Dù người ấy trả lời ngay, bạn vẫn có thể đợi khoảng bốn mươi bốn phút.",
+          "startMs": 2080,
+          "endMs": 4800,
+          "syllablesPerSecond": 5.882
+        },
+        {
+          "text": "Tôi chỉ định hỏi xem em ăn cơm chưa!",
+          "startMs": 5240,
+          "endMs": 6580,
+          "syllablesPerSecond": 6.716
+        },
+        {
+          "text": "Điện thoại rung rồi.",
+          "startMs": 7060,
+          "endMs": 7840,
+          "syllablesPerSecond": 5.128
+        },
+        {
+          "text": "Đã xem.",
+          "startMs": 8320,
+          "endMs": 8740,
+          "syllablesPerSecond": 4.762
+        },
+        {
+          "text": "Ờ, vậy là mình biết tín hiệu đã tới.",
+          "startMs": 9220,
+          "endMs": 10880,
+          "syllablesPerSecond": 5.422
+        }
+      ],
+      "cacheHit": false
+    },
+    {
+      "variant": "D",
+      "group": "Hook và hài",
+      "wavSha256": "9917fe17a30eb486f2a3f68c80424d4df7633601f4484573dae8ef35541b5943",
+      "status": "AUDIO_QA_INCOMPLETE",
+      "phraseCount": 6,
+      "maxVerbatimPhraseCps": 30.56,
+      "over23Cps": 4,
+      "medianConfidence": 0.499821612611413,
+      "under055": 27,
+      "observedSentenceRates": [
+        {
+          "text": "Nếu người yêu bạn sống trên Sao Hỏa thì sao?",
+          "startMs": 80,
+          "endMs": 1520,
+          "syllablesPerSecond": 6.944
+        },
+        {
+          "text": "Dù người ấy trả lời ngay, bạn vẫn có thể đợi khoảng bốn mươi bốn phút.",
+          "startMs": 1960,
+          "endMs": 4580,
+          "syllablesPerSecond": 6.107
+        },
+        {
+          "text": "Tôi chỉ định hỏi xem em ăn cơm chưa!",
+          "startMs": 4980,
+          "endMs": 6260,
+          "syllablesPerSecond": 7.031
+        },
+        {
+          "text": "Điện thoại rung rồi.",
+          "startMs": 6720,
+          "endMs": 7440,
+          "syllablesPerSecond": 5.556
+        },
+        {
+          "text": "Đã xem.",
+          "startMs": 7920,
+          "endMs": 8300,
+          "syllablesPerSecond": 5.263
+        },
+        {
+          "text": "Ờ, vậy là mình biết tín hiệu đã tới.",
+          "startMs": 8760,
+          "endMs": 10360,
+          "syllablesPerSecond": 5.625
+        }
+      ],
+      "cacheHit": false
+    },
+    {
+      "variant": "A",
+      "group": "Giải thích có số",
+      "wavSha256": "024c56015d99e8a2172afcd57ea6261bd6132728bf5622961c0b111c81e79909",
+      "status": "AUDIO_QA_INCOMPLETE",
+      "phraseCount": 6,
+      "maxVerbatimPhraseCps": 27.34,
+      "over23Cps": 6,
+      "medianConfidence": 0.507484159199521,
+      "under055": 37,
+      "observedSentenceRates": [
+        {
+          "text": "Bắt đầu với chiếc đồng hồ thứ nhất.",
+          "startMs": 160,
+          "endMs": 1440,
+          "syllablesPerSecond": 6.25
+        },
+        {
+          "text": "Theo dấu Sao Kim đi quanh Mặt Trời.",
+          "startMs": 1940,
+          "endMs": 3240,
+          "syllablesPerSecond": 6.154
+        },
+        {
+          "text": "Sau khoảng hai trăm hai mươi lăm ngày Trái Đất, nó trở lại điểm xuất phát.",
+          "startMs": 3940,
+          "endMs": 7040,
+          "syllablesPerSecond": 5.161
+        },
+        {
+          "text": "Giờ theo dõi vạch trên mặt hành tinh so với các ngôi sao xa.",
+          "startMs": 7460,
+          "endMs": 10020,
+          "syllablesPerSecond": 5.469
+        },
+        {
+          "text": "Sao Kim tự quay rất chậm.",
+          "startMs": 10540,
+          "endMs": 11540,
+          "syllablesPerSecond": 6.0
+        },
+        {
+          "text": "Vạch đó cần khoảng hai trăm bốn mươi ba ngày mới về hướng cũ.",
+          "startMs": 12120,
+          "endMs": 14520,
+          "syllablesPerSecond": 5.833
+        }
+      ],
+      "cacheHit": false
+    },
+    {
+      "variant": "B",
+      "group": "Giải thích có số",
+      "wavSha256": "90f093503ef6a53be4a0dd0b2fd909c9c7c4b3530da75d6bdfa163d523f67ce7",
+      "status": "AUDIO_QA_INCOMPLETE",
+      "errorType": "ValueError",
+      "cacheHit": false
+    },
+    {
+      "variant": "C",
+      "group": "Giải thích có số",
+      "wavSha256": "5e3c00cc408bdb891246246d112ec20ae5d9fc9c0619ccc8bf19b3d400a97b79",
+      "status": "AUDIO_QA_INCOMPLETE",
+      "phraseCount": 6,
+      "maxVerbatimPhraseCps": 53.51,
+      "over23Cps": 5,
+      "medianConfidence": 0.34367262572050095,
+      "under055": 42,
+      "observedSentenceRates": [
+        {
+          "text": "Bắt đầu với chiếc đồng hồ thứ nhất.",
+          "startMs": 140,
+          "endMs": 1340,
+          "syllablesPerSecond": 6.667
+        },
+        {
+          "text": "Theo dấu Sao Kim đi quanh Mặt Trời.",
+          "startMs": 1760,
+          "endMs": 2980,
+          "syllablesPerSecond": 6.557
+        },
+        {
+          "text": "Sau khoảng hai trăm hai mươi lăm ngày Trái Đất, nó trở lại điểm xuất phát.",
+          "startMs": 3640,
+          "endMs": 6520,
+          "syllablesPerSecond": 5.556
+        },
+        {
+          "text": "Giờ theo dõi vạch trên mặt hành tinh so với các ngôi sao xa.",
+          "startMs": 6880,
+          "endMs": 9240,
+          "syllablesPerSecond": 5.932
+        },
+        {
+          "text": "Sao Kim tự quay rất chậm.",
+          "startMs": 11120,
+          "endMs": 12260,
+          "syllablesPerSecond": 5.263
+        },
+        {
+          "text": "Vạch đó cần khoảng hai trăm bốn mươi ba ngày mới về hướng cũ.",
+          "startMs": 12260,
+          "endMs": 13400,
+          "syllablesPerSecond": 12.281
+        }
+      ],
+      "cacheHit": false
+    },
+    {
+      "variant": "D",
+      "group": "Giải thích có số",
+      "wavSha256": "512cac88efd78685a5488e394e5e249ddcf445ae62c99865547749c64b1aad4a",
+      "status": "AUDIO_QA_INCOMPLETE",
+      "phraseCount": 6,
+      "maxVerbatimPhraseCps": 34.31,
+      "over23Cps": 6,
+      "medianConfidence": 0.4882944996934384,
+      "under055": 40,
+      "observedSentenceRates": [
+        {
+          "text": "Bắt đầu với chiếc đồng hồ thứ nhất.",
+          "startMs": 140,
+          "endMs": 1280,
+          "syllablesPerSecond": 7.018
+        },
+        {
+          "text": "Theo dấu Sao Kim đi quanh Mặt Trời.",
+          "startMs": 1700,
+          "endMs": 2720,
+          "syllablesPerSecond": 7.843
+        },
+        {
+          "text": "Sau khoảng hai trăm hai mươi lăm ngày Trái Đất, nó trở lại điểm xuất phát.",
+          "startMs": 3500,
+          "endMs": 6220,
+          "syllablesPerSecond": 5.882
+        },
+        {
+          "text": "Giờ theo dõi vạch trên mặt hành tinh so với các ngôi sao xa.",
+          "startMs": 6600,
+          "endMs": 8860,
+          "syllablesPerSecond": 6.195
+        },
+        {
+          "text": "Sao Kim tự quay rất chậm.",
+          "startMs": 9320,
+          "endMs": 10220,
+          "syllablesPerSecond": 6.667
+        },
+        {
+          "text": "Vạch đó cần khoảng hai trăm bốn mươi ba ngày mới về hướng cũ.",
+          "startMs": 10740,
+          "endMs": 12860,
+          "syllablesPerSecond": 6.604
+        }
+      ],
+      "cacheHit": false
+    },
+    {
+      "variant": "A",
+      "group": "Hồi hộp và reveal",
+      "wavSha256": "e3a4e65b23052e153fe47a1af6a89c9290159849d8c33d8b14b53e346f935138",
+      "status": "AUDIO_QA_INCOMPLETE",
+      "phraseCount": 7,
+      "maxVerbatimPhraseCps": 27.03,
+      "over23Cps": 3,
+      "medianConfidence": 0.5585343986749649,
+      "under055": 34,
+      "observedSentenceRates": [
+        {
+          "text": "Hành tinh gần Mặt Trời nhất lại có băng?",
+          "startMs": 100,
+          "endMs": 1580,
+          "syllablesPerSecond": 6.081
+        },
+        {
+          "text": "Đó là Sao Thủy.",
+          "startMs": 2160,
+          "endMs": 2820,
+          "syllablesPerSecond": 6.061
+        },
+        {
+          "text": "Ở vùng nắng gắt, đá có thể nóng đến khoảng bốn trăm ba mươi độ.",
+          "startMs": 3380,
+          "endMs": 6220,
+          "syllablesPerSecond": 5.282
+        },
+        {
+          "text": "Băng nước trốn ở đâu?",
+          "startMs": 6840,
+          "endMs": 7680,
+          "syllablesPerSecond": 5.952
+        },
+        {
+          "text": "Bây giờ nhìn xuống đáy một hố va chạm sâu.",
+          "startMs": 8200,
+          "endMs": 10040,
+          "syllablesPerSecond": 5.435
+        },
+        {
+          "text": "Tia nắng có thể chạm vành hố mà chẳng tới đáy.",
+          "startMs": 10580,
+          "endMs": 12460,
+          "syllablesPerSecond": 5.851
+        },
+        {
+          "text": "Có những chỗ bóng tối tồn tại quanh năm, lạnh đủ để giữ băng nước.",
+          "startMs": 13060,
+          "endMs": 16140,
+          "syllablesPerSecond": 4.87
+        }
+      ],
+      "cacheHit": false
+    },
+    {
+      "variant": "B",
+      "group": "Hồi hộp và reveal",
+      "wavSha256": "c53aea98246f5cb825cc6294f672a8aee1b8f012aac17c789bcf46c47cc2bca7",
+      "status": "AUDIO_QA_INCOMPLETE",
+      "phraseCount": 7,
+      "maxVerbatimPhraseCps": 41.15,
+      "over23Cps": 6,
+      "medianConfidence": 0.3893834762275219,
+      "under055": 45,
+      "observedSentenceRates": [
+        {
+          "text": "Hành tinh gần Mặt Trời nhất lại có băng?",
+          "startMs": 140,
+          "endMs": 1460,
+          "syllablesPerSecond": 6.818
+        },
+        {
+          "text": "Đó là Sao Thủy.",
+          "startMs": 1960,
+          "endMs": 2580,
+          "syllablesPerSecond": 6.452
+        },
+        {
+          "text": "Ở vùng nắng gắt, đá có thể nóng đến khoảng bốn trăm ba mươi độ.",
+          "startMs": 3080,
+          "endMs": 5680,
+          "syllablesPerSecond": 5.769
+        },
+        {
+          "text": "Băng nước trốn ở đâu?",
+          "startMs": 6220,
+          "endMs": 7020,
+          "syllablesPerSecond": 6.25
+        },
+        {
+          "text": "Bây giờ nhìn xuống đáy một hố va chạm sâu.",
+          "startMs": 7420,
+          "endMs": 9120,
+          "syllablesPerSecond": 5.882
+        },
+        {
+          "text": "Tia nắng có thể chạm vành hố mà chẳng tới đáy.",
+          "startMs": 9600,
+          "endMs": 13076,
+          "syllablesPerSecond": 3.165
+        },
+        {
+          "text": "Có những chỗ bóng tối tồn tại quanh năm, lạnh đủ để giữ băng nước.",
+          "startMs": 13076,
+          "endMs": 14680,
+          "syllablesPerSecond": 9.352
+        }
+      ],
+      "cacheHit": false
+    },
+    {
+      "variant": "C",
+      "group": "Hồi hộp và reveal",
+      "wavSha256": "e917e83846b5da95c909675b5124b56a2a73d8d2c4e6e9ee5e3bf18be6a2b9da",
+      "status": "AUDIO_QA_INCOMPLETE",
+      "phraseCount": 7,
+      "maxVerbatimPhraseCps": 41.98,
+      "over23Cps": 6,
+      "medianConfidence": 0.34989020228385925,
+      "under055": 45,
+      "observedSentenceRates": [
+        {
+          "text": "Hành tinh gần Mặt Trời nhất lại có băng?",
+          "startMs": 100,
+          "endMs": 1380,
+          "syllablesPerSecond": 7.031
+        },
+        {
+          "text": "Đó là Sao Thủy.",
+          "startMs": 1840,
+          "endMs": 2420,
+          "syllablesPerSecond": 6.897
+        },
+        {
+          "text": "Ở vùng nắng gắt, đá có thể nóng đến khoảng bốn trăm ba mươi độ.",
+          "startMs": 2920,
+          "endMs": 5400,
+          "syllablesPerSecond": 6.048
+        },
+        {
+          "text": "Băng nước trốn ở đâu?",
+          "startMs": 5900,
+          "endMs": 6640,
+          "syllablesPerSecond": 6.757
+        },
+        {
+          "text": "Bây giờ nhìn xuống đáy một hố va chạm sâu.",
+          "startMs": 7060,
+          "endMs": 8660,
+          "syllablesPerSecond": 6.25
+        },
+        {
+          "text": "Tia nắng có thể chạm vành hố mà chẳng tới đáy.",
+          "startMs": 9100,
+          "endMs": 12348,
+          "syllablesPerSecond": 3.387
+        },
+        {
+          "text": "Có những chỗ bóng tối tồn tại quanh năm, lạnh đủ để giữ băng nước.",
+          "startMs": 12348,
+          "endMs": 13920,
+          "syllablesPerSecond": 9.542
+        }
+      ],
+      "cacheHit": false
+    },
+    {
+      "variant": "D",
+      "group": "Hồi hộp và reveal",
+      "wavSha256": "2552947821cf2d196816353dfe28e940988e50430d219a27ba82687bab8024d8",
+      "status": "AUDIO_QA_INCOMPLETE",
+      "phraseCount": 7,
+      "maxVerbatimPhraseCps": 33.33,
+      "over23Cps": 7,
+      "medianConfidence": 0.4986220027785748,
+      "under055": 36,
+      "observedSentenceRates": [
+        {
+          "text": "Hành tinh gần Mặt Trời nhất lại có băng?",
+          "startMs": 120,
+          "endMs": 1320,
+          "syllablesPerSecond": 7.5
+        },
+        {
+          "text": "Đó là Sao Thủy.",
+          "startMs": 1740,
+          "endMs": 2320,
+          "syllablesPerSecond": 6.897
+        },
+        {
+          "text": "Ở vùng nắng gắt, đá có thể nóng đến khoảng bốn trăm ba mươi độ.",
+          "startMs": 2760,
+          "endMs": 5140,
+          "syllablesPerSecond": 6.303
+        },
+        {
+          "text": "Băng nước trốn ở đâu?",
+          "startMs": 5580,
+          "endMs": 6320,
+          "syllablesPerSecond": 6.757
+        },
+        {
+          "text": "Bây giờ nhìn xuống đáy một hố va chạm sâu.",
+          "startMs": 6700,
+          "endMs": 8220,
+          "syllablesPerSecond": 6.579
+        },
+        {
+          "text": "Tia nắng có thể chạm vành hố mà chẳng tới đáy.",
+          "startMs": 8660,
+          "endMs": 10240,
+          "syllablesPerSecond": 6.962
+        },
+        {
+          "text": "Có những chỗ bóng tối tồn tại quanh năm, lạnh đủ để giữ băng nước.",
+          "startMs": 10720,
+          "endMs": 13240,
+          "syllablesPerSecond": 5.952
+        }
+      ],
+      "cacheHit": false
+    }
+  ]
+}

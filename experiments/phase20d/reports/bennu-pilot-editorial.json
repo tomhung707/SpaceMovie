@@ -1,0 +1,326 @@
+{
+  "topic": "Nếu bạn nhảy trên một tiểu hành tinh thì sao?",
+  "hook": [
+    "NHẢY TRÊN",
+    "TIỂU HÀNH TINH?!"
+  ],
+  "terms": [
+    "tiểu hành tinh"
+  ],
+  "mood": "scientific discovery",
+  "audience": "Người Việt xem Shorts khoa học trên điện thoại",
+  "verifiedAt": "2026-12-15",
+  "legacyHero": "earth",
+  "takeaway": "Trên Bennu, cú bật dưới tốc độ thoát có thể kết thúc bằng một lượt rơi rất chậm. Tốc độ và hướng đẩy quyết định quỹ đạo.",
+  "misconception": "Bật chân là chắc chắn bay mất trên mọi tiểu hành tinh.",
+  "altTitles": [
+    "Một cú nhảy trên tiểu hành tinh kéo dài bao lâu?",
+    "Nhảy trên tiểu hành tinh Bennu có bay mất không?"
+  ],
+  "durationExceptionReason": "Kết ở phản ứng chạm đất. Giữ thời lượng theo lời đọc đã căn và khoảng nghỉ có chủ đích.",
+  "sources": [
+    {
+      "id": "bennu",
+      "publisher": "NASA Science",
+      "title": "Bennu Facts",
+      "url": "https://science.nasa.gov/solar-system/asteroids/101955-bennu/facts/",
+      "httpStatus": 200,
+      "facts": [
+        "Bennu rộng khoảng nửa cây số và không giữ được khí quyển đáng kể.",
+        "Hạt đá bắn ra có thể rơi lại, tạm quay quanh hoặc thoát."
+      ]
+    },
+    {
+      "id": "osiris",
+      "publisher": "NASA Science",
+      "title": "OSIRIS-REx FAQ",
+      "url": "https://science.nasa.gov/mission/osiris-rex/osiris-rex-faq/",
+      "httpStatus": 200,
+      "facts": [
+        "Bennu là một khối đá vụn liên kết lỏng lẻo bởi lực hút yếu."
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "episode-native",
+      "structure": "first-person-experience",
+      "angle": "TomHưng tưởng đã sắp đáp, rồi nhận ra còn lơ lửng",
+      "demonstration": "Nhảy dưới lực hút yếu và thay đổi hướng bật.",
+      "discovery": "Trên Bennu, cú bật dưới tốc độ thoát có thể kết thúc bằng một lượt rơi rất chậm. Tốc độ và hướng đẩy quyết định quỹ đạo.",
+      "emotion": "bất ngờ",
+      "ending": "Cái mốc đứng yên mà TomHưng đuổi mãi mới kịp",
+      "rationale": "Tách rơi lại, quay quanh một thời gian và thoát.",
+      "scores": {
+        "curiosity": 5,
+        "clarity": 5,
+        "accuracy": 5,
+        "visual": 5,
+        "difference": 5,
+        "reuse": 5
+      }
+    },
+    {
+      "id": "diagram",
+      "structure": "visual-comparison",
+      "angle": "Hai quỹ đạo",
+      "demonstration": "Nhảy dưới lực hút yếu và thay đổi hướng bật.",
+      "discovery": "Trên Bennu, cú bật dưới tốc độ thoát có thể kết thúc bằng một lượt rơi rất chậm. Tốc độ và hướng đẩy quyết định quỹ đạo.",
+      "emotion": "bất ngờ",
+      "ending": "TomHưng muốn bước từ từ sau khi rơi xuống.",
+      "rationale": "Tách rơi lại, quay quanh một thời gian và thoát.",
+      "scores": {
+        "curiosity": 3,
+        "clarity": 3,
+        "accuracy": 3,
+        "visual": 3,
+        "difference": 3,
+        "reuse": 3
+      }
+    },
+    {
+      "id": "narrate",
+      "structure": "mystery-discovery",
+      "angle": "Bắt đầu bằng hạt đá",
+      "demonstration": "Nhảy dưới lực hút yếu và thay đổi hướng bật.",
+      "discovery": "Trên Bennu, cú bật dưới tốc độ thoát có thể kết thúc bằng một lượt rơi rất chậm. Tốc độ và hướng đẩy quyết định quỹ đạo.",
+      "emotion": "bất ngờ",
+      "ending": "TomHưng muốn bước từ từ sau khi rơi xuống.",
+      "rationale": "Tách rơi lại, quay quanh một thời gian và thoát.",
+      "scores": {
+        "curiosity": 2,
+        "clarity": 2,
+        "accuracy": 2,
+        "visual": 2,
+        "difference": 2,
+        "reuse": 2
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "hook",
+      "speech": "Nếu bạn nhảy trên một tiểu hành tinh thì sao? Tôi thử nhé. Bật nhẹ thôi mà chân đã rời mặt đá!",
+      "claim": "Bật chân trong trường hấp dẫn yếu tạo chuyển động khác xa trên Trái Đất.",
+      "question": "Liệu có hạ cánh lại?",
+      "sources": [
+        "bennu",
+        "osiris"
+      ],
+      "objective": "Giữ TomHưng, mốc hạ cánh và mặt đá trong khung khi cú bật bắt đầu.",
+      "nativeActing": true,
+      "limits": "Ví dụ tư duy trong đồ bảo hộ. Điều kiện Bennu không đại diện cho mọi tiểu hành tinh. Chuyển động minh họa định tính.",
+      "displayPhrases": [
+        {
+          "spoken": "Nếu bạn nhảy trên một tiểu hành tinh thì sao?",
+          "text": "Nhảy trên tiểu hành tinh?"
+        },
+        {
+          "spoken": "Tôi thử nhé. Bật nhẹ thôi mà chân đã rời mặt đá!",
+          "text": "Bật nhẹ mà đã rời mặt đá!"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "speech": "Ủa? Sao tôi chưa rơi xuống? Đây là Bennu, rộng cỡ nửa cây số. Nhìn từ đây, cái mốc bé tí!",
+      "claim": "Bennu rộng khoảng 0,5 km, lực hút yếu.",
+      "question": "Bennu lớn bao nhiêu?",
+      "sources": [
+        "bennu"
+      ],
+      "objective": "Phản ứng chưa chạm đất, rồi lùi máy ra toàn Bennu.",
+      "nativeActing": true,
+      "limits": "Ví dụ tư duy trong đồ bảo hộ. Điều kiện Bennu không đại diện cho mọi tiểu hành tinh. Chuyển động minh họa định tính.",
+      "displayPhrases": [
+        {
+          "spoken": "Ủa? Sao tôi chưa rơi xuống?",
+          "text": "Ủa? Sao chưa rơi xuống?"
+        },
+        {
+          "spoken": "Đây là Bennu, rộng cỡ nửa cây số.",
+          "text": "Bennu rộng cỡ 500 m."
+        },
+        {
+          "spoken": "Nhìn từ đây, cái mốc bé tí!",
+          "text": "Cái mốc bé tí!"
+        }
+      ]
+    },
+    {
+      "id": "return",
+      "speech": "Ở nhà, bật nhẹ là chạm đất ngay. Trên Bennu, lực kéo xuống yếu hơn nhiều. Cú bật nhẹ như của tôi có thể mất lâu hơn mới đáp.",
+      "claim": "Với cú bật đủ nhẹ và có rơi lại, gia tốc nhỏ cho thời gian bay lâu hơn.",
+      "question": "Vì sao rơi lâu?",
+      "sources": [
+        "bennu",
+        "osiris"
+      ],
+      "objective": "Cho TomHưng thử hai môi trường, dấu thời điểm về mặt đất.",
+      "nativeActing": true,
+      "limits": "Ví dụ tư duy trong đồ bảo hộ. Điều kiện Bennu không đại diện cho mọi tiểu hành tinh. Chuyển động minh họa định tính.",
+      "displayPhrases": [
+        {
+          "spoken": "Ở nhà, bật nhẹ là chạm đất ngay.",
+          "text": "Ở nhà, chạm đất ngay."
+        },
+        {
+          "spoken": "Trên Bennu, lực kéo xuống yếu hơn nhiều.",
+          "text": "Bennu kéo xuống yếu hơn."
+        },
+        {
+          "spoken": "Cú bật nhẹ như của tôi có thể mất lâu hơn mới đáp.",
+          "text": "Bật nhẹ, có thể lâu mới đáp."
+        }
+      ]
+    },
+    {
+      "id": "branch",
+      "speech": "Khoan, nếu tôi đạp mạnh hơn thì sao? Còn tùy hướng và chỗ bật. Đủ nhanh theo hướng thoát, tôi có thể bay luôn!",
+      "claim": "Vận tốc, hướng và vị trí ảnh hưởng quỹ đạo. Không khẳng định mọi cú nhảy đều thoát.",
+      "question": "Có khi nào đi luôn?",
+      "sources": [
+        "bennu"
+      ],
+      "objective": "Đổi góc và tách đường cong rơi lại khỏi đường thoát. Không ghi vận tốc giả.",
+      "nativeActing": false,
+      "limits": "Ví dụ tư duy trong đồ bảo hộ. Điều kiện Bennu không đại diện cho mọi tiểu hành tinh. Chuyển động minh họa định tính.",
+      "displayPhrases": [
+        {
+          "spoken": "Khoan, nếu tôi đạp mạnh hơn thì sao?",
+          "text": "Nếu tôi đạp mạnh hơn?"
+        },
+        {
+          "spoken": "Còn tùy hướng và chỗ bật.",
+          "text": "Hướng và chỗ bật."
+        },
+        {
+          "spoken": "Đủ nhanh theo hướng thoát, tôi có thể bay luôn!",
+          "text": "Đủ nhanh, có thể bay luôn!"
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "speech": "Tàu thăm dò từng thấy đá bật khỏi Bennu. Hạt này rơi về. Hạt kia bay vòng một lúc. Có hạt thoát hẳn!",
+      "claim": "NASA quan sát ba trường hợp đối với các hạt, không phải người nhảy thật.",
+      "question": "Điều gì được quan sát?",
+      "sources": [
+        "bennu"
+      ],
+      "objective": "Minh họa ba đường đi rõ ràng, tránh đè chữ lên nhân vật.",
+      "nativeActing": false,
+      "limits": "Ví dụ tư duy trong đồ bảo hộ. Điều kiện Bennu không đại diện cho mọi tiểu hành tinh. Chuyển động minh họa định tính.",
+      "displayPhrases": [
+        {
+          "spoken": "Tàu thăm dò từng thấy đá bật khỏi Bennu.",
+          "text": "Tàu thấy đá bật khỏi Bennu."
+        },
+        {
+          "spoken": "Hạt này rơi về. Hạt kia bay vòng một lúc. Có hạt thoát hẳn!",
+          "text": "Có hạt rơi, bay vòng hoặc thoát."
+        }
+      ]
+    },
+    {
+      "id": "ending",
+      "speech": "Chạm đất rồi! Lần sau tôi đi bộ thôi. Cái mốc đứng yên mà tôi đuổi mãi mới kịp!",
+      "claim": "Cú bật nhẹ trong ví dụ quay về bề mặt.",
+      "question": "Cú nhảy trong ví dụ kết thúc thế nào?",
+      "sources": [
+        "bennu"
+      ],
+      "objective": "TomHưng đáp gần mốc, đứng vững rồi bước thử. Nhịp kết gọi lại hình mở đầu.",
+      "nativeActing": true,
+      "limits": "Ví dụ tư duy trong đồ bảo hộ. Điều kiện Bennu không đại diện cho mọi tiểu hành tinh. Chuyển động minh họa định tính.",
+      "displayPhrases": [
+        {
+          "spoken": "Chạm đất rồi! Lần sau tôi đi bộ thôi.",
+          "text": "Đáp rồi! Lần sau đi bộ."
+        },
+        {
+          "spoken": "Cái mốc đứng yên mà tôi đuổi mãi mới kịp!",
+          "text": "Mốc đứng yên mà đuổi mãi!"
+        }
+      ]
+    }
+  ],
+  "thumbnailArt": {
+    "schema": "universal-thumbnail-v1",
+    "lines": [
+      "NHẢY TRÊN",
+      "TIỂU HÀNH TINH?!"
+    ],
+    "marks": [
+      [],
+      [
+        {
+          "text": "TIỂU HÀNH TINH",
+          "color": "yellow"
+        }
+      ]
+    ],
+    "composition": "low-angle",
+    "background": "terrain",
+    "palette": {
+      "top": "#15223F",
+      "bottom": "#384D76",
+      "accent": "#84ECE5"
+    },
+    "sourceIds": [
+      "bennu",
+      "osiris"
+    ],
+    "subject": "TomHưng nhấc khỏi mặt đá",
+    "phenomenon": "Gia tốc nhỏ trên Bennu",
+    "curiosity": "Bạn có đáp lại được không?",
+    "visualContrast": "Dáng bay và nền đá",
+    "characterIntent": "Đang lơ lửng",
+    "camera": "Góc rộng xiên qua mặt đá",
+    "foreground": "Mặt đá",
+    "backgroundIntent": "Xanh tím không gian",
+    "scaleRelationship": "Bennu nhỏ, mốc đáp thấp",
+    "metaphor": "Một cú nhảy kéo dài",
+    "science": "Kết quả phụ thuộc tốc độ và hướng bật",
+    "layers": [
+      {
+        "role": "background",
+        "asset": "orbit",
+        "x": 0.52,
+        "y": 0.48,
+        "scale": 1.55,
+        "color": "#8178B0"
+      },
+      {
+        "role": "subject",
+        "asset": "rock",
+        "x": 0.57,
+        "y": 0.59,
+        "scale": 1.34
+      },
+      {
+        "role": "character",
+        "pose": "floating",
+        "x": 0.4,
+        "y": 0.52,
+        "scale": 1.12
+      },
+      {
+        "role": "foreground",
+        "asset": "surface",
+        "x": 0.53,
+        "y": 0.88,
+        "scale": 1.48,
+        "color": "#8A75A0"
+      }
+    ]
+  },
+  "storytelling": {
+    "structure": "first-person-experience",
+    "secondary": "callback",
+    "hook": "Bật nhẹ khỏi mặt đá",
+    "reHook": "Nếu đạp mạnh hơn thì sao?",
+    "payoff": "Đủ nhẹ thì có thể đáp lại, lực kéo xuống rất yếu",
+    "ending": "Cái mốc đứng yên mà TomHưng đuổi mãi mới kịp"
+  }
+}

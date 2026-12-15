@@ -1,0 +1,492 @@
+{
+  "baseline": [
+    {
+      "group": "Hook và hài",
+      "episode": 11,
+      "shots": [
+        {
+          "shot": "s01_hook",
+          "voiceSha256": "d79431b96e4dfa6e5a61f4e9756badc84d534e45748c24746c6065d22538afcc",
+          "speed": 1.02,
+          "sentenceRates": [
+            {
+              "text": "Nếu người yêu bạn sống trên Sao Hỏa thì sao?",
+              "startMs": 100,
+              "endMs": 1820,
+              "syllablesPerSecond": 5.814
+            },
+            {
+              "text": "Dù người ấy trả lời ngay, bạn vẫn có thể đợi khoảng bốn mươi bốn phút.",
+              "startMs": 2400,
+              "endMs": 5560,
+              "syllablesPerSecond": 5.063
+            },
+            {
+              "text": "Tôi chỉ định hỏi xem em ăn cơm chưa!",
+              "startMs": 6040,
+              "endMs": 7640,
+              "syllablesPerSecond": 5.625
+            }
+          ],
+          "gapsBetweenSentencesMs": [
+            580,
+            480
+          ],
+          "visualPaddingBeyondWavMs": 30.67,
+          "alignmentMedian": 0.5372207760810852,
+          "underConfidence055": 16,
+          "seconds": 7.835,
+          "syllablesApprox": 35,
+          "syllablesPerSecond": 4.467,
+          "activeSyllablesPerSecond": 5.78,
+          "silenceRatio": 0.2272,
+          "silenceMedianMs": 420.0,
+          "silenceP95Ms": 518.0,
+          "longestSilenceMs": 520.0,
+          "quietSpansMs": [
+            [
+              0,
+              90
+            ],
+            [
+              1780,
+              2300
+            ],
+            [
+              3310,
+              3820
+            ],
+            [
+              5640,
+              6060
+            ],
+            [
+              7590,
+              7830
+            ]
+          ],
+          "energyContourDbfs": [
+            -15.9,
+            -20.7,
+            -21.1,
+            -21.6,
+            -20.4,
+            -20.9,
+            -19.8,
+            -17.7
+          ],
+          "f0Reliability": "ESTIMATE_VOICED_ONLY",
+          "f0HzP10MedianP90": [
+            93.4,
+            114.3,
+            128.2
+          ]
+        },
+        {
+          "shot": "s06_ending",
+          "voiceSha256": "a87612dd989e38c3fd3b26686ccf13c01868452b7aff68b4e838a381a6381fe5",
+          "speed": 1.02,
+          "sentenceRates": [
+            {
+              "text": "Điện thoại rung rồi.",
+              "startMs": 160,
+              "endMs": 960,
+              "syllablesPerSecond": 5.0
+            },
+            {
+              "text": "Đã xem.",
+              "startMs": 1640,
+              "endMs": 2080,
+              "syllablesPerSecond": 4.545
+            },
+            {
+              "text": "Ờ, vậy là mình biết tín hiệu đã tới.",
+              "startMs": 2640,
+              "endMs": 4640,
+              "syllablesPerSecond": 4.5
+            }
+          ],
+          "gapsBetweenSentencesMs": [
+            680,
+            560
+          ],
+          "visualPaddingBeyondWavMs": 8.0,
+          "alignmentMedian": 0.3784885188148716,
+          "underConfidence055": 7,
+          "seconds": 4.791,
+          "syllablesApprox": 15,
+          "syllablesPerSecond": 3.131,
+          "activeSyllablesPerSecond": 4.916,
+          "silenceRatio": 0.3631,
+          "silenceMedianMs": 465.0,
+          "silenceP95Ms": 592.5,
+          "longestSilenceMs": 600.0,
+          "quietSpansMs": [
+            [
+              950,
+              1550
+            ],
+            [
+              2030,
+              2580
+            ],
+            [
+              2810,
+              3190
+            ],
+            [
+              4580,
+              4790
+            ]
+          ],
+          "energyContourDbfs": [
+            -19.3,
+            -19.6,
+            -28.5,
+            -20.8,
+            -26.9,
+            -19.9,
+            -17.7,
+            -21.0
+          ],
+          "f0Reliability": "ESTIMATE_VOICED_ONLY",
+          "f0HzP10MedianP90": [
+            92.3,
+            113.2,
+            127.6
+          ]
+        }
+      ]
+    },
+    {
+      "group": "Giải thích có số",
+      "episode": 1,
+      "shots": [
+        {
+          "shot": "s02_orbit",
+          "voiceSha256": "29e5afa884247e694dedff46cb13d5690e37ee9ea8843f10efc6790cd51a926a",
+          "speed": 1.02,
+          "sentenceRates": [
+            {
+              "text": "Bắt đầu với chiếc đồng hồ thứ nhất.",
+              "startMs": 160,
+              "endMs": 1440,
+              "syllablesPerSecond": 6.25
+            },
+            {
+              "text": "Theo dấu Sao Kim đi quanh Mặt Trời.",
+              "startMs": 1940,
+              "endMs": 3260,
+              "syllablesPerSecond": 6.061
+            },
+            {
+              "text": "Sau khoảng hai trăm hai mươi lăm ngày Trái Đất, nó trở lại điểm xuất phát.",
+              "startMs": 3940,
+              "endMs": 7040,
+              "syllablesPerSecond": 5.161
+            }
+          ],
+          "gapsBetweenSentencesMs": [
+            500,
+            680
+          ],
+          "visualPaddingBeyondWavMs": 9.33,
+          "alignmentMedian": 0.4857149859308265,
+          "underConfidence055": 14,
+          "seconds": 7.223,
+          "syllablesApprox": 32,
+          "syllablesPerSecond": 4.43,
+          "activeSyllablesPerSecond": 6.0,
+          "silenceRatio": 0.2617,
+          "silenceMedianMs": 450.0,
+          "silenceP95Ms": 582.0,
+          "longestSilenceMs": 590.0,
+          "quietSpansMs": [
+            [
+              0,
+              90
+            ],
+            [
+              1420,
+              1870
+            ],
+            [
+              3260,
+              3810
+            ],
+            [
+              5430,
+              6020
+            ],
+            [
+              7010,
+              7220
+            ]
+          ],
+          "energyContourDbfs": [
+            -18.3,
+            -21.0,
+            -18.1,
+            -22.2,
+            -18.9,
+            -18.4,
+            -23.3,
+            -20.4
+          ],
+          "f0Reliability": "ESTIMATE_VOICED_ONLY",
+          "f0HzP10MedianP90": [
+            96.3,
+            114.3,
+            126.2
+          ]
+        },
+        {
+          "shot": "s03_spin",
+          "voiceSha256": "e767f21fe3b4cfe5842a32f183df4521887cca67087df912e75b6fc7dd6d9b64",
+          "speed": 1.02,
+          "sentenceRates": [
+            {
+              "text": "Giờ theo dõi vạch trên mặt hành tinh so với các ngôi sao xa.",
+              "startMs": 140,
+              "endMs": 2620,
+              "syllablesPerSecond": 5.645
+            },
+            {
+              "text": "Sao Kim tự quay rất chậm.",
+              "startMs": 3180,
+              "endMs": 4140,
+              "syllablesPerSecond": 6.25
+            },
+            {
+              "text": "Vạch đó cần khoảng hai trăm bốn mươi ba ngày mới về hướng cũ.",
+              "startMs": 4720,
+              "endMs": 7140,
+              "syllablesPerSecond": 5.785
+            }
+          ],
+          "gapsBetweenSentencesMs": [
+            560,
+            580
+          ],
+          "visualPaddingBeyondWavMs": 11.33,
+          "alignmentMedian": 0.48660182673484087,
+          "underConfidence055": 16,
+          "seconds": 7.321,
+          "syllablesApprox": 34,
+          "syllablesPerSecond": 4.644,
+          "activeSyllablesPerSecond": 5.619,
+          "silenceRatio": 0.1735,
+          "silenceMedianMs": 500.0,
+          "silenceP95Ms": 527.0,
+          "longestSilenceMs": 530.0,
+          "quietSpansMs": [
+            [
+              2610,
+              3110
+            ],
+            [
+              4160,
+              4690
+            ],
+            [
+              7080,
+              7320
+            ]
+          ],
+          "energyContourDbfs": [
+            -18.7,
+            -20.3,
+            -19.6,
+            -19.6,
+            -20.3,
+            -20.7,
+            -17.8,
+            -20.2
+          ],
+          "f0Reliability": "ESTIMATE_VOICED_ONLY",
+          "f0HzP10MedianP90": [
+            98.3,
+            106.9,
+            120.7
+          ]
+        }
+      ]
+    },
+    {
+      "group": "Hồi hộp và reveal",
+      "episode": 4,
+      "shots": [
+        {
+          "shot": "s01_hook",
+          "voiceSha256": "3d83707df519bbe9624305b68d0fa20cfa443bd6a24b8566a54456cf0d751e61",
+          "speed": 1.02,
+          "sentenceRates": [
+            {
+              "text": "Hành tinh gần Mặt Trời nhất lại có băng?",
+              "startMs": 100,
+              "endMs": 1600,
+              "syllablesPerSecond": 6.0
+            },
+            {
+              "text": "Đó là Sao Thủy.",
+              "startMs": 2160,
+              "endMs": 2820,
+              "syllablesPerSecond": 6.061
+            },
+            {
+              "text": "Ở vùng nắng gắt, đá có thể nóng đến khoảng bốn trăm ba mươi độ.",
+              "startMs": 3380,
+              "endMs": 6240,
+              "syllablesPerSecond": 5.245
+            },
+            {
+              "text": "Băng nước trốn ở đâu?",
+              "startMs": 6780,
+              "endMs": 7700,
+              "syllablesPerSecond": 5.435
+            }
+          ],
+          "gapsBetweenSentencesMs": [
+            560,
+            560,
+            540
+          ],
+          "visualPaddingBeyondWavMs": 20.67,
+          "alignmentMedian": 0.4766394919715822,
+          "underConfidence055": 15,
+          "seconds": 7.945,
+          "syllablesApprox": 33,
+          "syllablesPerSecond": 4.153,
+          "activeSyllablesPerSecond": 5.846,
+          "silenceRatio": 0.2895,
+          "silenceMedianMs": 420.0,
+          "silenceP95Ms": 537.5,
+          "longestSilenceMs": 550.0,
+          "quietSpansMs": [
+            [
+              1560,
+              2060
+            ],
+            [
+              2830,
+              3310
+            ],
+            [
+              3940,
+              4300
+            ],
+            [
+              4310,
+              4450
+            ],
+            [
+              6220,
+              6770
+            ],
+            [
+              7670,
+              7940
+            ]
+          ],
+          "energyContourDbfs": [
+            -18.6,
+            -21.4,
+            -18.4,
+            -22.0,
+            -23.4,
+            -19.2,
+            -20.4,
+            -19.6
+          ],
+          "f0Reliability": "ESTIMATE_VOICED_ONLY",
+          "f0HzP10MedianP90": [
+            93.4,
+            107.6,
+            128.3
+          ]
+        },
+        {
+          "shot": "s03_rim",
+          "voiceSha256": "8ab5b040b7a3856b39666595e5e7452bd8a309a9aae3e69ad08de0ca20ff511c",
+          "speed": 1.02,
+          "sentenceRates": [
+            {
+              "text": "Bây giờ nhìn xuống đáy một hố va chạm sâu.",
+              "startMs": 100,
+              "endMs": 1620,
+              "syllablesPerSecond": 6.579
+            },
+            {
+              "text": "Tia nắng có thể chạm vành hố mà chẳng tới đáy.",
+              "startMs": 2520,
+              "endMs": 4380,
+              "syllablesPerSecond": 5.914
+            },
+            {
+              "text": "Có những chỗ bóng tối tồn tại quanh năm, lạnh đủ để giữ băng nước.",
+              "startMs": 4960,
+              "endMs": 8040,
+              "syllablesPerSecond": 4.87
+            }
+          ],
+          "gapsBetweenSentencesMs": [
+            900,
+            580
+          ],
+          "visualPaddingBeyondWavMs": 5.33,
+          "alignmentMedian": 0.6098160445690155,
+          "underConfidence055": 13,
+          "seconds": 8.228,
+          "syllablesApprox": 36,
+          "syllablesPerSecond": 4.375,
+          "activeSyllablesPerSecond": 5.689,
+          "silenceRatio": 0.2309,
+          "silenceMedianMs": 390.0,
+          "silenceP95Ms": 598.0,
+          "longestSilenceMs": 600.0,
+          "quietSpansMs": [
+            [
+              0,
+              90
+            ],
+            [
+              1890,
+              2490
+            ],
+            [
+              4370,
+              4960
+            ],
+            [
+              6590,
+              6980
+            ],
+            [
+              7990,
+              8220
+            ]
+          ],
+          "energyContourDbfs": [
+            -18.7,
+            -18.7,
+            -18.9,
+            -20.2,
+            -23.0,
+            -20.7,
+            -19.3,
+            -16.9
+          ],
+          "f0Reliability": "ESTIMATE_VOICED_ONLY",
+          "f0HzP10MedianP90": [
+            91.3,
+            104.1,
+            127.0
+          ]
+        }
+      ]
+    }
+  ],
+  "thresholdDbfs": -42,
+  "minimumPauseMs": 80,
+  "silenceMethod": "10 ms RMS windows. Edit threshold -47 dBFS with 36 ms protected on both edges."
+}

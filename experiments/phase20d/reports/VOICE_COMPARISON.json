@@ -1,0 +1,1859 @@
+{
+  "variants": {
+    "A": {
+      "seconds": 44.551,
+      "syllablesApprox": 185,
+      "syllablesPerSecond": 4.153,
+      "activeSyllablesPerSecond": 5.701,
+      "silenceRatio": 0.2716,
+      "silenceMedianMs": 490.0,
+      "silenceP95Ms": 613.0,
+      "longestSilenceMs": 630.0,
+      "quietSpansMs": [
+        [
+          0,
+          90
+        ],
+        [
+          1780,
+          2300
+        ],
+        [
+          3320,
+          3820
+        ],
+        [
+          5640,
+          6060
+        ],
+        [
+          7590,
+          8140
+        ],
+        [
+          9100,
+          9620
+        ],
+        [
+          10110,
+          10270
+        ],
+        [
+          10280,
+          10650
+        ],
+        [
+          10880,
+          11260
+        ],
+        [
+          12660,
+          13290
+        ],
+        [
+          14620,
+          15070
+        ],
+        [
+          16470,
+          17010
+        ],
+        [
+          18630,
+          18750
+        ],
+        [
+          18760,
+          19210
+        ],
+        [
+          20220,
+          20630
+        ],
+        [
+          23180,
+          23690
+        ],
+        [
+          24730,
+          25260
+        ],
+        [
+          27660,
+          28280
+        ],
+        [
+          29790,
+          30290
+        ],
+        [
+          31060,
+          31540
+        ],
+        [
+          32170,
+          32530
+        ],
+        [
+          32540,
+          32680
+        ],
+        [
+          34450,
+          35000
+        ],
+        [
+          35900,
+          36420
+        ],
+        [
+          38220,
+          38820
+        ],
+        [
+          40690,
+          41280
+        ],
+        [
+          42920,
+          43300
+        ],
+        [
+          44340,
+          44550
+        ]
+      ],
+      "energyContourDbfs": [
+        -17.9,
+        -19.2,
+        -18.1,
+        -18.3,
+        -18.0,
+        -19.0,
+        -17.6,
+        -17.8
+      ],
+      "f0Reliability": "ESTIMATE_VOICED_ONLY",
+      "f0HzP10MedianP90": [
+        92.3,
+        111.1,
+        129.8
+      ],
+      "loudness": {
+        "lufs": -18.61,
+        "truePeakDbtp": -1.5
+      },
+      "sha256": "be5382e835edc76b42634be6534350a5b25b73e54333b1f3c56091fdf4c8e069",
+      "rateChangePercent": 0.0,
+      "durationReductionPercent": 0.0
+    },
+    "B": {
+      "seconds": 40.462,
+      "syllablesApprox": 185,
+      "syllablesPerSecond": 4.572,
+      "activeSyllablesPerSecond": 6.245,
+      "silenceRatio": 0.2679,
+      "silenceMedianMs": 445.0,
+      "silenceP95Ms": 553.0,
+      "longestSilenceMs": 570.0,
+      "quietSpansMs": [
+        [
+          0,
+          90
+        ],
+        [
+          1620,
+          2080
+        ],
+        [
+          3010,
+          3480
+        ],
+        [
+          5130,
+          5510
+        ],
+        [
+          6900,
+          7400
+        ],
+        [
+          8250,
+          8740
+        ],
+        [
+          9190,
+          9340
+        ],
+        [
+          9350,
+          9680
+        ],
+        [
+          9900,
+          10230
+        ],
+        [
+          11510,
+          12070
+        ],
+        [
+          13300,
+          13680
+        ],
+        [
+          14980,
+          15450
+        ],
+        [
+          16930,
+          17050
+        ],
+        [
+          17060,
+          17460
+        ],
+        [
+          18370,
+          18740
+        ],
+        [
+          21070,
+          21520
+        ],
+        [
+          22480,
+          22960
+        ],
+        [
+          25130,
+          25700
+        ],
+        [
+          27070,
+          27520
+        ],
+        [
+          28220,
+          28660
+        ],
+        [
+          29240,
+          29560
+        ],
+        [
+          29570,
+          29690
+        ],
+        [
+          31320,
+          31800
+        ],
+        [
+          32630,
+          33080
+        ],
+        [
+          34730,
+          35260
+        ],
+        [
+          36970,
+          37510
+        ],
+        [
+          39000,
+          39340
+        ],
+        [
+          40290,
+          40460
+        ]
+      ],
+      "energyContourDbfs": [
+        -17.9,
+        -19.2,
+        -17.9,
+        -18.3,
+        -17.9,
+        -18.9,
+        -17.5,
+        -17.8
+      ],
+      "f0Reliability": "ESTIMATE_VOICED_ONLY",
+      "f0HzP10MedianP90": [
+        92.6,
+        111.1,
+        127.8
+      ],
+      "loudness": {
+        "lufs": -18.63,
+        "truePeakDbtp": -1.5
+      },
+      "sha256": "0646f30ed2d49e3e3e3736ecb6268743caa68224415f7feed03cf8081d10cdfa",
+      "rateChangePercent": 10.09,
+      "durationReductionPercent": 9.18
+    },
+    "C": {
+      "seconds": 39.288,
+      "syllablesApprox": 185,
+      "syllablesPerSecond": 4.709,
+      "activeSyllablesPerSecond": 6.406,
+      "silenceRatio": 0.265,
+      "silenceMedianMs": 430.0,
+      "silenceP95Ms": 538.0,
+      "longestSilenceMs": 590.0,
+      "quietSpansMs": [
+        [
+          1540,
+          1970
+        ],
+        [
+          2860,
+          3300
+        ],
+        [
+          4870,
+          5210
+        ],
+        [
+          6550,
+          7030
+        ],
+        [
+          7810,
+          8290
+        ],
+        [
+          8700,
+          8840
+        ],
+        [
+          8850,
+          9160
+        ],
+        [
+          9360,
+          9680
+        ],
+        [
+          10860,
+          11410
+        ],
+        [
+          12660,
+          13050
+        ],
+        [
+          14370,
+          14860
+        ],
+        [
+          16390,
+          16490
+        ],
+        [
+          16500,
+          16900
+        ],
+        [
+          17830,
+          18190
+        ],
+        [
+          20570,
+          21020
+        ],
+        [
+          22000,
+          22480
+        ],
+        [
+          24700,
+          25290
+        ],
+        [
+          26580,
+          27010
+        ],
+        [
+          27680,
+          28080
+        ],
+        [
+          28630,
+          28940
+        ],
+        [
+          28950,
+          29070
+        ],
+        [
+          30610,
+          31080
+        ],
+        [
+          31850,
+          32290
+        ],
+        [
+          33850,
+          34360
+        ],
+        [
+          35990,
+          36490
+        ],
+        [
+          37900,
+          38230
+        ],
+        [
+          39130,
+          39280
+        ]
+      ],
+      "energyContourDbfs": [
+        -17.7,
+        -18.8,
+        -18.0,
+        -18.1,
+        -17.9,
+        -19.0,
+        -18.0,
+        -17.3
+      ],
+      "f0Reliability": "ESTIMATE_VOICED_ONLY",
+      "f0HzP10MedianP90": [
+        93.0,
+        111.1,
+        131.1
+      ],
+      "loudness": {
+        "lufs": -18.66,
+        "truePeakDbtp": -1.5
+      },
+      "sha256": "2faa82acd99ce97e764cf84bf654b9ede9bfe85744ff653a681fea44900f0aee",
+      "rateChangePercent": 13.39,
+      "durationReductionPercent": 11.81
+    },
+    "D": {
+      "seconds": 37.441,
+      "syllablesApprox": 185,
+      "syllablesPerSecond": 4.941,
+      "activeSyllablesPerSecond": 6.742,
+      "silenceRatio": 0.2671,
+      "silenceMedianMs": 410.0,
+      "silenceP95Ms": 532.0,
+      "longestSilenceMs": 560.0,
+      "quietSpansMs": [
+        [
+          1460,
+          1870
+        ],
+        [
+          2720,
+          3140
+        ],
+        [
+          4630,
+          4960
+        ],
+        [
+          6220,
+          6680
+        ],
+        [
+          7470,
+          7880
+        ],
+        [
+          8260,
+          8400
+        ],
+        [
+          8410,
+          8700
+        ],
+        [
+          8880,
+          9190
+        ],
+        [
+          10310,
+          10860
+        ],
+        [
+          12040,
+          12430
+        ],
+        [
+          13690,
+          14160
+        ],
+        [
+          15610,
+          15710
+        ],
+        [
+          15720,
+          16110
+        ],
+        [
+          17000,
+          17350
+        ],
+        [
+          19630,
+          20070
+        ],
+        [
+          21000,
+          21460
+        ],
+        [
+          23580,
+          24140
+        ],
+        [
+          25380,
+          25800
+        ],
+        [
+          26430,
+          26820
+        ],
+        [
+          27330,
+          27630
+        ],
+        [
+          27640,
+          27770
+        ],
+        [
+          29210,
+          29660
+        ],
+        [
+          30400,
+          30810
+        ],
+        [
+          32290,
+          32780
+        ],
+        [
+          34320,
+          34800
+        ],
+        [
+          36130,
+          36450
+        ],
+        [
+          37310,
+          37440
+        ]
+      ],
+      "energyContourDbfs": [
+        -18.0,
+        -19.1,
+        -18.1,
+        -18.2,
+        -18.0,
+        -18.7,
+        -17.8,
+        -17.2
+      ],
+      "f0Reliability": "ESTIMATE_VOICED_ONLY",
+      "f0HzP10MedianP90": [
+        93.0,
+        109.1,
+        129.0
+      ],
+      "loudness": {
+        "lufs": -18.72,
+        "truePeakDbtp": -1.5
+      },
+      "sha256": "4e8dc1bcc0f73a26f5de55caca1894b67e4fd2abaa99ab8e397c826ff3d1a273",
+      "rateChangePercent": 18.97,
+      "durationReductionPercent": 15.96
+    }
+  },
+  "trials": [
+    {
+      "variant": "A",
+      "group": "Hook và hài",
+      "groupIndex": 1,
+      "audioLocalName": "A-1-section.wav",
+      "text": "Nếu người yêu bạn sống trên Sao Hỏa thì sao? Dù người ấy trả lời ngay, bạn vẫn có thể đợi khoảng bốn mươi bốn phút. Tôi chỉ định hỏi xem em ăn cơm chưa! Điện thoại rung rồi. Đã xem. Ờ, vậy là mình biết tín hiệu đã tới.",
+      "gainDb": 1.48,
+      "measuredLoudness": {
+        "lufs": -18.93,
+        "truePeakDbtp": -1.5
+      },
+      "clippedSamples": 0,
+      "measurements": {
+        "seconds": 12.867,
+        "syllablesApprox": 50,
+        "syllablesPerSecond": 3.886,
+        "activeSyllablesPerSecond": 5.461,
+        "silenceRatio": 0.2883,
+        "silenceMedianMs": 400.0,
+        "silenceP95Ms": 536.5,
+        "longestSilenceMs": 550.0,
+        "quietSpansMs": [
+          [
+            0,
+            90
+          ],
+          [
+            1780,
+            2300
+          ],
+          [
+            3320,
+            3820
+          ],
+          [
+            5640,
+            6060
+          ],
+          [
+            7590,
+            8140
+          ],
+          [
+            9100,
+            9620
+          ],
+          [
+            10110,
+            10270
+          ],
+          [
+            10280,
+            10650
+          ],
+          [
+            10880,
+            11260
+          ],
+          [
+            12660,
+            12860
+          ]
+        ],
+        "energyContourDbfs": [
+          -15.7,
+          -19.3,
+          -19.8,
+          -18.9,
+          -17.5,
+          -19.2,
+          -22.1,
+          -17.4
+        ],
+        "f0Reliability": "ESTIMATE_VOICED_ONLY",
+        "f0HzP10MedianP90": [
+          91.6,
+          112.1,
+          131.1
+        ]
+      },
+      "processing": [
+        {
+          "role": "HOOK",
+          "source": "d79431b96e4dfa6e5a61f4e9756badc84d534e45748c24746c6065d22538afcc",
+          "cacheKey": "2125960ee073202aeee79d0342697f11667bcb6dcb8d6236a4f924e08c026771",
+          "cacheHit": false,
+          "processingSeconds": 0.0415,
+          "synthesisSeconds": 0,
+          "pauseEdits": [],
+          "roleTempo": null
+        },
+        {
+          "role": "PUNCHLINE",
+          "source": "a87612dd989e38c3fd3b26686ccf13c01868452b7aff68b4e838a381a6381fe5",
+          "cacheKey": "32d6a74ed2f7fe9fc43bd98e22ad7e6a8fccbf87f7985fcd1efb0fd9a329c4e4",
+          "cacheHit": false,
+          "processingSeconds": 0.0384,
+          "synthesisSeconds": 0,
+          "pauseEdits": [],
+          "roleTempo": null
+        }
+      ]
+    },
+    {
+      "variant": "B",
+      "group": "Hook và hài",
+      "groupIndex": 1,
+      "audioLocalName": "B-1-section.wav",
+      "text": "Nếu người yêu bạn sống trên Sao Hỏa thì sao? Dù người ấy trả lời ngay, bạn vẫn có thể đợi khoảng bốn mươi bốn phút. Tôi chỉ định hỏi xem em ăn cơm chưa! Điện thoại rung rồi. Đã xem. Ờ, vậy là mình biết tín hiệu đã tới.",
+      "gainDb": 1.49,
+      "measuredLoudness": {
+        "lufs": -19.05,
+        "truePeakDbtp": -1.5
+      },
+      "clippedSamples": 0,
+      "measurements": {
+        "seconds": 11.663,
+        "syllablesApprox": 50,
+        "syllablesPerSecond": 4.287,
+        "activeSyllablesPerSecond": 6.015,
+        "silenceRatio": 0.2872,
+        "silenceMedianMs": 355.0,
+        "silenceP95Ms": 495.5,
+        "longestSilenceMs": 500.0,
+        "quietSpansMs": [
+          [
+            0,
+            90
+          ],
+          [
+            1620,
+            2080
+          ],
+          [
+            3010,
+            3480
+          ],
+          [
+            5130,
+            5510
+          ],
+          [
+            6900,
+            7400
+          ],
+          [
+            8250,
+            8740
+          ],
+          [
+            9190,
+            9340
+          ],
+          [
+            9350,
+            9680
+          ],
+          [
+            9900,
+            10230
+          ],
+          [
+            11510,
+            11660
+          ]
+        ],
+        "energyContourDbfs": [
+          -15.7,
+          -19.4,
+          -19.6,
+          -18.9,
+          -17.4,
+          -19.3,
+          -22.2,
+          -17.3
+        ],
+        "f0Reliability": "ESTIMATE_VOICED_ONLY",
+        "f0HzP10MedianP90": [
+          94.1,
+          112.1,
+          126.3
+        ]
+      },
+      "processing": [
+        {
+          "role": "HOOK",
+          "source": "d79431b96e4dfa6e5a61f4e9756badc84d534e45748c24746c6065d22538afcc",
+          "cacheKey": "87b3882a860524b36e20ea8327e0997cc69d68e019d64ebcb18be132545e6500",
+          "cacheHit": false,
+          "processingSeconds": 0.0671,
+          "synthesisSeconds": 0,
+          "pauseEdits": [],
+          "roleTempo": [
+            1.1,
+            1.1,
+            1.1
+          ]
+        },
+        {
+          "role": "PUNCHLINE",
+          "source": "a87612dd989e38c3fd3b26686ccf13c01868452b7aff68b4e838a381a6381fe5",
+          "cacheKey": "c8852f253370d976d0b2ec8e8a6888d30499093a0e06f64520148c67ae8ea735",
+          "cacheHit": false,
+          "processingSeconds": 0.0615,
+          "synthesisSeconds": 0,
+          "pauseEdits": [],
+          "roleTempo": [
+            1.1,
+            1.1,
+            1.1
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "C",
+      "group": "Hook và hài",
+      "groupIndex": 1,
+      "audioLocalName": "C-1-section.wav",
+      "text": "Nếu người yêu bạn sống trên Sao Hỏa thì sao? Dù người ấy trả lời ngay, bạn vẫn có thể đợi khoảng bốn mươi bốn phút. Tôi chỉ định hỏi xem em ăn cơm chưa! Điện thoại rung rồi. Đã xem. Ờ, vậy là mình biết tín hiệu đã tới.",
+      "gainDb": 1.67,
+      "measuredLoudness": {
+        "lufs": -18.97,
+        "truePeakDbtp": -1.5
+      },
+      "clippedSamples": 0,
+      "measurements": {
+        "seconds": 11.003,
+        "syllablesApprox": 50,
+        "syllablesPerSecond": 4.544,
+        "activeSyllablesPerSecond": 6.311,
+        "silenceRatio": 0.2799,
+        "silenceMedianMs": 340.0,
+        "silenceP95Ms": 480.0,
+        "longestSilenceMs": 480.0,
+        "quietSpansMs": [
+          [
+            1540,
+            1970
+          ],
+          [
+            2860,
+            3300
+          ],
+          [
+            4870,
+            5210
+          ],
+          [
+            6550,
+            7030
+          ],
+          [
+            7810,
+            8290
+          ],
+          [
+            8700,
+            8840
+          ],
+          [
+            8850,
+            9160
+          ],
+          [
+            9360,
+            9680
+          ],
+          [
+            10860,
+            11000
+          ]
+        ],
+        "energyContourDbfs": [
+          -15.4,
+          -19.4,
+          -19.1,
+          -18.4,
+          -17.2,
+          -19.1,
+          -22.3,
+          -17.2
+        ],
+        "f0Reliability": "ESTIMATE_VOICED_ONLY",
+        "f0HzP10MedianP90": [
+          91.6,
+          115.9,
+          132.6
+        ]
+      },
+      "processing": [
+        {
+          "role": "HOOK",
+          "source": "d79431b96e4dfa6e5a61f4e9756badc84d534e45748c24746c6065d22538afcc",
+          "cacheKey": "8faf15737f7a7467ab6e5d6c72a0ae3a3978d939f887b26d3b70d73bb09f7017",
+          "cacheHit": false,
+          "processingSeconds": 0.0699,
+          "synthesisSeconds": 0,
+          "pauseEdits": [],
+          "roleTempo": [
+            1.16,
+            1.18,
+            1.08
+          ]
+        },
+        {
+          "role": "PUNCHLINE",
+          "source": "a87612dd989e38c3fd3b26686ccf13c01868452b7aff68b4e838a381a6381fe5",
+          "cacheKey": "f4e74119c90729528d9afeaf5cd7065da9fa31c289f8221673cf9e04fbe04bcc",
+          "cacheHit": false,
+          "processingSeconds": 0.0641,
+          "synthesisSeconds": 0,
+          "pauseEdits": [],
+          "roleTempo": [
+            1.16,
+            1.18,
+            1.08
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "D",
+      "group": "Hook và hài",
+      "groupIndex": 1,
+      "audioLocalName": "D-1-section.wav",
+      "text": "Nếu người yêu bạn sống trên Sao Hỏa thì sao? Dù người ấy trả lời ngay, bạn vẫn có thể đợi khoảng bốn mươi bốn phút. Tôi chỉ định hỏi xem em ăn cơm chưa! Điện thoại rung rồi. Đã xem. Ờ, vậy là mình biết tín hiệu đã tới.",
+      "gainDb": 1.49,
+      "measuredLoudness": {
+        "lufs": -19.32,
+        "truePeakDbtp": -1.5
+      },
+      "clippedSamples": 0,
+      "measurements": {
+        "seconds": 10.457,
+        "syllablesApprox": 50,
+        "syllablesPerSecond": 4.782,
+        "activeSyllablesPerSecond": 6.626,
+        "silenceRatio": 0.2783,
+        "silenceMedianMs": 330.0,
+        "silenceP95Ms": 444.0,
+        "longestSilenceMs": 460.0,
+        "quietSpansMs": [
+          [
+            1460,
+            1870
+          ],
+          [
+            2720,
+            3140
+          ],
+          [
+            4630,
+            4960
+          ],
+          [
+            6220,
+            6680
+          ],
+          [
+            7470,
+            7880
+          ],
+          [
+            8260,
+            8400
+          ],
+          [
+            8410,
+            8700
+          ],
+          [
+            8880,
+            9190
+          ],
+          [
+            10310,
+            10450
+          ]
+        ],
+        "energyContourDbfs": [
+          -15.6,
+          -19.5,
+          -19.6,
+          -18.6,
+          -17.6,
+          -19.4,
+          -22.5,
+          -17.5
+        ],
+        "f0Reliability": "ESTIMATE_VOICED_ONLY",
+        "f0HzP10MedianP90": [
+          92.6,
+          109.1,
+          129.3
+        ]
+      },
+      "processing": [
+        {
+          "role": "HOOK",
+          "source": "d79431b96e4dfa6e5a61f4e9756badc84d534e45748c24746c6065d22538afcc",
+          "cacheKey": "3405ddaebfcffb61128cf868a523f62d42d9a6c3998464ff7d985b4e234aeb7d",
+          "cacheHit": false,
+          "processingSeconds": 0.0684,
+          "synthesisSeconds": 0,
+          "pauseEdits": [],
+          "roleTempo": [
+            1.22,
+            1.25,
+            1.13
+          ]
+        },
+        {
+          "role": "PUNCHLINE",
+          "source": "a87612dd989e38c3fd3b26686ccf13c01868452b7aff68b4e838a381a6381fe5",
+          "cacheKey": "a1bbe3ac525130d2654654c1f7cc323ff752c55698af57f91925ec2cb5eca16d",
+          "cacheHit": false,
+          "processingSeconds": 0.0624,
+          "synthesisSeconds": 0,
+          "pauseEdits": [],
+          "roleTempo": [
+            1.22,
+            1.25,
+            1.13
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "A",
+      "group": "Giải thích có số",
+      "groupIndex": 2,
+      "audioLocalName": "A-2-section.wav",
+      "text": "Bắt đầu với chiếc đồng hồ thứ nhất. Theo dấu Sao Kim đi quanh Mặt Trời. Sau khoảng hai trăm hai mươi lăm ngày Trái Đất, nó trở lại điểm xuất phát. Giờ theo dõi vạch trên mặt hành tinh so với các ngôi sao xa. Sao Kim tự quay rất chậm. Vạch đó cần khoảng hai trăm bốn mươi ba ngày mới về hướng cũ.",
+      "gainDb": 1.57,
+      "measuredLoudness": {
+        "lufs": -18.7,
+        "truePeakDbtp": -1.5
+      },
+      "clippedSamples": 0,
+      "measurements": {
+        "seconds": 14.694,
+        "syllablesApprox": 66,
+        "syllablesPerSecond": 4.491,
+        "activeSyllablesPerSecond": 5.818,
+        "silenceRatio": 0.228,
+        "silenceMedianMs": 480.0,
+        "silenceP95Ms": 572.5,
+        "longestSilenceMs": 590.0,
+        "quietSpansMs": [
+          [
+            0,
+            90
+          ],
+          [
+            1420,
+            1870
+          ],
+          [
+            3270,
+            3810
+          ],
+          [
+            5430,
+            6020
+          ],
+          [
+            7020,
+            7430
+          ],
+          [
+            9980,
+            10490
+          ],
+          [
+            11530,
+            12060
+          ],
+          [
+            14460,
+            14690
+          ]
+        ],
+        "energyContourDbfs": [
+          -17.9,
+          -18.2,
+          -17.2,
+          -20.1,
+          -17.9,
+          -18.0,
+          -18.9,
+          -17.2
+        ],
+        "f0Reliability": "ESTIMATE_VOICED_ONLY",
+        "f0HzP10MedianP90": [
+          94.3,
+          111.6,
+          130.6
+        ]
+      },
+      "processing": [
+        {
+          "role": "EXPLANATION",
+          "source": "29e5afa884247e694dedff46cb13d5690e37ee9ea8843f10efc6790cd51a926a",
+          "cacheKey": "0efcc457316ebf4351ff332b84d4d4f6353eaf7e1260f331e75b46d7b938b540",
+          "cacheHit": false,
+          "processingSeconds": 0.0395,
+          "synthesisSeconds": 0,
+          "pauseEdits": [],
+          "roleTempo": null
+        },
+        {
+          "role": "COMPARISON",
+          "source": "e767f21fe3b4cfe5842a32f183df4521887cca67087df912e75b6fc7dd6d9b64",
+          "cacheKey": "6279c9f0a76d640993dcac06607895894111ad596ab6fecbb4bfc9e84b18c3b1",
+          "cacheHit": false,
+          "processingSeconds": 0.0398,
+          "synthesisSeconds": 0,
+          "pauseEdits": [],
+          "roleTempo": null
+        }
+      ]
+    },
+    {
+      "variant": "B",
+      "group": "Giải thích có số",
+      "groupIndex": 2,
+      "audioLocalName": "B-2-section.wav",
+      "text": "Bắt đầu với chiếc đồng hồ thứ nhất. Theo dấu Sao Kim đi quanh Mặt Trời. Sau khoảng hai trăm hai mươi lăm ngày Trái Đất, nó trở lại điểm xuất phát. Giờ theo dõi vạch trên mặt hành tinh so với các ngôi sao xa. Sao Kim tự quay rất chậm. Vạch đó cần khoảng hai trăm bốn mươi ba ngày mới về hướng cũ.",
+      "gainDb": 1.58,
+      "measuredLoudness": {
+        "lufs": -18.67,
+        "truePeakDbtp": -1.5
+      },
+      "clippedSamples": 0,
+      "measurements": {
+        "seconds": 13.321,
+        "syllablesApprox": 66,
+        "syllablesPerSecond": 4.955,
+        "activeSyllablesPerSecond": 6.315,
+        "silenceRatio": 0.2155,
+        "silenceMedianMs": 400.0,
+        "silenceP95Ms": 480.0,
+        "longestSilenceMs": 480.0,
+        "quietSpansMs": [
+          [
+            1300,
+            1690
+          ],
+          [
+            2980,
+            3460
+          ],
+          [
+            4960,
+            5050
+          ],
+          [
+            5060,
+            5470
+          ],
+          [
+            6380,
+            6750
+          ],
+          [
+            9070,
+            9530
+          ],
+          [
+            10480,
+            10960
+          ],
+          [
+            13130,
+            13320
+          ]
+        ],
+        "energyContourDbfs": [
+          -17.7,
+          -18.1,
+          -17.1,
+          -20.0,
+          -17.9,
+          -18.0,
+          -18.9,
+          -17.1
+        ],
+        "f0Reliability": "ESTIMATE_VOICED_ONLY",
+        "f0HzP10MedianP90": [
+          91.3,
+          111.9,
+          129.4
+        ]
+      },
+      "processing": [
+        {
+          "role": "EXPLANATION",
+          "source": "29e5afa884247e694dedff46cb13d5690e37ee9ea8843f10efc6790cd51a926a",
+          "cacheKey": "e965ce0d9b0de92ea8a538a33b44634ed46300b6cfb039840077ca24fdbff85a",
+          "cacheHit": false,
+          "processingSeconds": 0.0657,
+          "synthesisSeconds": 0,
+          "pauseEdits": [],
+          "roleTempo": [
+            1.1,
+            1.1,
+            1.1
+          ]
+        },
+        {
+          "role": "COMPARISON",
+          "source": "e767f21fe3b4cfe5842a32f183df4521887cca67087df912e75b6fc7dd6d9b64",
+          "cacheKey": "58e2127e46c4e4f20554b182555c41303efe5fa544fa6fbbb1e547659a4911cf",
+          "cacheHit": false,
+          "processingSeconds": 0.0665,
+          "synthesisSeconds": 0,
+          "pauseEdits": [],
+          "roleTempo": [
+            1.1,
+            1.1,
+            1.1
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "C",
+      "group": "Giải thích có số",
+      "groupIndex": 2,
+      "audioLocalName": "C-2-section.wav",
+      "text": "Bắt đầu với chiếc đồng hồ thứ nhất. Theo dấu Sao Kim đi quanh Mặt Trời. Sau khoảng hai trăm hai mươi lăm ngày Trái Đất, nó trở lại điểm xuất phát. Giờ theo dõi vạch trên mặt hành tinh so với các ngôi sao xa. Sao Kim tự quay rất chậm. Vạch đó cần khoảng hai trăm bốn mươi ba ngày mới về hướng cũ.",
+      "gainDb": 1.58,
+      "measuredLoudness": {
+        "lufs": -18.64,
+        "truePeakDbtp": -1.5
+      },
+      "clippedSamples": 0,
+      "measurements": {
+        "seconds": 13.564,
+        "syllablesApprox": 66,
+        "syllablesPerSecond": 4.866,
+        "activeSyllablesPerSecond": 6.178,
+        "silenceRatio": 0.2123,
+        "silenceMedianMs": 400.0,
+        "silenceP95Ms": 483.0,
+        "longestSilenceMs": 490.0,
+        "quietSpansMs": [
+          [
+            1320,
+            1720
+          ],
+          [
+            3030,
+            3520
+          ],
+          [
+            5050,
+            5150
+          ],
+          [
+            5160,
+            5560
+          ],
+          [
+            6490,
+            6850
+          ],
+          [
+            9230,
+            9690
+          ],
+          [
+            10670,
+            11140
+          ],
+          [
+            13360,
+            13560
+          ]
+        ],
+        "energyContourDbfs": [
+          -17.7,
+          -18.1,
+          -17.0,
+          -20.1,
+          -17.8,
+          -17.9,
+          -19.0,
+          -17.1
+        ],
+        "f0Reliability": "ESTIMATE_VOICED_ONLY",
+        "f0HzP10MedianP90": [
+          89.8,
+          110.6,
+          125.8
+        ]
+      },
+      "processing": [
+        {
+          "role": "EXPLANATION",
+          "source": "29e5afa884247e694dedff46cb13d5690e37ee9ea8843f10efc6790cd51a926a",
+          "cacheKey": "b790fdfcf396f24c3c36a8364f796a2b8073d450032a32b069cc9086f1fb63f4",
+          "cacheHit": false,
+          "processingSeconds": 0.0673,
+          "synthesisSeconds": 0,
+          "pauseEdits": [],
+          "roleTempo": [
+            1.16,
+            1.18,
+            1.08
+          ]
+        },
+        {
+          "role": "COMPARISON",
+          "source": "e767f21fe3b4cfe5842a32f183df4521887cca67087df912e75b6fc7dd6d9b64",
+          "cacheKey": "3985ed7581989ef9df32b66fbb570dacf453d7488a6207078392c81cca8239e5",
+          "cacheHit": false,
+          "processingSeconds": 0.064,
+          "synthesisSeconds": 0,
+          "pauseEdits": [],
+          "roleTempo": [
+            1.16,
+            1.18,
+            1.08
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "D",
+      "group": "Giải thích có số",
+      "groupIndex": 2,
+      "audioLocalName": "D-2-section.wav",
+      "text": "Bắt đầu với chiếc đồng hồ thứ nhất. Theo dấu Sao Kim đi quanh Mặt Trời. Sau khoảng hai trăm hai mươi lăm ngày Trái Đất, nó trở lại điểm xuất phát. Giờ theo dõi vạch trên mặt hành tinh so với các ngôi sao xa. Sao Kim tự quay rất chậm. Vạch đó cần khoảng hai trăm bốn mươi ba ngày mới về hướng cũ.",
+      "gainDb": 1.58,
+      "measuredLoudness": {
+        "lufs": -18.85,
+        "truePeakDbtp": -1.5
+      },
+      "clippedSamples": 0,
+      "measurements": {
+        "seconds": 12.982,
+        "syllablesApprox": 66,
+        "syllablesPerSecond": 5.084,
+        "activeSyllablesPerSecond": 6.475,
+        "silenceRatio": 0.2149,
+        "silenceMedianMs": 390.0,
+        "silenceP95Ms": 466.5,
+        "longestSilenceMs": 470.0,
+        "quietSpansMs": [
+          [
+            1250,
+            1640
+          ],
+          [
+            2900,
+            3370
+          ],
+          [
+            4820,
+            4920
+          ],
+          [
+            4930,
+            5320
+          ],
+          [
+            6210,
+            6560
+          ],
+          [
+            8840,
+            9280
+          ],
+          [
+            10210,
+            10670
+          ],
+          [
+            12790,
+            12980
+          ]
+        ],
+        "energyContourDbfs": [
+          -17.7,
+          -18.1,
+          -17.1,
+          -20.4,
+          -17.8,
+          -18.1,
+          -19.0,
+          -17.2
+        ],
+        "f0Reliability": "ESTIMATE_VOICED_ONLY",
+        "f0HzP10MedianP90": [
+          95.0,
+          110.9,
+          127.1
+        ]
+      },
+      "processing": [
+        {
+          "role": "EXPLANATION",
+          "source": "29e5afa884247e694dedff46cb13d5690e37ee9ea8843f10efc6790cd51a926a",
+          "cacheKey": "a6006b145b9158f95cfddf4f33d03df378c6dd6063176dce5fb9edc1b2a37a3c",
+          "cacheHit": false,
+          "processingSeconds": 0.0668,
+          "synthesisSeconds": 0,
+          "pauseEdits": [],
+          "roleTempo": [
+            1.22,
+            1.25,
+            1.13
+          ]
+        },
+        {
+          "role": "COMPARISON",
+          "source": "e767f21fe3b4cfe5842a32f183df4521887cca67087df912e75b6fc7dd6d9b64",
+          "cacheKey": "7339c95b662246ee70600f4019db9dd0d02c8171d89a8bf4fbc9ad3105f2622c",
+          "cacheHit": false,
+          "processingSeconds": 0.0674,
+          "synthesisSeconds": 0,
+          "pauseEdits": [],
+          "roleTempo": [
+            1.22,
+            1.25,
+            1.13
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "A",
+      "group": "Hồi hộp và reveal",
+      "groupIndex": 3,
+      "audioLocalName": "A-3-section.wav",
+      "text": "Hành tinh gần Mặt Trời nhất lại có băng? Đó là Sao Thủy. Ở vùng nắng gắt, đá có thể nóng đến khoảng bốn trăm ba mươi độ. Băng nước trốn ở đâu? Bây giờ nhìn xuống đáy một hố va chạm sâu. Tia nắng có thể chạm vành hố mà chẳng tới đáy. Có những chỗ bóng tối tồn tại quanh năm, lạnh đủ để giữ băng nước.",
+      "gainDb": 1.69,
+      "measuredLoudness": {
+        "lufs": -18.39,
+        "truePeakDbtp": -1.5
+      },
+      "clippedSamples": 0,
+      "measurements": {
+        "seconds": 16.323,
+        "syllablesApprox": 69,
+        "syllablesPerSecond": 4.227,
+        "activeSyllablesPerSecond": 5.744,
+        "silenceRatio": 0.264,
+        "silenceMedianMs": 490.0,
+        "silenceP95Ms": 595.5,
+        "longestSilenceMs": 600.0,
+        "quietSpansMs": [
+          [
+            1560,
+            2060
+          ],
+          [
+            2830,
+            3310
+          ],
+          [
+            3940,
+            4300
+          ],
+          [
+            4320,
+            4450
+          ],
+          [
+            6220,
+            6770
+          ],
+          [
+            7670,
+            8190
+          ],
+          [
+            9990,
+            10590
+          ],
+          [
+            12470,
+            13060
+          ],
+          [
+            14690,
+            15070
+          ],
+          [
+            16120,
+            16320
+          ]
+        ],
+        "energyContourDbfs": [
+          -18.2,
+          -18.2,
+          -18.4,
+          -19.2,
+          -17.0,
+          -17.7,
+          -20.1,
+          -16.2
+        ],
+        "f0Reliability": "ESTIMATE_VOICED_ONLY",
+        "f0HzP10MedianP90": [
+          93.0,
+          107.6,
+          127.7
+        ]
+      },
+      "processing": [
+        {
+          "role": "SUSPENSE",
+          "source": "3d83707df519bbe9624305b68d0fa20cfa443bd6a24b8566a54456cf0d751e61",
+          "cacheKey": "51534149f000c3a48281081249b5fd09028c66d0d0831feaf6da53202612dd9f",
+          "cacheHit": false,
+          "processingSeconds": 0.0405,
+          "synthesisSeconds": 0,
+          "pauseEdits": [],
+          "roleTempo": null
+        },
+        {
+          "role": "REVEAL",
+          "source": "8ab5b040b7a3856b39666595e5e7452bd8a309a9aae3e69ad08de0ca20ff511c",
+          "cacheKey": "bbcf37eb5b876fe0bfc281be64314114c91533a881e97946d8d726759d02ae79",
+          "cacheHit": false,
+          "processingSeconds": 0.0416,
+          "synthesisSeconds": 0,
+          "pauseEdits": [],
+          "roleTempo": null
+        }
+      ]
+    },
+    {
+      "variant": "B",
+      "group": "Hồi hộp và reveal",
+      "groupIndex": 3,
+      "audioLocalName": "B-3-section.wav",
+      "text": "Hành tinh gần Mặt Trời nhất lại có băng? Đó là Sao Thủy. Ở vùng nắng gắt, đá có thể nóng đến khoảng bốn trăm ba mươi độ. Băng nước trốn ở đâu? Bây giờ nhìn xuống đáy một hố va chạm sâu. Tia nắng có thể chạm vành hố mà chẳng tới đáy. Có những chỗ bóng tối tồn tại quanh năm, lạnh đủ để giữ băng nước.",
+      "gainDb": 1.7,
+      "measuredLoudness": {
+        "lufs": -18.46,
+        "truePeakDbtp": -1.5
+      },
+      "clippedSamples": 0,
+      "measurements": {
+        "seconds": 14.812,
+        "syllablesApprox": 69,
+        "syllablesPerSecond": 4.658,
+        "activeSyllablesPerSecond": 6.288,
+        "silenceRatio": 0.2592,
+        "silenceMedianMs": 445.0,
+        "silenceP95Ms": 535.5,
+        "longestSilenceMs": 540.0,
+        "quietSpansMs": [
+          [
+            1420,
+            1870
+          ],
+          [
+            2570,
+            3010
+          ],
+          [
+            3590,
+            3910
+          ],
+          [
+            3920,
+            4040
+          ],
+          [
+            5670,
+            6150
+          ],
+          [
+            6980,
+            7430
+          ],
+          [
+            9080,
+            9610
+          ],
+          [
+            11320,
+            11860
+          ],
+          [
+            13350,
+            13690
+          ],
+          [
+            14640,
+            14810
+          ]
+        ],
+        "energyContourDbfs": [
+          -18.1,
+          -18.1,
+          -18.5,
+          -19.0,
+          -16.9,
+          -17.5,
+          -19.9,
+          -16.3
+        ],
+        "f0Reliability": "ESTIMATE_VOICED_ONLY",
+        "f0HzP10MedianP90": [
+          96.0,
+          107.6,
+          124.2
+        ]
+      },
+      "processing": [
+        {
+          "role": "SUSPENSE",
+          "source": "3d83707df519bbe9624305b68d0fa20cfa443bd6a24b8566a54456cf0d751e61",
+          "cacheKey": "a880bdb2d2f9fefb082ee08049293b942207da7ec0bce7b8495ba257453f25a9",
+          "cacheHit": false,
+          "processingSeconds": 0.0641,
+          "synthesisSeconds": 0,
+          "pauseEdits": [],
+          "roleTempo": [
+            1.1,
+            1.1,
+            1.1
+          ]
+        },
+        {
+          "role": "REVEAL",
+          "source": "8ab5b040b7a3856b39666595e5e7452bd8a309a9aae3e69ad08de0ca20ff511c",
+          "cacheKey": "39aea2734b887ba06bfe46d8a6b95b9a0f3ad5dcfa5b4c4116cc626244e52cad",
+          "cacheHit": false,
+          "processingSeconds": 0.0652,
+          "synthesisSeconds": 0,
+          "pauseEdits": [],
+          "roleTempo": [
+            1.1,
+            1.1,
+            1.1
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "C",
+      "group": "Hồi hộp và reveal",
+      "groupIndex": 3,
+      "audioLocalName": "C-3-section.wav",
+      "text": "Hành tinh gần Mặt Trời nhất lại có băng? Đó là Sao Thủy. Ở vùng nắng gắt, đá có thể nóng đến khoảng bốn trăm ba mươi độ. Băng nước trốn ở đâu? Bây giờ nhìn xuống đáy một hố va chạm sâu. Tia nắng có thể chạm vành hố mà chẳng tới đáy. Có những chỗ bóng tối tồn tại quanh năm, lạnh đủ để giữ băng nước.",
+      "gainDb": 1.71,
+      "measuredLoudness": {
+        "lufs": -18.51,
+        "truePeakDbtp": -1.5
+      },
+      "clippedSamples": 0,
+      "measurements": {
+        "seconds": 14.055,
+        "syllablesApprox": 69,
+        "syllablesPerSecond": 4.909,
+        "activeSyllablesPerSecond": 6.657,
+        "silenceRatio": 0.2625,
+        "silenceMedianMs": 420.0,
+        "silenceP95Ms": 505.5,
+        "longestSilenceMs": 510.0,
+        "quietSpansMs": [
+          [
+            1350,
+            1780
+          ],
+          [
+            2440,
+            2850
+          ],
+          [
+            3400,
+            3710
+          ],
+          [
+            3720,
+            3840
+          ],
+          [
+            5370,
+            5840
+          ],
+          [
+            6610,
+            7060
+          ],
+          [
+            8620,
+            9120
+          ],
+          [
+            10750,
+            11260
+          ],
+          [
+            12670,
+            13000
+          ],
+          [
+            13890,
+            14050
+          ]
+        ],
+        "energyContourDbfs": [
+          -18.3,
+          -18.2,
+          -18.3,
+          -19.2,
+          -16.9,
+          -17.4,
+          -19.9,
+          -16.2
+        ],
+        "f0Reliability": "ESTIMATE_VOICED_ONLY",
+        "f0HzP10MedianP90": [
+          93.0,
+          108.6,
+          125.7
+        ]
+      },
+      "processing": [
+        {
+          "role": "SUSPENSE",
+          "source": "3d83707df519bbe9624305b68d0fa20cfa443bd6a24b8566a54456cf0d751e61",
+          "cacheKey": "4b34ad91ad25560916d1b6f27719ab7cf9541028296191d42a83cbce9c852bf0",
+          "cacheHit": false,
+          "processingSeconds": 0.0648,
+          "synthesisSeconds": 0,
+          "pauseEdits": [],
+          "roleTempo": [
+            1.16,
+            1.18,
+            1.08
+          ]
+        },
+        {
+          "role": "REVEAL",
+          "source": "8ab5b040b7a3856b39666595e5e7452bd8a309a9aae3e69ad08de0ca20ff511c",
+          "cacheKey": "e1bf5fb7aa414a0253450691450699c198f3fe299807d91e60c551ea2a5b388a",
+          "cacheHit": false,
+          "processingSeconds": 0.0647,
+          "synthesisSeconds": 0,
+          "pauseEdits": [],
+          "roleTempo": [
+            1.16,
+            1.18,
+            1.08
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "D",
+      "group": "Hồi hộp và reveal",
+      "groupIndex": 3,
+      "audioLocalName": "D-3-section.wav",
+      "text": "Hành tinh gần Mặt Trời nhất lại có băng? Đó là Sao Thủy. Ở vùng nắng gắt, đá có thể nóng đến khoảng bốn trăm ba mươi độ. Băng nước trốn ở đâu? Bây giờ nhìn xuống đáy một hố va chạm sâu. Tia nắng có thể chạm vành hố mà chẳng tới đáy. Có những chỗ bóng tối tồn tại quanh năm, lạnh đủ để giữ băng nước.",
+      "gainDb": 1.98,
+      "measuredLoudness": {
+        "lufs": -18.43,
+        "truePeakDbtp": -1.5
+      },
+      "clippedSamples": 0,
+      "measurements": {
+        "seconds": 13.336,
+        "syllablesApprox": 69,
+        "syllablesPerSecond": 5.174,
+        "activeSyllablesPerSecond": 7.03,
+        "silenceRatio": 0.264,
+        "silenceMedianMs": 400.0,
+        "silenceP95Ms": 491.0,
+        "longestSilenceMs": 500.0,
+        "quietSpansMs": [
+          [
+            1280,
+            1690
+          ],
+          [
+            2320,
+            2710
+          ],
+          [
+            3230,
+            3530
+          ],
+          [
+            3540,
+            3660
+          ],
+          [
+            5100,
+            5560
+          ],
+          [
+            6290,
+            6700
+          ],
+          [
+            8180,
+            8680
+          ],
+          [
+            10210,
+            10690
+          ],
+          [
+            12030,
+            12350
+          ],
+          [
+            13200,
+            13330
+          ]
+        ],
+        "energyContourDbfs": [
+          -17.9,
+          -18.1,
+          -18.4,
+          -18.6,
+          -16.8,
+          -17.6,
+          -19.5,
+          -16.0
+        ],
+        "f0Reliability": "ESTIMATE_VOICED_ONLY",
+        "f0HzP10MedianP90": [
+          96.0,
+          108.6,
+          124.1
+        ]
+      },
+      "processing": [
+        {
+          "role": "SUSPENSE",
+          "source": "3d83707df519bbe9624305b68d0fa20cfa443bd6a24b8566a54456cf0d751e61",
+          "cacheKey": "18580bbcff2188caf2cb43f1e75f6c7f1522fa2a9086ce67e856f327778957fe",
+          "cacheHit": false,
+          "processingSeconds": 0.066,
+          "synthesisSeconds": 0,
+          "pauseEdits": [],
+          "roleTempo": [
+            1.22,
+            1.25,
+            1.13
+          ]
+        },
+        {
+          "role": "REVEAL",
+          "source": "8ab5b040b7a3856b39666595e5e7452bd8a309a9aae3e69ad08de0ca20ff511c",
+          "cacheKey": "d53ed166a052ca06b12a9283f18555ebffb844ab39d1b8f1ef31bb5b0593f0e3",
+          "cacheHit": false,
+          "processingSeconds": 0.0654,
+          "synthesisSeconds": 0,
+          "pauseEdits": [],
+          "roleTempo": [
+            1.22,
+            1.25,
+            1.13
+          ]
+        }
+      ]
+    }
+  ],
+  "wallSeconds": 8.56,
+  "normalization": "Static gain to -18 LUFS subject to -1.5 dBTP. No pitch change.",
+  "scope": "A uses untouched performance apart from loudness normalization and excerpt joins. B/C/D time-stretch and protect measured quiet boundaries.",
+  "tokenUsage": "NOT_AVAILABLE",
+  "voiceProfile": "Xuân Vĩnh / voice-tomhung"
+}

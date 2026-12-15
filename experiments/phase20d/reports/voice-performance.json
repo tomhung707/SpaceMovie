@@ -1,0 +1,135 @@
+{
+  "profile": "C audition candidate",
+  "model": "VieNeu V3 Turbo ONNX",
+  "preset": "Xuân Vĩnh",
+  "storytelling": {
+    "structure": "first-person-experience",
+    "secondary": "callback",
+    "hook": "Bật nhẹ khỏi mặt đá",
+    "reHook": "Nếu đạp mạnh hơn thì sao?",
+    "payoff": "Đủ nhẹ thì có thể đáp lại, lực kéo xuống rất yếu",
+    "ending": "Cái mốc đứng yên mà TomHưng đuổi mãi mới kịp"
+  },
+  "segments": [
+    {
+      "segmentId": "hook",
+      "text": "Nếu bạn nhảy trên một tiểu hành tinh thì sao? Tôi thử nhé. Bật nhẹ thôi mà chân đã rời mặt đá!",
+      "spokenText": "Nếu bạn nhảy trên một tiểu hành tinh thì sao? Tôi thử nhé. Bật nhẹ thôi mà chân đã rời mặt đá!",
+      "narrativeRole": "HOOK",
+      "emotionIntent": "excited",
+      "energy": "bright",
+      "targetRate": 1.21,
+      "emphasisWords": [
+        "Bật nhẹ"
+      ],
+      "pauseBeforeMs": 0,
+      "pauseAfterMs": 45,
+      "pronunciation": {},
+      "deliveryStyle": "phrase tempo, verified onset and offset",
+      "visualCue": "Bật chân trước mốc hạ cánh",
+      "soundCue": "Signature và click lúc bật",
+      "performanceNotes": "Intent guides writing and cueing. No native emotional or pitch control."
+    },
+    {
+      "segmentId": "world",
+      "text": "Ủa? Sao tôi chưa rơi xuống? Đây là Bennu, rộng cỡ nửa cây số. Nhìn từ đây, cái mốc bé tí!",
+      "spokenText": "Ủa? Sao tôi chưa rơi xuống? Đây là Bennu, rộng cỡ nửa cây số. Nhìn từ đây, cái mốc bé tí!",
+      "narrativeRole": "REACTION",
+      "emotionIntent": "confused",
+      "energy": "conversational",
+      "targetRate": 1.1,
+      "emphasisWords": [
+        "chưa rơi",
+        "nửa cây số"
+      ],
+      "pauseBeforeMs": 0,
+      "pauseAfterMs": 45,
+      "pronunciation": {},
+      "deliveryStyle": "phrase tempo, verified onset and offset",
+      "visualCue": "Thoáng nhìn xuống mốc rồi kéo máy ra toàn Bennu",
+      "soundCue": "Giữ khoảng trống sau câu hỏi",
+      "performanceNotes": "Intent guides writing and cueing. No native emotional or pitch control."
+    },
+    {
+      "segmentId": "return",
+      "text": "Ở nhà, bật nhẹ là chạm đất ngay. Trên Bennu, lực kéo xuống yếu hơn nhiều. Cú bật nhẹ như của tôi có thể mất lâu hơn mới đáp.",
+      "spokenText": "Ở nhà, bật nhẹ là chạm đất ngay. Trên Bennu, lực kéo xuống yếu hơn nhiều. Cú bật nhẹ như của tôi có thể mất lâu hơn mới đáp.",
+      "narrativeRole": "COMPARISON",
+      "emotionIntent": "conversational",
+      "energy": "conversational",
+      "targetRate": 1.12,
+      "emphasisWords": [
+        "lực kéo xuống yếu",
+        "mới đáp"
+      ],
+      "pauseBeforeMs": 0,
+      "pauseAfterMs": 45,
+      "pronunciation": {},
+      "deliveryStyle": "phrase tempo, verified onset and offset",
+      "visualCue": "Một cú bật nhanh trên Trái Đất, một cú dài trên Bennu",
+      "soundCue": "Hai tiếng chạm đất ở hai mốc",
+      "performanceNotes": "Intent guides writing and cueing. No native emotional or pitch control."
+    },
+    {
+      "segmentId": "branch",
+      "text": "Khoan, nếu tôi đạp mạnh hơn thì sao? Còn tùy hướng và chỗ bật. Đủ nhanh theo hướng thoát, tôi có thể bay luôn!",
+      "spokenText": "Khoan, nếu tôi đạp mạnh hơn thì sao? Còn tùy hướng và chỗ bật. Đủ nhanh theo hướng thoát, tôi có thể bay luôn!",
+      "narrativeRole": "REHOOK",
+      "emotionIntent": "curious",
+      "energy": "bright",
+      "targetRate": 1.17,
+      "emphasisWords": [
+        "hướng",
+        "bay luôn"
+      ],
+      "pauseBeforeMs": 0,
+      "pauseAfterMs": 45,
+      "pronunciation": {},
+      "deliveryStyle": "phrase tempo, verified onset and offset",
+      "visualCue": "Chia đường rơi lại và đường thoát",
+      "soundCue": "Hạ mật độ trước đường thoát",
+      "performanceNotes": "Intent guides writing and cueing. No native emotional or pitch control."
+    },
+    {
+      "segmentId": "evidence",
+      "text": "Tàu thăm dò từng thấy đá bật khỏi Bennu. Hạt này rơi về. Hạt kia bay vòng một lúc. Có hạt thoát hẳn!",
+      "spokenText": "Tàu thăm dò từng thấy đá bật khỏi Bennu. Hạt này rơi về. Hạt kia bay vòng một lúc. Có hạt thoát hẳn!",
+      "narrativeRole": "REVEAL",
+      "emotionIntent": "amazed",
+      "energy": "bright",
+      "targetRate": 1.16,
+      "emphasisWords": [
+        "rơi về",
+        "bay vòng",
+        "thoát hẳn"
+      ],
+      "pauseBeforeMs": 0,
+      "pauseAfterMs": 45,
+      "pronunciation": {},
+      "deliveryStyle": "phrase tempo, verified onset and offset",
+      "visualCue": "Ba đường đi có màu và kiểu nét riêng",
+      "soundCue": "Accent ở các đợt hé lộ",
+      "performanceNotes": "Intent guides writing and cueing. No native emotional or pitch control."
+    },
+    {
+      "segmentId": "ending",
+      "text": "Chạm đất rồi! Lần sau tôi đi bộ thôi. Cái mốc đứng yên mà tôi đuổi mãi mới kịp!",
+      "spokenText": "Chạm đất rồi! Lần sau tôi đi bộ thôi. Cái mốc đứng yên mà tôi đuổi mãi mới kịp!",
+      "narrativeRole": "PUNCHLINE",
+      "emotionIntent": "playful",
+      "energy": "conversational",
+      "targetRate": 1.1,
+      "emphasisWords": [
+        "Chạm đất rồi",
+        "đi bộ"
+      ],
+      "pauseBeforeMs": 0,
+      "pauseAfterMs": 45,
+      "pronunciation": {},
+      "deliveryStyle": "phrase tempo, verified onset and offset",
+      "visualCue": "Đáp, đứng vững rồi rón rén về mốc",
+      "soundCue": "Giữ một nhịp trống trước lời đùa",
+      "performanceNotes": "Intent guides writing and cueing. No native emotional or pitch control."
+    }
+  ]
+}
