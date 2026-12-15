@@ -72,6 +72,27 @@ def load_module(name):
     spec.loader.exec_module(module)
     return module
 
+
+def donor_files(project,out,voice):
+    local=['brief.json','vo.manifest.json','script.md','source-ledger.json','claim-ledger.json','hook-plan.json',
+           'comprehension-questions.json','speech-settings.json']
+    compiled=['timeline.json','audio-qa-v2-report.json','sfx-event-timeline.json','master-audio.m4a',
+              'stems/dialogue.wav','stems/ambience.wav']
+    return [*(project/file for file in local),*(out/file for file in compiled),
+            *(ROOT/'public'/row['audioPath'] for row in voice['utterances'])]
+
+
+def voice_input_key(spec,research):
+    runtime=[Path(__file__),BRIDGE/'voice-bridge.py',BRIDGE/'apply-events.py',ROOT/'scripts/audio/manifest.ts',
+             ROOT/'scripts/audio/local.py',ROOT/'src/audio/tts/vieneu.ts',ROOT/'src/audio/tts/voices.ts',
+             ROOT/'src/audio/tts/tomhung-voice-profile.json',ROOT/'assets/audio.registry.json',ROOT/'package-lock.json']
+    scenes=[{key:value for key,value in scene.items() if key!='displayPhrases'} for scene in spec['scenes']]
+    plan=spec['voicePerformance']
+    audio_spec={**spec,'scenes':scenes,'voicePerformance':{'profile':plan['profile'],
+                'keys':[segment['performanceKey'] for segment in plan['segments']]}}
+    context=[audio_spec,research,*[digest(file) for file in runtime]]
+    return hashlib.sha256(json.dumps(context,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+
 def run(route):
     t=time.perf_counter()
     name=BACKEND+route
@@ -79,11 +100,28 @@ def run(route):
     relative=project.relative_to(ROOT).as_posix()
     spec=read(HERE/f'{route}-spec.json')
     research=read(HERE/f'{route}-research.json')
+    out=ROOT/'out'/name
+    receipt_path=CACHE/(route+'-audio-receipt.json')
+    precompiled=voice_input_key(spec,research) if spec.get('voicePerformance') else None
+    if precompiled and receipt_path.is_file():
+        try:
+            previous=read(receipt_path)
+            expected=previous.get('donorSha256',{})
+            current=donor_files(project,out,read(project/'vo.manifest.json'))
+            if (previous.get('voiceInputKey')==precompiled and len(current)==len(expected)
+                    and all(file.stat().st_size>0 and expected.get(file.relative_to(ROOT).as_posix())==digest(file)
+                            for file in current)):
+                print(route,'verified voice donor checkpoint hit',flush=True)
+                return
+        except (OSError,ValueError,KeyError):
+            pass
     checkpoints={}
     npm=['npm.cmd','run','produce','--']
     if not project.exists():
         checkpoints['init']=call(route,'init',70,npm+['init',relative,'--topic='+spec['title'],'--mode=quality'])
     load_module('voice-bridge').build(research,spec,project)
+    if performance := spec.get('voicePerformance'):
+        save(project/'speech-settings.json',{segment['shot']:segment['settings'] for segment in performance['segments']})
     checkpoints['preflight']=call(route,'preflight',90,npm+['--preflight','--project='+relative])
     checkpoints['speech']=call(route,'speech',720,npm+['speech',relative])
     load_module('apply-events').events(spec,project)
@@ -91,7 +129,6 @@ def run(route):
     if route.endswith('-lemo'):
         compile_args.append('--native-donor-stems')
     checkpoints['mix']=call(route,'compile',450,compile_args)
-    out=ROOT/'out'/name
     timeline=read(out/'timeline.json')
     voice=read(project/'vo.manifest.json')
     assert timeline['captionMode']=='cinematic' and len(voice['utterances'])==len(spec['scenes'])
@@ -114,7 +151,10 @@ def run(route):
              'timelineSha256':digest(out/'timeline.json'),'totalFrames':timeline['totalFrames'],'fps':timeline['fps'],
              'elapsedSec':round(time.perf_counter()-t,3),'stages':checkpoints,'speechCache':result,'utterances':linguistic,
              'captionMode':'cinematic (phrase)','audioVerdict':'AUDIO_QA_INCOMPLETE','approval':'HUMAN_REVIEW_PENDING','autoPublishAllowed':False}
-    save(CACHE/(route+'-audio-receipt.json'),receipt)
+    if precompiled:
+        receipt.update(voiceInputKey=precompiled,donorSha256={file.relative_to(ROOT).as_posix():digest(file)
+                       for file in donor_files(project,out,voice)})
+    save(receipt_path,receipt)
     print(route,receipt['totalFrames'],'frames',round(receipt['elapsedSec'],2),'s',flush=True)
 
 if __name__=='__main__':

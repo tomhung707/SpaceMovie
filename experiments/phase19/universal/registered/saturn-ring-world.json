@@ -1,0 +1,61 @@
+{
+  "id": "saturn-ring-world",
+  "license": "ORIGINAL-INTERNAL",
+  "description": "Sao Thổ góc xiên với vành nhiều lớp gãy sáng, dùng cho bố cục thumbnail và minh họa.",
+  "gradients": {
+    "amber-disc": {
+      "kind": "linear",
+      "stops": [
+        [
+          0,
+          "#FFF0B6"
+        ],
+        [
+          0.55,
+          "#DBA26E"
+        ],
+        [
+          1,
+          "#7A5171"
+        ]
+      ]
+    }
+  },
+  "shapes": [
+    {
+      "kind": "ellipse",
+      "x": 0,
+      "y": 7,
+      "rx": 105,
+      "ry": 26,
+      "fill": "none",
+      "stroke": "#D6AF88",
+      "strokeWidth": 14,
+      "alpha": 0.8
+    },
+    {
+      "kind": "ellipse",
+      "x": 0,
+      "y": 0,
+      "rx": 55,
+      "ry": 50,
+      "fill": "amber-disc",
+      "stroke": "#FAE5A5",
+      "strokeWidth": 2
+    },
+    {
+      "kind": "path",
+      "d": "M -100 7 Q -72 47 100 7 Q 39 57 -53 38 Q -89 30 -100 7 Z",
+      "fill": "#E8C6A4",
+      "alpha": 0.9
+    },
+    {
+      "kind": "path",
+      "d": "M -98 18 Q -49 48 101 11 M -77 29 Q -21 51 88 19",
+      "fill": "none",
+      "stroke": "#805C67",
+      "strokeWidth": 3,
+      "alpha": 0.9
+    }
+  ]
+}

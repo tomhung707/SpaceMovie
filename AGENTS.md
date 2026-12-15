@@ -1,7 +1,7 @@
 # Animation Studio — Contributor & Standalone Production Rules
 
 ## 1. Architecture & Scope
-- Original 2D/2.5D Shorts via deterministic SVG with Lemo Native as the Production v3.1 default, and original 16:9 HD-2D long-form via Remotion and `@remotion/three`. Existing v2.0 and Classic Remotion projects retain their CLI routes.
+- Original 2D/2.5D Shorts via deterministic SVG with Lemo Native as the Production v3.2 default, and original 16:9 HD-2D long-form via Remotion and `@remotion/three`. Existing v2.0 and Classic Remotion projects retain their CLI routes.
 - Never use Roblox, paid external video-gen APIs, or paid TTS APIs. Preserve `docs/TEAM.md` ownership boundaries and `docs/ROADMAP.md` gates.
 - Animation must be a pure function of `frame` with seeded randomness. Use existing registered assets (`assets/visual.registry.json`, `assets/audio.registry.json`) before creating new ones.
 - Audio timing from forced alignment is authoritative for spoken shots (`VoManifest`); never claim manual/synthetic timings are aligned to voice. Keep captions inside mobile `9:16` / landscape `16:9` safe zones.
@@ -22,6 +22,6 @@
 
 ## 4. Verified CLI, Checkpoint, Lightweight Review & Verification Commands (Windows)
 - Always use `npm.cmd` and `npx.cmd` on Windows PowerShell (do not alter ExecutionPolicy; avoid multi-line inline scripts or un-declared `npx` downloads).
-- On `main`, start a new topic with `npm.cmd run tomhung -- init "<topic>"`. See the [Production v3.1 Quick Start](docs/TOMHUNG_QUICK_START.md) for `voice`, `preview`, `resume`, `status`, thumbnails and approval. Select `--visual-backend tomhung-v2` for existing v2 tickets. See the [Classic CLI recipe](.agents/skills/tomhung-production/references/cli-and-brief-recipe.md) for project/brief compatibility.
+- On `main`, start a new topic with `npm.cmd run tomhung -- init "<topic>"`. See the [Production v3.2 Quick Start](docs/TOMHUNG_QUICK_START.md) for `voice`, `preview`, `resume`, `status`, thumbnails and approval. Select `--visual-backend tomhung-v2` for existing v2 tickets. See the [Classic CLI recipe](.agents/skills/tomhung-production/references/cli-and-brief-recipe.md) for project/brief compatibility.
 - **Persistent 3-Tier Review Rule:** Every milestone delivers (A) **Review ZIP Lite** (`< 5 MB`, reports + digests + WebP contact sheets + `manifest.json` SHA-256, zero `.mp4`/`.wav`/source/cache/deps), (B) separate preview **MP4s** (H.264/AAC, 24–30fps, target `< 10 MB/file`), and (C) **Full Archive** stored locally. Report exact paths, byte sizes, and SHA-256 checksums.
 - Before handing off a runtime or maintenance change, run `npm.cmd run typecheck`, `npm.cmd test`, and `npm.cmd run explorer:build`. Topic-only production checks the current preview and its QA gates. Keep `node_modules`, `.venv*`, `.cache`, `CODEX_HOME`, secrets, and rendered media out of Git.

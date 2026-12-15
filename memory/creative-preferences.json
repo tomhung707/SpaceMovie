@@ -20,7 +20,12 @@
     "status": "APPROVED",
     "direction": "Chữ dày, viền bo, dễ đọc trên điện thoại. Anton cho Hook, thumbnail và số lớn, Paytone One cho phụ đề, Be Vietnam Pro Bold cho nhãn khoa học, Bungee cho hiệu ứng tùy chọn.",
     "thumbnail": "Lập art plan riêng theo câu chuyện. Tìm và kết hợp asset hoặc pose đã đăng ký trước, bổ sung asset khi còn thiếu. Dùng TomHưng để thể hiện tình huống và giữ rõ mặt, chữ T, vương miện. So sánh bố cục với Channel Memory. Kiểm tra khả năng đọc trên điện thoại và sắp xếp lại bố cục theo từng tỷ lệ.",
-    "displayCaptions": "Tô cụm có nghĩa theo trang lời đã căn chỉnh, dùng ngữ cảnh của cảnh để chọn ý mới. Giữ mốc gốc và phụ đề accessibility."
+    "displayCaptions": "Tô cụm có nghĩa theo trang lời đã căn chỉnh. Chọn màu theo vai trò của cụm, giữ khung ổn định khi chữ nhấn chuyển động và giữ phụ đề accessibility đầy đủ. Khi không đủ độ tin cậy theo từ, giữ mốc cấp cụm."
+  },
+  "dynamicStoryteller": {
+    "profile": "dynamic-storyteller-c",
+    "voice": "Xuân Vĩnh",
+    "direction": "Phân biệt nhịp đặt câu hỏi, phản ứng, dữ kiện và lời kết. Chỉ dẫn giọng và chuyển động nằm ngoài lời đọc. Bám mốc đã căn chỉnh khi phối chữ nhấn, cử chỉ và âm thanh. Giữ giọng trên hiệu ứng và nhạc nền."
   },
   "typographyHierarchy": {
     "level1Primary": [

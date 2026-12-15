@@ -13,16 +13,48 @@ import unicodedata
 from paths import CACHE,HERE,ROOT,OUT,checkout_text_fingerprints,read,save,sha,run,route_lock
 from originate import bounded,preview,prepare_voice
 from delivery import PREVIEW,batch_delivery,episode_delivery,duration_policy
-from master_delivery import export_master, library_root, single_title, thumbnail_approval, verify_master_music
+from master_delivery import (export_master, export_preview, library_root, review_root, single_title,
+                             thumbnail_approval, verify_master_music)
 sys.path.insert(0,str(HERE.parent/'phase19'))
 from typography import TypographyFilm, render_thumbnail
 from universal.director import ASPECTS as THUMBNAIL_ASPECTS,SCHEMA as UNIVERSAL_ART,validate as validate_thumbnail_art
+sys.path.insert(0,str(ROOT/'scripts/production'))
+from voice_performance import PROFILE as VOICE_C, compile_plan
+from production_v32 import TypographyFilmV2, episode_usage, batch_usage
+from compact_visual_review import review as compact_review
 
 
 def topic_id(title):
     title=unicodedata.normalize('NFC',title.strip())
     if not title:raise ValueError('A topic title is required')
     return 'topic-'+hashlib.sha256(title.encode('utf8')).hexdigest()[:10]
+
+
+def run_topics(args, progress=None):
+    folders=[]
+    failures=[]
+    topics=list(dict.fromkeys(unicodedata.normalize('NFC',title.strip()) for title in args.topics))
+    rows=[{'topic':title,'id':topic_id(title),'status':'QUEUED'} for title in topics]
+    state={'backend':args.visual_backend,'stage':args.stage,'episodes':rows}
+    if progress:
+        save(progress,state)
+    for row in rows:
+        row['status']='RUNNING'
+        if progress:
+            save(progress,state)
+        try:
+            result=process(row['topic'],args)
+            if result:
+                folders.append(result)
+            row['status']='COMPLETED'
+        except (OSError,RuntimeError,ValueError,AssertionError,subprocess.CalledProcessError) as error:
+            detail=error.stderr.decode(errors='replace').strip()[-450:] if getattr(error,'stderr',None) else str(error)
+            row.update(status='FAILED',error=detail or type(error).__name__)
+            failures.append({'topic':row['topic'],'error':row['error']})
+            print(f'{row["topic"]} · {row["error"]}',file=sys.stderr,flush=True)
+        if progress:
+            save(progress,state)
+    return folders,failures
 
 
 def channel_index(folder,slug):
@@ -118,7 +150,9 @@ def approval_preflight(folder,slug):
 def approved_native_scene(folder):
     from native_backend import NativeFilm
     expected=read(folder/'checkpoint.json')['inputHashes'].get('native')
-    renderer=TypographyFilm if 'phase19-registry.json' in (expected or {}).get('source',{}) else NativeFilm
+    approved_sources=(expected or {}).get('source',{})
+    renderer=(TypographyFilmV2 if 'typography-v2.mjs' in approved_sources else
+              TypographyFilm if 'phase19-registry.json' in approved_sources else NativeFilm)
     film=renderer(folder/'film.mjs',CACHE/'native')
     identity=film.identity()
     sources=checkout_text_fingerprints((expected or {}).get('source',{}),identity['source'],
@@ -134,6 +168,25 @@ def verify_master_dimensions(video):
     stream=next(iter(report.get('streams',[])),{})
     if (stream.get('width'),stream.get('height'),stream.get('r_frame_rate'))!=(1080,1920,'30/1'):
         raise ValueError('Master resolution or rate mismatch')
+
+
+def proposed_title(folder):
+    platform_title = folder/'publish-package'/'youtube-shorts'/'title.txt'
+    return single_title(platform_title.read_text(encoding='utf-8-sig') if platform_title.is_file()
+                        else read(folder/'hook-plan.json')['title'])
+
+
+def export_review_preview(folder, slug):
+    digest = technical_preflight(folder, slug)
+    thumbnail_sha = thumbnail_approval(folder, digest)
+    receipt = folder/'preview-export.json'
+    previous = read(receipt) if receipt.is_file() else None
+    package = export_preview(review_root(), folder/PREVIEW, folder/'thumbnail'/'thumbnail.png', proposed_title(folder),
+                             preview_sha=digest, thumbnail_sha=thumbnail_sha, previous=previous)
+    record = {**package, 'previewSha256': digest, 'reviewStatus': 'HUMAN_REVIEW_PENDING'}
+    if record != previous:
+        save(receipt, record)
+    print(package['folder'], flush=True)
 
 
 def approved_upload(folder, release):
@@ -224,6 +277,11 @@ def process(title,options):
             print(read(ticket),flush=True)
             return
         current=read(ticket)
+        if options.stage=='preview-export':
+            if not native or not current.get('thumbnailDirector') or current['stage']!='PREVIEW_RENDERED':
+                raise ValueError('Preview export requires a completed Native preview with the Thumbnail Director')
+            export_review_preview(dest,slug)
+            return
         if options.stage in ('thumbnail','thumbnail-only','regenerate-thumbnail','thumbnail-variants'):
             if not native or not (dest/PREVIEW).is_file():
                 raise ValueError('Thumbnail commands require a rendered Native episode')
@@ -233,6 +291,8 @@ def process(title,options):
                 channel=channel_index(draft,slug))
             proof=read(dest/'preview-evidence.json')
             episode_delivery(dest,proof,delivery_status(dest,proof))
+            if current.get('thumbnailDirector') and thumbnail_size==(1080,1920) and (dest/'preview-export.json').is_file():
+                export_review_preview(dest,slug)
             print(target,flush=True)
             return dest
         if options.stage=='semantic-review':
@@ -247,7 +307,7 @@ def process(title,options):
                 digest = thumbnail_approval(dest, release['previewSha256'])
                 if options.thumbnail_sha256 != digest:
                     raise ValueError('Explicit approval must name the SHA-256 of the viewed 9:16 thumbnail')
-                artwork = {'thumbnailSha256': digest, 'title': single_title(options.title or read(dest/'hook-plan.json')['title'])}
+                artwork = {'thumbnailSha256': digest, 'title': single_title(options.title) if options.title else proposed_title(dest)}
             save(dest/'approval.json',{**release,**artwork,'approvedBy':options.by,'approvedAt':datetime.now(timezone.utc).isoformat()})
             return
         if options.stage in ('master-preflight','master'):
@@ -287,16 +347,26 @@ def process(title,options):
         index=channel_index(draft,slug)
         os.environ['TOMHUNG_RENDER_SCALE']='1'
         bounded(slug+'-direction',75,'node',HERE/'compile-topic.mjs',ticket,creative,index,options.visual_backend)
+        if current.get('voicePerformanceProfile')==VOICE_C:
+            spec_path=draft/(slug+'-spec.json')
+            spec=read(spec_path)
+            voice_plan=compile_plan(read(creative),spec,read(ROOT/'src/audio/tts/tomhung-voice-profile.json'))
+            save(draft/'voice-performance.json',voice_plan)
+            save(spec_path,{**spec,'voicePerformance':voice_plan})
         if options.stage=='voice':
             prepare_voice(draft,slug)
             old=read(ticket)
             if old['stage']!='PREVIEW_RENDERED':save(ticket,{**old,'stage':'VOICE_PREPARED'})
             print(draft,flush=True)
             return
-        typography=TypographyFilm if native and current.get('typographyProfile') in ('phase19-candidate','v3.1-rc','v3.1') else None
+        options_profile=current.get('typographyProfile')
+        typography=(TypographyFilmV2 if native and options_profile=='v3.2' else
+                    TypographyFilm if native and options_profile in ('phase19-candidate','v3.1-rc','v3.1') else None)
         folder=preview(draft,slug,options.stage=='plan',index,native=native,typography=typography)
         if options.stage=='plan':return
         shutil.copy2(creative,folder/'editorial.json')
+        if current.get('voicePerformanceProfile')==VOICE_C:
+            shutil.copy2(draft/'voice-performance.json',folder/'voice-performance.json')
         thumbnail=None
         if native and current.get('thumbnailDirector'):
             thumbnail=render_thumbnail(folder,channel=index)
@@ -313,13 +383,20 @@ def process(title,options):
             'sha256':digest,'visualBackend':options.visual_backend,'humanApproval':'HUMAN_REVIEW_PENDING','delivery':str(folder)})
         if native:
             save(folder/'production-state.json',{k:v for k,v in read(ticket).items() if k!='delivery'})
+        if options_profile=='v3.2':
+            episode_usage(folder,draft,slug,CACHE)
+            compact_review(folder)
+            proof=read(folder/'preview-evidence.json')
+            episode_delivery(folder,proof,delivery_status(folder,proof))
+        if thumbnail:
+            export_review_preview(folder,slug)
         print(folder,flush=True)
         return folder
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
-    parser.add_argument('stage',choices=['init','plan','voice','preview','resume','status','semantic-review','approve','master-preflight','master',
+    parser.add_argument('stage',choices=['init','plan','voice','preview','preview-export','resume','status','semantic-review','approve','master-preflight','master',
                                        'thumbnail','thumbnail-only','regenerate-thumbnail','thumbnail-variants','thumbnail-concept'])
     parser.add_argument('topics',nargs='+')
     parser.add_argument('--evidence',type=Path)
@@ -341,17 +418,17 @@ if __name__=='__main__':
         parser.error('Approval requires one topic, --sha256 and --by')
     os.environ.setdefault('TOMHUNG_SCORE_ROOT',str(CACHE/'music'))
     os.environ.setdefault('TOMHUNG_MIX_STORAGE',str(CACHE/'mix-storage'))
-    folders=[]
-    failures=[]
-    for topic in args.topics:
-        try:
-            result=process(topic,args)
-            if result:folders.append(result)
-        except (OSError,RuntimeError,ValueError,AssertionError,subprocess.CalledProcessError) as error:
-            detail=error.stderr.decode(errors='replace').strip()[-450:] if getattr(error,'stderr',None) else str(error)
-            failures.append({'topic':topic,'error':detail or type(error).__name__})
-            print(f'{topic} · {failures[-1]["error"]}',file=sys.stderr,flush=True)
-    if len(folders)>1:print(batch_delivery(folders),flush=True)
+    if len(args.topics)>1 and args.stage in ('init','plan','voice','preview','resume'):
+        identity='|'.join([args.visual_backend,*dict.fromkeys(topic_id(title) for title in args.topics)])
+        queue='batch-'+hashlib.sha256(identity.encode()).hexdigest()[:12]
+        with route_lock(queue):
+            folders,failures=run_topics(args,CACHE/'batch-queue'/(queue+'.json'))
+    else:
+        folders,failures=run_topics(args)
+    if len(folders)>1:
+        batch=batch_delivery(folders)
+        batch_usage(Path(batch),folders)
+        print(batch,flush=True)
     if failures:
         save(CACHE/'last-batch-failures.json',{'backend':args.visual_backend,'stage':args.stage,'failures':failures})
         raise SystemExit(1)
