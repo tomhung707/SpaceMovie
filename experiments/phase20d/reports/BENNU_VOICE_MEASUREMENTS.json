@@ -1,0 +1,929 @@
+{
+  "variants": {
+    "before": {
+      "voice": [
+        {
+          "shot": "s01_hook",
+          "text": "Nếu bạn nhảy trên một tiểu hành tinh thì sao? Tôi vừa bật chân rất nhẹ. Sao cái mốc hạ cánh cứ ở xa thế này?",
+          "speed": 1.02,
+          "alignmentConfidenceMedian": 0.5349076315760612,
+          "sentences": [
+            {
+              "text": "Nếu bạn nhảy trên một tiểu hành tinh thì sao?",
+              "startMs": 120,
+              "endMs": 1760,
+              "syllablesPerSecond": 6.098
+            },
+            {
+              "text": "Tôi vừa bật chân rất nhẹ.",
+              "startMs": 2300,
+              "endMs": 3260,
+              "syllablesPerSecond": 6.25
+            },
+            {
+              "text": "Sao cái mốc hạ cánh cứ ở xa thế này?",
+              "startMs": 4040,
+              "endMs": 5700,
+              "syllablesPerSecond": 6.024
+            }
+          ],
+          "seconds": 5.997,
+          "syllablesApprox": 26,
+          "syllablesPerSecond": 4.335,
+          "activeSyllablesPerSecond": 5.73,
+          "silenceRatio": 0.2434,
+          "silenceMedianMs": 325.0,
+          "silenceP95Ms": 679.4999999999999,
+          "longestSilenceMs": 720.0,
+          "quietSpansMs": [
+            [
+              0,
+              90
+            ],
+            [
+              1740,
+              2190
+            ],
+            [
+              3250,
+              3970
+            ],
+            [
+              5790,
+              5990
+            ]
+          ],
+          "energyContourDbfs": [
+            -17.9,
+            -21.3,
+            -22.6,
+            -18.6,
+            -22.4,
+            -20.4,
+            -18.0,
+            -21.0
+          ],
+          "f0Reliability": "ESTIMATE_VOICED_ONLY",
+          "f0HzP10MedianP90": [
+            96.9,
+            109.6,
+            116.5
+          ]
+        },
+        {
+          "shot": "s02_world",
+          "text": "Đây là Bennu. Nó chỉ rộng khoảng nửa cây số. Lực hút yếu đến mức nó không giữ được một bầu khí quyển đáng kể.",
+          "speed": 1.02,
+          "alignmentConfidenceMedian": 0.6251975744962692,
+          "sentences": [
+            {
+              "text": "Đây là Bennu.",
+              "startMs": 180,
+              "endMs": 900,
+              "syllablesPerSecond": 4.167
+            },
+            {
+              "text": "Nó chỉ rộng khoảng nửa cây số.",
+              "startMs": 1360,
+              "endMs": 2720,
+              "syllablesPerSecond": 5.147
+            },
+            {
+              "text": "Lực hút yếu đến mức nó không giữ được một bầu khí quyển đáng kể.",
+              "startMs": 3320,
+              "endMs": 5740,
+              "syllablesPerSecond": 6.198
+            }
+          ],
+          "seconds": 5.988,
+          "syllablesApprox": 25,
+          "syllablesPerSecond": 4.175,
+          "activeSyllablesPerSecond": 5.473,
+          "silenceRatio": 0.2372,
+          "silenceMedianMs": 355.0,
+          "silenceP95Ms": 556.5,
+          "longestSilenceMs": 570.0,
+          "quietSpansMs": [
+            [
+              0,
+              140
+            ],
+            [
+              860,
+              1340
+            ],
+            [
+              2710,
+              3280
+            ],
+            [
+              5750,
+              5980
+            ]
+          ],
+          "energyContourDbfs": [
+            -16.2,
+            -23.7,
+            -18.5,
+            -20.6,
+            -19.5,
+            -18.9,
+            -20.1,
+            -23.6
+          ],
+          "f0Reliability": "ESTIMATE_VOICED_ONLY",
+          "f0HzP10MedianP90": [
+            94.5,
+            108.1,
+            118.2
+          ]
+        },
+        {
+          "shot": "s03_return",
+          "text": "Trên Trái Đất, bạn trở lại mặt đất rất nhanh. Với cùng một cú bật nhẹ trên Bennu, lực kéo xuống yếu hơn nhiều. Bạn có thể lơ lửng lâu hơn.",
+          "speed": 1.02,
+          "alignmentConfidenceMedian": 0.5492241382598877,
+          "sentences": [
+            {
+              "text": "Trên Trái Đất, bạn trở lại mặt đất rất nhanh.",
+              "startMs": 180,
+              "endMs": 2380,
+              "syllablesPerSecond": 4.545
+            },
+            {
+              "text": "Với cùng một cú bật nhẹ trên Bennu, lực kéo xuống yếu hơn nhiều.",
+              "startMs": 2880,
+              "endMs": 5960,
+              "syllablesPerSecond": 4.545
+            },
+            {
+              "text": "Bạn có thể lơ lửng lâu hơn.",
+              "startMs": 6500,
+              "endMs": 7780,
+              "syllablesPerSecond": 5.469
+            }
+          ],
+          "seconds": 8.045,
+          "syllablesApprox": 31,
+          "syllablesPerSecond": 3.853,
+          "activeSyllablesPerSecond": 5.215,
+          "silenceRatio": 0.261,
+          "silenceMedianMs": 310.0,
+          "silenceP95Ms": 487.0,
+          "longestSilenceMs": 490.0,
+          "quietSpansMs": [
+            [
+              0,
+              130
+            ],
+            [
+              690,
+              1080
+            ],
+            [
+              2360,
+              2850
+            ],
+            [
+              4400,
+              4710
+            ],
+            [
+              4840,
+              4920
+            ],
+            [
+              6010,
+              6490
+            ],
+            [
+              7820,
+              8040
+            ]
+          ],
+          "energyContourDbfs": [
+            -21.0,
+            -20.2,
+            -19.0,
+            -18.2,
+            -18.0,
+            -18.1,
+            -20.9,
+            -17.6
+          ],
+          "f0Reliability": "ESTIMATE_VOICED_ONLY",
+          "f0HzP10MedianP90": [
+            92.3,
+            113.7,
+            126.3
+          ]
+        },
+        {
+          "shot": "s04_branch",
+          "text": "Nhưng nhảy mạnh hơn thì sao? Quỹ đạo còn phụ thuộc hướng và nơi bật. Đủ nhanh theo đường thoát, bạn có thể bay xa mà không rơi trở lại.",
+          "speed": 1.02,
+          "alignmentConfidenceMedian": 0.5725706964731216,
+          "sentences": [
+            {
+              "text": "Nhưng nhảy mạnh hơn thì sao?",
+              "startMs": 280,
+              "endMs": 1360,
+              "syllablesPerSecond": 5.556
+            },
+            {
+              "text": "Quỹ đạo còn phụ thuộc hướng và nơi bật.",
+              "startMs": 1880,
+              "endMs": 3460,
+              "syllablesPerSecond": 5.696
+            },
+            {
+              "text": "Đủ nhanh theo đường thoát, bạn có thể bay xa mà không rơi trở lại.",
+              "startMs": 3960,
+              "endMs": 6820,
+              "syllablesPerSecond": 5.245
+            }
+          ],
+          "seconds": 7.152,
+          "syllablesApprox": 30,
+          "syllablesPerSecond": 4.195,
+          "activeSyllablesPerSecond": 5.638,
+          "silenceRatio": 0.2559,
+          "silenceMedianMs": 410.0,
+          "silenceP95Ms": 488.0,
+          "longestSilenceMs": 490.0,
+          "quietSpansMs": [
+            [
+              0,
+              180
+            ],
+            [
+              1340,
+              1820
+            ],
+            [
+              3400,
+              3890
+            ],
+            [
+              4790,
+              5200
+            ],
+            [
+              6880,
+              7150
+            ]
+          ],
+          "energyContourDbfs": [
+            -17.7,
+            -23.6,
+            -19.6,
+            -18.6,
+            -19.6,
+            -21.8,
+            -17.1,
+            -20.9
+          ],
+          "f0Reliability": "ESTIMATE_VOICED_ONLY",
+          "f0HzP10MedianP90": [
+            102.5,
+            108.6,
+            124.9
+          ]
+        },
+        {
+          "shot": "s05_evidence",
+          "text": "Tàu của NASA từng thấy hạt đá bật ra khỏi Bennu. Có hạt rơi về. Có hạt tạm bay vòng quanh. Một số còn thoát hẳn ra ngoài.",
+          "speed": 1.02,
+          "alignmentConfidenceMedian": 0.5358999446034431,
+          "sentences": [
+            {
+              "text": "Tàu của NASA từng thấy hạt đá bật ra khỏi Bennu.",
+              "startMs": 160,
+              "endMs": 2300,
+              "syllablesPerSecond": 5.14
+            },
+            {
+              "text": "Có hạt rơi về.",
+              "startMs": 2820,
+              "endMs": 3620,
+              "syllablesPerSecond": 5.0
+            },
+            {
+              "text": "Có hạt tạm bay vòng quanh.",
+              "startMs": 4200,
+              "endMs": 5340,
+              "syllablesPerSecond": 5.263
+            },
+            {
+              "text": "Một số còn thoát hẳn ra ngoài.",
+              "startMs": 5860,
+              "endMs": 7200,
+              "syllablesPerSecond": 5.224
+            }
+          ],
+          "seconds": 7.419,
+          "syllablesApprox": 28,
+          "syllablesPerSecond": 3.774,
+          "activeSyllablesPerSecond": 5.046,
+          "silenceRatio": 0.2521,
+          "silenceMedianMs": 450.0,
+          "silenceP95Ms": 544.0,
+          "longestSilenceMs": 560.0,
+          "quietSpansMs": [
+            [
+              0,
+              120
+            ],
+            [
+              2280,
+              2730
+            ],
+            [
+              3610,
+              4090
+            ],
+            [
+              5280,
+              5840
+            ],
+            [
+              7150,
+              7410
+            ]
+          ],
+          "energyContourDbfs": [
+            -19.2,
+            -19.5,
+            -20.6,
+            -17.7,
+            -21.1,
+            -19.8,
+            -21.3,
+            -20.1
+          ],
+          "f0Reliability": "ESTIMATE_VOICED_ONLY",
+          "f0HzP10MedianP90": [
+            94.1,
+            106.9,
+            124.2
+          ]
+        },
+        {
+          "shot": "s06_ending",
+          "text": "Cuối cùng cũng chạm đất! Nếu còn được chọn, lần tới tôi sẽ đi từng bước. Cái mốc hạ cánh đợi tôi lâu quá rồi.",
+          "speed": 1.02,
+          "alignmentConfidenceMedian": 0.5396067313849926,
+          "sentences": [
+            {
+              "text": "Cuối cùng cũng chạm đất!",
+              "startMs": 120,
+              "endMs": 900,
+              "syllablesPerSecond": 6.41
+            },
+            {
+              "text": "Nếu còn được chọn, lần tới tôi sẽ đi từng bước.",
+              "startMs": 1420,
+              "endMs": 3640,
+              "syllablesPerSecond": 4.955
+            },
+            {
+              "text": "Cái mốc hạ cánh đợi tôi lâu quá rồi.",
+              "startMs": 4200,
+              "endMs": 5760,
+              "syllablesPerSecond": 5.769
+            }
+          ],
+          "seconds": 5.954,
+          "syllablesApprox": 25,
+          "syllablesPerSecond": 4.199,
+          "activeSyllablesPerSecond": 5.975,
+          "silenceRatio": 0.2973,
+          "silenceMedianMs": 325.0,
+          "silenceP95Ms": 477.5,
+          "longestSilenceMs": 490.0,
+          "quietSpansMs": [
+            [
+              910,
+              1400
+            ],
+            [
+              1780,
+              1860
+            ],
+            [
+              2080,
+              2500
+            ],
+            [
+              3650,
+              3760
+            ],
+            [
+              3770,
+              4210
+            ],
+            [
+              5720,
+              5950
+            ]
+          ],
+          "energyContourDbfs": [
+            -19.9,
+            -22.7,
+            -19.8,
+            -21.9,
+            -17.8,
+            -22.5,
+            -17.0,
+            -19.8
+          ],
+          "f0Reliability": "ESTIMATE_VOICED_ONLY",
+          "f0HzP10MedianP90": [
+            97.5,
+            115.4,
+            130.6
+          ]
+        }
+      ],
+      "voiceDurationSeconds": 40.555,
+      "previewSha256": "00c720612c101c39a3c0d2680dea4877c69b3620a9778afc95cf385f38acc4a1",
+      "earlyVoiceExcerptShots": 2
+    },
+    "after": {
+      "voice": [
+        {
+          "shot": "s01_hook",
+          "text": "Nếu bạn nhảy trên một tiểu hành tinh thì sao? Tôi thử nhé. Bật nhẹ thôi mà chân đã rời mặt đá!",
+          "speed": 1.21,
+          "alignmentConfidenceMedian": 0.2611152231693268,
+          "sentences": [
+            {
+              "text": "Nếu bạn nhảy trên một tiểu hành tinh thì sao?",
+              "startMs": 100,
+              "endMs": 1540,
+              "syllablesPerSecond": 6.944
+            },
+            {
+              "text": "Tôi thử nhé.",
+              "startMs": 1940,
+              "endMs": 2360,
+              "syllablesPerSecond": 7.143
+            },
+            {
+              "text": "Bật nhẹ thôi mà chân đã rời mặt đá!",
+              "startMs": 2760,
+              "endMs": 4020,
+              "syllablesPerSecond": 7.143
+            }
+          ],
+          "seconds": 4.185,
+          "syllablesApprox": 22,
+          "syllablesPerSecond": 5.257,
+          "activeSyllablesPerSecond": 7.109,
+          "silenceRatio": 0.2605,
+          "silenceMedianMs": 295.0,
+          "silenceP95Ms": 405.5,
+          "longestSilenceMs": 410.0,
+          "quietSpansMs": [
+            [
+              0,
+              90
+            ],
+            [
+              1490,
+              1870
+            ],
+            [
+              2320,
+              2730
+            ],
+            [
+              3970,
+              4180
+            ]
+          ],
+          "energyContourDbfs": [
+            -19.8,
+            -19.7,
+            -17.6,
+            -20.1,
+            -24.6,
+            -21.6,
+            -17.9,
+            -22.5
+          ],
+          "f0Reliability": "ESTIMATE_VOICED_ONLY",
+          "f0HzP10MedianP90": [
+            101.1,
+            108.4,
+            124.0
+          ]
+        },
+        {
+          "shot": "s02_world",
+          "text": "Ủa? Sao tôi chưa rơi xuống? Đây là Bennu, rộng cỡ nửa cây số. Nhìn từ đây, cái mốc bé tí!",
+          "speed": 1.1,
+          "alignmentConfidenceMedian": 0.5238150432705879,
+          "sentences": [
+            {
+              "text": "Ủa?",
+              "startMs": 180,
+              "endMs": 280,
+              "syllablesPerSecond": 10.0
+            },
+            {
+              "text": "Sao tôi chưa rơi xuống?",
+              "startMs": 860,
+              "endMs": 1840,
+              "syllablesPerSecond": 5.102
+            },
+            {
+              "text": "Đây là Bennu, rộng cỡ nửa cây số.",
+              "startMs": 2320,
+              "endMs": 4340,
+              "syllablesPerSecond": 3.96
+            },
+            {
+              "text": "Nhìn từ đây, cái mốc bé tí!",
+              "startMs": 4740,
+              "endMs": 6360,
+              "syllablesPerSecond": 4.321
+            }
+          ],
+          "seconds": 6.477,
+          "syllablesApprox": 21,
+          "syllablesPerSecond": 3.242,
+          "activeSyllablesPerSecond": 5.215,
+          "silenceRatio": 0.3783,
+          "silenceMedianMs": 390.0,
+          "silenceP95Ms": 501.0,
+          "longestSilenceMs": 510.0,
+          "quietSpansMs": [
+            [
+              0,
+              100
+            ],
+            [
+              320,
+              800
+            ],
+            [
+              1790,
+              2300
+            ],
+            [
+              2950,
+              3340
+            ],
+            [
+              4300,
+              4720
+            ],
+            [
+              5240,
+              5620
+            ],
+            [
+              6300,
+              6470
+            ]
+          ],
+          "energyContourDbfs": [
+            -25.6,
+            -18.8,
+            -19.9,
+            -17.6,
+            -18.7,
+            -22.3,
+            -22.2,
+            -20.5
+          ],
+          "f0Reliability": "ESTIMATE_VOICED_ONLY",
+          "f0HzP10MedianP90": [
+            100.4,
+            111.1,
+            120.0
+          ]
+        },
+        {
+          "shot": "s03_return",
+          "text": "Ở nhà, bật nhẹ là chạm đất ngay. Trên Bennu, lực kéo xuống yếu hơn nhiều. Cú bật nhẹ như của tôi có thể mất lâu hơn mới đáp.",
+          "speed": 1.12,
+          "alignmentConfidenceMedian": 0.6451924741268158,
+          "sentences": [
+            {
+              "text": "Ở nhà, bật nhẹ là chạm đất ngay.",
+              "startMs": 180,
+              "endMs": 1920,
+              "syllablesPerSecond": 4.598
+            },
+            {
+              "text": "Trên Bennu, lực kéo xuống yếu hơn nhiều.",
+              "startMs": 2300,
+              "endMs": 4060,
+              "syllablesPerSecond": 4.545
+            },
+            {
+              "text": "Cú bật nhẹ như của tôi có thể mất lâu hơn mới đáp.",
+              "startMs": 4660,
+              "endMs": 6440,
+              "syllablesPerSecond": 7.303
+            }
+          ],
+          "seconds": 6.62,
+          "syllablesApprox": 29,
+          "syllablesPerSecond": 4.381,
+          "activeSyllablesPerSecond": 6.093,
+          "silenceRatio": 0.281,
+          "silenceMedianMs": 340.0,
+          "silenceP95Ms": 475.9999999999999,
+          "longestSilenceMs": 530.0,
+          "quietSpansMs": [
+            [
+              0,
+              100
+            ],
+            [
+              500,
+              850
+            ],
+            [
+              1880,
+              2230
+            ],
+            [
+              2690,
+              3030
+            ],
+            [
+              4030,
+              4560
+            ],
+            [
+              6400,
+              6500
+            ],
+            [
+              6520,
+              6610
+            ]
+          ],
+          "energyContourDbfs": [
+            -24.6,
+            -19.7,
+            -18.0,
+            -22.8,
+            -17.7,
+            -20.6,
+            -19.7,
+            -18.3
+          ],
+          "f0Reliability": "ESTIMATE_VOICED_ONLY",
+          "f0HzP10MedianP90": [
+            92.7,
+            105.7,
+            123.8
+          ]
+        },
+        {
+          "shot": "s04_branch",
+          "text": "Khoan, nếu tôi đạp mạnh hơn thì sao? Còn tùy hướng và chỗ bật. Đủ nhanh theo hướng thoát, tôi có thể bay luôn!",
+          "speed": 1.17,
+          "alignmentConfidenceMedian": 0.3222765550017357,
+          "sentences": [
+            {
+              "text": "Khoan, nếu tôi đạp mạnh hơn thì sao?",
+              "startMs": 320,
+              "endMs": 1820,
+              "syllablesPerSecond": 5.333
+            },
+            {
+              "text": "Còn tùy hướng và chỗ bật.",
+              "startMs": 2280,
+              "endMs": 3040,
+              "syllablesPerSecond": 7.895
+            },
+            {
+              "text": "Đủ nhanh theo hướng thoát, tôi có thể bay luôn!",
+              "startMs": 3440,
+              "endMs": 5340,
+              "syllablesPerSecond": 5.263
+            }
+          ],
+          "seconds": 5.509,
+          "syllablesApprox": 24,
+          "syllablesPerSecond": 4.357,
+          "activeSyllablesPerSecond": 6.334,
+          "silenceRatio": 0.3122,
+          "silenceMedianMs": 285.0,
+          "silenceP95Ms": 367.5,
+          "longestSilenceMs": 390.0,
+          "quietSpansMs": [
+            [
+              0,
+              260
+            ],
+            [
+              550,
+              830
+            ],
+            [
+              1890,
+              2180
+            ],
+            [
+              3000,
+              3390
+            ],
+            [
+              4220,
+              4520
+            ],
+            [
+              5300,
+              5500
+            ]
+          ],
+          "energyContourDbfs": [
+            -22.4,
+            -19.9,
+            -20.7,
+            -20.9,
+            -21.1,
+            -18.1,
+            -22.0,
+            -18.8
+          ],
+          "f0Reliability": "ESTIMATE_VOICED_ONLY",
+          "f0HzP10MedianP90": [
+            96.1,
+            108.8,
+            124.0
+          ]
+        },
+        {
+          "shot": "s05_evidence",
+          "text": "Tàu thăm dò từng thấy đá bật khỏi Bennu. Hạt này rơi về. Hạt kia bay vòng một lúc. Có hạt thoát hẳn!",
+          "speed": 1.16,
+          "alignmentConfidenceMedian": 0.4015558412647806,
+          "sentences": [
+            {
+              "text": "Tàu thăm dò từng thấy đá bật khỏi Bennu.",
+              "startMs": 140,
+              "endMs": 1640,
+              "syllablesPerSecond": 6.0
+            },
+            {
+              "text": "Hạt này rơi về.",
+              "startMs": 2040,
+              "endMs": 2700,
+              "syllablesPerSecond": 6.061
+            },
+            {
+              "text": "Hạt kia bay vòng một lúc.",
+              "startMs": 3200,
+              "endMs": 3960,
+              "syllablesPerSecond": 7.895
+            },
+            {
+              "text": "Có hạt thoát hẳn!",
+              "startMs": 4400,
+              "endMs": 4960,
+              "syllablesPerSecond": 7.143
+            }
+          ],
+          "seconds": 5.116,
+          "syllablesApprox": 23,
+          "syllablesPerSecond": 4.496,
+          "activeSyllablesPerSecond": 6.028,
+          "silenceRatio": 0.2541,
+          "silenceMedianMs": 280.0,
+          "silenceP95Ms": 386.0,
+          "longestSilenceMs": 400.0,
+          "quietSpansMs": [
+            [
+              1600,
+              2000
+            ],
+            [
+              2650,
+              2980
+            ],
+            [
+              3000,
+              3110
+            ],
+            [
+              4050,
+              4330
+            ],
+            [
+              4930,
+              5110
+            ]
+          ],
+          "energyContourDbfs": [
+            -18.5,
+            -19.7,
+            -20.1,
+            -17.4,
+            -27.2,
+            -18.0,
+            -22.7,
+            -19.5
+          ],
+          "f0Reliability": "ESTIMATE_VOICED_ONLY",
+          "f0HzP10MedianP90": [
+            92.7,
+            108.1,
+            175.4
+          ]
+        },
+        {
+          "shot": "s06_ending",
+          "text": "Chạm đất rồi! Lần sau tôi đi bộ thôi. Cái mốc đứng yên mà tôi đuổi mãi mới kịp!",
+          "speed": 1.1,
+          "alignmentConfidenceMedian": 0.46755216394861543,
+          "sentences": [
+            {
+              "text": "Chạm đất rồi!",
+              "startMs": 180,
+              "endMs": 720,
+              "syllablesPerSecond": 5.556
+            },
+            {
+              "text": "Lần sau tôi đi bộ thôi.",
+              "startMs": 1440,
+              "endMs": 2340,
+              "syllablesPerSecond": 6.667
+            },
+            {
+              "text": "Cái mốc đứng yên mà tôi đuổi mãi mới kịp!",
+              "startMs": 2680,
+              "endMs": 4220,
+              "syllablesPerSecond": 6.494
+            }
+          ],
+          "seconds": 4.409,
+          "syllablesApprox": 19,
+          "syllablesPerSecond": 4.309,
+          "activeSyllablesPerSecond": 6.232,
+          "silenceRatio": 0.3085,
+          "silenceMedianMs": 280.0,
+          "silenceP95Ms": 634.9999999999999,
+          "longestSilenceMs": 680.0,
+          "quietSpansMs": [
+            [
+              0,
+              120
+            ],
+            [
+              700,
+              1380
+            ],
+            [
+              2290,
+              2670
+            ],
+            [
+              4220,
+              4400
+            ]
+          ],
+          "energyContourDbfs": [
+            -21.3,
+            -27.1,
+            -23.1,
+            -16.0,
+            -22.1,
+            -18.9,
+            -18.9,
+            -20.2
+          ],
+          "f0Reliability": "ESTIMATE_VOICED_ONLY",
+          "f0HzP10MedianP90": [
+            92.7,
+            108.1,
+            121.7
+          ]
+        }
+      ],
+      "voiceDurationSeconds": 32.316,
+      "previewSha256": "235eb0779831765085e4dbc1b1dcf1f6bcd4934cb04b7f6b0ebcaefae6756b86",
+      "earlyVoiceExcerptShots": 2
+    }
+  },
+  "comparisonAudioOrder": {
+    "rewrite": "original 2 shots, 1 second gap, revised 2 shots",
+    "fullMix": "A 12 sec then B 12 sec"
+  },
+  "pilot": {
+    "integratedLufs": -13.97,
+    "truePeakDbtp": -1.96,
+    "decodedFrames": 973,
+    "durationSeconds": 32.433,
+    "reviewStatus": "HUMAN_REVIEW_PENDING",
+    "alignment": "AUDIO_QA_INCOMPLETE",
+    "captionCps": 22.17
+  }
+}

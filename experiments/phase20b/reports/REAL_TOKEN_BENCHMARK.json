@@ -1,0 +1,646 @@
+{
+  "topic": "Nếu bạn nhảy trên một tiểu hành tinh thì sao?",
+  "sides": {
+    "A": {
+      "small": {
+        "status": "MEASURED",
+        "usage": {
+          "input_tokens": 30972,
+          "cached_input_tokens": 13952,
+          "output_tokens": 546,
+          "reasoning_output_tokens": 0,
+          "uncached_input_tokens": 17020
+        },
+        "model": "NOT_AVAILABLE",
+        "reasoningEffort": "NOT_AVAILABLE",
+        "modelCalls": "NOT_AVAILABLE",
+        "completedTurnsWithUsage": 1,
+        "modelCallsBasis": "CLI emits turn completion. Internal model calls and failed attempts may be absent.",
+        "toolCalls": 0,
+        "failedToolCalls": "NOT_AVAILABLE",
+        "retryCount": "NOT_AVAILABLE",
+        "contextCompactions": "NOT_AVAILABLE",
+        "unparsedLines": 0,
+        "quotaBefore": "NOT_AVAILABLE",
+        "quotaAfter": "NOT_AVAILABLE",
+        "reasoningIncludedInOutput": true,
+        "attempt": "A-small",
+        "wallSeconds": 15.389,
+        "cliExitCode": 0,
+        "modelRequested": "gpt-6.2-sol",
+        "reasoningEffortRequested": "medium",
+        "authMode": "ChatGPT",
+        "imageInputs": 0,
+        "promptUtf8Bytes": 18256,
+        "promptSha256": "b45df1bd9be908a0ec6e6e00f6d5b5df9dd87a14535d5c2b5d819ba3566097b8",
+        "rawEventBytes": 2604,
+        "explicitRetries": 0,
+        "events": {
+          "thread.started": 1,
+          "turn.started": 1,
+          "item.completed": 1,
+          "turn.completed": 1
+        },
+        "toolCallsByType": {},
+        "fileReads": "NOT_AVAILABLE",
+        "coordinatorUsage": "NOT_AVAILABLE",
+        "attribution": "Worker attempt only",
+        "officialFields": [
+          "input_tokens",
+          "cached_input_tokens",
+          "output_tokens",
+          "reasoning_output_tokens"
+        ],
+        "derivedFields": [
+          "uncached_input_tokens"
+        ],
+        "imageTokens": "NOT_AVAILABLE",
+        "stage": "small",
+        "side": "A",
+        "contextFilesOpenedByHarness": 8,
+        "structuredOutputChecks": {
+          "threeBeats": true,
+          "knownAssets": true,
+          "expectedFields": true,
+          "cameraAndActionPerBeat": true
+        },
+        "accepted": true
+      },
+      "video": {
+        "topic": "Nếu bạn nhảy trên một tiểu hành tinh thì sao?",
+        "usage": {
+          "input_tokens": 64374,
+          "cached_input_tokens": 48896,
+          "uncached_input_tokens": 15478,
+          "output_tokens": 6104,
+          "reasoning_output_tokens": 1409
+        },
+        "measuredAttempts": 2,
+        "totalAttempts": 2,
+        "completedTurnsWithUsage": 2,
+        "wallSecondsSum": 134.207,
+        "workerUsage": {
+          "input_tokens": 64374,
+          "cached_input_tokens": 48896,
+          "uncached_input_tokens": 15478,
+          "output_tokens": 6104,
+          "reasoning_output_tokens": 1409
+        },
+        "coordinatorUsage": "NOT_AVAILABLE",
+        "quotaConsumed": "NOT_AVAILABLE",
+        "reasoningIncludedInOutput": true,
+        "duration": 40.633,
+        "modelSettingsRequested": [
+          [
+            "gpt-6.2-sol",
+            "medium"
+          ]
+        ],
+        "renderTime": 8.999,
+        "productionWallTime": "NOT_AVAILABLE",
+        "ttsCacheHits": 0,
+        "assetReuse": [
+          "contact-pulse",
+          "flat-camera",
+          "teaching-earth",
+          "tomhung"
+        ],
+        "newAssets": "NOT_AVAILABLE",
+        "sceneCacheHits": 5,
+        "qaStatus": "AUDIO_QA_INCOMPLETE",
+        "attempts": [
+          {
+            "status": "MEASURED",
+            "usage": {
+              "input_tokens": 30206,
+              "cached_input_tokens": 24448,
+              "output_tokens": 5563,
+              "reasoning_output_tokens": 1274,
+              "uncached_input_tokens": 5758
+            },
+            "model": "NOT_AVAILABLE",
+            "reasoningEffort": "NOT_AVAILABLE",
+            "modelCalls": "NOT_AVAILABLE",
+            "completedTurnsWithUsage": 1,
+            "modelCallsBasis": "CLI emits turn completion. Internal model calls and failed attempts may be absent.",
+            "toolCalls": 0,
+            "failedToolCalls": "NOT_AVAILABLE",
+            "retryCount": "NOT_AVAILABLE",
+            "contextCompactions": "NOT_AVAILABLE",
+            "unparsedLines": 0,
+            "quotaBefore": "NOT_AVAILABLE",
+            "quotaAfter": "NOT_AVAILABLE",
+            "reasoningIncludedInOutput": true,
+            "attempt": "A-author",
+            "wallSeconds": 117.831,
+            "cliExitCode": 0,
+            "modelRequested": "gpt-6.2-sol",
+            "reasoningEffortRequested": "medium",
+            "authMode": "ChatGPT",
+            "imageInputs": 0,
+            "promptUtf8Bytes": 15070,
+            "promptSha256": "31cda20f29a416b1124a97e92cb6ebb17ab050259b3b5f400309b4ca62ee65e1",
+            "rawEventBytes": 11657,
+            "explicitRetries": 0,
+            "events": {
+              "thread.started": 1,
+              "turn.started": 1,
+              "item.completed": 1,
+              "turn.completed": 1
+            },
+            "toolCallsByType": {},
+            "fileReads": "NOT_AVAILABLE",
+            "coordinatorUsage": "NOT_AVAILABLE",
+            "attribution": "Worker attempt only",
+            "officialFields": [
+              "input_tokens",
+              "cached_input_tokens",
+              "output_tokens",
+              "reasoning_output_tokens"
+            ],
+            "derivedFields": [
+              "uncached_input_tokens"
+            ],
+            "imageTokens": "NOT_AVAILABLE",
+            "stage": "animation-authoring",
+            "side": "A",
+            "contextFilesOpenedByHarness": 5,
+            "outputSourceBytes": 8772
+          },
+          {
+            "status": "MEASURED",
+            "usage": {
+              "input_tokens": 34168,
+              "cached_input_tokens": 24448,
+              "output_tokens": 541,
+              "reasoning_output_tokens": 135,
+              "uncached_input_tokens": 9720
+            },
+            "model": "NOT_AVAILABLE",
+            "reasoningEffort": "NOT_AVAILABLE",
+            "modelCalls": "NOT_AVAILABLE",
+            "completedTurnsWithUsage": 1,
+            "modelCallsBasis": "CLI emits turn completion. Internal model calls and failed attempts may be absent.",
+            "toolCalls": 0,
+            "failedToolCalls": "NOT_AVAILABLE",
+            "retryCount": "NOT_AVAILABLE",
+            "contextCompactions": "NOT_AVAILABLE",
+            "unparsedLines": 0,
+            "quotaBefore": "LOCAL_BUNDLE_ONLY",
+            "quotaAfter": "LOCAL_BUNDLE_ONLY",
+            "reasoningIncludedInOutput": true,
+            "attempt": "A-visual-review",
+            "wallSeconds": 16.376,
+            "cliExitCode": 0,
+            "modelRequested": "gpt-6.2-sol",
+            "reasoningEffortRequested": "medium",
+            "authMode": "ChatGPT",
+            "imageInputs": 1,
+            "promptUtf8Bytes": 20220,
+            "promptSha256": "1a6c65d7ae766c93c3dcd060a3f386d08cfbe599f39780f6e7b88bd35f392998",
+            "rawEventBytes": 2013,
+            "explicitRetries": 0,
+            "events": {
+              "thread.started": 1,
+              "turn.started": 1,
+              "item.completed": 1,
+              "turn.completed": 1
+            },
+            "toolCallsByType": {},
+            "fileReads": "NOT_AVAILABLE",
+            "coordinatorUsage": "NOT_AVAILABLE",
+            "attribution": "Worker attempt only",
+            "officialFields": [
+              "input_tokens",
+              "cached_input_tokens",
+              "output_tokens",
+              "reasoning_output_tokens"
+            ],
+            "derivedFields": [
+              "uncached_input_tokens"
+            ],
+            "imageTokens": "NOT_AVAILABLE",
+            "imageWidth": 616,
+            "imageHeight": 1704,
+            "imagePixels": 1049664,
+            "side": "A",
+            "stage": "visual-review-and-targeted-correction",
+            "contextFilesOpenedByHarness": 5,
+            "imageBytes": 68928,
+            "proposedPatchStored": true
+          }
+        ],
+        "ttsScope": "One shared frozen voice donor; exclude from side totals."
+      },
+      "workerAuthoringAndReview": {
+        "usage": {
+          "input_tokens": 64374,
+          "cached_input_tokens": 48896,
+          "uncached_input_tokens": 15478,
+          "output_tokens": 6104,
+          "reasoning_output_tokens": 1409
+        },
+        "measuredAttempts": 2,
+        "totalAttempts": 2,
+        "completedTurnsWithUsage": 2,
+        "wallSecondsSum": 134.207,
+        "workerUsage": {
+          "input_tokens": 64374,
+          "cached_input_tokens": 48896,
+          "uncached_input_tokens": 15478,
+          "output_tokens": 6104,
+          "reasoning_output_tokens": 1409
+        },
+        "coordinatorUsage": "NOT_AVAILABLE",
+        "quotaConsumed": "NOT_AVAILABLE",
+        "reasoningIncludedInOutput": true
+      },
+      "title": "Nếu bạn nhảy trên một tiểu hành tinh thì sao?"
+    },
+    "B": {
+      "small": {
+        "status": "MEASURED",
+        "usage": {
+          "input_tokens": 27519,
+          "cached_input_tokens": 13952,
+          "output_tokens": 550,
+          "reasoning_output_tokens": 0,
+          "uncached_input_tokens": 13567
+        },
+        "model": "NOT_AVAILABLE",
+        "reasoningEffort": "NOT_AVAILABLE",
+        "modelCalls": "NOT_AVAILABLE",
+        "completedTurnsWithUsage": 1,
+        "modelCallsBasis": "CLI emits turn completion. Internal model calls and failed attempts may be absent.",
+        "toolCalls": 0,
+        "failedToolCalls": "NOT_AVAILABLE",
+        "retryCount": "NOT_AVAILABLE",
+        "contextCompactions": "NOT_AVAILABLE",
+        "unparsedLines": 0,
+        "quotaBefore": "NOT_AVAILABLE",
+        "quotaAfter": "NOT_AVAILABLE",
+        "reasoningIncludedInOutput": true,
+        "attempt": "B-small",
+        "wallSeconds": 16.902,
+        "cliExitCode": 0,
+        "modelRequested": "gpt-6.2-sol",
+        "reasoningEffortRequested": "medium",
+        "authMode": "ChatGPT",
+        "imageInputs": 0,
+        "promptUtf8Bytes": 4889,
+        "promptSha256": "05594870e9e85184ec77abecdef49510701d10753848d7cd77ede2774103b02c",
+        "rawEventBytes": 2658,
+        "explicitRetries": 0,
+        "events": {
+          "thread.started": 1,
+          "turn.started": 1,
+          "item.completed": 1,
+          "turn.completed": 1
+        },
+        "toolCallsByType": {},
+        "fileReads": "NOT_AVAILABLE",
+        "coordinatorUsage": "NOT_AVAILABLE",
+        "attribution": "Worker attempt only",
+        "officialFields": [
+          "input_tokens",
+          "cached_input_tokens",
+          "output_tokens",
+          "reasoning_output_tokens"
+        ],
+        "derivedFields": [
+          "uncached_input_tokens"
+        ],
+        "imageTokens": "NOT_AVAILABLE",
+        "stage": "small",
+        "side": "B",
+        "contextFilesOpenedByHarness": 1,
+        "structuredOutputChecks": {
+          "threeBeats": true,
+          "knownAssets": true,
+          "expectedFields": true,
+          "cameraAndActionPerBeat": true
+        },
+        "accepted": true
+      },
+      "video": {
+        "topic": "Nếu bạn nhảy trên một tiểu hành tinh thì sao?",
+        "usage": {
+          "input_tokens": 60247,
+          "cached_input_tokens": 27904,
+          "uncached_input_tokens": 32343,
+          "output_tokens": 6128,
+          "reasoning_output_tokens": 1559
+        },
+        "measuredAttempts": 2,
+        "totalAttempts": 2,
+        "completedTurnsWithUsage": 2,
+        "wallSecondsSum": 134.813,
+        "workerUsage": {
+          "input_tokens": 60247,
+          "cached_input_tokens": 27904,
+          "uncached_input_tokens": 32343,
+          "output_tokens": 6128,
+          "reasoning_output_tokens": 1559
+        },
+        "coordinatorUsage": "NOT_AVAILABLE",
+        "quotaConsumed": "NOT_AVAILABLE",
+        "reasoningIncludedInOutput": true,
+        "duration": 40.633,
+        "modelSettingsRequested": [
+          [
+            "gpt-6.2-sol",
+            "medium"
+          ]
+        ],
+        "renderTime": 7.171,
+        "productionWallTime": "NOT_AVAILABLE",
+        "ttsCacheHits": 0,
+        "assetReuse": [
+          "contact-pulse",
+          "flat-camera",
+          "teaching-earth",
+          "tomhung"
+        ],
+        "newAssets": "NOT_AVAILABLE",
+        "sceneCacheHits": 5,
+        "qaStatus": "AUDIO_QA_INCOMPLETE",
+        "attempts": [
+          {
+            "status": "MEASURED",
+            "usage": {
+              "input_tokens": 28438,
+              "cached_input_tokens": 13952,
+              "output_tokens": 5510,
+              "reasoning_output_tokens": 1369,
+              "uncached_input_tokens": 14486
+            },
+            "model": "NOT_AVAILABLE",
+            "reasoningEffort": "NOT_AVAILABLE",
+            "modelCalls": "NOT_AVAILABLE",
+            "completedTurnsWithUsage": 1,
+            "modelCallsBasis": "CLI emits turn completion. Internal model calls and failed attempts may be absent.",
+            "toolCalls": 0,
+            "failedToolCalls": "NOT_AVAILABLE",
+            "retryCount": "NOT_AVAILABLE",
+            "contextCompactions": "NOT_AVAILABLE",
+            "unparsedLines": 0,
+            "quotaBefore": "NOT_AVAILABLE",
+            "quotaAfter": "NOT_AVAILABLE",
+            "reasoningIncludedInOutput": true,
+            "attempt": "B-author",
+            "wallSeconds": 114.295,
+            "cliExitCode": 0,
+            "modelRequested": "gpt-6.2-sol",
+            "reasoningEffortRequested": "medium",
+            "authMode": "ChatGPT",
+            "imageInputs": 0,
+            "promptUtf8Bytes": 8617,
+            "promptSha256": "16bbd31715b9d569ec4466ab029fef40ababa651073cb3eeecc1670f342847a6",
+            "rawEventBytes": 11571,
+            "explicitRetries": 0,
+            "events": {
+              "thread.started": 1,
+              "turn.started": 1,
+              "item.completed": 1,
+              "turn.completed": 1
+            },
+            "toolCallsByType": {},
+            "fileReads": "NOT_AVAILABLE",
+            "coordinatorUsage": "NOT_AVAILABLE",
+            "attribution": "Worker attempt only",
+            "officialFields": [
+              "input_tokens",
+              "cached_input_tokens",
+              "output_tokens",
+              "reasoning_output_tokens"
+            ],
+            "derivedFields": [
+              "uncached_input_tokens"
+            ],
+            "imageTokens": "NOT_AVAILABLE",
+            "stage": "animation-authoring",
+            "side": "B",
+            "contextFilesOpenedByHarness": 1,
+            "outputSourceBytes": 8473
+          },
+          {
+            "status": "MEASURED",
+            "usage": {
+              "input_tokens": 31809,
+              "cached_input_tokens": 13952,
+              "output_tokens": 618,
+              "reasoning_output_tokens": 190,
+              "uncached_input_tokens": 17857
+            },
+            "model": "NOT_AVAILABLE",
+            "reasoningEffort": "NOT_AVAILABLE",
+            "modelCalls": "NOT_AVAILABLE",
+            "completedTurnsWithUsage": 1,
+            "modelCallsBasis": "CLI emits turn completion. Internal model calls and failed attempts may be absent.",
+            "toolCalls": 0,
+            "failedToolCalls": "NOT_AVAILABLE",
+            "retryCount": "NOT_AVAILABLE",
+            "contextCompactions": "NOT_AVAILABLE",
+            "unparsedLines": 0,
+            "quotaBefore": "LOCAL_BUNDLE_ONLY",
+            "quotaAfter": "LOCAL_BUNDLE_ONLY",
+            "reasoningIncludedInOutput": true,
+            "attempt": "B-visual-review",
+            "wallSeconds": 20.518,
+            "cliExitCode": 0,
+            "modelRequested": "gpt-6.2-sol",
+            "reasoningEffortRequested": "medium",
+            "authMode": "ChatGPT",
+            "imageInputs": 1,
+            "promptUtf8Bytes": 13361,
+            "promptSha256": "38ced9df85e2a2e8978a645a76005ceaafd962310bcb1860bbe4c833668447c1",
+            "rawEventBytes": 2055,
+            "explicitRetries": 0,
+            "events": {
+              "thread.started": 1,
+              "turn.started": 1,
+              "item.completed": 1,
+              "turn.completed": 1
+            },
+            "toolCallsByType": {},
+            "fileReads": "NOT_AVAILABLE",
+            "coordinatorUsage": "NOT_AVAILABLE",
+            "attribution": "Worker attempt only",
+            "officialFields": [
+              "input_tokens",
+              "cached_input_tokens",
+              "output_tokens",
+              "reasoning_output_tokens"
+            ],
+            "derivedFields": [
+              "uncached_input_tokens"
+            ],
+            "imageTokens": "NOT_AVAILABLE",
+            "imageWidth": 900,
+            "imageHeight": 848,
+            "imagePixels": 763200,
+            "side": "B",
+            "stage": "visual-review-and-targeted-correction",
+            "contextFilesOpenedByHarness": 1,
+            "imageBytes": 39040,
+            "proposedPatchStored": true
+          }
+        ],
+        "ttsScope": "One shared frozen voice donor; exclude from side totals."
+      },
+      "workerAuthoringAndReview": {
+        "usage": {
+          "input_tokens": 60247,
+          "cached_input_tokens": 27904,
+          "uncached_input_tokens": 32343,
+          "output_tokens": 6128,
+          "reasoning_output_tokens": 1559
+        },
+        "measuredAttempts": 2,
+        "totalAttempts": 2,
+        "completedTurnsWithUsage": 2,
+        "wallSecondsSum": 134.813,
+        "workerUsage": {
+          "input_tokens": 60247,
+          "cached_input_tokens": 27904,
+          "uncached_input_tokens": 32343,
+          "output_tokens": 6128,
+          "reasoning_output_tokens": 1559
+        },
+        "coordinatorUsage": "NOT_AVAILABLE",
+        "quotaConsumed": "NOT_AVAILABLE",
+        "reasoningIncludedInOutput": true
+      },
+      "title": "Nếu bạn nhảy trên một tiểu hành tinh thì sao?"
+    }
+  },
+  "excludedSetupAttempts": [
+    {
+      "status": "MEASURED",
+      "usage": {
+        "input_tokens": 30220,
+        "cached_input_tokens": 13952,
+        "output_tokens": 6030,
+        "reasoning_output_tokens": 1803,
+        "uncached_input_tokens": 16268
+      },
+      "model": "NOT_AVAILABLE",
+      "reasoningEffort": "NOT_AVAILABLE",
+      "modelCalls": "NOT_AVAILABLE",
+      "completedTurnsWithUsage": 1,
+      "modelCallsBasis": "CLI emits turn completion. Internal model calls and failed attempts may be absent.",
+      "toolCalls": 0,
+      "failedToolCalls": "NOT_AVAILABLE",
+      "retryCount": "NOT_AVAILABLE",
+      "contextCompactions": "NOT_AVAILABLE",
+      "unparsedLines": 0,
+      "quotaBefore": "NOT_AVAILABLE",
+      "quotaAfter": "NOT_AVAILABLE",
+      "reasoningIncludedInOutput": true,
+      "attempt": "setup-A-author",
+      "wallSeconds": 125.263,
+      "cliExitCode": 0,
+      "modelRequested": "gpt-6.2-sol",
+      "reasoningEffortRequested": "medium",
+      "authMode": "ChatGPT",
+      "imageInputs": 0,
+      "promptUtf8Bytes": 15169,
+      "promptSha256": "e8104ae6b4b88f79cd8c6f55fe8531eb2388a5b8e44314a911317ce288e34e21",
+      "rawEventBytes": 11958,
+      "explicitRetries": 0,
+      "events": {
+        "thread.started": 1,
+        "turn.started": 1,
+        "item.completed": 1,
+        "turn.completed": 1
+      },
+      "toolCallsByType": {},
+      "fileReads": "NOT_AVAILABLE",
+      "coordinatorUsage": "NOT_AVAILABLE",
+      "attribution": "Worker attempt only",
+      "officialFields": [
+        "input_tokens",
+        "cached_input_tokens",
+        "output_tokens",
+        "reasoning_output_tokens"
+      ],
+      "derivedFields": [
+        "uncached_input_tokens"
+      ],
+      "imageTokens": "NOT_AVAILABLE",
+      "stage": "animation-authoring",
+      "side": "A",
+      "contextFilesOpenedByHarness": 5,
+      "outputSourceBytes": 8317,
+      "exclusion": "Benchmark harness selected the earlier marble fixture. Not a Bennu comparison."
+    },
+    {
+      "status": "MEASURED",
+      "usage": {
+        "input_tokens": 28452,
+        "cached_input_tokens": 24448,
+        "output_tokens": 5567,
+        "reasoning_output_tokens": 1296,
+        "uncached_input_tokens": 4004
+      },
+      "model": "NOT_AVAILABLE",
+      "reasoningEffort": "NOT_AVAILABLE",
+      "modelCalls": "NOT_AVAILABLE",
+      "completedTurnsWithUsage": 1,
+      "modelCallsBasis": "CLI emits turn completion. Internal model calls and failed attempts may be absent.",
+      "toolCalls": 0,
+      "failedToolCalls": "NOT_AVAILABLE",
+      "retryCount": "NOT_AVAILABLE",
+      "contextCompactions": "NOT_AVAILABLE",
+      "unparsedLines": 0,
+      "quotaBefore": "NOT_AVAILABLE",
+      "quotaAfter": "NOT_AVAILABLE",
+      "reasoningIncludedInOutput": true,
+      "attempt": "setup-B-author",
+      "wallSeconds": 116.991,
+      "cliExitCode": 0,
+      "modelRequested": "gpt-6.2-sol",
+      "reasoningEffortRequested": "medium",
+      "authMode": "ChatGPT",
+      "imageInputs": 0,
+      "promptUtf8Bytes": 8716,
+      "promptSha256": "1fd183ca1f30338126ac30866fabc9606797c4c33dc22f0102b28dbd1cb688dc",
+      "rawEventBytes": 12165,
+      "explicitRetries": 0,
+      "events": {
+        "thread.started": 1,
+        "turn.started": 1,
+        "item.completed": 1,
+        "turn.completed": 1
+      },
+      "toolCallsByType": {},
+      "fileReads": "NOT_AVAILABLE",
+      "coordinatorUsage": "NOT_AVAILABLE",
+      "attribution": "Worker attempt only",
+      "officialFields": [
+        "input_tokens",
+        "cached_input_tokens",
+        "output_tokens",
+        "reasoning_output_tokens"
+      ],
+      "derivedFields": [
+        "uncached_input_tokens"
+      ],
+      "imageTokens": "NOT_AVAILABLE",
+      "stage": "animation-authoring",
+      "side": "B",
+      "contextFilesOpenedByHarness": 1,
+      "outputSourceBytes": 8796,
+      "exclusion": "Benchmark harness selected the earlier marble fixture. Not a Bennu comparison."
+    }
+  ],
+  "officialTurnUsage": true,
+  "reasoningIncludedInOutput": true,
+  "coordinatorUsage": "NOT_AVAILABLE",
+  "quotaAttribution": "NOT_AVAILABLE",
+  "qualityEvidence": "QUALITY_EVIDENCE.json",
+  "sameModelAndEffortRequested": true,
+  "providerModelReportedInCliEvents": "NOT_AVAILABLE",
+  "measuredPairs": 1,
+  "modelCacheOrder": "A then B by stage; prompt cache cannot be reset through CLI."
+}

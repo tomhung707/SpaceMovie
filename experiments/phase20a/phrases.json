@@ -1,0 +1,78 @@
+{
+  "hook": [
+    {
+      "spoken": "Nếu Trái Đất nhỏ bằng một viên bi thì sao?",
+      "text": "Trái Đất cỡ viên bi thì sao?"
+    },
+    {
+      "spoken": "Tôi có thể đặt cả hành tinh lên bàn.",
+      "text": "Tôi đặt cả hành tinh lên bàn."
+    },
+    {
+      "spoken": "Nhưng liệu nó còn kéo nổi hạt bụi không?",
+      "text": "Nó còn kéo nổi hạt bụi không?"
+    }
+  ],
+  "measure": [
+    {
+      "spoken": "Viên bi rộng hai xăng ti mét. Ta thu nhỏ Trái Đất",
+      "text": "Viên bi rộng 2 cm. Ta thu nhỏ Trái Đất."
+    },
+    {
+      "spoken": "và giữ nguyên khối lượng riêng trung bình. Cứ tưởng tượng",
+      "text": "Giữ nguyên khối lượng riêng trung bình."
+    },
+    {
+      "spoken": "mọi lớp đá đều nhỏ đi.",
+      "text": "Mọi lớp đá đều nhỏ đi."
+    }
+  ],
+  "volume": [
+    {
+      "spoken": "Nếu đường kính giảm một nửa, thể tích chỉ còn một phần tám.",
+      "text": "Nếu đường kính giảm một nửa, thể tích chỉ còn 1/8."
+    },
+    {
+      "spoken": "Cùng loại vật chất, khối lượng cũng chỉ còn một phần tám.",
+      "text": "Cùng loại vật chất, khối lượng cũng chỉ còn 1/8."
+    }
+  ],
+  "reveal": [
+    {
+      "spoken": "Đứng sát tâm hơn",
+      "text": "Sát tâm hơn"
+    },
+    {
+      "spoken": "thì lực hút đáng lẽ mạnh lên. Nhưng khối lượng mất nhanh hơn.",
+      "text": "lực hút tăng, nhưng khối lượng giảm nhanh hơn."
+    },
+    {
+      "spoken": "Gộp hai hiệu ứng, lực hút trên bề mặt chỉ còn một nửa.",
+      "text": "Gộp hai hiệu ứng, lực hút bề mặt chỉ còn một nửa."
+    }
+  ],
+  "payoff": [
+    {
+      "spoken": "Với viên bi, lực hút yếu",
+      "text": "Với viên bi, lực hút yếu"
+    },
+    {
+      "spoken": "đi hơn sáu trăm triệu lần. Không khí chuyển động",
+      "text": "đi hơn 600 triệu lần. Luồng không khí"
+    },
+    {
+      "spoken": "còn dễ làm hạt bụi bay đi. Thử đặt nó trong chân không nhé.",
+      "text": "dễ làm bụi bay đi. Thử trong chân không nhé."
+    }
+  ],
+  "ending": [
+    {
+      "spoken": "Tôi thả hạt bụi rồi. Chờ mãi vẫn thấy nó",
+      "text": "Tôi thả bụi rồi. Chờ mãi"
+    },
+    {
+      "spoken": "ở gần chỗ cũ. Trái Đất này cần một chút kiên nhẫn đấy!",
+      "text": "nó vẫn ở gần chỗ cũ. Cần kiên nhẫn đấy!"
+    }
+  ]
+}

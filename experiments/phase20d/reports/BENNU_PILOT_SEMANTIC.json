@@ -1,0 +1,37 @@
+{
+  "previewSha256": "235eb0779831765085e4dbc1b1dcf1f6bcd4934cb04b7f6b0ebcaefae6756b86",
+  "reviewedShots": [
+    {
+      "observation": "Giữ mốc và chủ thể ngay khung đầu. TomHưng nhấc chân trong lúc kể đang thử nhảy.",
+      "result": "PASS",
+      "shot": "s01_hook"
+    },
+    {
+      "observation": "Giữ tư thế lơ lửng từ cảnh trước, đổi biểu cảm trước khi lùi ra Bennu. Số khoảng 500 m đi cùng bảng tối.",
+      "result": "PASS",
+      "shot": "s02_world"
+    },
+    {
+      "observation": "Hai nhịp bật diễn ra lần lượt. Hình và lời thể hiện cú bật nhẹ có thể mất lâu hơn mới đáp trên Bennu.",
+      "result": "PASS_WITH_WARNINGS",
+      "shot": "s03_return"
+    },
+    {
+      "observation": "Nét đứt xanh đi về bề mặt và nét liền vàng đi ra xa. Chữ trên nền tối, điều kiện hướng và tốc độ có trong lời kể.",
+      "result": "PASS",
+      "shot": "s04_branch"
+    },
+    {
+      "observation": "Ba hạt đá quan sát riêng biệt. Đường nối nhãn trực tiếp và thứ tự màu giữ ý nghĩa trên điện thoại.",
+      "result": "PASS",
+      "shot": "s05_evidence"
+    },
+    {
+      "observation": "TomHưng chạm đất rồi tiến tới chiếc mốc từ hook. Câu đùa kết có phản ứng và kết ngay sau lời đọc.",
+      "result": "PASS",
+      "shot": "s06_ending"
+    }
+  ],
+  "method": "Đọc contact sheet giải mã, xem cảnh mục tiêu và đối chiếu scientific claim với NASA. Cảnh đối chiếu cần nghe lời đọc để so hai cú bật.",
+  "status": "PASS_WITH_WARNINGS"
+}

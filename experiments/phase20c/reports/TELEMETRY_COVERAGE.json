@@ -1,0 +1,65 @@
+{
+  "controlledTasks": 18,
+  "controlledTasksMeasured": 18,
+  "pair": {
+    "mars-A": {
+      "measuredStages": [
+        "animation-authoring",
+        "storyboard"
+      ],
+      "unmeasuredStages": [
+        "asset-discovery",
+        "correction",
+        "editorial",
+        "research",
+        "visual-review"
+      ],
+      "measuredAttempts": 1,
+      "observedAttempts": 1,
+      "excludedAttempts": [],
+      "unmeasuredAttempts": [],
+      "stageCoverageFraction": 0.286,
+      "attributionLimitations": "Only declared, observed CLI turns. Shared turns are never split. Stage coverage means at least one turn, not all stage work. Account snapshots remain separate."
+    },
+    "mars-C": {
+      "measuredStages": [
+        "animation-authoring",
+        "storyboard"
+      ],
+      "unmeasuredStages": [
+        "asset-discovery",
+        "correction",
+        "editorial",
+        "research",
+        "visual-review"
+      ],
+      "measuredAttempts": 1,
+      "observedAttempts": 1,
+      "excludedAttempts": [],
+      "unmeasuredAttempts": [],
+      "stageCoverageFraction": 0.286,
+      "attributionLimitations": "Only declared, observed CLI turns. Shared turns are never split. Stage coverage means at least one turn, not all stage work. Account snapshots remain separate."
+    }
+  },
+  "BennuCorrection": {
+    "measuredStages": [],
+    "unmeasuredStages": [
+      "animation-authoring",
+      "asset-discovery",
+      "correction",
+      "editorial",
+      "research",
+      "storyboard",
+      "visual-review"
+    ],
+    "measuredAttempts": 0,
+    "observedAttempts": 0,
+    "excludedAttempts": [],
+    "unmeasuredAttempts": [],
+    "stageCoverageFraction": 0.0,
+    "attributionLimitations": "Only declared, observed CLI turns. Shared turns are never split. Stage coverage means at least one turn, not all stage work. Account snapshots remain separate."
+  },
+  "coordinatorUsage": "NOT_AVAILABLE",
+  "quotaConsumed": "NOT_AVAILABLE",
+  "quotaAttribution": "Account snapshots cannot be assigned to an episode. No quota snapshots collected for Phase 20C."
+}

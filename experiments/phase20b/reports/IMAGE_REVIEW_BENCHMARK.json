@@ -1,0 +1,322 @@
+{
+  "A": {
+    "level": "COMPACT",
+    "previewSha256": "c05e7f212fec3689fb745b73538671fca794ffd8d84e0c3805b683a71e9ad124",
+    "candidates": 41,
+    "skippedNearDuplicates": 2,
+    "selection": [
+      {
+        "frame": 0,
+        "scene": "s01_hook",
+        "reason": "hook",
+        "priority": 20,
+        "protected": true
+      },
+      {
+        "frame": 75,
+        "scene": "s01_hook",
+        "reason": "hook jump",
+        "priority": 14,
+        "protected": true
+      },
+      {
+        "frame": 263,
+        "scene": "s02_world",
+        "reason": "reveal",
+        "priority": 9,
+        "protected": false
+      },
+      {
+        "frame": 521,
+        "scene": "s03_return",
+        "reason": "return comparison",
+        "priority": 14,
+        "protected": true
+      },
+      {
+        "frame": 596,
+        "scene": "s03_return",
+        "reason": "landing",
+        "priority": 8,
+        "protected": false
+      },
+      {
+        "frame": 752,
+        "scene": "s04_branch",
+        "reason": "branch",
+        "priority": 13,
+        "protected": true
+      },
+      {
+        "frame": 1000,
+        "scene": "s05_evidence",
+        "reason": "evidence",
+        "priority": 13,
+        "protected": true
+      },
+      {
+        "frame": 1218,
+        "scene": "s06_ending",
+        "reason": "ending",
+        "priority": 20,
+        "protected": true
+      }
+    ],
+    "baselineSheet": {
+      "width": 616,
+      "height": 1704,
+      "pixels": 1049664,
+      "bytes": 69106
+    },
+    "compactSheet": {
+      "width": 900,
+      "height": 848,
+      "pixels": 763200,
+      "bytes": 46586
+    },
+    "picture": {
+      "borders": [
+        {
+          "frame": 180,
+          "meanAbsoluteLumaDelta": 15.496,
+          "status": "SHOT_BOUNDARY_INSPECT_IF_CONTINUOUS"
+        },
+        {
+          "frame": 360,
+          "meanAbsoluteLumaDelta": 30.002,
+          "status": "SHOT_BOUNDARY_INSPECT_IF_CONTINUOUS"
+        },
+        {
+          "frame": 602,
+          "meanAbsoluteLumaDelta": 32.723,
+          "status": "SHOT_BOUNDARY_INSPECT_IF_CONTINUOUS"
+        },
+        {
+          "frame": 817,
+          "meanAbsoluteLumaDelta": 5.053,
+          "status": "SHOT_BOUNDARY_INSPECT_IF_CONTINUOUS"
+        },
+        {
+          "frame": 1040,
+          "meanAbsoluteLumaDelta": 11.01,
+          "status": "SHOT_BOUNDARY_INSPECT_IF_CONTINUOUS"
+        }
+      ],
+      "longStillSpans": [
+        {
+          "startFrame": 256,
+          "endFrame": 327,
+          "status": "INSPECT_FOR_FREEZE"
+        },
+        {
+          "startFrame": 613,
+          "endFrame": 667,
+          "status": "INSPECT_FOR_FREEZE"
+        },
+        {
+          "startFrame": 669,
+          "endFrame": 737,
+          "status": "INSPECT_FOR_FREEZE"
+        },
+        {
+          "startFrame": 739,
+          "endFrame": 807,
+          "status": "INSPECT_FOR_FREEZE"
+        },
+        {
+          "startFrame": 824,
+          "endFrame": 910,
+          "status": "INSPECT_FOR_FREEZE"
+        },
+        {
+          "startFrame": 912,
+          "endFrame": 1000,
+          "status": "INSPECT_FOR_FREEZE"
+        }
+      ],
+      "decodedFrames": 1219
+    },
+    "visualWarnings": {},
+    "audioAlignment": "AUDIO_QA_INCOMPLETE",
+    "musicGate": "PASS",
+    "requiredDecodedQaRetained": true,
+    "modelInputs": {
+      "imageInputs": 1,
+      "imageWidth": 616,
+      "imageHeight": 1704,
+      "imagePixels": 1049664,
+      "imageBytes": 68928
+    },
+    "modelActuallyReadContent": "NOT_AVAILABLE",
+    "imageTokens": "NOT_AVAILABLE",
+    "fullGateFailureTypes": [],
+    "reportedManualObservations": [
+      "Hook — Câu hỏi dễ đọc. TomHưng hiện rõ khi nhấc khỏi mặt đá, còn mốc vàng bên phải cho người xem một điểm cố định để theo dõi cú bật.",
+      "World — Cú thu khung để lộ trọn đường viền Bennu và chừa chỗ cho vạch đo. Tên Bennu dễ đọc, còn nhãn bề rộng nhỏ hơn rõ rệt.",
+      "Return — Hai khung giữ mặt đất ngang nhau, giúp thấy TomHưng còn lơ lửng trên Bennu khi nhân vật bên Trái Đất đã đứng trên sàn. Các ảnh mẫu cho thấy sự khác biệt về thời gian trên không theo cách định tính.",
+      "Branch — Đường vàng cong về phía Bennu, còn đường xanh đi ra xa. Nhãn «Có thể thoát» giữ kết quả ở mức khả năng. Mép dưới của Bennu sát đáy vùng minh họa.",
+      "Evidence — Ba màu phân biệt hạt rơi về, tạm quay quanh và thoát ra. Nhãn «Tạm quay quanh» có khoảng trống bên dưới quỹ đạo nhưng chữ nhỏ và khó đọc trên sheet.",
+      "Ending — Mặt đá và mốc vàng nối cảnh kết với hook. TomHưng hạ xuống bên trái mốc rồi tiến lại gần, khiến thân nhân vật che một phần mốc ở các ảnh cuối."
+    ]
+  },
+  "B": {
+    "level": "COMPACT",
+    "previewSha256": "4a9360b07ef9889f8d0b41d97625ab0dcfbdfba90856818d6661a1ec6f5b723e",
+    "candidates": 41,
+    "skippedNearDuplicates": 1,
+    "selection": [
+      {
+        "frame": 0,
+        "scene": "s01_hook",
+        "reason": "hook",
+        "priority": 20,
+        "protected": true
+      },
+      {
+        "frame": 66,
+        "scene": "s01_hook",
+        "reason": "hook jump",
+        "priority": 14,
+        "protected": true
+      },
+      {
+        "frame": 214,
+        "scene": "s02_world",
+        "reason": "zoom",
+        "priority": 8,
+        "protected": false
+      },
+      {
+        "frame": 254,
+        "scene": "s02_world",
+        "reason": "science",
+        "priority": 8,
+        "protected": false
+      },
+      {
+        "frame": 521,
+        "scene": "s03_return",
+        "reason": "return comparison",
+        "priority": 14,
+        "protected": true
+      },
+      {
+        "frame": 754,
+        "scene": "s04_branch",
+        "reason": "branch",
+        "priority": 13,
+        "protected": true
+      },
+      {
+        "frame": 1002,
+        "scene": "s05_evidence",
+        "reason": "evidence",
+        "priority": 13,
+        "protected": true
+      },
+      {
+        "frame": 1218,
+        "scene": "s06_ending",
+        "reason": "ending",
+        "priority": 20,
+        "protected": true
+      }
+    ],
+    "baselineSheet": {
+      "width": 616,
+      "height": 1704,
+      "pixels": 1049664,
+      "bytes": 64384
+    },
+    "compactSheet": {
+      "width": 900,
+      "height": 848,
+      "pixels": 763200,
+      "bytes": 43906
+    },
+    "picture": {
+      "borders": [
+        {
+          "frame": 180,
+          "meanAbsoluteLumaDelta": 63.03,
+          "status": "SHOT_BOUNDARY_INSPECT_IF_CONTINUOUS"
+        },
+        {
+          "frame": 360,
+          "meanAbsoluteLumaDelta": 28.516,
+          "status": "SHOT_BOUNDARY_INSPECT_IF_CONTINUOUS"
+        },
+        {
+          "frame": 602,
+          "meanAbsoluteLumaDelta": 34.992,
+          "status": "SHOT_BOUNDARY_INSPECT_IF_CONTINUOUS"
+        },
+        {
+          "frame": 817,
+          "meanAbsoluteLumaDelta": 7.918,
+          "status": "SHOT_BOUNDARY_INSPECT_IF_CONTINUOUS"
+        },
+        {
+          "frame": 1040,
+          "meanAbsoluteLumaDelta": 78.72,
+          "status": "SHOT_BOUNDARY_INSPECT_IF_CONTINUOUS"
+        }
+      ],
+      "longStillSpans": [
+        {
+          "startFrame": 251,
+          "endFrame": 327,
+          "status": "INSPECT_FOR_FREEZE"
+        },
+        {
+          "startFrame": 613,
+          "endFrame": 667,
+          "status": "INSPECT_FOR_FREEZE"
+        },
+        {
+          "startFrame": 669,
+          "endFrame": 737,
+          "status": "INSPECT_FOR_FREEZE"
+        },
+        {
+          "startFrame": 739,
+          "endFrame": 807,
+          "status": "INSPECT_FOR_FREEZE"
+        },
+        {
+          "startFrame": 824,
+          "endFrame": 910,
+          "status": "INSPECT_FOR_FREEZE"
+        },
+        {
+          "startFrame": 912,
+          "endFrame": 1000,
+          "status": "INSPECT_FOR_FREEZE"
+        }
+      ],
+      "decodedFrames": 1219
+    },
+    "visualWarnings": {},
+    "audioAlignment": "AUDIO_QA_INCOMPLETE",
+    "musicGate": "PASS",
+    "requiredDecodedQaRetained": true,
+    "modelInputs": {
+      "imageInputs": 1,
+      "imageWidth": 900,
+      "imageHeight": 848,
+      "imagePixels": 763200,
+      "imageBytes": 39040
+    },
+    "modelActuallyReadContent": "NOT_AVAILABLE",
+    "imageTokens": "NOT_AVAILABLE",
+    "fullGateFailureTypes": [],
+    "reportedManualObservations": [
+      "Câu hỏi hai dòng đọc rõ ngay ở khung đầu. TomHưng hiện trọn bên trái và cọc mốc tạo điểm định hướng bên phải. Mẫu này cho thấy tư thế chuẩn bị bật.",
+      "Khung cận cắt hai mép Bennu, rồi khung sau cho thấy trọn đường viền và thước đo. Dòng chữ xanh nhạt dưới Bennu nhỏ và khó đọc trên nền sáng.",
+      "Hai ô Trái Đất và Bennu giữ cả hai TomHưng cùng vạch sàn trong khung. Mã cảnh cho thấy cú bật nhẹ trên Bennu kéo dài hơn rồi vẫn chạm sàn. Ảnh mẫu chưa xác nhận khoảnh khắc chạm sàn.",
+      "Hai quỹ đạo xuất phát từ cùng một chấm. Đường xanh quay về mép phải của Bennu, còn đường vàng đi ra xa. Nét đứt khá nhạt ở kích thước ảnh mẫu.",
+      "Hai ảnh mẫu cho thấy các nhãn xuất hiện dần, từ «Rơi về» đến đủ ba kết cục. Nhãn tím và đoạn quỹ đạo vòng mờ, nên kết cục tạm quay quanh khó nhận ra nhất.",
+      "TomHưng hiện trọn khi trở lại địa hình và cọc mốc của cảnh mở. Ở ảnh mẫu, cọc gần chạm mép vương miện. Mã cảnh đặt điểm đáp bên trái cọc và cho TomHưng bước về phía cọc sau đó."
+    ]
+  }
+}

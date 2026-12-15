@@ -1,0 +1,120 @@
+{
+  "sides": {
+    "A": {
+      "runs": [
+        {
+          "side": "A",
+          "stage": "preview",
+          "status": "FAIL",
+          "wallSeconds": 5.474,
+          "logBytes": 3876,
+          "log": "preview-1.log",
+          "attempt": 1
+        },
+        {
+          "side": "A",
+          "stage": "preview",
+          "status": "PASS",
+          "wallSeconds": 79.17,
+          "logBytes": 5990,
+          "log": "preview-2.log",
+          "attempt": 2,
+          "output": "cosmic-tomhung-topic-a171adf038-lemo",
+          "nativeRenderSeconds": 50.991,
+          "cacheHits": 0,
+          "warningCount": 0,
+          "previewSha256": "6609c64211ef4dba52140e1f936d5b9679bb757fbbffb17434368210b2771f39"
+        },
+        {
+          "side": "A",
+          "stage": "preview",
+          "status": "PASS",
+          "wallSeconds": 30.728,
+          "logBytes": 3345,
+          "log": "preview-3.log",
+          "attempt": 3,
+          "output": "cosmic-tomhung-topic-a171adf038-lemo",
+          "nativeRenderSeconds": 8.999,
+          "cacheHits": 5,
+          "warningCount": 0,
+          "previewSha256": "c05e7f212fec3689fb745b73538671fca794ffd8d84e0c3805b683a71e9ad124"
+        }
+      ],
+      "totalRenderRouteWallSeconds": 115.372,
+      "nativeRenderSecondsLast": 8.999,
+      "coordinatorWallTime": "NOT_AVAILABLE",
+      "warmRuns": [
+        {
+          "wallSeconds": 0.135,
+          "logBytes": 231,
+          "privateReviewCacheHit": true,
+          "previewSha256": "c05e7f212fec3689fb745b73538671fca794ffd8d84e0c3805b683a71e9ad124",
+          "pictureReused": true,
+          "nativeRenderSeconds": 0
+        }
+      ]
+    },
+    "B": {
+      "runs": [
+        {
+          "side": "B",
+          "stage": "preview",
+          "status": "PASS",
+          "wallSeconds": 75.375,
+          "logBytes": 5991,
+          "log": "preview-1.log",
+          "attempt": 1,
+          "output": "cosmic-tomhung-topic-a171adf038-lemo",
+          "nativeRenderSeconds": 46.88,
+          "cacheHits": 0,
+          "warningCount": 0,
+          "previewSha256": "98fd46c43b139b3f399d11bda84ecede5f8a2b64c7080e7a5e9ae7ac8bfb3859"
+        },
+        {
+          "side": "B",
+          "stage": "preview",
+          "status": "PASS",
+          "wallSeconds": 29.314,
+          "logBytes": 3345,
+          "log": "preview-2.log",
+          "attempt": 2,
+          "output": "cosmic-tomhung-topic-a171adf038-lemo",
+          "nativeRenderSeconds": 7.171,
+          "cacheHits": 5,
+          "warningCount": 0,
+          "previewSha256": "4a9360b07ef9889f8d0b41d97625ab0dcfbdfba90856818d6661a1ec6f5b723e"
+        }
+      ],
+      "totalRenderRouteWallSeconds": 104.689,
+      "nativeRenderSecondsLast": 7.171,
+      "coordinatorWallTime": "NOT_AVAILABLE",
+      "warmRuns": [
+        {
+          "wallSeconds": 0.112,
+          "logBytes": 231,
+          "privateReviewCacheHit": true,
+          "previewSha256": "4a9360b07ef9889f8d0b41d97625ab0dcfbdfba90856818d6661a1ec6f5b723e",
+          "pictureReused": true,
+          "nativeRenderSeconds": 0
+        },
+        {
+          "wallSeconds": 7.302,
+          "logBytes": 696,
+          "privateReviewCacheHit": false,
+          "previewSha256": "4a9360b07ef9889f8d0b41d97625ab0dcfbdfba90856818d6661a1ec6f5b723e",
+          "pictureReused": true,
+          "nativeRenderSeconds": 0
+        }
+      ]
+    }
+  },
+  "commonVoice": {
+    "frames": 1219,
+    "wallSeconds": 114.645,
+    "synthCacheHits": 0,
+    "alignCacheHits": 0
+  },
+  "isolatedRenderCaches": true,
+  "outputPhase": "HUMAN_REVIEW_PENDING",
+  "excludedCoordinatorAndDevelopmentTime": true
+}

@@ -1,0 +1,37 @@
+{
+  "previewSha256": "b065a663927e525519722cf061ee4e307d040b2fc197e164bb5913da782a2bdb",
+  "reviewedShots": [
+    {
+      "observation": "TomHưng bước lên cân. Hook đọc được lúc tắt tiếng, kết quả 23 kg đi cùng hiệu chuẩn Trái Đất.",
+      "result": "PASS",
+      "shot": "s01_hook"
+    },
+    {
+      "observation": "Cận chân ép mặt cân và mũi tên đi xuống. Góc thay đổi phục vụ phép đo lực ép.",
+      "result": "PASS",
+      "shot": "s02_earth"
+    },
+    {
+      "observation": "Hai thanh giữ chung gốc và thanh Sao Hỏa rút còn khoảng 38%.",
+      "result": "PASS",
+      "shot": "s03_mars"
+    },
+    {
+      "observation": "Hai mũi tên cùng ngắn và đòn cân nằm ngang, minh họa khối lượng bằng nhau.",
+      "result": "PASS",
+      "shot": "s04_ref"
+    },
+    {
+      "observation": "Nút hiệu chuẩn sáng và số đọc trở lại 60 kg, giải quyết câu hỏi mở đầu.",
+      "result": "PASS",
+      "shot": "s05_payoff"
+    },
+    {
+      "observation": "TomHưng đẩy chiếc cân vào tủ. Hành động theo câu đùa kết.",
+      "result": "PASS",
+      "shot": "s06_ending"
+    }
+  ],
+  "method": "Đọc contact sheet giải mã của sáu cảnh, đối chiếu lời đọc, phép đo Native và nguồn NASA.",
+  "status": "PASS"
+}

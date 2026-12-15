@@ -1,0 +1,37 @@
+{
+  "previewSha256": "00c720612c101c39a3c0d2680dea4877c69b3620a9778afc95cf385f38acc4a1",
+  "method": "So sánh ba dải hình MP4 tại s05, contact sheet toàn video, lời đọc và bằng chứng SHA của năm cảnh và audio giữ nguyên.",
+  "reviewedShots": [
+    {
+      "shot": "s01_hook",
+      "result": "PASS",
+      "observation": "Câu hỏi và mốc hạ cánh nhận thấy ngay. Tiến trình cú bật nhất quán với chiều dịch của cái bóng."
+    },
+    {
+      "shot": "s02_world",
+      "result": "PASS",
+      "observation": "Camera kéo từ mặt đá vào toàn Bennu. Nhãn thước ≈ 500 m ở bản cuối ngắn và rõ hơn."
+    },
+    {
+      "shot": "s03_return",
+      "result": "PASS_WITH_WARNINGS",
+      "observation": "Hai cột gắn nhãn rõ và hai quãng bay khác nhau. Cú bật lần lượt nên phải dựa thêm vào lời kể để so thời gian."
+    },
+    {
+      "shot": "s04_branch",
+      "result": "PASS_WITH_WARNINGS",
+      "observation": "Hai quỹ đạo có ý nghĩa rõ, nhưng nét mảnh sáng trên nền sáng khó thấy ở tile nhỏ."
+    },
+    {
+      "shot": "s05_evidence",
+      "result": "PASS",
+      "observation": "Nhãn gắn trực tiếp với ba đường hạt rơi về, tạm bay vòng và thoát. Nét chấm, nét đứt, nét liền và viền tối hỗ trợ phân biệt tại kích thước điện thoại. Giữ thứ tự hé lộ và tách với mô hình cú nhảy của TomHưng."
+    },
+    {
+      "shot": "s06_ending",
+      "result": "PASS",
+      "observation": "Mốc đầu quay lại ở cảnh kết. Không có nhãn kỹ thuật, nhân vật chạm nền rồi rời mốc bằng bước ngắn."
+    }
+  ],
+  "status": "PASS_WITH_WARNINGS"
+}

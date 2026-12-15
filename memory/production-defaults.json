@@ -7,7 +7,7 @@
   "targetDurationSec": {
     "min": 20,
     "max": 60,
-    "defaultMin": 40,
+    "defaultMin": 35,
     "defaultMax": 60
   },
   "width": 1080,
@@ -23,9 +23,9 @@
   "runtimeVersion": "cosmic-motion-1.5.0",
   "productionLockTag": "tomhung-production-v1.1",
   "productionRelease": {
-    "version": "3.1.0",
-    "status": "RELEASED",
-    "tag": "tomhung-production-v3.1",
+    "version": "3.2.0",
+    "status": "RELEASE_CANDIDATE",
+    "tag": "tomhung-production-v3.2",
     "entrypoint": "npm.cmd run tomhung",
     "defaultVisualBackend": "lemo-native",
     "legacyV2VisualBackend": "tomhung-v2",
@@ -36,10 +36,12 @@
     "automaticSoundDirection": true,
     "nativeTicketProfiles": {
       "thumbnailDirector": true,
-      "typographyProfile": "v3.1",
+      "typographyProfile": "v3.2",
+      "voicePerformanceProfile": "dynamic-storyteller-c",
       "thumbnailArtProfile": "universal-thumbnail-v1"
     },
     "typography": {
+      "profile": "2.0",
       "hook": "Anton",
       "thumbnail": "Anton",
       "importantNumbers": "Anton",
@@ -57,6 +59,7 @@
       "output": "thumbnail/thumbnail.png"
     },
     "deliveryRoot": "out/deliveries",
+    "previewDeliveryRoot": "D:\\TomHung-Videos\\Preview",
     "masterDeliveryRoot": "D:\\TomHung-Videos\\Video",
     "preview": {"width": 540, "height": 960, "fps": 30},
     "master": {"width": 1080, "height": 1920, "fps": 30},

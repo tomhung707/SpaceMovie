@@ -1,0 +1,37 @@
+{
+  "previewSha256": "2120bb7a19f82a8298276b40fa7781d3d9208760ee3be1d9e16ce97a879ee0a0",
+  "reviewedShots": [
+    {
+      "observation": "Hook dễ nhận biết. TomHưng tiến đến cân và số chỉ xuất hiện sau khi bước lên.",
+      "result": "PASS",
+      "shot": "s01_hook"
+    },
+    {
+      "observation": "Cùng chiếc cân trên Trái Đất. Mũi tên lực và mặt cân hạ diễn tả lực ép.",
+      "result": "PASS",
+      "shot": "s02_earth"
+    },
+    {
+      "observation": "Độ dài mũi tên và độ nén giảm từ Trái Đất đến Sao Hỏa. Các số trung gian diễn tả chuyển cảnh mô phỏng.",
+      "result": "PASS",
+      "shot": "s03_mars"
+    },
+    {
+      "observation": "TomHưng và quả cân đối trọng nằm trên cùng đòn ngang khi hai lực cùng giảm.",
+      "result": "PASS",
+      "shot": "s04_ref"
+    },
+    {
+      "observation": "TomHưng đổi hiệu chuẩn và số đọc trở lại 60 kg. Chiếc cân và bối cảnh giữ hướng nhìn.",
+      "result": "PASS",
+      "shot": "s05_payoff"
+    },
+    {
+      "observation": "TomHưng đẩy cân về phía hộc. Callback bằng hành động đúng với câu đùa kết.",
+      "result": "PASS",
+      "shot": "s06_ending"
+    }
+  ],
+  "method": "Đọc contact sheet giải mã của sáu cảnh, đối chiếu lời đọc, phép đo Native và nguồn NASA.",
+  "status": "PASS"
+}

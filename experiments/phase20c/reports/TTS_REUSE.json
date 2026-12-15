@@ -1,0 +1,49 @@
+{
+  "cold": {
+    "backend": "onnx",
+    "mode": "cold",
+    "preset": "Xuân Vĩnh",
+    "speed": 1.02,
+    "rows": [
+      {
+        "line": 1,
+        "modelInitSeconds": 6.164,
+        "synthSeconds": 4.651,
+        "seconds": 2.704,
+        "sha256": "a20069c8fc080776180fe5f617e432ae86c5ac21f3d70318c7ad60864e6116c8"
+      },
+      {
+        "line": 2,
+        "modelInitSeconds": 3.937,
+        "synthSeconds": 1.499,
+        "seconds": 2.045,
+        "sha256": "d4343f1f2a9a4395e52405cf8f556518a4471324c9df0216dba18226e0b950e2"
+      }
+    ],
+    "modelFingerprint": "b5daee790bf7f94da74232259b4d8388dd2b80a7"
+  },
+  "shared": {
+    "backend": "onnx",
+    "mode": "shared",
+    "preset": "Xuân Vĩnh",
+    "speed": 1.02,
+    "rows": [
+      {
+        "line": 1,
+        "modelInitSeconds": 3.182,
+        "synthSeconds": 1.534,
+        "seconds": 2.704,
+        "sha256": "a20069c8fc080776180fe5f617e432ae86c5ac21f3d70318c7ad60864e6116c8"
+      },
+      {
+        "line": 2,
+        "modelInitSeconds": null,
+        "synthSeconds": 1.229,
+        "seconds": 2.045,
+        "sha256": "d4343f1f2a9a4395e52405cf8f556518a4471324c9df0216dba18226e0b950e2"
+      }
+    ],
+    "modelFingerprint": "b5daee790bf7f94da74232259b4d8388dd2b80a7"
+  },
+  "identicalWavHashes": true
+}

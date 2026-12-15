@@ -172,6 +172,8 @@ def render_thumbnail(folder, *, force=False, variants=False, size=(1080,1920), c
                                for layer in variant['layers']]
     if force:
         for concept in concepts: concept['regenerate']=os.urandom(8).hex()
+    if (folder/'voice-performance.json').is_file():
+        for concept in concepts: concept['typographyProfile']='v3.2'
     preview=folder/'preview.mp4'
     digest=sha(preview)
     if read(folder/'checkpoint.json')['previewSha256']!=digest:

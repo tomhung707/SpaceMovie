@@ -1,0 +1,69 @@
+{
+  "original": {
+    "paletteContrastAgainstUnderstroke": {
+      "return": 15.308,
+      "orbit": 11.878,
+      "escape": 12.971
+    },
+    "labelAssociation": false,
+    "verticalSeparation": false,
+    "understrokeAndThickness": false,
+    "contrastPass": false
+  },
+  "C": {
+    "paletteContrastAgainstUnderstroke": {
+      "return": 15.308,
+      "orbit": 11.878,
+      "escape": 12.971
+    },
+    "labelAssociation": true,
+    "verticalSeparation": true,
+    "understrokeAndThickness": true,
+    "contrastPass": true
+  },
+  "originalPixels": {
+    "941": {
+      "return": 347,
+      "orbit": 14,
+      "escape": 0
+    },
+    "987": {
+      "return": 387,
+      "orbit": 1347,
+      "escape": 0
+    },
+    "1027": {
+      "return": 333,
+      "orbit": 1123,
+      "escape": 110
+    }
+  },
+  "correctedPixels": {
+    "941": {
+      "return": 664,
+      "orbit": 0,
+      "escape": 0
+    },
+    "987": {
+      "return": 722,
+      "orbit": 1497,
+      "escape": 0
+    },
+    "1027": {
+      "return": 714,
+      "orbit": 1478,
+      "escape": 1025
+    }
+  },
+  "originalDecodedLinks": {
+    "return": false,
+    "orbit": false,
+    "escape": false
+  },
+  "correctedDecodedLinks": {
+    "return": true,
+    "orbit": true,
+    "escape": true
+  },
+  "pass": true
+}

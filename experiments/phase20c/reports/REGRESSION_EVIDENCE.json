@@ -1,0 +1,85 @@
+{
+  "status": "PASS_WITH_DOCUMENTED_SKIPS_AND_AUDIO_WARNINGS",
+  "sourceCheckpoint": "56a31ca45683d1321b0b02f17461b7a000abb635",
+  "checks": [
+    {
+      "name": "Node full regression",
+      "passed": 309,
+      "failed": 0,
+      "skipped": 3,
+      "wallSeconds": 95.998,
+      "setting": "Isolated snapshot of the unchanged Node code, populated from the owning legacy fixtures",
+      "skipCases": [
+        "Phase 12 master WAV fixture absent",
+        "Browser/WebGL seek in opt-in path",
+        "Controlled timing projection fixture unavailable"
+      ]
+    },
+    {
+      "name": "Typecheck",
+      "status": "PASS"
+    },
+    {
+      "name": "Explorer build",
+      "status": "PASS",
+      "warning": "Existing Vite/Rollup output chunk and dependency annotation warnings"
+    },
+    {
+      "name": "Phase 20C Python prototype",
+      "passed": 7,
+      "failed": 0
+    },
+    {
+      "name": "Phase 20B inherited Python",
+      "passed": 6,
+      "failed": 0
+    },
+    {
+      "name": "Production delivery, cache and master Python",
+      "passed": 15,
+      "failed": 0
+    },
+    {
+      "name": "Bennu decoded correction",
+      "status": "PASS",
+      "shotsFromCache": 5,
+      "allCurrentFramesDecoded": 1219,
+      "voiceTextAndMixReused": true
+    },
+    {
+      "name": "Native Mars decoded QA",
+      "status": "PASS",
+      "framesPerSide": 1164,
+      "resolution": [
+        540,
+        960
+      ],
+      "fps": 30,
+      "maxCaptionCps": 17.31,
+      "hardVisualWarnings": 0,
+      "semantic": "PASS",
+      "musicLicense": "PASS",
+      "audioAlignment": "AUDIO_QA_INCOMPLETE"
+    },
+    {
+      "name": "Experimental approval gate",
+      "status": "HUMAN_REVIEW_PENDING",
+      "checked": [
+        "Bennu C",
+        "Mars A",
+        "Mars C"
+      ],
+      "masterRenders": 0,
+      "autoPublishAllowed": false
+    },
+    {
+      "name": "Production SHA protection",
+      "status": "PASS",
+      "previews": 15,
+      "masters": 15,
+      "thumbnails": 15,
+      "approvals": 15,
+      "exportedFiles": 45
+    }
+  ]
+}

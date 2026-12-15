@@ -1,0 +1,18 @@
+{
+  "status": "PASS_WITH_DOCUMENTED_QUALITY_WARNINGS",
+  "checks": [
+    {"name":"Phase 20B parser, context, visual selection and fallback", "passed":6,"failed":0},
+    {"name":"Inherited Phase 20A prototype tests", "passed":4,"failed":0},
+    {"name":"Production release, master, license and cache Python tests", "passed":15,"failed":0},
+    {"name":"Targeted JS production, compact log, typography and Music License Gate", "passed":11,"failed":0},
+    {"name":"Typecheck", "status":"PASS"},
+    {"name":"Explorer build", "status":"PASS","warning":"Existing Rollup library annotation and output chunk size warnings"},
+    {"name":"Actual Codex smoke and stepped worker A/B", "status":"MEASURED"},
+    {"name":"Full Native technical QA on corrected previews", "framesPerSide":1219,"caption":"PASS","MusicLicense":"PASS","thumbnail":"PASS","alignment":"AUDIO_QA_INCOMPLETE"},
+    {"name":"Approval per original production gate", "status":"HUMAN_REVIEW_PENDING", "overridden":false},
+    {"name":"Private resume fallback integration", "status":"PASS", "scenario":"Changed only the B experiment fingerprint. Ran the existing resume and decoded QA, reused current picture and kept the same preview SHA."}
+  ],
+  "productionProtection": {"main":"2e10ad31debacd60efbad1ac1179a74d3c07cee1",
+    "tagTarget":"d24dafae544847a34494684007d3e74629978c8c","previews":15,"masters":15,"thumbnails":15,"approvals":15,
+    "exportedFiles":45,"allMatchRecordedSha256":true}
+}

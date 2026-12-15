@@ -1,0 +1,125 @@
+{
+  "bennu-A": {
+    "previewSha256": "c05e7f212fec3689fb745b73538671fca794ffd8d84e0c3805b683a71e9ad124",
+    "bytes": 4238215,
+    "frames": 1219,
+    "seconds": 40.633,
+    "resolution": [
+      540,
+      960
+    ],
+    "renderWallSeconds": 8.999,
+    "cacheHits": [
+      "s01_hook",
+      "s02_world",
+      "s03_return",
+      "s04_branch",
+      "s06_ending"
+    ],
+    "pictureCacheHit": false,
+    "audioSha256": "5551c1bf439f8c7ad5cf7cb890f95d8f4802e5b57ec218928132ddc50c128dde",
+    "audio": {
+      "integratedLufs": -13.98,
+      "truePeakDbtp": -1.96
+    },
+    "audioMix": "PASS",
+    "alignment": "AUDIO_QA_INCOMPLETE",
+    "subtitle": {
+      "status": "PASS",
+      "maxCps": 21.92,
+      "fastReadingCount": 0,
+      "duplicates": 0
+    },
+    "visualWarnings": {},
+    "nativeCheckedFrames": 1219,
+    "nativeGeometryIssues": 0,
+    "deterministicSeek": true,
+    "semantic": "PASS",
+    "overall": "AUDIO_QA_INCOMPLETE",
+    "musicLicense": "PASS",
+    "thumbnail": "PASS",
+    "reviewStatus": "HUMAN_REVIEW_PENDING"
+  },
+  "bennu-B": {
+    "previewSha256": "4a9360b07ef9889f8d0b41d97625ab0dcfbdfba90856818d6661a1ec6f5b723e",
+    "bytes": 3434154,
+    "frames": 1219,
+    "seconds": 40.633,
+    "resolution": [
+      540,
+      960
+    ],
+    "renderWallSeconds": 7.171,
+    "cacheHits": [
+      "s01_hook",
+      "s03_return",
+      "s04_branch",
+      "s05_evidence",
+      "s06_ending"
+    ],
+    "pictureCacheHit": false,
+    "audioSha256": "72ec45d3926b47be03e9561b96c4ca9d03e67e24a366388b77cefbffb40b2d20",
+    "audio": {
+      "integratedLufs": -13.97,
+      "truePeakDbtp": -1.94
+    },
+    "audioMix": "PASS",
+    "alignment": "AUDIO_QA_INCOMPLETE",
+    "subtitle": {
+      "status": "PASS",
+      "maxCps": 21.92,
+      "fastReadingCount": 0,
+      "duplicates": 0
+    },
+    "visualWarnings": {},
+    "nativeCheckedFrames": 1219,
+    "nativeGeometryIssues": 0,
+    "deterministicSeek": true,
+    "semantic": "PASS_WITH_WARNINGS",
+    "overall": "AUDIO_QA_INCOMPLETE",
+    "musicLicense": "PASS",
+    "thumbnail": "PASS",
+    "reviewStatus": "HUMAN_REVIEW_PENDING"
+  },
+  "bennu-C": {
+    "previewSha256": "00c720612c101c39a3c0d2680dea4877c69b3620a9778afc95cf385f38acc4a1",
+    "bytes": 3522966,
+    "frames": 1219,
+    "seconds": 40.633,
+    "resolution": [
+      540,
+      960
+    ],
+    "renderWallSeconds": 0,
+    "cacheHits": [
+      "s01_hook",
+      "s02_world",
+      "s03_return",
+      "s04_branch",
+      "s06_ending"
+    ],
+    "pictureCacheHit": true,
+    "audioSha256": "72ec45d3926b47be03e9561b96c4ca9d03e67e24a366388b77cefbffb40b2d20",
+    "audio": {
+      "integratedLufs": -13.97,
+      "truePeakDbtp": -1.94
+    },
+    "audioMix": "PASS",
+    "alignment": "AUDIO_QA_INCOMPLETE",
+    "subtitle": {
+      "status": "PASS",
+      "maxCps": 21.92,
+      "fastReadingCount": 0,
+      "duplicates": 0
+    },
+    "visualWarnings": {},
+    "nativeCheckedFrames": 1219,
+    "nativeGeometryIssues": 0,
+    "deterministicSeek": true,
+    "semantic": "PASS_WITH_WARNINGS",
+    "overall": "AUDIO_QA_INCOMPLETE",
+    "musicLicense": "PASS",
+    "thumbnail": "PASS",
+    "reviewStatus": "HUMAN_REVIEW_PENDING"
+  }
+}

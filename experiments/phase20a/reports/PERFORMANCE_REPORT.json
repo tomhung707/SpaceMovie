@@ -1,0 +1,343 @@
+{
+  "batchStatus": "EFFICIENCY_AUDIT_READY_FOR_REVIEW",
+  "topic": "Nếu Trái Đất nhỏ bằng một viên bi thì sao?",
+  "baseline": "2e10ad3",
+  "firstPairOnly": true,
+  "commonVoice": {
+    "wallSeconds": 150.147,
+    "frames": 1188,
+    "speechCache": {
+      "cacheStatus": "miss",
+      "synthCacheHits": 0,
+      "alignCacheHits": 0,
+      "wallMs": 118421
+    },
+    "stageSeconds": {
+      "init": 2.065,
+      "preflight": 1.243,
+      "speech": 119.604,
+      "mix": 27.116
+    }
+  },
+  "sides": {
+    "A": {
+      "cold": {
+        "side": "A",
+        "run": "cold",
+        "wallSeconds": 66.399,
+        "consoleBaselineBytes": 6080,
+        "previewSha256": "32c436ad776aa4cf3c6a6dfca9ea8f32c68e927930d6e7ff42e362208c047ccb",
+        "rawLogSaved": true,
+        "earlyStills": {},
+        "rawStageLogBytes": 2336,
+        "nativeRenderSeconds": 41.546,
+        "previewQaSeconds": 2.999,
+        "nativeCacheHits": 0,
+        "nativeShots": 6,
+        "nativeRetries": 0,
+        "compactComposeSeconds": 0.323,
+        "stages": [
+          {
+            "stage": "topic-df4de5473b-lemo-direction",
+            "wallSec": 0.419,
+            "exitCode": 0,
+            "timedOut": false
+          },
+          {
+            "stage": "topic-df4de5473b-lemo-decision",
+            "wallSec": 0.417,
+            "exitCode": 0,
+            "timedOut": false
+          },
+          {
+            "stage": "topic-df4de5473b-lemo-captions",
+            "wallSec": 0.418,
+            "exitCode": 0,
+            "timedOut": false
+          },
+          {
+            "stage": "native-inspect-48b51a9b8f37e730d123789d36ea152fb59cddf23c9fb1ed7abfde6580dd6425",
+            "wallSec": 4.533,
+            "exitCode": 0,
+            "timedOut": false
+          },
+          {
+            "stage": "topic-df4de5473b-lemo-voice-license",
+            "wallSec": 0.824,
+            "exitCode": 0,
+            "timedOut": false
+          },
+          {
+            "stage": "topic-df4de5473b-lemo-music",
+            "wallSec": 6.535,
+            "exitCode": 0,
+            "timedOut": false
+          },
+          {
+            "stage": "native-shot-2f2238f5ee1eb1fadc42b8453c8011a537e2b2ab5852419277cefac89b59f345-1",
+            "wallSec": 7.121,
+            "exitCode": 0,
+            "timedOut": false
+          },
+          {
+            "stage": "native-shot-2c6d52b84b8b2d1c6e7dcec8eef6e127b700de636020dcc455b765b9cd8c85aa-1",
+            "wallSec": 6.702,
+            "exitCode": 0,
+            "timedOut": false
+          },
+          {
+            "stage": "native-shot-98abd6cb15177b44ef56017cdd803d13e0158299572ad3b47d2d4a413bc8d584-1",
+            "wallSec": 6.833,
+            "exitCode": 0,
+            "timedOut": false
+          },
+          {
+            "stage": "native-shot-15d4ca4021a8bc2bb84c9d55f9b4bf926cf190a5db828c4a412764b7bf181467-1",
+            "wallSec": 7.193,
+            "exitCode": 0,
+            "timedOut": false
+          },
+          {
+            "stage": "native-shot-047f902173e578936065d7317fdbf1ea79b6041feec0332b57521a8763c53716-1",
+            "wallSec": 6.846,
+            "exitCode": 0,
+            "timedOut": false
+          },
+          {
+            "stage": "native-shot-25299e609ab5893fc628cbc5e3c88874e2f79f76520030bff33788f797d2126d-1",
+            "wallSec": 6.727,
+            "exitCode": 0,
+            "timedOut": false
+          },
+          {
+            "stage": "topic-df4de5473b-lemo-license",
+            "wallSec": 0.823,
+            "exitCode": 0,
+            "timedOut": false
+          }
+        ],
+        "baselineSheet": {
+          "width": 616,
+          "height": 1704,
+          "bytes": 84946,
+          "sha256": "d39cc0753c88eb1a5cca631971b55580e83c0b598fb7e21502c3dcf368b4432a"
+        },
+        "compactSheet": {
+          "width": 900,
+          "height": 848,
+          "bytes": 55612,
+          "sha256": "c22228817e23c239fc0ad929bd91cf3d7f013dcdbc9fd6b920f617e994bc9803"
+        },
+        "compactSummaryBytes": 108
+      },
+      "warm": {
+        "side": "A",
+        "run": "warm",
+        "wallSeconds": 4.015,
+        "consoleBaselineBytes": 500,
+        "previewSha256": "32c436ad776aa4cf3c6a6dfca9ea8f32c68e927930d6e7ff42e362208c047ccb",
+        "rawLogSaved": true,
+        "earlyStills": {}
+      },
+      "preview": {
+        "bytes": 4003136,
+        "sha256": "32c436ad776aa4cf3c6a6dfca9ea8f32c68e927930d6e7ff42e362208c047ccb"
+      },
+      "media": {
+        "decodedVideoSha256": "499cf9ef78142d5d18314fc946bf9550719c74f3c005c84c567db255c6cb692c",
+        "aacPayloadSha256": "0ad996546b1678bd95678b7fa763a2eb6a70f37e23dfc4880bb25c872744a1f6"
+      },
+      "motion": {
+        "hostVisibleFrames": 1001,
+        "hostBoxOccupancyMedian": 0.093
+      }
+    },
+    "B": {
+      "cold": {
+        "side": "B",
+        "run": "cold",
+        "wallSeconds": 63.683,
+        "consoleBaselineBytes": 6078,
+        "previewSha256": "83e2d5b81c9f8f3ab4ae4a73e0106594af23cf58c6e39adfbc1e74d8521aa239",
+        "rawLogSaved": true,
+        "earlyStills": {
+          "style": {
+            "wallSeconds": 1.366,
+            "frames": 1
+          },
+          "key-stills": {
+            "wallSeconds": 1.557,
+            "frames": 8
+          }
+        },
+        "rawStageLogBytes": 2336,
+        "nativeRenderSeconds": 39.44,
+        "previewQaSeconds": 4.206,
+        "nativeCacheHits": 0,
+        "nativeShots": 6,
+        "nativeRetries": 0,
+        "compactComposeSeconds": 0.095,
+        "stages": [
+          {
+            "stage": "topic-df4de5473b-lemo-direction",
+            "wallSec": 0.413,
+            "exitCode": 0,
+            "timedOut": false
+          },
+          {
+            "stage": "topic-df4de5473b-lemo-decision",
+            "wallSec": 0.415,
+            "exitCode": 0,
+            "timedOut": false
+          },
+          {
+            "stage": "topic-df4de5473b-lemo-captions",
+            "wallSec": 0.413,
+            "exitCode": 0,
+            "timedOut": false
+          },
+          {
+            "stage": "native-inspect-48b51a9b8f37e730d123789d36ea152fb59cddf23c9fb1ed7abfde6580dd6425",
+            "wallSec": 3.691,
+            "exitCode": 0,
+            "timedOut": false
+          },
+          {
+            "stage": "topic-df4de5473b-lemo-voice-license",
+            "wallSec": 0.823,
+            "exitCode": 0,
+            "timedOut": false
+          },
+          {
+            "stage": "topic-df4de5473b-lemo-music",
+            "wallSec": 6.54,
+            "exitCode": 0,
+            "timedOut": false
+          },
+          {
+            "stage": "native-shot-2f2238f5ee1eb1fadc42b8453c8011a537e2b2ab5852419277cefac89b59f345-1",
+            "wallSec": 6.626,
+            "exitCode": 0,
+            "timedOut": false
+          },
+          {
+            "stage": "native-shot-2c6d52b84b8b2d1c6e7dcec8eef6e127b700de636020dcc455b765b9cd8c85aa-1",
+            "wallSec": 6.252,
+            "exitCode": 0,
+            "timedOut": false
+          },
+          {
+            "stage": "native-shot-98abd6cb15177b44ef56017cdd803d13e0158299572ad3b47d2d4a413bc8d584-1",
+            "wallSec": 6.395,
+            "exitCode": 0,
+            "timedOut": false
+          },
+          {
+            "stage": "native-shot-15d4ca4021a8bc2bb84c9d55f9b4bf926cf190a5db828c4a412764b7bf181467-1",
+            "wallSec": 6.659,
+            "exitCode": 0,
+            "timedOut": false
+          },
+          {
+            "stage": "native-shot-047f902173e578936065d7317fdbf1ea79b6041feec0332b57521a8763c53716-1",
+            "wallSec": 6.703,
+            "exitCode": 0,
+            "timedOut": false
+          },
+          {
+            "stage": "native-shot-25299e609ab5893fc628cbc5e3c88874e2f79f76520030bff33788f797d2126d-1",
+            "wallSec": 6.693,
+            "exitCode": 0,
+            "timedOut": false
+          },
+          {
+            "stage": "topic-df4de5473b-lemo-license",
+            "wallSec": 0.82,
+            "exitCode": 0,
+            "timedOut": false
+          }
+        ],
+        "baselineSheet": {
+          "width": 616,
+          "height": 1704,
+          "bytes": 84844,
+          "sha256": "f5237e2c1f896b6ea86958d62f66704cf2ea5b6e3475a4908685ce5038f05997"
+        },
+        "compactSheet": {
+          "width": 900,
+          "height": 848,
+          "bytes": 55620,
+          "sha256": "02ae64334d3fe5a4ae70462d544c68e353b49befec8fbb82eeec20869eef6c64"
+        },
+        "compactSummaryBytes": 108
+      },
+      "warm": {
+        "side": "B",
+        "run": "warm",
+        "wallSeconds": 0.025,
+        "consoleBaselineBytes": 77,
+        "previewSha256": "83e2d5b81c9f8f3ab4ae4a73e0106594af23cf58c6e39adfbc1e74d8521aa239",
+        "rawLogSaved": true,
+        "earlyStills": {}
+      },
+      "preview": {
+        "bytes": 4005311,
+        "sha256": "83e2d5b81c9f8f3ab4ae4a73e0106594af23cf58c6e39adfbc1e74d8521aa239"
+      },
+      "media": {
+        "decodedVideoSha256": "40a3602fc7c6939bd559fba08714ff4be2115923af9a6c2fa2dcd25202698bae",
+        "aacPayloadSha256": "0ad996546b1678bd95678b7fa763a2eb6a70f37e23dfc4880bb25c872744a1f6"
+      },
+      "motion": {
+        "hostVisibleFrames": 1001,
+        "hostBoxOccupancyMedian": 0.093
+      }
+    }
+  },
+  "trialExcluded": {
+    "scope": "setup diagnostic, excluded from controlled timing",
+    "visualWarnings": {
+      "hostLabelIntersection": 219
+    },
+    "maxSubtitleCps": 38
+  },
+  "shared": {
+    "renderer": "Lemo Native",
+    "voice": "Xuân Vĩnh",
+    "fps": 30,
+    "frameSize": [
+      540,
+      960
+    ],
+    "matchDecodedPictureAndAac": false,
+    "beginningNativeCacheHits": [
+      0,
+      0
+    ],
+    "excluded": "Common research, script, VO and Phase 20A development. One run in order A then B. OS or browser cold cache was not reset.",
+    "sameNativeMarkupByShot": true,
+    "sameAacPayload": true,
+    "sameDecodedPicture": false,
+    "sameThumbnails": true,
+    "sameDisplaySubtitles": true,
+    "decodedPictureDifference": {
+      "pairedFrames": 1188,
+      "differentFrames": 863,
+      "meanAbsoluteChannelDelta": 0.034457,
+      "p95FrameMeanAbsoluteChannelDelta": 0.117974,
+      "maxFrameMeanAbsoluteChannelDelta": 0.242776,
+      "maxSingleChannelDelta": 63,
+      "channelRange": [
+        0,
+        255
+      ]
+    }
+  },
+  "contextExamples": {
+    "basis": "Constructed context examples. This is payload size, not measured model usage.",
+    "beforeUtf8Bytes": 13652,
+    "afterUtf8Bytes": 673,
+    "beforeReferenceFiles": 7,
+    "afterReferenceFilesEager": 0
+  }
+}

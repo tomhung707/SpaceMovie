@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 from PIL import Image
 
-from master_delivery import export_master, folder_name, thumbnail_approval
+from master_delivery import export_master, export_preview, folder_name, thumbnail_approval
 from paths import read, save, sha
 from topic import process, topic_id
 
@@ -74,6 +74,60 @@ class MasterDeliveryTest(unittest.TestCase):
         Image.new('RGB', (90,90)).save(self.art)
         with self.assertRaisesRegex(ValueError, '9:16 PNG'):
             self.export()
+
+    def test_preview_revision_reuses_its_folder_without_replacing_another_episode(self):
+        review = self.root/'Cho-Duyet'
+        title = 'Một câu hỏi?'
+        other = export_preview(review, self.video, self.art, title,
+                               preview_sha=sha(self.video), thumbnail_sha=sha(self.art))
+        self.video.write_bytes(b'first review version')
+        first = export_preview(review, self.video, self.art, title,
+                               preview_sha=sha(self.video), thumbnail_sha=sha(self.art))
+        self.video.write_bytes(b'second review version')
+        latest = export_preview(review, self.video, self.art, title,
+                                preview_sha=sha(self.video), thumbnail_sha=sha(self.art), previous=first)
+        self.assertEqual(first['folder'], latest['folder'])
+        self.assertNotEqual(other['folder'], latest['folder'])
+        self.assertEqual(sha(Path(other['folder'])/'preview.mp4'), other['files']['preview.mp4']['sha256'])
+        self.assertEqual(latest['files']['preview.mp4']['sha256'], sha(self.video))
+        self.assertEqual(len(list(review.iterdir())), 2)
+
+    def test_native_preview_automatically_exports_and_copy_can_be_retried_without_render(self):
+        topic = 'Mặt Trăng ra sao?'
+        slug = topic_id(topic)+'-lemo'
+        out = self.root/'out'
+        cache = self.root/'cache'
+        draft = cache/'topics'/slug
+        folder = out/('cosmic-tomhung-'+slug)
+        artwork = folder/'thumbnail'
+        title = 'Chuyện gì xảy ra trên Mặt Trăng?'
+        review = self.root/'Cho-Duyet'
+        save(draft/'topic.json', {'thumbnailDirector':True,'stage':'RESEARCH_PENDING'})
+        save(draft/'editorial.json', {})
+        save(folder/'originality.json', {'selected':'a','takeaway':'a','alternatives':[{'id':'a','structure':'a','demonstration':'a'}]})
+        save(artwork/'thumbnail-spec.json', {'concepts':[{'layout':'close-up'}]})
+        save(artwork/'thumbnail-qa.json', {'status':'PASS','previewSha256':sha(self.video),'imageSha256':sha(self.art)})
+        (folder/'preview.mp4').write_bytes(self.video.read_bytes())
+        (artwork/'thumbnail.png').write_bytes(self.art.read_bytes())
+        youtube_title = folder/'publish-package/youtube-shorts/title.txt'
+        youtube_title.parent.mkdir(parents=True)
+        youtube_title.write_text(title+'\n',encoding='utf8')
+        options = SimpleNamespace(stage='preview',visual_backend='lemo-native')
+        with (patch('topic.OUT',out), patch('topic.CACHE',cache), patch('topic.review_root',return_value=review),
+              patch('topic.channel_index'), patch('topic.bounded'), patch('topic.preview',return_value=folder) as render,
+              patch('topic.render_thumbnail',return_value=artwork), patch('topic.refresh_evidence'),
+              patch('topic.technical_preflight',return_value=sha(self.video))):
+            self.assertEqual(process(topic, options), folder)
+            options.stage = 'preview-export'
+            process(topic, options)
+            render.assert_called_once()
+        record = read(folder/'preview-export.json')
+        package = Path(record['folder'])
+        self.assertEqual({path.name for path in package.iterdir()}, {'preview.mp4','thumbnail.png','title.txt'})
+        self.assertEqual((package/'title.txt').read_text(encoding='utf8'), title+'\n')
+        self.assertEqual(record['previewSha256'], sha(package/'preview.mp4'))
+        self.assertEqual(record['reviewStatus'], 'HUMAN_REVIEW_PENDING')
+        self.assertEqual(len(list(review.iterdir())), 1)
 
     def test_master_entrypoint_reuses_verified_master_and_blocks_stale_art(self):
         title = 'Có băng ở đâu?'

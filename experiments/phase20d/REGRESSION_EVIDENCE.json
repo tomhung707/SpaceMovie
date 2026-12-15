@@ -1,0 +1,82 @@
+{
+  "status": "VOICE_AND_STORYTELLING_READY_FOR_AUDITION",
+  "productionTag": "tomhung-production-v3.1",
+  "sourceCommit": "576c3d1d9e27471016a5265aad7115aa0420876a",
+  "checks": [
+    {
+      "name": "Full unchanged runtime Node regression",
+      "passed": 309,
+      "failed": 0,
+      "skipped": 3,
+      "seconds": 98.464,
+      "scope": "Fixture-complete test snapshot used in Phase 20C",
+      "skipNotes": [
+        "No pre-existing Phase 12 stereo WAV master",
+        "WebGL browser seek is opt-in",
+        "Controlled timing projection needs optional evidence"
+      ]
+    },
+    {
+      "name": "Typecheck",
+      "result": "PASS"
+    },
+    {
+      "name": "Explorer build",
+      "result": "PASS",
+      "warnings": "Existing Rollup annotation and large output chunk warnings"
+    },
+    {
+      "name": "Python voice and protected alignment",
+      "passed": 5,
+      "failed": 0
+    },
+    {
+      "name": "Python Phase 20C and Production",
+      "passed": 22,
+      "failed": 0
+    },
+    {
+      "name": "Audition resume",
+      "audioCacheHits": 24,
+      "expectedAudioClips": 24,
+      "seconds": 10.527
+    },
+    {
+      "name": "Audition alignment",
+      "completeTranscripts": 11,
+      "incompleteTranscripts": 1,
+      "status": "AUDIO_QA_INCOMPLETE"
+    },
+    {
+      "name": "Production protection",
+      "previews": 15,
+      "masters": 15,
+      "thumbnails": 15,
+      "approvals": 15,
+      "exportedFiles": 45,
+      "result": "PASS"
+    },
+    {
+      "name": "Native preview",
+      "sha256": "235eb0779831765085e4dbc1b1dcf1f6bcd4934cb04b7f6b0ebcaefae6756b86",
+      "decodedFrames": 973,
+      "resolution": [
+        540,
+        960
+      ],
+      "fps": 30,
+      "subtitleMaxCps": 22.17,
+      "integratedLufs": -13.97,
+      "truePeakDbtp": -1.96,
+      "visualWarnings": 0,
+      "semantic": "PASS_WITH_WARNINGS",
+      "musicLicense": "PASS",
+      "alignment": "AUDIO_QA_INCOMPLETE",
+      "previewStatus": "HUMAN_REVIEW_PENDING",
+      "masterGate": "BLOCKED_WITHOUT_APPROVAL",
+      "autoPublishAllowed": false,
+      "finalShotCacheHits": 5,
+      "finalNativeRenderSeconds": 9.013
+    }
+  ]
+}

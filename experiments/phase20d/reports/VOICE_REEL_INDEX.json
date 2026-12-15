@@ -1,0 +1,98 @@
+[
+  {
+    "variant": "A",
+    "group": "Hook và hài",
+    "startSeconds": 0,
+    "endSeconds": 12.867,
+    "realRate": 3.886,
+    "relativeToA": 1.0
+  },
+  {
+    "variant": "B",
+    "group": "Hook và hài",
+    "startSeconds": 13.367,
+    "endSeconds": 25.033,
+    "realRate": 4.287,
+    "relativeToA": 1.103
+  },
+  {
+    "variant": "C",
+    "group": "Hook và hài",
+    "startSeconds": 25.533,
+    "endSeconds": 36.567,
+    "realRate": 4.544,
+    "relativeToA": 1.169
+  },
+  {
+    "variant": "D",
+    "group": "Hook và hài",
+    "startSeconds": 37.067,
+    "endSeconds": 47.533,
+    "realRate": 4.782,
+    "relativeToA": 1.231
+  },
+  {
+    "variant": "A",
+    "group": "Giải thích có số",
+    "startSeconds": 48.033,
+    "endSeconds": 62.733,
+    "realRate": 4.491,
+    "relativeToA": 1.0
+  },
+  {
+    "variant": "B",
+    "group": "Giải thích có số",
+    "startSeconds": 63.233,
+    "endSeconds": 76.567,
+    "realRate": 4.955,
+    "relativeToA": 1.103
+  },
+  {
+    "variant": "C",
+    "group": "Giải thích có số",
+    "startSeconds": 77.067,
+    "endSeconds": 90.633,
+    "realRate": 4.866,
+    "relativeToA": 1.084
+  },
+  {
+    "variant": "D",
+    "group": "Giải thích có số",
+    "startSeconds": 91.133,
+    "endSeconds": 104.133,
+    "realRate": 5.084,
+    "relativeToA": 1.132
+  },
+  {
+    "variant": "A",
+    "group": "Hồi hộp và reveal",
+    "startSeconds": 104.633,
+    "endSeconds": 120.967,
+    "realRate": 4.227,
+    "relativeToA": 1.0
+  },
+  {
+    "variant": "B",
+    "group": "Hồi hộp và reveal",
+    "startSeconds": 121.467,
+    "endSeconds": 136.3,
+    "realRate": 4.658,
+    "relativeToA": 1.102
+  },
+  {
+    "variant": "C",
+    "group": "Hồi hộp và reveal",
+    "startSeconds": 136.8,
+    "endSeconds": 150.867,
+    "realRate": 4.909,
+    "relativeToA": 1.161
+  },
+  {
+    "variant": "D",
+    "group": "Hồi hộp và reveal",
+    "startSeconds": 151.367,
+    "endSeconds": 164.733,
+    "realRate": 5.174,
+    "relativeToA": 1.224
+  }
+]

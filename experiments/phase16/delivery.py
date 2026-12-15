@@ -11,7 +11,8 @@ LITE={ 'contact-sheet.webp','voice-transcript.txt','subtitles.srt','display-capt
     'description.md','sources.json','asset-resolution.json','qa-report.json','semantic-qa.json','subtitle-qa.json',
     'hook-plan.json','claim-ledger.json','comprehension-questions.json','script.md','music-license-gate.json','music-qa.json',
     'audio-qa-v2-report.json','originality.json','before-after.webp','native-events.json','native-visual-qa.json',
-    'alignment-review.json','phone-band-qa.json','production-state.json'}
+    'alignment-review.json','phone-band-qa.json','production-state.json','compact-contact.webp','compact-contact.json',
+    'usage-report.json','voice-performance.json','typography-qa.json'}
 FULL=LITE|{PREVIEW,'preview-render.json','preview-evidence.json','resolved-spec.json','aligned-timeline.json','film.mjs'}
 THUMB_LITE={'thumbnail/thumbnail.jpg','thumbnail/thumbnail-spec.json','thumbnail/thumbnail-qa.json','thumbnail/cover-frame.json'}
 

@@ -1,0 +1,41 @@
+{
+  "bật nhẹ": {
+    "shot": "hook",
+    "at": 0.44,
+    "basis": "DIRECTED_FALLBACK_LOW_CONFIDENCE"
+  },
+  "đây là": {
+    "shot": "world",
+    "at": 0.3581,
+    "basis": "OBSERVED_PHRASE_ONSET"
+  },
+  "đủ nhanh": {
+    "shot": "branch",
+    "at": 0.65,
+    "basis": "DIRECTED_FALLBACK_LOW_CONFIDENCE"
+  },
+  "rơi về": {
+    "shot": "evidence",
+    "at": 0.44,
+    "basis": "DIRECTED_FALLBACK_LOW_CONFIDENCE",
+    "usedAt": 0.44
+  },
+  "bay vòng": {
+    "shot": "evidence",
+    "at": 0.6568,
+    "basis": "OBSERVED_PHRASE_ONSET",
+    "usedAt": 0.6568
+  },
+  "thoát hẳn": {
+    "shot": "evidence",
+    "at": 0.84,
+    "basis": "DIRECTED_FALLBACK_LOW_CONFIDENCE",
+    "usedAt": 0.84
+  },
+  "chạm đất": {
+    "shot": "ending",
+    "at": 0.15,
+    "basis": "DIRECTED_FALLBACK_LOW_CONFIDENCE",
+    "usedAt": 0.23
+  }
+}

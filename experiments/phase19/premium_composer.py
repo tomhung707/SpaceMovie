@@ -51,6 +51,11 @@ def render_art(concepts,output,size=(1080,1920),*,allow_negative=False):
     if aspect!='9:16' and any(concept.get('schema')!=UNIVERSAL_SCHEMA for concept in concepts):
         raise ValueError('Non-portrait publishing requires a universal thumbnailArt plan')
     files=resource_files(registry)
+    if any(concept.get('typographyProfile')=='v3.2' for concept in concepts):
+        production=ROOT/'scripts/production'
+        files['v31-premium-stage.mjs']=files['premium-stage.mjs']
+        files['premium-stage.mjs']=production/'thumbnail-v2.mjs'
+        files['typography-style.mjs']=production/'typography-style.mjs'
     lemo,runtime=native_configuration()
     key=identity([SCHEMA,concepts,size,runtime,{name:sha(source) for name,source in files.items()},
                   sha(PREMIUM/'capture.mjs'),sha(PREMIUM/'registry.json'),sha(HERE/'premium_qa.py')])
