@@ -62,18 +62,28 @@ class RoutingTests(unittest.TestCase):
 
     def test_modes_prefer_reuse_and_allow_direct_sol(self):
         creative = task('creative-writing')
-        self.assertEqual(route_task(creative, 'economy', self.policy)['level'], 1)
-        self.assertEqual(route_task(creative, 'balanced', self.policy)['level'], 2)
+        self.assertEqual(route_task(creative, 'economy', self.policy)['level'], 3)
+        self.assertEqual(route_task(creative, 'balanced', self.policy)['level'], 3)
         creative['signals'].update(criticalBeat=True, creativeReasoning='high', recipeAvailable=False)
         self.assertEqual(route_task(creative, 'cinematic', self.policy)['level'], 3)
         advanced = task('complex-camera')
-        self.assertEqual(route_task(advanced, 'balanced', self.policy)['level'], 2)
+        self.assertEqual(route_task(advanced, 'balanced', self.policy)['level'], 3)
         advanced['signals']['complexity'] = 'complex'
         self.assertEqual(route_task(advanced, 'balanced', self.policy)['level'], 3)
-        self.assertEqual(route_task(advanced, 'single-model', self.policy)['level'], 1)
+        self.assertEqual(route_task(advanced, 'single-model', self.policy)['level'], 3)
         self.policy['models']['terra'] = {'id': 'explicit-alternate', 'effort': 'low'}
-        self.assertEqual(route_task(creative, 'balanced', self.policy)['model'],
+        self.assertEqual(route_task(creative, 'balanced', self.policy)['model'], self.policy['models']['sol'])
+        self.assertEqual(route_task(task('data-normalization'), 'balanced', self.policy)['model'],
                          {'id': 'explicit-alternate', 'effort': 'low'})
+
+    def test_creative_director_cannot_be_downgraded_by_mode(self):
+        self.policy['singleModel'] = 'luna'
+        for kind in self.policy['creativeDirectorKinds']:
+            for mode in ('economy', 'balanced', 'cinematic', 'single-model'):
+                routed = route_task(task(kind), mode, self.policy)
+                self.assertEqual(routed['model'], self.policy['models']['sol'])
+                self.assertEqual(routed['reason'], 'sol_creative_director_required')
+                self.assertEqual(routing.settings_for(self.policy, routed['level'], mode), self.policy['models']['sol'])
 
     def test_level_zero_verifies_script_proof_without_launching(self):
         evidence = 'assets/visual.registry.json'

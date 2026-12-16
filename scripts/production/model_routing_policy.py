@@ -64,7 +64,7 @@ def token_id(value):
 
 
 def validate_policy(policy):
-    object_keys(policy, ('version', 'models', 'singleModel', 'limits', 'work'))
+    object_keys(policy, ('version', 'models', 'singleModel', 'limits', 'work'), ('creativeDirectorKinds',))
     if policy['version'] != 1 or policy['singleModel'] not in MODELS:
         raise ValueError('Unsupported routing policy version or single model')
     object_keys(policy['models'], MODELS)
@@ -82,6 +82,9 @@ def validate_policy(policy):
         kinds.extend(values)
     if len(set(kinds)) != len(kinds):
         raise ValueError('Task kinds must be unique across work levels')
+    director = policy.get('creativeDirectorKinds', [])
+    if not isinstance(director, list) or len(director) != len(set(director)) or any(kind not in policy['work']['3'] for kind in director):
+        raise ValueError('Creative director tasks must belong to Sol level')
     object_keys(policy['limits'], LIMIT_BOUNDS)
     for name, (low, high) in LIMIT_BOUNDS.items():
         value = policy['limits'][name]
@@ -156,6 +159,8 @@ def validate_model_task(task):
 
 
 def settings_for(policy, level, mode):
+    if level == 3 and policy.get('creativeDirectorKinds'):
+        return dict(policy['models']['sol'])
     key = policy['singleModel'] if mode == 'single-model' else MODELS[level - 1]
     return dict(policy['models'][key])
 
@@ -165,6 +170,8 @@ def route_task(task, mode, policy):
     base = next(int(level) for level, kinds in policy['work'].items() if kind in kinds)
     if base == 0:
         return {'level': 0, 'model': None, 'reason': 'existing_production_script'}
+    if kind in policy.get('creativeDirectorKinds', []):
+        return {'level': 3, 'model': dict(policy['models']['sol']), 'reason': 'sol_creative_director_required'}
     if mode == 'single-model':
         return {'level': MODELS.index(policy['singleModel']) + 1,
                 'model': settings_for(policy, 1, mode), 'reason': 'explicit_single_model'}
@@ -178,7 +185,7 @@ def route_task(task, mode, policy):
     )
     if complex_need:
         level, reason = 3, 'verified_task_signals_require_expert'
-    elif base == 3 and kind in ('complex-camera', 'advanced-zoom') and reusable:
+    elif base == 3 and kind in ('complex-camera', 'advanced-zoom') and reusable and not policy.get('creativeDirectorKinds'):
         level, reason = 2, 'existing_camera_recipe_covers_scope'
     else:
         level, reason = base, 'configured_task_kind'

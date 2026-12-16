@@ -1,21 +1,21 @@
 # Model routing cho TomHưng Production v3.2
 
-Phase 22 là thử nghiệm opt-in trên nhánh `experiment/phase22-model-routing`. Các lệnh `npm.cmd run tomhung` tiếp tục xử lý ticket, VieNeu-TTS, forced alignment, Lemo Native, thumbnail, QA, human approval và Music License Gate. Sau khi yêu cầu Phase 22, coordinator mở tài liệu này tại bước cần chia việc, kiểm chứng và tích hợp từng đề xuất vào ticket hiện hành.
+Phase 22B là thử nghiệm opt-in trên nhánh `experiment/phase22b-cinematic-continuity`. Các lệnh `npm.cmd run tomhung` xử lý ticket, VieNeu-TTS, forced alignment, Lemo Native, thumbnail, QA, human approval và Music License Gate. Sol High chịu trách nhiệm sáng tạo cuối cùng. Coordinator mở tài liệu này tại bước cần chia việc, kiểm chứng và tích hợp từng đề xuất vào ticket hiện hành.
 
 ## Phân tuyến
 
 | Cấp | Mặc định thử nghiệm | Công việc |
 | --- | --- | --- |
 | 0 | Script v3.2 | Asset lookup, kiểm trùng và cache, TTS, audio, phụ đề, render, QA kỹ thuật, quản lý file, SHA-256, đóng gói và bàn giao. Router kiểm và ghim SHA-256 của bằng chứng do lệnh hiện hành tạo. |
-| 1 | Luna `gpt-6-luna`, `medium` | Điều phối, lập kế hoạch, nghiên cứu đơn giản, chọn asset hoặc motion có sẵn, cảnh đơn giản, metadata, thumbnail thường và chỉnh sửa nhỏ. |
-| 2 | Terra `gpt-6.1-terra`, `medium` | Kịch bản, hook, storyboard, chỉ đạo sáng tạo, animation, diễn xuất, camera thông thường và visual review. |
-| 3 | Sol `gpt-6.2-sol`, `high` | Khoa học khó, kỹ thuật mới, camera hoặc chiều sâu phức tạp, hình học mới, lỗi render khó và continuity phức tạp. Có thể chọn thẳng khi tín hiệu đòi hỏi. |
+| 1 | Luna `gpt-6-luna`, `medium` | Điều phối, research, nguồn, chọn asset, chuẩn bị dữ liệu và metadata. |
+| 2 | Terra `gpt-6.1-terra`, `medium` | Chuẩn hóa dữ liệu, công việc lặp lại ít rủi ro và báo cáo khi cần model. |
+| 3 | Sol `gpt-6.2-sol`, `high` | Storytelling, Hook, Ending, kịch bản cuối, voice emphasis, concept, storyboard, art direction, camera, zoom, animation, acting, scene implementation, thumbnail direction và final visual review. |
 
 Danh sách task và cài đặt model nằm trong [cấu hình thử nghiệm](../memory/model-routing-policy.json). Thay đổi bản sao bằng `--policy` để kiểm thử các ID và effort đã xác minh. Kết quả route giải thích cấp đã chọn. Model và effort do CLI thực sự báo được ghi riêng với phần CLI nhận yêu cầu.
 
-- `economy` đưa task sáng tạo thông thường xuống Luna khi asset, motion và recipe đã đủ và yêu cầu suy luận sáng tạo ở mức thấp.
-- `balanced` dùng cấp mặc định của công việc, hạ task camera hoặc zoom về Terra khi recipe có sẵn đáp ứng phạm vi và nâng thẳng lên Sol nếu tín hiệu thật sự phức tạp.
-- `cinematic` ưu tiên Terra cho nhịp quan trọng và Sol khi nhịp đó cần suy luận sáng tạo cao mà thiếu recipe phù hợp.
+- `economy` ưu tiên script và tái sử dụng asset. Các task thuộc `creativeDirectorKinds` luôn chọn Sol High.
+- `balanced` phân công theo vai trò trên, camera và zoom giữ Sol khi đã có recipe.
+- `cinematic` dành context sáng tạo theo mức cần thiết cho các cảnh quan trọng. Sol kiểm tra key stills trước render.
 - `single-model` dùng alias cấu hình ở `singleModel` cho tất cả task cần model. Script vẫn ở cấp 0. Có thể chọn chế độ này khi tạo plan hoặc dùng workflow v3.2 hiện hành khi môi trường chưa chạy được router.
 
 ## Tạo plan nhỏ
