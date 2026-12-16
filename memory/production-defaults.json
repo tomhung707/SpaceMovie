@@ -35,6 +35,7 @@
     "audioMixPreset": "cinematic-balanced",
     "automaticSoundDirection": true,
     "nativeTicketProfiles": {
+      "nativeRenderProfile": "phase22b-ready",
       "thumbnailDirector": true,
       "typographyProfile": "v3.2",
       "voicePerformanceProfile": "dynamic-storyteller-c",

@@ -4,6 +4,8 @@ Mở `D:\animation-studio` trong Codex Extension. Nhánh `main` dùng `lemo-nati
 
 ## Làm một Short
 
+Mỗi video dùng một agent với model bạn đang chọn và script local cho tác vụ kỹ thuật. Chỉ chia agent hoặc đổi model khi bạn yêu cầu. Bản bảo trì Phase 23 đặt readiness fix Phase 22B cho ticket Native mới, đang chờ duyệt tích hợp vào `main`; ticket cũ giữ profile để resume và rollback.
+
 ```text
 $tomhung-production Làm Short về:
 Nếu Trái Đất có hai Mặt Trời thì sao?
@@ -26,7 +28,7 @@ $tomhung-production Sản xuất lần lượt 3 Shorts:
 
 Mỗi tập có ticket, checkpoint và thư mục bàn giao riêng trong `out/deliveries/`. Agent giữ kết quả của các tập đã hoàn thành và ghi lỗi theo tập.
 
-Khi người dùng chọn thử nghiệm Phase 22, agent dùng router opt-in cho các nhóm tác vụ phù hợp, kiểm tra JSON trả về rồi tích hợp kết quả vào ticket v3.2. [Quy trình và lệnh Phase 22](MODEL_ROUTING_POLICY.md)
+Chỉ khi bạn chủ động yêu cầu nhiều model, agent mới mở [router thử nghiệm opt-in](MODEL_ROUTING_POLICY.md). Workflow thông thường không gọi router.
 
 ## Tiếp tục sau quota hoặc gián đoạn
 

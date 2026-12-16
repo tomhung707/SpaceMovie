@@ -11,8 +11,8 @@
 ## 1. Visual Identity & Canonical References
 
 - **Original Concept References:**
-  - [tomhung-logo-original.webp](file:///d:/animation-studio/docs/references/tomhung-cosmic/tomhung-logo-original.webp) (`Tomhung.webp` brand mark)
-  - [tomhung-cosmic-design-sheet.jpg](file:///d:/animation-studio/docs/references/tomhung-cosmic/tomhung-cosmic-design-sheet.jpg) (`TomHưng • COSMIC HOST` sheet)
+  - [tomhung-logo-original.webp](references/tomhung-cosmic/tomhung-logo-original.webp) (`Tomhung.webp` brand mark)
+  - [tomhung-cosmic-design-sheet.jpg](references/tomhung-cosmic/tomhung-cosmic-design-sheet.jpg) (`TomHưng • COSMIC HOST` sheet)
 
 ### Mandatory Invariants (Hard Gate Enforced by QA)
 1. **Body Shape:** Asymmetric rounded soft white silhouette (`#FFFFFF`) framed in a crisp ink outline (`#101219`, stroke width ~`3.8` in SVG art units).

@@ -1,5 +1,9 @@
 # Team 3 AI — Ownership & Parallel Worktree Protocol (Phase 4)
 
+## Current daily production
+
+TomHưng daily production uses one agent with the user's current model and local scripts. Do not spawn workers, call the experimental router or change models automatically. The ownership/worktree protocol below describes the historical parallel workflow and applies when the user explicitly requests parallel development. It does not require delegation or `runner review all` for ordinary topic production. Maintenance authorization and the current workspace rules determine the allowed scope; preserve other owners' uncommitted work.
+
 ## Worktrees & Branches
 - `D:\animation-studio` (`main`) — **Antigravity (Lead Architect / Technical Director / Orchestrator)**
 - `D:\studio-visual` (`worker/visual`) — **Codex A (Visual / HD-2D Engine / Rigs / Motions / Style Explorer)**

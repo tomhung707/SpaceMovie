@@ -1,6 +1,6 @@
 # Đường gọi runtime TomHưng
 
-Bản đồ này ghi lại các phụ thuộc từ đợt kiểm kê Phase 18. Đối chiếu [CLI](../package.json) và [hướng dẫn hiện hành](TOMHUNG_QUICK_START.md) trước khi thay đổi đường dẫn.
+Bản đồ gốc Phase 18 được đối chiếu lại trong bảo trì Phase 23. Đối chiếu [CLI](../package.json) và [hướng dẫn hiện hành](TOMHUNG_QUICK_START.md) trước khi thay đổi đường dẫn. Inventory import/literal path không chứng minh vắng consumer động; giữ module chưa xác minh, test fixture và tuyến rollback.
 
 ## Sản xuất hằng ngày
 
@@ -16,6 +16,8 @@ Bản đồ này ghi lại các phụ thuộc từ đợt kiểm kê Phase 18. �
 | v2, Classic, HD-2D | `--visual-backend tomhung-v2` gọi `phase15/plan-spec.mjs` và `phase16/render.py` → `phase14c/studio.mjs` / `phase16/page.tsx`. Classic `produce` dùng Remotion. `src/Root.tsx` khai báo comp `Demo`, `Cinematic16x9` và reel mascot. HD-2D và Explorer vẫn có consumer. |
 
 ## Biến môi trường và dữ liệu có liên đới
+
+- Candidate Phase 23 thêm `nativeRenderProfile: phase22b-ready` vào defaults của ticket mới. `topic.py` chọn `scripts/production/native_ready_phase22b.py` → `native-ready-phase22b.mjs` để đợi typography và font trước READY. Ticket cũ giữ profile đã lưu; không sửa checkout Lemo ghim. Motion Continuity QA chạy qua `scripts/qa/motion_continuity.py` trên MP4 đã giải mã. Router `scripts/production/model_routing.py` là entrypoint opt-in riêng, không được import hoặc gọi từ `topic.py`; chỉ chạy khi được yêu cầu rõ ràng.
 
 - `TOMHUNG_RESOURCE_ROOT`, `TOMHUNG_TOPIC_CACHE`, `TOMHUNG_TOPIC_OUT`, `TOMHUNG_SCORE_ROOT`, `TOMHUNG_MIX_STORAGE` phân biệt tài nguyên, ticket/checkpoint, delivery và mix. `LEMO_OPUSCAR_HOME` trỏ checkout Lemo ghim. `PLAYWRIGHT_CHROME` chọn Chrome local. `measure.py` truyền `HF_HOME`, thư mục tạm và cache đo thời gian cho subprocess.
 - TTS đã căn lời, Native segment, model, asset, nhạc và license cùng checkpoint cần giữ để resume. Phase 17A C2, 17B và 17C là evidence bảo toàn. Fixtures regression tham chiếu trực tiếp `out/demo-preview.mp4`, `out/phase12/`, dữ liệu video Trái Đất ngừng quay, vo manifest và WAV của các dự án fixture. Thư mục `out/` vừa có đầu ra vừa có đầu vào kiểm thử.

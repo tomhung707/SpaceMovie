@@ -5,7 +5,7 @@ description: Directs narrative structure, causal clarity, character goals, and h
 
 # Storytelling Director Skill
 
-Follow [STORYTELLING_BIBLE.md](file:///d:/animation-studio/docs/STORYTELLING_BIBLE.md) to ensure every episode reads like a cohesive cinematic short film rather than disjointed game cutscenes.
+Follow [STORYTELLING_BIBLE.md](../../docs/STORYTELLING_BIBLE.md) to ensure every episode reads like a cohesive cinematic short film rather than disjointed game cutscenes.
 
 ## Workflow
 1. **Define the Single Core Question:** State the episode's one central mystery as a concrete question the audience wants answered.

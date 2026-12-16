@@ -1,8 +1,8 @@
 # PHASE 12E CREATIVE REGRESSION AUDIT — Hybrid C (Phase 12B) vs Declarative C (Phase 12C)
 
 ## 1. Purpose & Evidence Sources
-- **Reference Baseline (B — Hybrid C Prototype):** `out/review/phase12-C-hybrid-preview.mp4` (`commit 9002783`, `src/visual/experiments/Phase12UniverseJourney.tsx`) inspected via [C-hybrid-contact-sheet.webp](file:///d:/animation-studio/out/phase12/contact-sheets/C-hybrid-contact-sheet.webp).
-- **Regression Subject (A — Phase 12C Declarative):** `out/review/phase12cd-universe-regression-preview.mp4` (`projects/cosmic-phase12c-universe-regression/brief.json`) inspected via [contact-sheet.webp](file:///d:/animation-studio/out/cosmic-phase12c-universe-regression/contact-sheet.webp).
+- **Reference Baseline (B — Hybrid C Prototype):** `out/review/phase12-C-hybrid-preview.mp4` (`commit 9002783`, `src/visual/experiments/Phase12UniverseJourney.tsx`) inspected via [C-hybrid-contact-sheet.webp](../out/phase12/contact-sheets/C-hybrid-contact-sheet.webp).
+- **Regression Subject (A — Phase 12C Declarative):** `out/review/phase12cd-universe-regression-preview.mp4` (`projects/cosmic-phase12c-universe-regression/brief.json`) inspected via [contact-sheet.webp](../out/cosmic-phase12c-universe-regression/contact-sheet.webp).
 - **Objective:** Identify concretely why the standardized Phase 12C declarative render regressed creatively vs Phase 12B Hybrid C despite passing `100%` of technical checks (`SpaceExplainerQa` + `RenderedMotionQa` `PASS`), and map every lost technique back into reusable `cosmic-motion-1.5.0` primitives and authorable overrides.
 
 ## 2. Beat-by-Beat Visual & Narrative Comparison

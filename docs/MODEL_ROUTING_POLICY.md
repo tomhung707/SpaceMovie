@@ -1,6 +1,6 @@
 # Model routing cho TomHưng Production v3.2
 
-Phase 22B là thử nghiệm opt-in trên nhánh `experiment/phase22b-cinematic-continuity`. Các lệnh `npm.cmd run tomhung` xử lý ticket, VieNeu-TTS, forced alignment, Lemo Native, thumbnail, QA, human approval và Music License Gate. Sol High chịu trách nhiệm sáng tạo cuối cùng. Coordinator mở tài liệu này tại bước cần chia việc, kiểm chứng và tích hợp từng đề xuất vào ticket hiện hành.
+Router là thử nghiệm opt-in, chỉ chạy khi người dùng yêu cầu nhiều agent/model. Production hằng ngày dùng một agent với model hiện tại; không ép Sol và không tự escalation. Bảng dưới mô tả policy thử nghiệm khi được yêu cầu, không phải mặc định production. Các lệnh `npm.cmd run tomhung` không gọi router.
 
 ## Phân tuyến
 
@@ -16,7 +16,7 @@ Danh sách task và cài đặt model nằm trong [cấu hình thử nghiệm](.
 - `economy` ưu tiên script và tái sử dụng asset. Các task thuộc `creativeDirectorKinds` luôn chọn Sol High.
 - `balanced` phân công theo vai trò trên, camera và zoom giữ Sol khi đã có recipe.
 - `cinematic` dành context sáng tạo theo mức cần thiết cho các cảnh quan trọng. Sol kiểm tra key stills trước render.
-- `single-model` mặc định chọn Sol. Nếu đổi alias cho công việc thông thường, các task thuộc `creativeDirectorKinds` vẫn giữ Sol High. Script ở cấp 0. Khi môi trường chưa hỗ trợ delegation, Creative Director dùng Sol High và các bước kỹ thuật dùng script hiện hành.
+- `single-model` trong router thử nghiệm mặc định chọn Sol và giữ `creativeDirectorKinds` ở Sol High. Chỉ chọn khi người dùng yêu cầu policy đó. Đây không phải workflow một agent hằng ngày: khi không dùng router, giữ model của phiên hiện tại.
 
 ## Tạo plan nhỏ
 

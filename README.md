@@ -4,6 +4,8 @@ Pipeline sản xuất YouTube Shorts khoa học bằng tiếng Việt. `main` d�
 
 ## Sản xuất hằng ngày
 
+Mặc định một agent, model hiện tại và script local; nhiều model cần yêu cầu riêng. Bản bảo trì Phase 23 kế thừa readiness fix Phase 22B cho ticket mới và đang chờ duyệt, chưa phát hành v3.3.
+
 Mở `D:\animation-studio` trong Codex Extension rồi nhập một chủ đề hoặc batch.
 
 ```text
