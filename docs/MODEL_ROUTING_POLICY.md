@@ -16,7 +16,7 @@ Danh sách task và cài đặt model nằm trong [cấu hình thử nghiệm](.
 - `economy` ưu tiên script và tái sử dụng asset. Các task thuộc `creativeDirectorKinds` luôn chọn Sol High.
 - `balanced` phân công theo vai trò trên, camera và zoom giữ Sol khi đã có recipe.
 - `cinematic` dành context sáng tạo theo mức cần thiết cho các cảnh quan trọng. Sol kiểm tra key stills trước render.
-- `single-model` dùng alias cấu hình ở `singleModel` cho tất cả task cần model. Script vẫn ở cấp 0. Có thể chọn chế độ này khi tạo plan hoặc dùng workflow v3.2 hiện hành khi môi trường chưa chạy được router.
+- `single-model` mặc định chọn Sol. Nếu đổi alias cho công việc thông thường, các task thuộc `creativeDirectorKinds` vẫn giữ Sol High. Script ở cấp 0. Khi môi trường chưa hỗ trợ delegation, Creative Director dùng Sol High và các bước kỹ thuật dùng script hiện hành.
 
 ## Tạo plan nhỏ
 
