@@ -1,10 +1,12 @@
 # Đường gọi runtime TomHưng
 
+Bản đồ này ghi lại các phụ thuộc từ đợt kiểm kê Phase 18. Đối chiếu [CLI](../package.json) và [hướng dẫn hiện hành](TOMHUNG_QUICK_START.md) trước khi thay đổi đường dẫn.
+
 ## Sản xuất hằng ngày
 
 | Chặng | Static, dynamic và dữ liệu quyết định |
 |---|---|
-| CLI và checkout | `package.json` chạy `python -X utf8 experiments/phase16/topic.py`. `topic.py` import `originate`, `paths`, `delivery`. Production v3.0 mặc định `lemo-native`. Chọn rõ `tomhung-v2` khi mở ticket v2 trên main. `memory/production-defaults.json` khai báo release v3.0. |
+| CLI và checkout | `package.json` chạy `python -X utf8 experiments/phase16/topic.py`. `topic.py` import `originate`, `paths`, `delivery`. Production v3.2 mặc định `lemo-native`. Chọn rõ `tomhung-v2` khi mở ticket v2 trên main. `memory/production-defaults.json` khai báo release trong `productionRelease`. |
 | Ticket và originality | `topic.py` lấy `topic.json`, `editorial.json`, `film.mjs` theo slug + backend. `channel_index()` nối `memory/tomhung-channel.json` và cache channel. Node gọi `compile-topic.mjs` → `story.mjs` và `editorial-qa.mjs`. Tài liệu nguồn/claim, hook, spec và sound plan đi qua kiểm tra CLI. |
 | TTS và forced alignment | `originate.py` thêm `phase15/episodes` vào `sys.path` để gọi `production.py`. `paths.py` trỏ vào `phase14c/measure.py`. `production.py` tải `voice-bridge.py` và `apply-events.py` từ Phase 14C qua `importlib.util.spec_from_file_location`. Nó gọi `npm.cmd run produce` (init/preflight/speech/compile) qua `scripts/production/studio-cli.ts`. Đây là đường gọi Native đang dùng. |
 | Tài nguyên audio và model | Studio cần `assets/audio.registry.json`, `assets/visual.registry.json`, `assets/hook-presets.json`, `src/audio/tts/tomhung-voice-profile.json`, `scripts/audio/local.py`, local .venv-audio, model cache, preset Xuân Vĩnh và public audio. `resource_links()` chuẩn bị dependency/model bằng junction, và phục hồi `public/sfx`, `bgm`, `ambience` và audio dùng chung. `vo.manifest.json` và `timeline.json` là đầu vào căn lời. |
