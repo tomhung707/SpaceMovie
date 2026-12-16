@@ -10,7 +10,15 @@ Mở `D:\animation-studio` trong Codex Extension rồi nhập một chủ đề 
 $tomhung-production Làm Short về: Nếu Trái Đất có hai Mặt Trời thì sao?
 ```
 
-Xem cách tiếp tục sau quota, đổi tỷ lệ thumbnail, chọn đúng preview để duyệt và xuất master. [Quick Start v3.2 tiếng Việt](docs/TOMHUNG_QUICK_START.md)
+Với một batch, gửi danh sách chủ đề đánh số trong cùng yêu cầu. Mỗi tập có checkpoint riêng. [Hướng dẫn sản xuất, tiếp tục và duyệt từng tập](docs/TOMHUNG_QUICK_START.md)
+
+| Bạn cần tìm | Thư mục theo tiêu đề | Tệp |
+|---|---|---|
+| Bản xem trước | `D:\TomHung-Videos\Preview\<tiêu đề>\` | `preview.mp4`, `thumbnail.png`, `title.txt` |
+| Bản Full HD đã duyệt và xuất | `D:\TomHung-Videos\Video\<tiêu đề>\` | `video.mp4`, `thumbnail.png`, `title.txt` |
+| Hồ sơ kiểm tra và gói bàn giao | `out/deliveries/<project-id>/` | Báo cáo QA, checksum và gói review |
+
+Số thư mục trong `Video` chỉ phản ánh các tập đã xuất thành công. Nếu thiếu một tập, kiểm tra trạng thái duyệt và biên nhận sao chép trước khi dựng lại.
 
 ## Thiết lập và vận hành
 

@@ -7,7 +7,7 @@ description: Produce or resume Vietnamese TomHưng science Shorts from a topic, 
 
 For new topics on `main`, read [the Production v3.2 route](references/production-v3.md), [brand memory](../../../memory/brand-memory.json) and [production defaults](../../../memory/production-defaults.json). Open references at the stage that needs them. Retrieve individual registry entries for the chosen scenes.
 
-New Native tickets use Typography 2.0 and the approved Xu?n V?nh Voice C profile and generate a composed thumbnail with the preview. While authoring editorial and before voice, fill `thumbnailArt` using the [Universal Thumbnail Director](references/thumbnail-art-v31.md). Reuse the current script, storyboard and claims. Read the compact asset index first and register new art where the story needs it. Existing ticket profiles stay tied to their production checkpoint and viewed SHA.
+New Native tickets use Typography 2.0 and the approved Xuân Vĩnh Voice C profile and generate a composed thumbnail with the preview. While authoring editorial and before voice, fill `thumbnailArt` using the [Universal Thumbnail Director](references/thumbnail-art-v31.md). Reuse the current script, storyboard and claims. Read the compact asset index first and register new art where the story needs it. Existing ticket profiles stay tied to their production checkpoint and viewed SHA.
 
 For the VŨ TRỤ BÍ ẨN series, apply the [audience retention editorial standard](references/audience-retention.md) before recording and review it again on decoded previews.
 
