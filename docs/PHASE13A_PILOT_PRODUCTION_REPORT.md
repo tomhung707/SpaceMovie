@@ -4,9 +4,9 @@
 Three completely fresh, sequential Codex CLI standalone sessions (`gpt-6.2-sol`, `reasoningEffort: high`, `--sandbox workspace-write`) produced three 9:16 cosmic science Shorts from **topic-only prompts** on the frozen `cosmic-motion-1.5.0` runtime (`b15eed7`), with **`0` Lead script/brief interventions** and **`0` edits to `src/` or `contracts/`**.
 
 - **Preview Artifacts (`out/review/`):**
-  1. [phase13a-01-venus-preview.mp4](file:///d:/animation-studio/out/review/phase13a-01-venus-preview.mp4) (`cosmic-tai-sao-tren-sao-kim-mot-vong-tu-quay-la`, `34.24s`, `4,174,140` B)
-  2. [phase13a-02-earth-rings-preview.mp4](file:///d:/animation-studio/out/review/phase13a-02-earth-rings-preview.mp4) (`cosmic-dieu-gi-xay-ra-neu-trai-dat-co-vanh-dai`, `46.25s`, `8,377,489` B)
-  3. [phase13a-03-looking-into-the-past-preview.mp4](file:///d:/animation-studio/out/review/phase13a-03-looking-into-the-past-preview.mp4) (`cosmic-tai-sao-khi-nhin-vao-vu-tru-chung-ta-dan`, `45.04s`, `7,664,814` B)
+  1. [phase13a-01-venus-preview.mp4](../out/review/phase13a-01-venus-preview.mp4) (`cosmic-tai-sao-tren-sao-kim-mot-vong-tu-quay-la`, `34.24s`, `4,174,140` B)
+  2. [phase13a-02-earth-rings-preview.mp4](../out/review/phase13a-02-earth-rings-preview.mp4) (`cosmic-dieu-gi-xay-ra-neu-trai-dat-co-vanh-dai`, `46.25s`, `8,377,489` B)
+  3. [phase13a-03-looking-into-the-past-preview.mp4](../out/review/phase13a-03-looking-into-the-past-preview.mp4) (`cosmic-tai-sao-khi-nhin-vao-vu-tru-chung-ta-dan`, `45.04s`, `7,664,814` B)
 
 > **Validation Caveat:** Automated QA (`SpaceQA`, `RenderedMotionQa`, `CreativeQA`, `AudioQA`) is **technical screening only**. `CreativeQA` comprehension (`visualOnlyPass` / `audioVisualPass`) explicitly uses `method: "simulated-non-human"` (`humanTested: false`) and does **not** substitute for human viewing. No viewer retention or engagement claims are made prior to publishing.
 

@@ -46,10 +46,10 @@ So sánh định lượng và định tính giữa **Episode 01 V1** (`3d3866a`)
 - **Opening Preview Canary `960x540` (`v2-opening-preview.mp4` vs `v1-opening-40s.mp4`):**
   - `v2-opening-preview.mp4` (`s01`–`s07`): `1,096` frames (`36.533333s`, `960x540`, `30 fps`, `bt709`, `6,475,881 bytes`, **`webglIssues: []`**).
   - **A/V QC trên clip preview:** PCM `-16.17 LUFS / -1.65 dBTP`, AAC `-16.18 LUFS / -1.64 dBTP`, **`startDeltaSeconds: 0`**, **`endDeltaSeconds: 0`**, **`syncPass: true`**.
-  - **Kiểm tra bảng ảnh [v1-vs-v2-opening-sheet.png](file:///d:/animation-studio/out/tomhung-ep01-last-guest/ab-phase7/v1-vs-v2-opening-sheet.png):**
+  - **Kiểm tra bảng ảnh [v1-vs-v2-opening-sheet.png](../../out/tomhung-ep01-last-guest/ab-phase7/v1-vs-v2-opening-sheet.png):**
     - Hàng V1 (`35s`): Chữ `"không?"` bị treo mồ côi trên màn hình sau khi dứt thoại.
     - Hàng V2 (`4s`, `15s`, `21s`, `35s`): `4s` mở hình giới thiệu TomHưng; `15s` (giữa cảnh lặng gõ cửa `s03`) sạch bóng phụ đề treo; `21s` cắt OTS cửa ra vào đúng J-cut Ông Tám; `35s` L-cut chuyển mượt sang bàn góc có sổ trọ + đèn dầu khi Ông Tám nói nốt câu.
-  - **Kiểm tra bảng ảnh Visual V2 ([visual-v2-opening-sheet.png](file:///d:/animation-studio/out/tomhung-ep01-last-guest/ab-phase7/visual-v2-opening-sheet.png)):** Xác nhận rõ gam màu **Flashback 1 (`flashback-sepia`, `s10`)**, **Flashback 2 (`flashback-cool`, `s22`)**, `s19` mở rương bằng la bàn, `s21` cận Anh Thư lộ diện, và `s28` bản đồ hướng Bắc.
+  - **Kiểm tra bảng ảnh Visual V2 ([visual-v2-opening-sheet.png](../../out/tomhung-ep01-last-guest/ab-phase7/visual-v2-opening-sheet.png)):** Xác nhận rõ gam màu **Flashback 1 (`flashback-sepia`, `s10`)**, **Flashback 2 (`flashback-cool`, `s22`)**, `s19` mở rương bằng la bàn, `s21` cận Anh Thư lộ diện, và `s28` bản đồ hướng Bắc.
 
 ---
 
@@ -65,8 +65,8 @@ So sánh định lượng và định tính giữa **Episode 01 V1** (`3d3866a`)
 
 ## 5. Hướng Dẫn Áp Dụng Cho Các Tập Tiếp Theo (Episode 02+)
 
-1. Viết kịch bản theo [STORYTELLING_BIBLE.md](file:///d:/animation-studio/docs/STORYTELLING_BIBLE.md) và `skills/storytelling-director` (1 bí ẩn trung tâm, narrator dẫn + flashback + dialogue, không ép thời lượng).
-2. Cấu hình `shot.editing` theo [CINEMATIC_EDITING_BIBLE.md](file:///d:/animation-studio/docs/CINEMATIC_EDITING_BIBLE.md) (`trimVoSilence: true`, `leadInMs`, `tailOutMs`, J/L-cut, `visualGrade`, `cameraMotif`).
+1. Viết kịch bản theo [STORYTELLING_BIBLE.md](../STORYTELLING_BIBLE.md) và `skills/storytelling-director` (1 bí ẩn trung tâm, narrator dẫn + flashback + dialogue, không ép thời lượng).
+2. Cấu hình `shot.editing` theo [CINEMATIC_EDITING_BIBLE.md](../CINEMATIC_EDITING_BIBLE.md) (`trimVoSilence: true`, `leadInMs`, `tailOutMs`, J/L-cut, `visualGrade`, `cameraMotif`).
 3. Chạy **Blind Audience QA** (`skills/audience-comprehension`) trên `screenplay.md` trước khi render.
 4. Xuất & kiểm tra **Radio Play** (`scripts/audio/radio-play.ts`) + **Audio-only Blind QA** trên `radio-play-transcript.md` + `scripts/qa/pacing-audit.ts` + `scripts/qa/run-phase7-qa.ts`.
 5. Render canary mở đầu `30–45s` bằng `--end-shot=<shotId>` rồi mới render toàn tập và cuối cùng mới render Master `1920x1080`.

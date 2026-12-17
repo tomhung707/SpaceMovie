@@ -21,6 +21,7 @@ from universal.director import ASPECTS as THUMBNAIL_ASPECTS,SCHEMA as UNIVERSAL_
 sys.path.insert(0,str(ROOT/'scripts/production'))
 from voice_performance import PROFILE as VOICE_C, compile_plan
 from production_v32 import TypographyFilmV2, episode_usage, batch_usage
+from native_ready_phase22b import IDENTITY_SOURCE as READY_SOURCE, PROFILE as READY_PROFILE, NativeReadyFilm
 from compact_visual_review import review as compact_review
 
 
@@ -151,7 +152,8 @@ def approved_native_scene(folder):
     from native_backend import NativeFilm
     expected=read(folder/'checkpoint.json')['inputHashes'].get('native')
     approved_sources=(expected or {}).get('source',{})
-    renderer=(TypographyFilmV2 if 'typography-v2.mjs' in approved_sources else
+    renderer=(NativeReadyFilm if READY_SOURCE in approved_sources else
+              TypographyFilmV2 if 'typography-v2.mjs' in approved_sources else
               TypographyFilm if 'phase19-registry.json' in approved_sources else NativeFilm)
     film=renderer(folder/'film.mjs',CACHE/'native')
     identity=film.identity()
@@ -251,11 +253,15 @@ def process(title,options):
     thumbnail_size=(2160,3840) if getattr(options,'thumbnail_2160',False) else THUMBNAIL_ASPECTS[getattr(options,'thumbnail_aspect','9:16')]
     with route_lock(slug):
         if options.stage=='init':
+            ready_profile = getattr(options, 'native_continuity', False)
             if not ticket.exists():
                 release=read(ROOT/'memory/production-defaults.json')['productionRelease']
                 save(ticket,{'topic':title,'id':slug,'input':'topic-only','stage':'RESEARCH_PENDING',
                     'visualBackend':options.visual_backend,'autoPublishAllowed':False,
-                    **(release['nativeTicketProfiles'] if native else {})})
+                    **(release['nativeTicketProfiles'] if native else {}),
+                    **({'nativeRenderProfile':READY_PROFILE} if ready_profile else {})})
+            elif ready_profile and read(ticket).get('nativeRenderProfile') != READY_PROFILE:
+                raise ValueError('The Phase 22B readiness profile requires a new Native ticket')
             print(slug,ticket.parent,flush=True)
             return
         if options.stage=='thumbnail-concept':
@@ -360,7 +366,9 @@ def process(title,options):
             print(draft,flush=True)
             return
         options_profile=current.get('typographyProfile')
-        typography=(TypographyFilmV2 if native and options_profile=='v3.2' else
+        ready_profile = current.get('nativeRenderProfile') == READY_PROFILE
+        typography=(NativeReadyFilm if native and options_profile=='v3.2' and ready_profile else
+                    TypographyFilmV2 if native and options_profile=='v3.2' else
                     TypographyFilm if native and options_profile in ('phase19-candidate','v3.1-rc','v3.1') else None)
         folder=preview(draft,slug,options.stage=='plan',index,native=native,typography=typography)
         if options.stage=='plan':return
@@ -406,12 +414,15 @@ if __name__=='__main__':
     parser.add_argument('--by')
     parser.add_argument('--visual-backend',choices=['lemo-native','tomhung-v2'],default='lemo-native')
     parser.add_argument('--typography-candidate',action='store_true',help=argparse.SUPPRESS)
+    parser.add_argument('--native-continuity', action='store_true', help='Opt a new Native ticket into the Phase 22B renderer readiness profile')
     parser.add_argument('--thumbnail-2160',action='store_true',help='Render a thumbnail at 2160×3840')
     parser.add_argument('--thumbnail-aspect',choices=tuple(THUMBNAIL_ASPECTS),default='9:16')
     args=parser.parse_args()
     if args.thumbnail_2160 and args.thumbnail_aspect!='9:16':parser.error('--thumbnail-2160 requires 9:16')
     if args.typography_candidate and (args.stage!='init' or args.visual_backend!='lemo-native'):
         parser.error('--typography-candidate requires Native init')
+    if args.native_continuity and (args.stage != 'init' or args.visual_backend != 'lemo-native'):
+        parser.error('--native-continuity requires Native init')
     if args.stage=='semantic-review' and (not args.evidence or len(args.topics)!=1):parser.error('Supply one topic and --evidence')
     if args.stage=='thumbnail-concept' and not args.evidence:parser.error('Supply the concept list with --evidence')
     if args.stage=='approve' and (not args.sha256 or not (args.by or '').strip() or len(args.topics)!=1):

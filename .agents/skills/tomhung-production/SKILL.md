@@ -5,13 +5,13 @@ description: Produce or resume Vietnamese TomHưng science Shorts from a topic, 
 
 # TomHưng Production
 
-For new topics on `main`, read [the Production v3.2 route](references/production-v3.md), [brand memory](../../../memory/brand-memory.json) and [production defaults](../../../memory/production-defaults.json). Open references at the stage that needs them. Retrieve individual registry entries for the chosen scenes.
+Start with [the production route](references/production-v3.md) and relevant fields in [production defaults](../../../memory/production-defaults.json). Use one agent and the user's current model; local scripts handle technical work. Delegate or change models/reasoning effort only when explicitly requested. Read stage-relevant references and asset index entries; skip archive history, full repository audits and benchmarks for a topic.
 
-New Native tickets use Typography 2.0 and the approved Xu?n V?nh Voice C profile and generate a composed thumbnail with the preview. While authoring editorial and before voice, fill `thumbnailArt` using the [Universal Thumbnail Director](references/thumbnail-art-v31.md). Reuse the current script, storyboard and claims. Read the compact asset index first and register new art where the story needs it. Existing ticket profiles stay tied to their production checkpoint and viewed SHA.
+New Native tickets in Production v3.3.0 use verified Phase 22B readiness, Typography 2.0, Xuân Vĩnh Voice C and a composed thumbnail. Before voice, fill `thumbnailArt` using the [Thumbnail Director](references/thumbnail-art-v31.md). Retrieve [brand memory](../../../memory/brand-memory.json) while developing the story. Reuse assets before creating registered art; existing tickets retain their checkpoint profiles and viewed SHA.
 
 For the VŨ TRỤ BÍ ẨN series, apply the [audience retention editorial standard](references/audience-retention.md) before recording and review it again on decoded previews.
 
-For future shorts, ground the science in a human-scale experience and choose a visual idea specific to the topic. Use the [creative memory](../../../memory/creative-preferences.json) and compare recent Channel Memory entries for the hook staging, TomHưng's role, camera viewpoint and ending. Let the topic determine the composition and whether the ending uses humor, a new discovery or a question.
+Ground science in everyday experience and let TomHưng act in the story. Use [creative memory](../../../memory/creative-preferences.json) and recent Channel Memory for varied staging, camera and endings. Preserve depth, visual comedy and scientific clarity; do not simplify storytelling to save tokens.
 
 Use the ticket backend when resuming. Follow [legacy v2](references/legacy-v2.md) for a v2 ticket and [legacy v1](references/legacy-v1.md) for a classic `tomhung-production-v1.1` brief/project. The classic preset choices are `cinematic-balanced`, `cinematic-energetic` and `original-soft`.
 

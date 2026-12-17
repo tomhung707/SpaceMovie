@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "models": {
+    "luna": {"id": "gpt-6-luna", "effort": "medium"},
+    "terra": {"id": "gpt-6.1-terra", "effort": "medium"},
+    "sol": {"id": "gpt-6.2-sol", "effort": "high"}
+  },
+  "singleModel": "sol",
+  "creativeDirectorKinds": ["creative-writing", "hook", "storytelling", "storyboard", "creative-direction", "animation-authoring", "simple-scene", "camera-choreography", "character-acting", "visual-review", "medium-correction", "thumbnail-composition", "voice-emphasis", "ending", "complex-camera", "advanced-zoom", "perspective-depth", "new-geometry", "novel-animation", "visual-continuity"],
+  "limits": {
+    "selfRepairsPerTask": 1,
+    "capabilityEscalationsPerTask": 2,
+    "resumeAttemptsPerTask": 1,
+    "promptBytes": 16000,
+    "artifactBytes": 32000,
+    "timeoutSeconds": 180
+  },
+  "work": {
+    "0": ["asset-lookup", "duplicate-detection", "cache-validation", "tts", "audio-mixing", "subtitles", "rendering", "technical-qa", "file-management", "sha256", "packaging", "delivery"],
+    "1": ["coordination", "topic-planning", "simple-research", "asset-selection", "motion-reuse", "metadata", "targeted-correction"],
+    "2": ["data-normalization", "routine-formatting", "report-summary"],
+    "3": ["creative-writing", "hook", "storytelling", "storyboard", "creative-direction", "animation-authoring", "simple-scene", "camera-choreography", "character-acting", "visual-review", "medium-correction", "thumbnail-composition", "voice-emphasis", "ending", "complex-science", "fact-conflict", "novel-animation", "complex-camera", "advanced-zoom", "new-geometry", "perspective-depth", "rendering-debug", "visual-continuity", "architecture"]
+  }
+}

@@ -1,6 +1,6 @@
-# Production v3.2
+# Production v3.3.0 — Shorts Lemo Native
 
-Git `main` runs Production v3.2. `npm.cmd run tomhung -- init` selects `lemo-native` and the Typography 2.0, Voice C and the released thumbnail director for a new topic. Resume with the backend and profiles recorded in the existing ticket. Use tag `tomhung-production-v3.1` for the previous production snapshot.
+Production v3.3.0 runs on `main` for Shorts Lemo Native, with Phase 22B readiness, Voice C, Typography 2.0 and Thumbnail Director. Existing tickets retain recorded profiles. Use one agent with the current model and reasoning effort; delegation or routing needs explicit instructions. Legacy s22 remains KNOWN UNRESOLVED LEGACY WEBGL ISSUE, without a pre-existing claim or WebGL PASS. Rollback tag: `tomhung-production-v3.2`.
 
 1. Initialize the ticket with `npm.cmd run tomhung -- init "<topic>"`. Research primary sources, resolve claims and assumptions, choose a distinct story route and author `editorial.json`. Use [editorial guidance](research-and-editorial.md) and [Universal Thumbnail Director](thumbnail-art-v31.md) at this stage.
 2. Run `voice` for aligned narration, then author the film and display phrases. Use [Native authoring](lemo-authoring.md) and [audio and subtitles](audio-and-subtitles.md) as needed.

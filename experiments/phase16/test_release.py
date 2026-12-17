@@ -1,16 +1,40 @@
 import json
 import tempfile
 import unittest
+from contextlib import nullcontext
+from types import SimpleNamespace
 from pathlib import Path
 from unittest.mock import patch
 
 from paths import checkout_text_fingerprints, save, sha
-from topic import approval_preflight, release_preflight, technical_preflight, topic_id, verify_master_dimensions
+from topic import approval_preflight, process, release_preflight, technical_preflight, topic_id, verify_master_dimensions
 from delivery import PREVIEW, duration_policy, zip_review
 from semantic_qa import unexpected_steps
 
 
 class ReleaseGateTest(unittest.TestCase):
+    def test_new_native_default_and_resume_do_not_rewrite_existing_ticket(self):
+        with tempfile.TemporaryDirectory() as temp, patch('topic.route_lock', return_value=nullcontext()):
+            cache = Path(temp)
+            options = SimpleNamespace(stage='init', visual_backend='lemo-native')
+            with patch('topic.CACHE', cache):
+                process('Maintenance readiness fixture', options)
+                ticket = cache/'topics'/(topic_id('Maintenance readiness fixture')+'-lemo')/'topic.json'
+                initialized = json.loads(ticket.read_text(encoding='utf8'))
+                self.assertEqual(initialized['nativeRenderProfile'], 'phase22b-ready')
+                self.assertFalse(initialized['autoPublishAllowed'])
+                self.assertEqual(initialized['voicePerformanceProfile'], 'dynamic-storyteller-c')
+                # A historical ticket must not silently migrate, even when init is retried.
+                initialized.pop('nativeRenderProfile')
+                save(ticket, initialized)
+                original = ticket.read_bytes()
+                process('Maintenance readiness fixture', options)
+                self.assertEqual(ticket.read_bytes(), original)
+                options.visual_backend = 'tomhung-v2'
+                process('Legacy readiness fixture', options)
+                legacy = cache/'topics'/topic_id('Legacy readiness fixture')/'topic.json'
+                self.assertNotIn('nativeRenderProfile', json.loads(legacy.read_text(encoding='utf8')))
+
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)

@@ -1,10 +1,12 @@
 # Đường gọi runtime TomHưng
 
+Bản đồ gốc Phase 18 được đối chiếu lại trong bảo trì Phase 23. Đối chiếu [CLI](../package.json) và [hướng dẫn hiện hành](TOMHUNG_QUICK_START.md) trước khi thay đổi đường dẫn. Inventory import/literal path không chứng minh vắng consumer động; giữ module chưa xác minh, test fixture và tuyến rollback.
+
 ## Sản xuất hằng ngày
 
 | Chặng | Static, dynamic và dữ liệu quyết định |
 |---|---|
-| CLI và checkout | `package.json` chạy `python -X utf8 experiments/phase16/topic.py`. `topic.py` import `originate`, `paths`, `delivery`. Production v3.0 mặc định `lemo-native`. Chọn rõ `tomhung-v2` khi mở ticket v2 trên main. `memory/production-defaults.json` khai báo release v3.0. |
+| CLI và checkout | `package.json` chạy `python -X utf8 experiments/phase16/topic.py`. `topic.py` import `originate`, `paths`, `delivery`. Production v3.2 mặc định `lemo-native`. Chọn rõ `tomhung-v2` khi mở ticket v2 trên main. `memory/production-defaults.json` khai báo release trong `productionRelease`. |
 | Ticket và originality | `topic.py` lấy `topic.json`, `editorial.json`, `film.mjs` theo slug + backend. `channel_index()` nối `memory/tomhung-channel.json` và cache channel. Node gọi `compile-topic.mjs` → `story.mjs` và `editorial-qa.mjs`. Tài liệu nguồn/claim, hook, spec và sound plan đi qua kiểm tra CLI. |
 | TTS và forced alignment | `originate.py` thêm `phase15/episodes` vào `sys.path` để gọi `production.py`. `paths.py` trỏ vào `phase14c/measure.py`. `production.py` tải `voice-bridge.py` và `apply-events.py` từ Phase 14C qua `importlib.util.spec_from_file_location`. Nó gọi `npm.cmd run produce` (init/preflight/speech/compile) qua `scripts/production/studio-cli.ts`. Đây là đường gọi Native đang dùng. |
 | Tài nguyên audio và model | Studio cần `assets/audio.registry.json`, `assets/visual.registry.json`, `assets/hook-presets.json`, `src/audio/tts/tomhung-voice-profile.json`, `scripts/audio/local.py`, local .venv-audio, model cache, preset Xuân Vĩnh và public audio. `resource_links()` chuẩn bị dependency/model bằng junction, và phục hồi `public/sfx`, `bgm`, `ambience` và audio dùng chung. `vo.manifest.json` và `timeline.json` là đầu vào căn lời. |
@@ -14,6 +16,8 @@
 | v2, Classic, HD-2D | `--visual-backend tomhung-v2` gọi `phase15/plan-spec.mjs` và `phase16/render.py` → `phase14c/studio.mjs` / `phase16/page.tsx`. Classic `produce` dùng Remotion. `src/Root.tsx` khai báo comp `Demo`, `Cinematic16x9` và reel mascot. HD-2D và Explorer vẫn có consumer. |
 
 ## Biến môi trường và dữ liệu có liên đới
+
+- Candidate Phase 23 thêm `nativeRenderProfile: phase22b-ready` vào defaults của ticket mới. `topic.py` chọn `scripts/production/native_ready_phase22b.py` → `native-ready-phase22b.mjs` để đợi typography và font trước READY. Ticket cũ giữ profile đã lưu; không sửa checkout Lemo ghim. Motion Continuity QA chạy qua `scripts/qa/motion_continuity.py` trên MP4 đã giải mã. Router `scripts/production/model_routing.py` là entrypoint opt-in riêng, không được import hoặc gọi từ `topic.py`; chỉ chạy khi được yêu cầu rõ ràng.
 
 - `TOMHUNG_RESOURCE_ROOT`, `TOMHUNG_TOPIC_CACHE`, `TOMHUNG_TOPIC_OUT`, `TOMHUNG_SCORE_ROOT`, `TOMHUNG_MIX_STORAGE` phân biệt tài nguyên, ticket/checkpoint, delivery và mix. `LEMO_OPUSCAR_HOME` trỏ checkout Lemo ghim. `PLAYWRIGHT_CHROME` chọn Chrome local. `measure.py` truyền `HF_HOME`, thư mục tạm và cache đo thời gian cho subprocess.
 - TTS đã căn lời, Native segment, model, asset, nhạc và license cùng checkpoint cần giữ để resume. Phase 17A C2, 17B và 17C là evidence bảo toàn. Fixtures regression tham chiếu trực tiếp `out/demo-preview.mp4`, `out/phase12/`, dữ liệu video Trái Đất ngừng quay, vo manifest và WAV của các dự án fixture. Thư mục `out/` vừa có đầu ra vừa có đầu vào kiểm thử.

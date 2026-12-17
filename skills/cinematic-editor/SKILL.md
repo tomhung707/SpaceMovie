@@ -5,7 +5,7 @@ description: Configures audio-driven smart editing parameters (silence trim, lea
 
 # Cinematic Editor Skill
 
-Follow [CINEMATIC_EDITING_BIBLE.md](file:///d:/animation-studio/docs/CINEMATIC_EDITING_BIBLE.md) when configuring `shot.editing` inside `film.json` and `brief.json`.
+Follow [CINEMATIC_EDITING_BIBLE.md](../../docs/CINEMATIC_EDITING_BIBLE.md) when configuring `shot.editing` inside `film.json` and `brief.json`.
 
 ## Smart Editing Defaults & Rules
 1. **Default Voice Windows:** Set `trimVoSilence: true`, `leadInMs: 120–300`, `tailOutMs: 250–500` (`400–1200` for emotional reaction shots).

@@ -23,9 +23,9 @@
   "runtimeVersion": "cosmic-motion-1.5.0",
   "productionLockTag": "tomhung-production-v1.1",
   "productionRelease": {
-    "version": "3.2.0",
+    "version": "3.3.0",
     "status": "RELEASED",
-    "tag": "tomhung-production-v3.2",
+    "tag": "tomhung-production-v3.3",
     "entrypoint": "npm.cmd run tomhung",
     "defaultVisualBackend": "lemo-native",
     "legacyV2VisualBackend": "tomhung-v2",
@@ -35,6 +35,7 @@
     "audioMixPreset": "cinematic-balanced",
     "automaticSoundDirection": true,
     "nativeTicketProfiles": {
+      "nativeRenderProfile": "phase22b-ready",
       "thumbnailDirector": true,
       "typographyProfile": "v3.2",
       "voicePerformanceProfile": "dynamic-storyteller-c",
@@ -54,24 +55,78 @@
     },
     "thumbnail": {
       "defaultAspect": "9:16",
-      "supportedAspects": ["9:16", "4:5", "1:1", "16:9"],
+      "supportedAspects": [
+        "9:16",
+        "4:5",
+        "1:1",
+        "16:9"
+      ],
       "reuseRegisteredAssetsFirst": true,
       "output": "thumbnail/thumbnail.png"
     },
     "deliveryRoot": "out/deliveries",
     "previewDeliveryRoot": "D:\\TomHung-Videos\\Preview",
     "masterDeliveryRoot": "D:\\TomHung-Videos\\Video",
-    "preview": {"width": 540, "height": 960, "fps": 30},
-    "master": {"width": 1080, "height": 1920, "fps": 30},
+    "preview": {
+      "width": 540,
+      "height": 960,
+      "fps": 30
+    },
+    "master": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 30
+    },
     "statusPerVideo": "HUMAN_REVIEW_PENDING",
     "masterApprovalPerPreviewSha256": true,
     "autoPublishAllowed": false,
-    "capabilities": ["Hook Director", "Signature Sound", "Originality Director", "Scientific Fact Checking", "Lemo Native Animation", "Cinematic Camera", "Character Director", "Channel Memory", "Asset Retrieval", "Universal Thumbnail Director", "Multi-aspect Thumbnail", "Production Typography", "Automatic Music Director", "Automatic Sound Direction", "Editorial QA", "Semantic QA", "Subtitle Readability QA", "Music License Gate", "Native HD Master", "Batch Production", "Cache and Resume", "Human Approval"]
+    "capabilities": [
+      "Hook Director",
+      "Signature Sound",
+      "Originality Director",
+      "Scientific Fact Checking",
+      "Lemo Native Animation",
+      "Cinematic Camera",
+      "Character Director",
+      "Channel Memory",
+      "Asset Retrieval",
+      "Universal Thumbnail Director",
+      "Multi-aspect Thumbnail",
+      "Production Typography",
+      "Automatic Music Director",
+      "Automatic Sound Direction",
+      "Editorial QA",
+      "Semantic QA",
+      "Subtitle Readability QA",
+      "Music License Gate",
+      "Native HD Master",
+      "Batch Production",
+      "Cache and Resume",
+      "Human Approval"
+    ],
+    "releaseScope": "Shorts Lemo Native",
+    "dailyWorkflow": {
+      "agentCount": 1,
+      "model": "user-current",
+      "preserveReasoningEffort": true,
+      "automaticDelegation": false,
+      "automaticModelSwitch": false
+    },
+    "legacyWebgl": {
+      "status": "KNOWN UNRESOLVED LEGACY WEBGL ISSUE",
+      "scene": "s22",
+      "preExistingConfirmed": false,
+      "releaseScopeExcluded": true
+    }
   },
   "releaseLock": {
     "tag": "tomhung-production-v1.1",
     "status": "LOCKED",
-    "approvedDesign": ["hook-director", "hook-ab", "nebula-reverie-mix"],
+    "approvedDesign": [
+      "hook-director",
+      "hook-ab",
+      "nebula-reverie-mix"
+    ],
     "defaultBgmAssetId": "tomhung-nebula-reverie",
     "deliveryRoot": "out/deliveries",
     "musicLicenseGate": "required-for-master-and-public-release"
@@ -86,11 +141,19 @@
   },
   "defaultMode": "quality",
   "audioMixPresetDefault": "cinematic-balanced",
-  "audioMixPresetsAllowed": ["cinematic-balanced", "cinematic-energetic", "original-soft"],
+  "audioMixPresetsAllowed": [
+    "cinematic-balanced",
+    "cinematic-energetic",
+    "original-soft"
+  ],
   "audioPresetLockStatus": "locked",
   "autoSoundDirectionDefault": true,
   "audioQaV2Default": true,
-  "audioMixPriority": ["voice", "sfx", "bgm"],
+  "audioMixPriority": [
+    "voice",
+    "sfx",
+    "bgm"
+  ],
   "preferredUserBgm": {
     "assetId": "tomhung-quirky-cosmic-bgm",
     "originalFilename": "In this town - Dreamcore (Roblox Nostalgia) (In this world) [ZFwBUTOrJwc].mp3",
@@ -126,7 +189,15 @@
   "reviewPackaging": {
     "mode": "three-tier-lite-plus-mp4",
     "liteZipMaxMb": 5,
-    "liteZipExcludes": ["*.mp4", "*.wav", "src/", "contracts/", ".cache/", "node_modules/", ".venv*/"],
+    "liteZipExcludes": [
+      "*.mp4",
+      "*.wav",
+      "src/",
+      "contracts/",
+      ".cache/",
+      "node_modules/",
+      ".venv*/"
+    ],
     "separatePreviewMp4MaxMb": 10,
     "fullArchiveLocalOnly": true
   },

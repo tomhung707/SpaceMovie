@@ -11,7 +11,7 @@ Local Reference Video (3-5 user-supplied MP4s or self-rendered test video)
 ```
 
 ## Security & License Audit
-- `JuneYaooo/rea-video` audited at commit `c02a5b71758c57a59cab84f9803d0121a201591e` (**Apache-2.0**) in [REA_VIDEO_AUDIT.md](./REA_VIDEO_AUDIT.md).
+- `JuneYaooo/rea-video` audited at commit `c02a5b71758c57a59cab84f9803d0121a201591e` (**Apache-2.0**) in [REA_VIDEO_AUDIT.md](archive/REA_VIDEO_AUDIT.md).
 - Runs offline only with `--no-vlm --no-whole --no-ocr --no-asr --no-speakers --no-stems --no-packaging --no-survey --no-moments` and scrubbed API env vars. Zero paid APIs.
 
 ## Test Data vs Real Reference Separation

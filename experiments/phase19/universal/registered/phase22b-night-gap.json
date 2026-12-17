@@ -1,0 +1,24 @@
+{
+  "id": "phase22b-night-gap",
+  "description": "Two bright stars above a low oblique tiled roof, with a dark line of sight between them.",
+  "license": "ORIGINAL-INTERNAL",
+  "gradients": {
+    "gold-glow": {"kind":"radial","stops":[[0,"#FFF4BC"],[0.38,"#DD945B"],[1,"#2E294D"]]},
+    "blue-glow": {"kind":"radial","stops":[[0,"#C4F1FF"],[0.36,"#7091CA"],[1,"#262446"]]},
+    "tile": {"kind":"linear","stops":[[0,"#516380"],[1,"#181F39"]]}
+  },
+  "shapes": [
+    {"kind":"path","d":"M-121 42Q-86-72 20-81T123-46Q34-67-41 21L-121 57Z","fill":"#294769","alpha":0.65},
+    {"kind":"path","d":"M-94 38Q-51-57 33-75T121-41Q17-69-55 45Z","fill":"#5C5680","alpha":0.44},
+    {"kind":"ellipse","x":-59,"y":-13,"rx":40,"ry":40,"fill":"blue-glow","alpha":0.78},
+    {"kind":"ellipse","x":51,"y":-52,"rx":46,"ry":46,"fill":"gold-glow","alpha":0.81},
+    {"kind":"path","d":"M-59-43Q-60-16-33-13Q-57-10-59 14Q-63-10-87-13Q-61-15-59-43Z","fill":"#DFF9FF"},
+    {"kind":"path","d":"M51-87Q54-58 85-52Q54-49 51-17Q47-49 16-52Q47-55 51-87Z","fill":"#FFF4C8"},
+    {"kind":"ellipse","x":-83,"y":-42,"rx":1.4,"ry":1.4,"fill":"#AFCBF3"},
+    {"kind":"ellipse","x":80,"y":-8,"rx":1.2,"ry":1.2,"fill":"#AFCBF3"},
+    {"kind":"ellipse","x":17,"y":-86,"rx":1.9,"ry":1.9,"fill":"#AFCBF3"},
+    {"kind":"ellipse","x":-27,"y":-66,"rx":1.4,"ry":1.4,"fill":"#AFCBF3"},
+    {"kind":"path","d":"M-120 91L79 36L123 66L123 110H-120Z","fill":"tile","stroke":"#627597","strokeWidth":2},
+    {"kind":"path","d":"M-65 77l36 33m-1-44l40 44m-7-55l46 55m-7-65l54 65M-111 101L102 51m-171 59L121 65","stroke":"#93A6BF","strokeWidth":1.2,"alpha":0.45}
+  ]
+}
