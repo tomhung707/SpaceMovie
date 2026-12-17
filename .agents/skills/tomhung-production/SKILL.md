@@ -5,9 +5,9 @@ description: Produce or resume Vietnamese TomHưng science Shorts from a topic, 
 
 # TomHưng Production
 
-Start with [the production route](references/production-v3.md) and relevant fields in [production defaults](../../../memory/production-defaults.json). Use one agent and the user's current model; local scripts handle technical work. Delegate or change models only when explicitly requested. Read stage-relevant references and asset index entries; skip archive history, full repository audits and benchmarks for a topic.
+Start with [the production route](references/production-v3.md) and relevant fields in [production defaults](../../../memory/production-defaults.json). Use one agent and the user's current model; local scripts handle technical work. Delegate or change models/reasoning effort only when explicitly requested. Read stage-relevant references and asset index entries; skip archive history, full repository audits and benchmarks for a topic.
 
-New Native tickets in this maintenance candidate use verified Phase 22B readiness, Typography 2.0, Xuân Vĩnh Voice C and a composed thumbnail. Before voice, fill `thumbnailArt` using the [Thumbnail Director](references/thumbnail-art-v31.md). Retrieve [brand memory](../../../memory/brand-memory.json) while developing the story. Reuse assets before creating registered art; existing tickets retain their checkpoint profiles and viewed SHA.
+New Native tickets in Production v3.3.0 use verified Phase 22B readiness, Typography 2.0, Xuân Vĩnh Voice C and a composed thumbnail. Before voice, fill `thumbnailArt` using the [Thumbnail Director](references/thumbnail-art-v31.md). Retrieve [brand memory](../../../memory/brand-memory.json) while developing the story. Reuse assets before creating registered art; existing tickets retain their checkpoint profiles and viewed SHA.
 
 For the VŨ TRỤ BÍ ẨN series, apply the [audience retention editorial standard](references/audience-retention.md) before recording and review it again on decoded previews.
 

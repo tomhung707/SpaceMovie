@@ -1,6 +1,6 @@
 # Roadmap
 
-Daily TomHưng Shorts use the released production workflow in [Quick Start](TOMHUNG_QUICK_START.md). The milestones below record historical development gates; a new topic does not require rerunning their pilots, benchmarks or full regression. New development phases require a separate user request. The Phase 23 maintenance candidate has not been merged or tagged as a release.
+Daily TomHưng Shorts use the released production workflow in [Quick Start](TOMHUNG_QUICK_START.md). The milestones below record historical development gates; a new topic does not require rerunning their pilots, benchmarks or full regression. New development phases require a separate user request. Production v3.3.0 covers Shorts Lemo Native; legacy WebGL s22 remains unresolved outside that certification scope.
 
 ## Gate 0–3 (Shorts MVP — Complete at `f258a16`)
 - Remotion vertical composition, 3 original SVG StylePacks (`stickman-original-v1`, `flat-cartoon-v1`, `paper-cutout-v1`), Style Explorer, offline `rea-video` Reference Learning, local `VieNeu-TTS V3 Turbo` + `stable-ts` Vietnamese forced alignment, FFmpeg ducking + `-16 LUFS` loudness mastering, Multi-Agent Task Runner, and `procrastination-60s` end-to-end 1080x1920 MP4.

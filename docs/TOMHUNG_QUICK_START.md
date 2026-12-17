@@ -1,10 +1,10 @@
-# TomHưng Production v3.2
+# TomHưng Production v3.3
 
 Mở `D:\animation-studio` trong Codex Extension. Nhánh `main` dùng `lemo-native` cho chủ đề mới. Video tiếng Việt mặc định có giọng Xuân Vĩnh và nhân vật TomHưng. Preview là 540×960, 30 fps.
 
 ## Làm một Short
 
-Mỗi video dùng một agent với model bạn đang chọn và script local cho tác vụ kỹ thuật. Chỉ chia agent hoặc đổi model khi bạn yêu cầu. Bản bảo trì Phase 23 đặt readiness fix Phase 22B cho ticket Native mới, đang chờ duyệt tích hợp vào `main`; ticket cũ giữ profile để resume và rollback.
+Mỗi video dùng một agent với model bạn đang chọn và script local cho tác vụ kỹ thuật. Chỉ chia agent hoặc đổi model khi bạn yêu cầu. Production v3.3.0 trên `main` dùng readiness fix Phase 22B cho ticket Native mới; ticket cũ giữ profile để resume và rollback. Legacy WebGL s22 vẫn là KNOWN UNRESOLVED LEGACY WEBGL ISSUE, ngoài phạm vi phát hành Shorts.
 
 ```text
 $tomhung-production Làm Short về:
@@ -50,4 +50,4 @@ Giọng `voice-tomhung` dùng preset Xuân Vĩnh. Audio mặc định `cinematic
 
 Với ticket v2, agent dùng `--visual-backend tomhung-v2` qua các lệnh tương ứng. Tập `tomhung-production-v1.1` dùng Classic CLI, gồm `queue resume` cho hàng đợi cũ. [Hướng dẫn v2](TOMHUNG_V2_QUICK_START.md) · [Hướng dẫn Classic](TOMHUNG_CLASSIC_QUICK_START.md)
 
-Xem yêu cầu cài đặt cục bộ khi chuyển máy và workflow CLI chi tiết dành cho agent. [Lemo và môi trường giọng](../experiments/phase17a/README.md) · [Quy trình CLI v3.2](../.agents/skills/tomhung-production/references/production-v3.md)
+Xem yêu cầu cài đặt cục bộ khi chuyển máy và workflow CLI chi tiết dành cho agent. [Lemo và môi trường giọng](../experiments/phase17a/README.md) · [Quy trình CLI v3.3](../.agents/skills/tomhung-production/references/production-v3.md)

@@ -1,10 +1,10 @@
-# Animation Studio · TomHưng Production v3.2
+# Animation Studio · TomHưng Production v3.3
 
 Pipeline sản xuất YouTube Shorts khoa học bằng tiếng Việt. `main` dùng Lemo Native làm backend mặc định, với TomHưng và giọng Xuân Vĩnh. Agent nghiên cứu, viết kịch bản, dựng và kiểm tra preview cùng thumbnail riêng cho mỗi tập. Mỗi tập có phê duyệt riêng trước khi xuất Native master 1080×1920.
 
 ## Sản xuất hằng ngày
 
-Mặc định một agent, model hiện tại và script local; nhiều model cần yêu cầu riêng. Bản bảo trì Phase 23 kế thừa readiness fix Phase 22B cho ticket mới và đang chờ duyệt, chưa phát hành v3.3.
+Mặc định một agent, model hiện tại và script local; nhiều model cần yêu cầu riêng. Production v3.3.0 phát hành riêng cho Shorts Lemo Native, với readiness fix Phase 22B. Legacy WebGL s22: KNOWN UNRESOLVED LEGACY WEBGL ISSUE; chưa xác nhận lỗi có từ baseline và không thuộc phạm vi chứng nhận Shorts.
 
 Mở `D:\animation-studio` trong Codex Extension rồi nhập một chủ đề hoặc batch.
 

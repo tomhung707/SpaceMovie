@@ -42,5 +42,13 @@
     "docs/SPACE_EXPLAINER_BIBLE.md",
     "docs/references/tomhung-cosmic/tomhung-logo-original.webp",
     "docs/references/tomhung-cosmic/tomhung-cosmic-design-sheet.jpg"
-  ]
+  ],
+  "dailyProductionPolicy": {
+    "version": "3.3.0",
+    "scope": "Shorts Lemo Native",
+    "singleAgent": true,
+    "model": "user-current",
+    "reasoningEffort": "user-current",
+    "autoPublishAllowed": false
+  }
 }
